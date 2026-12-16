@@ -116,6 +116,8 @@ def run():
             cusip = CUSIPS[fund]
             r = requests.get(HOLDINGS.format(cusip), headers={**common.HEADERS, **HEADERS}, timeout=60)
             if r.status_code != 200:
+                common.save_raw(COMPANY, common.today_eastern(), f"debug_{fund}_{r.status_code}.txt",
+                                f"{dict(r.headers)}\n\n{r.text[:3000]}")
                 raise RuntimeError(f"holdings HTTP {r.status_code}")
             data = r.json()
             holdings = data.get("holdings") or []
