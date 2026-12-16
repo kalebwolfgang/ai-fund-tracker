@@ -10,7 +10,9 @@ Holdings: https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/{CUSI
 Fund data: .../shareclasses/{CUSIP}/prices?idType=cusip&productType=ETF&variationType=priceListing
   {effectiveDate, nav, marketValue (net assets, sometimes null),
   sharesOutstanding (exact)}.
-The feed answers only with the header Accept: application/json.
+The feed answers only with the headers the website itself sends (Accept:
+application/json and Origin: https://www.invesco.com). Without them its cache
+returns an empty HTTP 406.
 
 DATE RULE: same day. effectiveDate 2026-12-15 carries Dec 15 prices (NVDA
 119.22, AVGO 349.95, META 657.72 match other funds' Dec 15 files).
@@ -52,7 +54,8 @@ MARKET = {
     "MEXICAN PESO": "MM",
 }
 STOCK_CODES = {"COM", "ADR", "GDR", "DR", "DRNY", "REIT", "PFD"}
-HEADERS = {"Accept": "application/json"}
+HEADERS = {"Accept": "application/json", "Origin": "https://www.invesco.com",
+           "Referer": "https://www.invesco.com/"}
 
 
 def to_row(fund, as_of, label, h):
