@@ -2,10 +2,19 @@
    For each of the four companies it opens the company's site in one
    background tab, waits for the page to load like any visit, loads
    collect.js (the same reader code as the bookmark) into the page, and
-   collects that company's funds. Then it saves one file,
-   Fund-holdings-YYYY-MM-DD.txt, to Downloads.
-   If a site shows a bot check that does not clear on its own, that
-   company is marked "blocked" and skipped. Nothing tries to get around it. */
+   collects that company's funds into one text file.
+
+   Where the file goes: if a GitHub key is saved in the add-on, the file is
+   uploaded to data/inbox/ in kalebwolfgang/ai-fund-tracker, which starts the
+   GitHub Action that files it. If there is no key, or the upload fails, the
+   file is saved to Downloads instead so nothing is lost.
+
+   When it runs: "Collect now", plus automatically on weekdays at 8am and
+   8pm while Chrome is open. A run that was missed (computer off or asleep)
+   happens the next time Chrome is running that day.
+
+   If a site shows a bot check that does not clear on its own, that company
+   is marked "blocked" and skipped. Nothing tries to get around it. */
 
 const SITES = [
   {company: 'WisdomTree', url: 'https://www.wisdomtree.com/us/products/megatrends/wtai'},
@@ -13,6 +22,8 @@ const SITES = [
   {company: 'Invesco', url: 'https://www.invesco.com/us/en/financial-products/etfs.html'},
   {company: 'Neuberger Berman', url: 'https://www.nb.com/products/etfs/disrupters-etf'}
 ];
+const REPO = 'kalebwolfgang/ai-fund-tracker';
+const SLOTS = [8 * 60, 20 * 60];   // automatic runs: 8:00 and 20:00, local time, Monday to Friday
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = () => new Date().toLocaleDateString('en-CA');
@@ -68,13 +79,40 @@ async function readCompany(tabId, site) {
   return r.result;
 }
 
+function toBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+// Upload to data/inbox/ with GitHub's file API. Returns '' on success, or the reason it failed.
+async function upload(file, text, token) {
+  const url = `https://api.github.com/repos/${REPO}/contents/data/inbox/${file}`;
+  const headers = {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'};
+  let sha;
+  const existing = await fetch(url, {headers});
+  if (existing.ok) sha = (await existing.json()).sha;   // a file of the same name is still waiting: replace it
+  const body = {message: `Inbox: ${file} (Chrome add-on)`, content: toBase64(text), branch: 'main'};
+  if (sha) body.sha = sha;
+  const res = await fetch(url, {method: 'PUT', headers, body: JSON.stringify(body)});
+  if (res.ok) return '';
+  if (res.status === 401) return 'GitHub key was refused (it may have expired)';
+  if (res.status === 403 || res.status === 404) return 'GitHub key cannot write to the project';
+  return 'GitHub upload failed (' + res.status + ')';
+}
+
+function notify(message) {
+  chrome.notifications.create({type: 'basic', iconUrl: 'icon.png', title: 'Fund holdings', message});
+}
+
 let running = false;
 
-async function collect() {
+async function collect(how) {
   if (running) return;
   running = true;
   const results = {};
-  await chrome.storage.local.set({status: {state: 'running', started: new Date().toLocaleString(), heartbeat: Date.now(), companies: {}}});
+  await chrome.storage.local.set({status: {state: 'running', how, started: new Date().toLocaleString(), heartbeat: Date.now(), companies: {}}});
   // Chrome puts an add-on to sleep after about 30 quiet seconds, even in the
   // middle of a long page read (Invesco takes a while). Touching storage every
   // 15 seconds keeps it awake, and the heartbeat lets the box notice if a run
@@ -102,20 +140,65 @@ async function collect() {
     if (tab) chrome.tabs.remove(tab.id).catch(() => {});
   }
 
+  const problems = SITES.filter((s) => {
+    const r = results[s.company];
+    return !r || r.blocked || r.error || r.bad.length || !r.out.length;
+  }).map((s) => s.company);
   const blocks = SITES.flatMap((s) => (results[s.company] ? results[s.company].out : []));
-  let file = '';
+  let file = '', where = '', uploadError = '';
   if (blocks.length) {
     file = `Fund-holdings-${today()}.txt`;
     const text = blocks.join('\n\n') + '\n';
-    const bytes = new TextEncoder().encode(text);
-    let bin = '';
-    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-    await chrome.downloads.download({url: 'data:text/plain;base64,' + btoa(bin), filename: file, conflictAction: 'overwrite'});
+    const {token} = await chrome.storage.local.get('token');
+    if (token) {
+      try { uploadError = await upload(file, text, token); } catch (e) { uploadError = 'GitHub upload failed (' + e + ')'; }
+      if (!uploadError) where = 'github';
+    }
+    if (where !== 'github') {
+      await chrome.downloads.download({url: 'data:text/plain;base64,' + toBase64(text), filename: file, conflictAction: 'overwrite'});
+      where = 'downloads';
+    }
   }
-  await setStatus({state: 'done', now: '', finished: new Date().toLocaleString(), file});
+  await setStatus({state: 'done', now: '', finished: new Date().toLocaleString(), file, where, uploadError, problems});
+  if (how === 'automatic' && (problems.length || uploadError || !file)) {
+    notify((problems.length ? 'Some companies could not be read: ' + problems.join(', ') + '. ' : '') +
+           (uploadError ? uploadError + '; the file was saved to Downloads.' : '') +
+           (!file ? 'Nothing was collected.' : ''));
+  }
   running = false;
 }
 
+// ---------- automatic runs ----------
+async function checkSchedule() {
+  const {auto = true, lastSlots = {}} = await chrome.storage.local.get(['auto', 'lastSlots']);
+  if (!auto) return;
+  const now = new Date();
+  const day = now.getDay();
+  if (day === 0 || day === 6) return;   // weekdays only
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const due = SLOTS.filter((slot) => minutes >= slot && lastSlots[slot] !== today());
+  if (!due.length || running) return;
+  due.forEach((slot) => { lastSlots[slot] = today(); });
+  await chrome.storage.local.set({lastSlots});
+  collect('automatic');
+}
+
+function setUp() {
+  chrome.alarms.create('check', {periodInMinutes: 15});
+  checkSchedule();
+}
+// Right after installing or updating, don't start a run for a time that has
+// already passed today; the next automatic run is the next 8am or 8pm.
+chrome.runtime.onInstalled.addListener(async () => {
+  const minutes = new Date().getHours() * 60 + new Date().getMinutes();
+  const {lastSlots = {}} = await chrome.storage.local.get('lastSlots');
+  SLOTS.filter((slot) => minutes >= slot).forEach((slot) => { lastSlots[slot] = today(); });
+  await chrome.storage.local.set({lastSlots});
+  setUp();
+});
+chrome.runtime.onStartup.addListener(setUp);
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'check') checkSchedule(); });
+
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg === 'collect') collect();
+  if (msg === 'collect') collect('by hand');
 });

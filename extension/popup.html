@@ -3,17 +3,32 @@
 <head>
 <meta charset="utf-8">
 <style>
-  body { font: 14px/1.45 Arial, sans-serif; width: 300px; margin: 14px; color: #111; }
+  body { font: 14px/1.45 Arial, sans-serif; width: 320px; margin: 14px; color: #111; }
   h1 { font-size: 16px; margin: 0 0 10px; }
-  button { width: 100%; padding: 10px; font: bold 15px Arial, sans-serif; background: #1a73e8; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  button { padding: 10px; font: bold 15px Arial, sans-serif; background: #1a73e8; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
   button:disabled { background: #9bbcf0; cursor: default; }
+  #go { width: 100%; }
   #status { margin-top: 12px; white-space: pre-line; }
+  .box { margin-top: 14px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 13px; }
+  input[type=password] { width: 100%; box-sizing: border-box; padding: 6px; margin: 6px 0; }
+  #save { padding: 6px 12px; font-size: 13px; }
+  .muted { color: #555; }
 </style>
 </head>
 <body>
   <h1>Fund holdings</h1>
   <button id="go">Collect now</button>
   <div id="status"></div>
+
+  <div class="box">
+    <label><input type="checkbox" id="auto"> Run automatically on weekdays at 8am and 8pm (while Chrome is open)</label>
+  </div>
+
+  <div class="box">
+    <div id="keyState" class="muted"></div>
+    <input type="password" id="token" placeholder="Paste your GitHub key here">
+    <button id="save">Save key</button>
+  </div>
   <script src="popup.js"></script>
 </body>
 </html>
