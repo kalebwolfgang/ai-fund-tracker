@@ -1,17 +1,17 @@
 {
-  "run": "2026-12-16 16:24 UTC",
+  "run": "2026-12-16 16:27 UTC",
   "companies": {
     "wisdomtree": {
       "ok": false,
       "source": "https://www.wisdomtree.com/api/fund-holdings/{id}",
       "funds": {
-        "WTAI": "FAILED: HTTPError: 403 Client Error: Forbidden for url: https://www.wisdomtree.com/api/fund-holdings/30084865",
-        "WCBR": "FAILED: HTTPError: 403 Client Error: Forbidden for url: https://www.wisdomtree.com/api/fund-holdings/21564243",
-        "WCLD": "FAILED: HTTPError: 403 Client Error: Forbidden for url: https://www.wisdomtree.com/api/fund-holdings/3813179",
-        "WQTM": "FAILED: HTTPError: 403 Client Error: Forbidden for url: https://www.wisdomtree.com/api/fund-holdings/58730141",
-        "WDRN": "FAILED: HTTPError: 403 Client Error: Forbidden for url: https://www.wisdomtree.com/api/fund-holdings/58730420",
-        "WSPC": "FAILED: HTTPError: 403 Client Error: Forbidden for url: https://www.wisdomtree.com/api/fund-holdings/58730496",
-        "WDNA": "FAILED: HTTPError: 403 Client Error: Forbidden for url: https://www.wisdomtree.com/api/fund-holdings/24891703"
+        "WTAI": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
+        "WCBR": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
+        "WCLD": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
+        "WQTM": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
+        "WDRN": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
+        "WSPC": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
+        "WDNA": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'"
       },
       "stats_rows_added": 0,
       "problems": [
