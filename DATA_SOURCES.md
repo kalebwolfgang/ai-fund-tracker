@@ -30,7 +30,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 10 | T. Rowe Price | 4 | Everything inside each fund page | Live | Next day (fund data has its own correct date) | Exact |
 | 11 | Baron | 2 | Holdings and NAV inside each fund page | Live | Same day | Estimated: holdings total ÷ same-day NAV, +/- 1% |
 | 12 | Goldman Sachs | 5 | Data service request per fund | Live | Same day (LOUP: next day) | Estimated: fund assets ÷ NAV, +/- 200 to 2,000 shares (LOUP: exact) |
-| 13 | JPMorgan | 4 | Excel holdings file per fund plus a facts page | Not built | To check | Exact |
+| 13 | JPMorgan | 4 | One data request per fund (holdings with IDs plus fund data) | Live | Same day | Exact |
 | 14 | Neuberger Berman | 2 | Excel holdings file plus fund page | Blocked: Vercel bot check | To check | Exact |
 | 15 | Matthews | 4 | Holdings table on each fund page | Not built | To check | Estimated: fund assets ÷ NAV |
 | 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Not built | To check | Exact |
@@ -517,6 +517,21 @@ LOUP is an Innovator fund (Innovator ETFs is now part of Goldman Sachs). Goldman
 | GDOC | about 525,000 |
 
 ## 13. JPMorgan (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): same day.** `effectiveDate` 2026-12-15 carries Dec 15 prices (Anthropic and Meta match Baron's and Goldman's Dec 15 files).
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/jpmorgan.py`). It uses the data request the fund page itself makes, not the Excel file, because the Excel file has no security IDs (only tickers like "700" for Tencent):
+
+```
+https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip={CUSIP}&country=us&role=adv&language=en
+```
+
+- `fundData.dailyHoldingsAll`: the same lines as the Excel file, plus `securityId` (CUSIP for US stocks, SEDOL for foreign ones).
+- `fundData.shareClass.sharesOutstanding` (exact), `shareClass.nav.price` (full NAV) and `fundData.aum.netAsset`, all dated 2026-12-15. Shares outstanding matches the plain-text facts page.
+- Cash lines ("CASH", currency balances, "USD - FOR FUTURES") are saved as cash; JPMorgan money market funds as money_market.
+- JCHI's weights added to 102.4% on Dec 15 (the fund owes money that is not listed as a line). Weights are saved as given.
+
+First run (Dec 15): JTEK 66 lines, JGRO 136, JDOC 60, JCHI 59. Every stock got a real ID, all by CUSIP or SEDOL (none by ticker alone).
 
 **Each fund has a daily holdings Excel file (.xlsx) at a predictable address.** Only the CUSIP changes:
 
