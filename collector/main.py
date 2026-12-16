@@ -21,6 +21,7 @@ from collector import common
 # after its reader has been tested with a real run.
 ACTIVE = [
     "roundhill",
+    "wisdomtree",
 ]
 
 
@@ -32,7 +33,8 @@ def main(only=None):
             continue
         try:
             module = importlib.import_module(f"collector.readers.{name}")
-            results[name] = {"ok": True, **module.run()}
+            report = module.run()
+            results[name] = {"ok": not report.get("problems"), **report}
         except Exception as e:  # keep going no matter what one company does
             results[name] = {
                 "ok": False,

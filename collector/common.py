@@ -250,7 +250,7 @@ CURRENCY_NAMES = {
     "CHINESE RENMINBI": "CNY", "YUAN RENMINBI": "CNY", "OFFSHORE CHINESE YUAN": "CNH",
     "SOUTH KOREA WON": "KRW", "SOUTH KOREAN WON": "KRW", "KOREAN WON": "KRW",
     "NEW TAIWAN DOLLAR": "TWD", "JAPANESE YEN": "JPY", "BRITISH POUND": "GBP",
-    "POUND STERLING": "GBP", "HONG KONG DOLLAR": "HKD", "CANADIAN DOLLAR": "CAD",
+    "POUND STERLING": "GBP", "GREAT BRITISH POUND": "GBP", "TAIWAN DOLLAR": "TWD", "HONG KONG DOLLAR": "HKD", "CANADIAN DOLLAR": "CAD",
     "AUSTRALIAN DOLLAR": "AUD", "SWISS FRANC": "CHF", "INDIAN RUPEE": "INR",
     "SWEDISH KRONA": "SEK", "DANISH KRONE": "DKK", "NORWEGIAN KRONE": "NOK",
     "SINGAPORE DOLLAR": "SGD", "ISRAELI SHEKEL": "ILS", "NEW ISRAELI SHEQEL": "ILS",
@@ -317,6 +317,10 @@ def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=Non
             row.setdefault(k, v)
     row["line_type"] = line_type or guess_line_type(name, security_type, ticker, money_market_flag)
     assert row["line_type"] in LINE_TYPES, row["line_type"]
+    if row["line_type"] == "cash":
+        # A currency balance's "shares" are units of that currency, so value / shares
+        # would be an exchange rate, not a price.
+        row["price_usd"] = None
     return row
 
 

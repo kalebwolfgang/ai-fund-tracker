@@ -1,0 +1,140 @@
+"""WisdomTree: one holdings feed per fund, plus the fund page for shares outstanding.
+
+Holdings:  https://www.wisdomtree.com/api/fund-holdings/{FUND_ID}
+  JSON list. `dt` is the market close the holdings reflect (same-day labeling,
+  so as_of = dt). `wgt` is a fraction (0.0175 = 1.75%). `figi` is a real FIGI
+  for stocks. Lines with assetGroup "CA" are cash: currency balances, plus the
+  Dreyfus Treasury cash management fund (a money market fund).
+
+Fund page: https://www.wisdomtree.com/us/products/megatrends/{ticker}
+  Plain HTML with "Product Overview As of MM/DD/YYYY ... Total Assets (000)
+  $X Shares Outstanding N" and "As of MM/DD/YYYY NAV $X".
+  Shares outstanding is reported exactly.
+"""
+
+import datetime as dt
+import html
+import json
+import re
+
+from collector import common
+
+COMPANY = "WisdomTree"
+FEED = "https://www.wisdomtree.com/api/fund-holdings/{}"
+PAGE = "https://www.wisdomtree.com/us/products/megatrends/{}"
+
+FUND_IDS = {
+    "WTAI": 30084865,
+    "WCBR": 21564243,
+    "WCLD": 3813179,
+    "WQTM": 58730141,
+    "WDRN": 58730420,
+    "WSPC": 58730496,
+    "WDNA": 24891703,
+}
+
+
+def page_text(ticker):
+    r = common.get(PAGE.format(ticker.lower()))
+    r.raise_for_status()
+    t = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", r.text)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"\s+", " ", t)
+
+
+def read_page(ticker):
+    """Shares outstanding, total assets and NAV from the fund page."""
+    t = page_text(ticker)
+    out = {}
+    m = re.search(r"Product Overview As of (\d\d/\d\d/\d{4}).{0,300}?Total Assets \(000\) \$([\d,.]+) "
+                  r"Shares Outstanding ([\d,]+)", t)
+    if m:
+        out["label"] = m.group(1)
+        out["as_of"] = common.parse_date(m.group(1), ["%m/%d/%Y"])
+        out["net_assets_usd"] = round(common.to_number(m.group(2)) * 1000, 2)
+        out["shares_outstanding"] = common.to_number(m.group(3))
+    m = re.search(r"As of (\d\d/\d\d/\d{4}) NAV \$([\d,.]+)", t)
+    if m:
+        out["nav_label"] = m.group(1)
+        out["nav"] = common.to_number(m.group(2))
+    return out
+
+
+def to_row(fund, as_of, label, h):
+    name = h.get("securityName") or ""
+    figi = h.get("figi") or ""
+    is_cash_group = (h.get("assetGroup") or "").upper() == "CA"
+    line_type = None
+    currency = ""
+    if is_cash_group:
+        currency = common.currency_from_name(name)
+        line_type = "cash" if currency else "money_market"
+    ids = [figi] if figi.startswith("BBG") else []
+    other = [] if ids or not figi else [figi]
+    row = common.holding_row(
+        fund, as_of, label,
+        name=name,
+        ticker=h.get("securityTicker") or "",
+        ids=ids + other,
+        shares=common.to_number(h.get("shares")),
+        market_value_usd=common.to_number(h.get("marketValueBase")),
+        weight_pct=common.weight_to_pct(h.get("wgt"), is_fraction=True),
+        currency=currency,
+        line_type=line_type,
+    )
+    return row
+
+
+def run():
+    report = {"source": FEED.format("{id}"), "funds": {}}
+    stats = []
+
+    for fund in common.funds_for(COMPANY):
+        fid = FUND_IDS.get(fund)
+        if not fid:
+            report["funds"][fund] = "no fund ID known"
+            continue
+        try:
+            r = common.get(FEED.format(fid))
+            r.raise_for_status()
+            data = r.json()
+            if not data:
+                report["funds"][fund] = "feed was empty"
+                continue
+            dates = sorted({d["dt"][:10] for d in data if d.get("dt")})
+            label = dates[-1]
+            as_of = dt.date.fromisoformat(label)
+            data = [d for d in data if (d.get("dt") or "")[:10] == label]
+
+            common.save_raw(COMPANY, as_of, f"{fund}_holdings.json", json.dumps(data, indent=1))
+            rows = [to_row(fund, as_of, label, h) for h in data]
+            saved = common.save_holdings(fund, as_of, rows)
+
+            facts = read_page(fund)
+            if facts.get("as_of") and facts.get("shares_outstanding"):
+                nav = facts.get("nav") if facts.get("nav_label") == facts["label"] else None
+                stats.append(common.stats_row(
+                    fund, facts["as_of"], facts["label"],
+                    shares_outstanding=facts["shares_outstanding"],
+                    net_assets_usd=facts.get("net_assets_usd"),
+                    nav=nav,
+                    shares_method="reported", shares_margin="exact", source=COMPANY,
+                ))
+                so_note = f"shares out {facts['shares_outstanding']:,.0f} as of {facts['as_of']}"
+            else:
+                so_note = "shares outstanding NOT found on fund page"
+
+            types = {}
+            for x in rows:
+                types[x["line_type"]] = types.get(x["line_type"], 0) + 1
+            report["funds"][fund] = (
+                f"{'saved' if saved else 'already had'} {len(rows)} lines for {as_of} {types}; {so_note}"
+            )
+        except Exception as e:
+            report["funds"][fund] = f"FAILED: {type(e).__name__}: {e}"
+
+    report["stats_rows_added"] = common.save_stats(stats)
+    failed = [f for f, v in report["funds"].items() if "FAILED" in v or "NOT found" in v]
+    if failed:
+        report["problems"] = failed
+    return report
