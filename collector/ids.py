@@ -1,0 +1,191 @@
+"""Give every holdings line one master stock ID (security_id).
+
+Uses the free OpenFIGI lookup (https://www.openfigi.com/api), run by Bloomberg.
+It is a plain database lookup, no AI. Every answer is saved in
+data/securities.csv so each ID is only ever looked up once.
+
+The master ID is the "share class FIGI": the same for a stock no matter which
+fund or company lists it. Lines that cannot be matched (cash, swaps, private
+companies) get a clear made-up ID so they can still be tracked over time.
+
+Optional: set an OPENFIGI_API_KEY secret in GitHub for faster lookups.
+"""
+
+import csv
+import glob
+import os
+import re
+import time
+
+import requests
+
+from collector import common
+
+CACHE = os.path.join(common.DATA, "securities.csv")
+CACHE_COLUMNS = ["lookup", "security_id", "name", "ticker", "exch_code", "security_type", "looked_up"]
+URL = "https://api.openfigi.com/v3/mapping"
+
+API_KEY = os.environ.get("OPENFIGI_API_KEY", "").strip()
+JOBS_PER_REQUEST = 100 if API_KEY else 10
+PAUSE = 0.3 if API_KEY else 2.6          # stay under the free rate limit
+MAX_LOOKUPS_PER_RUN = 20000 if API_KEY else 3000  # the rest finish on the next run
+
+
+def _load_cache():
+    cache = {}
+    if os.path.exists(CACHE):
+        with open(CACHE, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                cache[r["lookup"]] = r
+    return cache
+
+
+def _save_cache(cache):
+    os.makedirs(common.DATA, exist_ok=True)
+    with open(CACHE, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=CACHE_COLUMNS)
+        w.writeheader()
+        for k in sorted(cache):
+            w.writerow({c: cache[k].get(c, "") for c in CACHE_COLUMNS})
+
+
+def _clean(text):
+    return re.sub(r"[^A-Z0-9]+", "_", (text or "").upper()).strip("_")[:60]
+
+
+def candidate_lookups(row):
+    """The lookups to try for one line, best first."""
+    out = []
+    if row.get("figi"):
+        out.append(("ID_BB_GLOBAL", row["figi"], None))
+    if row.get("isin"):
+        out.append(("ID_ISIN", row["isin"], None))
+    if row.get("cusip"):
+        out.append(("ID_CUSIP", row["cusip"], None))
+    if row.get("sedol"):
+        out.append(("ID_SEDOL", row["sedol"], None))
+    t = (row.get("ticker") or "").strip().upper()
+    if t and t not in ("-", "--", "CASH"):
+        parts = t.split()
+        if len(parts) == 2 and 1 <= len(parts[1]) <= 3:
+            out.append(("TICKER", parts[0], parts[1]))   # e.g. "000660 KS"
+        elif len(parts) == 1:
+            out.append(("TICKER", parts[0], "US"))
+    return out
+
+
+def lookup_key(id_type, value, exch):
+    return f"{id_type}:{value}" + (f":{exch}" if exch else "")
+
+
+def made_up_id(row):
+    """A clear ID for lines OpenFIGI cannot match."""
+    lt = row.get("line_type", "other")
+    if lt == "cash":
+        return f"CASH:{(row.get('currency') or 'USD').upper()}"
+    best = row.get("cusip") or row.get("isin") or row.get("sedol") or row.get("other_id")
+    label = _clean(row.get("name")) or _clean(best) or "UNKNOWN"
+    prefix = {"stock": "UNMATCHED", "fund": "UNMATCHED"}.get(lt, lt.upper())
+    return f"{prefix}:{label}"
+
+
+def _ask_openfigi(jobs):
+    headers = {"Content-Type": "application/json"}
+    if API_KEY:
+        headers["X-OPENFIGI-APIKEY"] = API_KEY
+    body = []
+    for id_type, value, exch in jobs:
+        job = {"idType": id_type, "idValue": value}
+        if exch:
+            job["exchCode"] = exch
+        body.append(job)
+    for attempt in range(5):
+        r = requests.post(URL, json=body, headers=headers, timeout=60)
+        if r.status_code == 429:
+            time.sleep(60)
+            continue
+        r.raise_for_status()
+        return r.json()
+    raise RuntimeError("OpenFIGI kept rate limiting")
+
+
+def match_all():
+    """Fill in security_id on every saved holdings line that does not have one yet."""
+    cache = _load_cache()
+    files = sorted(glob.glob(os.path.join(common.DATA, "holdings", "*", "*.csv")))
+
+    # 1. Gather lines still missing an ID, and the lookups they need.
+    pending = {}
+    file_rows = {}
+    for path in files:
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        if all(r.get("security_id") for r in rows):
+            continue
+        file_rows[path] = rows
+        for r in rows:
+            if r.get("security_id") or r.get("line_type") == "cash":
+                continue
+            for job in candidate_lookups(r):
+                key = lookup_key(*job)
+                if key not in cache:
+                    pending[key] = job
+
+    # 2. Ask OpenFIGI about anything new, in small batches.
+    jobs = list(pending.values())[:MAX_LOOKUPS_PER_RUN]
+    asked = 0
+    for i in range(0, len(jobs), JOBS_PER_REQUEST):
+        batch = jobs[i:i + JOBS_PER_REQUEST]
+        answers = _ask_openfigi(batch)
+        for job, ans in zip(batch, answers):
+            data = (ans or {}).get("data") or []
+            hit = data[0] if data else {}
+            cache[lookup_key(*job)] = {
+                "lookup": lookup_key(*job),
+                "security_id": hit.get("shareClassFIGI") or hit.get("compositeFIGI") or hit.get("figi") or "",
+                "name": hit.get("name", ""),
+                "ticker": hit.get("ticker", ""),
+                "exch_code": hit.get("exchCode", ""),
+                "security_type": hit.get("securityType", ""),
+                "looked_up": common.COLLECTED_AT,
+            }
+        asked += len(batch)
+        time.sleep(PAUSE)
+    _save_cache(cache)
+
+    # 3. Fill in IDs. A line keeps a blank ID only if a lookup it needs has not
+    #    been asked yet (it will be finished on the next run).
+    filled = unmatched = waiting = 0
+    for path, rows in file_rows.items():
+        changed = False
+        for r in rows:
+            if r.get("security_id"):
+                continue
+            found, still_waiting = "", False
+            if r.get("line_type") != "cash":
+                for job in candidate_lookups(r):
+                    hit = cache.get(lookup_key(*job))
+                    if hit is None:
+                        still_waiting = True
+                        break
+                    if hit.get("security_id"):
+                        found = hit["security_id"]
+                        break
+            if found:
+                r["security_id"] = found
+                filled += 1
+            elif still_waiting:
+                waiting += 1
+                continue
+            else:
+                r["security_id"] = made_up_id(r)
+                unmatched += 1
+            changed = True
+        if changed:
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=common.HOLDING_COLUMNS)
+                w.writeheader()
+                for r in rows:
+                    w.writerow({k: r.get(k, "") for k in common.HOLDING_COLUMNS})
+
+    return {"looked_up": asked, "matched": filled, "made_up_ids": unmatched, "still_waiting": waiting}

@@ -42,6 +42,14 @@ def main(only=None):
         print(f"{name}: {'OK' if results[name]['ok'] else 'FAILED'}")
         print(json.dumps(results[name], indent=2, default=str))
 
+    # Give every new holdings line its master stock ID (see collector/ids.py).
+    try:
+        from collector import ids
+        results["_stock_ids"] = {"ok": True, **ids.match_all()}
+    except Exception as e:
+        results["_stock_ids"] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+    print("stock IDs:", json.dumps(results["_stock_ids"], default=str))
+
     status_dir = os.path.join(common.DATA, "status")
     os.makedirs(status_dir, exist_ok=True)
     with open(os.path.join(status_dir, "latest.json"), "w", encoding="utf-8") as f:

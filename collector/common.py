@@ -1,11 +1,13 @@
 """Shared tools used by every company reader.
 
-No AI here: just downloading public files, reading them, and saving them.
+No AI here: just downloading public files, reading them, and saving them in
+the one standard format described in DATA_STANDARD.md.
 """
 
 import csv
 import datetime as dt
 import os
+import re
 import time
 
 import requests
@@ -21,98 +23,299 @@ HEADERS = {
     "Accept": "*/*",
 }
 
-# The standard columns every reader turns its company's data into.
+# ---------------------------------------------------------------------------
+# Standard columns (see DATA_STANDARD.md)
+# ---------------------------------------------------------------------------
+
 HOLDING_COLUMNS = [
-    "fund",          # the ETF ticker, e.g. CHAT
-    "as_of",         # holdings date, YYYY-MM-DD
-    "ticker",        # the stock's ticker (may be blank for cash or private shares)
-    "name",          # the stock's name
-    "identifier",    # CUSIP, ISIN, FIGI or similar, whatever the company gives
-    "shares",        # number of shares held
-    "market_value",  # dollar value held
-    "weight",        # percent of the fund, e.g. 5.25 means 5.25%
+    "fund", "as_of", "as_of_label", "collected_at", "line_type",
+    "security_id", "ticker", "name", "cusip", "isin", "sedol", "figi", "other_id",
+    "shares", "market_value_usd", "weight_pct", "price_usd", "currency",
 ]
 
 STATS_COLUMNS = [
-    "fund",
-    "as_of",
-    "shares_outstanding",
-    "net_assets",
-    "nav",
-    "shares_method",  # "reported" or how it was estimated
-    "source",
+    "fund", "as_of", "as_of_label", "collected_at",
+    "shares_outstanding", "net_assets_usd", "nav",
+    "shares_method", "shares_margin", "source",
 ]
 
+LINE_TYPES = {"stock", "fund", "cash", "money_market", "swap", "future", "option", "bond", "other"}
+
+COLLECTED_AT = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ---------------------------------------------------------------------------
+# Downloading
+# ---------------------------------------------------------------------------
 
 def get(url, tries=3, **kwargs):
     """Download a page or file, retrying a couple of times if it fails."""
     last = None
     for attempt in range(tries):
         try:
-            r = requests.get(url, headers=HEADERS, timeout=60, **kwargs)
-            return r
+            return requests.get(url, headers=HEADERS, timeout=60, **kwargs)
         except requests.RequestException as e:
             last = e
             time.sleep(3 * (attempt + 1))
     raise last
 
 
+# ---------------------------------------------------------------------------
+# Numbers
+# ---------------------------------------------------------------------------
+
 def to_number(text):
-    """Turn text like '1,234.50', '$5.2', '12.3%' or '-' into a number (or None)."""
-    if text is None:
+    """Turn text like '1,234.50', '$5.2', '12.3%', '(4.1)' or '-' into a number (or None)."""
+    if text is None or text == "":
         return None
-    s = str(text).strip().replace(",", "").replace("$", "").replace("%", "")
-    if s in ("", "-", "--", "N/A", "n/a"):
+    if isinstance(text, (int, float)):
+        return float(text)
+    s = str(text).strip().replace(",", "").replace("$", "").replace("%", "").strip()
+    neg = s.startswith("(") and s.endswith(")")
+    s = s.strip("()")
+    if s in ("", "-", "--", "N/A", "n/a", "NA"):
         return None
     try:
-        return float(s)
+        v = float(s)
     except ValueError:
         return None
+    return -v if neg else v
+
+
+def weight_to_pct(value, is_fraction):
+    """Always store weights as percent: 5.25 means 5.25%."""
+    v = to_number(value)
+    if v is None:
+        return None
+    return round(v * 100, 6) if is_fraction else v
+
+
+def price(market_value, shares):
+    """Price is always calculated the same way: value / shares."""
+    if market_value is None or not shares:
+        return None
+    return round(market_value / shares, 6)
+
+
+# ---------------------------------------------------------------------------
+# Trading days (weekends and NYSE holidays skipped)
+# ---------------------------------------------------------------------------
+
+def _easter(year):
+    a = year % 19
+    b, c = divmod(year, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return dt.date(year, month, day)
+
+
+def _nth_weekday(year, month, weekday, n):
+    d = dt.date(year, month, 1)
+    d += dt.timedelta(days=(weekday - d.weekday()) % 7)
+    return d + dt.timedelta(weeks=n - 1)
+
+
+def _last_weekday(year, month, weekday):
+    d = dt.date(year, month + 1, 1) - dt.timedelta(days=1) if month < 12 else dt.date(year, 12, 31)
+    return d - dt.timedelta(days=(d.weekday() - weekday) % 7)
+
+
+def _observed(d):
+    if d.weekday() == 5:
+        return d - dt.timedelta(days=1)
+    if d.weekday() == 6:
+        return d + dt.timedelta(days=1)
+    return d
+
+
+def nyse_holidays(year):
+    days = {
+        _observed(dt.date(year, 1, 1)),
+        _nth_weekday(year, 1, 0, 3),     # Martin Luther King Jr. Day
+        _nth_weekday(year, 2, 0, 3),     # Presidents Day
+        _easter(year) - dt.timedelta(days=2),  # Good Friday
+        _last_weekday(year, 5, 0),       # Memorial Day
+        _observed(dt.date(year, 6, 19)), # Juneteenth
+        _observed(dt.date(year, 7, 4)),
+        _nth_weekday(year, 9, 0, 1),     # Labor Day
+        _nth_weekday(year, 11, 3, 4),    # Thanksgiving
+        _observed(dt.date(year, 12, 25)),
+    }
+    # New Year's Day falling on a Saturday is not observed on the Friday before.
+    days.discard(dt.date(year - 1, 12, 31))
+    return days
+
+
+def is_trading_day(d):
+    return d.weekday() < 5 and d not in nyse_holidays(d.year)
+
+
+def previous_trading_day(d):
+    d -= dt.timedelta(days=1)
+    while not is_trading_day(d):
+        d -= dt.timedelta(days=1)
+    return d
 
 
 def parse_date(text, formats):
-    """Try several date formats and return YYYY-MM-DD."""
+    """Try several date formats and return a date."""
     s = str(text).strip()
     for f in formats:
         try:
-            return dt.datetime.strptime(s, f).date().isoformat()
+            return dt.datetime.strptime(s, f).date()
         except ValueError:
             pass
     raise ValueError(f"Unrecognized date: {text!r}")
 
 
 def today_eastern():
-    """Today's date in New York time (close enough without a timezone library)."""
-    utc_now = dt.datetime.utcnow()
-    # Eastern is UTC-5 in winter, UTC-4 in summer. Using -5 is safe for picking
-    # "today": at worst it is an hour early, never a day off at our run times.
-    return (utc_now - dt.timedelta(hours=5)).date()
+    """Today's date in New York time (UTC-5; never a day off at our run times)."""
+    return (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()
+
+
+# ---------------------------------------------------------------------------
+# Stock IDs: sort whatever the company gives into the right column
+# ---------------------------------------------------------------------------
+
+def _cusip_ok(s):
+    if not re.fullmatch(r"[0-9A-Z*@#]{8}[0-9]", s):
+        return False
+    total = 0
+    for i, ch in enumerate(s[:8]):
+        if ch.isdigit():
+            v = int(ch)
+        elif ch.isalpha():
+            v = ord(ch) - 55
+        else:
+            v = {"*": 36, "@": 37, "#": 38}[ch]
+        if i % 2:
+            v *= 2
+        total += v // 10 + v % 10
+    return (10 - total % 10) % 10 == int(s[8])
+
+
+def _sedol_ok(s):
+    if not re.fullmatch(r"[0-9B-DF-HJ-NP-TV-Z]{6}[0-9]", s):
+        return False
+    weights = [1, 3, 1, 7, 3, 9]
+    total = sum((int(c) if c.isdigit() else ord(c) - 55) * w for c, w in zip(s[:6], weights))
+    return (10 - total % 10) % 10 == int(s[6])
+
+
+def _isin_ok(s):
+    if not re.fullmatch(r"[A-Z]{2}[0-9A-Z]{9}[0-9]", s):
+        return False
+    digits = "".join(str(int(c, 36)) for c in s[:11])
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        v = int(ch)
+        if i % 2 == 0:
+            v *= 2
+        total += v // 10 + v % 10
+    return (10 - total % 10) % 10 == int(s[11])
+
+
+def sort_identifier(value):
+    """Work out which kind of ID a value is, by its shape and check digit.
+
+    Returns a dict like {"cusip": "..."} or {"other_id": "..."}.
+    """
+    s = (value or "").strip().upper()
+    if not s or s in ("-", "--", "N/A"):
+        return {}
+    if re.fullmatch(r"BBG[0-9A-Z]{9}", s):
+        return {"figi": s}
+    if _isin_ok(s):
+        return {"isin": s}
+    if _cusip_ok(s):
+        return {"cusip": s}
+    if _sedol_ok(s):
+        return {"sedol": s}
+    return {"other_id": s}
+
+
+# ---------------------------------------------------------------------------
+# Line types
+# ---------------------------------------------------------------------------
+
+def guess_line_type(name="", security_type="", ticker="", money_market_flag=""):
+    """Decide the line type from the words the company uses."""
+    text = f"{name} {security_type} {ticker}".upper()
+    if str(money_market_flag).strip().upper() in ("Y", "YES", "TRUE", "1"):
+        return "money_market"
+    if re.search(r"\bSWAP\b|\bTRS\b", text):
+        return "swap"
+    if re.search(r"\bFUTURE|\bFUT\b", text):
+        return "future"
+    if re.search(r"\bOPTION\b|\bCALL\b|\bPUT\b|\bOPT\b", text):
+        return "option"
+    if re.search(r"MONEY MARKET|GOVT MM|GOVERNMENT MM|TREASURY OBLIG|GOVT OBLIG|GOVERNMENT OBLIG|OBLIGATIONS FUND|TREASURY PORTFOLIO|SECURITIES LENDING CASH|CASH CENTRAL FUND|CASH MANAGEMENT|LIQUIDITY FUND|\bMMF\b|INSTITUTIONAL CLASS", text):
+        return "money_market"
+    if re.search(r"\bCASH\b|CURRENCY|\bUS DOLLAR\b|\bUSD\b$|NET OTHER ASSETS|RECEIVABLE|PAYABLE", text):
+        return "cash"
+    if re.search(r"TREASURY BILL|T-BILL|\bBILL\b|\bNOTE\b|\bBOND\b", text):
+        return "bond"
+    if re.search(r"\bETF\b|EXCHANGE TRADED FUND", text):
+        return "fund"
+    return "stock"
+
+
+# ---------------------------------------------------------------------------
+# Building and saving standard rows
+# ---------------------------------------------------------------------------
+
+def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=None,
+                market_value_usd=None, weight_pct=None, currency="", line_type=None,
+                security_type="", money_market_flag=""):
+    """Build one standard holdings line. `ids` is any list of raw ID values."""
+    row = {
+        "fund": fund,
+        "as_of": as_of.isoformat(),
+        "as_of_label": str(as_of_label),
+        "collected_at": COLLECTED_AT,
+        "ticker": (ticker or "").strip(),
+        "name": (name or "").strip(),
+        "shares": shares,
+        "market_value_usd": market_value_usd,
+        "weight_pct": weight_pct,
+        "price_usd": price(market_value_usd, shares),
+        "currency": (currency or "").strip(),
+    }
+    for raw in ids:
+        for k, v in sort_identifier(raw).items():
+            row.setdefault(k, v)
+    row["line_type"] = line_type or guess_line_type(name, security_type, ticker, money_market_flag)
+    assert row["line_type"] in LINE_TYPES, row["line_type"]
+    return row
 
 
 def save_raw(company, as_of, filename, content):
     """Keep an exact copy of the downloaded file, so nothing is ever lost."""
-    folder = os.path.join(DATA, "raw", company, as_of)
+    folder = os.path.join(DATA, "raw", company, as_of.isoformat())
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, filename)
-    mode = "wb" if isinstance(content, (bytes, bytearray)) else "w"
-    with open(path, mode, **({} if mode == "wb" else {"encoding": "utf-8"})) as f:
-        f.write(content)
+    if isinstance(content, (bytes, bytearray)):
+        with open(path, "wb") as f:
+            f.write(content)
+    else:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
     return path
 
 
 def holdings_path(fund, as_of):
-    return os.path.join(DATA, "holdings", fund, f"{as_of}.csv")
-
-
-def already_saved(fund, as_of):
-    return os.path.exists(holdings_path(fund, as_of))
+    return os.path.join(DATA, "holdings", fund, f"{as_of.isoformat()}.csv")
 
 
 def save_holdings(fund, as_of, rows):
-    """Save one fund's holdings for one date in the standard format.
-
-    Returns False (and saves nothing) if that date is already saved.
-    """
+    """Save one fund's holdings for one date. Saves nothing if that date already exists."""
     path = holdings_path(fund, as_of)
     if os.path.exists(path):
         return False
@@ -121,12 +324,29 @@ def save_holdings(fund, as_of, rows):
         w = csv.DictWriter(f, fieldnames=HOLDING_COLUMNS)
         w.writeheader()
         for r in rows:
-            w.writerow({k: r.get(k, "") for k in HOLDING_COLUMNS})
+            w.writerow({k: ("" if r.get(k) is None else r.get(k, "")) for k in HOLDING_COLUMNS})
     return True
 
 
+def stats_row(fund, as_of, as_of_label, *, shares_outstanding=None, net_assets_usd=None,
+              nav=None, shares_method, shares_margin, source):
+    assert shares_method in ("reported", "derived", "estimated")
+    return {
+        "fund": fund,
+        "as_of": as_of.isoformat(),
+        "as_of_label": str(as_of_label),
+        "collected_at": COLLECTED_AT,
+        "shares_outstanding": shares_outstanding,
+        "net_assets_usd": net_assets_usd,
+        "nav": nav,
+        "shares_method": shares_method,
+        "shares_margin": shares_margin,
+        "source": source,
+    }
+
+
 def save_stats(stats):
-    """Add one row per fund per date to data/fund_stats.csv (no duplicates)."""
+    """Add one row per fund per as_of date to data/fund_stats.csv (no duplicates)."""
     path = os.path.join(DATA, "fund_stats.csv")
     existing = set()
     if os.path.exists(path):
@@ -143,7 +363,7 @@ def save_stats(stats):
         if write_header:
             w.writeheader()
         for s in new_rows:
-            w.writerow({k: s.get(k, "") for k in STATS_COLUMNS})
+            w.writerow({k: ("" if s.get(k) is None else s.get(k, "")) for k in STATS_COLUMNS})
     return len(new_rows)
 
 

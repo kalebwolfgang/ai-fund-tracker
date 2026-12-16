@@ -2,8 +2,11 @@
 
 https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_MMDDYYYY.csv
 
-The date in the file name is the day it was posted. The Date column inside is
-the holdings date (usually the next trading day's basket). See DATA_SOURCES.md.
+DATE RULE: the file's Date column is the NEXT trading day's basket (the file
+posted on the evening of Dec 15 says 12/16/2026). So the holdings reflect the
+close of the trading day before that label:  as_of = previous trading day.
+
+SHARES OUTSTANDING: reported exactly in the file (SharesOutstanding column).
 """
 
 import csv
@@ -48,40 +51,41 @@ def run():
             report["funds"][fund] = "missing from file"
             continue
 
-        as_of = common.parse_date(rows[0]["Date"], ["%m/%d/%Y"])
+        label = rows[0]["Date"].strip()
+        as_of = common.previous_trading_day(common.parse_date(label, ["%m/%d/%Y"]))
+
         if not raw_saved:
             common.save_raw(COMPANY, as_of, url.rsplit("/", 1)[-1], text)
             raw_saved = True
 
         holdings = [
-            {
-                "fund": fund,
-                "as_of": as_of,
-                "ticker": r.get("StockTicker", "").strip(),
-                "name": r.get("SecurityName", "").strip(),
-                "identifier": r.get("CUSIP", "").strip(),
-                "shares": common.to_number(r.get("Shares")),
-                "market_value": common.to_number(r.get("MarketValue")),
-                "weight": common.to_number(r.get("Weightings")),
-            }
+            common.holding_row(
+                fund, as_of, label,
+                name=r.get("SecurityName"),
+                ticker=r.get("StockTicker"),
+                ids=[r.get("CUSIP")],
+                shares=common.to_number(r.get("Shares")),
+                market_value_usd=common.to_number(r.get("MarketValue")),
+                weight_pct=common.weight_to_pct(r.get("Weightings"), is_fraction=False),
+                money_market_flag=r.get("MoneyMarketFlag"),
+            )
             for r in rows
         ]
         saved = common.save_holdings(fund, as_of, holdings)
 
         first = rows[0]
-        stats.append(
-            {
-                "fund": fund,
-                "as_of": as_of,
-                "shares_outstanding": common.to_number(first.get("SharesOutstanding")),
-                "net_assets": common.to_number(first.get("NetAssets")),
-                "nav": "",
-                "shares_method": "reported",
-                "source": COMPANY,
-            }
-        )
+        stats.append(common.stats_row(
+            fund, as_of, label,
+            shares_outstanding=common.to_number(first.get("SharesOutstanding")),
+            net_assets_usd=common.to_number(first.get("NetAssets")),
+            shares_method="reported", shares_margin="exact", source=COMPANY,
+        ))
+        types = {}
+        for h in holdings:
+            types[h["line_type"]] = types.get(h["line_type"], 0) + 1
         report["funds"][fund] = (
-            f"{'saved' if saved else 'already had'} {len(holdings)} holdings for {as_of}"
+            f"{'saved' if saved else 'already had'} {len(holdings)} lines for {as_of} "
+            f"(label {label}) {types}"
         )
 
     report["stats_rows_added"] = common.save_stats(stats)

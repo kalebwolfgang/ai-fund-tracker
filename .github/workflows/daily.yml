@@ -37,6 +37,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Collect
+        env:
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
         run: python -m collector.main ${{ github.event.inputs.company }}
 
       - name: Save new data to the repo
