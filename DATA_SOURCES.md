@@ -37,7 +37,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Live | Same day | Exact |
 | 18 | First Trust | 15 | Holdings page plus summary page | Live | Same day | Exact |
 | 19 | Invesco | 11 | Public data feed (JSON) | Paused: feed refuses requests from GitHub (HTTP 406) | Same day | Exact |
-| 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Not built | To check | Exact |
+| 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Live | Same day | Exact |
 | 21 | VanEck | 9 | Excel holdings plus daily NAV and fund size history | Not built | To check | Derived: fund size ÷ NAV |
 
 **Reachability check (Dec 16, 2026):** one plain request per company from GitHub's servers (`.github/workflows/probe.yml`, results in `data/status/probe.json`). Everything answered except Neuberger Berman (Vercel bot check). BlackRock's fund list file returned a server error (not a block), and Invesco refused the request format until asked for JSON. For Franklin, Janus, Baron, Goldman and Matthews only the main site was tested, so their exact data links get their real test when each reader is built.
@@ -819,6 +819,19 @@ All 11 checked (holdings dated 2026-12-15):
 | QQI | 46138G367 | 103 | 480,001 |
 
 ## 20. State Street / SPDR (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): same day.** The holdings file has no market values, so prices were worked out from the weights (weight × total net assets ÷ shares). For 12 large stocks they match other funds' Dec 15 closing prices, all about 0.18% high, and are 1% to 3% off Dec 14's.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/statestreet.py`).
+
+- **No market value in the holdings file** (except TEKX). Market value and price are left blank rather than estimated from the weights, since that estimate runs about 0.18% high. Weights and shares held are exact.
+- Columns are read by header name (TEKX has extra columns). Identifier is a CUSIP (US) or CINS (foreign); stocks matched on it.
+- Identifier "999USDZ92", "999EURZ94" = currency balance (cash). Tickers like "IXTH7" with a month and year at the end of the name = future. The money market sweep ("SSI US GOV MONEY MARKET CLASS") = money_market.
+- XLSR holds other State Street sector funds. Names are cut at 30 characters ("STATE STREET CONSUMER DISCRETI"), so any name starting "STATE STREET" other than State Street Corp itself (STT) is saved as a fund. KOMP's two OmniAb "EARNOUT" lines are saved as other.
+- Shares outstanding, NAV and total net assets come from the NAV history file, for the same date as the holdings. Only that day is saved for now; the file holds every day back to each fund's start (570 to 6,589 days).
+- `openpyxl` was added to `requirements.txt` to read the Excel files.
+
+First run (Dec 15): all 15 funds saved, weights 99.77% to 100.01% (the small gaps are cash not listed as a line). 1,313 of 1,315 stock lines got real IDs (the 2 left are the OmniAb earnouts, now saved as other); none matched by ticker alone, and a name check found no wrong matches.
 
 **Each fund has two Excel files (.xlsx) at predictable addresses.** Only the ticker (lowercase) changes.
 
