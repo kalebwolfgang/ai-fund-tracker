@@ -34,7 +34,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 14 | Neuberger Berman | 2 | Excel holdings file plus fund page | Blocked: Vercel bot check | To check | Exact |
 | 15 | Matthews | 4 | Holdings table on each fund page | Live | Next day | Estimated: fund assets ÷ NAV, +/- 300 to 600 shares |
 | 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Live | Same day (each file updates on its own) | Exact |
-| 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Not built | To check | Exact |
+| 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Live | Same day | Exact |
 | 18 | First Trust | 15 | Holdings page plus summary page | Not built | To check | Exact |
 | 19 | Invesco | 11 | Public data feed (needs an `Accept: application/json` header) | Not built | To check | Exact |
 | 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Not built | To check | Exact |
@@ -713,7 +713,17 @@ All 7 checked on Dec 16, 2026 (every PDF downloaded fine):
 | FTEC | 316092808 | 1118027 (file dated Dec 16) |
 | FRNW | 316092253 | 1118003 |
 
-**Watch on the first live run:** step 1 was tested in a browser. We need to confirm the forward also works for a plain Python request, and that the document site does not block GitHub's servers.
+**Date check (Dec 16, 2026): same day.** "Holding as of: 15-DEC-26" carries Dec 15 prices (Nvidia 119.22 and Amazon 250.87 match other funds' Dec 15 files). The document's posting date (December 16) is the day after.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/fidelity.py`). The document site works from GitHub's servers.
+
+- Step 1 forwards with a small script (`window.location.href = '...'`), not a normal redirect, so the reader follows it itself.
+- The PDF table has no lines, so the reader places each word in its column by its position under the header. The header repeats on each page, and column positions differ from file to file, so they are measured on every page.
+- Every holding has CUSIP, ISIN and SEDOL. The PDF also has a "Total" line (net assets), saved with shares outstanding; NAV is saved as Total ÷ shares outstanding.
+- Line types: Common Stock and ADRs = stock; Fidelity's Central Funds (securities lending and cash) and money market funds = money_market; currency lines and "NET OTHER ASSETS" = cash; futures = future (shares = number of contracts); rights (for example a CVR) = other.
+- `pdfplumber` was added to `requirements.txt` to read the PDFs.
+
+First run (Dec 15): FBOT 55 lines, FDTX 52, FDCF 39, FCLD 61, FDRV 62, FTEC 293, FRNW 66. In every fund the lines add up exactly to the PDF's Total, and every stock got a real ID (none by ticker alone).
 
 ## 18. First Trust (tested Dec 16, 2026)
 
