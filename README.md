@@ -98,7 +98,8 @@ If a site answers with a bot check (Cloudflare "Just a moment...", "Vercel Secur
 
 Things noted but not done yet:
 
-- **Blocked companies (WisdomTree, Global X, Neuberger Berman, Invesco).** Options: ask each company for a data feed, or a scheduled browser task that reads their pages. WisdomTree, Global X and Invesco readers are written and paused.
+- **Chrome add-on when Chrome is closed (on hold, Dec 16):** the add-on only runs while Chrome is open. Plan when picked up again: (1) add the "background" permission so Chrome keeps running by the clock after its windows close and starts with Windows (Kaleb turns on Chrome's "Continue running background apps when Google Chrome is closed" setting); when a run is due and no window is open, the add-on opens a small minimized window, does the work and closes it. (2) Optional Windows Task Scheduler task file that wakes the computer from sleep at 7:55am and 7:55pm. A fully shut down computer can't run it, and a cloud computer can't either (the four sites block servers). Needs testing on Kaleb's PC.
+- **Check the Chrome add-on's automatic runs:** confirm the weekday 8am and 8pm runs upload on their own (first one Dec 16, 8pm). Readers for WisdomTree, Global X and Invesco are still in `collector/readers/` but switched off in `ACTIVE`; they only run through the inbox now.
 - **Check the first automatic runs:** confirm the 9pm and morning runs happen on their own and pick up each new file.
 - **Janus Henderson share estimates:** once a few weeks of data show the block size the funds add or remove shares in, round the estimate to the nearest block.
 - **Alger shares outstanding:** its data page can run several days behind the holdings file. It is saved under its own date; watch how often it updates.
@@ -108,4 +109,4 @@ Things noted but not done yet:
 - **Link ADRs to local listings** (for example TSM and 2330 TT) so the same company lines up across funds.
 - **Speed:** the stock ID step reads every saved holdings file on each run. That is fine now but will get slow after months of data; it should only look at new files.
 - **Daily change reports and the web interface** (see "How it works").
-- **Drop box on the web interface** for the browser routine files: Kaleb drags the day's files onto the tracker page and it uploads them to `data/inbox/` for him (one-time setup: a GitHub key limited to this repo, saved in his own browser). No need to open GitHub.
+- **Drop box on the web interface** (probably not needed now): the Chrome add-on uploads to `data/inbox/` by itself. Only worth building if a manual fallback is wanted.
