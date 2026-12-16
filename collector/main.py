@@ -25,6 +25,7 @@ ACTIVE = [
     # "globalx",     # paused: Vercel Security Checkpoint blocks scripts (see DATA_SOURCES.md)
     "kraneshares",
     "amplify",
+    "alger",
 ]
 
 

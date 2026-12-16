@@ -234,6 +234,8 @@ https://www-sse-rem.alger.com/ProductPages/?productCode={code}&vehicle=ETF
 
 Read the value labeled `sfpSharesOutstanding`. There is also `sfpTotalNetAssets` for total fund size.
 
+**Date check (Dec 16, 2026):** the holdings file's Effective Date is the market close it shows (12/15 matched other funds' Dec 15 prices). The shares outstanding page can lag: on Dec 16 it still showed Dec 11 (`sfpEffDate`). The collector files shares outstanding under the page's own date.
+
 All 5 checked on Dec 15, 2026:
 
 | Ticker | Product code | Shares outstanding |
