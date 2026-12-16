@@ -23,7 +23,7 @@ Each company is tested one at a time before it goes into the collector.
 | 15 | Matthews | 4 | Holdings complete; shares outstanding estimated from fund assets / NAV |
 | 16 | BlackRock | 13 | Complete: one CSV per fund, includes exact shares outstanding |
 | 17 | Fidelity | 7 | Complete: daily holdings PDF per fund, includes exact shares outstanding (3-step fetch) |
-| 18 | First Trust | 15 | Not tested |
+| 18 | First Trust | 15 | Complete: holdings page plus summary page with exact shares outstanding |
 | 19 | Invesco | 11 | Not tested |
 | 20 | State Street | 15 | Not tested (one daily ZIP file covers all SPDR funds) |
 | 21 | VanEck | 9 | Not tested |
@@ -603,6 +603,42 @@ All 7 checked on Dec 16, 2026 (every PDF downloaded fine):
 | FRNW | 316092253 | 1118003 |
 
 **Watch on the first live run:** step 1 was tested in a browser. We need to confirm the forward also works for a plain Python request, and that the document site does not block GitHub's servers.
+
+## 18. First Trust (tested Dec 16, 2026)
+
+**Two plain pages per fund, both readable with a simple download.** Only the ticker changes.
+
+Full holdings (an HTML table with Security Name, Identifier, CUSIP, Classification, Shares / Quantity, Market Value, Weighting):
+
+```
+https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker={TICKER}
+```
+
+Exact shares outstanding ("Outstanding Shares"), total net assets and closing NAV:
+
+```
+https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker={TICKER}
+```
+
+Holdings are the previous trading day's (as of 12/15/2026 when checked Dec 16). All 15 checked:
+
+| Ticker | Holdings | Shares outstanding | Total net assets |
+|---|---|---|---|
+| FAI | 54 | 5,450,002 | $246,655,395 |
+| ROBT | 118 | 12,850,002 | $650,067,187 |
+| FTXL | 38 | 4,950,002 | $868,999,473 |
+| CIBR | 47 | 182,900,002 | $19,502,023,448 |
+| SKYY | 66 | 20,100,002 | $2,947,364,600 |
+| NXTG | 108 | 3,500,002 | $403,849,240 |
+| GRID | 130 | 64,650,002 | $9,689,378,742 |
+| RCTR | 48 | 900,002 | $25,357,999 |
+| FSPC | 52 | 150,002 | $2,532,655 |
+| MISL | 45 | 11,050,002 | $461,068,759 |
+| AIRR | 56 | 79,200,002 | $7,119,717,979 |
+| QTEC | 48 | 14,000,002 | $3,595,997,679 |
+| ILDR | 75 | 9,450,002 | $315,294,367 |
+| FPWR | 65 | 900,002 | $31,721,802 |
+| XPND | 51 | 1,000,002 | $34,242,580 |
 
 ## Notes for the rest
 

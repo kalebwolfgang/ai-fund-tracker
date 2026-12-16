@@ -63,7 +63,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 | Step | Status |
 |---|---|
 | Build the fund list | Done (158 funds, 21 companies) |
-| Test each company's daily data source | In progress: 17 of 21 done (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
+| Test each company's daily data source | In progress: 18 of 21 done (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | Daily collector + GitHub Action | Not started |
 | Daily change reports | Not started |
 | Web interface | Not started |
