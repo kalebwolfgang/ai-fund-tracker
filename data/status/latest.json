@@ -1,22 +1,22 @@
 {
-  "run": "2026-12-16 17:57 UTC",
+  "run": "2026-12-16 18:02 UTC",
   "companies": {
-    "jpmorgan": {
+    "matthews": {
       "ok": true,
-      "source": "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip={cusip}&country=us&role=adv&language=en",
+      "source": "https://www.matthewsasia.com/funds/etfs/{slug}/",
       "funds": {
-        "JTEK": "saved 66 lines for 2026-12-15 {'stock': 63, 'money_market': 1, 'cash': 2}, weights 100.04%; shares out 46,200,000 as of 2026-12-15",
-        "JGRO": "saved 136 lines for 2026-12-15 {'stock': 134, 'money_market': 1, 'cash': 1}, weights 100.30%; shares out 107,450,000 as of 2026-12-15",
-        "JDOC": "saved 60 lines for 2026-12-15 {'stock': 53, 'cash': 6, 'money_market': 1}, weights 100.54%; shares out 150,000 as of 2026-12-15",
-        "JCHI": "saved 59 lines for 2026-12-15 {'stock': 55, 'cash': 3, 'money_market': 1}, weights 102.42%; shares out 300,000 as of 2026-12-15"
+        "MINV": "saved 42 lines for 2026-12-15 (label 12/16/2026) {'stock': 38, 'cash': 4}, weights 100.0%; estimated shares out 3,549,815 +/- 600 as of 2026-12-15; note: holdings add to $116,118,570, -20% vs fund assets",
+        "MCHS": "saved 47 lines for 2026-12-15 (label 12/16/2026) {'stock': 43, 'cash': 4}, weights 100.0%; estimated shares out 400,121 +/- 300 as of 2026-12-15",
+        "MKOR": "saved 52 lines for 2026-12-15 (label 12/16/2026) {'stock': 51, 'cash': 1}, weights 100.0%; estimated shares out 2,253,339 +/- 400 as of 2026-12-15; note: holdings add to $81,648,759, -23% vs fund assets",
+        "MEMS": "saved 87 lines for 2026-12-15 (label 12/16/2026) {'stock': 81, 'cash': 6}, weights 99.7%; estimated shares out 720,074 +/- 400 as of 2026-12-15; note: holdings add to $18,295,529, -6% vs fund assets"
       },
       "stats_rows_added": 4
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 174,
-      "matched": 309,
-      "made_up_ids": 12,
+      "looked_up": 294,
+      "matched": 213,
+      "made_up_ids": 15,
       "linked": 0,
       "still_waiting": 0
     }
