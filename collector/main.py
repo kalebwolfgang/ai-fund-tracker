@@ -35,6 +35,7 @@ ACTIVE = [
     "jpmorgan",
     "matthews",
     "blackrock",
+    "fidelity",
 ]
 
 
