@@ -284,15 +284,16 @@ def guess_line_type(name="", security_type="", ticker="", money_market_flag=""):
         return "money_market"
     if re.search(r"\bSWAP\b|\bTRS\b", text):
         return "swap"
-    if re.search(r"\bFUTURE|\bFUT\b", text):
+    MONTH_YEAR = r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s?\d{2}\b"
+    if "FUTURE" in str(security_type).upper() or re.search(r"E-MINI|\bFUT\b|\bFUTURES?\b.*" + MONTH_YEAR, text):
         return "future"
-    if re.search(r"\bOPTION\b|\bCALL\b|\bPUT\b|\bOPT\b", text):
+    if "OPTION" in str(security_type).upper() or re.search(r"\b(CALL|PUT)\b.*\d", text):
         return "option"
     if re.search(r"MONEY MARKET|GOVT MM|GOVERNMENT MM|TREASURY OBLIG|GOVT OBLIG|GOVERNMENT OBLIG|OBLIGATIONS FUND|TREASURY PORTFOLIO|SECURITIES LENDING CASH|CASH CENTRAL FUND|CASH MANAGEMENT|LIQUIDITY FUND|\bMMF\b|INSTITUTIONAL CLASS", text):
         return "money_market"
     if re.search(r"\bCASH\b|CURRENCY|\bUS DOLLAR\b|\bUSD\b$|NET OTHER ASSETS|RECEIVABLE|PAYABLE", text):
         return "cash"
-    if re.search(r"TREASURY BILL|T-BILL|\bBILL\b|\bNOTE\b|\bBOND\b", text):
+    if re.search(r"TREASURY BILL|T-BILL|TREASURY NOTE|TREASURY BOND|\bB \d\d/\d\d/\d\d|\bT \d", text):
         return "bond"
     if re.search(r"\bETF\b|EXCHANGE TRADED FUND", text):
         return "fund"
