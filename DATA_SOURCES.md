@@ -25,7 +25,7 @@ Each company is tested one at a time before it goes into the collector.
 | 17 | Fidelity | 7 | Complete: daily holdings PDF per fund, includes exact shares outstanding (3-step fetch) |
 | 18 | First Trust | 15 | Complete: holdings page plus summary page with exact shares outstanding |
 | 19 | Invesco | 11 | Complete: public data feed for holdings and exact shares outstanding |
-| 20 | State Street | 15 | Not tested (one daily ZIP file covers all SPDR funds) |
+| 20 | State Street | 15 | Complete: Excel holdings per fund plus full daily shares history |
 | 21 | VanEck | 9 | Not tested |
 
 ---
@@ -677,7 +677,51 @@ All 11 checked (holdings dated 2026-12-15):
 | PSCT | 46138E115 | 76 | 6,650,000 |
 | QQI | 46138G367 | 103 | 480,001 |
 
+## 20. State Street / SPDR (tested Dec 16, 2026)
+
+**Each fund has two Excel files (.xlsx) at predictable addresses.** Only the ticker (lowercase) changes.
+
+Daily holdings:
+
+```
+https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker}.xlsx
+```
+
+- Top rows: Fund Name, Ticker Symbol, "Holdings: As of 15-Dec-2026". Then columns: Name, Ticker, Identifier, SEDOL, Weight, Sector, Shares Held, Local Currency.
+- Some disclaimer rows follow the holdings at the bottom; skip rows without a weight.
+
+**NAV history, with exact shares outstanding for every day since the fund started:**
+
+```
+https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-{ticker}.xlsx
+```
+
+Columns: Date, NAV, Shares Outstanding, Total Net Assets. Newest day first.
+
+**This is a big bonus.** We get years of daily money-in and money-out history for all 15 funds right away. No waiting to build it up.
+
+All 15 checked (holdings as of 15-Dec-2026):
+
+| Ticker | Holdings | Shares outstanding (12/15) | Days of history in NAV file |
+|---|---|---|---|
+| XLK | 79 | 685,061,794 | 5,953 |
+| XSD | 48 | 6,625,000 | 5,405 |
+| XSW | 131 | 2,720,000 | 3,982 |
+| XITK | 95 | 330,000 | 2,900 |
+| XNTK | 37 | 5,690,012 | 6,742 |
+| KOMP | 499 | 41,195,000 | 2,201 |
+| XAR | 52 | 22,025,000 | 3,982 |
+| ROKT | 39 | 1,390,000 | 2,201 |
+| FITE | 80 | 1,390,000 | 2,408 |
+| CNRG | 39 | 2,055,000 | 2,201 |
+| TEKX | 35 | 250,000 | 723 |
+| XLSR | 30 | 16,620,000 | 2,091 |
+| HAIL | 89 | 470,000 | 2,408 |
+| SIMS | 54 | 180,000 | 2,408 |
+| XTL | 41 | 1,900,000 | 4,152 |
+
+The single "all SPDR funds" ZIP file mentioned in earlier notes is not needed, since these per-fund files have everything.
+
 ## Notes for the rest
 
-- **State Street:** offers one "SPDR Daily Holdings" ZIP file that covers all SPDR funds.
 - **History:** older holdings can be filled in from SEC Form N-PORT filings. These are quarterly and delayed, so they only work for backfill.
