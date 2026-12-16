@@ -38,7 +38,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 18 | First Trust | 15 | Holdings page plus summary page | Live | Same day | Exact |
 | 19 | Invesco | 11 | Public data feed (JSON) | Paused: feed refuses requests from GitHub (HTTP 406) | Same day | Exact |
 | 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Live | Same day | Exact |
-| 21 | VanEck | 9 | Excel holdings plus daily NAV and fund size history | Not built | To check | Derived: fund size ÷ NAV |
+| 21 | VanEck | 9 | Excel holdings plus daily NAV and fund size history | Live | Same day | Derived: fund size ÷ NAV, +/- 1 to 19 shares |
 
 **Reachability check (Dec 16, 2026):** one plain request per company from GitHub's servers (`.github/workflows/probe.yml`, results in `data/status/probe.json`). Everything answered except Neuberger Berman (Vercel bot check). BlackRock's fund list file returned a server error (not a block), and Invesco refused the request format until asked for JSON. For Franklin, Janus, Baron, Goldman and Matthews only the main site was tested, so their exact data links get their real test when each reader is built.
 
@@ -900,6 +900,17 @@ Columns: Date, NAV, Change, % Change, Last Trade, Volume, Premium/Discount, % Pr
 **Shares outstanding = AUM ÷ NAV** for the same row. Both numbers are precise, so this is effectively exact, and it works for every past day too. Like State Street, this gives years of money-flow history on day one.
 
 The shorter address `https://www.vaneck.com/us/en/etf/equity/{ticker}/holdings/download/xlsx/` only works for some funds, so use the slug version.
+
+**Date check (Dec 16, 2026): same day.** "Daily Holdings (%) 12/15/2026" carries Dec 15 prices (Nvidia 119.22 matches other funds' Dec 15 files). The NAV history row for 12/15/2026 is used for that day.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/vaneck.py`).
+
+- Every stock has a FIGI except two in RACK (Lumentum, Celestica), which matched by their US tickers. A name check found only renamed companies (for example Yandex is now Nebius).
+- "-USD CASH-", "-CNY CASH-" and so on (Cash Bal) and "Other/Cash" are saved as cash.
+- Shares outstanding = AUM ÷ NAV (saved as "derived"). The NAV has 4 decimals, so the margin is +/- 1 to 19 shares.
+- MOO lists two Russian PhosAgro lines named "Private" (".PHOR1 RU", ".PHOR2 RU") with no FIGI; they stay UNMATCHED.
+
+First run (Dec 15): all 9 funds saved, weights 99.97% to 100.06%.
 
 All 9 checked (holdings dated 12/15/2026):
 

@@ -65,7 +65,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 | Build the fund list | Done (158 funds, 21 companies) |
 | Test each company's daily data source | Done: all 21 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
-| Daily collector + GitHub Action | In progress: 16 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street). Blocked by bot checks: WisdomTree, Global X, Neuberger Berman. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
+| Daily collector + GitHub Action | 17 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck). Every company now has a reader. Blocked by bot checks: WisdomTree, Global X, Neuberger Berman. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
 | Daily change reports | Not started |
 | Web interface | Not started |
 
@@ -101,7 +101,7 @@ Things noted but not done yet:
 - **Janus Henderson share estimates:** once a few weeks of data show the block size the funds add or remove shares in, round the estimate to the nearest block.
 - **Alger shares outstanding:** its data page can run several days behind the holdings file. It is saved under its own date; watch how often it updates.
 - **Private companies across funds:** the same private company is named differently by each fund company (for example Anthropic "pre-IPO shares" vs "restricted shares"), so private holdings don't line up yet. A name-matching list like `company_links.csv` could fix this. When a private company goes public, add it to `company_links.csv`.
-- **State Street and VanEck history:** their NAV history files have daily shares outstanding and net assets back to each fund's start (State Street: 570 to 6,589 days per fund). Only the current day is saved now; loading the full history into `fund_stats.csv` would give years of money-in and money-out data right away.
+- **State Street and VanEck history:** their NAV history files have daily shares outstanding and net assets back to each fund's start (State Street: 570 to 6,589 days per fund; VanEck: 176 to 5,244). Only the current day is saved now; loading the full history into `fund_stats.csv` would give years of money-in and money-out data right away.
 - **Monthly check of estimated shares outstanding** against SEC filings, to see whether the estimates stay within their stated margin.
 - **Link ADRs to local listings** (for example TSM and 2330 TT) so the same company lines up across funds.
 - **Speed:** the stock ID step reads every saved holdings file on each run. That is fine now but will get slow after months of data; it should only look at new files.
