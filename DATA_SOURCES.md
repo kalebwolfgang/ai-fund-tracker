@@ -6,8 +6,8 @@ Each company is tested one at a time before it goes into the collector.
 
 | # | Company | Funds | Status |
 |---|---|---|---|
-| 1 | Roundhill | 9 | Tested, works |
-| 2 | WisdomTree | 7 | Tested, works (need fund ID for 6 more funds) |
+| 1 | Roundhill | 9 | Complete: one daily file covers all 9 |
+| 2 | WisdomTree | 7 | Complete: all 7 feeds found and working |
 | 3 | Global X | 18 | Not tested |
 | 4 | KraneShares | 10 | Not tested |
 | 5 | Amplify | 9 | Not tested |
@@ -68,19 +68,22 @@ https://www.wisdomtree.com/api/fund-holdings/{FUND_ID}
 ```
 
 - It returns a list with one entry per stock. Fields include `dt` (date), `fundTicker`, `securityTicker`, `securityName`, `shares`, `marketValueBase`, `wgt` (weight), `sectorName` and `figi`.
-- Shares outstanding is printed on each fund's web page, for example `https://www.wisdomtree.com/us/products/megatrends/wtai`.
+- Shares outstanding is in the plain HTML of each fund page, labeled "Shares Outstanding", so a simple page download can read it:
+  `https://www.wisdomtree.com/us/products/megatrends/{ticker in lowercase}`
 
-Fund IDs:
+All 7 funds checked on Dec 15, 2026. Every feed returned that day's holdings.
 
-| Ticker | Fund ID |
-|---|---|
-| WTAI | 30084865 |
-| WCBR | to find |
-| WCLD | to find |
-| WQTM | to find |
-| WDRN | to find |
-| WSPC | to find |
-| WDNA | to find |
+| Ticker | Fund ID | Holdings feed | Stocks | Shares outstanding |
+|---|---|---|---|---|
+| WTAI | 30084865 | `https://www.wisdomtree.com/api/fund-holdings/30084865` | 54 | 17,450,000 |
+| WCBR | 21564243 | `https://www.wisdomtree.com/api/fund-holdings/21564243` | 31 | 6,540,000 |
+| WCLD | 3813179 | `https://www.wisdomtree.com/api/fund-holdings/3813179` | 66 | 6,550,000 |
+| WQTM | 58730141 | `https://www.wisdomtree.com/api/fund-holdings/58730141` | 59 | 11,025,000 |
+| WDRN | 58730420 | `https://www.wisdomtree.com/api/fund-holdings/58730420` | 67 | 700,000 |
+| WSPC | 58730496 | `https://www.wisdomtree.com/api/fund-holdings/58730496` | 59 | 50,000 |
+| WDNA | 24891703 | `https://www.wisdomtree.com/api/fund-holdings/24891703` | 90 | 230,000 |
+
+Stock counts can include cash lines. WSPC and WDNA are very small funds, so even modest share changes there are worth noting.
 
 ## Notes for the rest
 
