@@ -12,7 +12,7 @@ Each company is tested one at a time before it goes into the collector.
 | 4 | KraneShares | 10 | Complete: one CSV per fund, predictable link |
 | 5 | Amplify | 9 | Complete: one daily file covers all 9 |
 | 6 | Alger | 5 | Complete: one CSV per fund plus a data page for shares outstanding |
-| 7 | Franklin Templeton | 4 | Not tested |
+| 7 | Franklin Templeton | 4 | Complete: data request per fund (holdings and shares outstanding) |
 | 8 | Janus Henderson | 2 | Not tested |
 | 9 | TCW | 3 | Not tested |
 | 10 | T. Rowe Price | 4 | Not tested |
@@ -239,6 +239,49 @@ All 5 checked on Dec 15, 2026:
 | ATFV | 2489 | 5,900,000 |
 | FRTY | 2490 | 5,825,000 |
 | INVN | 2496 | 400,000 |
+
+## 7. Franklin Templeton (tested Dec 15, 2026)
+
+**There's no file to download.** The XLS button builds the file inside the browser. The website gets its data by sending a request to Franklin's public data service, and a Python script can send the same request.
+
+Address (the request is sent with POST, not a normal page visit):
+
+```
+https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings
+```
+
+The request body is a small piece of JSON with the question being asked and the fund's product ID:
+
+```json
+{
+  "query": "query Holdings($productId: String!, $countryCode: String!, $languageCode: String!) { Portfolio(fundid: $productId, countrycode: $countryCode, languagecode: $languageCode) { portfolio { dailyholdings { fundid asofdate secticker isinsecnbr cusipnbr secname quantityshrpar sctrname pctofnetassets mktvalue notionalmktvalue assetclasscatg mktcurr } } } }",
+  "variables": { "productId": "30780", "countryCode": "US", "languageCode": "en_US" }
+}
+```
+
+The answer lists every holding: ticker, ISIN, CUSIP, name, quantity, sector, weight, market value and the date.
+
+**Shares outstanding** comes from a second request to the same address with `?op=FundFact`:
+
+```json
+{
+  "query": "query FundFact($productId: String!, $countryCode: String!, $shareClassCode: String!, $languageCode: String!) { FundFact(fundid: $productId, shareclasscode: $shareClassCode, countrycode: $countryCode, languagecode: $languageCode) { elemnamestd elemvalue asofdate } }",
+  "variables": { "productId": "30780", "countryCode": "US", "languageCode": "en_US", "shareClassCode": "SINGLCLASS" }
+}
+```
+
+Look for the row where `elemnamestd` is `SHARES_OUTSTANDING`.
+
+| Ticker | Product ID | Holdings (Dec 15) | Shares outstanding |
+|---|---|---|---|
+| IQM | 29098 | full list shown, dated 12/15/2026 | 750,000 |
+| HELX | 29097 | request confirmed | not recorded |
+| XDAT | 30780 | 52 rows, dated 12/15/2026 | 150,000 |
+| FFOG | 36370 | 43 rows, dated 12/15/2026 | 8,598,775 |
+
+Fund pages: `https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/{product ID}/SINGLCLASS/{fund name}/{ticker}`
+
+**Watch:** Franklin's site sits behind a security service. If it blocks requests from GitHub's servers, we will see it on the first live run.
 
 ## Notes for the rest
 
