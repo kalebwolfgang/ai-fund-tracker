@@ -56,7 +56,7 @@ def load_funds():
     funds = {}
     with open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            funds[r["ticker"]] = {"company": r["company"], "bucket": r["bucket"]}
+            funds[r["ticker"]] = {"company": r["company"], "bucket": r["bucket"], "name": (r.get("name") or "").strip()}
     return funds
 
 
@@ -72,6 +72,7 @@ def load_stats():
                     "nav": num(r["nav"]),
                     "method": r["shares_method"],
                     "margin": r["shares_margin"],
+                    "size_source": "reported" if r["net_assets_usd"] else "",
                 }
     return stats
 
@@ -146,11 +147,37 @@ def compare(prev, cur):
     return out
 
 
-def write(name, obj):
+def dumps(obj):
+    """Lists are written one record per line, so a day's changes stay small in
+    the project's history."""
+    one = lambda o: json.dumps(o, separators=(",", ":"), default=str, ensure_ascii=False)
+    if isinstance(obj, list):
+        return "[\n" + ",\n".join(one(o) for o in obj) + "\n]\n"
+    return one(obj) + "\n"
+
+
+def write(name, obj, ignore=()):
+    """Write a file only if its content really changed (keys in `ignore`,
+    like the build time, don't count). Unchanged files are left alone, so a
+    run with no new data saves nothing."""
     path = os.path.join(DOCS, name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    text = dumps(obj)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+        if old == text:
+            return False
+        if ignore:
+            try:
+                o = json.loads(old)
+                if {k: v for k, v in o.items() if k not in ignore} == {k: v for k, v in obj.items() if k not in ignore}:
+                    return False
+            except ValueError:
+                pass
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(obj, f, separators=(",", ":"), default=str)
+        f.write(text)
+    return True
 
 
 def build():
@@ -177,8 +204,21 @@ def build():
         history = []
         prev = None
         for d in dates:
-            na = (stats.get(fund, {}).get(d) or {}).get("net_assets_usd")
+            st_d = stats[fund].get(d)
+            if st_d and not st_d["net_assets_usd"] and st_d["shares_outstanding"] and st_d["nav"]:
+                # Fund size not in the company's file: shares out x price per share (NAV).
+                st_d["net_assets_usd"] = round(st_d["shares_outstanding"] * st_d["nav"], 2)
+                st_d["size_source"] = "shares x NAV"
+            na = (st_d or {}).get("net_assets_usd")
             lines, stocks = load_day(os.path.join(common.DATA, "holdings", fund, d + ".csv"), na)
+            if not na:
+                total = sum(x["value"] for x in lines if x["value"] is not None)
+                if total > 0:
+                    # Last resort: add up the holdings (stocks, cash and everything else).
+                    st_d = stats[fund].setdefault(d, {"shares_outstanding": None, "net_assets_usd": None, "nav": None,
+                                                      "method": "", "margin": ""})
+                    st_d["net_assets_usd"] = round(total, 2)
+                    st_d["size_source"] = "holdings total"
             if prev is not None:
                 c = compare(prev[1], stocks)
                 c.update({"fund": fund, "date": d, "previous_date": prev[0]})
@@ -197,7 +237,7 @@ def build():
         st = stats.get(fund, {})
         stat_rows = [dict(v, date=k) for k, v in sorted(st.items())]
         fund_pages[fund] = {
-            "fund": fund, "company": info["company"], "bucket": info["bucket"], "dates": dates,
+            "fund": fund, "name": info["name"], "company": info["company"], "bucket": info["bucket"], "dates": dates,
             "latest_date": dates[-1] if dates else None,
             "holdings": latest[fund][1] if fund in latest else [],
             "stats": stat_rows,
@@ -271,9 +311,10 @@ def build():
         so, so_b = last.get("shares_outstanding"), before.get("shares_outstanding")
         held = latest.get(fund, (None, [], {}))[2]
         fund_list.append({
-            "fund": fund, "company": page["company"], "bucket": page["bucket"], "latest_date": page["latest_date"],
+            "fund": fund, "name": page["name"], "company": page["company"], "bucket": page["bucket"], "latest_date": page["latest_date"],
             "days": len(page["dates"]), "stocks": len(held),
             "net_assets_usd": last.get("net_assets_usd"),
+            "size_source": last.get("size_source"),
             "shares_change_pct": round((so / so_b - 1) * 100, 2) if so and so_b else None,
             "shares_method": last.get("method"),
         })
@@ -291,7 +332,7 @@ def build():
         "stocks_held": len(stock_list),
     }
 
-    write("summary.json", summary)
+    write("summary.json", summary, ignore=("built_at",))
     write("alerts.json", alerts)
     changes.sort(key=lambda c: (c["date"], c["fund"]), reverse=True)
     write("changes.json", changes)

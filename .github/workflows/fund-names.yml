@@ -1,0 +1,32 @@
+name: Fund names
+
+# Manual only: fills in the fund names in funds.csv from the public Nasdaq
+# symbol directory. Run again when funds are added.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m collector.fund_names
+      - run: python -m collector.site_data
+      - name: Save result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add funds.csv docs/data
+          git commit -m "Fund names from the Nasdaq symbol directory" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

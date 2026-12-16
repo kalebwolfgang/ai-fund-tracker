@@ -180,6 +180,35 @@ def apply_link(row, links):
     return False
 
 
+def _first_word(name):
+    words = re.findall(r"[A-Z0-9]+", (name or "").upper())
+    return words[0] if words else ""
+
+
+def better_by_ticker(row, cache):
+    """Some funds' own FIGI codes are wrong or out of date (seen in WisdomTree
+    files, Dec 2026: TSMC's points to a mortgage bond, nCino's and Vylor's to
+    old listings). If the line's ID came from its FIGI, but the FIGI answer's
+    ticker is not the line's ticker, and a ticker lookup finds a security
+    with the line's ticker and the same first word of the name, use that
+    one instead. Cache only: no new lookups. Returns the better ID or ''."""
+    if row.get("line_type") != "stock" or not row.get("figi") or not row.get("ticker"):
+        return ""
+    fig = cache.get(lookup_key("ID_BB_GLOBAL", row["figi"], None)) or {}
+    if not fig.get("security_id") or row.get("security_id") != fig["security_id"]:
+        return ""
+    parts = row["ticker"].strip().upper().split()
+    if not parts or (fig.get("ticker") or "").upper().split()[:1] == parts[:1]:
+        return ""
+    exch = parts[1] if len(parts) == 2 and 1 <= len(parts[1]) <= 3 else "US"
+    tick = cache.get(lookup_key("TICKER", parts[0], exch)) or {}
+    if (tick.get("security_id") and tick["security_id"] != fig["security_id"]
+            and (tick.get("ticker") or "").upper().split()[:1] == parts[:1]
+            and _first_word(tick.get("name")) == _first_word(row.get("name"))):
+        return tick["security_id"]
+    return ""
+
+
 def retry(row):
     """Lines that got an UNMATCHED label are tried again whenever a new kind of
     lookup is added; their answers are cached, so this costs nothing after once."""
@@ -202,7 +231,13 @@ def match_all():
         with open(path, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         linked = sum(apply_link(r, links) for r in rows)
-        if linked:
+        fixed = 0
+        for r in rows:
+            better = better_by_ticker(r, cache)
+            if better:
+                r["security_id"] = better
+                fixed += 1
+        if linked or fixed:
             linked_total += linked
             _write(path, rows)
         if all(r.get("security_id") and not retry(r) for r in rows):
@@ -264,6 +299,9 @@ def match_all():
                         break
             if found:
                 r["security_id"] = found
+                better = better_by_ticker(r, cache)
+                if better:
+                    r["security_id"] = better
                 filled += 1
             elif still_waiting:
                 waiting += 1
