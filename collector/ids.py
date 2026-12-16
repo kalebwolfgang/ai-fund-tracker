@@ -139,6 +139,7 @@ def _ask_openfigi(jobs):
 
 
 LINKS_FILE = os.path.join(common.ROOT, "company_links.csv")
+LINK_CACHE = {}   # set to the lookup cache while match_all runs
 
 
 def load_links():
@@ -147,7 +148,14 @@ def load_links():
     if os.path.exists(LINKS_FILE):
         with open(LINKS_FILE, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                links.append((re.compile(r["name_pattern"], re.I), r["security_id"], r.get("restricted", "")))
+                # A link gives either the security_id itself, or a lookup to run
+                # (e.g. TICKER:BESI:NA = ticker BESI on exchange NA).
+                lookup = None
+                if r.get("lookup"):
+                    parts = r["lookup"].split(":")
+                    lookup = (parts[0], parts[1], parts[2] if len(parts) > 2 else None)
+                links.append((re.compile(r["name_pattern"], re.I), r.get("security_id", ""),
+                              r.get("restricted", ""), lookup))
     return links
 
 
@@ -157,8 +165,12 @@ def apply_link(row, links):
     # ID; a brand-new line (blank ID) gets the normal lookup first.
     if not row.get("security_id", "").startswith(("PRIVATE:", "UNMATCHED:")):
         return False
-    for pattern, target, restricted in links:
+    for pattern, target, restricted, lookup in links:
         if pattern.search(row.get("name", "")):
+            if not target and lookup:
+                target = (LINK_CACHE.get(lookup_key(*lookup)) or {}).get("security_id", "")
+            if not target:
+                return False
             row["security_id"] = target
             # A line that needed linking is not the regular listed share: it is a
             # pre-IPO, private placement or restricted lot.
@@ -178,6 +190,8 @@ def match_all():
     """Fill in security_id on every saved holdings line that does not have one yet."""
     cache = _load_cache()
     links = load_links()
+    LINK_CACHE.clear()
+    LINK_CACHE.update(cache)
     files = sorted(glob.glob(os.path.join(common.DATA, "holdings", "*", "*.csv")))
 
     # 1. Gather lines still missing an ID, and the lookups they need.
@@ -202,6 +216,10 @@ def match_all():
                 if key not in cache:
                     pending[key] = job
 
+    for _, target, _, lookup in links:
+        if not target and lookup and lookup_key(*lookup) not in cache:
+            pending[lookup_key(*lookup)] = lookup
+
     # 2. Ask OpenFIGI about anything new, in small batches.
     jobs = list(pending.values())[:MAX_LOOKUPS_PER_RUN]
     asked = 0
@@ -223,6 +241,7 @@ def match_all():
         asked += len(batch)
         time.sleep(PAUSE)
     _save_cache(cache)
+    LINK_CACHE.update(cache)
 
     # 3. Fill in IDs. A line keeps a blank ID only if a lookup it needs has not
     #    been asked yet (it will be finished on the next run).

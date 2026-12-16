@@ -1,3 +1,8 @@
-name_pattern,security_id,ticker,restricted,note
-ANTHROP,BBG0118LR3P8,ANT,yes,"Anthropic listed on Nasdaq Nov 19, 2026. Pre-IPO and restricted lots link to the public Class A shares."
-SPACEX|SPACE EXPLORATION|SPACE EXPL,BBG001SQPN65,SPCX,yes,"SpaceX listed on Nasdaq Jun 12, 2026. Restricted (Rule 144) lots and SPV holdings link to the public Class A shares."
+name_pattern,security_id,lookup,ticker,restricted,note
+ANTHROP,BBG0118LR3P8,,ANT,yes,"Anthropic listed on Nasdaq Nov 19, 2026. Pre-IPO, private placement and restricted lots link to the public Class A shares."
+SPACEX|SPACE EXPLORATION|SPACE EXPL,BBG001SQPN65,,SPCX,yes,"SpaceX listed on Nasdaq Jun 12, 2026. Restricted (Rule 144) lots and SPV holdings link to the public Class A shares."
+^BE SEMICONDUCTOR,,TICKER:BESI:NA,BESI,no,"BE Semiconductor (Amsterdam). T. Rowe lists it with an internal code only."
+^BASF SE,,TICKER:BAS:GR,BAS,no,"BASF (Germany). T. Rowe lists it with an internal code only."
+^ZHONGJI INNOLIGHT.*\bH\b,,TICKER:3308:HK,3308 HK,no,"Zhongji Innolight Hong Kong H shares (listed Jul 30, 2026). T. Rowe lists it with an internal code only."
+^TMX GROUP,,TICKER:X:CN,X CN,no,"TMX Group (Toronto). T. Rowe lists it with an internal code only."
+^TAMARACK VALLEY,,TICKER:TVE:CN,TVE CN,no,"Tamarack Valley Energy (Toronto). T. Rowe lists it with an internal code only."
