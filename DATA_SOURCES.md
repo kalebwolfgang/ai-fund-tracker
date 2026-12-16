@@ -13,7 +13,7 @@ Each company is tested one at a time before it goes into the collector.
 | 5 | Amplify | 9 | Complete: one daily file covers all 9 |
 | 6 | Alger | 5 | Complete: one CSV per fund plus a data page for shares outstanding |
 | 7 | Franklin Templeton | 4 | Complete: data request per fund (holdings and shares outstanding) |
-| 8 | Janus Henderson | 2 | Not tested |
+| 8 | Janus Henderson | 2 | Complete: full holdings page plus fund page |
 | 9 | TCW | 3 | Not tested |
 | 10 | T. Rowe Price | 4 | Not tested |
 | 11 | Baron | 2 | Not tested |
@@ -282,6 +282,31 @@ Look for the row where `elemnamestd` is `SHARES_OUTSTANDING`.
 Fund pages: `https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/{product ID}/SINGLCLASS/{fund name}/{ticker}`
 
 **Watch:** Franklin's site sits behind a security service. If it blocks requests from GitHub's servers, we will see it on the first live run.
+
+## 8. Janus Henderson (tested Dec 16, 2026)
+
+**Each fund has a "full holdings" page with the complete list in a plain HTML table.** A simple page download can read it.
+
+```
+https://www.janushenderson.com/en-us/investor/product/{fund slug}/full-holdings/
+```
+
+- The table heading carries the date, for example "Full Portfolio Holdings (As of December 14, 2026)". It is the previous trading day.
+- Columns: Ticker, Cusip, Underlying Security, Strike Price, Quantity, Notional Value, Market Value, Weight %, Current Market Value.
+- The "Download" link on the site only reopens this same page, so the table is the source.
+
+**Shares outstanding and total net assets** are in the plain text of the main fund page:
+
+```
+https://www.janushenderson.com/en-us/investor/product/{fund slug}/
+```
+
+| Ticker | Fund slug | Holdings rows | Shares outstanding | Net assets |
+|---|---|---|---|---|
+| JHAI | global-artificial-intelligence-etf-jhai | 47 | 0.90M | $23.87M |
+| JXX | transformational-growth-etf-jxx | 24 | 0.75M | $19.12M |
+
+**Note:** shares outstanding is rounded to the nearest 10,000 (for example 0.90M), so very small share changes will not show. Normal fund inflows and outflows move in bigger blocks than that, so the signal still works.
 
 ## Notes for the rest
 
