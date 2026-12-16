@@ -1,28 +1,27 @@
 {
-  "run": "2026-12-16 16:53 UTC",
+  "run": "2026-12-16 16:58 UTC",
   "companies": {
-    "kraneshares": {
+    "amplify": {
       "ok": true,
-      "source": "https://kraneshares.com/csv/MM_DD_YYYY_{ticker}_holdings.csv",
+      "source": "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv",
       "funds": {
-        "AGIX": "already had 73 lines for 2026-12-15 {'stock': 68, 'cash': 5}; shares out 9,700,002 as of 2026-12-15",
-        "KOID": "already had 59 lines for 2026-12-15 {'stock': 50, 'cash': 9}; shares out 9,525,002 as of 2026-12-15",
-        "LUMA": "already had 30 lines for 2026-12-15 {'stock': 27, 'cash': 3}; shares out 550,002 as of 2026-12-15",
-        "KSTR": "already had 93 lines for 2026-12-15 {'stock': 91, 'cash': 2}; shares out 14,050,000 as of 2026-12-15",
-        "KWEB": "already had 44 lines for 2026-12-15 {'stock': 43, 'cash': 1}; shares out 197,650,000 as of 2026-12-15",
-        "KTEC": "already had 51 lines for 2026-12-15 {'stock': 49, 'cash': 2}; shares out 4,250,002 as of 2026-12-15",
-        "KARS": "saved 86 lines for 2026-12-15 {'stock': 79, 'cash': 7}; shares out 2,450,002 as of 2026-12-15",
-        "KAIT": "already had 55 lines for 2026-12-15 {'cash': 5, 'stock': 50}; shares out 300,002 as of 2026-12-15",
-        "TORK": "already had 21 lines for 2026-12-15 {'stock': 19, 'cash': 2}; shares out 50,002 as of 2026-12-15",
-        "KEMQ": "already had 67 lines for 2026-12-15 {'stock': 53, 'cash': 14}; shares out 850,002 as of 2026-12-15"
+        "AHBM": "saved 22 lines for 2026-12-15 (label 12/16/2026) {'stock': 9, 'swap': 10, 'money_market': 1, 'cash': 2}",
+        "AIEQ": "saved 164 lines for 2026-12-15 (label 12/16/2026) {'stock': 162, 'money_market': 1, 'cash': 1}",
+        "AIVC": "saved 51 lines for 2026-12-15 (label 12/16/2026) {'stock': 45, 'money_market': 1, 'cash': 5}",
+        "CPU": "saved 23 lines for 2026-12-15 (label 12/16/2026) {'swap': 11, 'stock': 10, 'money_market': 1, 'cash': 1}",
+        "HACK": "saved 25 lines for 2026-12-15 (label 12/16/2026) {'stock': 23, 'money_market': 1, 'cash': 1}",
+        "ITEQ": "saved 61 lines for 2026-12-15 (label 12/16/2026) {'money_market': 1, 'stock': 59, 'cash': 1}",
+        "ROBX": "saved 27 lines for 2026-12-15 (label 12/16/2026) {'stock': 10, 'swap': 14, 'money_market': 1, 'cash': 2}",
+        "XQBT": "saved 20 lines for 2026-12-15 (label 12/16/2026) {'stock': 10, 'swap': 8, 'money_market': 1, 'cash': 1}",
+        "XWNG": "saved 24 lines for 2026-12-15 (label 12/16/2026) {'stock': 10, 'swap': 12, 'money_market': 1, 'cash': 1}"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 9
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 0,
-      "matched": 79,
-      "made_up_ids": 7,
+      "looked_up": 491,
+      "matched": 347,
+      "made_up_ids": 70,
       "still_waiting": 0
     }
   }
