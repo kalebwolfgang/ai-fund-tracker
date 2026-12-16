@@ -32,7 +32,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 12 | Goldman Sachs | 5 | Data service request per fund | Live | Same day (LOUP: next day) | Estimated: fund assets ÷ NAV, +/- 200 to 2,000 shares (LOUP: exact) |
 | 13 | JPMorgan | 4 | One data request per fund (holdings with IDs plus fund data) | Live | Same day | Exact |
 | 14 | Neuberger Berman | 2 | Excel holdings file plus fund page | Blocked: Vercel bot check | To check | Exact |
-| 15 | Matthews | 4 | Holdings table on each fund page | Not built | To check | Estimated: fund assets ÷ NAV |
+| 15 | Matthews | 4 | Holdings table on each fund page | Live | Next day | Estimated: fund assets ÷ NAV, +/- 300 to 600 shares |
 | 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Not built | To check | Exact |
 | 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Not built | To check | Exact |
 | 18 | First Trust | 15 | Holdings page plus summary page | Not built | To check | Exact |
@@ -585,6 +585,17 @@ Holdings are the previous trading day's (as of 12/14/2026 when checked Dec 16).
 | NBET | energy-transition-infrastructure-etf | 3634 | 30 | 1,375,001 | $53.93M |
 
 ## 15. Matthews (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): next day.** The holdings labeled 12/16/2026 carry Dec 15 closing prices (TSMC, SK hynix, Samsung and MediaTek match Roundhill's and Amplify's Dec 15 files to the cent). The collector files them under the trading day before. On Dec 16 the Fund Assets and NAV on the page were both dated 12/15, so they pair up.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/matthews.py`).
+
+- The table is `id="tblDailyTopHoldings"`. Its heading says "Top 10 Holdings" but it lists every holding. The last "TOTAL" row is only the top 10 and is skipped.
+- "CASH AND OTHERS" and the "CURR" lines (named by currency code, for example "INR") are saved as cash. Weights have one decimal.
+- Shares outstanding: Fund Assets ÷ NAV, only when both have the same date. Margin from the rounding: about +/- 300 to 600 shares.
+- **Watch:** on Dec 16 the holdings for MINV and MKOR added up to about 20% less than the Dec 15 Fund Assets (MEMS 6% less), while the weights still added to 100%. Most likely shares were redeemed on Dec 15 and the next-day basket already shows it. If so, the next days' Fund Assets will drop to match. The reader notes any gap over 5% in each run's status.
+
+First run (Dec 15): MINV 42 lines, MCHS 47, MKOR 52, MEMS 87. Every stock got a real ID (by SEDOL; Intercorp, which has no SEDOL on the page, by its US ticker).
 
 **The full holdings list is a plain HTML table on each fund page.** A simple page download gets it:
 
