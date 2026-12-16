@@ -11,7 +11,7 @@ Each company is tested one at a time before it goes into the collector.
 | 3 | Global X | 18 | Complete: full holdings are inside each fund page |
 | 4 | KraneShares | 10 | Complete: one CSV per fund, predictable link |
 | 5 | Amplify | 9 | Complete: one daily file covers all 9 |
-| 6 | Alger | 5 | Not tested |
+| 6 | Alger | 5 | Holdings complete; shares outstanding still to solve |
 | 7 | Franklin Templeton | 4 | Not tested |
 | 8 | Janus Henderson | 2 | Not tested |
 | 9 | TCW | 3 | Not tested |
@@ -191,6 +191,40 @@ All 9 of our funds were in the Dec 15 file (number of rows each):
 | ROBX | 27 |
 | XQBT | 20 |
 | XWNG | 24 |
+
+## 6. Alger (tested Dec 15, 2026)
+
+**Each fund has its own daily CSV, and the file name never changes.** Alger overwrites it daily, so the script must save a dated copy every day.
+
+```
+https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_{fund name with underscores}.csv
+```
+
+The file looks like this:
+
+```
+Product Short Name,Effective Date,Ticker,CUSIP,Security Description,Quantity,Market Value,Percentage Weight
+ALAI,12/14/2026,,,Cash,-15938084.0700,"-15,938,084.00",-3.06 %
+```
+
+- `Effective Date` was the previous trading day (12/14/2026) when checked on the evening of Dec 15.
+- The `&` in the ALAI file name is written as `%26`.
+
+All 5 checked on Dec 15, 2026:
+
+| Ticker | Fund | Holdings CSV | Product code | Lines in file |
+|---|---|---|---|---|
+| ALAI | Alger AI Enablers & Adopters ETF | `https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_Alger_AI_Enablers_%26_Adopters_ETF.csv` | 2494 | 75 |
+| CNEQ | Alger Concentrated Equity ETF | `https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_Alger_Concentrated_Equity_ETF.csv` | 2495 | 37 |
+| ATFV | Alger 35 ETF | `https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_Alger_35_ETF.csv` | 2489 | 41 |
+| FRTY | Alger Mid Cap 40 ETF | `https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_Alger_Mid_Cap_40_ETF.csv` | 2490 | 43 |
+| INVN | Alger Russell Innovation ETF | `https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_Alger_Russell_Innovation_ETF.csv` | 2496 | 53 |
+
+Fund pages: `https://www.alger.com/pages/Products.aspx?productCode={code}`
+
+**Still to solve: shares outstanding.** It shows on each fund page (ALAI: 13,962,500 shares, net assets $519,981,194 on Dec 15). But it is filled in after the page loads, so a simple page download does not see it. Options:
+- find the file the page loads it from, or
+- use the SEC's quarterly data and the holdings total for fund size between quarters.
 
 ## Notes for the rest
 
