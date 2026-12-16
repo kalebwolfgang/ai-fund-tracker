@@ -1,0 +1,531 @@
+{
+ "label": "12/15/2026",
+ "holdings": [
+  {
+   "Security Name": "Energy Transfer LP",
+   "Identifier": "ET",
+   "CUSIP": "29273V100",
+   "Shares / Quantity": "105,135",
+   "Market Value": "$1,914,508.35",
+   "Weighting": "6.03%"
+  },
+  {
+   "Security Name": "Enterprise Products Partners L.P.",
+   "Identifier": "EPD",
+   "CUSIP": "293792107",
+   "Shares / Quantity": "53,633",
+   "Market Value": "$1,896,999.21",
+   "Weighting": "5.98%"
+  },
+  {
+   "Security Name": "MPLX LP",
+   "Identifier": "MPLX",
+   "CUSIP": "55336V100",
+   "Shares / Quantity": "20,472",
+   "Market Value": "$1,139,676.24",
+   "Weighting": "3.59%"
+  },
+  {
+   "Security Name": "Duke Energy Corporation",
+   "Identifier": "DUK",
+   "CUSIP": "26441C204",
+   "Shares / Quantity": "9,004",
+   "Market Value": "$1,129,011.56",
+   "Weighting": "3.56%"
+  },
+  {
+   "Security Name": "WEC Energy Group, Inc.",
+   "Identifier": "WEC",
+   "CUSIP": "92939U106",
+   "Shares / Quantity": "9,239",
+   "Market Value": "$1,050,566.69",
+   "Weighting": "3.31%"
+  },
+  {
+   "Security Name": "Cheniere Energy Partners, L.P.",
+   "Identifier": "CQP",
+   "CUSIP": "16411Q101",
+   "Shares / Quantity": "16,857",
+   "Market Value": "$982,594.53",
+   "Weighting": "3.10%"
+  },
+  {
+   "Security Name": "Kinder Morgan, Inc.",
+   "Identifier": "KMI",
+   "CUSIP": "49456B101",
+   "Shares / Quantity": "31,623",
+   "Market Value": "$975,253.32",
+   "Weighting": "3.07%"
+  },
+  {
+   "Security Name": "CMS Energy Corporation",
+   "Identifier": "CMS",
+   "CUSIP": "125896100",
+   "Shares / Quantity": "13,672",
+   "Market Value": "$936,395.28",
+   "Weighting": "2.95%"
+  },
+  {
+   "Security Name": "PPL Corporation",
+   "Identifier": "PPL",
+   "CUSIP": "69351T106",
+   "Shares / Quantity": "28,261",
+   "Market Value": "$913,112.91",
+   "Weighting": "2.88%"
+  },
+  {
+   "Security Name": "IDACORP, Inc.",
+   "Identifier": "IDA",
+   "CUSIP": "451107106",
+   "Shares / Quantity": "6,692",
+   "Market Value": "$890,236.76",
+   "Weighting": "2.81%"
+  },
+  {
+   "Security Name": "Xcel Energy Inc.",
+   "Identifier": "XEL",
+   "CUSIP": "98389B100",
+   "Shares / Quantity": "11,307",
+   "Market Value": "$872,052.39",
+   "Weighting": "2.75%"
+  },
+  {
+   "Security Name": "DTE Energy Company",
+   "Identifier": "DTE",
+   "CUSIP": "233331107",
+   "Shares / Quantity": "6,368",
+   "Market Value": "$844,333.12",
+   "Weighting": "2.66%"
+  },
+  {
+   "Security Name": "National Fuel Gas Company",
+   "Identifier": "NFG",
+   "CUSIP": "636180101",
+   "Shares / Quantity": "11,884",
+   "Market Value": "$811,320.68",
+   "Weighting": "2.56%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Shares / Quantity": "805,070",
+   "Market Value": "$805,070.13",
+   "Weighting": "2.54%"
+  },
+  {
+   "Security Name": "Entergy Corporation",
+   "Identifier": "ETR",
+   "CUSIP": "29364G103",
+   "Shares / Quantity": "7,874",
+   "Market Value": "$787,557.48",
+   "Weighting": "2.48%"
+  },
+  {
+   "Security Name": "The Southern Company",
+   "Identifier": "SO",
+   "CUSIP": "842587107",
+   "Shares / Quantity": "8,263",
+   "Market Value": "$756,064.50",
+   "Weighting": "2.38%"
+  },
+  {
+   "Security Name": "Public Service Enterprise Group Incorporated",
+   "Identifier": "PEG",
+   "CUSIP": "744573106",
+   "Shares / Quantity": "10,388",
+   "Market Value": "$742,845.88",
+   "Weighting": "2.34%"
+  },
+  {
+   "Security Name": "Evergy, Inc.",
+   "Identifier": "EVRG",
+   "CUSIP": "30034W106",
+   "Shares / Quantity": "9,134",
+   "Market Value": "$735,652.36",
+   "Weighting": "2.32%"
+  },
+  {
+   "Security Name": "American Electric Power Company, Inc.",
+   "Identifier": "AEP",
+   "CUSIP": "025537101",
+   "Shares / Quantity": "5,837",
+   "Market Value": "$706,393.74",
+   "Weighting": "2.23%"
+  },
+  {
+   "Security Name": "Alliant Energy Corporation",
+   "Identifier": "LNT",
+   "CUSIP": "018802108",
+   "Shares / Quantity": "9,720",
+   "Market Value": "$672,040.80",
+   "Weighting": "2.12%"
+  },
+  {
+   "Security Name": "ONE Gas, Inc.",
+   "Identifier": "OGS",
+   "CUSIP": "68235P108",
+   "Shares / Quantity": "7,931",
+   "Market Value": "$655,259.22",
+   "Weighting": "2.07%"
+  },
+  {
+   "Security Name": "Clearway Energy, Inc. (Class C)",
+   "Identifier": "CWEN",
+   "CUSIP": "18539C204",
+   "Shares / Quantity": "20,625",
+   "Market Value": "$649,275.00",
+   "Weighting": "2.05%"
+  },
+  {
+   "Security Name": "FirstEnergy Corp.",
+   "Identifier": "FE",
+   "CUSIP": "337932107",
+   "Shares / Quantity": "14,226",
+   "Market Value": "$625,090.44",
+   "Weighting": "1.97%"
+  },
+  {
+   "Security Name": "Dominion Energy, Inc.",
+   "Identifier": "D",
+   "CUSIP": "25746U109",
+   "Shares / Quantity": "9,769",
+   "Market Value": "$613,883.96",
+   "Weighting": "1.93%"
+  },
+  {
+   "Security Name": "Ameren Corporation",
+   "Identifier": "AEE",
+   "CUSIP": "023608102",
+   "Shares / Quantity": "5,534",
+   "Market Value": "$577,915.62",
+   "Weighting": "1.82%"
+  },
+  {
+   "Security Name": "NextEra Energy, Inc.",
+   "Identifier": "NEE",
+   "CUSIP": "65339F101",
+   "Shares / Quantity": "7,198",
+   "Market Value": "$570,081.60",
+   "Weighting": "1.80%"
+  },
+  {
+   "Security Name": "Atmos Energy Corporation",
+   "Identifier": "ATO",
+   "CUSIP": "049560105",
+   "Shares / Quantity": "3,494",
+   "Market Value": "$568,648.50",
+   "Weighting": "1.79%"
+  },
+  {
+   "Security Name": "Sempra",
+   "Identifier": "SRE",
+   "CUSIP": "816851109",
+   "Shares / Quantity": "6,897",
+   "Market Value": "$533,276.04",
+   "Weighting": "1.68%"
+  },
+  {
+   "Security Name": "Cheniere Energy, Inc.",
+   "Identifier": "LNG",
+   "CUSIP": "16411R208",
+   "Shares / Quantity": "1,689",
+   "Market Value": "$513,726.24",
+   "Weighting": "1.62%"
+  },
+  {
+   "Security Name": "New Jersey Resources Corporation",
+   "Identifier": "NJR",
+   "CUSIP": "646025106",
+   "Shares / Quantity": "9,860",
+   "Market Value": "$508,677.40",
+   "Weighting": "1.60%"
+  },
+  {
+   "Security Name": "OGE Energy Corp.",
+   "Identifier": "OGE",
+   "CUSIP": "670837103",
+   "Shares / Quantity": "8,688",
+   "Market Value": "$428,492.16",
+   "Weighting": "1.35%"
+  },
+  {
+   "Security Name": "CenterPoint Energy, Inc.",
+   "Identifier": "CNP",
+   "CUSIP": "15189T107",
+   "Shares / Quantity": "10,532",
+   "Market Value": "$412,011.84",
+   "Weighting": "1.30%"
+  },
+  {
+   "Security Name": "Generac Holdings Inc.",
+   "Identifier": "GNRC",
+   "CUSIP": "368736104",
+   "Shares / Quantity": "1,744",
+   "Market Value": "$357,642.08",
+   "Weighting": "1.13%"
+  },
+  {
+   "Security Name": "Targa Resources Corp.",
+   "Identifier": "TRGP",
+   "CUSIP": "87612G101",
+   "Shares / Quantity": "1,184",
+   "Market Value": "$344,176.96",
+   "Weighting": "1.08%"
+  },
+  {
+   "Security Name": "ONEOK, Inc.",
+   "Identifier": "OKE",
+   "CUSIP": "30609A109",
+   "Shares / Quantity": "3,847",
+   "Market Value": "$331,919.16",
+   "Weighting": "1.05%"
+  },
+  {
+   "Security Name": "Hubbell Incorporated",
+   "Identifier": "HUBB",
+   "CUSIP": "443510607",
+   "Shares / Quantity": "770",
+   "Market Value": "$317,178.40",
+   "Weighting": "1.00%"
+  },
+  {
+   "Security Name": "The Williams Companies, Inc.",
+   "Identifier": "WMB",
+   "CUSIP": "969457100",
+   "Shares / Quantity": "4,538",
+   "Market Value": "$309,264.70",
+   "Weighting": "0.97%"
+  },
+  {
+   "Security Name": "Jacobs Solutions Inc.",
+   "Identifier": "J",
+   "CUSIP": "46982L108",
+   "Shares / Quantity": "1,996",
+   "Market Value": "$284,589.68",
+   "Weighting": "0.90%"
+  },
+  {
+   "Security Name": "Southwest Gas Holdings, Inc.",
+   "Identifier": "SWX",
+   "CUSIP": "844895102",
+   "Shares / Quantity": "2,895",
+   "Market Value": "$234,060.75",
+   "Weighting": "0.74%"
+  },
+  {
+   "Security Name": "DT Midstream, Inc.",
+   "Identifier": "DTM",
+   "CUSIP": "23345M107",
+   "Shares / Quantity": "1,730",
+   "Market Value": "$200,212.90",
+   "Weighting": "0.63%"
+  },
+  {
+   "Security Name": "AltaGas Ltd.",
+   "Identifier": "ALA.CN",
+   "CUSIP": "021361100",
+   "Shares / Quantity": "4,868",
+   "Market Value": "$196,009.60",
+   "Weighting": "0.62%"
+  },
+  {
+   "Security Name": "PG&E Corporation",
+   "Identifier": "PCG",
+   "CUSIP": "69331C108",
+   "Shares / Quantity": "12,988",
+   "Market Value": "$191,832.76",
+   "Weighting": "0.60%"
+  },
+  {
+   "Security Name": "Brookfield Renewable Partners LP",
+   "Identifier": "BEP-U.CN",
+   "CUSIP": "G16258108",
+   "Shares / Quantity": "5,338",
+   "Market Value": "$186,170.14",
+   "Weighting": "0.59%"
+  },
+  {
+   "Security Name": "First Solar, Inc.",
+   "Identifier": "FSLR",
+   "CUSIP": "336433107",
+   "Shares / Quantity": "1,351",
+   "Market Value": "$186,694.69",
+   "Weighting": "0.59%"
+  },
+  {
+   "Security Name": "HA Sustainable Infrastructure Capital, Inc.",
+   "Identifier": "HASI",
+   "CUSIP": "41068X100",
+   "Shares / Quantity": "5,224",
+   "Market Value": "$184,511.68",
+   "Weighting": "0.58%"
+  },
+  {
+   "Security Name": "Devon Energy Corporation",
+   "Identifier": "DVN",
+   "CUSIP": "25179M103",
+   "Shares / Quantity": "4,595",
+   "Market Value": "$181,502.50",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "ATCO Ltd.",
+   "Identifier": "ACO/X.CN",
+   "CUSIP": "046789400",
+   "Shares / Quantity": "2,680",
+   "Market Value": "$169,355.11",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "Comfort Systems USA, Inc.",
+   "Identifier": "FIX",
+   "CUSIP": "199908104",
+   "Shares / Quantity": "150",
+   "Market Value": "$165,624.00",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "EMCOR Group, Inc.",
+   "Identifier": "EME",
+   "CUSIP": "29084Q100",
+   "Shares / Quantity": "260",
+   "Market Value": "$165,921.60",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "EOG Resources, Inc.",
+   "Identifier": "EOG",
+   "CUSIP": "26875P101",
+   "Shares / Quantity": "1,226",
+   "Market Value": "$166,282.38",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "NiSource Inc.",
+   "Identifier": "NI",
+   "CUSIP": "65473P105",
+   "Shares / Quantity": "3,842",
+   "Market Value": "$160,710.86",
+   "Weighting": "0.51%"
+  },
+  {
+   "Security Name": "Vertiv Holdings Co (Class A)",
+   "Identifier": "VRT",
+   "CUSIP": "92537N108",
+   "Shares / Quantity": "930",
+   "Market Value": "$156,444.60",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "Chesapeake Utilities Corporation",
+   "Identifier": "CPK",
+   "CUSIP": "165303108",
+   "Shares / Quantity": "1,180",
+   "Market Value": "$151,063.60",
+   "Weighting": "0.48%"
+  },
+  {
+   "Security Name": "Quanta Services, Inc.",
+   "Identifier": "PWR",
+   "CUSIP": "74762E102",
+   "Shares / Quantity": "257",
+   "Market Value": "$149,396.67",
+   "Weighting": "0.47%"
+  },
+  {
+   "Security Name": "Cummins Inc.",
+   "Identifier": "CMI",
+   "CUSIP": "231021106",
+   "Shares / Quantity": "342",
+   "Market Value": "$144,881.46",
+   "Weighting": "0.46%"
+  },
+  {
+   "Security Name": "BWX Technologies, Inc.",
+   "Identifier": "BWXT",
+   "CUSIP": "05605H100",
+   "Shares / Quantity": "725",
+   "Market Value": "$91,545.75",
+   "Weighting": "0.29%"
+  },
+  {
+   "Security Name": "MasTec, Inc.",
+   "Identifier": "MTZ",
+   "CUSIP": "576323109",
+   "Shares / Quantity": "499",
+   "Market Value": "$82,614.44",
+   "Weighting": "0.26%"
+  },
+  {
+   "Security Name": "Gulfport Energy Corporation",
+   "Identifier": "GPOR",
+   "CUSIP": "402635502",
+   "Shares / Quantity": "515",
+   "Market Value": "$71,894.00",
+   "Weighting": "0.23%"
+  },
+  {
+   "Security Name": "Constellation Energy Corporation",
+   "Identifier": "CEG",
+   "CUSIP": "21037T109",
+   "Shares / Quantity": "291",
+   "Market Value": "$70,503.48",
+   "Weighting": "0.22%"
+  },
+  {
+   "Security Name": "UGI Corporation",
+   "Identifier": "UGI",
+   "CUSIP": "902681105",
+   "Shares / Quantity": "2,116",
+   "Market Value": "$65,744.12",
+   "Weighting": "0.21%"
+  },
+  {
+   "Security Name": "Vistra Corp.",
+   "Identifier": "VST",
+   "CUSIP": "92840M102",
+   "Shares / Quantity": "509",
+   "Market Value": "$65,874.78",
+   "Weighting": "0.21%"
+  },
+  {
+   "Security Name": "Archrock, Inc.",
+   "Identifier": "AROC",
+   "CUSIP": "03957W106",
+   "Shares / Quantity": "2,193",
+   "Market Value": "$56,864.49",
+   "Weighting": "0.18%"
+  },
+  {
+   "Security Name": "EDP Renewables SA",
+   "Identifier": "EDPR.PL",
+   "CUSIP": "E3847K101",
+   "Shares / Quantity": "3,758",
+   "Market Value": "$54,103.01",
+   "Weighting": "0.17%"
+  },
+  {
+   "Security Name": "Iberdrola, S.A. (ADR)",
+   "Identifier": "IBDRY",
+   "CUSIP": "450737101",
+   "Shares / Quantity": "158",
+   "Market Value": "$15,848.98",
+   "Weighting": "0.05%"
+  },
+  {
+   "Security Name": "Canadian Dollar",
+   "Identifier": "$CAD",
+   "CUSIP": "",
+   "Shares / Quantity": "1,184",
+   "Market Value": "$820.61",
+   "Weighting": "0.00%"
+  }
+ ],
+ "fund": {
+  "date": "12/15/2026",
+  "nav": 35.25,
+  "net_assets": 31721802.0,
+  "shares": 900002.0
+ }
+}
