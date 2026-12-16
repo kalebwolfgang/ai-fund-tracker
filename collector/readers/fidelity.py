@@ -2,7 +2,8 @@
 
 Three steps per fund (plain page downloads):
   1. https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={CUSIP}
-     forwards to the document page (ComplianceEnvelope.htm).
+     forwards to the document page (ComplianceEnvelope.htm) with a small
+     script (window.location.href = '...'), which the reader follows.
   2. That page lists each document with getDocumentMenu('Fidelity','ETF',
      'DALY','application/pdf','{CUSIP}','CUSIP','{collection id}',...,
      'December 16, 2026',...). DALY is the Daily Holdings Report. The
@@ -57,7 +58,13 @@ def fetch_pdf(cusip):
     s.headers.update(common.HEADERS)
     r = s.get(STEP1.format(cusip), timeout=60)
     if r.status_code != 200:
-        raise RuntimeError(f"document page HTTP {r.status_code}")
+        raise RuntimeError(f"redirect page HTTP {r.status_code}")
+    # The first page forwards with a script: window.location.href = '...'
+    m = re.search(r"window\.location\.href\s*=\s*'([^']+)'", r.text)
+    if m:
+        r = s.get(m.group(1), timeout=60)
+        if r.status_code != 200:
+            raise RuntimeError(f"document page HTTP {r.status_code}")
     try:
         collection, posted = find_daily(r.text, cusip)
     except RuntimeError:
