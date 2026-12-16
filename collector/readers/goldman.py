@@ -27,7 +27,8 @@ SHARES OUTSTANDING:
     numbers (fund assets to $10,000, NAV to 1 cent).
 
 Cash: the four Goldman funds list each currency balance as its own line, with
-the currency code as the ticker and no IDs ("TAIWANESE DOLLAR", ticker TWD).
+the currency code as the ticker and "CSH_" codes in the ID fields
+("TAIWANESE DOLLAR", ticker TWD, ISIN "CSH_TWD").
 LOUP lists "Cash & Other" and a money market deposit account.
 """
 
@@ -102,15 +103,15 @@ def to_row(fund, as_of, label, h):
     ticker = (h.get("ticker") or "").strip()
     line_type = None
     currency = ""
-    no_ids = not (h.get("isin") or h.get("cusip") or h.get("sedol"))
+    cash_code = str(h.get("isin") or h.get("sedol") or "").upper()
     if ticker.replace(" ", "").upper() in ("CASH&OTHER", "CASH") or name.upper().startswith("CASH"):
         line_type = "cash"
         currency = "USD"
-    elif no_ids and len(ticker) == 3 and ticker.isalpha() and ticker.isupper():
-        # Currency balance: the ticker is the currency code ("USD", "TWD"),
-        # with no IDs and zero shares (for example "TAIWANESE DOLLAR").
+    elif cash_code.startswith("CSH_"):
+        # Currency balance: Goldman puts "CSH_TWD" in the ID fields and the
+        # currency code in the ticker (for example "TAIWANESE DOLLAR").
         line_type = "cash"
-        currency = ticker
+        currency = cash_code[4:]
     if line_type or "MONEY MARKET" in name.upper():
         ticker = ""   # LOUP puts internal codes in the ticker for these
     return common.holding_row(
