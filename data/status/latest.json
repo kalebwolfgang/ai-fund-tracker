@@ -1,33 +1,42 @@
 {
-  "run": "2026-12-16 18:41 UTC",
+  "run": "2026-12-16 18:50 UTC",
   "companies": {
-    "firsttrust": {
-      "ok": true,
-      "source": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker={TICKER}",
+    "invesco": {
+      "ok": false,
+      "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/{CUSIP}/holdings/fund?idType=cusip&productType=ETF",
       "funds": {
-        "FAI": "saved 54 lines for 2026-12-15 {'stock': 50, 'cash': 4}, weights 100.01%; shares out 5,450,002 as of 2026-12-15",
-        "ROBT": "saved 118 lines for 2026-12-15 {'stock': 111, 'cash': 7}, weights 100.05%; shares out 12,850,002 as of 2026-12-15",
-        "FTXL": "saved 38 lines for 2026-12-15 {'stock': 37, 'cash': 1}, weights 100.00%; shares out 4,950,002 as of 2026-12-15",
-        "CIBR": "saved 47 lines for 2026-12-15 {'stock': 45, 'cash': 2}, weights 99.97%; shares out 182,900,002 as of 2026-12-15",
-        "SKYY": "saved 66 lines for 2026-12-15 {'stock': 65, 'cash': 1}, weights 99.96%; shares out 20,100,002 as of 2026-12-15",
-        "NXTG": "saved 108 lines for 2026-12-15 {'stock': 98, 'cash': 10}, weights 100.06%; shares out 3,500,002 as of 2026-12-15",
-        "GRID": "saved 130 lines for 2026-12-15 {'stock': 121, 'cash': 9}, weights 100.03%; shares out 64,650,002 as of 2026-12-15",
-        "RCTR": "saved 48 lines for 2026-12-15 {'stock': 44, 'cash': 4}, weights 100.01%; shares out 900,002 as of 2026-12-15",
-        "FSPC": "saved 52 lines for 2026-12-15 {'stock': 49, 'cash': 3}, weights 100.00%; shares out 150,002 as of 2026-12-15",
-        "MISL": "saved 45 lines for 2026-12-15 {'stock': 44, 'cash': 1}, weights 99.98%; shares out 11,050,002 as of 2026-12-15",
-        "AIRR": "saved 56 lines for 2026-12-15 {'stock': 55, 'cash': 1}, weights 100.01%; shares out 79,200,002 as of 2026-12-15",
-        "QTEC": "saved 48 lines for 2026-12-15 {'stock': 47, 'cash': 1}, weights 100.01%; shares out 14,000,002 as of 2026-12-15",
-        "ILDR": "saved 75 lines for 2026-12-15 {'stock': 74, 'cash': 1}, weights 100.01%; shares out 9,450,002 as of 2026-12-15",
-        "FPWR": "saved 65 lines for 2026-12-15 {'stock': 63, 'cash': 2}, weights 100.01%; shares out 900,002 as of 2026-12-15",
-        "XPND": "saved 51 lines for 2026-12-15 {'stock': 50, 'cash': 1}, weights 100.00%; shares out 1,000,002 as of 2026-12-15"
+        "PSI": "FAILED: RuntimeError: holdings HTTP 406",
+        "SOXQ": "FAILED: RuntimeError: holdings HTTP 406",
+        "IGPT": "FAILED: RuntimeError: holdings HTTP 406",
+        "KNCT": "FAILED: RuntimeError: holdings HTTP 406",
+        "CQQQ": "FAILED: RuntimeError: holdings HTTP 406",
+        "PTF": "FAILED: RuntimeError: holdings HTTP 406",
+        "QQQJ": "FAILED: RuntimeError: holdings HTTP 406",
+        "QQQS": "FAILED: RuntimeError: holdings HTTP 406",
+        "PPA": "FAILED: RuntimeError: holdings HTTP 406",
+        "PSCT": "FAILED: RuntimeError: holdings HTTP 406",
+        "QQI": "FAILED: RuntimeError: holdings HTTP 406"
       },
-      "stats_rows_added": 15
+      "stats_rows_added": 0,
+      "problems": [
+        "PSI",
+        "SOXQ",
+        "IGPT",
+        "KNCT",
+        "CQQQ",
+        "PTF",
+        "QQQJ",
+        "QQQS",
+        "PPA",
+        "PSCT",
+        "QQI"
+      ]
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 802,
-      "matched": 953,
-      "made_up_ids": 48,
+      "looked_up": 0,
+      "matched": 0,
+      "made_up_ids": 0,
       "linked": 0,
       "still_waiting": 0
     }
