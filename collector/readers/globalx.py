@@ -19,6 +19,7 @@ DATE RULE: same-day labeling. The Dec 15 file shows holdings at the Dec 15 close
 """
 
 import json
+import time
 import re
 import html
 
@@ -55,7 +56,12 @@ def read_fund(fund):
     url = PAGE.format(fund.lower())
     r = common.get(url)
     if r.status_code != 200:
-        raise RuntimeError(f"HTTP {r.status_code} from server '{r.headers.get('server', '?')}'")
+        title = re.search(r"<title>(.*?)</title>", r.text or "", re.S)
+        raise RuntimeError(
+            f"HTTP {r.status_code} from server '{r.headers.get('server', '?')}', "
+            f"retry-after {r.headers.get('retry-after', 'none')}, "
+            f"page title {title.group(1).strip()[:80] if title else 'none'!r}"
+        )
     raw = r.text
     data = page_data(raw)
 
@@ -111,7 +117,9 @@ def run():
     report = {"source": PAGE.format("{ticker}"), "funds": {}}
     stats = []
 
-    for fund in common.funds_for(COMPANY):
+    for i, fund in enumerate(common.funds_for(COMPANY)):
+        if i:
+            time.sleep(3)  # go at a gentle, visitor-like pace
         try:
             url, raw, as_of, label, holdings, facts = read_fund(fund)
             # The full page is ~400 KB, so keep just the part we read from it.
