@@ -58,7 +58,12 @@ def fetch_pdf(cusip):
     r = s.get(STEP1.format(cusip), timeout=60)
     if r.status_code != 200:
         raise RuntimeError(f"document page HTTP {r.status_code}")
-    collection, posted = find_daily(r.text, cusip)
+    try:
+        collection, posted = find_daily(r.text, cusip)
+    except RuntimeError:
+        common.save_raw(COMPANY, common.today_eastern(), f"debug_step1_{cusip}.html",
+                        f"<!-- final url: {r.url} | history: {[h.status_code for h in r.history]} -->\n" + r.text)
+        raise
     r = s.get(STEP3.format(cusip, collection), timeout=60)
     if r.status_code != 200 or not r.content.startswith(b"%PDF"):
         raise RuntimeError(f"PDF not returned (HTTP {r.status_code}, starts {r.content[:20]!r})")
