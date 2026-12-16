@@ -15,7 +15,7 @@ Each company is tested one at a time before it goes into the collector.
 | 7 | Franklin Templeton | 4 | Complete: data request per fund (holdings and shares outstanding) |
 | 8 | Janus Henderson | 2 | Complete: full holdings page plus fund page |
 | 9 | TCW | 3 | Complete: one CSV per fund, includes shares outstanding |
-| 10 | T. Rowe Price | 4 | Not tested |
+| 10 | T. Rowe Price | 4 | Complete: everything is inside each fund page |
 | 11 | Baron | 2 | Not tested |
 | 12 | Goldman Sachs | 5 | Not tested |
 | 13 | JPMorgan | 4 | Not tested (PDF holdings file confirmed, CSV not yet found) |
@@ -346,6 +346,30 @@ All 3 checked (files dated 2026-12-15):
 | SUPP | 54 | 150,000 | $10,192,963 |
 
 Fund pages: `https://www.tcw.com/products/etfs/{fund name}/{ticker in lowercase}`
+
+## 10. T. Rowe Price (tested Dec 16, 2026)
+
+**The full holdings list and exact shares outstanding are built into each fund page.** A simple page download gets everything. Use the financial advisor version of the site, which has the data in the page:
+
+```
+https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/{fund page}.html
+```
+
+What the page code holds (written with `&quot;` in place of quote marks, so swap those back first):
+
+- **Each holding:** `name`, `tickerSymbol`, `prioritizedIdentifier` (CUSIP), `shareQuantity`, `marketValue`, `percentageTotalNetAssets`, plus an `effectiveDate` for the holdings date.
+- **Fund data:** `outstandingShares` (exact), `totalAssets`, `navPrice`, `closingPrice`, `dailyVolume`, and `asOfDate`.
+
+All 4 checked (holdings dated 2026-12-15):
+
+| Ticker | Fund page | Holdings | Shares outstanding | Total assets |
+|---|---|---|---|---|
+| TTEQ | technology-etf.html | 83 | 13,750,000 | $466,290,830 |
+| TNXT | innovation-leaders-etf.html | 256 | 675,000 | $17,493,827 |
+| TDNA | biotech-etf.html | 83 | 475,000 | $12,569,364 |
+| TMSL | small-mid-cap-etf.html | 277 | 84,000,000 | $3,344,985,162 |
+
+The investor version of the site (`/personal-investing/tools/fund-research/`) does not cover these ETFs, so do not use it.
 
 ## Notes for the rest
 
