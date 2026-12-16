@@ -1,23 +1,21 @@
 {
-  "run": "2026-12-16 17:39 UTC",
+  "run": "2026-12-16 17:45 UTC",
   "companies": {
-    "troweprice": {
+    "baron": {
       "ok": true,
-      "source": "https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/{page}.html",
+      "source": "https://www.baroncapitalgroup.com/product-detail/{slug}",
       "funds": {
-        "TTEQ": "already had 85 lines for 2026-12-15 (label 2026-12-16) {'stock': 77, 'cash': 5, 'other': 3}; shares out 13,750,000 as of 2026-12-15",
-        "TNXT": "already had 257 lines for 2026-12-15 (label 2026-12-16) {'cash': 10, 'stock': 247}; shares out 675,000 as of 2026-12-15",
-        "TDNA": "already had 83 lines for 2026-12-15 (label 2026-12-16) {'stock': 82, 'cash': 1}; shares out 475,000 as of 2026-12-15",
-        "TMSL": "already had 278 lines for 2026-12-15 (label 2026-12-16) {'cash': 3, 'stock': 275}; shares out 84,000,000 as of 2026-12-15"
+        "BCTK": "saved 38 lines for 2026-12-15 {'stock': 36, 'cash': 2}, weights 100.02%; estimated shares out 8,891,813 (total $227,185,818 / NAV 25.55)",
+        "RONB": "saved 24 lines for 2026-12-15 {'stock': 22, 'cash': 2}, weights 99.99%; estimated shares out 14,156,673 (total $357,455,988 / NAV 25.25)"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 2
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 5,
-      "matched": 0,
-      "made_up_ids": 0,
-      "linked": 6,
+      "looked_up": 84,
+      "matched": 56,
+      "made_up_ids": 6,
+      "linked": 0,
       "still_waiting": 0
     }
   }
