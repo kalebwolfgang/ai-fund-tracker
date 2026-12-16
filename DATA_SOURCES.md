@@ -342,6 +342,7 @@ Maturity Date, Shares, Security Price, Asset Currency, Shares Outstanding, Total
 
 - **Shares outstanding is exact**, and total net assets is to the cent, on every row. No extra source is needed.
 - The file name never changes and is overwritten daily, so the script must save a dated copy.
+- **Date check (Dec 16, 2026):** the `Date` column is the next trading day. The file read at midday Dec 16 said 2026-12-16 but carried Dec 15 closing prices, so the collector files it under the trading day before.
 
 All 3 checked (files dated 2026-12-15):
 
