@@ -8,7 +8,7 @@ Each company is tested one at a time before it goes into the collector.
 |---|---|---|---|
 | 1 | Roundhill | 9 | Complete: one daily file covers all 9 |
 | 2 | WisdomTree | 7 | Complete: all 7 feeds found and working |
-| 3 | Global X | 18 | Not tested |
+| 3 | Global X | 18 | Complete: full holdings are inside each fund page |
 | 4 | KraneShares | 10 | Not tested |
 | 5 | Amplify | 9 | Not tested |
 | 6 | Alger | 5 | Not tested |
@@ -84,6 +84,46 @@ All 7 funds checked on Dec 15, 2026. Every feed returned that day's holdings.
 | WDNA | 24891703 | `https://www.wisdomtree.com/api/fund-holdings/24891703` | 90 | 230,000 |
 
 Stock counts can include cash lines. WSPC and WDNA are very small funds, so even modest share changes there are worth noting.
+
+## 3. Global X (tested Dec 15, 2026)
+
+**There's no separate download link.** The "Download Full CSV" button builds the file inside the browser. The good news is that **the full holdings list is built into each fund's page**, so the tracker only needs to download the page and read it.
+
+```
+https://www.globalxetfs.com/funds/{ticker in lowercase}/
+```
+
+What each page holds:
+
+- **Every holding**, with these fields: `ticker`, `name`, `sedol`, `shares`, `marketPrice`, `marketValue`, `netAssets` (weight %), `securityType`.
+- **The holdings date**, as `"asOfDate":"Dec 15, 2026"`.
+- **Shares Outstanding, Net Assets and Number of Holdings**, in plain text.
+- **Daily price history** for the chart, as a bonus.
+
+All 18 pages were checked on Dec 15, 2026. Each one had the full list. A couple of extra lines per fund are cash and similar items.
+
+| Ticker | Fund page | Holdings listed |
+|---|---|---|
+| AIQ | `https://www.globalxetfs.com/funds/aiq/` | 89 |
+| BOTZ | `https://www.globalxetfs.com/funds/botz/` | 81 |
+| CHPX | `https://www.globalxetfs.com/funds/chpx/` | 46 |
+| BUG | `https://www.globalxetfs.com/funds/bug/` | 34 |
+| DTCR | `https://www.globalxetfs.com/funds/dtcr/` | 25 |
+| ZAP | `https://www.globalxetfs.com/funds/zap/` | 47 |
+| SHLD | `https://www.globalxetfs.com/funds/shld/` | 50 |
+| ORBX | `https://www.globalxetfs.com/funds/orbx/` | 32 |
+| MLCC | `https://www.globalxetfs.com/funds/mlcc/` | 20 |
+| CCHP | `https://www.globalxetfs.com/funds/cchp/` | 25 |
+| ACHP | `https://www.globalxetfs.com/funds/achp/` | 25 |
+| LLMA | `https://www.globalxetfs.com/funds/llma/` | 19 |
+| SMRZ | `https://www.globalxetfs.com/funds/smrz/` | 18 |
+| URA | `https://www.globalxetfs.com/funds/ura/` | 59 |
+| PAVE | `https://www.globalxetfs.com/funds/pave/` | 98 |
+| CLOU | `https://www.globalxetfs.com/funds/clou/` | 39 |
+| DRIV | `https://www.globalxetfs.com/funds/driv/` | 74 |
+| SNSR | `https://www.globalxetfs.com/funds/snsr/` | 70 |
+
+Example sizes that day: AIQ $8.89 billion (162,310,002 shares), SHLD $4.96 billion, BUG $3.18 billion, BOTZ $2.67 billion, DTCR $1.52 billion, ZAP $478.92 million, CHPX $89.95 million, ORBX $33.21 million, MLCC $3.39 million.
 
 ## Notes for the rest
 
