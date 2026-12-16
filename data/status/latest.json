@@ -1,21 +1,28 @@
 {
-  "run": "2026-12-16 17:24 UTC",
+  "run": "2026-12-16 17:31 UTC",
   "companies": {
-    "tcw": {
-      "ok": true,
-      "source": "https://www.tcw.com/data/portfolio/holdings/{TICKER}_hold.csv",
+    "troweprice": {
+      "ok": false,
+      "source": "https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/{page}.html",
       "funds": {
-        "AIFD": "saved 36 lines for 2026-12-15 (label 2026-12-16) {'stock': 33, 'cash': 3}; shares out 2539741",
-        "PWRD": "saved 26 lines for 2026-12-15 (label 2026-12-16) {'stock': 24, 'cash': 2}; shares out 13940000",
-        "SUPP": "saved 26 lines for 2026-12-15 (label 2026-12-16) {'stock': 24, 'cash': 2}; shares out 150000"
+        "TTEQ": "FAILED: JSONDecodeError: Expecting ',' delimiter: line 384 column 526 (char 114032)",
+        "TNXT": "FAILED: JSONDecodeError: Expecting ',' delimiter: line 384 column 533 (char 173879)",
+        "TDNA": "FAILED: JSONDecodeError: Expecting ',' delimiter: line 384 column 519 (char 105353)",
+        "TMSL": "FAILED: JSONDecodeError: Expecting ',' delimiter: line 384 column 540 (char 195796)"
       },
-      "stats_rows_added": 3
+      "stats_rows_added": 0,
+      "problems": [
+        "TTEQ",
+        "TNXT",
+        "TDNA",
+        "TMSL"
+      ]
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 152,
-      "matched": 81,
-      "made_up_ids": 7,
+      "looked_up": 0,
+      "matched": 0,
+      "made_up_ids": 0,
       "linked": 0,
       "still_waiting": 0
     }
