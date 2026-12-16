@@ -33,7 +33,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 13 | JPMorgan | 4 | One data request per fund (holdings with IDs plus fund data) | Live | Same day | Exact |
 | 14 | Neuberger Berman | 2 | Excel holdings file plus fund page | Blocked: Vercel bot check | To check | Exact |
 | 15 | Matthews | 4 | Holdings table on each fund page | Live | Next day | Estimated: fund assets ÷ NAV, +/- 300 to 600 shares |
-| 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Not built | To check | Exact |
+| 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Live | Same day (each file updates on its own) | Exact |
 | 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Not built | To check | Exact |
 | 18 | First Trust | 15 | Holdings page plus summary page | Not built | To check | Exact |
 | 19 | Invesco | 11 | Public data feed (needs an `Accept: application/json` header) | Not built | To check | Exact |
@@ -618,6 +618,16 @@ https://www.matthewsasia.com/funds/etfs/{fund slug}/
 **Shares outstanding is not published.** Workaround, same as Janus and Goldman: fund assets ÷ NAV. **The two numbers must be from the same date.** On the page, fund assets were dated 12/15 while the NAV shown was from 12/14, so the script should save the NAV every day and pair each day's fund assets with that same day's NAV. Rough estimates using the mismatched pair: MINV about 3.5M shares, MCHS about 398,000, MKOR about 2.18M, MEMS about 711,000.
 
 ## 16. BlackRock / iShares (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): same day.** "Fund Holdings as of Dec 15, 2026" carries Dec 15 prices (Anthropic 129.22 and Broadcom 349.95 match Baron's and Goldman's Dec 15 files). Each file updates on its own schedule, so the reader takes the date from inside each file. At midday Dec 16, TEK, IHAK and IDRV were still dated Dec 14.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/blackrock.py`). Requests from GitHub's servers worked.
+
+- **No CUSIP, ISIN or SEDOL in the file**, only ticker and exchange. The reader turns the exchange name into its Bloomberg exchange code and writes the ticker the way OpenFIGI expects ("6857 JP", "RR/ LN", "BRK/B", "SAABB SS"). First run: 1,065 of 1,068 stock lines got real IDs. A check of the 749 distinct ticker matches found no wrong companies (only spelling differences in names).
+- ST Engineering is listed as "S63" (its Singapore exchange code); `company_links.csv` maps it to Bloomberg's STE.
+- "NO MARKET (E.G. UNLISTED)" lines are private or locked-up lots: BAI's Anthropic lockup lots ("ANTHROPIC LKUP 5 Prvt") link to Anthropic through `company_links.csv` and are marked restricted; OpenAI Series C and D are labeled PRIVATE. An "ACCTON ... DUMMY" placeholder line is saved as other.
+- Line types: Equity = stock, Money Market = money_market, Cash and Cash Collateral = cash, Futures = future (market value 0, as given), FX forwards = other.
+- The file does not give net assets or NAV, so only shares outstanding is saved in `fund_stats.csv`.
 
 **Each fund has a "latest holdings" CSV at a simple address**, and it includes exact shares outstanding at the top:
 
