@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-16 17:49 UTC",
+  "run": "2026-12-16 17:51 UTC",
   "companies": {
     "goldman": {
       "ok": true,
@@ -8,16 +8,16 @@
         "GTOP": "saved 37 lines for 2026-12-15 (label 2026-12-15) {'stock': 36, 'cash': 1}, weights 99.98%; estimated shares out 14,461,672 +/- 2,000 as of 2026-12-15",
         "GTEK": "saved 65 lines for 2026-12-15 (label 2026-12-15) {'stock': 60, 'cash': 5}, weights 99.98%; estimated shares out 4,350,119 +/- 600 as of 2026-12-15",
         "GSGO": "saved 54 lines for 2026-12-15 (label 2026-12-15) {'stock': 53, 'cash': 1}, weights 100.00%; estimated shares out 4,265,097 +/- 800 as of 2026-12-15",
-        "LOUP": "saved 32 lines for 2026-12-15 (label 2026-12-16) {'stock': 30, 'cash': 1, 'money_market': 1}, weights 100.94%; shares out 2,400,001 as of 2026-12-15",
+        "LOUP": "already had 32 lines for 2026-12-15 (label 2026-12-16) {'stock': 30, 'cash': 1, 'money_market': 1}, weights 100.94%; shares out 2,400,001 as of 2026-12-15",
         "GDOC": "saved 47 lines for 2026-12-15 (label 2026-12-15) {'stock': 42, 'cash': 5}, weights 100.01%; estimated shares out 499,869 +/- 200 as of 2026-12-15"
       },
-      "stats_rows_added": 5
+      "stats_rows_added": 0
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 205,
-      "matched": 218,
-      "made_up_ids": 17,
+      "looked_up": 0,
+      "matched": 188,
+      "made_up_ids": 15,
       "linked": 0,
       "still_waiting": 0
     }
