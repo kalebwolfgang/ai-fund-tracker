@@ -28,7 +28,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 8 | Janus Henderson | 2 | Full holdings page plus fund page | Live | Same day | Estimated: net assets ÷ NAV, +/- about 200 |
 | 9 | TCW | 3 | One CSV per fund, includes shares outstanding | Live | Next day | Exact |
 | 10 | T. Rowe Price | 4 | Everything inside each fund page | Live | Next day (fund data has its own correct date) | Exact |
-| 11 | Baron | 2 | Holdings complete; shares outstanding not published | Not built | To check | Estimated: holdings ÷ NAV, about 1% |
+| 11 | Baron | 2 | Holdings and NAV inside each fund page | Live | Same day | Estimated: holdings total ÷ same-day NAV, +/- 1% |
 | 12 | Goldman Sachs | 5 | Holdings complete | Not built | To check | Estimated: fund assets ÷ NAV |
 | 13 | JPMorgan | 4 | Excel holdings file per fund plus a facts page | Not built | To check | Exact |
 | 14 | Neuberger Berman | 2 | Excel holdings file plus fund page | Blocked: Vercel bot check | To check | Exact |
@@ -429,6 +429,10 @@ All 4 checked (holdings dated 2026-12-15):
 The investor version of the site (`/personal-investing/tools/fund-research/`) does not cover these ETFs, so do not use it.
 
 ## 11. Baron (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): same day.** The holdings date (`asofDate` 2026-12-15) carries Dec 15 closing prices (Nvidia, Broadcom, Amazon, Meta, TSM matched other funds' Dec 15 files). The NAV on the page (`field_portfolio_nav_json`) has the same date, so the estimate below uses a same-day NAV.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/baron.py`). It reads the page data, not the CSV. Cash and "other assets and liabilities" lines are saved as cash. Private company lines (for example "LEGORA, INC. SERIES E", made-up CUSIP, no ticker) are labeled `PRIVATE:` and marked restricted. First run: BCTK 38 lines, weights 100.02%, about 8.89M shares; RONB 24 lines, weights 99.99%, about 14.16M shares. All listed stocks got real IDs.
 
 **The daily holdings are built into each fund page**, as a table and in the page data. A simple page download gets them.
 
