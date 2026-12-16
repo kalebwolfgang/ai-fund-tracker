@@ -1,27 +1,23 @@
 {
-  "run": "2026-12-16 16:58 UTC",
+  "run": "2026-12-16 17:06 UTC",
   "companies": {
-    "amplify": {
+    "alger": {
       "ok": true,
-      "source": "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv",
+      "source": "https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_{fund name}.csv",
       "funds": {
-        "AHBM": "saved 22 lines for 2026-12-15 (label 12/16/2026) {'stock': 9, 'swap': 10, 'money_market': 1, 'cash': 2}",
-        "AIEQ": "saved 164 lines for 2026-12-15 (label 12/16/2026) {'stock': 162, 'money_market': 1, 'cash': 1}",
-        "AIVC": "saved 51 lines for 2026-12-15 (label 12/16/2026) {'stock': 45, 'money_market': 1, 'cash': 5}",
-        "CPU": "saved 23 lines for 2026-12-15 (label 12/16/2026) {'swap': 11, 'stock': 10, 'money_market': 1, 'cash': 1}",
-        "HACK": "saved 25 lines for 2026-12-15 (label 12/16/2026) {'stock': 23, 'money_market': 1, 'cash': 1}",
-        "ITEQ": "saved 61 lines for 2026-12-15 (label 12/16/2026) {'money_market': 1, 'stock': 59, 'cash': 1}",
-        "ROBX": "saved 27 lines for 2026-12-15 (label 12/16/2026) {'stock': 10, 'swap': 14, 'money_market': 1, 'cash': 2}",
-        "XQBT": "saved 20 lines for 2026-12-15 (label 12/16/2026) {'stock': 10, 'swap': 8, 'money_market': 1, 'cash': 1}",
-        "XWNG": "saved 24 lines for 2026-12-15 (label 12/16/2026) {'stock': 10, 'swap': 12, 'money_market': 1, 'cash': 1}"
+        "ALAI": "saved 74 lines for 2026-12-15 {'cash': 1, 'stock': 73}; shares out 13,962,500 as of 2026-12-15",
+        "CNEQ": "saved 36 lines for 2026-12-15 {'cash': 1, 'stock': 35}; shares out 29,850,000 as of 2026-12-15",
+        "ATFV": "saved 40 lines for 2026-12-15 {'cash': 2, 'stock': 38}; shares out 5,900,000 as of 2026-12-15",
+        "FRTY": "saved 42 lines for 2026-12-15 {'cash': 2, 'stock': 40}; shares out 5,825,000 as of 2026-12-15",
+        "INVN": "saved 52 lines for 2026-12-15 {'cash': 2, 'stock': 50}; shares out 400,000 as of 2026-12-15"
       },
-      "stats_rows_added": 9
+      "stats_rows_added": 5
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 491,
-      "matched": 347,
-      "made_up_ids": 70,
+      "looked_up": 186,
+      "matched": 204,
+      "made_up_ids": 40,
       "still_waiting": 0
     }
   }
