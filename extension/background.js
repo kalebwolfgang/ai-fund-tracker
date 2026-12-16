@@ -74,7 +74,12 @@ async function collect() {
   if (running) return;
   running = true;
   const results = {};
-  await chrome.storage.local.set({status: {state: 'running', started: new Date().toLocaleString(), companies: {}}});
+  await chrome.storage.local.set({status: {state: 'running', started: new Date().toLocaleString(), heartbeat: Date.now(), companies: {}}});
+  // Chrome puts an add-on to sleep after about 30 quiet seconds, even in the
+  // middle of a long page read (Invesco takes a while). Touching storage every
+  // 15 seconds keeps it awake, and the heartbeat lets the box notice if a run
+  // stopped anyway.
+  const keepAwake = setInterval(() => { setStatus({heartbeat: Date.now()}); }, 15000);
   let tab;
   try {
     tab = await chrome.tabs.create({url: 'about:blank', active: false});
@@ -93,6 +98,7 @@ async function collect() {
       await chrome.storage.local.set({status});
     }
   } finally {
+    clearInterval(keepAwake);
     if (tab) chrome.tabs.remove(tab.id).catch(() => {});
   }
 
