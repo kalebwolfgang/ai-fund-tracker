@@ -1,27 +1,49 @@
 {
-  "run": "2026-12-16 16:27 UTC",
+  "run": "2026-12-16 16:39 UTC",
   "companies": {
-    "wisdomtree": {
+    "globalx": {
       "ok": false,
-      "source": "https://www.wisdomtree.com/api/fund-holdings/{id}",
+      "source": "https://www.globalxetfs.com/funds/{ticker}/",
       "funds": {
-        "WTAI": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
-        "WCBR": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
-        "WCLD": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
-        "WQTM": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
-        "WDRN": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
-        "WSPC": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'",
-        "WDNA": "FAILED: RuntimeError: HTTP 403 from server 'cloudflare' ['cf-ray'] body starts: '<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm'"
+        "AIQ": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "BOTZ": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "CHPX": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "BUG": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "DTCR": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "ZAP": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "SHLD": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "ORBX": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "MLCC": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "CCHP": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "ACHP": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "LLMA": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "SMRZ": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "URA": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "PAVE": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "CLOU": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "DRIV": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'",
+        "SNSR": "FAILED: RuntimeError: HTTP 429 from server 'Vercel'"
       },
       "stats_rows_added": 0,
       "problems": [
-        "WTAI",
-        "WCBR",
-        "WCLD",
-        "WQTM",
-        "WDRN",
-        "WSPC",
-        "WDNA"
+        "AIQ",
+        "BOTZ",
+        "CHPX",
+        "BUG",
+        "DTCR",
+        "ZAP",
+        "SHLD",
+        "ORBX",
+        "MLCC",
+        "CCHP",
+        "ACHP",
+        "LLMA",
+        "SMRZ",
+        "URA",
+        "PAVE",
+        "CLOU",
+        "DRIV",
+        "SNSR"
       ]
     },
     "_stock_ids": {
