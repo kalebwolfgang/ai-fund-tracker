@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Fund holdings collector",
+  "version": "1.0",
+  "description": "Reads the daily fund holdings from WisdomTree, Global X, Invesco and Neuberger Berman in your own browser and saves one file. Private add-on for kalebwolfgang/ai-fund-tracker.",
+  "permissions": ["scripting", "tabs", "downloads", "storage"],
+  "host_permissions": [
+    "https://www.wisdomtree.com/*",
+    "https://www.globalxetfs.com/*",
+    "https://www.invesco.com/*",
+    "https://dng-api.invesco.com/*",
+    "https://www.nb.com/*"
+  ],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_popup": "popup.html", "default_title": "Fund holdings"}
+}

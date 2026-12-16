@@ -6,7 +6,8 @@
    opens the next company's site in the same tab; click the bookmark there
    again. After the last company, "Save file" saves one text file with all
    four companies to Downloads. Clicked on any other page, it offers to
-   start at WisdomTree. File format: see collector/readers/inbox.py. */
+   start at WisdomTree. File format: see collector/readers/inbox.py.
+   A copy of this file is in extension/collect.js: keep the two the same. */
 (function () {
   'use strict';
   var clean = function (v) { return (v === null || v === undefined) ? '' : String(v).replace(/[|\r\n]+/g, ' ').trim(); };
@@ -27,7 +28,7 @@
   box.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2147483647;background:#fff;color:#111;border:2px solid #1a73e8;' +
     'border-radius:8px;padding:14px 16px;font:15px/1.4 Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:340px';
   var say = function (msg) { box.textContent = msg; };
-  document.body.appendChild(box);
+  if (!window.__aftJobsOnly) document.body.appendChild(box);
 
   /* ---------- WisdomTree ---------- */
   async function wisdomtree(progress) {
@@ -180,6 +181,10 @@
   }
 
   /* ---------- run ---------- */
+  // The Chrome add-on (extension/) loads this same file with __aftJobsOnly set
+  // and calls the readers itself, so the bookmark and the add-on never differ.
+  window.__aftJobs = {'WisdomTree': wisdomtree, 'Global X': globalx, 'Invesco': invesco, 'Neuberger Berman': neuberger};
+  if (window.__aftJobsOnly) return;
   var STEPS = [
     {company: 'WisdomTree', test: /wisdomtree\.com$/, job: wisdomtree, url: 'https://www.wisdomtree.com/us/products/megatrends/wtai'},
     {company: 'Global X', test: /globalxetfs\.com$/, job: globalx, url: 'https://www.globalxetfs.com/'},
