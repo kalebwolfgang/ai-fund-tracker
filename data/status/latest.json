@@ -1,28 +1,28 @@
 {
-  "run": "2026-12-16 16:47 UTC",
+  "run": "2026-12-16 16:51 UTC",
   "companies": {
     "kraneshares": {
       "ok": true,
       "source": "https://kraneshares.com/csv/MM_DD_YYYY_{ticker}_holdings.csv",
       "funds": {
-        "AGIX": "saved 73 lines for 2026-12-15 {'stock': 68, 'cash': 5}; shares out 9,700,002 as of 2026-12-15",
-        "KOID": "saved 59 lines for 2026-12-15 {'stock': 52, 'cash': 7}; shares out 9,525,002 as of 2026-12-15",
-        "LUMA": "saved 30 lines for 2026-12-15 {'stock': 27, 'cash': 3}; shares out 550,002 as of 2026-12-15",
-        "KSTR": "saved 93 lines for 2026-12-15 {'stock': 92, 'cash': 1}; shares out 14,050,000 as of 2026-12-15",
-        "KWEB": "saved 44 lines for 2026-12-15 {'stock': 43, 'cash': 1}; shares out 197,650,000 as of 2026-12-15",
-        "KTEC": "saved 51 lines for 2026-12-15 {'stock': 49, 'cash': 2}; shares out 4,250,002 as of 2026-12-15",
-        "KARS": "saved 86 lines for 2026-12-15 {'stock': 79, 'future': 1, 'cash': 6}; shares out 2,450,002 as of 2026-12-15",
-        "KAIT": "saved 55 lines for 2026-12-15 {'cash': 5, 'stock': 50}; shares out 300,002 as of 2026-12-15",
-        "TORK": "saved 21 lines for 2026-12-15 {'stock': 19, 'cash': 2}; shares out 50,002 as of 2026-12-15",
-        "KEMQ": "saved 67 lines for 2026-12-15 {'stock': 56, 'cash': 11}; shares out 850,002 as of 2026-12-15"
+        "AGIX": "already had 73 lines for 2026-12-15 {'stock': 68, 'cash': 5}; shares out 9,700,002 as of 2026-12-15",
+        "KOID": "saved 59 lines for 2026-12-15 {'stock': 50, 'cash': 9}; shares out 9,525,002 as of 2026-12-15",
+        "LUMA": "already had 30 lines for 2026-12-15 {'stock': 27, 'cash': 3}; shares out 550,002 as of 2026-12-15",
+        "KSTR": "saved 93 lines for 2026-12-15 {'stock': 91, 'cash': 2}; shares out 14,050,000 as of 2026-12-15",
+        "KWEB": "already had 44 lines for 2026-12-15 {'stock': 43, 'cash': 1}; shares out 197,650,000 as of 2026-12-15",
+        "KTEC": "already had 51 lines for 2026-12-15 {'stock': 49, 'cash': 2}; shares out 4,250,002 as of 2026-12-15",
+        "KARS": "saved 86 lines for 2026-12-15 {'stock': 78, 'future': 1, 'cash': 7}; shares out 2,450,002 as of 2026-12-15",
+        "KAIT": "already had 55 lines for 2026-12-15 {'cash': 5, 'stock': 50}; shares out 300,002 as of 2026-12-15",
+        "TORK": "already had 21 lines for 2026-12-15 {'stock': 19, 'cash': 2}; shares out 50,002 as of 2026-12-15",
+        "KEMQ": "saved 67 lines for 2026-12-15 {'stock': 53, 'cash': 14}; shares out 850,002 as of 2026-12-15"
       },
-      "stats_rows_added": 10
+      "stats_rows_added": 0
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 750,
-      "matched": 519,
-      "made_up_ids": 60,
+      "looked_up": 0,
+      "matched": 273,
+      "made_up_ids": 32,
       "still_waiting": 0
     }
   }
