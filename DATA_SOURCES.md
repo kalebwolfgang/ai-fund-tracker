@@ -16,7 +16,7 @@ Each company is tested one at a time before it goes into the collector.
 | 8 | Janus Henderson | 2 | Complete: full holdings page plus fund page |
 | 9 | TCW | 3 | Complete: one CSV per fund, includes shares outstanding |
 | 10 | T. Rowe Price | 4 | Complete: everything is inside each fund page |
-| 11 | Baron | 2 | Not tested |
+| 11 | Baron | 2 | Holdings complete; shares outstanding must be estimated |
 | 12 | Goldman Sachs | 5 | Not tested |
 | 13 | JPMorgan | 4 | Not tested (PDF holdings file confirmed, CSV not yet found) |
 | 14 | Neuberger Berman | 2 | Not tested |
@@ -370,6 +370,27 @@ All 4 checked (holdings dated 2026-12-15):
 | TMSL | small-mid-cap-etf.html | 277 | 84,000,000 | $3,344,985,162 |
 
 The investor version of the site (`/personal-investing/tools/fund-research/`) does not cover these ETFs, so do not use it.
+
+## 11. Baron (tested Dec 16, 2026)
+
+**The daily holdings are built into each fund page**, as a table and in the page data. A simple page download gets them.
+
+```
+https://www.baroncapitalgroup.com/product-detail/{fund slug}
+```
+
+- The page data (the `__NEXT_DATA__` block) has a section called `field_etf_daily_holdings_json` with `holding`, `ticker`, `weight`, `market_value`, `quantity`, `cusip`, `isin`, `sedol`, plus the date.
+- It also names the day's CSV file, for example `BCTK-HOLDINGS-20261214-06.csv`, on Baron's file server (`live-baron-capital-cms.pantheonsite.io/sites/default/files/etf-downloads/`). The file name ends in a version number that changes, so the script should read the page to find it rather than guess it.
+- The holdings are the previous trading day's (the file named 20261214 was posted Dec 15).
+
+| Ticker | Fund slug | Holdings rows | NAV (Dec 15) |
+|---|---|---|---|
+| BCTK | baron-technology-etf-bctk | 37 | $25.55 |
+| RONB | baron-first-principles-etf-ronb | 24 | $25.25 |
+
+**Shares outstanding is not published by Baron.** It is not on the page, in the page data or in any background data (checked Dec 16, 2026). Net assets on the page are only updated quarterly.
+
+**Workaround:** add up the holdings' market values (this includes the cash line) and divide by the NAV **from the same date as the holdings**. The script already saves NAV daily, so it can use the previous day's NAV. Rough check on Dec 15 using the wrong-day NAV: BCTK about 8.85M shares, RONB about 14.14M. Expect this to be accurate to within about 1%. It will catch real money moving in or out, but small changes may be noise.
 
 ## Notes for the rest
 
