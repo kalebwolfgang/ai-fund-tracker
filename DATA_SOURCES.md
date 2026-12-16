@@ -21,7 +21,7 @@ Each company is tested one at a time before it goes into the collector.
 | 13 | JPMorgan | 4 | Complete: Excel holdings file per fund plus a plain-text facts page |
 | 14 | Neuberger Berman | 2 | Complete: Excel holdings file plus exact shares outstanding on the fund page |
 | 15 | Matthews | 4 | Holdings complete; shares outstanding estimated from fund assets / NAV |
-| 16 | BlackRock | 13 | Not tested |
+| 16 | BlackRock | 13 | Complete: one CSV per fund, includes exact shares outstanding |
 | 17 | Fidelity | 7 | Not tested |
 | 18 | First Trust | 15 | Not tested |
 | 19 | Invesco | 11 | Not tested |
@@ -515,6 +515,50 @@ https://www.matthewsasia.com/funds/etfs/{fund slug}/
 | MEMS | emerging-markets-discovery-active-etf | 89 | $19.37M | $27.26 |
 
 **Shares outstanding is not published.** Workaround, same as Janus and Goldman: fund assets ÷ NAV. **The two numbers must be from the same date.** On the page, fund assets were dated 12/15 while the NAV shown was from 12/14, so the script should save the NAV every day and pair each day's fund assets with that same day's NAV. Rough estimates using the mismatched pair: MINV about 3.5M shares, MCHS about 398,000, MKOR about 2.18M, MEMS about 711,000.
+
+## 16. BlackRock / iShares (tested Dec 16, 2026)
+
+**Each fund has a "latest holdings" CSV at a simple address**, and it includes exact shares outstanding at the top:
+
+```
+https://www.ishares.com/us/products/{product id}/{fund slug}/latest-holdings.csv
+```
+
+The file looks like this:
+
+```
+iShares A.I. Innovation and Tech Active ETF
+Fund Holdings as of,"Dec 14, 2026"
+Inception Date,"Oct 21, 2024"
+Shares Outstanding,"319,080,000.00"
+...
+Ticker,Name,Sector,Asset Class,Market Value,Weight (%),Notional Value,Quantity,Price,Location,Exchange,Currency,FX Rate,Market Currency,Accrual Date
+"AVGO","BROADCOM INC","Information Technology","Equity","737,753,310.00","6.77",...
+```
+
+- The first few lines are fund info (date, shares outstanding). The holdings table starts at the line beginning with `Ticker,Name`.
+- Shares outstanding is for the same date as the holdings, so no date matching is needed.
+- Each file updates on its own schedule during the day. On the morning of Dec 16, some files were dated Dec 15 and some still Dec 14, so the script should read the date inside the file, not assume it.
+- Product ids and slugs come from iShares' public fund list: `https://www.ishares.com/us/product-screener/product-screener-v3.1.jsn`
+
+All 13 checked:
+
+| Ticker | Product path | Holdings date | Shares outstanding | Holdings rows |
+|---|---|---|---|---|
+| BAI | `339081/ishares-a-i-innovation-and-tech-active-etf` | Dec 14 | 319,080,000 | 85 |
+| TEK | `339083/ishares-technology-opportunities-active-etf` | Dec 15 | 1,160,000 | 68 |
+| RBTX | `354128/ishares-future-robotics-and-related-technologies-active-etf` | Dec 14 | 760,000 | 66 |
+| IDEF | `343529/ishares-defense-industrials-and-tech-active-etf` | Dec 14 | 62,500,000 | 168 |
+| THRO | `325384/ishares-u-s-thematic-rotation-active-etf` | Dec 15 | 268,880,000 | 294 |
+| SOXX | `239705/ishares-semiconductor-etf` | Dec 15 | 298,000,000 | 35 |
+| IGV | `239771/ishares-expanded-tech-software-sector-etf` | Dec 15 | 120,650,000 | 111 |
+| IHAK | `307352/ishares-cybersecurity-and-tech-etf` | Dec 14 | 17,800,000 | 50 |
+| ARTY | `297905/ishares-future-ai-tech-etf` | Dec 14 | 54,400,000 | 71 |
+| AIBF | `353593/ishares-future-ai-beneficiaries-etf` | Dec 14 | 10,680,000 | 104 |
+| IDGT | `239770/ishares-u-s-digital-infrastructure-and-real-estate-etf` | Dec 14 | 2,350,000 | 32 |
+| POWR | `239653/ishares-u-s-power-infrastructure-etf` | Dec 14 | 17,950,000 | 82 |
+| IDRV | `307332/ishares-self-driving-ev-and-tech-etf` | Dec 14 | 5,100,000 | 79 |
+
 
 ## Notes for the rest
 
