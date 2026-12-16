@@ -84,10 +84,12 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 `docs/` is the website, served by GitHub Pages from the `main` branch's `docs` folder. It is plain HTML, CSS and JavaScript with no libraries, and it only reads the small files in `docs/data/`, which `collector/site_data.py` rebuilds after every daily run (also plain Python, no AI).
 
-- **Overlap:** stocks that 3 or more fund companies added or bought more of over the last 5 collection days; 5 or more is an alert. Same for selling.
+- **Overlap:** stocks that 3 or more fund companies added or bought more of over the last 5 collection days; 5 or more, with at least one Scout or Picker, is an alert ("Index funds only" when only Hybrids and Confirmers move, since index funds often rebalance together). Same for selling. Funds more than 2 collection days behind are listed at the top.
 - **Changes:** each fund against its own previous file: added, bought more, sold some, sold out.
 - **Stocks:** every stock held in the funds' latest files, searchable, with every fund that holds it.
 - **Funds:** size, shares out change (money in or out), holdings and history.
+
+Other listings of the same company (TSM and 2330 TT, BABA and 9988 HK, Hong Kong H shares and mainland A shares) are counted as one company. The pairs are in [`listing_links.csv`](listing_links.csv), checked by hand; add a line there when a new listing of a known company shows up as a separate stock. Fund names in `funds.csv` come from the Nasdaq symbol directory (manual workflow "Fund names"; run it again when funds are added).
 
 State Street's daily files have no dollar value per holding. The website works it out as the holding's weight times the fund's size that day (from State Street's own NAV file for the same date) and marks it as estimated with a dotted underline. Checked Dec 16, 2026: all 1,273 estimated State Street values were within 1% of the stock's price in other funds' files. Values that show as $0 are holdings the fund itself values at zero (Russian stocks since the 2022 sanctions, delisted stocks, unpaid deal rights).
 
@@ -119,7 +121,7 @@ Things noted but not done yet:
 - **Private companies across funds:** the same private company is named differently by each fund company (for example Anthropic "pre-IPO shares" vs "restricted shares"), so private holdings don't line up yet. A name-matching list like `company_links.csv` could fix this. When a private company goes public, add it to `company_links.csv`.
 - **State Street and VanEck history:** their NAV history files have daily shares outstanding and net assets back to each fund's start (State Street: 570 to 6,589 days per fund; VanEck: 176 to 5,244). Only the current day is saved now; loading the full history into `fund_stats.csv` would give years of money-in and money-out data right away.
 - **Monthly check of estimated shares outstanding** against SEC filings, to see whether the estimates stay within their stated margin.
-- **Link ADRs to local listings** (for example TSM and 2330 TT) so the same company lines up across funds.
+- **Listing links:** `listing_links.csv` covers the 95 companies found on Dec 16, 2026. New listings of the same company need a line added by hand. About 50 Chinese mainland shares in Invesco's CQQQ come without a stock code (named like "WUS PRINTED A (HK-C)") and only line up with other funds when added there.
 - **Speed:** the stock ID step reads every saved holdings file on each run. That is fine now but will get slow after months of data; it should only look at new files.
-- **Website, next steps:** compare any two dates for a fund, stock price history, themes (group stocks into themes once single-stock alerts are working), fund names in the fund list, and trimming `stocks.json` (1.7 MB) if the site feels slow on a phone.
+- **Website, next steps:** compare any two dates for a fund, stock price history, themes (group stocks into themes once single-stock alerts are working), and trimming `stocks.json` (about 2 MB) if the site feels slow on a phone.
 - **Drop box on the web interface** (probably not needed now): the Chrome add-on uploads to `data/inbox/` by itself. Only worth building if a manual fallback is wanted.

@@ -31,6 +31,7 @@ import csv
 import glob
 import json
 import os
+import re
 import statistics
 from collections import defaultdict
 
@@ -90,6 +91,39 @@ def load_links():
 
 
 LINKS = {}
+US_EXCH = {"US", "UN", "UW", "UQ", "UA", "UR", "UP", "UF", "UV", "UD", "UX"}
+
+
+def load_figi_tickers():
+    """OpenFIGI's ticker and exchange for each security ID (from the lookup cache)."""
+    seen = defaultdict(lambda: defaultdict(int))
+    path = os.path.join(common.DATA, "securities.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["security_id"] and r["ticker"]:
+                    seen[r["security_id"]][(r["ticker"], r["exch_code"])] += 1
+    return {k: max(v, key=v.get) for k, v in seen.items()}
+
+
+def tidy_ticker(ticker, sid, figi):
+    """Bare number codes (300124), ISINs and delisted-style codes get OpenFIGI's
+    ticker with its exchange, so Asian stocks read like "300124 C2"."""
+    t = (ticker or "").strip()
+    odd = (not t or re.fullmatch(r"\d{3,6}", t) or re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", t)
+           or re.fullmatch(r"\d{6,7}D?", t) or t.startswith("."))
+    if odd and sid in figi:
+        ft, ex = figi[sid]
+        if ft and not re.fullmatch(r"\d{6,7}D", ft):
+            return ft if ex in US_EXCH or not ex else f"{ft} {ex}"
+    return t
+
+
+def pick_name(names):
+    """Most common name, preferring one in normal capitals over ALL CAPS."""
+    mixed = {n: c for n, c in names.items() if n and n != n.upper()}
+    pool = mixed or names
+    return max(pool, key=pool.get)
 
 
 def stock_key(r):
@@ -295,9 +329,11 @@ def build():
                                  "weight": s["weight"], "shares": s["shares"], "value": s["value"],
                                  "value_est": bool(s.get("value_est"))})
     stock_list = []
+    figi = load_figi_tickers()
     for k, e in stocks.items():
-        name = max(e["names"], key=e["names"].get)
+        name = pick_name(e["names"])
         ticker = max(e["tickers"], key=e["tickers"].get) if e["tickers"] else ""
+        ticker = tidy_ticker(ticker, k, figi)
         ev = events.get(k, {"in": {}, "out": {}})
         e["holders"].sort(key=lambda h: -(h["weight"] or 0))
         stock_list.append({
@@ -310,9 +346,10 @@ def build():
             "holders": e["holders"],
             "moved_in": sorted(ev["in"].keys()), "moved_out": sorted(ev["out"].keys()),
         })
-    stock_list.sort(key=lambda s: (-s["companies"], -s["value"]))
+    stock_list.sort(key=lambda s: (-s["companies"], -(s["value"] or 0)))
 
     # ---- overlap alerts ----
+    company_bucket = {v["company"]: v["bucket"] for v in funds.values()}
     names = {s["id"]: (s["name"], s["ticker"]) for s in stock_list}
     held_by = {s["id"]: sorted({h["company"] for h in s["holders"]}) for s in stock_list}
     alerts = []
@@ -328,12 +365,16 @@ def build():
                     for it in c["sold"] + c["cut"]:
                         if it["id"] == k:
                             nm, tk = it["name"], it["ticker"]
+            buckets = {b: sum(1 for c in comps if company_bucket[c] == b) for b in BUCKET_ORDER}
+            lead = buckets["Scout"] + buckets["Picker"]
+            # An alert needs 5+ companies and at least one Scout or Picker:
+            # index funds (Confirmers) rebalancing together is not a signal.
+            level = "alert" if len(comps) >= ALERT_AT and lead >= 1 else "watch"
             alerts.append({
                 "id": k, "name": nm, "ticker": tk, "side": side, "companies": sorted(comps.keys()),
+                "lead": lead, "index_only": lead == 0,
                 "held_by": held_by.get(k, []),
-                "count": len(comps), "level": "alert" if len(comps) >= ALERT_AT else "watch",
-                "buckets": {b: sum(1 for c in comps if next(v["bucket"] for v in funds.values() if v["company"] == c) == b)
-                            for b in BUCKET_ORDER},
+                "count": len(comps), "level": level, "buckets": buckets,
                 "events": [dict(x, company=c) for c, xs in comps.items() for x in xs],
             })
     alerts.sort(key=lambda a: (a["side"] != "in", -a["count"], a["name"] or ""))
@@ -346,7 +387,9 @@ def build():
         before = st[-2] if len(st) > 1 else {}
         so, so_b = last.get("shares_outstanding"), before.get("shares_outstanding")
         held = latest.get(fund, (None, [], {}))[2]
+        behind = len([x for x in all_dates if page["latest_date"] and x > page["latest_date"]])
         fund_list.append({
+            "behind": behind,
             "fund": fund, "name": page["name"], "company": page["company"], "bucket": page["bucket"], "latest_date": page["latest_date"],
             "days": len(page["dates"]), "stocks": len(held),
             "net_assets_usd": last.get("net_assets_usd"),
@@ -365,6 +408,8 @@ def build():
         "buckets": BUCKET_ORDER,
         "rules": {"window": WINDOW, "alert_at": ALERT_AT, "watch_at": WATCH_AT, "move_pct": MOVE * 100},
         "funds_with_two_days": sum(1 for ds in fund_dates.values() if len(ds) > 1),
+        # funds whose newest file is more than 2 collection days older than the newest data
+        "behind": sorted(f["fund"] for f in fund_list if f["behind"] > 2),
         "stocks_held": len(stock_list),
     }
 
