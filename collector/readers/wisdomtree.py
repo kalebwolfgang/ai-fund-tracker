@@ -154,3 +154,23 @@ def run():
     if failed:
         report["problems"] = failed
     return report
+
+
+def from_inbox(fund, label, facts, holdings):
+    """Data saved by the browser routine (routine/wisdomtree.js): the feed's
+    lines plus the fund page's facts (facts_label, assets000, so, nav_label, nav)."""
+    as_of = dt.date.fromisoformat(label[:10])
+    rows = [to_row(fund, as_of, label, h) for h in holdings]
+    stat, so_note = None, "shares outstanding NOT found on fund page"
+    so = common.to_number(facts.get("so"))
+    if so and facts.get("facts_label"):
+        d = common.parse_date(facts["facts_label"], ["%m/%d/%Y"])
+        assets = common.to_number(facts.get("assets000"))
+        nav = common.to_number(facts.get("nav")) if facts.get("nav_label") == facts["facts_label"] else None
+        stat = common.stats_row(
+            fund, d, facts["facts_label"], shares_outstanding=so,
+            net_assets_usd=round(assets * 1000, 2) if assets else None, nav=nav,
+            shares_method="reported", shares_margin="exact", source=COMPANY,
+        )
+        so_note = f"shares out {so:,.0f} as of {d}"
+    return as_of, rows, stat, so_note

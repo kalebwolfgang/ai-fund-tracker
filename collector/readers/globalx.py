@@ -156,3 +156,22 @@ def run():
     if problems:
         report["problems"] = problems
     return report
+
+
+def from_inbox(fund, label, facts, holdings):
+    """Data saved by the browser routine (routine/globalx.js): the page's
+    holdings list plus facts (so, so_label, nav, nav_label)."""
+    as_of = common.parse_date(label, ["%b %d, %Y"])
+    rows = [to_row(fund, as_of, label, h) for h in holdings]
+    stat, so_note = None, "shares outstanding NOT found on page"
+    so = common.to_number(facts.get("so"))
+    if so and facts.get("so_label"):
+        d = common.parse_date(facts["so_label"], ["%b %d, %Y"])
+        nav = common.to_number(facts.get("nav")) if facts.get("nav_label") == facts["so_label"] else None
+        stat = common.stats_row(
+            fund, d, facts["so_label"], shares_outstanding=so,
+            net_assets_usd=round(so * nav, 2) if nav else None, nav=nav,
+            shares_method="reported", shares_margin="exact", source=COMPANY,
+        )
+        so_note = f"shares out {so:,.0f} as of {d}"
+    return as_of, rows, stat, so_note

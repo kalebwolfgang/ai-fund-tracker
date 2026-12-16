@@ -59,6 +59,7 @@ HEADERS = {"Accept": "application/json", "Origin": "https://www.invesco.com",
 
 
 def to_row(fund, as_of, label, h):
+    h = {k: (None if v in ("", "null") else v) for k, v in h.items()}
     name = htmllib.unescape(h.get("issuerName") or "").strip()
     code = (h.get("securityTypeCode") or "").upper()
     ticker = (h.get("ticker") or "").strip()
@@ -168,3 +169,23 @@ def run():
     if problems:
         report["problems"] = problems
     return report
+
+
+def from_inbox(fund, label, facts, holdings):
+    """Data saved by the browser routine (routine/invesco.js): the holdings
+    feed's lines plus the prices feed (effectiveDate, nav, marketValue,
+    sharesOutstanding)."""
+    as_of = common.parse_date(label[:10], ["%Y-%m-%d"])
+    rows = [to_row(fund, as_of, label, h) for h in holdings]
+    stat, so_note = None, "shares outstanding NOT found"
+    so = common.to_number(facts.get("sharesOutstanding"))
+    if so and facts.get("effectiveDate"):
+        d = common.parse_date(facts["effectiveDate"][:10], ["%Y-%m-%d"])
+        stat = common.stats_row(
+            fund, d, facts["effectiveDate"], shares_outstanding=so,
+            net_assets_usd=common.to_number(facts.get("marketValue")),
+            nav=common.to_number(facts.get("nav")),
+            shares_method="reported", shares_margin="exact", source=COMPANY,
+        )
+        so_note = f"shares out {so:,.0f} as of {d}"
+    return as_of, rows, stat, so_note
