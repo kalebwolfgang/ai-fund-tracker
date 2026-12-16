@@ -34,9 +34,26 @@ FUND_IDS = {
 }
 
 
+def fetch(url, referer=None, accept_json=False):
+    """Download with normal browser-style headers; on failure, explain who refused."""
+    headers = dict(common.HEADERS)
+    headers["Accept-Language"] = "en-US,en;q=0.9"
+    if accept_json:
+        headers["Accept"] = "application/json, text/plain, */*"
+    else:
+        headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    if referer:
+        headers["Referer"] = referer
+    r = common.requests.get(url, headers=headers, timeout=60)
+    if r.status_code != 200:
+        who = r.headers.get("server", "?")
+        hints = [h for h in ("cf-ray", "x-akamai-transformed", "x-iinfo", "x-cdn") if h in r.headers]
+        raise RuntimeError(f"HTTP {r.status_code} from server '{who}' {hints} body starts: {r.text[:120]!r}")
+    return r
+
+
 def page_text(ticker):
-    r = common.get(PAGE.format(ticker.lower()))
-    r.raise_for_status()
+    r = fetch(PAGE.format(ticker.lower()))
     t = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", r.text)
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     return re.sub(r"\s+", " ", t)
@@ -95,8 +112,8 @@ def run():
             report["funds"][fund] = "no fund ID known"
             continue
         try:
-            r = common.get(FEED.format(fid))
-            r.raise_for_status()
+            facts = read_page(fund)   # fund page first, like a visitor would
+            r = fetch(FEED.format(fid), referer=PAGE.format(fund.lower()), accept_json=True)
             data = r.json()
             if not data:
                 report["funds"][fund] = "feed was empty"
@@ -110,7 +127,6 @@ def run():
             rows = [to_row(fund, as_of, label, h) for h in data]
             saved = common.save_holdings(fund, as_of, rows)
 
-            facts = read_page(fund)
             if facts.get("as_of") and facts.get("shares_outstanding"):
                 nav = facts.get("nav") if facts.get("nav_label") == facts["label"] else None
                 stats.append(common.stats_row(
