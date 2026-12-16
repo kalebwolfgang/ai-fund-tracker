@@ -20,7 +20,7 @@ Each company is tested one at a time before it goes into the collector.
 | 12 | Goldman Sachs | 5 | Holdings complete; shares outstanding estimated from fund assets / NAV |
 | 13 | JPMorgan | 4 | Complete: Excel holdings file per fund plus a plain-text facts page |
 | 14 | Neuberger Berman | 2 | Complete: Excel holdings file plus exact shares outstanding on the fund page |
-| 15 | Matthews | 4 | Not tested |
+| 15 | Matthews | 4 | Holdings complete; shares outstanding estimated from fund assets / NAV |
 | 16 | BlackRock | 13 | Not tested |
 | 17 | Fidelity | 7 | Not tested |
 | 18 | First Trust | 15 | Not tested |
@@ -493,6 +493,28 @@ Holdings are the previous trading day's (as of 12/14/2026 when checked Dec 16).
 |---|---|---|---|---|---|
 | NBDS | disrupters-etf | 3632 | 29 | 4,404,000 | $154.35M |
 | NBET | energy-transition-infrastructure-etf | 3634 | 30 | 1,375,001 | $53.93M |
+
+## 15. Matthews (tested Dec 16, 2026)
+
+**The full holdings list is a plain HTML table on each fund page.** A simple page download gets it:
+
+```
+https://www.matthewsasia.com/funds/etfs/{fund slug}/
+```
+
+- Table columns: Ticker, Name, SEDOL, Market Value, Shares, % Net Assets.
+- The table heading carries the date, for example "Holdings (as of 12/16/2026)". Matthews posts the current day's basket.
+- The page's "Download Holdings" button builds the file inside the browser from this same table, so the table is the source.
+- The same page has **Fund Assets** (rounded to $10,000, with its date) and the **NAV** (with its own date, usually a day earlier).
+
+| Ticker | Fund slug | Holdings rows | Fund assets (12/15) | NAV shown |
+|---|---|---|---|---|
+| MINV | asia-innovators-active-etf | 44 | $144.30M | $41.05 |
+| MCHS | china-innovators-active-etf | 54 | $13.28M | $33.34 |
+| MKOR | korea-active-etf | 54 | $106.29M | $48.74 |
+| MEMS | emerging-markets-discovery-active-etf | 89 | $19.37M | $27.26 |
+
+**Shares outstanding is not published.** Workaround, same as Janus and Goldman: fund assets ÷ NAV. **The two numbers must be from the same date.** On the page, fund assets were dated 12/15 while the NAV shown was from 12/14, so the script should save the NAV every day and pair each day's fund assets with that same day's NAV. Rough estimates using the mismatched pair: MINV about 3.5M shares, MCHS about 398,000, MKOR about 2.18M, MEMS about 711,000.
 
 ## Notes for the rest
 
