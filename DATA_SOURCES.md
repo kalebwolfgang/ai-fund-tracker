@@ -10,7 +10,7 @@ Each company is tested one at a time before it goes into the collector.
 | 2 | WisdomTree | 7 | Complete: all 7 feeds found and working |
 | 3 | Global X | 18 | Complete: full holdings are inside each fund page |
 | 4 | KraneShares | 10 | Complete: one CSV per fund, predictable link |
-| 5 | Amplify | 9 | Not tested |
+| 5 | Amplify | 9 | Complete: one daily file covers all 9 |
 | 6 | Alger | 5 | Not tested |
 | 7 | Franklin Templeton | 4 | Not tested |
 | 8 | Janus Henderson | 2 | Not tested |
@@ -159,6 +159,38 @@ All 10 checked on Dec 15, 2026, and every file was there:
 | KAIT | `https://kraneshares.com/csv/12_15_2026_kait_holdings.csv` | 57 | 300,002 |
 | TORK | `https://kraneshares.com/csv/12_15_2026_tork_holdings.csv` | 23 | 50,002 |
 | KEMQ | `https://kraneshares.com/csv/12_15_2026_kemq_holdings.csv` | 69 | not recorded |
+
+## 5. Amplify (tested Dec 15, 2026)
+
+**One CSV file covers every Amplify fund** (about 50 funds). We keep only our 9. It is the same format as Roundhill's.
+
+```
+https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv
+```
+
+- **The file name never changes.** It is overwritten each day, so the script must save a dated copy every day or that day is lost.
+- The `Date` column showed 12/15/2026 when checked.
+
+Columns (same as Roundhill):
+
+```
+Date, Account, StockTicker, CUSIP, SecurityName, Shares, Price, MarketValue,
+Weightings, NetAssets, SharesOutstanding, CreationUnits, MoneyMarketFlag
+```
+
+All 9 of our funds were in the Dec 15 file (number of rows each):
+
+| Ticker | Rows |
+|---|---|
+| HACK | 25 |
+| AIEQ | 164 |
+| AIVC | 51 |
+| ITEQ | 61 |
+| CPU | 23 |
+| AHBM | 22 |
+| ROBX | 27 |
+| XQBT | 20 |
+| XWNG | 24 |
 
 ## Notes for the rest
 
