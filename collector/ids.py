@@ -67,6 +67,11 @@ def candidate_lookups(row):
     if row.get("isin"):
         out.append(("ID_ISIN", row["isin"], None))
     if row.get("cusip"):
+        if row["cusip"][0].isalpha():
+            # A CUSIP starting with a letter is a "CINS" number, used for
+            # companies set up outside the US (G = Cayman/Bermuda, Y = Korea, ...).
+            # OpenFIGI files these under their own ID type.
+            out.append(("ID_CINS", row["cusip"], None))
         out.append(("ID_CUSIP", row["cusip"], None))
     if row.get("sedol"):
         out.append(("ID_SEDOL", row["sedol"], None))
@@ -117,6 +122,12 @@ def _ask_openfigi(jobs):
     raise RuntimeError("OpenFIGI kept rate limiting")
 
 
+def retry(row):
+    """Lines that got an UNMATCHED label are tried again whenever a new kind of
+    lookup is added; their answers are cached, so this costs nothing after once."""
+    return row.get("security_id", "").startswith("UNMATCHED:")
+
+
 def match_all():
     """Fill in security_id on every saved holdings line that does not have one yet."""
     cache = _load_cache()
@@ -128,11 +139,11 @@ def match_all():
     for path in files:
         with open(path, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        if all(r.get("security_id") for r in rows):
+        if all(r.get("security_id") and not retry(r) for r in rows):
             continue
         file_rows[path] = rows
         for r in rows:
-            if r.get("security_id") or r.get("line_type") == "cash":
+            if (r.get("security_id") and not retry(r)) or r.get("line_type") == "cash":
                 continue
             for job in candidate_lookups(r):
                 key = lookup_key(*job)
@@ -167,8 +178,9 @@ def match_all():
     for path, rows in file_rows.items():
         changed = False
         for r in rows:
-            if r.get("security_id"):
+            if r.get("security_id") and not retry(r):
                 continue
+            was = r.get("security_id", "")
             found, still_waiting = "", False
             if r.get("line_type") != "cash":
                 for job in candidate_lookups(r):
@@ -187,6 +199,8 @@ def match_all():
                 continue
             else:
                 r["security_id"] = made_up_id(r)
+                if r["security_id"] == was:
+                    continue          # a retry that still found nothing: no change
                 unmatched += 1
             changed = True
         if changed:
