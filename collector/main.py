@@ -27,6 +27,7 @@ ACTIVE = [
     "amplify",
     "alger",
     "franklin",
+    "janus",
 ]
 
 
