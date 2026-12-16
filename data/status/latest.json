@@ -1,11 +1,33 @@
 {
-  "run": "2026-12-16 18:54 UTC",
+  "run": "2026-12-16 18:55 UTC",
   "companies": {
+    "statestreet": {
+      "ok": true,
+      "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker}.xlsx",
+      "funds": {
+        "XLK": "saved 79 lines for 2026-12-15 {'stock': 76, 'money_market': 1, 'cash': 1, 'future': 1}, weights 99.97%; shares out 685,061,794; NAV history has 5,800 days",
+        "XSD": "saved 48 lines for 2026-12-15 {'stock': 46, 'money_market': 1, 'cash': 1}, weights 99.96%; shares out 6,625,000; NAV history has 5,252 days",
+        "XSW": "saved 131 lines for 2026-12-15 {'stock': 129, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 2,720,000; NAV history has 3,829 days",
+        "XITK": "saved 95 lines for 2026-12-15 {'stock': 93, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 330,000; NAV history has 2,747 days",
+        "XNTK": "saved 37 lines for 2026-12-15 {'stock': 35, 'money_market': 1, 'cash': 1}, weights 99.98%; shares out 5,690,012; NAV history has 6,589 days",
+        "KOMP": "saved 499 lines for 2026-12-15 {'stock': 496, 'money_market': 1, 'cash': 2}, weights 99.91%; shares out 41,195,000; NAV history has 2,048 days",
+        "XAR": "saved 52 lines for 2026-12-15 {'stock': 50, 'money_market': 1, 'cash': 1}, weights 99.98%; shares out 22,025,000; NAV history has 3,829 days",
+        "ROKT": "saved 39 lines for 2026-12-15 {'stock': 37, 'money_market': 1, 'cash': 1}, weights 99.93%; shares out 1,390,000; NAV history has 2,048 days",
+        "FITE": "saved 80 lines for 2026-12-15 {'stock': 78, 'money_market': 1, 'cash': 1}, weights 99.96%; shares out 1,390,000; NAV history has 2,255 days",
+        "CNRG": "saved 39 lines for 2026-12-15 {'stock': 37, 'money_market': 1, 'cash': 1}, weights 99.77%; shares out 2,055,000; NAV history has 2,048 days",
+        "TEKX": "saved 35 lines for 2026-12-15 {'stock': 32, 'money_market': 1, 'cash': 2}, weights 99.97%; shares out 250,000; NAV history has 570 days",
+        "XLSR": "saved 30 lines for 2026-12-15 {'stock': 28, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 16,620,000; NAV history has 1,938 days",
+        "HAIL": "saved 89 lines for 2026-12-15 {'stock': 87, 'money_market': 1, 'cash': 1}, weights 99.82%; shares out 470,000; NAV history has 2,255 days",
+        "SIMS": "saved 54 lines for 2026-12-15 {'stock': 52, 'money_market': 1, 'cash': 1}, weights 99.92%; shares out 180,000; NAV history has 2,255 days",
+        "XTL": "saved 41 lines for 2026-12-15 {'stock': 39, 'money_market': 1, 'cash': 1}, weights 99.98%; shares out 1,900,000; NAV history has 3,999 days"
+      },
+      "stats_rows_added": 15
+    },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 0,
-      "matched": 0,
-      "made_up_ids": 0,
+      "looked_up": 917,
+      "matched": 1313,
+      "made_up_ids": 35,
       "linked": 0,
       "still_waiting": 0
     }
