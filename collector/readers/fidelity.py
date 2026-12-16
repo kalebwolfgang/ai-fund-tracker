@@ -12,11 +12,21 @@ Three steps per fund (plain page downloads):
      returns the PDF.
 
 The PDF starts with "Holding as of: 15-DEC-26" and "Current Shares
-Outstanding: 4,905,492" (exact), then a table of holdings with CUSIP, ISIN
-and SEDOL. Its layout is read in read_pdf() below.
+Outstanding: 4,905,492" (exact), then a table: Ticker, Live Cusip, ISIN,
+SEDOL, Security Name, Security Type, Currency, Coupon, Effective Date,
+Maturity, # Contracts, Par Value, Quantity Held, Notional Value, Market Value,
+% of Net Assets, and a "Total: $ ..." line (net assets). The table has no
+lines, so each word is placed in its column by its position under the
+header (the header repeats on each page; column positions differ by file).
 
-The raw PDF is always saved first (data/raw/Fidelity/), so it can be
-re-read if the layout changes.
+DATE RULE: same day. "Holding as of: 15-DEC-26" carries Dec 15 prices
+(NVDA 119.22 and AMZN 250.87 match other funds' Dec 15 files). The
+document's posting date ("December 16, 2026") is the day after.
+
+NAV saved = Total / shares outstanding (derived from exact numbers).
+
+The raw PDF is always kept in data/raw/Fidelity/ (under the posting date if
+it could not be read), so it can be re-read if the layout changes.
 """
 
 import datetime as dt
@@ -77,22 +87,146 @@ def fetch_pdf(cusip):
     return r.content, collection, posted
 
 
-def pdf_text(content):
-    import pdfplumber
-    with pdfplumber.open(io.BytesIO(content)) as pdf:
-        return "\n".join((p.extract_text() or "") for p in pdf.pages)
+HEADER = [["Ticker"], ["Live", "Cusip"], ["ISIN"], ["SEDOL"], ["Security", "Name"],
+          ["Security", "Type"], ["Currency"], ["Coupon"], ["Effective", "Date"], ["Maturity"],
+          ["#", "Contracts"], ["Par", "Value"], ["Quantity", "Held"], ["Notional", "Value"],
+          ["Market", "Value"], ["%", "of", "Net", "Assets"]]
+COLS = ["ticker", "cusip", "isin", "sedol", "name", "type", "currency", "coupon", "effective",
+        "maturity", "contracts", "par", "quantity", "notional", "market_value", "weight"]
+TEXT_COLS = 7   # the first 7 columns are text, left-aligned; the rest are right-aligned numbers
+
+# Fidelity's currency names -> codes (anything else falls back to common.currency_from_name).
+CURRENCIES = {
+    "US DOLLAR": "USD", "EUROPEAN MONETARY UNIT (EURO)": "EUR", "UK POUND": "GBP",
+    "NEW TAIWAN DOLLAR": "TWD", "JAPANESE YEN": "JPY", "ISRAEL SHEKEL": "ILS", "ISRAEL SHECKEL": "ILS",
+    "HONG KONG DOLLAR": "HKD", "AUSTRALIAN DOLLAR": "AUD", "CANADIAN DOLLAR": "CAD",
+    "KOREAN CURRENCY": "KRW", "SWISS FRANC": "CHF", "NEW ZEALAND DOLLAR": "NZD",
+    "NORWEGIAN KRONE": "NOK", "NORWEGIAN KRONA": "NOK", "SWEDISH KRONA": "SEK", "DANISH KRONE": "DKK",
+    "SINGAPORE DOLLAR": "SGD", "CHINESE YUAN RENMINBI": "CNY", "INDIAN RUPEE": "INR",
+}
+
+
+def header_columns(words):
+    """Find the header line on a page; returns [(x0, x1)] per column, or None."""
+    for i, w in enumerate(words):
+        if w["text"] != "Ticker" or i + 1 >= len(words) or words[i + 1]["text"] != "Live":
+            continue
+        line = [x for x in words if abs(x["top"] - w["top"]) < 3]
+        line.sort(key=lambda x: x["x0"])
+        k = line.index(w)
+        spans = []
+        for group in HEADER:
+            part = line[k:k + len(group)]
+            if [x["text"] for x in part] != group:
+                return None
+            spans.append((part[0]["x0"], part[-1]["x1"]))
+            k += len(group)
+        return spans, w["top"]
+    return None
+
+
+def split_line(line, spans):
+    """Put each word of one table line into its column."""
+    cells = {c: [] for c in COLS}
+    num_start = spans[TEXT_COLS][0] - 2
+    for w in sorted(line, key=lambda x: x["x0"]):
+        if w["text"] == "$":
+            continue
+        if w["x0"] < num_start:
+            col = 0
+            for i in range(TEXT_COLS):
+                if w["x0"] >= spans[i][0] - 2:
+                    col = i
+        else:
+            # right-aligned: nearest column by right edge
+            col = min(range(TEXT_COLS, len(COLS)), key=lambda i: abs(spans[i][1] - w["x1"]))
+        cells[COLS[col]].append(w["text"])
+    return {c: " ".join(v) for c, v in cells.items()}
 
 
 def read_pdf(content):
-    """Returns (label, shares_outstanding, rows). Raises if the layout is not understood."""
-    text = pdf_text(content)
+    """Returns (label, shares_outstanding, total_net_assets, list of line dicts)."""
+    import pdfplumber
+    lines_out = []
+    with pdfplumber.open(io.BytesIO(content)) as pdf:
+        text = "\n".join((p.extract_text() or "") for p in pdf.pages)
+        for page in pdf.pages:
+            words = page.extract_words()
+            found = header_columns(words)
+            if not found:
+                continue
+            spans, header_top = found
+            rows = {}
+            for w in words:
+                if w["top"] > header_top + 3:
+                    rows.setdefault(round(w["top"]), []).append(w)
+            for top in sorted(rows):
+                if any(w["text"] == "Total:" for w in rows[top]):
+                    continue
+                cells = split_line(rows[top], spans)
+                if not cells["weight"].endswith("%"):
+                    continue   # not a holdings line (footnotes, page number)
+                if not (cells["ticker"] or cells["name"] or cells["type"]):
+                    continue   # the "Total:" amounts (printed a little off the "Total:" word's line)
+                lines_out.append(cells)
     m = re.search(r"Holding as of:\s*(\d{1,2}-[A-Z]{3}-\d{2})", text)
     if not m:
         raise RuntimeError("holdings date not found in PDF")
     label = m.group(1)
     m = re.search(r"Current Shares Outstanding:\s*([\d,]+)", text)
     so = common.to_number(m.group(1)) if m else None
-    raise RuntimeError("table layout not read yet (raw PDF saved)")
+    m = re.search(r"Total:\s*\$?\s*(-?[\d,]+\.\d+)", text)
+    total = common.to_number(m.group(1)) if m else None
+    if not lines_out:
+        raise RuntimeError("no holdings lines read from PDF")
+    return label, so, total, lines_out
+
+
+def to_row(fund, as_of, label, c):
+    name = c["name"] or c["ticker"]
+    sec_type = c["type"].upper()
+    ticker = c["ticker"]
+    currency = ""
+    ids = [c["isin"], c["cusip"], c["sedol"]]
+    shares = common.to_number(c["quantity"])
+    if not sec_type and name.upper().startswith("NET OTHER ASSETS"):
+        line_type = "cash"
+    elif sec_type == "CURRENCY":
+        line_type = "cash"
+    elif sec_type in ("COMMON STOCK", "AMERICAN DEPOSIT RECEIPT", "GLOBAL DEPOSIT RECEIPT", "PREFERRED STOCK"):
+        line_type = "stock"
+    elif sec_type == "CENTRAL FUND" or "MONEY MARK" in name.upper():
+        line_type = "money_market"
+    elif "FUTURE" in sec_type:
+        line_type = "future"
+        shares = common.to_number(c["contracts"]) or shares
+    elif "OPTION" in sec_type:
+        line_type = "option"
+    elif "FUND" in sec_type:
+        line_type = "fund"
+    elif sec_type == "RIGHT":
+        line_type = "other"
+    else:
+        line_type = common.guess_line_type(name, sec_type, ticker)
+    if line_type == "cash":
+        ids, ticker, shares = [], "", None
+        cur_name = (c["currency"] or name).upper()
+        currency = CURRENCIES.get(cur_name) or common.currency_from_name(cur_name) or "USD"
+    if ticker.startswith("."):
+        ticker = ""   # Fidelity's internal fund codes like ".CFTAX"
+    if line_type in ("future", "option"):
+        ids = []
+    return common.holding_row(
+        fund, as_of, label,
+        name=name,
+        ticker=ticker,
+        ids=ids,
+        shares=shares,
+        market_value_usd=common.to_number(c["market_value"]),
+        weight_pct=common.weight_to_pct(c["weight"], is_fraction=False),
+        currency=currency,
+        line_type=line_type,
+    )
 
 
 def run():
@@ -104,25 +238,35 @@ def run():
         try:
             cusip = CUSIPS[fund]
             content, collection, posted = fetch_pdf(cusip)
-            # Save the PDF before reading it, under the day it was posted.
-            posted_day = common.parse_date(posted, ["%B %d, %Y"]) if posted else today
-            common.save_raw(COMPANY, posted_day, f"{fund}_daily_holdings_{collection}.pdf", content)
-
-            label, so, rows_in = read_pdf(content)
-            as_of = common.parse_date(label, ["%d-%b-%y"])
-            rows = [common.holding_row(fund, as_of, label, **r) for r in rows_in]
+            raw_name = f"{fund}_daily_holdings_{collection}.pdf"
+            try:
+                label, so, total, lines = read_pdf(content)
+                as_of = common.parse_date(label.title(), ["%d-%b-%y"])
+            except Exception:
+                # Keep the PDF (under the day it was posted) so the layout can be checked.
+                posted_day = common.parse_date(posted, ["%B %d, %Y"]) if posted else today
+                common.save_raw(COMPANY, posted_day, raw_name, content)
+                raise
+            common.save_raw(COMPANY, as_of, raw_name, content)
+            rows = [to_row(fund, as_of, label, c) for c in lines]
             saved = common.save_holdings(fund, as_of, rows)
             if so:
-                stats.append(common.stats_row(fund, as_of, label, shares_outstanding=so,
-                                              shares_method="reported", shares_margin="exact",
-                                              source=COMPANY))
+                stats.append(common.stats_row(
+                    fund, as_of, label, shares_outstanding=so, net_assets_usd=total,
+                    nav=round(total / so, 4) if total else None,
+                    shares_method="reported", shares_margin="exact", source=COMPANY))
+                so_note = f"shares out {so:,.0f}"
+            else:
+                so_note = "shares outstanding NOT found"
             types = {}
             for x in rows:
                 types[x["line_type"]] = types.get(x["line_type"], 0) + 1
             weights = sum(x["weight_pct"] or 0 for x in rows)
+            value = sum(x["market_value_usd"] or 0 for x in rows)
+            check = f", lines add to ${value:,.0f} vs total ${total:,.0f}" if total else ""
             report["funds"][fund] = (
                 f"{'saved' if saved else 'already had'} {len(rows)} lines for {as_of} {types}, "
-                f"weights {weights:.2f}%; shares out {so:,.0f}" if so else "shares outstanding NOT found"
+                f"weights {weights:.2f}%{check}; {so_note}"
             )
         except Exception as e:
             report["funds"][fund] = f"FAILED: {type(e).__name__}: {e}"
