@@ -29,7 +29,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 9 | TCW | 3 | One CSV per fund, includes shares outstanding | Live | Next day | Exact |
 | 10 | T. Rowe Price | 4 | Everything inside each fund page | Live | Next day (fund data has its own correct date) | Exact |
 | 11 | Baron | 2 | Holdings and NAV inside each fund page | Live | Same day | Estimated: holdings total ÷ same-day NAV, +/- 1% |
-| 12 | Goldman Sachs | 5 | Holdings complete | Not built | To check | Estimated: fund assets ÷ NAV |
+| 12 | Goldman Sachs | 5 | Data service request per fund | Live | Same day (LOUP: next day) | Estimated: fund assets ÷ NAV, +/- 200 to 2,000 shares (LOUP: exact) |
 | 13 | JPMorgan | 4 | Excel holdings file per fund plus a facts page | Not built | To check | Exact |
 | 14 | Neuberger Berman | 2 | Excel holdings file plus fund page | Blocked: Vercel bot check | To check | Exact |
 | 15 | Matthews | 4 | Holdings table on each fund page | Not built | To check | Estimated: fund assets ÷ NAV |
@@ -454,6 +454,18 @@ https://www.baroncapitalgroup.com/product-detail/{fund slug}
 **Workaround:** add up the holdings' market values (this includes the cash line) and divide by the NAV **from the same date as the holdings**. The script already saves NAV daily, so it can use the previous day's NAV. Rough check on Dec 15 using the wrong-day NAV: BCTK about 8.85M shares, RONB about 14.14M. Expect this to be accurate to within about 1%. It will catch real money moving in or out, but small changes may be noise.
 
 ## 12. Goldman Sachs (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): same day for GTOP, GTEK, GSGO, GDOC; next day for LOUP.** The four Goldman funds' holdings dated 2026-12-15 carry Dec 15 prices (Nvidia, Broadcom, Amazon, Meta matched Baron's Dec 15 file). LOUP's holdings are dated 2026-12-16 but carry Dec 15 prices (Datadog, Axon, Snowflake, Shopify match GTEK), so the collector files them under the trading day before. NAV and fund assets carry their own correct dates.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/goldman.py`).
+
+- Currency balances come as separate lines, with the currency code as the ticker and `CSH_` codes in the ID fields (for example "TAIWANESE DOLLAR", ticker TWD, ISIN `CSH_TWD`). They are saved as cash.
+- LOUP lists "Cash & Other" and a money market deposit account. It also publishes exact shares outstanding (`numberOfOutstandingShares`, 2,400,001 on Dec 15), so LOUP is not estimated.
+- The other four: fund assets ÷ NAV of the same date. The margin is worked out from the rounding (fund assets to $10,000, NAV to 1 cent): about +/- 200 shares for GDOC up to +/- 2,000 for GTOP.
+- Foreign stocks use a local ticker with no exchange (for example "2345" for Accton). On the first run every stock matched by ISIN, CUSIP or SEDOL, none by ticker alone.
+- LOUP's weights add to about 100.9%. Goldman's weights for LOUP are figured on a smaller total than the holdings add up to; they are saved as given.
+
+First run (Dec 15): GTOP 37 lines, GTEK 65, GSGO 54, GDOC 47, LOUP 32. All stocks got real IDs.
 
 **There's no file to download.** The fund page asks Goldman's data service for everything, and a Python script can send the same request. It is a POST with JSON, like Franklin's:
 
