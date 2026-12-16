@@ -24,7 +24,7 @@ Each company is tested one at a time before it goes into the collector.
 | 16 | BlackRock | 13 | Complete: one CSV per fund, includes exact shares outstanding |
 | 17 | Fidelity | 7 | Complete: daily holdings PDF per fund, includes exact shares outstanding (3-step fetch) |
 | 18 | First Trust | 15 | Complete: holdings page plus summary page with exact shares outstanding |
-| 19 | Invesco | 11 | Not tested |
+| 19 | Invesco | 11 | Complete: public data feed for holdings and exact shares outstanding |
 | 20 | State Street | 15 | Not tested (one daily ZIP file covers all SPDR funds) |
 | 21 | VanEck | 9 | Not tested |
 
@@ -639,6 +639,43 @@ Holdings are the previous trading day's (as of 12/15/2026 when checked Dec 16). 
 | ILDR | 75 | 9,450,002 | $315,294,367 |
 | FPWR | 65 | 900,002 | $31,721,802 |
 | XPND | 51 | 1,000,002 | $34,242,580 |
+
+## 19. Invesco (tested Dec 16, 2026)
+
+**Invesco's website reads from a public data feed, and the script can read it directly.** Funds are looked up by CUSIP (looking up by ticker does not work).
+
+Full holdings (JSON):
+
+```
+https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/{CUSIP}/holdings/fund?idType=cusip&productType=ETF
+```
+
+- Leave out `loadType`. The site's own call uses `loadType=initial`, which returns only the top 10.
+- Fields per holding: `ticker`, `issuerName`, `units`, `percentageOfTotalNetAssets`, `securityTypeName`, `marketValueBase`, `cusip`, `currency`. The file also has `effectiveDate` and `totalNumberOfHoldings`.
+
+Exact shares outstanding (JSON, field `sharesOutstanding`):
+
+```
+https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/{CUSIP}/prices?idType=cusip&productType=ETF&variationType=priceListing
+```
+
+To find a fund's CUSIP: `https://www.invesco.com/us/financial-products/etfs/holdings?audienceType=Investor&ticker={TICKER}` forwards to the fund page, which contains the CUSIP.
+
+All 11 checked (holdings dated 2026-12-15):
+
+| Ticker | CUSIP | Holdings | Shares outstanding |
+|---|---|---|---|
+| PSI | 46137V647 | 34 | 15,470,000 |
+| SOXQ | 46138G615 | 34 | 39,000,001 |
+| IGPT | 46137V639 | 114 | 13,900,000 |
+| KNCT | 46137V688 | 118 | 630,000 |
+| CQQQ | 46138E800 | 226 | 39,900,000 |
+| PTF | 46137V811 | 39 | 5,050,000 |
+| QQQJ | 46138G631 | 108 | 27,020,001 |
+| QQQS | 46138G482 | 205 | 530,001 |
+| PPA | 46137V100 | 73 | 45,840,000 |
+| PSCT | 46138E115 | 76 | 6,650,000 |
+| QQI | 46138G367 | 103 | 480,001 |
 
 ## Notes for the rest
 
