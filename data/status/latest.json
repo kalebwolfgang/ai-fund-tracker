@@ -1,23 +1,21 @@
 {
-  "run": "2026-12-16 17:15 UTC",
+  "run": "2026-12-16 17:22 UTC",
   "companies": {
-    "franklin": {
+    "janus": {
       "ok": true,
-      "source": "https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings",
+      "source": "https://www.janushenderson.com/en-us/investor/product/{slug}/full-holdings/",
       "funds": {
-        "IQM": "saved 71 lines for 2026-12-15 {'stock': 67, 'cash': 2, 'money_market': 1, 'other': 1}; shares out 750,000 as of 12/15/2026",
-        "HELX": "saved 70 lines for 2026-12-15 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/15/2026",
-        "XDAT": "saved 52 lines for 2026-12-15 {'stock': 49, 'money_market': 1, 'cash': 2}; shares out 150,000 as of 12/15/2026",
-        "FFOG": "saved 43 lines for 2026-12-15 {'cash': 2, 'stock': 40, 'money_market': 1}; shares out 8,598,775 as of 12/15/2026"
+        "JHAI": "saved 47 lines for 2026-12-15 {'stock': 46, 'cash': 1}; shares out about 899,736 (+/- 190) as of 12/15/2026",
+        "JXX": "saved 24 lines for 2026-12-15 {'stock': 23, 'cash': 1}; shares out about 750,098 (+/- 200) as of 12/15/2026"
       },
-      "stats_rows_added": 4
+      "stats_rows_added": 2
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 324,
-      "matched": 222,
-      "made_up_ids": 11,
-      "linked": 3,
+      "looked_up": 20,
+      "matched": 69,
+      "made_up_ids": 2,
+      "linked": 0,
       "still_waiting": 0
     }
   }
