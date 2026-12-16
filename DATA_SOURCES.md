@@ -306,7 +306,18 @@ https://www.janushenderson.com/en-us/investor/product/{fund slug}/
 | JHAI | global-artificial-intelligence-etf-jhai | 47 | 0.90M | $23.87M |
 | JXX | transformational-growth-etf-jxx | 24 | 0.75M | $19.12M |
 
-**Note:** shares outstanding is rounded to the nearest 10,000 (for example 0.90M), so very small share changes will not show. Normal fund inflows and outflows move in bigger blocks than that, so the signal still works.
+**Shares outstanding is rounded** to the nearest 10,000 on the site (for example 0.90M). No exact figure was found: it is not in the page code, and the page loads no hidden data for it (checked Dec 16, 2026).
+
+**Workaround: Total Net Assets divided by NAV.** Both are on the fund page. Total Net Assets is rounded to $10,000, so this estimate is accurate to within a few hundred shares instead of 10,000:
+
+| Ticker | Total net assets | NAV | Estimated shares | Site shows |
+|---|---|---|---|---|
+| JHAI | $23.87M | $26.53 | about 899,700 | 0.90M |
+| JXX | $19.12M | $25.49 | about 750,100 | 0.75M |
+
+Both funds were most likely at exactly 900,000 and 750,000 shares that day. Funds add or remove shares in fixed blocks, so the script can round the estimate to the nearest block once the block size is known from a few days of data.
+
+Adding up the holdings and dividing by NAV was also tried. It was less accurate (off by about 6,000 shares) because the holdings date is a day behind the NAV date and the total leaves out fund expenses owed.
 
 ## Notes for the rest
 
