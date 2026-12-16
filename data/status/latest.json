@@ -1,23 +1,32 @@
 {
-  "run": "2026-12-16 18:02 UTC",
+  "run": "2026-12-16 18:13 UTC",
   "companies": {
-    "matthews": {
+    "blackrock": {
       "ok": true,
-      "source": "https://www.matthewsasia.com/funds/etfs/{slug}/",
+      "source": "https://www.ishares.com/us/products/{id}/{slug}/latest-holdings.csv",
       "funds": {
-        "MINV": "saved 42 lines for 2026-12-15 (label 12/16/2026) {'stock': 38, 'cash': 4}, weights 100.0%; estimated shares out 3,549,815 +/- 600 as of 2026-12-15; note: holdings add to $116,118,570, -20% vs fund assets",
-        "MCHS": "saved 47 lines for 2026-12-15 (label 12/16/2026) {'stock': 43, 'cash': 4}, weights 100.0%; estimated shares out 400,121 +/- 300 as of 2026-12-15",
-        "MKOR": "saved 52 lines for 2026-12-15 (label 12/16/2026) {'stock': 51, 'cash': 1}, weights 100.0%; estimated shares out 2,253,339 +/- 400 as of 2026-12-15; note: holdings add to $81,648,759, -23% vs fund assets",
-        "MEMS": "saved 87 lines for 2026-12-15 (label 12/16/2026) {'stock': 81, 'cash': 6}, weights 99.7%; estimated shares out 720,074 +/- 400 as of 2026-12-15; note: holdings add to $18,295,529, -6% vs fund assets"
+        "BAI": "saved 78 lines for 2026-12-15 {'stock': 64, 'money_market': 1, 'cash': 4, 'other': 9}, weights 99.98%; shares out 318,840,000",
+        "TEK": "saved 68 lines for 2026-12-14 {'stock': 56, 'money_market': 1, 'cash': 6, 'other': 5}, weights 99.97%; shares out 1,160,000",
+        "RBTX": "saved 63 lines for 2026-12-15 {'stock': 45, 'cash': 7, 'money_market': 1, 'other': 10}, weights 100.00%; shares out 760,000",
+        "IDEF": "saved 167 lines for 2026-12-15 {'stock': 153, 'money_market': 1, 'cash': 12, 'future': 1}, weights 100.00%; shares out 62,060,000",
+        "THRO": "saved 293 lines for 2026-12-15 {'stock': 289, 'money_market': 1, 'cash': 2, 'future': 1}, weights 100.00%; shares out 268,880,000",
+        "SOXX": "saved 34 lines for 2026-12-15 {'stock': 30, 'money_market': 1, 'cash': 2, 'future': 1}, weights 99.99%; shares out 298,000,000",
+        "IGV": "saved 110 lines for 2026-12-15 {'stock': 105, 'money_market': 1, 'cash': 2, 'future': 2}, weights 99.98%; shares out 120,650,000",
+        "IHAK": "saved 49 lines for 2026-12-14 {'stock': 34, 'money_market': 1, 'cash': 12, 'other': 1, 'future': 1}, weights 99.96%; shares out 17,800,000",
+        "ARTY": "saved 77 lines for 2026-12-15 {'stock': 50, 'cash': 15, 'money_market': 1, 'other': 10, 'future': 1}, weights 99.99%; shares out 54,400,000",
+        "AIBF": "saved 103 lines for 2026-12-15 {'stock': 99, 'money_market': 1, 'cash': 2, 'future': 1}, weights 100.01%; shares out 10,760,000",
+        "IDGT": "saved 31 lines for 2026-12-15 {'stock': 25, 'cash': 2, 'money_market': 1, 'future': 3}, weights 100.03%; shares out 2,350,000",
+        "POWR": "saved 80 lines for 2026-12-15 {'stock': 65, 'money_market': 1, 'cash': 12, 'future': 2}, weights 99.94%; shares out 17,950,000",
+        "IDRV": "saved 78 lines for 2026-12-14 {'cash': 16, 'stock': 53, 'money_market': 1, 'other': 6, 'future': 2}, weights 100.00%; shares out 5,100,000"
       },
-      "stats_rows_added": 4
+      "stats_rows_added": 13
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 294,
-      "matched": 213,
-      "made_up_ids": 15,
-      "linked": 0,
+      "looked_up": 365,
+      "matched": 1067,
+      "made_up_ids": 153,
+      "linked": 11,
       "still_waiting": 0
     }
   }
