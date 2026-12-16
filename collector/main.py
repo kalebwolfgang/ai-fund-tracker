@@ -32,6 +32,7 @@ ACTIVE = [
     "troweprice",
     "baron",
     "goldman",
+    "jpmorgan",
 ]
 
 
