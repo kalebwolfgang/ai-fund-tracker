@@ -41,6 +41,8 @@ The sweet spot to watch for: **2 or 3 Scouts plus at least 1 Picker** moving int
 
 ## How it will work
 
+**Rule: no AI in the daily process.** Everything runs on plain Python scripts. The scripts download public files, save them, and compare them with simple math. AI was only used once, to find where each company posts its data.
+
 1. **Collect (every weekday).** A GitHub Action downloads each company's daily holdings file and saves a dated copy in this repo.
 2. **Compare.** Each day is compared to the day before:
    - new stocks added
