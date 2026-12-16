@@ -11,7 +11,7 @@ Each company is tested one at a time before it goes into the collector.
 | 3 | Global X | 18 | Complete: full holdings are inside each fund page |
 | 4 | KraneShares | 10 | Complete: one CSV per fund, predictable link |
 | 5 | Amplify | 9 | Complete: one daily file covers all 9 |
-| 6 | Alger | 5 | Holdings complete; shares outstanding still to solve |
+| 6 | Alger | 5 | Complete: one CSV per fund plus a data page for shares outstanding |
 | 7 | Franklin Templeton | 4 | Not tested |
 | 8 | Janus Henderson | 2 | Not tested |
 | 9 | TCW | 3 | Not tested |
@@ -222,9 +222,23 @@ All 5 checked on Dec 15, 2026:
 
 Fund pages: `https://www.alger.com/pages/Products.aspx?productCode={code}`
 
-**Still to solve: shares outstanding.** It shows on each fund page (ALAI: 13,962,500 shares, net assets $519,981,194 on Dec 15). But it is filled in after the page loads, so a simple page download does not see it. Options:
-- find the file the page loads it from, or
-- use the SEC's quarterly data and the holdings total for fund size between quarters.
+**Shares outstanding** comes from a separate Alger data page. The fund page loads it in the background. This page has it in plain text, so a simple download works:
+
+```
+https://www-sse-rem.alger.com/ProductPages/?productCode={code}&vehicle=ETF
+```
+
+Read the value labeled `sfpSharesOutstanding`. There is also `sfpTotalNetAssets` for total fund size.
+
+All 5 checked on Dec 15, 2026:
+
+| Ticker | Product code | Shares outstanding |
+|---|---|---|
+| ALAI | 2494 | 13,962,500 |
+| CNEQ | 2495 | 29,850,000 |
+| ATFV | 2489 | 5,900,000 |
+| FRTY | 2490 | 5,825,000 |
+| INVN | 2496 | 400,000 |
 
 ## Notes for the rest
 
