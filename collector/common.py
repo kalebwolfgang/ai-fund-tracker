@@ -245,9 +245,33 @@ def sort_identifier(value):
 # Line types
 # ---------------------------------------------------------------------------
 
+CURRENCY_NAMES = {
+    "US DOLLAR": "USD", "U.S. DOLLAR": "USD", "EURO": "EUR", "CHINESE YUAN": "CNY",
+    "CHINESE RENMINBI": "CNY", "YUAN RENMINBI": "CNY", "OFFSHORE CHINESE YUAN": "CNH",
+    "SOUTH KOREA WON": "KRW", "SOUTH KOREAN WON": "KRW", "KOREAN WON": "KRW",
+    "NEW TAIWAN DOLLAR": "TWD", "JAPANESE YEN": "JPY", "BRITISH POUND": "GBP",
+    "POUND STERLING": "GBP", "HONG KONG DOLLAR": "HKD", "CANADIAN DOLLAR": "CAD",
+    "AUSTRALIAN DOLLAR": "AUD", "SWISS FRANC": "CHF", "INDIAN RUPEE": "INR",
+    "SWEDISH KRONA": "SEK", "DANISH KRONE": "DKK", "NORWEGIAN KRONE": "NOK",
+    "SINGAPORE DOLLAR": "SGD", "ISRAELI SHEKEL": "ILS", "NEW ISRAELI SHEQEL": "ILS",
+    "BRAZILIAN REAL": "BRL", "MEXICAN PESO": "MXN", "SOUTH AFRICAN RAND": "ZAR",
+    "INDONESIAN RUPIAH": "IDR", "MALAYSIAN RINGGIT": "MYR", "THAI BAHT": "THB",
+    "PHILIPPINE PESO": "PHP", "POLISH ZLOTY": "PLN", "NEW ZEALAND DOLLAR": "NZD",
+}
+
+
+def currency_from_name(name):
+    """If a line is just a currency balance (e.g. 'EURO'), return its code."""
+    n = re.sub(r"\s+", " ", (name or "").upper()).strip()
+    n = re.sub(r"^(CASH|CURRENCY)[: -]+", "", n)
+    return CURRENCY_NAMES.get(n, "")
+
+
 def guess_line_type(name="", security_type="", ticker="", money_market_flag=""):
     """Decide the line type from the words the company uses."""
     text = f"{name} {security_type} {ticker}".upper()
+    if currency_from_name(name) or re.fullmatch(r"\s*CASH( & OTHER| AND OTHER)?\s*", (name or "").upper()):
+        return "cash"
     if str(money_market_flag).strip().upper() in ("Y", "YES", "TRUE", "1"):
         return "money_market"
     if re.search(r"\bSWAP\b|\bTRS\b", text):
@@ -286,7 +310,7 @@ def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=Non
         "market_value_usd": market_value_usd,
         "weight_pct": weight_pct,
         "price_usd": price(market_value_usd, shares),
-        "currency": (currency or "").strip(),
+        "currency": (currency or "").strip() or currency_from_name(name),
     }
     for raw in ids:
         for k, v in sort_identifier(raw).items():
