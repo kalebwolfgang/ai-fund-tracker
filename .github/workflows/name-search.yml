@@ -1,0 +1,35 @@
+name: Name search
+
+# Manual only: looks up stock lines that have a name but no code (see
+# collector/name_search.py) and saves candidates to data/status/name_search.csv
+# to be checked by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - env:
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
+        run: python -m collector.name_search
+      - name: Save result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add data/status/name_search.csv
+          git commit -m "Name search candidates" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
