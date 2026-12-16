@@ -101,6 +101,7 @@ Things noted but not done yet:
 - **Janus Henderson share estimates:** once a few weeks of data show the block size the funds add or remove shares in, round the estimate to the nearest block.
 - **Alger shares outstanding:** its data page can run several days behind the holdings file. It is saved under its own date; watch how often it updates.
 - **Private companies across funds:** the same private company is named differently by each fund company (for example Anthropic "pre-IPO shares" vs "restricted shares"), so private holdings don't line up yet. A name-matching list like `company_links.csv` could fix this. When a private company goes public, add it to `company_links.csv`.
+- **State Street and VanEck history:** their NAV history files have daily shares outstanding and net assets back to each fund's start (State Street: 570 to 6,589 days per fund). Only the current day is saved now; loading the full history into `fund_stats.csv` would give years of money-in and money-out data right away.
 - **Monthly check of estimated shares outstanding** against SEC filings, to see whether the estimates stay within their stated margin.
 - **Link ADRs to local listings** (for example TSM and 2330 TT) so the same company lines up across funds.
 - **Speed:** the stock ID step reads every saved holdings file on each run. That is fine now but will get slow after months of data; it should only look at new files.
