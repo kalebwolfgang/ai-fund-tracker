@@ -30,6 +30,7 @@ ACTIVE = [
     "janus",
     "tcw",
     "troweprice",
+    "baron",
 ]
 
 
