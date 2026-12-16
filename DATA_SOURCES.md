@@ -17,7 +17,7 @@ Each company is tested one at a time before it goes into the collector.
 | 9 | TCW | 3 | Complete: one CSV per fund, includes shares outstanding |
 | 10 | T. Rowe Price | 4 | Complete: everything is inside each fund page |
 | 11 | Baron | 2 | Holdings complete; shares outstanding must be estimated |
-| 12 | Goldman Sachs | 5 | Not tested |
+| 12 | Goldman Sachs | 5 | Holdings complete; shares outstanding estimated from fund assets / NAV |
 | 13 | JPMorgan | 4 | Not tested (PDF holdings file confirmed, CSV not yet found) |
 | 14 | Neuberger Berman | 2 | Not tested |
 | 15 | Matthews | 4 | Not tested |
@@ -391,6 +391,54 @@ https://www.baroncapitalgroup.com/product-detail/{fund slug}
 **Shares outstanding is not published by Baron.** It is not on the page, in the page data or in any background data (checked Dec 16, 2026). Net assets on the page are only updated quarterly.
 
 **Workaround:** add up the holdings' market values (this includes the cash line) and divide by the NAV **from the same date as the holdings**. The script already saves NAV daily, so it can use the previous day's NAV. Rough check on Dec 15 using the wrong-day NAV: BCTK about 8.85M shares, RONB about 14.14M. Expect this to be accurate to within about 1%. It will catch real money moving in or out, but small changes may be noise.
+
+## 12. Goldman Sachs (tested Dec 16, 2026)
+
+**There's no file to download.** The fund page asks Goldman's data service for everything, and a Python script can send the same request. It is a POST with JSON, like Franklin's:
+
+```
+https://am.gs.com/services/funds
+```
+
+Request body (a trimmed version of the site's own request, built from its field names; confirm on the first script run):
+
+```json
+{
+  "operationName": "getFundsDetail",
+  "variables": {
+    "fundDetailRequest": { "country": "us", "language": "en", "audience": "institutions",
+                           "pvNumber": "PV103849", "shareClassId": "38149W812" }
+  },
+  "query": "query getFundsDetail($fundDetailRequest: FundDetailRequest) { fundsDetail(fundDetailRequest: $fundDetailRequest) { ticker basePrice { asAtDate label value currency } quickStats { label asAtDate value currency suffix } allHoldings { asAtDate holdings { cusip date holding isin marketValue numberOfShares portfolio sedol ticker } } } }"
+}
+```
+
+What comes back:
+
+- `allHoldings`: the full list with name, ticker, ISIN, CUSIP, SEDOL, share count (`numberOfShares`), market value and weight (`portfolio`), plus the date.
+- `quickStats`: includes `totalFundAssetsDaily` (fund size, in millions, rounded to $10,000).
+- `basePrice` and a `netAssetValue` stat: the NAV. Use the one with two decimals.
+
+| Ticker | Fund | pvNumber | shareClassId | Holdings (date) | Fund assets | NAV |
+|---|---|---|---|---|---|---|
+| GTOP | Technology Opportunities ETF | PV109507 | 38149W432 | 37 (12/14) | $583.57M | $40.36 |
+| GTEK | Future Tech Leaders Equity ETF | PV103849 | 38149W812 | 65 (12/14) | $200.98M | $46.20 |
+| GSGO | Growth Opportunities ETF | PV109510 | 38149W440 | 54 (12/14) | $155.04M | $36.36 |
+| GDOC | Future Health Care Equity ETF | PV103944 | 38149W770 | 46 (12/14) | $20.17M | $38.42 |
+| LOUP | Innovator Deepwater Frontier Tech ETF | PV110151 | 45782C862 | 32 (12/16) | $156.16M (12/15) | not recorded |
+
+Fund pages: `https://am.gs.com/en-us/institutions/funds/detail/{pvNumber}/{shareClassId}/{fund name}`
+
+LOUP is an Innovator fund (Innovator ETFs is now part of Goldman Sachs). Goldman's service covers it the same way.
+
+**Shares outstanding is not published.** Workaround, same as Janus: fund assets ÷ NAV, both from the same date. Fund assets are rounded to $10,000, so this lands within a few hundred shares:
+
+| Ticker | Estimated shares |
+|---|---|
+| GTOP | about 14,459,000 |
+| GTEK | about 4,350,000 |
+| GSGO | about 4,264,000 |
+| GDOC | about 525,000 |
 
 ## Notes for the rest
 
