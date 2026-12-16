@@ -26,6 +26,7 @@ ACTIVE = [
     "kraneshares",
     "amplify",
     "alger",
+    "franklin",
 ]
 
 
