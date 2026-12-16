@@ -53,9 +53,15 @@ def _clean(text):
     return re.sub(r"[^A-Z0-9]+", "_", (text or "").upper()).strip("_")[:60]
 
 
+LOOKUP_TYPES = {"stock", "fund", "bond", "money_market", "other"}
+
+
 def candidate_lookups(row):
-    """The lookups to try for one line, best first."""
+    """The lookups to try for one line, best first. Swaps, futures, options
+    and cash get no lookup: they are not listed securities."""
     out = []
+    if row.get("line_type") not in LOOKUP_TYPES:
+        return out
     if row.get("figi"):
         out.append(("ID_BB_GLOBAL", row["figi"], None))
     if row.get("isin"):

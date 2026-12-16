@@ -24,6 +24,7 @@ ACTIVE = [
     # "wisdomtree",  # paused: Cloudflare blocks scripts (see DATA_SOURCES.md)
     # "globalx",     # paused: Vercel Security Checkpoint blocks scripts (see DATA_SOURCES.md)
     "kraneshares",
+    "amplify",
 ]
 
 
