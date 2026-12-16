@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-16 21:12 UTC",
+  "run": "2026-12-16 22:09 UTC",
   "companies": {
     "inbox": {
       "ok": true,
@@ -10,10 +10,10 @@
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 0,
+      "looked_up": 19,
       "matched": 0,
       "made_up_ids": 0,
-      "linked": 0,
+      "linked": 60,
       "still_waiting": 0
     }
   }
