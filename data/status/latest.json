@@ -1,0 +1,28 @@
+{
+  "run": "2026-12-16 16:14 UTC",
+  "companies": {
+    "roundhill": {
+      "ok": true,
+      "source": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12152026.csv",
+      "funds": {
+        "CABZ": "saved 6 lines for 2026-12-15 (label 12/16/2026) {'stock': 4, 'money_market': 2}",
+        "CCML": "saved 16 lines for 2026-12-15 (label 12/16/2026) {'stock': 7, 'swap': 6, 'bond': 1, 'money_market': 2}",
+        "CHAT": "saved 44 lines for 2026-12-15 (label 12/16/2026) {'stock': 42, 'money_market': 2}",
+        "DRAM": "saved 28 lines for 2026-12-15 (label 12/16/2026) {'stock': 15, 'swap': 5, 'bond': 6, 'money_market': 2}",
+        "HUMN": "saved 42 lines for 2026-12-15 (label 12/16/2026) {'stock': 38, 'bond': 1, 'swap': 1, 'money_market': 2}",
+        "LYTE": "saved 21 lines for 2026-12-15 (label 12/16/2026) {'swap': 8, 'stock': 10, 'bond': 1, 'money_market': 2}",
+        "MARS": "saved 30 lines for 2026-12-15 (label 12/16/2026) {'stock': 28, 'money_market': 2}",
+        "NCLD": "saved 23 lines for 2026-12-15 (label 12/16/2026) {'swap': 4, 'bond': 1, 'stock': 16, 'money_market': 2}",
+        "QC": "saved 18 lines for 2026-12-15 (label 12/16/2026) {'swap': 3, 'bond': 1, 'stock': 12, 'money_market': 2}"
+      },
+      "stats_rows_added": 9
+    },
+    "_stock_ids": {
+      "ok": true,
+      "looked_up": 319,
+      "matched": 179,
+      "made_up_ids": 49,
+      "still_waiting": 0
+    }
+  }
+}
