@@ -1,23 +1,23 @@
 {
-  "run": "2026-12-16 17:32 UTC",
+  "run": "2026-12-16 17:37 UTC",
   "companies": {
     "troweprice": {
       "ok": true,
       "source": "https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/{page}.html",
       "funds": {
-        "TTEQ": "saved 85 lines for 2026-12-15 (label 2026-12-16) {'stock': 77, 'cash': 5, 'other': 3}; shares out 13,750,000 as of 2026-12-15",
-        "TNXT": "saved 257 lines for 2026-12-15 (label 2026-12-16) {'cash': 10, 'stock': 247}; shares out 675,000 as of 2026-12-15",
-        "TDNA": "saved 83 lines for 2026-12-15 (label 2026-12-16) {'stock': 82, 'cash': 1}; shares out 475,000 as of 2026-12-15",
-        "TMSL": "saved 278 lines for 2026-12-15 (label 2026-12-16) {'cash': 3, 'stock': 275}; shares out 84,000,000 as of 2026-12-15"
+        "TTEQ": "already had 85 lines for 2026-12-15 (label 2026-12-16) {'stock': 77, 'cash': 5, 'other': 3}; shares out 13,750,000 as of 2026-12-15",
+        "TNXT": "already had 257 lines for 2026-12-15 (label 2026-12-16) {'cash': 10, 'stock': 247}; shares out 675,000 as of 2026-12-15",
+        "TDNA": "already had 83 lines for 2026-12-15 (label 2026-12-16) {'stock': 82, 'cash': 1}; shares out 475,000 as of 2026-12-15",
+        "TMSL": "already had 278 lines for 2026-12-15 (label 2026-12-16) {'cash': 3, 'stock': 275}; shares out 84,000,000 as of 2026-12-15"
       },
-      "stats_rows_added": 4
+      "stats_rows_added": 0
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 733,
-      "matched": 634,
-      "made_up_ids": 66,
-      "linked": 3,
+      "looked_up": 23,
+      "matched": 29,
+      "made_up_ids": 0,
+      "linked": 0,
       "still_waiting": 0
     }
   }
