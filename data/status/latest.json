@@ -1,34 +1,25 @@
 {
-  "run": "2026-12-16 18:26 UTC",
+  "run": "2026-12-16 18:28 UTC",
   "companies": {
     "fidelity": {
-      "ok": false,
+      "ok": true,
       "source": "https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={cusip}",
       "funds": {
-        "FBOT": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
-        "FDTX": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
-        "FDCF": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
-        "FCLD": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
-        "FDRV": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
-        "FTEC": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
-        "FRNW": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)"
+        "FBOT": "saved 55 lines for 2026-12-15 {'stock': 47, 'money_market': 2, 'cash': 6}, weights 100.02%, lines add to $161,637,524 vs total $161,637,524; shares out 4,905,492",
+        "FDTX": "saved 52 lines for 2026-12-15 {'money_market': 2, 'stock': 43, 'cash': 7}, weights 100.02%, lines add to $242,633,743 vs total $242,633,743; shares out 5,188,469",
+        "FDCF": "saved 39 lines for 2026-12-15 {'stock': 33, 'money_market': 2, 'cash': 4}, weights 99.98%, lines add to $77,794,007 vs total $77,794,007; shares out 1,607,063",
+        "FCLD": "saved 61 lines for 2026-12-15 {'stock': 50, 'money_market': 1, 'cash': 9, 'future': 1}, weights 99.99%, lines add to $121,877,738 vs total $121,877,738; shares out 3,400,000",
+        "FDRV": "saved 62 lines for 2026-12-15 {'money_market': 1, 'stock': 50, 'cash': 10, 'future': 1}, weights 99.97%, lines add to $19,182,070 vs total $19,182,070; shares out 1,450,000",
+        "FTEC": "saved 293 lines for 2026-12-15 {'stock': 286, 'money_market': 2, 'other': 1, 'future': 2, 'cash': 2}, weights 99.97%, lines add to $17,785,024,852 vs total $17,785,024,852; shares out 75,200,000",
+        "FRNW": "saved 66 lines for 2026-12-15 {'money_market': 2, 'stock': 49, 'cash': 14, 'future': 1}, weights 100.02%, lines add to $80,253,896 vs total $80,253,896; shares out 4,300,000"
       },
-      "stats_rows_added": 0,
-      "problems": [
-        "FBOT",
-        "FDTX",
-        "FDCF",
-        "FCLD",
-        "FDRV",
-        "FTEC",
-        "FRNW"
-      ]
+      "stats_rows_added": 7
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 0,
-      "matched": 0,
-      "made_up_ids": 0,
+      "looked_up": 936,
+      "matched": 559,
+      "made_up_ids": 69,
       "linked": 0,
       "still_waiting": 0
     }
