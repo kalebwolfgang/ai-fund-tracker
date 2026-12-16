@@ -1,37 +1,6 @@
 {
-  "run": "2026-12-16 18:51 UTC",
+  "run": "2026-12-16 18:54 UTC",
   "companies": {
-    "invesco": {
-      "ok": false,
-      "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/{CUSIP}/holdings/fund?idType=cusip&productType=ETF",
-      "funds": {
-        "PSI": "FAILED: RuntimeError: holdings HTTP 406",
-        "SOXQ": "FAILED: RuntimeError: holdings HTTP 406",
-        "IGPT": "FAILED: RuntimeError: holdings HTTP 406",
-        "KNCT": "FAILED: RuntimeError: holdings HTTP 406",
-        "CQQQ": "FAILED: RuntimeError: holdings HTTP 406",
-        "PTF": "FAILED: RuntimeError: holdings HTTP 406",
-        "QQQJ": "FAILED: RuntimeError: holdings HTTP 406",
-        "QQQS": "FAILED: RuntimeError: holdings HTTP 406",
-        "PPA": "FAILED: RuntimeError: holdings HTTP 406",
-        "PSCT": "FAILED: RuntimeError: holdings HTTP 406",
-        "QQI": "FAILED: RuntimeError: holdings HTTP 406"
-      },
-      "stats_rows_added": 0,
-      "problems": [
-        "PSI",
-        "SOXQ",
-        "IGPT",
-        "KNCT",
-        "CQQQ",
-        "PTF",
-        "QQQJ",
-        "QQQS",
-        "PPA",
-        "PSCT",
-        "QQI"
-      ]
-    },
     "_stock_ids": {
       "ok": true,
       "looked_up": 0,
