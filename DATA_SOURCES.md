@@ -35,7 +35,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 15 | Matthews | 4 | Holdings table on each fund page | Live | Next day | Estimated: fund assets ÷ NAV, +/- 300 to 600 shares |
 | 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Live | Same day (each file updates on its own) | Exact |
 | 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Live | Same day | Exact |
-| 18 | First Trust | 15 | Holdings page plus summary page | Not built | To check | Exact |
+| 18 | First Trust | 15 | Holdings page plus summary page | Live | Same day | Exact |
 | 19 | Invesco | 11 | Public data feed (needs an `Accept: application/json` header) | Not built | To check | Exact |
 | 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Not built | To check | Exact |
 | 21 | VanEck | 9 | Excel holdings plus daily NAV and fund size history | Not built | To check | Derived: fund size ÷ NAV |
@@ -726,6 +726,17 @@ All 7 checked on Dec 16, 2026 (every PDF downloaded fine):
 First run (Dec 15): FBOT 55 lines, FDTX 52, FDCF 39, FCLD 61, FDRV 62, FTEC 293, FRNW 66. In every fund the lines add up exactly to the PDF's Total, and every stock got a real ID (none by ticker alone).
 
 ## 18. First Trust (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): same day.** Holdings "as of 12/15/2026" carry Dec 15 prices (Amazon 250.87 matches other funds' Dec 15 files). The summary page's "Current Fund Data (as of 12/15/2026)" block has the same date.
+
+**Collector status (Dec 16, 2026): live** (`collector/readers/firsttrust.py`).
+
+- The holdings table is `class="fundSilverGrid"`. FPWR has no Classification column, so columns are read by their header names.
+- Identifier is a Bloomberg-style ticker ("700.HK", "QQ/.LN"); the reader writes it as "700 HK". The CUSIP column holds a CUSIP for US stocks and a CINS number for foreign ones, and that is what the stocks matched on.
+- Currency balances have Identifier "$USD", "$KRW" and so on, and are saved as cash.
+- Shares outstanding, total net assets and closing NAV come from the summary page.
+
+First run (Dec 15): all 15 funds saved, weights 99.96% to 100.06%. All 953 stock lines got real IDs (by CUSIP or CINS, none by ticker alone); a name check found no wrong matches.
 
 **Two plain pages per fund, both readable with a simple download.** Only the ticker changes.
 
