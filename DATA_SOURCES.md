@@ -14,7 +14,7 @@ Each company is tested one at a time before it goes into the collector.
 | 6 | Alger | 5 | Complete: one CSV per fund plus a data page for shares outstanding |
 | 7 | Franklin Templeton | 4 | Complete: data request per fund (holdings and shares outstanding) |
 | 8 | Janus Henderson | 2 | Complete: full holdings page plus fund page |
-| 9 | TCW | 3 | Not tested |
+| 9 | TCW | 3 | Complete: one CSV per fund, includes shares outstanding |
 | 10 | T. Rowe Price | 4 | Not tested |
 | 11 | Baron | 2 | Not tested |
 | 12 | Goldman Sachs | 5 | Not tested |
@@ -318,6 +318,34 @@ https://www.janushenderson.com/en-us/investor/product/{fund slug}/
 Both funds were most likely at exactly 900,000 and 750,000 shares that day. Funds add or remove shares in fixed blocks, so the script can round the estimate to the nearest block once the block size is known from a few days of data.
 
 Adding up the holdings and dividing by NAV was also tried. It was less accurate (off by about 6,000 shares) because the holdings date is a day behind the NAV date and the total leaves out fund expenses owed.
+
+## 9. TCW (tested Dec 16, 2026)
+
+**Each fund has its own daily CSV at a fixed address**, and it includes everything we need in one file:
+
+```
+https://www.tcw.com/data/portfolio/holdings/{TICKER}_hold.csv
+```
+
+Columns:
+
+```
+ETF Ticker, Date, ISIN, CUSIP, SEDOL, Ticker, Description, Security Type, Market Value,
+Maturity Date, Shares, Security Price, Asset Currency, Shares Outstanding, Total Net Assets, Weight
+```
+
+- **Shares outstanding is exact**, and total net assets is to the cent, on every row. No extra source is needed.
+- The file name never changes and is overwritten daily, so the script must save a dated copy.
+
+All 3 checked (files dated 2026-12-15):
+
+| Ticker | Holdings rows | Shares outstanding | Net assets |
+|---|---|---|---|
+| AIFD | 64 | 2,539,741 | $106,564,131 |
+| PWRD | 54 | 13,940,000 | $1,329,048,066 |
+| SUPP | 54 | 150,000 | $10,192,963 |
+
+Fund pages: `https://www.tcw.com/products/etfs/{fund name}/{ticker in lowercase}`
 
 ## Notes for the rest
 
