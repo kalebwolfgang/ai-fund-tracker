@@ -1,17 +1,17 @@
 {
-  "run": "2026-12-16 18:25 UTC",
+  "run": "2026-12-16 18:26 UTC",
   "companies": {
     "fidelity": {
       "ok": false,
       "source": "https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={cusip}",
       "funds": {
-        "FBOT": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
-        "FDTX": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
-        "FDCF": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
-        "FCLD": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
-        "FDRV": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
-        "FTEC": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
-        "FRNW": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page"
+        "FBOT": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
+        "FDTX": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
+        "FDCF": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
+        "FCLD": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
+        "FDRV": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
+        "FTEC": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)",
+        "FRNW": "FAILED: RuntimeError: table layout not read yet (raw PDF saved)"
       },
       "stats_rows_added": 0,
       "problems": [
