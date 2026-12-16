@@ -77,8 +77,24 @@ def load_stats():
     return stats
 
 
+def load_links():
+    """listing_links.csv: different listings of one company (ADR and home
+    market, Hong Kong H shares and mainland A shares). Checked by hand."""
+    links = {}
+    path = os.path.join(common.ROOT, "listing_links.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(line for line in f if not line.startswith("#")):
+                links[r["security_id"]] = r["same_company_as"]
+    return links
+
+
+LINKS = {}
+
+
 def stock_key(r):
-    return r["security_id"] or ("NAME:" + (r["name"] or "").upper())
+    k = r["security_id"] or ("NAME:" + (r["name"] or "").upper())
+    return LINKS.get(k, k)
 
 
 def load_day(path, net_assets=None):
@@ -105,13 +121,22 @@ def load_day(path, net_assets=None):
             if r["line_type"] != "stock":
                 continue
             k = stock_key(r)
+            line["listing"] = r["security_id"]
+            if k != r["security_id"]:
+                line["company_id"] = k
             s = stocks.get(k)
             if s is None:
                 stocks[k] = dict(line, id=k)
-            else:   # the same stock on two lines: add them up
-                for f_ in ("shares", "value", "weight"):
-                    if line[f_] is not None:
-                        s[f_] = (s[f_] or 0) + line[f_]
+            else:   # the same company on two lines: add them up
+                if s["listing"] != line["listing"]:
+                    s["shares"] = None          # shares of two different listings don't add up
+                    s["listing"] = "several"
+                    line_shares = None
+                else:
+                    line_shares = line["shares"]
+                for f_, v in (("shares", line_shares), ("value", line["value"]), ("weight", line["weight"])):
+                    if v is not None and not (f_ == "shares" and s["listing"] == "several"):
+                        s[f_] = (s[f_] or 0) + v
     return lines, stocks
 
 
@@ -119,6 +144,8 @@ def compare(prev, cur):
     """Changes between two days of one fund's stock lines."""
     pct = {}
     for k in prev.keys() & cur.keys():
+        if prev[k]["listing"] != cur[k]["listing"]:
+            continue                            # moved to another listing of the same company
         a, b = prev[k]["shares"], cur[k]["shares"]
         if a and b and a > 0:
             pct[k] = b / a - 1
@@ -181,6 +208,8 @@ def write(name, obj, ignore=()):
 
 
 def build():
+    LINKS.clear()
+    LINKS.update(load_links())
     funds = load_funds()
     stats = load_stats()
     companies = sorted({v["company"] for v in funds.values()},
@@ -250,13 +279,19 @@ def build():
         info = funds[fund]
         for k, s in held.items():
             e = stocks.setdefault(k, {"id": k, "names": defaultdict(int), "tickers": defaultdict(int),
-                                      "holders": [], "prices": []})
-            e["names"][s["name"]] += 1
-            if s["ticker"]:
-                e["tickers"][s["ticker"]] += 1
-            if s["price"]:
+                                      "holders": [], "prices": [], "listings": defaultdict(lambda: defaultdict(int))})
+            main_listing = s["listing"] in (k, "several")
+            if main_listing or not e["names"]:
+                e["names"][s["name"]] += 1
+                if s["ticker"]:
+                    e["tickers"][s["ticker"]] += 1
+            if s["price"] and s["listing"] == k:
                 e["prices"].append(s["price"])
+            if s["listing"] not in (k, "several") and s["ticker"]:
+                e["listings"][s["listing"]][s["ticker"]] += 1
             e["holders"].append({"fund": fund, "company": info["company"], "bucket": info["bucket"], "date": d,
+                                 "listing": ("several listings" if s["listing"] == "several"
+                                             else s["ticker"] if s["listing"] != k else ""),
                                  "weight": s["weight"], "shares": s["shares"], "value": s["value"],
                                  "value_est": bool(s.get("value_est"))})
     stock_list = []
@@ -269,6 +304,7 @@ def build():
             "id": k, "name": name, "ticker": ticker,
             "price": round(statistics.median(e["prices"]), 4) if e["prices"] else None,
             "funds": len(e["holders"]), "companies": len({h["company"] for h in e["holders"]}),
+            "listings": sorted(max(c, key=c.get) for c in e["listings"].values()),
             "value": round(sum(h["value"] or 0 for h in e["holders"])) if any(h["value"] is not None for h in e["holders"]) else None,
             "value_est": any(h["value_est"] for h in e["holders"]),
             "holders": e["holders"],
