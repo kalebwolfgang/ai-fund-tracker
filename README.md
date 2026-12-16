@@ -67,7 +67,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
 | Daily collector + GitHub Action | 21 of 21 companies live (WisdomTree, Global X, Invesco and Neuberger Berman through the Chrome add-on in Kaleb's browser; Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck). Every company except Neuberger Berman now has a reader. WisdomTree, Global X and Neuberger Berman block scripts with bot checks, and Invesco's feed refuses GitHub; all four are collected by the Chrome add-on. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
 | Daily change reports | Not started |
-| Web interface | Not started |
+| Web interface | First version live at https://kalebwolfgang.github.io/ai-fund-tracker/ (overlap alerts, daily changes, stock lookup, fund pages) |
 
 ## The collector
 
@@ -79,6 +79,17 @@ Older history can be filled in later from the quarterly holdings reports funds f
 - **Output:** `data/holdings/{fund}/{date}.csv`, `data/fund_stats.csv` (shares outstanding, net assets, NAV), `data/raw/` (copies of what was downloaded) and `data/status/` (what happened on each run).
 - **Format:** every company is saved the same way so they can be compared. See [`DATA_STANDARD.md`](DATA_STANDARD.md).
 - **OpenFIGI key (optional):** without a key, each run looks up at most about 3,000 new IDs; anything left over is finished on the next run. A free key from openfigi.com, added in GitHub under Settings > Secrets and variables > Actions as `OPENFIGI_API_KEY`, makes lookups much faster. The workflow already passes it in if it exists.
+
+## The website
+
+`docs/` is the website, served by GitHub Pages from the `main` branch's `docs` folder. It is plain HTML, CSS and JavaScript with no libraries, and it only reads the small files in `docs/data/`, which `collector/site_data.py` rebuilds after every daily run (also plain Python, no AI).
+
+- **Overlap:** stocks that 3 or more fund companies added or bought more of over the last 5 collection days; 5 or more is an alert. Same for selling.
+- **Changes:** each fund against its own previous file: added, bought more, sold some, sold out.
+- **Stocks:** every stock held in the funds' latest files, searchable, with every fund that holds it.
+- **Funds:** size, shares out change (money in or out), holdings and history.
+
+"Bought more" and "sold some" mean the fund's share count of a stock moved 10% or more beyond the fund's own overall move that day. ETFs grow and shrink as investors buy and sell them, which moves every position by the same amount; taking out the fund's median move keeps that from looking like buying or selling. The rules (window, alert level, 10%) are at the top of `collector/site_data.py`.
 
 ## How to add a company
 
@@ -108,5 +119,5 @@ Things noted but not done yet:
 - **Monthly check of estimated shares outstanding** against SEC filings, to see whether the estimates stay within their stated margin.
 - **Link ADRs to local listings** (for example TSM and 2330 TT) so the same company lines up across funds.
 - **Speed:** the stock ID step reads every saved holdings file on each run. That is fine now but will get slow after months of data; it should only look at new files.
-- **Daily change reports and the web interface** (see "How it works").
+- **Website, next steps:** compare any two dates for a fund, stock price history, themes (group stocks into themes once single-stock alerts are working), fund names in the fund list, and trimming `stocks.json` (1.7 MB) if the site feels slow on a phone.
 - **Drop box on the web interface** (probably not needed now): the Chrome add-on uploads to `data/inbox/` by itself. Only worth building if a manual fallback is wanted.

@@ -1,0 +1,295 @@
+"""Builds the small data files the website reads (docs/data/).
+
+Run with:  python -m collector.site_data
+
+Plain Python, no AI. It reads what the collector saved (data/holdings,
+data/fund_stats.csv, funds.csv) and writes:
+
+    docs/data/summary.json   dates, counts, companies and buckets
+    docs/data/alerts.json    stocks several fund companies moved into (or out of) lately
+    docs/data/changes.json   each fund's adds, sales and big changes, for recent days
+    docs/data/stocks.json    every stock held today, with every fund that holds it
+    docs/data/funds.json     the fund list with size and money in or out
+    docs/data/funds/{FUND}.json   one fund: holdings, history, changes
+
+How a change is decided (stock lines only, compared with the fund's own
+previous file):
+  - added:  the stock is in today's file and not in the previous one
+  - sold:   the stock was in the previous file and is gone today
+  - raised / cut: the fund's share count of the stock moved by 10% or more
+    beyond the fund's own overall move that day. ETFs grow and shrink as
+    investors buy and sell the ETF, which moves every position by the same
+    amount; taking out the fund's typical (median) move keeps that from
+    counting as buying or selling.
+
+Overlap: over the last WINDOW collection days, count the different fund
+companies that added or raised each stock. ALERT_AT companies or more is an
+alert; WATCH_AT or more is on the watch list. The same is done for sales.
+"""
+
+import csv
+import glob
+import json
+import os
+import statistics
+from collections import defaultdict
+
+from collector import common
+
+DOCS = os.path.join(common.ROOT, "docs", "data")
+WINDOW = 5            # collection days counted for overlap
+ALERT_AT = 5          # companies
+WATCH_AT = 3          # companies
+MOVE = 0.10           # 10% share change beyond the fund's own move
+CHANGE_DAYS = 10      # days of changes kept for the changes page
+BUCKET_ORDER = ["Scout", "Picker", "Hybrid", "Confirmer"]
+
+
+def num(v):
+    try:
+        return float(v) if v not in ("", None) else None
+    except ValueError:
+        return None
+
+
+def load_funds():
+    funds = {}
+    with open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            funds[r["ticker"]] = {"company": r["company"], "bucket": r["bucket"]}
+    return funds
+
+
+def load_stats():
+    stats = defaultdict(dict)
+    path = os.path.join(common.DATA, "fund_stats.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                stats[r["fund"]][r["as_of"]] = {
+                    "shares_outstanding": num(r["shares_outstanding"]),
+                    "net_assets_usd": num(r["net_assets_usd"]),
+                    "nav": num(r["nav"]),
+                    "method": r["shares_method"],
+                    "margin": r["shares_margin"],
+                }
+    return stats
+
+
+def stock_key(r):
+    return r["security_id"] or ("NAME:" + (r["name"] or "").upper())
+
+
+def load_day(path):
+    """All lines of one holdings file, plus the stock lines summed by stock."""
+    lines, stocks = [], {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            line = {
+                "type": r["line_type"], "id": r["security_id"], "ticker": r["ticker"], "name": r["name"],
+                "shares": num(r["shares"]), "value": num(r["market_value_usd"]),
+                "weight": num(r["weight_pct"]), "price": num(r["price_usd"]),
+                "currency": r["currency"], "restricted": r["restricted"] == "yes",
+            }
+            lines.append(line)
+            if r["line_type"] != "stock":
+                continue
+            k = stock_key(r)
+            s = stocks.get(k)
+            if s is None:
+                stocks[k] = dict(line, id=k)
+            else:   # the same stock on two lines: add them up
+                for f_ in ("shares", "value", "weight"):
+                    if line[f_] is not None:
+                        s[f_] = (s[f_] or 0) + line[f_]
+    return lines, stocks
+
+
+def compare(prev, cur):
+    """Changes between two days of one fund's stock lines."""
+    pct = {}
+    for k in prev.keys() & cur.keys():
+        a, b = prev[k]["shares"], cur[k]["shares"]
+        if a and b and a > 0:
+            pct[k] = b / a - 1
+    fund_move = statistics.median(pct.values()) if pct else 0.0
+    out = {"added": [], "sold": [], "raised": [], "cut": [], "fund_move_pct": round(fund_move * 100, 2)}
+
+    def item(k, s, extra=None):
+        d = {"id": k, "ticker": s["ticker"], "name": s["name"]}
+        d.update(extra or {})
+        return d
+
+    for k in cur.keys() - prev.keys():
+        out["added"].append(item(k, cur[k], {"weight": cur[k]["weight"]}))
+    for k in prev.keys() - cur.keys():
+        out["sold"].append(item(k, prev[k], {"weight_before": prev[k]["weight"]}))
+    for k, p in pct.items():
+        adj = (1 + p) / (1 + fund_move) - 1
+        if abs(adj) < MOVE:
+            continue
+        extra = {"change_pct": round(adj * 100, 1), "weight": cur[k]["weight"], "weight_before": prev[k]["weight"]}
+        out["raised" if adj > 0 else "cut"].append(item(k, cur[k], extra))
+    for key in ("added", "raised"):
+        out[key].sort(key=lambda d: -(d.get("weight") or 0))
+    for key in ("sold", "cut"):
+        out[key].sort(key=lambda d: -(d.get("weight_before") or 0))
+    return out
+
+
+def write(name, obj):
+    path = os.path.join(DOCS, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, separators=(",", ":"), default=str)
+
+
+def build():
+    funds = load_funds()
+    stats = load_stats()
+    companies = sorted({v["company"] for v in funds.values()},
+                       key=lambda c: (BUCKET_ORDER.index(next(v["bucket"] for v in funds.values() if v["company"] == c)), c))
+
+    fund_dates = {}
+    for fund in funds:
+        files = sorted(glob.glob(os.path.join(common.DATA, "holdings", fund, "*.csv")))
+        fund_dates[fund] = [os.path.basename(p)[:-4] for p in files]
+    all_dates = sorted({d for ds in fund_dates.values() for d in ds})
+    window_dates = set(all_dates[-WINDOW:])
+    change_dates = set(all_dates[-CHANGE_DAYS:])
+
+    latest = {}            # fund -> (date, lines, stocks)
+    changes = []           # one record per fund per day (recent days)
+    events = defaultdict(lambda: {"in": defaultdict(list), "out": defaultdict(list)})   # stock -> companies -> events
+    fund_pages = {}
+
+    for fund, dates in fund_dates.items():
+        info = funds[fund]
+        history = []
+        prev = None
+        for d in dates:
+            lines, stocks = load_day(os.path.join(common.DATA, "holdings", fund, d + ".csv"))
+            if prev is not None:
+                c = compare(prev[1], stocks)
+                c.update({"fund": fund, "date": d, "previous_date": prev[0]})
+                history.append(c)
+                if d in change_dates:
+                    changes.append(c)
+                if d in window_dates:
+                    for kind, side in (("added", "in"), ("raised", "in"), ("sold", "out"), ("cut", "out")):
+                        for it in c[kind]:
+                            events[it["id"]][side][info["company"]].append(
+                                {"fund": fund, "date": d, "kind": kind, "change_pct": it.get("change_pct")})
+            prev = (d, stocks)
+            if d == dates[-1]:
+                latest[fund] = (d, lines, stocks)
+
+        st = stats.get(fund, {})
+        stat_rows = [dict(v, date=k) for k, v in sorted(st.items())]
+        fund_pages[fund] = {
+            "fund": fund, "company": info["company"], "bucket": info["bucket"], "dates": dates,
+            "latest_date": dates[-1] if dates else None,
+            "holdings": latest[fund][1] if fund in latest else [],
+            "stats": stat_rows,
+            "changes": list(reversed(history))[:60],
+        }
+
+    # ---- stocks held today (each fund's latest file) ----
+    stocks = {}
+    for fund, (d, lines, held) in latest.items():
+        info = funds[fund]
+        for k, s in held.items():
+            e = stocks.setdefault(k, {"id": k, "names": defaultdict(int), "tickers": defaultdict(int),
+                                      "holders": [], "prices": []})
+            e["names"][s["name"]] += 1
+            if s["ticker"]:
+                e["tickers"][s["ticker"]] += 1
+            if s["price"]:
+                e["prices"].append(s["price"])
+            e["holders"].append({"fund": fund, "company": info["company"], "bucket": info["bucket"], "date": d,
+                                 "weight": s["weight"], "shares": s["shares"], "value": s["value"]})
+    stock_list = []
+    for k, e in stocks.items():
+        name = max(e["names"], key=e["names"].get)
+        ticker = max(e["tickers"], key=e["tickers"].get) if e["tickers"] else ""
+        ev = events.get(k, {"in": {}, "out": {}})
+        e["holders"].sort(key=lambda h: -(h["weight"] or 0))
+        stock_list.append({
+            "id": k, "name": name, "ticker": ticker,
+            "price": round(statistics.median(e["prices"]), 4) if e["prices"] else None,
+            "funds": len(e["holders"]), "companies": len({h["company"] for h in e["holders"]}),
+            "value": round(sum(h["value"] or 0 for h in e["holders"])),
+            "holders": e["holders"],
+            "moved_in": sorted(ev["in"].keys()), "moved_out": sorted(ev["out"].keys()),
+        })
+    stock_list.sort(key=lambda s: (-s["companies"], -s["value"]))
+
+    # ---- overlap alerts ----
+    names = {s["id"]: (s["name"], s["ticker"]) for s in stock_list}
+    held_by = {s["id"]: sorted({h["company"] for h in s["holders"]}) for s in stock_list}
+    alerts = []
+    for k, ev in events.items():
+        for side in ("in", "out"):
+            comps = ev[side]
+            if len(comps) < WATCH_AT:
+                continue
+            nm, tk = names.get(k, (None, None))
+            if nm is None:   # sold everywhere: take the name from the events
+                nm, tk = k, ""
+                for c in changes:
+                    for it in c["sold"] + c["cut"]:
+                        if it["id"] == k:
+                            nm, tk = it["name"], it["ticker"]
+            alerts.append({
+                "id": k, "name": nm, "ticker": tk, "side": side, "companies": sorted(comps.keys()),
+                "held_by": held_by.get(k, []),
+                "count": len(comps), "level": "alert" if len(comps) >= ALERT_AT else "watch",
+                "buckets": {b: sum(1 for c in comps if next(v["bucket"] for v in funds.values() if v["company"] == c) == b)
+                            for b in BUCKET_ORDER},
+                "events": [dict(x, company=c) for c, xs in comps.items() for x in xs],
+            })
+    alerts.sort(key=lambda a: (a["side"] != "in", -a["count"], a["name"] or ""))
+
+    # ---- fund list ----
+    fund_list = []
+    for fund, page in fund_pages.items():
+        st = page["stats"]
+        last = st[-1] if st else {}
+        before = st[-2] if len(st) > 1 else {}
+        so, so_b = last.get("shares_outstanding"), before.get("shares_outstanding")
+        held = latest.get(fund, (None, [], {}))[2]
+        fund_list.append({
+            "fund": fund, "company": page["company"], "bucket": page["bucket"], "latest_date": page["latest_date"],
+            "days": len(page["dates"]), "stocks": len(held),
+            "net_assets_usd": last.get("net_assets_usd"),
+            "shares_change_pct": round((so / so_b - 1) * 100, 2) if so and so_b else None,
+            "shares_method": last.get("method"),
+        })
+
+    summary = {
+        "built_at": common.COLLECTED_AT,
+        "latest_date": all_dates[-1] if all_dates else None,
+        "dates": all_dates,
+        "window_dates": sorted(window_dates),
+        "funds": len(funds), "companies": companies,
+        "company_bucket": {c: next(v["bucket"] for v in funds.values() if v["company"] == c) for c in companies},
+        "buckets": BUCKET_ORDER,
+        "rules": {"window": WINDOW, "alert_at": ALERT_AT, "watch_at": WATCH_AT, "move_pct": MOVE * 100},
+        "funds_with_two_days": sum(1 for ds in fund_dates.values() if len(ds) > 1),
+        "stocks_held": len(stock_list),
+    }
+
+    write("summary.json", summary)
+    write("alerts.json", alerts)
+    changes.sort(key=lambda c: (c["date"], c["fund"]), reverse=True)
+    write("changes.json", changes)
+    write("stocks.json", stock_list)
+    write("funds.json", sorted(fund_list, key=lambda f: (BUCKET_ORDER.index(f["bucket"]), f["company"], f["fund"])))
+    for fund, page in fund_pages.items():
+        write(f"funds/{fund}.json", page)
+    return summary, len(alerts), len(changes)
+
+
+if __name__ == "__main__":
+    s, a, c = build()
+    print(f"site data built: latest {s['latest_date']}, {s['stocks_held']} stocks, {a} alerts, {c} fund-day changes")

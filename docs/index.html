@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fund Tracker</title>
+<meta name="description" content="Daily holdings of 158 AI and theme ETFs from 21 fund companies, and where several companies are buying the same stocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#/">AI Fund Tracker</a>
+    <nav aria-label="Main">
+      <a href="#/" data-nav="overlap">Overlap</a>
+      <a href="#/changes" data-nav="changes">Changes</a>
+      <a href="#/stocks" data-nav="stocks">Stocks</a>
+      <a href="#/funds" data-nav="funds">Funds</a>
+    </nav>
+    <p class="asof" id="asof"></p>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p class="loading">Loading the latest data.</p>
+</main>
+<footer class="wrap foot">
+  <p>Public holdings files from each fund company, collected every weekday with plain scripts. Research data, not investment advice. <a href="https://github.com/kalebwolfgang/ai-fund-tracker">Project on GitHub</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
