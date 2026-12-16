@@ -1,0 +1,176 @@
+{
+  "run": "2026-12-16T16:44:25Z",
+  "results": {
+    "Roundhill": {
+      "result": "ok",
+      "status": 200,
+      "server": "cloudflare",
+      "type": "text/html",
+      "bytes": 202823,
+      "title": "Home | Roundhill Investments",
+      "bot_sign": ""
+    },
+    "KraneShares": {
+      "result": "ok",
+      "status": 200,
+      "server": "cloudflare",
+      "type": "text/csv; charset=utf-8",
+      "bytes": 4040,
+      "title": "",
+      "bot_sign": ""
+    },
+    "Amplify": {
+      "result": "ok",
+      "status": 200,
+      "server": "cloudflare",
+      "type": "text/csv; charset=utf-8",
+      "bytes": 285305,
+      "title": "",
+      "bot_sign": ""
+    },
+    "Alger": {
+      "result": "ok",
+      "status": 200,
+      "server": "",
+      "type": "application/octet-stream",
+      "bytes": 6817,
+      "title": "",
+      "bot_sign": ""
+    },
+    "Franklin Templeton": {
+      "result": "ok",
+      "status": 200,
+      "server": "cloudflare",
+      "type": "text/html",
+      "bytes": 66079,
+      "title": "Franklin Templeton",
+      "bot_sign": ""
+    },
+    "Janus Henderson": {
+      "result": "ok",
+      "status": 200,
+      "server": "",
+      "type": "text/html; charset=UTF-8",
+      "bytes": 456582,
+      "title": "U.S. Individual Investors | Janus Henderson Investors",
+      "bot_sign": ""
+    },
+    "TCW": {
+      "result": "ok",
+      "status": 200,
+      "server": "",
+      "type": "text/csv",
+      "bytes": 7348,
+      "title": "",
+      "bot_sign": ""
+    },
+    "T. Rowe Price": {
+      "result": "ok",
+      "status": 200,
+      "server": "AmazonS3",
+      "type": "text/html",
+      "bytes": 235750,
+      "title": "Technology ETF (TTEQ) | T.Rowe Price",
+      "bot_sign": ""
+    },
+    "Baron": {
+      "result": "ok",
+      "status": 200,
+      "server": "Google Frontend",
+      "type": "text/html; charset=utf-8",
+      "bytes": 1052175,
+      "title": "",
+      "bot_sign": ""
+    },
+    "Goldman Sachs": {
+      "result": "ok",
+      "status": 200,
+      "server": "",
+      "type": "text/html; charset=utf-8",
+      "bytes": 530857,
+      "title": "",
+      "bot_sign": ""
+    },
+    "JPMorgan": {
+      "result": "ok",
+      "status": 200,
+      "server": "envoy",
+      "type": "application/vnd.openxmlformats-officedoc",
+      "bytes": 19319,
+      "title": "",
+      "bot_sign": ""
+    },
+    "Neuberger Berman": {
+      "result": "BLOCKED",
+      "status": 429,
+      "server": "Vercel",
+      "type": "text/html; charset=utf-8",
+      "bytes": 25201,
+      "title": "Vercel Security Checkpoint",
+      "bot_sign": "Security Checkpoint"
+    },
+    "Matthews": {
+      "result": "ok",
+      "status": 200,
+      "server": "cloudflare",
+      "type": "text/html; charset=utf-8",
+      "bytes": 274863,
+      "title": "Explore Active ETFs for Emerging Markets | Matthews Asia",
+      "bot_sign": ""
+    },
+    "BlackRock": {
+      "result": "other (500)",
+      "status": 500,
+      "server": "",
+      "type": "text/html;charset=UTF-8",
+      "bytes": 151619,
+      "title": "",
+      "bot_sign": ""
+    },
+    "Fidelity": {
+      "result": "ok",
+      "status": 200,
+      "server": "Apache",
+      "type": "text/html;charset=UTF-8",
+      "bytes": 1004,
+      "title": "Prospectus Redirect",
+      "bot_sign": ""
+    },
+    "First Trust": {
+      "result": "ok",
+      "status": 200,
+      "server": "Microsoft-IIS/10.0",
+      "type": "text/html; charset=utf-8",
+      "bytes": 323247,
+      "title": "First Trust Nasdaq Semiconductor ETF (FTXL)",
+      "bot_sign": ""
+    },
+    "Invesco": {
+      "result": "other (406)",
+      "status": 406,
+      "server": "",
+      "type": "",
+      "bytes": 0,
+      "title": "",
+      "bot_sign": ""
+    },
+    "State Street": {
+      "result": "ok",
+      "status": 200,
+      "server": "",
+      "type": "application/vnd.openxmlformats-officedoc",
+      "bytes": 23211,
+      "title": "",
+      "bot_sign": ""
+    },
+    "VanEck": {
+      "result": "ok",
+      "status": 200,
+      "server": "cloudflare",
+      "type": "application/vnd.openxmlformats-officedoc",
+      "bytes": 5399,
+      "title": "",
+      "bot_sign": ""
+    }
+  }
+}
