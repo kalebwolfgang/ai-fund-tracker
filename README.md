@@ -65,6 +65,6 @@ Older history can be filled in later from the quarterly holdings reports funds f
 | Build the fund list | Done (158 funds, 21 companies) |
 | Test each company's daily data source | Done: all 21 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
-| Daily collector + GitHub Action | In progress: 7 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW); paused: WisdomTree, Global X (bot checks) |
+| Daily collector + GitHub Action | In progress: 8 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price); paused: WisdomTree, Global X (bot checks) |
 | Daily change reports | Not started |
 | Web interface | Not started |
