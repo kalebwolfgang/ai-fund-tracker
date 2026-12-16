@@ -1,9 +1,12 @@
 /* Daily holdings collector for the four companies that block scripts.
    Loaded by a short bookmark (see BROWSER_ROUTINE.md). Click it on a
    WisdomTree, Global X, Invesco or Neuberger Berman page: it reads that
-   company's funds inside the page, then shows a "Save file" button that
-   saves one text file (all of that company's funds) to Downloads.
-   File format: see collector/readers/inbox.py. */
+   company's funds inside the page and keeps them in the tab (window.name,
+   which stays with the tab when it moves to the next site). A "Next" button
+   opens the next company's site in the same tab; click the bookmark there
+   again. After the last company, "Save file" saves one text file with all
+   four companies to Downloads. Clicked on any other page, it offers to
+   start at WisdomTree. File format: see collector/readers/inbox.py. */
 (function () {
   'use strict';
   var clean = function (v) { return (v === null || v === undefined) ? '' : String(v).replace(/[|\r\n]+/g, ' ').trim(); };
@@ -177,30 +180,72 @@
   }
 
   /* ---------- run ---------- */
-  var host = location.hostname;
-  var job = /wisdomtree\.com$/.test(host) ? wisdomtree : /globalxetfs\.com$/.test(host) ? globalx :
-            /invesco\.com$/.test(host) ? invesco : /(^|\.)nb\.com$/.test(host) ? neuberger : null;
-  if (!job) {
-    say('This button works on WisdomTree, Global X, Invesco and Neuberger Berman pages. Open one of those sites, then click it again.');
-    setTimeout(function () { box.remove(); }, 8000);
-    return;
-  }
-  say('Starting...');
-  job(function (fund, i, total) { say('Reading ' + fund + ' (' + i + ' of ' + total + ')...'); }).then(function (r) {
-    var name = r.company.replace(/ /g, '-') + '-' + new Date().toLocaleDateString('en-CA') + '.txt';
-    say(r.company + ': read ' + r.out.length + ' of ' + r.total + ' funds' + (r.bad.length ? ' (FAILED: ' + r.bad.join(', ') + ')' : '') + '. ');
-    if (!r.out.length) return;
+  var STEPS = [
+    {company: 'WisdomTree', test: /wisdomtree\.com$/, job: wisdomtree, url: 'https://www.wisdomtree.com/us/products/megatrends/wtai'},
+    {company: 'Global X', test: /globalxetfs\.com$/, job: globalx, url: 'https://www.globalxetfs.com/'},
+    {company: 'Invesco', test: /invesco\.com$/, job: invesco, url: 'https://www.invesco.com/us/en/financial-products/etfs.html'},
+    {company: 'Neuberger Berman', test: /(^|\.)nb\.com$/, job: neuberger, url: 'https://www.nb.com/products/etfs/disrupters-etf'}
+  ];
+  var today = new Date().toLocaleDateString('en-CA');
+  var KEY = 'AFT1:';
+  var state = {date: today, done: {}};
+  try {
+    if (window.name.indexOf(KEY) === 0) {
+      var saved = JSON.parse(window.name.slice(KEY.length));
+      if (saved.date === today) state = saved;
+    }
+  } catch (e) { /* start fresh */ }
+  var keep = function () { window.name = KEY + JSON.stringify(state); };
+
+  var button = function (label, onclick) {
     var b = document.createElement('button');
-    b.textContent = 'Save file';
-    b.style.cssText = 'margin-left:6px;padding:6px 12px;font:bold 14px Arial,sans-serif;background:#1a73e8;color:#fff;border:0;border-radius:6px;cursor:pointer';
-    b.onclick = function () {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([r.out.join('\n\n') + '\n'], {type: 'text/plain'}));
-      a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-      say('Saved ' + name + ' to your Downloads.');
-      setTimeout(function () { box.remove(); }, 5000);
-    };
+    b.textContent = label;
+    b.style.cssText = 'display:block;margin-top:10px;padding:8px 14px;font:bold 15px Arial,sans-serif;background:#1a73e8;color:#fff;border:0;border-radius:6px;cursor:pointer';
+    b.onclick = onclick;
     box.appendChild(b);
+  };
+  var summary = function () {
+    return STEPS.map(function (st) {
+      var d = state.done[st.company];
+      return (d ? '\u2713 ' : '\u2022 ') + st.company + ': ' +
+        (d ? 'read ' + d.read + ' of ' + d.total + (d.bad.length ? ' (FAILED: ' + d.bad.join(', ') + ')' : '') : 'not yet');
+    }).join('\n');
+  };
+  var save = function () {
+    var parts = STEPS.filter(function (st) { return state.done[st.company]; }).map(function (st) { return state.done[st.company].text; });
+    var name = 'Fund-holdings-' + today + '.txt';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([parts.join('\n\n') + '\n'], {type: 'text/plain'}));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    state = {date: today, done: {}};
+    window.name = '';
+    say('Saved ' + name + ' to your Downloads. All done for today.');
+    setTimeout(function () { box.remove(); }, 8000);
+  };
+  var show = function () {
+    box.style.whiteSpace = 'pre-line';
+    var next = STEPS.filter(function (st) { return !state.done[st.company]; })[0];
+    say(summary() + (next ? '\n\nNext: click "Go to ' + next.company + '", then click the bookmark again there.' : '\n\nAll 4 done.'));
+    if (next) button('Go to ' + next.company, function () { keep(); location.href = next.url; });
+    if (Object.keys(state.done).length) button(next ? 'Save what I have now' : 'Save file', save);
+    var close = document.createElement('div');
+    close.textContent = 'Close';
+    close.style.cssText = 'margin-top:10px;color:#1a73e8;cursor:pointer;font-size:13px';
+    close.onclick = function () { box.remove(); };
+    box.appendChild(close);
+  };
+
+  var host = location.hostname;
+  var step = STEPS.filter(function (st) { return st.test.test(host); })[0];
+  if (!step) { show(); return; }
+  say('Reading ' + step.company + '...');
+  step.job(function (fund, i, total) { say('Reading ' + step.company + ': ' + fund + ' (' + i + ' of ' + total + ')...'); }).then(function (r) {
+    if (r.out.length) {
+      state.done[r.company] = {read: r.out.length, total: r.total, bad: r.bad, text: r.out.join('\n\n')};
+      keep();
+    }
+    show();
+    if (!r.out.length) box.insertBefore(document.createTextNode(r.company + ': nothing could be read. Try reloading the page and clicking again.\n\n'), box.firstChild);
   }).catch(function (e) { say('Something went wrong: ' + e); });
 })();
