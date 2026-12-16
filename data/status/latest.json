@@ -1,20 +1,21 @@
 {
-  "run": "2026-12-16 17:22 UTC",
+  "run": "2026-12-16 17:24 UTC",
   "companies": {
-    "janus": {
+    "tcw": {
       "ok": true,
-      "source": "https://www.janushenderson.com/en-us/investor/product/{slug}/full-holdings/",
+      "source": "https://www.tcw.com/data/portfolio/holdings/{TICKER}_hold.csv",
       "funds": {
-        "JHAI": "saved 47 lines for 2026-12-15 {'stock': 46, 'cash': 1}; shares out about 899,736 (+/- 190) as of 12/15/2026",
-        "JXX": "saved 24 lines for 2026-12-15 {'stock': 23, 'cash': 1}; shares out about 750,098 (+/- 200) as of 12/15/2026"
+        "AIFD": "saved 36 lines for 2026-12-15 (label 2026-12-16) {'stock': 33, 'cash': 3}; shares out 2539741",
+        "PWRD": "saved 26 lines for 2026-12-15 (label 2026-12-16) {'stock': 24, 'cash': 2}; shares out 13940000",
+        "SUPP": "saved 26 lines for 2026-12-15 (label 2026-12-16) {'stock': 24, 'cash': 2}; shares out 150000"
       },
-      "stats_rows_added": 2
+      "stats_rows_added": 3
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 20,
-      "matched": 69,
-      "made_up_ids": 2,
+      "looked_up": 152,
+      "matched": 81,
+      "made_up_ids": 7,
       "linked": 0,
       "still_waiting": 0
     }
