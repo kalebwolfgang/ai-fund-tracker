@@ -22,7 +22,7 @@ Each company is tested one at a time before it goes into the collector.
 | 14 | Neuberger Berman | 2 | Complete: Excel holdings file plus exact shares outstanding on the fund page |
 | 15 | Matthews | 4 | Holdings complete; shares outstanding estimated from fund assets / NAV |
 | 16 | BlackRock | 13 | Complete: one CSV per fund, includes exact shares outstanding |
-| 17 | Fidelity | 7 | Not tested |
+| 17 | Fidelity | 7 | Complete: daily holdings PDF per fund, includes exact shares outstanding (3-step fetch) |
 | 18 | First Trust | 15 | Not tested |
 | 19 | Invesco | 11 | Not tested |
 | 20 | State Street | 15 | Not tested (one daily ZIP file covers all SPDR funds) |
@@ -559,6 +559,50 @@ All 13 checked:
 | POWR | `239653/ishares-u-s-power-infrastructure-etf` | Dec 14 | 17,950,000 | 82 |
 | IDRV | `307332/ishares-self-driving-ev-and-tech-etf` | Dec 14 | 5,100,000 | 79 |
 
+
+## 17. Fidelity (tested Dec 16, 2026)
+
+This one was hidden. Fidelity's public quote pages only show **month-end** holdings from an outside data company. The real daily file is a **"Daily Holdings Report" PDF** in Fidelity's fund document library. The clue came from a Fidelity help page that says to open the ETF's prospectus and choose "Holdings & Reports" to find the daily full holdings file.
+
+**Each daily PDF includes exact shares outstanding at the top**, for example:
+
+```
+Fund Name: FIDELITY DISRUPTIVE AUTOMATION ETF
+Ticker Symbol: FBOT
+Holding as of: 15-DEC-26
+Current Shares Outstanding: 4,905,492
+```
+
+Then a table with Ticker, Live Cusip, ISIN, SEDOL, Security Name, Security Type, Currency, Coupon, Effective Date, Maturity, # Contracts, Par Value, Quantity and values.
+
+**How the script gets it (3 steps, no AI, just page downloads):**
+
+1. Open the document library for the fund's CUSIP. It forwards to a document page:
+   ```
+   https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={CUSIP}
+   ```
+2. In that page's HTML, find the "Daily Holdings Report" entry. It looks like
+   `getDocumentMenu('Fidelity','ETF','DALY','application/pdf','{CUSIP}','CUSIP','{collection id}',...)`.
+   **The collection id changes every day**, so it must be read fresh each time.
+3. Download the PDF:
+   ```
+   https://www.actionsxchangerepository.fidelity.com/ShowDocument/documentPDF.htm?clientId=Fidelity&applicationId=ETF&securityId={CUSIP}&docType=DALY&docFormat=pdf&securityIdType=CUSIP&collectionId={collection id}&criticalIndicator=Y&pdfReaderStatus=Y
+   ```
+   Then read it with a PDF library (for example `pdfplumber`).
+
+All 7 checked on Dec 16, 2026 (every PDF downloaded fine):
+
+| Ticker | CUSIP | Collection id seen |
+|---|---|---|
+| FBOT | 316092170 | 1117889 (file dated Dec 15) |
+| FDTX | 316092139 | 1117921 |
+| FDCF | 316092162 | 1117901 |
+| FCLD | 316092246 | 1117893 |
+| FDRV | 316092220 | 1117919 |
+| FTEC | 316092808 | 1118027 (file dated Dec 16) |
+| FRNW | 316092253 | 1118003 |
+
+**Watch on the first live run:** step 1 was tested in a browser. We need to confirm the forward also works for a plain Python request, and that the document site does not block GitHub's servers.
 
 ## Notes for the rest
 
