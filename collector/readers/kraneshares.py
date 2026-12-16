@@ -64,9 +64,6 @@ def to_row(fund, as_of, label, r):
     ticker = (r.get("Ticker") or "").strip()
     ident = (r.get("Identifier") or "").strip().replace("–", "")
     ids = [ident]
-    if re.fullmatch(r"\d{5,}D", ticker):     # internal code for a private holding
-        ids.append(ticker)
-        ticker = ""
     line_type = None
     currency = ""
     if not ticker and not ident:

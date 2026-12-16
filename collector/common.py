@@ -308,12 +308,18 @@ def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=Non
                 market_value_usd=None, weight_pct=None, currency="", line_type=None,
                 security_type="", money_market_flag=""):
     """Build one standard holdings line. `ids` is any list of raw ID values."""
+    ticker = (ticker or "").strip()
+    if re.fullmatch(r"\d{5,}D", ticker):
+        # Bloomberg-style internal code (e.g. 1892140D), usually a private or
+        # restricted holding: keep it as other_id, not as a ticker.
+        ids = list(ids) + [ticker]
+        ticker = ""
     row = {
         "fund": fund,
         "as_of": as_of.isoformat(),
         "as_of_label": str(as_of_label),
         "collected_at": COLLECTED_AT,
-        "ticker": (ticker or "").strip(),
+        "ticker": ticker,
         "name": (name or "").strip(),
         "shares": shares,
         "market_value_usd": market_value_usd,
