@@ -87,7 +87,9 @@ purpose vehicle (SPV). These are listed as separate lines, often with no ticker.
   shares about 8% below the market price), which is worth tracking.
 - **`company_links.csv`** (hand-kept, in the main folder): links a line with a
   made-up ID to the listed stock when the company has gone public. Each row has
-  a name pattern, the listed stock's `security_id` and ticker, and a note. When
+  a name pattern, the listed stock's `security_id` and ticker, and a note.
+  The `restricted` column there is for reference only; each line's own
+  `restricted` flag comes from its name. When
   a lockup ends, the restricted lot turns into regular shares; because both have
   the same `security_id`, that shows as no change rather than a sale plus a buy.
 - When a private company in the funds goes public, add a row to

@@ -137,14 +137,13 @@ def load_links():
 
 def apply_link(row, links):
     """If a line has a made-up ID and its name matches a link, use the listed stock's ID."""
-    sid = row.get("security_id", "")
-    if sid and not sid.startswith(("PRIVATE:", "UNMATCHED:")):
+    # Only lines that already went through the normal lookup and got a made-up
+    # ID; a brand-new line (blank ID) gets the normal lookup first.
+    if not row.get("security_id", "").startswith(("PRIVATE:", "UNMATCHED:")):
         return False
-    for pattern, target, restricted in links:
+    for pattern, target, _ in links:
         if pattern.search(row.get("name", "")):
             row["security_id"] = target
-            if restricted == "yes":
-                row["restricted"] = "yes"
             return True
     return False
 
