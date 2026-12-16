@@ -1,23 +1,23 @@
 {
-  "run": "2026-12-16 17:11 UTC",
+  "run": "2026-12-16 17:15 UTC",
   "companies": {
-    "alger": {
+    "franklin": {
       "ok": true,
-      "source": "https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_{fund name}.csv",
+      "source": "https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings",
       "funds": {
-        "ALAI": "already had 74 lines for 2026-12-15 {'cash': 1, 'stock': 73}; shares out 13,962,500 as of 2026-12-15",
-        "CNEQ": "already had 36 lines for 2026-12-15 {'cash': 1, 'stock': 35}; shares out 29,850,000 as of 2026-12-15",
-        "ATFV": "already had 40 lines for 2026-12-15 {'cash': 2, 'stock': 38}; shares out 5,900,000 as of 2026-12-15",
-        "FRTY": "already had 42 lines for 2026-12-15 {'cash': 2, 'stock': 40}; shares out 5,825,000 as of 2026-12-15",
-        "INVN": "already had 52 lines for 2026-12-15 {'cash': 2, 'stock': 50}; shares out 400,000 as of 2026-12-15"
+        "IQM": "saved 71 lines for 2026-12-15 {'stock': 67, 'cash': 2, 'money_market': 1, 'other': 1}; shares out 750,000 as of 12/15/2026",
+        "HELX": "saved 70 lines for 2026-12-15 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/15/2026",
+        "XDAT": "saved 52 lines for 2026-12-15 {'stock': 49, 'money_market': 1, 'cash': 2}; shares out 150,000 as of 12/15/2026",
+        "FFOG": "saved 43 lines for 2026-12-15 {'cash': 2, 'stock': 40, 'money_market': 1}; shares out 8,598,775 as of 12/15/2026"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 4
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 3,
-      "matched": 3,
-      "made_up_ids": 0,
+      "looked_up": 324,
+      "matched": 222,
+      "made_up_ids": 11,
+      "linked": 3,
       "still_waiting": 0
     }
   }
