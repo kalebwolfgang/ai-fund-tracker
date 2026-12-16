@@ -21,7 +21,8 @@ and shares are exact.
 
 Line types: Identifier "999USDZ92", "999EURZ94" = currency balance (cash);
 a ticker like "IXTH7" with a name ending in a month and year ("XAK
-TECHNOLOGY MAR27") = future.
+TECHNOLOGY MAR27") = future; names with SPDR / SELECT SECTOR / ETF = fund
+(XLSR holds sector SPDRs); EARNOUT / CVR lines = other.
 """
 
 import io
@@ -106,6 +107,10 @@ def to_row(fund, as_of, label, h):
         line_type, ids = "future", []
         contracts = common.to_number(h.get("Number of Contracts"))
         shares = contracts if contracts else shares
+    elif re.search(r"\bSPDR\b|SELECT SECTOR|\bETF\b", name.upper()):
+        line_type = "fund"        # other ETFs held inside the fund (XLSR holds sector SPDRs)
+    elif re.search(r"EARNOUT|\bCVR\b|CONTINGENT", name.upper()):
+        line_type = "other"       # contingent rights, e.g. "OMNIAB INC 12.5 EARNOUT"
     mv = common.to_number(h.get("Market Value"))   # TEKX only
     return common.holding_row(
         fund, as_of, label,
