@@ -73,6 +73,9 @@ def candidate_lookups(row):
             # OpenFIGI files these under their own ID type.
             out.append(("ID_CINS", row["cusip"], None))
         out.append(("ID_CUSIP", row["cusip"], None))
+        sedol = sedol_from_pseudo_cusip(row["cusip"])
+        if sedol and not row.get("sedol"):
+            out.append(("ID_SEDOL", sedol, None))
     if row.get("sedol"):
         out.append(("ID_SEDOL", row["sedol"], None))
     t = (row.get("ticker") or "").strip().upper()
@@ -83,6 +86,19 @@ def candidate_lookups(row):
         elif len(parts) == 1:
             out.append(("TICKER", parts[0], "US"))
     return out
+
+
+def sedol_from_pseudo_cusip(cusip):
+    """Some companies (T. Rowe Price) give foreign stocks a made-up 9-character
+    code built from the stock's SEDOL: its first 6 characters, then "00" or
+    "90", then a check digit (Thales: SEDOL 4162791 -> 416279008). Rebuild the
+    SEDOL from that, as a last-resort lookup."""
+    if not re.fullmatch(r"[0-9B-DF-HJ-NP-TV-Z]{6}(00|90)\d", cusip or ""):
+        return None
+    base = cusip[:6]
+    weights = [1, 3, 1, 7, 3, 9]
+    total = sum((int(c) if c.isdigit() else ord(c) - 55) * w for c, w in zip(base, weights))
+    return base + str((10 - total % 10) % 10)
 
 
 def lookup_key(id_type, value, exch):
