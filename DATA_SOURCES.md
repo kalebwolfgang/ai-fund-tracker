@@ -18,7 +18,7 @@ Each company is tested one at a time before it goes into the collector.
 | 10 | T. Rowe Price | 4 | Complete: everything is inside each fund page |
 | 11 | Baron | 2 | Holdings complete; shares outstanding must be estimated |
 | 12 | Goldman Sachs | 5 | Holdings complete; shares outstanding estimated from fund assets / NAV |
-| 13 | JPMorgan | 4 | Not tested (PDF holdings file confirmed, CSV not yet found) |
+| 13 | JPMorgan | 4 | Complete: Excel holdings file per fund plus a plain-text facts page |
 | 14 | Neuberger Berman | 2 | Not tested |
 | 15 | Matthews | 4 | Not tested |
 | 16 | BlackRock | 13 | Not tested |
@@ -443,8 +443,37 @@ LOUP is an Innovator fund (Innovator ETFs is now part of Goldman Sachs). Goldman
 | GSGO | about 4,264,000 |
 | GDOC | about 525,000 |
 
+## 13. JPMorgan (tested Dec 16, 2026)
+
+**Each fund has a daily holdings Excel file (.xlsx) at a predictable address.** Only the CUSIP changes:
+
+```
+https://am.jpmorgan.com/FundsMarketingHandler/excel?type=dailyETFHoldings&cusip={CUSIP}&country=us&role=adv&fundType=N_ETF&locale=en-US&isUnderlyingHolding=false&isProxyHolding=false
+```
+
+- Swap `excel` for `pdf` in the address to get the same list as a PDF (that is the file Kaleb shared for JGRO).
+- Columns (from the PDF version): Security Id, Ticker, Security Description, Security Type, Method, Shares/Par, Market Value (USD), Country, Currency, Sector, Industry, Coupon, Maturity Date, Effective Date, Contract Size, Strike Price, % of Market Value, % of Net Assets.
+- The holdings are the previous trading day's (Dec 14 when checked on Dec 15 and 16).
+- Python reads .xlsx files easily (for example with the `openpyxl` library).
+
+**Shares outstanding (exact)** is in a plain-text "Product Facts" version of each fund page. Add `.md` to the end of the fund page address:
+
+```
+https://am.jpmorgan.com/us/en/asset-management/adv/products/{fund slug}-{cusip in lowercase}.md
+```
+
+Look for the line "Shares Outstanding As of {date}". The normal fund page loads this number after the page opens, so a simple download of the normal page does not see it.
+
+All 4 checked:
+
+| Ticker | CUSIP | Fund slug | Excel file | Shares outstanding (12/15) |
+|---|---|---|---|---|
+| JTEK | 46654Q732 | jpmorgan-u-s-tech-leaders-etf-etf-shares | works | 46,200,000 |
+| JGRO | 46654Q609 | jpmorgan-active-growth-etf-etf-shares | works (134 stocks on 12/14) | 107,450,000 |
+| JDOC | 46654Q765 | jpmorgan-healthcare-leaders-etf-etf-shares | works | 150,000 |
+| JCHI | 46654Q880 | jpmorgan-active-china-etf-etf-shares | works | 300,000 |
+
 ## Notes for the rest
 
-- **JPMorgan:** the holdings download is a PDF. A sample for JGRO on 12/14/2026 listed 134 stocks plus a money market fund and cash. We still need to check whether a CSV or Excel version exists.
 - **State Street:** offers one "SPDR Daily Holdings" ZIP file that covers all SPDR funds.
 - **History:** older holdings can be filled in from SEC Form N-PORT filings. These are quarterly and delayed, so they only work for backfill.
