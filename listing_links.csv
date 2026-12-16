@@ -1,5 +1,6 @@
 # Different listings of the same company (ADRs, Hong Kong and mainland China shares, other exchanges).
-# The website counts them as one company for overlap alerts and stock pages. Checked by hand Dec 16, 2026.
+# The website counts them as one company for overlap alerts and stock pages. Rows were checked by hand
+# on Dec 16, 2026; rows added later by collector/listings.py say so in the name column ("auto").
 security_id,same_company_as,ticker,name
 BBG001S5WWW4,BBG001S5WWW4,TSM,TAIWAN SEMICONDUCTOR-SP ADR
 BBG001S6Q004,BBG001S5WWW4,2330 TT,Taiwan Semiconductor Manufacturing
@@ -186,3 +187,7 @@ BBG001T99Z72,BBG001T99Z72,,
 PRIVATE:JIANGSU_HOPERUN_A_HK_C,BBG001T99Z72,,JIANGSU HOPERUN A (HK-C)
 BBG002R34YB8,BBG002R34YB8,,
 PRIVATE:BEIJING_SINNET_A_HK_C,BBG002R34YB8,,BEIJING SINNET A (HK-C)
+BBG01VJPC616,BBG001SK7WT3,2050 HK,auto: Zhejiang Sanhua Intelligent Controls Co Ltd
+BBG001SK7WT3,BBG001SK7WT3,002050,auto: ZHEJIANG SANHUA INTELLIGEN-A
+BBG001S5QXT3,BBG001S5QXT3,ERIC,auto: Telefonaktiebolaget LM Ericsson
+BBG001S688B5,BBG001S5QXT3,ERICB SS,auto: Telefonaktiebolaget LM Ericsson (Class B)

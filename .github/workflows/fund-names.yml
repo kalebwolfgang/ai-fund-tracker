@@ -27,6 +27,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add funds.csv docs/data
+          git add funds.csv docs/data listing_links.csv data/status
           git commit -m "Fund names from the Nasdaq symbol directory" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

@@ -242,6 +242,8 @@ def write(name, obj, ignore=()):
 
 
 def build():
+    from collector import listings
+    print("listing links:", listings.update())
     LINKS.clear()
     LINKS.update(load_links())
     funds = load_funds()
