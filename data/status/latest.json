@@ -1,32 +1,35 @@
 {
-  "run": "2026-12-16 18:16 UTC",
+  "run": "2026-12-16 18:24 UTC",
   "companies": {
-    "blackrock": {
-      "ok": true,
-      "source": "https://www.ishares.com/us/products/{id}/{slug}/latest-holdings.csv",
+    "fidelity": {
+      "ok": false,
+      "source": "https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={cusip}",
       "funds": {
-        "BAI": "saved 84 lines for 2026-12-14 {'stock': 63, 'cash': 4, 'money_market': 1, 'other': 16}, weights 99.97%; shares out 319,080,000",
-        "TEK": "saved 67 lines for 2026-12-15 {'stock': 56, 'money_market': 1, 'cash': 6, 'other': 4}, weights 100.00%; shares out 1,160,000",
-        "RBTX": "already had 63 lines for 2026-12-15 {'stock': 45, 'cash': 7, 'money_market': 1, 'other': 10}, weights 100.00%; shares out 760,000",
-        "IDEF": "already had 167 lines for 2026-12-15 {'stock': 153, 'money_market': 1, 'cash': 12, 'future': 1}, weights 100.00%; shares out 62,060,000",
-        "THRO": "already had 293 lines for 2026-12-15 {'stock': 289, 'money_market': 1, 'cash': 2, 'future': 1}, weights 100.00%; shares out 268,880,000",
-        "SOXX": "already had 34 lines for 2026-12-15 {'stock': 30, 'money_market': 1, 'cash': 2, 'future': 1}, weights 99.99%; shares out 298,000,000",
-        "IGV": "already had 110 lines for 2026-12-15 {'stock': 105, 'money_market': 1, 'cash': 2, 'future': 2}, weights 99.98%; shares out 120,650,000",
-        "IHAK": "saved 50 lines for 2026-12-15 {'stock': 34, 'money_market': 1, 'cash': 12, 'other': 2, 'future': 1}, weights 99.98%; shares out 17,800,000",
-        "ARTY": "already had 77 lines for 2026-12-15 {'stock': 50, 'cash': 15, 'money_market': 1, 'other': 10, 'future': 1}, weights 99.99%; shares out 54,400,000",
-        "AIBF": "already had 103 lines for 2026-12-15 {'stock': 99, 'money_market': 1, 'cash': 2, 'future': 1}, weights 100.01%; shares out 10,760,000",
-        "IDGT": "already had 31 lines for 2026-12-15 {'stock': 25, 'cash': 2, 'money_market': 1, 'future': 3}, weights 100.03%; shares out 2,350,000",
-        "POWR": "already had 80 lines for 2026-12-15 {'stock': 65, 'money_market': 1, 'cash': 12, 'future': 2}, weights 99.94%; shares out 17,950,000",
-        "IDRV": "saved 79 lines for 2026-12-15 {'stock': 53, 'cash': 16, 'other': 7, 'money_market': 1, 'future': 2}, weights 100.02%; shares out 6,100,000"
+        "FBOT": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
+        "FDTX": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
+        "FDCF": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
+        "FCLD": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
+        "FDRV": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
+        "FTEC": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page",
+        "FRNW": "FAILED: RuntimeError: Daily Holdings Report not listed on the document page"
       },
-      "stats_rows_added": 4
+      "stats_rows_added": 0,
+      "problems": [
+        "FBOT",
+        "FDTX",
+        "FDCF",
+        "FCLD",
+        "FDRV",
+        "FTEC",
+        "FRNW"
+      ]
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 1,
-      "matched": 197,
-      "made_up_ids": 72,
-      "linked": 12,
+      "looked_up": 0,
+      "matched": 0,
+      "made_up_ids": 0,
+      "linked": 0,
       "still_waiting": 0
     }
   }
