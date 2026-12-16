@@ -9,7 +9,7 @@ Each company is tested one at a time before it goes into the collector.
 | 1 | Roundhill | 9 | Complete: one daily file covers all 9 |
 | 2 | WisdomTree | 7 | Complete: all 7 feeds found and working |
 | 3 | Global X | 18 | Complete: full holdings are inside each fund page |
-| 4 | KraneShares | 10 | Not tested |
+| 4 | KraneShares | 10 | Complete: one CSV per fund, predictable link |
 | 5 | Amplify | 9 | Not tested |
 | 6 | Alger | 5 | Not tested |
 | 7 | Franklin Templeton | 4 | Not tested |
@@ -124,6 +124,41 @@ All 18 pages were checked on Dec 15, 2026. Each one had the full list. A couple 
 | SNSR | `https://www.globalxetfs.com/funds/snsr/` | 70 |
 
 Example sizes that day: AIQ $8.89 billion (162,310,002 shares), SHLD $4.96 billion, BUG $3.18 billion, BOTZ $2.67 billion, DTCR $1.52 billion, ZAP $478.92 million, CHPX $89.95 million, ORBX $33.21 million, MLCC $3.39 million.
+
+## 4. KraneShares (tested Dec 15, 2026)
+
+**Each fund has its own CSV with a predictable link.** Only the date and ticker change:
+
+```
+https://kraneshares.com/csv/MM_DD_YYYY_{ticker in lowercase}_holdings.csv
+```
+
+The file looks like this:
+
+```
+"AGIX Holdings","As of 2026-12-15","Holdings Are Subject To Change"
+Rank,"Company Name","% of Net Assets",Ticker,Identifier,"Shares Held","Market Value($)"
+1,"ANTHROPIC PBC PRE-IPO SHARES",6.08,1892140D,,"167,593","21,656,367"
+```
+
+- Line 1 has the date. Line 2 has the column names.
+- Shares outstanding is in the plain text of each fund page: `https://kraneshares.com/etf/{ticker in lowercase}/`
+- AGIX holds private companies (such as Anthropic before its IPO). Those rows use an internal ID in place of a normal ticker.
+
+All 10 checked on Dec 15, 2026, and every file was there:
+
+| Ticker | Dec 15 CSV | Lines in file | Shares outstanding |
+|---|---|---|---|
+| AGIX | `https://kraneshares.com/csv/12_15_2026_agix_holdings.csv` | 75 | 9,700,002 |
+| KOID | `https://kraneshares.com/csv/12_15_2026_koid_holdings.csv` | 61 | 9,525,002 |
+| LUMA | `https://kraneshares.com/csv/12_15_2026_luma_holdings.csv` | 32 | 550,002 |
+| KSTR | `https://kraneshares.com/csv/12_15_2026_kstr_holdings.csv` | 95 | 14,050,000 |
+| KWEB | `https://kraneshares.com/csv/12_15_2026_kweb_holdings.csv` | 46 | 197,650,000 |
+| KTEC | `https://kraneshares.com/csv/12_15_2026_ktec_holdings.csv` | 53 | 4,250,002 |
+| KARS | `https://kraneshares.com/csv/12_15_2026_kars_holdings.csv` | 88 | 2,450,002 |
+| KAIT | `https://kraneshares.com/csv/12_15_2026_kait_holdings.csv` | 57 | 300,002 |
+| TORK | `https://kraneshares.com/csv/12_15_2026_tork_holdings.csv` | 23 | 50,002 |
+| KEMQ | `https://kraneshares.com/csv/12_15_2026_kemq_holdings.csv` | 69 | not recorded |
 
 ## Notes for the rest
 
