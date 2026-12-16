@@ -84,6 +84,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 tbody tr:hover { background: var(--row); }
 td .sub { display: block; color: var(--muted); font-size: 13px; }
 .tk { font-weight: 600; }
+.est { border-bottom: 1px dotted var(--muted); cursor: help; }
 .up { color: var(--in); }
 .down { color: var(--out); }
 

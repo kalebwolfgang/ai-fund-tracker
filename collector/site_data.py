@@ -80,8 +80,12 @@ def stock_key(r):
     return r["security_id"] or ("NAME:" + (r["name"] or "").upper())
 
 
-def load_day(path):
-    """All lines of one holdings file, plus the stock lines summed by stock."""
+def load_day(path, net_assets=None):
+    """All lines of one holdings file, plus the stock lines summed by stock.
+
+    Some companies (State Street) don't put a dollar value on each line. When
+    a line has a weight and the fund's size for that day is known, its value
+    is worked out as weight x fund size and marked as estimated."""
     lines, stocks = [], {}
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -91,6 +95,11 @@ def load_day(path):
                 "weight": num(r["weight_pct"]), "price": num(r["price_usd"]),
                 "currency": r["currency"], "restricted": r["restricted"] == "yes",
             }
+            if line["value"] is None and line["weight"] is not None and net_assets:
+                line["value"] = round(line["weight"] / 100 * net_assets, 2)
+                line["value_est"] = True
+                if line["price"] is None and line["shares"]:
+                    line["price"] = round(line["value"] / line["shares"], 4)
             lines.append(line)
             if r["line_type"] != "stock":
                 continue
@@ -168,7 +177,8 @@ def build():
         history = []
         prev = None
         for d in dates:
-            lines, stocks = load_day(os.path.join(common.DATA, "holdings", fund, d + ".csv"))
+            na = (stats.get(fund, {}).get(d) or {}).get("net_assets_usd")
+            lines, stocks = load_day(os.path.join(common.DATA, "holdings", fund, d + ".csv"), na)
             if prev is not None:
                 c = compare(prev[1], stocks)
                 c.update({"fund": fund, "date": d, "previous_date": prev[0]})
@@ -207,7 +217,8 @@ def build():
             if s["price"]:
                 e["prices"].append(s["price"])
             e["holders"].append({"fund": fund, "company": info["company"], "bucket": info["bucket"], "date": d,
-                                 "weight": s["weight"], "shares": s["shares"], "value": s["value"]})
+                                 "weight": s["weight"], "shares": s["shares"], "value": s["value"],
+                                 "value_est": bool(s.get("value_est"))})
     stock_list = []
     for k, e in stocks.items():
         name = max(e["names"], key=e["names"].get)
@@ -218,7 +229,8 @@ def build():
             "id": k, "name": name, "ticker": ticker,
             "price": round(statistics.median(e["prices"]), 4) if e["prices"] else None,
             "funds": len(e["holders"]), "companies": len({h["company"] for h in e["holders"]}),
-            "value": round(sum(h["value"] or 0 for h in e["holders"])),
+            "value": round(sum(h["value"] or 0 for h in e["holders"])) if any(h["value"] is not None for h in e["holders"]) else None,
+            "value_est": any(h["value_est"] for h in e["holders"]),
             "holders": e["holders"],
             "moved_in": sorted(ev["in"].keys()), "moved_out": sorted(ev["out"].keys()),
         })

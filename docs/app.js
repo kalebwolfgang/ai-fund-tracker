@@ -22,6 +22,8 @@
     if (a >= 1e3) return s + '$' + (a / 1e3).toFixed(0) + 'K';
     return s + '$' + a.toFixed(0);
   };
+  // State Street files carry no dollar values; those are worked out as weight x fund size and marked.
+  const val = (v, est) => v == null ? '' : est ? '<span class="est" title="Estimated from the holding\'s weight and the fund\'s size that day">' + money(v) + '</span>' : money(v);
   const int = (v) => v == null ? '' : Math.round(v).toLocaleString('en-US');
   const pct = (v, d = 2) => v == null ? '' : v.toFixed(d) + '%';
   const signed = (v, d = 1) => v == null ? '' : (v > 0 ? '+' : '') + v.toFixed(d) + '%';
@@ -176,7 +178,7 @@
       {key: 'name', label: 'Stock', render: (s) => '<a href="' + stockHref(s.id) + '"><span class="tk">' + esc(tk(s.ticker)) + '</span></a><span class="sub">' + esc(s.name) + '</span>'},
       {key: 'companies', label: 'Companies', num: true},
       {key: 'funds', label: 'Funds', num: true},
-      {key: 'value', label: 'Held by these funds', num: true, render: (s) => money(s.value)},
+      {key: 'value', label: 'Held by these funds', num: true, render: (s) => val(s.value, s.value_est)},
       {key: 'price', label: 'Price', num: true, cls: 'hide-sm', render: (s) => price(s.price)},
       {key: 'moved', label: 'Lately', noSort: true, render: (s) => [
         s.moved_in.length ? '<span class="up">' + plural(s.moved_in.length, 'company', 'companies') + ' bought</span>' : '',
@@ -215,7 +217,7 @@
       '<ul class="facts">' +
       (s ? '<li><span class="v">' + s.companies + ' of ' + summary.companies.length + '</span><span class="k">companies hold it</span></li>' +
         '<li><span class="v">' + s.funds + '</span><span class="k">funds hold it</span></li>' +
-        '<li><span class="v">' + money(s.value) + '</span><span class="k">held by these funds</span></li>' +
+        '<li><span class="v">' + val(s.value, s.value_est) + '</span><span class="k">held by these funds' + (s.value_est ? ' (partly estimated)' : '') + '</span></li>' +
         (s.price ? '<li><span class="v">' + price(s.price) + '</span><span class="k">price in the latest files</span></li>' : '') : '<li><span class="v">0</span><span class="k">funds hold it now</span></li>') +
       '</ul>' +
       '<p>' + strip(summary, alert ? alert.companies : (s ? s.moved_in : []), heldBy, 'in') + '</p>' + legend(summary) +
@@ -238,7 +240,7 @@
         {key: 'bucket', label: 'Bucket', cls: 'hide-sm', render: (h) => bucket(h.bucket)},
         {key: 'weight', label: 'Weight', num: true, render: (h) => pct(h.weight)},
         {key: 'shares', label: 'Shares', num: true, cls: 'hide-sm', render: (h) => int(h.shares)},
-        {key: 'value', label: 'Value', num: true, render: (h) => money(h.value)},
+        {key: 'value', label: 'Value', num: true, render: (h) => val(h.value, h.value_est)},
         {key: 'date', label: 'As of', cls: 'hide-sm', render: (h) => shortDay(h.date)},
       ], s.holders, {sort: 'weight'}));
     } else {
@@ -315,7 +317,7 @@
       {key: 'type', label: 'Type', cls: 'hide-sm', render: (h) => word[h.type] || esc(h.type)},
       {key: 'weight', label: 'Weight', num: true, render: (h) => pct(h.weight)},
       {key: 'shares', label: 'Shares', num: true, cls: 'hide-sm', render: (h) => int(h.shares)},
-      {key: 'value', label: 'Value', num: true, render: (h) => money(h.value)},
+      {key: 'value', label: 'Value', num: true, render: (h) => val(h.value, h.value_est)},
       {key: 'price', label: 'Price', num: true, cls: 'hide-sm', render: (h) => h.type === 'stock' ? price(h.price) : ''},
     ], f.holdings, {sort: 'weight'}));
     const rows = f.stats.map((s, i) => {

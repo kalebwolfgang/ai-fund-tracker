@@ -89,6 +89,8 @@ Older history can be filled in later from the quarterly holdings reports funds f
 - **Stocks:** every stock held in the funds' latest files, searchable, with every fund that holds it.
 - **Funds:** size, shares out change (money in or out), holdings and history.
 
+State Street's daily files have no dollar value per holding. The website works it out as the holding's weight times the fund's size that day (from State Street's own NAV file for the same date) and marks it as estimated with a dotted underline. Checked Dec 16, 2026: all 1,273 estimated State Street values were within 1% of the stock's price in other funds' files. Values that show as $0 are holdings the fund itself values at zero (Russian stocks since the 2022 sanctions, delisted stocks, unpaid deal rights).
+
 "Bought more" and "sold some" mean the fund's share count of a stock moved 10% or more beyond the fund's own overall move that day. ETFs grow and shrink as investors buy and sell them, which moves every position by the same amount; taking out the fund's median move keeps that from looking like buying or selling. The rules (window, alert level, 10%) are at the top of `collector/site_data.py`.
 
 ## How to add a company
