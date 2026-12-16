@@ -26,7 +26,7 @@ Each company is tested one at a time before it goes into the collector.
 | 18 | First Trust | 15 | Complete: holdings page plus summary page with exact shares outstanding |
 | 19 | Invesco | 11 | Complete: public data feed for holdings and exact shares outstanding |
 | 20 | State Street | 15 | Complete: Excel holdings per fund plus full daily shares history |
-| 21 | VanEck | 9 | Not tested |
+| 21 | VanEck | 9 | Complete: Excel holdings plus full daily NAV and fund size history |
 
 ---
 
@@ -721,6 +721,45 @@ All 15 checked (holdings as of 15-Dec-2026):
 | XTL | 41 | 1,900,000 | 4,152 |
 
 The single "all SPDR funds" ZIP file mentioned in earlier notes is not needed, since these per-fund files have everything.
+
+## 21. VanEck (tested Dec 16, 2026)
+
+**Each fund has two Excel files (.xlsx).** They use the fund's page name (slug):
+
+Daily holdings:
+
+```
+https://www.vaneck.com/us/en/investments/{fund slug}/downloads/holdings/
+```
+
+- First row: "Daily Holdings (%) 12/15/2026". Columns: Number, Ticker, Holding Name, Identifier (FIGI), Shares, Asset Class, Market Value (US$), Notional Value, % of Net Assets.
+- The xlsx uses an `x:` prefix on its internal tags. Normal Python libraries like `openpyxl` handle that fine.
+
+**NAV history, with daily fund size (AUM) to the cent, back to each fund's launch:**
+
+```
+https://www.vaneck.com/us/en/investments/{fund slug}/downloads/fundhistoprices/
+```
+
+Columns: Date, NAV, Change, % Change, Last Trade, Volume, Premium/Discount, % Premium/Discount, AUM, Index Level.
+
+**Shares outstanding = AUM ÷ NAV** for the same row. Both numbers are precise, so this is effectively exact, and it works for every past day too. Like State Street, this gives years of money-flow history on day one.
+
+The shorter address `https://www.vaneck.com/us/en/etf/equity/{ticker}/holdings/download/xlsx/` only works for some funds, so use the slug version.
+
+All 9 checked (holdings dated 12/15/2026):
+
+| Ticker | Fund slug | Holdings | Shares (fund size / NAV) | Days of history |
+|---|---|---|---|---|
+| SMH | semiconductor-etf-smh | 27 | 131,141,857 | 4,145 |
+| SMHX | fabless-semiconductor-etf-smhx | 24 | 4,450,001 | 841 |
+| SMHC | china-semiconductor-etf-smhc | 28 | 300,000 | 176 |
+| RACK | data-center-supply-chain-etf-rack | 53 | 1,300,001 | 198 |
+| IBOT | robotics-etf-ibot | 70 | 1,800,000 | 1,305 |
+| WARP | space-etf-warp | 23 | 2,220,000 | 224 |
+| NLR | uranium-nuclear-energy-etf-nlr | 30 | 29,866,646 | 5,244 |
+| MOO | agribusiness-etf-moo | 56 | 13,000,000 | 5,230 |
+| CNXT | chinext-innovators-etf-cnxt | 101 | 1,600,000 | 3,496 |
 
 ## Notes for the rest
 
