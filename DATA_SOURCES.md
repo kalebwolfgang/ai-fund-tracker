@@ -400,16 +400,19 @@ https://www.baroncapitalgroup.com/product-detail/{fund slug}
 https://am.gs.com/services/funds
 ```
 
-Request body (a trimmed version of the site's own request, built from its field names; confirm on the first script run):
+Request body: the site's **full, exact** request. The query text is saved word for word in [`queries/goldman_getFundsDetail.graphql`](queries/goldman_getFundsDetail.graphql) (6,333 characters, copied from the live site on Dec 16, 2026 and checked character for character). The script sends:
 
 ```json
 {
   "operationName": "getFundsDetail",
   "variables": {
+    "includeEtfLadderedFundOfFundsData": true,
+    "includeCurrentHoldings": true,
+    "includeAutocallableFundDetails": true,
     "fundDetailRequest": { "country": "us", "language": "en", "audience": "institutions",
                            "pvNumber": "PV103849", "shareClassId": "38149W812" }
   },
-  "query": "query getFundsDetail($fundDetailRequest: FundDetailRequest) { fundsDetail(fundDetailRequest: $fundDetailRequest) { ticker basePrice { asAtDate label value currency } quickStats { label asAtDate value currency suffix } allHoldings { asAtDate holdings { cusip date holding isin marketValue numberOfShares portfolio sedol ticker } } } }"
+  "query": "<contents of queries/goldman_getFundsDetail.graphql>"
 }
 ```
 
