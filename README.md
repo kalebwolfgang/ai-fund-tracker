@@ -39,7 +39,7 @@ Each company is sorted by the kind of signal it gives:
 
 The sweet spot to watch for: **2 or 3 Scouts plus at least 1 Picker** moving into a theme before most of the Confirmers do.
 
-## How it will work
+## How it works
 
 **Rule: no AI in the daily process.** Everything runs on plain Python scripts. The scripts download public files, save them, and compare them with simple math. AI was only used once, to find where each company posts its data.
 
@@ -65,6 +65,43 @@ Older history can be filled in later from the quarterly holdings reports funds f
 | Build the fund list | Done (158 funds, 21 companies) |
 | Test each company's daily data source | Done: all 21 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
-| Daily collector + GitHub Action | In progress: 8 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price); paused: WisdomTree, Global X (bot checks) |
+| Daily collector + GitHub Action | In progress: 8 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price). Blocked by bot checks: WisdomTree, Global X, Neuberger Berman. Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
 | Daily change reports | Not started |
 | Web interface | Not started |
+
+## The collector
+
+- **Schedule:** `.github/workflows/daily.yml` runs at 02:00 and 12:30 UTC (about 9pm and 7:30am Eastern in winter, an hour later in summer), Monday to Friday. It can also be run by hand from the Actions tab, with an optional `company` name to run just one.
+- **Code:** `collector/main.py` runs every company listed in `ACTIVE`, one reader per company in `collector/readers/`. A failure in one company never stops the others. Shared tools are in `collector/common.py`.
+- **Stock IDs:** `collector/ids.py` gives every line one master ID using OpenFIGI, a free public lookup (no AI). Answers are cached in `data/securities.csv`. Lines it can't match get a clear made-up label (`CASH:USD`, `SWAP:...`, `PRIVATE:...`, `UNMATCHED:...`). [`company_links.csv`](company_links.csv) is a short hand-kept list that fixes the rest: companies that went public (Anthropic, SpaceX) and stocks a company lists only with an internal code.
+- **Output:** `data/holdings/{fund}/{date}.csv`, `data/fund_stats.csv` (shares outstanding, net assets, NAV), `data/raw/` (copies of what was downloaded) and `data/status/` (what happened on each run).
+- **Format:** every company is saved the same way so they can be compared. See [`DATA_STANDARD.md`](DATA_STANDARD.md).
+- **OpenFIGI key (optional):** without a key, each run looks up at most about 3,000 new IDs; anything left over is finished on the next run. A free key from openfigi.com, added in GitHub under Settings > Secrets and variables > Actions as `OPENFIGI_API_KEY`, makes lookups much faster. The workflow already passes it in if it exists.
+
+## How to add a company
+
+One company at a time, tested before it is switched on:
+
+1. **Find the data in a browser.** Read the company's files or data inside the page (never download files to a personal computer). Note the columns, the date, how cash and other non-stock lines look, and where shares outstanding comes from. The starting point for each company is in [`DATA_SOURCES.md`](DATA_SOURCES.md).
+2. **Check the date rule.** Work out a price (market value ÷ shares) for a stock or two and compare it with another company's file for the same day. If the company's date is the next trading day, the reader files the holdings under the trading day before.
+3. **Write the reader** in `collector/readers/{company}.py` with a `run()` function, using the helpers in `collector/common.py` (`holding_row`, `stats_row`, `save_holdings`, `save_stats`, `save_raw`). Write the source, date rule and shares outstanding method at the top of the file.
+4. **Test it offline** with a few sample lines (a stock, a cash line, any swap or other odd line).
+5. **Switch it on** by adding its name to `ACTIVE` in `collector/main.py`, push, and run the workflow by hand for that company.
+6. **Check the results:** every fund saved, weights add up to about 100%, stocks get real IDs (not `UNMATCHED`), cash and swaps are labeled right, shares outstanding is saved with the right method and margin. Fix anything odd, including adding lines to `company_links.csv` if needed.
+7. **Write it down:** update the company's row and section in `DATA_SOURCES.md` and the status table above.
+
+If a site answers with a bot check (Cloudflare "Just a moment...", "Vercel Security Checkpoint", or similar), stop. Don't try to get around it; mark the company as blocked.
+
+## Backlog
+
+Things noted but not done yet:
+
+- **Blocked companies (WisdomTree, Global X, Neuberger Berman).** Options: ask each company for a data feed, or a scheduled browser task that reads their pages. WisdomTree and Global X readers are written and paused.
+- **Check the first automatic runs:** confirm the 9pm and morning runs happen on their own and pick up each new file.
+- **Janus Henderson share estimates:** once a few weeks of data show the block size the funds add or remove shares in, round the estimate to the nearest block.
+- **Alger shares outstanding:** its data page can run several days behind the holdings file. It is saved under its own date; watch how often it updates.
+- **Private companies across funds:** the same private company is named differently by each fund company (for example Anthropic "pre-IPO shares" vs "restricted shares"), so private holdings don't line up yet. A name-matching list like `company_links.csv` could fix this. When a private company goes public, add it to `company_links.csv`.
+- **Monthly check of estimated shares outstanding** against SEC filings, to see whether the estimates stay within their stated margin.
+- **Link ADRs to local listings** (for example TSM and 2330 TT) so the same company lines up across funds.
+- **Speed:** the stock ID step reads every saved holdings file on each run. That is fine now but will get slow after months of data; it should only look at new files.
+- **Daily change reports and the web interface** (see "How it works").

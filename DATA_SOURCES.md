@@ -4,8 +4,45 @@ Where each fund company posts its daily holdings, and whether the tracker can pu
 
 Each company is tested one at a time before it goes into the collector.
 
-| # | Company | Funds | Status |
-|---|---|---|---|
+Two kinds of status below:
+
+- **Source found**: where the data is, from testing each company by hand (Dec 15 and 16, 2026).
+- **Collector**: whether the daily GitHub Action collects it. *Live* = running. *Paused* = the reader is written but the site blocks scripts. *Blocked* = the site blocks scripts and no reader is written yet. *Not built* = next in line.
+
+The **date rule** says which market close a company's date stands for:
+
+- *Same day*: the printed date is the close the holdings show.
+- *Next day*: the printed date is the next trading day (the basket for the next morning), so the holdings show the close of the trading day before. The collector files these under that earlier day.
+
+Each date rule was checked by comparing a stock's price (market value ÷ shares) against another company's file for the same day.
+
+| # | Company | Funds | Source found | Collector | Date rule | Shares outstanding |
+|---|---|---|---|---|---|---|
+| 1 | Roundhill | 9 | One daily file covers all 9 | Live | Next day | Exact |
+| 2 | WisdomTree | 7 | One JSON feed per fund | Paused: Cloudflare bot check | Same day | Exact |
+| 3 | Global X | 18 | Full holdings inside each fund page | Paused: Vercel bot check | Same day | Exact |
+| 4 | KraneShares | 10 | One CSV per fund (only the newest file stays online) | Live | Same day | Exact |
+| 5 | Amplify | 9 | One daily file covers all 9 (overwritten nightly) | Live | Next day | Exact |
+| 6 | Alger | 5 | One CSV per fund plus a data page for shares outstanding | Live | Same day (posted about a day late) | Exact; data page can lag several days |
+| 7 | Franklin Templeton | 4 | Data request per fund | Live | Same day | Exact |
+| 8 | Janus Henderson | 2 | Full holdings page plus fund page | Live | Same day | Estimated: net assets ÷ NAV, +/- about 200 |
+| 9 | TCW | 3 | One CSV per fund, includes shares outstanding | Live | Next day | Exact |
+| 10 | T. Rowe Price | 4 | Everything inside each fund page | Live | Next day (fund data has its own correct date) | Exact |
+| 11 | Baron | 2 | Holdings complete; shares outstanding not published | Not built | To check | Estimated: holdings ÷ NAV, about 1% |
+| 12 | Goldman Sachs | 5 | Holdings complete | Not built | To check | Estimated: fund assets ÷ NAV |
+| 13 | JPMorgan | 4 | Excel holdings file per fund plus a facts page | Not built | To check | Exact |
+| 14 | Neuberger Berman | 2 | Excel holdings file plus fund page | Blocked: Vercel bot check | To check | Exact |
+| 15 | Matthews | 4 | Holdings table on each fund page | Not built | To check | Estimated: fund assets ÷ NAV |
+| 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Not built | To check | Exact |
+| 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Not built | To check | Exact |
+| 18 | First Trust | 15 | Holdings page plus summary page | Not built | To check | Exact |
+| 19 | Invesco | 11 | Public data feed (needs an `Accept: application/json` header) | Not built | To check | Exact |
+| 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Not built | To check | Exact |
+| 21 | VanEck | 9 | Excel holdings plus daily NAV and fund size history | Not built | To check | Derived: fund size ÷ NAV |
+
+**Reachability check (Dec 16, 2026):** one plain request per company from GitHub's servers (`.github/workflows/probe.yml`, results in `data/status/probe.json`). Everything answered except Neuberger Berman (Vercel bot check). BlackRock's fund list file returned a server error (not a block), and Invesco refused the request format until asked for JSON. For Franklin, Janus, Baron, Goldman and Matthews only the main site was tested, so their exact data links get their real test when each reader is built.
+
+---|---|---|---|
 | 1 | Roundhill | 9 | Complete: one daily file covers all 9 |
 | 2 | WisdomTree | 7 | Complete: all 7 feeds found and working |
 | 3 | Global X | 18 | Complete: full holdings are inside each fund page |
@@ -31,6 +68,8 @@ Each company is tested one at a time before it goes into the collector.
 ---
 
 ## 1. Roundhill (tested Dec 15, 2026)
+
+**Date check (Dec 16, 2026): next day.** The file posted the evening of Dec 15 is labeled 12/16/2026 and carries Dec 15 closing prices. The collector files it under the trading day before the label.
 
 **One CSV file per day covers every Roundhill fund** (about 58 funds). We keep only our 9.
 
@@ -131,6 +170,8 @@ Example sizes that day: AIQ $8.89 billion (162,310,002 shares), SHLD $4.96 billi
 
 ## 4. KraneShares (tested Dec 15, 2026)
 
+**Date check (Dec 16, 2026): same day.** "As of 2026-12-15" carries Dec 15 closing prices (Meta matched Alger's Dec 15 file).
+
 **Each fund has its own CSV with a predictable link.** Only the date and ticker change:
 
 ```
@@ -147,7 +188,8 @@ Rank,"Company Name","% of Net Assets",Ticker,Identifier,"Shares Held","Market Va
 
 - Line 1 has the date. Line 2 has the column names.
 - Shares outstanding is in the plain text of each fund page: `https://kraneshares.com/etf/{ticker in lowercase}/`
-- AGIX holds private companies (such as Anthropic before its IPO). Those rows use an internal ID in place of a normal ticker.
+- AGIX holds private companies and pre-IPO lots. Those rows use an internal code (like `1892140D`) in place of a normal ticker.
+- **Only the newest file stays online** (older dates return "not found"), so a missed day can't be collected later.
 
 All 10 checked on Dec 15, 2026, and every file was there:
 
@@ -165,6 +207,8 @@ All 10 checked on Dec 15, 2026, and every file was there:
 | KEMQ | `https://kraneshares.com/csv/12_15_2026_kemq_holdings.csv` | 69 | not recorded |
 
 ## 5. Amplify (tested Dec 15, 2026)
+
+**Date check (Dec 16, 2026): next day.** The file is overwritten around 11pm ET; the one posted the night of Dec 15 says 12/16/2026 and carries Dec 15 prices. Same format and rule as Roundhill (shared code in `collector/readers/filepoint.py`).
 
 **One CSV file covers every Amplify fund** (about 50 funds). We keep only our 9. It is the same format as Roundhill's.
 
@@ -248,6 +292,8 @@ All 5 checked on Dec 15, 2026:
 
 ## 7. Franklin Templeton (tested Dec 15, 2026)
 
+**Date check (Dec 16, 2026): same day.** `asofdate` 12/15/2026 carries Dec 15 prices (Microsoft matched Alger's Dec 15 file). Shares outstanding has its own `asofdate`.
+
 **There's no file to download.** The XLS button builds the file inside the browser. The website gets its data by sending a request to Franklin's public data service, and a Python script can send the same request.
 
 Address (the request is sent with POST, not a normal page visit):
@@ -290,6 +336,8 @@ Fund pages: `https://www.franklintempleton.com/investments/options/exchange-trad
 **Watch:** Franklin's site sits behind a security service. If it blocks requests from GitHub's servers, we will see it on the first live run.
 
 ## 8. Janus Henderson (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): same day.** "As of December 15, 2026" is the Dec 15 close. The table also has a "Current Market Value" column that is re-priced later; the collector uses "Market Value" instead.
 
 **Each fund has a "full holdings" page with the complete list in a plain HTML table.** A simple page download can read it.
 
@@ -355,6 +403,8 @@ All 3 checked (files dated 2026-12-15):
 Fund pages: `https://www.tcw.com/products/etfs/{fund name}/{ticker in lowercase}`
 
 ## 10. T. Rowe Price (tested Dec 16, 2026)
+
+**Date check (Dec 16, 2026): next day.** The holdings `effectiveDate` said 2026-12-16 at midday Dec 16 but carried Dec 15 prices (Nvidia, Broadcom, Microsoft matched). The fund data block (`marketDataValues`) has its own correct `asOfDate`. Note: the page escapes characters in its data (`&quot;`, `&#92;`), so the whole page must be unescaped before reading. T. Rowe gives some foreign stocks a code built from their SEDOL (first 6 characters + "00"/"90" + a digit); the stock ID step rebuilds the SEDOL from it.
 
 **The full holdings list and exact shares outstanding are built into each fund page.** A simple page download gets everything. Use the financial advisor version of the site, which has the data in the page:
 
@@ -481,6 +531,8 @@ All 4 checked:
 | JCHI | 46654Q880 | jpmorgan-active-china-etf-etf-shares | works | 300,000 |
 
 ## 14. Neuberger Berman (tested Dec 16, 2026)
+
+**Collector status (Dec 16, 2026): blocked.** The reachability check from GitHub's servers got a "Vercel Security Checkpoint" bot check (HTTP 429), the same as Global X. No reader is written yet.
 
 **Each fund has a detailed holdings Excel file (.xlsx).** Only the fund's "composite code" changes:
 
