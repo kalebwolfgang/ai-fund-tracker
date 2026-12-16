@@ -3,11 +3,13 @@
 WisdomTree, Global X, Invesco and Neuberger Berman turn away requests from
 GitHub's servers. A Claude browser routine (see BROWSER_ROUTINE.md) opens
 their pages in Kaleb's Chrome, reads the data inside the page with the
-scripts in routine/, and saves one text file per fund here:
+scripts in routine/, and saves one text file per company per day, which is
+uploaded here:
 
-    data/inbox/{company}/{FUND}.txt
+    data/inbox/{Company}-{YYYY-MM-DD}.txt     (any subfolder of data/inbox works)
 
-File format (one value per line, fields split by "|"):
+A file holds one block per fund, split by blank lines. Block format (fields
+split by "|"):
 
     #company WisdomTree
     #fund WTAI
@@ -37,18 +39,29 @@ MODULES = {
 }
 
 
-def parse_file(path):
+def split_blocks(text):
+    """One file can hold several funds: each block starts at a #company line."""
+    blocks, current = [], []
+    for line in text.splitlines():
+        if line.startswith("#company") and current:
+            blocks.append(current)
+            current = []
+        if line.strip():
+            current.append(line)
+    if current:
+        blocks.append(current)
+    return blocks
+
+
+def parse_block(lines):
     meta = {}
     rows = []
-    with open(path, encoding="utf-8") as f:
-        for line in f.read().splitlines():
-            if not line.strip():
-                continue
-            if line.startswith("#"):
-                key, _, value = line[1:].partition(" ")
-                meta[key.strip()] = value.strip()
-            else:
-                rows.append(line.split("|"))
+    for line in lines:
+        if line.startswith("#"):
+            key, _, value = line[1:].partition(" ")
+            meta[key.strip()] = value.strip()
+        else:
+            rows.append(line.split("|"))
     for key in ("company", "fund", "label", "cols", "count"):
         if key not in meta:
             raise RuntimeError(f"missing #{key} line")
@@ -67,28 +80,40 @@ def parse_file(path):
     return meta["company"], meta["fund"], meta["label"], facts, holdings
 
 
+def inbox_files():
+    found = []
+    for root, _dirs, names in os.walk(INBOX):
+        for name in names:
+            if name.lower().endswith(".txt"):
+                found.append(os.path.join(root, name))
+    return sorted(found)
+
+
 def run():
     report = {"source": "data/inbox (browser routine)", "funds": {}}
     stats = []
-    if not os.path.isdir(INBOX):
+    files = inbox_files() if os.path.isdir(INBOX) else []
+    if not files:
         report["funds"]["(none)"] = "inbox is empty"
         return report
 
-    for company_dir in sorted(os.listdir(INBOX)):
-        folder = os.path.join(INBOX, company_dir)
-        if not os.path.isdir(folder):
+    for path in files:
+        name = os.path.relpath(path, INBOX)
+        with open(path, encoding="utf-8-sig") as f:
+            text = f.read()
+        blocks = split_blocks(text)
+        failed = 0
+        if not blocks:
+            report["funds"][name] = "FAILED: file is empty"
             continue
-        for name in sorted(os.listdir(folder)):
-            if not name.endswith(".txt"):
-                continue
-            path = os.path.join(folder, name)
-            key = f"{company_dir}/{name}"
+        for i, lines in enumerate(blocks, 1):
+            key = f"{name} block {i}"
             try:
-                company, fund, label, facts, holdings = parse_file(path)
+                company, fund, label, facts, holdings = parse_block(lines)
+                key = f"{name} {fund}"
                 module = importlib.import_module(f"collector.readers.{MODULES[company]}")
                 as_of, rows, stat, so_note = module.from_inbox(fund, label, facts, holdings)
-                with open(path, encoding="utf-8") as f:
-                    common.save_raw(company, as_of, f"{fund}_inbox.txt", f.read())
+                common.save_raw(company, as_of, f"{fund}_inbox.txt", "\n".join(lines) + "\n")
                 saved = common.save_holdings(fund, as_of, rows)
                 if stat:
                     stats.append(stat)
@@ -100,9 +125,13 @@ def run():
                     f"{company}: {'saved' if saved else 'already had'} {len(rows)} lines for {as_of} {types}, "
                     f"weights {weights:.2f}%; {so_note}"
                 )
-                os.remove(path)
             except Exception as e:
+                failed += 1
                 report["funds"][key] = f"FAILED: {type(e).__name__}: {e}"
+        if failed:
+            # Keep the file so it can be checked; the good funds are already saved.
+            continue
+        os.remove(path)
 
     report["stats_rows_added"] = common.save_stats(stats)
     problems = [f for f, v in report["funds"].items() if "FAILED" in v or "NOT found" in v]

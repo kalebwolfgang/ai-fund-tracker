@@ -73,6 +73,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 - **Schedule:** `.github/workflows/daily.yml` runs at 02:00 and 12:30 UTC (about 9pm and 7:30am Eastern in winter, an hour later in summer), Monday to Friday. It can also be run by hand from the Actions tab, with an optional `company` name to run just one.
 - **Code:** `collector/main.py` runs every company listed in `ACTIVE`, one reader per company in `collector/readers/`. A failure in one company never stops the others. Shared tools are in `collector/common.py`.
+- **Browser routine (blocked companies):** on a WisdomTree, Global X, Invesco or Neuberger Berman page, the "Fund holdings" bookmark runs `routine/collect.js`, reads every fund of that company inside the page and saves one file, `{Company}-{date}.txt`. Uploading it anywhere under `data/inbox/` starts the workflow for the inbox only; `collector/readers/inbox.py` reads each fund in the file, saves it the standard way and removes the file (a file with a failed fund is kept for checking).
 - **Stock IDs:** `collector/ids.py` gives every line one master ID using OpenFIGI, a free public lookup (no AI). Answers are cached in `data/securities.csv`. Lines it can't match get a clear made-up label (`CASH:USD`, `SWAP:...`, `PRIVATE:...`, `UNMATCHED:...`). [`company_links.csv`](company_links.csv) is a short hand-kept list that fixes the rest: companies that went public (Anthropic, SpaceX) and stocks a company lists only with an internal code.
 - **Output:** `data/holdings/{fund}/{date}.csv`, `data/fund_stats.csv` (shares outstanding, net assets, NAV), `data/raw/` (copies of what was downloaded) and `data/status/` (what happened on each run).
 - **Format:** every company is saved the same way so they can be compared. See [`DATA_STANDARD.md`](DATA_STANDARD.md).
@@ -106,3 +107,4 @@ Things noted but not done yet:
 - **Link ADRs to local listings** (for example TSM and 2330 TT) so the same company lines up across funds.
 - **Speed:** the stock ID step reads every saved holdings file on each run. That is fine now but will get slow after months of data; it should only look at new files.
 - **Daily change reports and the web interface** (see "How it works").
+- **Drop box on the web interface** for the browser routine files: Kaleb drags the day's files onto the tracker page and it uploads them to `data/inbox/` for him (one-time setup: a GitHub key limited to this repo, saved in his own browser). No need to open GitHub.

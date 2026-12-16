@@ -102,6 +102,25 @@ def to_row(fund, as_of, label, h):
     return row
 
 
+def fix_cash_weights(rows):
+    """Some WisdomTree feeds (seen in WSPC) give cash lines a weight that is
+    their share of the cash total, not of the fund. If the cash and money
+    market lines' weights together are more than 0.5 points off their market
+    value share of the fund, recompute all of them from market value."""
+    total = sum(r["market_value_usd"] or 0 for r in rows)
+    cash = [r for r in rows if r["line_type"] in ("cash", "money_market")
+            and r["market_value_usd"] is not None]
+    if total <= 0 or not cash:
+        return 0
+    reported = sum(r["weight_pct"] or 0 for r in cash)
+    share = sum(r["market_value_usd"] for r in cash) / total * 100
+    if abs(reported - share) <= 0.5:
+        return 0
+    for r in cash:
+        r["weight_pct"] = round(r["market_value_usd"] / total * 100, 6)
+    return len(cash)
+
+
 def run():
     report = {"source": FEED.format("{id}"), "funds": {}}
     stats = []
@@ -161,6 +180,7 @@ def from_inbox(fund, label, facts, holdings):
     lines plus the fund page's facts (facts_label, assets000, so, nav_label, nav)."""
     as_of = dt.date.fromisoformat(label[:10])
     rows = [to_row(fund, as_of, label, h) for h in holdings]
+    fixed = fix_cash_weights(rows)
     stat, so_note = None, "shares outstanding NOT found on fund page"
     so = common.to_number(facts.get("so"))
     if so and facts.get("facts_label"):
@@ -173,4 +193,6 @@ def from_inbox(fund, label, facts, holdings):
             shares_method="reported", shares_margin="exact", source=COMPANY,
         )
         so_note = f"shares out {so:,.0f} as of {d}"
+    if fixed:
+        so_note += f"; {fixed} cash weights recomputed from market value"
     return as_of, rows, stat, so_note

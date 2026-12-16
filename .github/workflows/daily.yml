@@ -8,6 +8,10 @@ on:
     - cron: "0 2 * * 2-6"
     # 12:30 UTC = 7:30am Eastern in winter (8:30am in summer), Monday-Friday.
     - cron: "30 12 * * 1-5"
+  # A browser-routine file uploaded to data/inbox runs the inbox reader right away.
+  push:
+    branches: [main]
+    paths: ["data/inbox/**"]
   workflow_dispatch:
     inputs:
       company:
@@ -39,7 +43,7 @@ jobs:
       - name: Collect
         env:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
-        run: python -m collector.main ${{ github.event.inputs.company }}
+        run: python -m collector.main ${{ github.event_name == 'push' && 'inbox' || github.event.inputs.company }}
 
       - name: Save new data to the repo
         run: |
