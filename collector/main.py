@@ -21,7 +21,8 @@ from collector import common
 # after its reader has been tested with a real run.
 ACTIVE = [
     "roundhill",
-    "wisdomtree",
+    # "wisdomtree",  # paused: Cloudflare blocks scripts (see DATA_SOURCES.md)
+    "globalx",
 ]
 
 

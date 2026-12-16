@@ -85,6 +85,8 @@ All 7 funds checked on Dec 15, 2026. Every feed returned that day's holdings.
 
 Stock counts can include cash lines. WSPC and WDNA are very small funds, so even modest share changes there are worth noting.
 
+**Collector status (Dec 16, 2026): paused.** The reader is written (`collector/readers/wisdomtree.py`), but WisdomTree's site is behind Cloudflare's bot check, which turns away scripts both from GitHub's servers and from a home computer. It only works in a real browser. Options on hold: ask WisdomTree for a data feed, or a scheduled browser task.
+
 ## 3. Global X (tested Dec 15, 2026)
 
 **There's no separate download link.** The "Download Full CSV" button builds the file inside the browser. The good news is that **the full holdings list is built into each fund's page**, so the tracker only needs to download the page and read it.
