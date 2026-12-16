@@ -1,20 +1,23 @@
 {
-  "run": "2026-12-16 17:45 UTC",
+  "run": "2026-12-16 17:49 UTC",
   "companies": {
-    "baron": {
+    "goldman": {
       "ok": true,
-      "source": "https://www.baroncapitalgroup.com/product-detail/{slug}",
+      "source": "https://am.gs.com/services/funds",
       "funds": {
-        "BCTK": "saved 38 lines for 2026-12-15 {'stock': 36, 'cash': 2}, weights 100.02%; estimated shares out 8,891,813 (total $227,185,818 / NAV 25.55)",
-        "RONB": "saved 24 lines for 2026-12-15 {'stock': 22, 'cash': 2}, weights 99.99%; estimated shares out 14,156,673 (total $357,455,988 / NAV 25.25)"
+        "GTOP": "saved 37 lines for 2026-12-15 (label 2026-12-15) {'stock': 36, 'cash': 1}, weights 99.98%; estimated shares out 14,461,672 +/- 2,000 as of 2026-12-15",
+        "GTEK": "saved 65 lines for 2026-12-15 (label 2026-12-15) {'stock': 60, 'cash': 5}, weights 99.98%; estimated shares out 4,350,119 +/- 600 as of 2026-12-15",
+        "GSGO": "saved 54 lines for 2026-12-15 (label 2026-12-15) {'stock': 53, 'cash': 1}, weights 100.00%; estimated shares out 4,265,097 +/- 800 as of 2026-12-15",
+        "LOUP": "saved 32 lines for 2026-12-15 (label 2026-12-16) {'stock': 30, 'cash': 1, 'money_market': 1}, weights 100.94%; shares out 2,400,001 as of 2026-12-15",
+        "GDOC": "saved 47 lines for 2026-12-15 (label 2026-12-15) {'stock': 42, 'cash': 5}, weights 100.01%; estimated shares out 499,869 +/- 200 as of 2026-12-15"
       },
-      "stats_rows_added": 2
+      "stats_rows_added": 5
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 84,
-      "matched": 56,
-      "made_up_ids": 6,
+      "looked_up": 205,
+      "matched": 218,
+      "made_up_ids": 17,
       "linked": 0,
       "still_waiting": 0
     }
