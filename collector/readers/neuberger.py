@@ -16,6 +16,7 @@ DATE RULE: same day. "As of 12/15/2026" carries Dec 15 prices (NVDA 119.22,
 AMZN 250.87 match other funds' Dec 15 files, checked Dec 16, 2026).
 """
 
+import re
 from collector import common
 
 COMPANY = "Neuberger Berman"
@@ -29,8 +30,12 @@ def to_row(fund, as_of, label, h):
     line_type = None
     currency = (h.get("Currency") or "").strip()
     shares = common.to_number(h.get("Number of Shares"))
+    cash_code = common.currency_from_name(re.sub(r"\s+CURRENCY$", "", name.upper()))
     if name.upper().startswith("NET OTHER ASSETS"):
         line_type, shares = "cash", None
+    elif cash_code:
+        # e.g. "EURO CURRENCY": a foreign cash balance, not a money market fund
+        line_type, currency = "cash", cash_code
     elif sector == "CASH EQUIVALENT" or " MM " in f" {name.upper()} ":
         line_type = "money_market"
     return common.holding_row(
