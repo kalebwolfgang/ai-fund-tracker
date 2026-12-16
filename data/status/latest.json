@@ -1,27 +1,18 @@
 {
-  "run": "2026-12-16 19:05 UTC",
+  "run": "2026-12-16 19:57 UTC",
   "companies": {
-    "vaneck": {
+    "inbox": {
       "ok": true,
-      "source": "https://www.vaneck.com/us/en/investments/{slug}/downloads/holdings/",
+      "source": "data/inbox (browser routine)",
       "funds": {
-        "SMH": "saved 27 lines for 2026-12-15 {'stock': 25, 'cash': 2}, weights 100.00%; shares out 131,141,857 +/- 17; NAV history has 4,145 days",
-        "SMHX": "saved 24 lines for 2026-12-15 {'stock': 22, 'cash': 2}, weights 100.01%; shares out 4,450,001 +/- 6; NAV history has 841 days",
-        "SMHC": "saved 28 lines for 2026-12-15 {'stock': 25, 'cash': 3}, weights 99.98%; shares out 300,000 +/- 1; NAV history has 176 days",
-        "RACK": "saved 53 lines for 2026-12-15 {'stock': 51, 'cash': 2}, weights 99.97%; shares out 1,300,001 +/- 2; NAV history has 198 days",
-        "IBOT": "saved 70 lines for 2026-12-15 {'stock': 65, 'cash': 5}, weights 100.00%; shares out 1,800,000 +/- 2; NAV history has 1,305 days",
-        "WARP": "saved 23 lines for 2026-12-15 {'stock': 20, 'cash': 3}, weights 100.00%; shares out 2,220,000 +/- 7; NAV history has 224 days",
-        "NLR": "saved 30 lines for 2026-12-15 {'stock': 26, 'cash': 4}, weights 100.00%; shares out 29,866,646 +/- 19; NAV history has 5,244 days",
-        "MOO": "saved 56 lines for 2026-12-15 {'stock': 49, 'cash': 7}, weights 100.06%; shares out 13,000,000 +/- 9; NAV history has 5,230 days",
-        "CNXT": "saved 101 lines for 2026-12-15 {'stock': 98, 'cash': 3}, weights 100.01%; shares out 1,600,000 +/- 3; NAV history has 3,496 days"
-      },
-      "stats_rows_added": 9
+        "(none)": "inbox is empty"
+      }
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 511,
-      "matched": 379,
-      "made_up_ids": 33,
+      "looked_up": 0,
+      "matched": 0,
+      "made_up_ids": 0,
       "linked": 0,
       "still_waiting": 0
     }
