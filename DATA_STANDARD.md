@@ -74,3 +74,23 @@ Saved in `data/fund_stats.csv`, one row per fund per `as_of` date, **matched to 
 ## 6. Raw files
 
 An exact copy of every downloaded file is kept in `data/raw/{company}/{as_of}/`, so anything can be re-processed later if a rule changes.
+
+## 7. Restricted shares and linked companies
+
+Some funds hold shares they can't sell yet: stock bought before an IPO, shares
+under a lockup, Rule 144 restricted shares, or a stake held through a special
+purpose vehicle (SPV). These are listed as separate lines, often with no ticker.
+
+- **`restricted` column** (yes / no): "yes" when the line's name says it is
+  restricted, pre-IPO, Rule 144, under a lockup, or an SPV. These lines can be
+  priced below the public shares (in Dec 2026 Alger valued its locked Anthropic
+  shares about 8% below the market price), which is worth tracking.
+- **`company_links.csv`** (hand-kept, in the main folder): links a line with a
+  made-up ID to the listed stock when the company has gone public. Each row has
+  a name pattern, the listed stock's `security_id` and ticker, and a note. When
+  a lockup ends, the restricted lot turns into regular shares; because both have
+  the same `security_id`, that shows as no change rather than a sale plus a buy.
+- When a private company in the funds goes public, add a row to
+  `company_links.csv`. Already linked: Anthropic (ANT), SpaceX (SPCX).
+  Checked and still private on Dec 16, 2026: OpenAI, Databricks, Vast Data,
+  Figure AI.

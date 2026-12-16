@@ -122,6 +122,33 @@ def _ask_openfigi(jobs):
     raise RuntimeError("OpenFIGI kept rate limiting")
 
 
+LINKS_FILE = os.path.join(common.ROOT, "company_links.csv")
+
+
+def load_links():
+    """Hand-kept list linking unlisted lines (pre-IPO lots, SPVs) to the listed stock."""
+    links = []
+    if os.path.exists(LINKS_FILE):
+        with open(LINKS_FILE, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                links.append((re.compile(r["name_pattern"], re.I), r["security_id"], r.get("restricted", "")))
+    return links
+
+
+def apply_link(row, links):
+    """If a line has a made-up ID and its name matches a link, use the listed stock's ID."""
+    sid = row.get("security_id", "")
+    if sid and not sid.startswith(("PRIVATE:", "UNMATCHED:")):
+        return False
+    for pattern, target, restricted in links:
+        if pattern.search(row.get("name", "")):
+            row["security_id"] = target
+            if restricted == "yes":
+                row["restricted"] = "yes"
+            return True
+    return False
+
+
 def retry(row):
     """Lines that got an UNMATCHED label are tried again whenever a new kind of
     lookup is added; their answers are cached, so this costs nothing after once."""
@@ -131,14 +158,20 @@ def retry(row):
 def match_all():
     """Fill in security_id on every saved holdings line that does not have one yet."""
     cache = _load_cache()
+    links = load_links()
     files = sorted(glob.glob(os.path.join(common.DATA, "holdings", "*", "*.csv")))
 
     # 1. Gather lines still missing an ID, and the lookups they need.
     pending = {}
     file_rows = {}
+    linked_total = 0
     for path in files:
         with open(path, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
+        linked = sum(apply_link(r, links) for r in rows)
+        if linked:
+            linked_total += linked
+            _write(path, rows)
         if all(r.get("security_id") and not retry(r) for r in rows):
             continue
         file_rows[path] = rows
@@ -199,15 +232,23 @@ def match_all():
                 continue
             else:
                 r["security_id"] = made_up_id(r)
-                if r["security_id"] == was:
+                if apply_link(r, links):
+                    linked_total += 1
+                elif r["security_id"] == was:
                     continue          # a retry that still found nothing: no change
-                unmatched += 1
+                else:
+                    unmatched += 1
             changed = True
         if changed:
-            with open(path, "w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, fieldnames=common.HOLDING_COLUMNS)
-                w.writeheader()
-                for r in rows:
-                    w.writerow({k: r.get(k, "") for k in common.HOLDING_COLUMNS})
+            _write(path, rows)
 
-    return {"looked_up": asked, "matched": filled, "made_up_ids": unmatched, "still_waiting": waiting}
+    return {"looked_up": asked, "matched": filled, "made_up_ids": unmatched,
+            "linked": linked_total, "still_waiting": waiting}
+
+
+def _write(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=common.HOLDING_COLUMNS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in common.HOLDING_COLUMNS})

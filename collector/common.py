@@ -30,7 +30,7 @@ HEADERS = {
 HOLDING_COLUMNS = [
     "fund", "as_of", "as_of_label", "collected_at", "line_type",
     "security_id", "ticker", "name", "cusip", "isin", "sedol", "figi", "other_id",
-    "shares", "market_value_usd", "weight_pct", "price_usd", "currency",
+    "shares", "market_value_usd", "weight_pct", "price_usd", "currency", "restricted",
 ]
 
 STATS_COLUMNS = [
@@ -304,6 +304,16 @@ def guess_line_type(name="", security_type="", ticker="", money_market_flag=""):
 # Building and saving standard rows
 # ---------------------------------------------------------------------------
 
+RESTRICTED_WORDS = re.compile(r"RESTRICTED|PRE-IPO|PRE IPO|RULE 144|LOCK-?UP|\bSPV\b", re.I)
+
+
+def is_restricted(name):
+    """Shares the fund can't sell yet (pre-IPO, lockup, Rule 144) or holds
+    through a special purpose vehicle. Marked so a lockup ending doesn't look
+    like a sale and a purchase."""
+    return bool(RESTRICTED_WORDS.search(name or ""))
+
+
 def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=None,
                 market_value_usd=None, weight_pct=None, currency="", line_type=None,
                 security_type="", money_market_flag=""):
@@ -326,6 +336,7 @@ def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=Non
         "weight_pct": weight_pct,
         "price_usd": price(market_value_usd, shares),
         "currency": (currency or "").strip() or currency_from_name(name),
+        "restricted": "yes" if is_restricted(name) else "no",
     }
     for raw in ids:
         for k, v in sort_identifier(raw).items():
