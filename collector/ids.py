@@ -86,6 +86,8 @@ def made_up_id(row):
     best = row.get("cusip") or row.get("isin") or row.get("sedol") or row.get("other_id")
     label = _clean(row.get("name")) or _clean(best) or "UNKNOWN"
     prefix = {"stock": "UNMATCHED", "fund": "UNMATCHED"}.get(lt, lt.upper())
+    if lt == "stock" and not (row.get("ticker") or row.get("cusip") or row.get("isin") or row.get("sedol")):
+        prefix = "PRIVATE"   # no public ID at all: usually a pre-IPO or restricted holding
     return f"{prefix}:{label}"
 
 
