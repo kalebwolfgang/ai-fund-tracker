@@ -36,7 +36,7 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 16 | BlackRock | 13 | One CSV per fund, includes exact shares outstanding | Live | Same day (each file updates on its own) | Exact |
 | 17 | Fidelity | 7 | Daily holdings PDF per fund (3-step fetch) | Live | Same day | Exact |
 | 18 | First Trust | 15 | Holdings page plus summary page | Live | Same day | Exact |
-| 19 | Invesco | 11 | Public data feed (needs an `Accept: application/json` header) | Not built | To check | Exact |
+| 19 | Invesco | 11 | Public data feed (JSON) | Paused: feed refuses requests from GitHub (HTTP 406) | Same day | Exact |
 | 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Not built | To check | Exact |
 | 21 | VanEck | 9 | Excel holdings plus daily NAV and fund size history | Not built | To check | Derived: fund size ÷ NAV |
 
@@ -773,6 +773,15 @@ Holdings are the previous trading day's (as of 12/15/2026 when checked Dec 16). 
 | XPND | 51 | 1,000,002 | $34,242,580 |
 
 ## 19. Invesco (tested Dec 16, 2026)
+
+**Collector status (Dec 16, 2026): paused.** The reader is written (`collector/readers/invesco.py`), but Invesco's data feed answers every request from GitHub's servers with an empty HTTP 406, even with the same `Accept` and `Origin` headers the website sends (a fresh answer, not a cached one). In a real browser it works. Treated as a block on scripts, like WisdomTree and Global X.
+
+Checked in the browser on Dec 16 (useful if this is picked up later):
+
+- **Date check: same day.** `effectiveDate` 2026-12-15 carries Dec 15 prices (Nvidia 119.22, Broadcom 349.95, Meta 657.72 match other funds' Dec 15 files).
+- Weights add to 100% in all 11 funds. The prices feed gives exact `sharesOutstanding`, `nav` and (for most funds) `marketValue` (net assets), all dated 2026-12-15.
+- Foreign tickers have no exchange ("700", "VOD"); the reader adds one from the stock's local currency. Most foreign lines also carry a CINS number.
+- **Gap:** CQQQ lists about 100 China A-shares bought through Stock Connect with no ticker and no ID at all (for example "CAMBRICON TECH A (HK-C)"). Those could only be matched by name.
 
 **Invesco's website reads from a public data feed, and the script can read it directly.** Funds are looked up by CUSIP (looking up by ticker does not work).
 

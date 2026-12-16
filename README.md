@@ -65,7 +65,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 | Build the fund list | Done (158 funds, 21 companies) |
 | Test each company's daily data source | Done: all 21 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
-| Daily collector + GitHub Action | In progress: 15 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust). Blocked by bot checks: WisdomTree, Global X, Neuberger Berman. Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
+| Daily collector + GitHub Action | In progress: 15 of 21 companies live (Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust). Blocked by bot checks: WisdomTree, Global X, Neuberger Berman. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
 | Daily change reports | Not started |
 | Web interface | Not started |
 
@@ -96,7 +96,7 @@ If a site answers with a bot check (Cloudflare "Just a moment...", "Vercel Secur
 
 Things noted but not done yet:
 
-- **Blocked companies (WisdomTree, Global X, Neuberger Berman).** Options: ask each company for a data feed, or a scheduled browser task that reads their pages. WisdomTree and Global X readers are written and paused.
+- **Blocked companies (WisdomTree, Global X, Neuberger Berman, Invesco).** Options: ask each company for a data feed, or a scheduled browser task that reads their pages. WisdomTree, Global X and Invesco readers are written and paused.
 - **Check the first automatic runs:** confirm the 9pm and morning runs happen on their own and pick up each new file.
 - **Janus Henderson share estimates:** once a few weeks of data show the block size the funds add or remove shares in, round the estimate to the nearest block.
 - **Alger shares outstanding:** its data page can run several days behind the holdings file. It is saved under its own date; watch how often it updates.
