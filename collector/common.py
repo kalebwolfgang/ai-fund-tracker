@@ -304,7 +304,7 @@ def guess_line_type(name="", security_type="", ticker="", money_market_flag=""):
 # Building and saving standard rows
 # ---------------------------------------------------------------------------
 
-RESTRICTED_WORDS = re.compile(r"RESTRICTED|PRE-IPO|PRE IPO|RULE 144|LOCK-?UP|\bSPV\b", re.I)
+RESTRICTED_WORDS = re.compile(r"RESTRICTED|PRE-IPO|PRE IPO|RULE 144|LOCK-?UP|\bSPV\b|\bPP\b|PRIVATE PLACEMENT", re.I)
 
 
 def is_restricted(name):

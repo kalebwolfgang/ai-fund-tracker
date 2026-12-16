@@ -82,14 +82,15 @@ under a lockup, Rule 144 restricted shares, or a stake held through a special
 purpose vehicle (SPV). These are listed as separate lines, often with no ticker.
 
 - **`restricted` column** (yes / no): "yes" when the line's name says it is
-  restricted, pre-IPO, Rule 144, under a lockup, or an SPV. These lines can be
+  restricted, pre-IPO, Rule 144, under a lockup, a private placement ("PP"),
+  or an SPV, or when it was linked through `company_links.csv`. These lines can be
   priced below the public shares (in Dec 2026 Alger valued its locked Anthropic
   shares about 8% below the market price), which is worth tracking.
 - **`company_links.csv`** (hand-kept, in the main folder): links a line with a
   made-up ID to the listed stock when the company has gone public. Each row has
   a name pattern, the listed stock's `security_id` and ticker, and a note.
-  The `restricted` column there is for reference only; each line's own
-  `restricted` flag comes from its name. When
+  A line only gets linked after the normal stock ID lookup fails, so a linked
+  line is never the regular listed share; it is marked `restricted` = yes. When
   a lockup ends, the restricted lot turns into regular shares; because both have
   the same `security_id`, that shows as no change rather than a sale plus a buy.
 - When a private company in the funds goes public, add a row to

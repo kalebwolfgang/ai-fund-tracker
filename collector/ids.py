@@ -141,9 +141,13 @@ def apply_link(row, links):
     # ID; a brand-new line (blank ID) gets the normal lookup first.
     if not row.get("security_id", "").startswith(("PRIVATE:", "UNMATCHED:")):
         return False
-    for pattern, target, _ in links:
+    for pattern, target, restricted in links:
         if pattern.search(row.get("name", "")):
             row["security_id"] = target
+            # A line that needed linking is not the regular listed share: it is a
+            # pre-IPO, private placement or restricted lot.
+            if restricted == "yes":
+                row["restricted"] = "yes"
             return True
     return False
 
