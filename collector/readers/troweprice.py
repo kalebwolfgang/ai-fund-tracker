@@ -15,6 +15,7 @@ So as_of = the trading day before effectiveDate. Fund data uses its own
 asOfDate, which is the real date.
 """
 
+import html
 import json
 import re
 
@@ -37,17 +38,27 @@ def json_after(text, start):
 
 
 def read_page(raw):
-    t = raw.replace("&quot;", '"').replace("&amp;", "&")
+    # Undo the HTML escaping (&quot; for ", &#92; for a backslash, and so on).
+    t = html.unescape(raw)
     m = re.search(r'"effectiveDate":"(\d{4}-\d{2}-\d{2})T[^"]*","holdings":\[', t)
     if not m:
         raise RuntimeError("holdings list not found in page")
     holdings = json_after(t, m.end() - 1)
     label = m.group(1)
 
+    # Fund data: read the few fields we need one by one (the surrounding block
+    # also holds long disclaimer text that is not needed).
     facts = {}
     k = t.find('"marketDataValues":')
     if k >= 0:
-        facts = json_after(t, k + len('"marketDataValues":'))
+        block = t[k:k + 3000]
+        for key in ("navPrice", "totalAssets", "outstandingShares"):
+            m2 = re.search(r'"%s":(-?[\d.]+)' % key, block)
+            if m2:
+                facts[key] = float(m2.group(1))
+        m2 = re.search(r'"asOfDate":"([^"]+)"', block)
+        if m2:
+            facts["asOfDate"] = m2.group(1)
     return label, holdings, facts
 
 
@@ -102,7 +113,7 @@ def run():
                     nav=facts.get("navPrice"),
                     shares_method="reported", shares_margin="exact", source=COMPANY,
                 ))
-                so_note = f"shares out {facts['outstandingShares']:,} as of {fdate}"
+                so_note = f"shares out {facts['outstandingShares']:,.0f} as of {fdate}"
             else:
                 so_note = "shares outstanding NOT found"
 
