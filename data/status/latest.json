@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-16 17:37 UTC",
+  "run": "2026-12-16 17:39 UTC",
   "companies": {
     "troweprice": {
       "ok": true,
@@ -14,10 +14,10 @@
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 23,
-      "matched": 29,
+      "looked_up": 5,
+      "matched": 0,
       "made_up_ids": 0,
-      "linked": 0,
+      "linked": 6,
       "still_waiting": 0
     }
   }
