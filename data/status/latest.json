@@ -1,23 +1,23 @@
 {
-  "run": "2026-12-16 17:06 UTC",
+  "run": "2026-12-16 17:11 UTC",
   "companies": {
     "alger": {
       "ok": true,
       "source": "https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_{fund name}.csv",
       "funds": {
-        "ALAI": "saved 74 lines for 2026-12-15 {'cash': 1, 'stock': 73}; shares out 13,962,500 as of 2026-12-15",
-        "CNEQ": "saved 36 lines for 2026-12-15 {'cash': 1, 'stock': 35}; shares out 29,850,000 as of 2026-12-15",
-        "ATFV": "saved 40 lines for 2026-12-15 {'cash': 2, 'stock': 38}; shares out 5,900,000 as of 2026-12-15",
-        "FRTY": "saved 42 lines for 2026-12-15 {'cash': 2, 'stock': 40}; shares out 5,825,000 as of 2026-12-15",
-        "INVN": "saved 52 lines for 2026-12-15 {'cash': 2, 'stock': 50}; shares out 400,000 as of 2026-12-15"
+        "ALAI": "already had 74 lines for 2026-12-15 {'cash': 1, 'stock': 73}; shares out 13,962,500 as of 2026-12-15",
+        "CNEQ": "already had 36 lines for 2026-12-15 {'cash': 1, 'stock': 35}; shares out 29,850,000 as of 2026-12-15",
+        "ATFV": "already had 40 lines for 2026-12-15 {'cash': 2, 'stock': 38}; shares out 5,900,000 as of 2026-12-15",
+        "FRTY": "already had 42 lines for 2026-12-15 {'cash': 2, 'stock': 40}; shares out 5,825,000 as of 2026-12-15",
+        "INVN": "already had 52 lines for 2026-12-15 {'cash': 2, 'stock': 50}; shares out 400,000 as of 2026-12-15"
       },
-      "stats_rows_added": 5
+      "stats_rows_added": 0
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 186,
-      "matched": 204,
-      "made_up_ids": 40,
+      "looked_up": 3,
+      "matched": 3,
+      "made_up_ids": 0,
       "still_waiting": 0
     }
   }
