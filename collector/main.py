@@ -37,6 +37,7 @@ ACTIVE = [
     "blackrock",
     "fidelity",
     "firsttrust",
+    "statestreet",
     # "invesco",    # paused: its data feed refuses requests from GitHub (HTTP 406, see DATA_SOURCES.md)
 ]
 
