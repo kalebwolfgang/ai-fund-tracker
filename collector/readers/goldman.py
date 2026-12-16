@@ -26,8 +26,9 @@ SHARES OUTSTANDING:
     both from the same date. Margin worked out from the rounding of both
     numbers (fund assets to $10,000, NAV to 1 cent).
 
-Note: the four Goldman funds list no cash line (weights still add to about
-100%). LOUP lists "Cash & Other" and a money market deposit account.
+Cash: the four Goldman funds list each currency balance as its own line, with
+the currency code as the ticker and no IDs ("TAIWANESE DOLLAR", ticker TWD).
+LOUP lists "Cash & Other" and a money market deposit account.
 """
 
 import json
@@ -100,8 +101,16 @@ def to_row(fund, as_of, label, h):
     name = (h.get("holding") or "").strip()
     ticker = (h.get("ticker") or "").strip()
     line_type = None
+    currency = ""
+    no_ids = not (h.get("isin") or h.get("cusip") or h.get("sedol"))
     if ticker.replace(" ", "").upper() in ("CASH&OTHER", "CASH") or name.upper().startswith("CASH"):
         line_type = "cash"
+        currency = "USD"
+    elif no_ids and len(ticker) == 3 and ticker.isalpha() and ticker.isupper():
+        # Currency balance: the ticker is the currency code ("USD", "TWD"),
+        # with no IDs and zero shares (for example "TAIWANESE DOLLAR").
+        line_type = "cash"
+        currency = ticker
     if line_type or "MONEY MARKET" in name.upper():
         ticker = ""   # LOUP puts internal codes in the ticker for these
     return common.holding_row(
@@ -112,7 +121,7 @@ def to_row(fund, as_of, label, h):
         shares=None if line_type == "cash" else common.to_number(h.get("numberOfShares")),
         market_value_usd=common.to_number(h.get("marketValue")),
         weight_pct=common.weight_to_pct(h.get("portfolio"), is_fraction=False),
-        currency="USD" if line_type == "cash" else "",
+        currency=currency,
         line_type=line_type,
     )
 
