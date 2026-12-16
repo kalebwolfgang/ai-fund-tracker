@@ -19,7 +19,7 @@ Each company is tested one at a time before it goes into the collector.
 | 11 | Baron | 2 | Holdings complete; shares outstanding must be estimated |
 | 12 | Goldman Sachs | 5 | Holdings complete; shares outstanding estimated from fund assets / NAV |
 | 13 | JPMorgan | 4 | Complete: Excel holdings file per fund plus a plain-text facts page |
-| 14 | Neuberger Berman | 2 | Not tested |
+| 14 | Neuberger Berman | 2 | Complete: Excel holdings file plus exact shares outstanding on the fund page |
 | 15 | Matthews | 4 | Not tested |
 | 16 | BlackRock | 13 | Not tested |
 | 17 | Fidelity | 7 | Not tested |
@@ -472,6 +472,27 @@ All 4 checked:
 | JGRO | 46654Q609 | jpmorgan-active-growth-etf-etf-shares | works (134 stocks on 12/14) | 107,450,000 |
 | JDOC | 46654Q765 | jpmorgan-healthcare-leaders-etf-etf-shares | works | 150,000 |
 | JCHI | 46654Q880 | jpmorgan-active-china-etf-etf-shares | works | 300,000 |
+
+## 14. Neuberger Berman (tested Dec 16, 2026)
+
+**Each fund has a detailed holdings Excel file (.xlsx).** Only the fund's "composite code" changes:
+
+```
+https://www.nb.com/api/marketing/downloadetfdetailedholdingsxls?compositecode={code}
+```
+
+**Shares outstanding (exact), net assets and number of holdings** are in the plain HTML of each fund page:
+
+```
+https://www.nb.com/products/etfs/{fund slug}
+```
+
+Holdings are the previous trading day's (as of 12/14/2026 when checked Dec 16).
+
+| Ticker | Fund slug | Composite code | Holdings | Shares outstanding | Net assets |
+|---|---|---|---|---|---|
+| NBDS | disrupters-etf | 3632 | 29 | 4,404,000 | $154.35M |
+| NBET | energy-transition-infrastructure-etf | 3634 | 30 | 1,375,001 | $53.93M |
 
 ## Notes for the rest
 
