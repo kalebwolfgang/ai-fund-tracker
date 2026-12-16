@@ -1,0 +1,32 @@
+name: Reachability check
+
+# Manual only: sends one plain request per company and saves what came back
+# to data/status/probe.json.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m collector.probe
+      - name: Save result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/status/probe.json
+          git commit -m "Reachability check" || exit 0
+          git pull --rebase
+          git push

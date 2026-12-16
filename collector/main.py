@@ -22,7 +22,7 @@ from collector import common
 ACTIVE = [
     "roundhill",
     # "wisdomtree",  # paused: Cloudflare blocks scripts (see DATA_SOURCES.md)
-    "globalx",
+    # "globalx",     # paused: Vercel Security Checkpoint blocks scripts (see DATA_SOURCES.md)
 ]
 
 

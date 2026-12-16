@@ -125,6 +125,8 @@ All 18 pages were checked on Dec 15, 2026. Each one had the full list. A couple 
 | DRIV | `https://www.globalxetfs.com/funds/driv/` | 74 |
 | SNSR | `https://www.globalxetfs.com/funds/snsr/` | 70 |
 
+**Collector status (Dec 16, 2026): paused.** The reader is written (`collector/readers/globalx.py`), but the site now answers scripts from GitHub's servers with a "Vercel Security Checkpoint" bot check (HTTP 429). It only works in a real browser.
+
 Example sizes that day: AIQ $8.89 billion (162,310,002 shares), SHLD $4.96 billion, BUG $3.18 billion, BOTZ $2.67 billion, DTCR $1.52 billion, ZAP $478.92 million, CHPX $89.95 million, ORBX $33.21 million, MLCC $3.39 million.
 
 ## 4. KraneShares (tested Dec 15, 2026)
