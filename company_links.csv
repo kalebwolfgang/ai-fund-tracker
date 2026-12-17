@@ -89,3 +89,5 @@ SPACEX|SPACE EXPLORATION|SPACE EXPL,BBG001SQPN65,,SPCX,yes,"SpaceX listed on Nas
 ^OPEN ?AI\b,PRIVATE:OPENAI,,,,"OpenAI is private. Every share class, series and private placement line groups as one company.",OpenAI (private)
 ^DATABRICKS\b,PRIVATE:DATABRICKS,,,,"Databricks is private. Every share class, series and private placement line groups as one company.",Databricks (private)
 ^VAST DATA\b,PRIVATE:VAST_DATA,,,,VAST Data is private. Common stock and every preferred series group as one company.,VAST Data (private)
+^APPTRONIK\b,PRIVATE:APPTRONIK,,,,Apptronik is private. Every series groups as one company.,Apptronik (private)
+^DISRUPTIVE TECHNOLOGY SOLUTIONS\b,PRIVATE:DISRUPTIVE_TECHNOLOGY_SOLUTIONS,,,,Private holding company; Alger spells it two ways.,Disruptive Technology Solutions (private)

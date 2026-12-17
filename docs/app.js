@@ -34,6 +34,8 @@
   const tk = (t) => (t || '').replace(/ (US|UQ|UN|UW|UA|UR|UP|UF|UV)$/, '');
   const tkOrName = (it) => it.ticker ? tk(it.ticker) : (it.name || '').slice(0, 24);
   const bucket = (b) => '<span class="bk b-' + esc(b) + '">' + esc(b) + '</span>';
+  // A bucket's colored square with other text next to it (a company name), or alone.
+  const bucketMark = (b, text) => '<span class="bk b-' + esc(b) + '"' + (text ? '' : ' title="' + esc(b) + '"') + '>' + esc(text || '') + '</span>';
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));
 
   /* ---------- company strip: 21 squares grouped by bucket ---------- */
@@ -270,7 +272,7 @@
     const dates = [...new Set(all.map((c) => c.date))].sort().reverse();
     const companies = summary.companies;
     page('<h1>What each fund changed</h1><p class="lede">Each fund compared with its own previous file. "Bought more" and "Sold some" mean the share count moved ' +
-      summary.rules.move_pct + '% or more beyond the fund\'s own growth or shrinking that day.</p>' +
+      summary.rules.move_pct + '% or more beyond the fund\'s own growth or shrinking that day. &#8645; marks a move against the flow: buying while money left the fund, or selling while it came in.</p>' +
       '<div class="controls"><select id="d" aria-label="Date">' + dates.map((d) => '<option value="' + d + '">' + day(d) + '</option>').join('') + '</select>' +
       '<select id="c" aria-label="Company"><option value="">All companies</option>' + companies.map((c) => '<option>' + esc(c) + '</option>').join('') + '</select>' +
       '<label class="check"><input type="checkbox" id="only" checked> Only funds with changes</label></div><div id="list"></div>');
@@ -285,7 +287,8 @@
     const fundsInfo = await get('funds.json');
     const info = Object.fromEntries(fundsInfo.map((f) => [f.fund, f]));
     const list = (items, kind) => '<span class="moves">' + items.map((it) => '<a href="' + stockHref(it.id) + '" title="' + esc(it.name) + '">' +
-      esc(tkOrName(it)) + '</a>' + (it.change_pct != null ? '<span class="pct">' + signed(it.change_pct, 0) + '</span>' : '')).join('') + '</span>';
+      esc(tkOrName(it)) + '</a>' + (it.change_pct != null ? '<span class="pct">' + signed(it.change_pct, 0) + '</span>' : '') +
+      (it.against_flow ? '<span class="pct" title="Against the flow: the fund did this while money was moving the other way, a strong sign it was a choice">&#8645;</span>' : '')).join('') + '</span>';
     const draw = () => {
       const d = main.querySelector('#d').value, c = main.querySelector('#c').value, only = main.querySelector('#only').checked;
       setParams({d: d === dates[0] ? '' : d, c, all: !only});
@@ -298,7 +301,10 @@
         {key: 'raised', label: 'Bought more', sortValue: (x) => x.raised.length, render: (x) => list(x.raised)},
         {key: 'cut', label: 'Sold some', sortValue: (x) => x.cut.length, render: (x) => list(x.cut)},
         {key: 'sold', label: 'Sold out', sortValue: (x) => x.sold.length, render: (x) => list(x.sold)},
-        {key: 'fund_move_pct', label: 'Fund grew', num: true, cls: 'hide-sm', render: (x) => '<span class="' + (x.fund_move_pct > 0 ? 'up' : x.fund_move_pct < 0 ? 'down' : '') + '">' + signed(x.fund_move_pct) + '</span>'},
+        {key: 'fund_move_pct', label: 'Fund grew', num: true, cls: 'hide-sm', render: (x) => '<span class="' + (x.fund_move_pct > 0 ? 'up' : x.fund_move_pct < 0 ? 'down' : '') + '">' + signed(x.fund_move_pct) + '</span>' +
+          (x.flow_pct != null ? '<span class="sub">money ' + signed(x.flow_pct) + '</span>' : '') +
+          (x.broad_change_pct ? '<span class="sub" title="Every holding moved together by more than the money in or out explains">whole fund ' + signed(x.broad_change_pct) + '</span>' : '') +
+          (x.rebalance ? '<span class="sub" title="A quarter or more of the holdings changed: usually a scheduled rebalance">rebalance</span>' : '')},
       ], rows, {sort: 'fund', dir: 1}));
     };
     main.querySelectorAll('#d, #c, #only').forEach((el) => { el.onchange = draw; });
@@ -358,11 +364,19 @@
       (s ? '<li><span class="v">' + s.companies + ' of ' + summary.companies.length + '</span><span class="k">companies hold it</span></li>' +
         '<li><span class="v">' + s.funds + '</span><span class="k">funds hold it</span></li>' +
         '<li><span class="v">' + val(s.value, s.value_est) + '</span><span class="k">held by these funds' + (s.value_est ? ' (partly estimated)' : '') + '</span></li>' +
-        (s.price ? '<li><span class="v">' + price(s.price) + '</span><span class="k">price in the latest files</span></li>' : '') : '<li><span class="v">0</span><span class="k">funds hold it now</span></li>') +
+        (s.price ? '<li><span class="v">' + price(s.price) + '</span><span class="k">price in the latest files</span></li>' : '') +
+        '<li><span class="v">' + pct(s.index_weight, 2) + '</span><span class="k">average weight in index funds</span></li>' +
+        (s.owned_pct != null ? '<li><span class="v">' + pct(s.owned_pct, 2) + '</span><span class="k">of the company owned by these funds</span></li>' : '')
+        : '<li><span class="v">0</span><span class="k">funds hold it now</span></li>') +
       '</ul>' +
       (s && s.listings.length ? '<p class="note">Also held as ' + s.listings.map(esc).join(', ') + ' (other listings of the same company, counted together here).</p>' : '') +
       '<p>' + strip(summary, alert ? alert.companies : (s ? s.moved_in : []), heldBy, 'in') + '</p>' + legend(summary) +
-      '<h2>Recent moves</h2><div id="moves"></div><h2>Who holds it</h2><div id="holders"></div>');
+      (s && s.outflow_share >= 25 ? '<p class="notice">' + pct(s.outflow_share, 0) + ' of the tracked dollars in this stock sit in funds that shrank 5% or more over their last 5 files. If they keep shrinking, they sell it. <a href="#/signals?tab=crowding">More on crowding</a></p>' : '') +
+      '<h2>Recent moves</h2><div id="moves"></div><h2>Who holds it</h2><div id="holders"></div>' +
+      (s ? '<h2>Who got there first</h2><p class="note">The first day each company held it. "From the start" means it already held it when tracking began, so the real first day is earlier. <a href="#/signals">More signals</a></p><div id="first"></div>' : '') +
+      (s && s.neighbors.length ? '<h2>Often held with</h2><p class="note">Stocks whose Scout, Picker and Hybrid owners overlap most with this one\'s, allowing for how widely each is held. Stocks with shared owners tend to move together, especially when those funds see money leave.</p><p class="moves">' +
+        s.neighbors.map(([j, n, t]) => '<a href="' + stockHref(j) + '">' + esc(tk(t)) + '</a><span class="pct">' + n + ' shared</span>').join('') + '</p>' : '') +
+      '<div id="marks"></div>');
     if (moves.length) {
       const word = {added: 'Added', raised: 'Bought more', cut: 'Sold some', sold: 'Sold out'};
       mount('#moves', table([
@@ -387,6 +401,31 @@
       ], s.holders, {sort: 'weight'}));
     } else {
       main.querySelector('#holders').innerHTML = '<p class="empty">No fund holds it in its latest file.</p>';
+    }
+    if (s) {
+      mount('#first', table([
+        {key: 'c', label: 'Company', render: (r) => bucketMark(r[1], r[0])},
+        {key: 'd', label: 'First held', sortValue: (r) => r[2], render: (r) => r[3] ? '<span class="sub" style="display:inline">From the start (' + shortDay(r[2]) + ')</span>' : day(r[2])},
+      ], s.first_seen.map((r) => Object.assign(r, {c: r[0], d: r[2]})), {sort: 'd', dir: 1}));
+    }
+    const marks = await get('signals/marks.json');
+    const grp = marks.groups.find((g) => g.id === id);
+    if (grp) {
+      main.querySelector('#marks').innerHTML = '<h2>Private share prices</h2><p class="note">What each company says one of its private or locked-up shares is worth: reported value divided by shares.' +
+        (grp.public_price ? ' "Against public price" compares with the listed shares.' : '') + ' <a href="#/signals?tab=marks">All private company prices</a></p><div id="mk"></div><div id="mkc"></div>';
+      mount('#mk', table([
+        {key: 'company', label: 'Company', render: (l) => esc(l.company) + '<span class="sub"><a href="' + fundHref(l.fund) + '">' + esc(l.fund) + '</a></span>'},
+        {key: 'line', label: 'Shares held as', render: (l) => '<span class="sub" style="display:inline">' + esc(l.line) + '</span>'},
+        {key: 'price', label: 'Price per share', num: true, render: (l) => price(l.price)},
+        {key: 'last_change', label: 'Last changed', render: (l) => l.change_pct == null ? '<span class="sub">not since tracking began</span>' : shortDay(l.last_change) + ' ' + upDown(l.change_pct)},
+        {key: 'vs_public_pct', label: 'Against public price', num: true, render: (l) => upDown(l.vs_public_pct)},
+      ], grp.lines, {sort: 'price'}));
+      // one line per company first, so different companies' prices can be compared
+      const byComp = [], rest = [];
+      grp.lines.forEach((l) => (byComp.some((x) => x.company === l.company) ? rest : byComp).push(l));
+      const lines = byComp.concat(rest).slice(0, 5);
+      lineChart(main.querySelector('#mkc'), lines.map((l, i) => ({name: l.company + ', ' + l.line.slice(0, 30), short: l.company, color: FUND_COLORS[i], points: l.points})),
+        {fmt: (v) => price(v), label: 'Private share prices for ' + grp.name, empty: 'The price chart starts once two days are saved.'});
     }
   }
 
@@ -445,10 +484,15 @@
       '<li><span class="v">' + (size(last.net_assets_usd, last.size_source) || 'n/a') + '</span><span class="k">fund size' + (sizeNote[last.size_source] ? ', worked out' : '') + '</span></li>' +
       '<li><span class="v">' + (int(last.shares_outstanding) || 'n/a') + '</span><span class="k">shares out' + (last.method ? ', ' + method[last.method] : '') + '</span></li>' +
       (last.nav ? '<li><span class="v">$' + last.nav.toFixed(2) + '</span><span class="k">price per share (NAV)</span></li>' : '') +
-      '<li><span class="v">' + stocksHeld + '</span><span class="k">stocks held</span></li></ul>' +
+      '<li><span class="v">' + stocksHeld + '</span><span class="k">stocks held</span></li>' +
+      (f.flow_5d_pct != null ? '<li><span class="v ' + (f.flow_5d_pct > 0 ? 'up' : f.flow_5d_pct < 0 ? 'down' : '') + '">' + signed(f.flow_5d_pct, 1) + '</span><span class="k">shares out, last 5 files</span></li>' : '') +
+      (f.style && f.style.active_share != null ? '<li><span class="v">' + pct(f.style.active_share, 0) + '</span><span class="k">active share</span></li>' : '') +
+      '</ul>' + (f.theme ? '<p class="note">Theme: ' + esc(f.theme) + '</p>' : '') +
       '<h2>Performance against SPY and QQQ</h2><p class="note"><a href="#/compare?f=' + encodeURIComponent(f.fund) + '">Compare with other funds</a></p><div id="pctl"></div><div id="perf"></div><p class="note" id="perfnote"></p>' +
       '<h2>Holding history</h2><div class="controls"><select id="hs" aria-label="Stock"></select><span id="hm"></span></div><div id="hist"></div>' +
-      '<h2>Recent changes</h2><div id="changes"></div><h2>Holdings</h2><div id="holdings"></div>' +
+      '<h2>Recent changes</h2><div id="changes"></div>' +
+      '<h2>Biggest bets against the index funds</h2><p class="note">Holdings of 1% or more, by how much bigger the fund\'s weight is than the index funds\' average. <a href="#/signals?tab=bets">Shared big bets</a></p><div id="tilts"></div>' +
+      '<h2>Style</h2><div id="style"></div><h2>Holdings</h2><div id="holdings"></div>' +
       '<h2>Size over time</h2><div id="stats"></div>');
     const pr = params();
     const [perf, hist] = await Promise.all([get('perf.json'), get('history/' + encodeURIComponent(ticker) + '.json')]);
@@ -499,6 +543,20 @@
     } else {
       main.querySelector('#changes').innerHTML = '<p class="empty">' + (f.changes.length ? 'No adds, sales or big changes in the days saved so far.' : 'Changes show up once this fund has two days of holdings.') + '</p>';
     }
+    if (f.tilts && f.tilts.length) {
+      mount('#tilts', table([
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'weight', label: 'Weight here', num: true, render: (t) => pct(t.weight)},
+        {key: 'index_weight', label: 'Index funds', num: true, render: (t) => pct(t.index_weight)},
+        {key: 'tilt', label: 'Difference', num: true, render: (t) => signed(t.tilt, 2).replace('%', ' pts')},
+      ], f.tilts, {sort: 'tilt'}));
+    } else main.querySelector('#tilts').innerHTML = '<p class="empty">No holding of 1% or more.</p>';
+    const sty = f.style;
+    main.querySelector('#style').innerHTML = sty ? '<ul class="facts">' +
+      '<li><span class="v">' + pct(sty.top10_pct, 0) + '</span><span class="k">in the top 10 holdings</span></li>' +
+      '<li><span class="v">' + (sty.turnover_20d_pct == null ? 'n/a' : pct(sty.turnover_20d_pct, 0)) + '</span><span class="k">turnover, 20 days</span></li>' +
+      '<li><span class="v">' + (sty.median_days_held == null ? 'n/a' : sty.median_days_held) + '</span><span class="k">typical days held</span></li></ul>' +
+      (sty.countries.length ? '<p class="note">Countries: ' + sty.countries.map(([c, w]) => esc(c) + ' ' + pct(w, 0)).join(', ') + '. <a href="#/signals?tab=styles">Compare fund styles</a></p>' : '') : '';
     const word = {stock: 'Stock', cash: 'Cash', money_market: 'Money market', swap: 'Swap', future: 'Future', option: 'Option', bond: 'Bond', fund: 'Fund', other: 'Other'};
     mount('#holdings', table([
       {key: 'name', label: 'Holding', render: (h) => (h.type === 'stock' && h.id ? '<a href="' + stockHref(h.company_id || h.id) + '"><span class="tk">' + esc(tk(h.ticker)) + '</span></a>' : '<span class="tk">' + esc(tk(h.ticker)) + '</span>') +
@@ -560,6 +618,262 @@
     draw();
   }
 
+
+  /* ---------- Signals ---------- */
+  const TABS = [
+    ['first', 'Who got there first'], ['bets', 'Shared big bets'], ['herding', 'Herding'], ['exits', 'Exits'],
+    ['marks', 'Private company prices'], ['flows', 'Money flows'], ['launches', 'New theme funds'],
+    ['newbuys', 'New buys scorecard'], ['crowding', 'Crowding'], ['styles', 'Fund styles'],
+  ];
+  const stockCell = (s) => '<a href="' + stockHref(s.id) + '"><span class="tk">' + esc(tk(s.ticker) || (s.name || '').slice(0, 24)) + '</span></a><span class="sub">' + esc(s.name) + '</span>';
+  const upDown = (v, d = 1) => v == null ? '' : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, d) + '</span>';
+  const companyList = (xs) => '<span class="sub">' + xs.map(esc).join(', ') + '</span>';
+  function tabButtons(current, onPick) {
+    const wrap = document.createElement('div');
+    wrap.className = 'periods tabs'; wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Signal');
+    TABS.forEach(([k, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === current);
+      b.onclick = () => { wrap.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); onPick(k); };
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+  async function signals() {
+    const summary = await get('summary.json');
+    let tab = params().get('tab') || 'first';
+    if (!TABS.some((t) => t[0] === tab)) tab = 'first';
+    page('<h1>Signals</h1><p class="lede">Ten ways of reading the same daily files. Most of these get sharper as days of data build up: tracking began ' +
+      day(summary.dates[0]) + ', so anything a fund already held then counts as "held from the start", not as a new move.</p><div id="tabs"></div><div id="tab"></div>');
+    main.querySelector('#tabs').appendChild(tabButtons(tab, (k) => { tab = k; setParams({tab: k}); draw(); }));
+    const draw = async () => {
+      const box = main.querySelector('#tab');
+      box.innerHTML = '<p class="loading">Loading.</p>';
+      try { await SIGNAL[tab](box, summary); } catch (e) { box.innerHTML = '<p class="empty">' + esc(e.message) + '</p>'; }
+    };
+    draw();
+  }
+  const firstCell = (f) => f ? (f.from_start ? '<span class="sub">held from the start</span>' : day(f.date)) : '';
+  const SIGNAL = {
+    async first(box) {
+      const rows = await get('signals/diffusion.json');
+      const notYet = rows.filter((r) => r.status === 'not_confirmed'), arrived = rows.filter((r) => r.status === 'confirmed');
+      box.innerHTML = '<p class="lede">The idea behind this site, measured: Scouts and Pickers tend to buy a stock before the index funds (Confirmers) do. ' +
+        'The first list is stocks 3 or more Scout and Picker companies hold that no index fund holds yet. The second is stocks where an index fund arrived after a Scout or Picker, and how long that took. ' +
+        'Index funds mostly add stocks on scheduled review dates, so read the wait as "how early", not as a trade.</p>' +
+        '<h2>Not in any index fund yet</h2><div id="a"></div><h2>Index funds arrived during tracking</h2><div id="b"></div>';
+      const ret = {key: 'return_pct', label: 'Price change since', num: true, render: (r) => upDown(r.return_pct) + (r.spy_pct != null ? '<span class="sub">SPY ' + signed(r.spy_pct, 1) + '</span>' : '')};
+      if (notYet.length) mount('#a', table([
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'lead', label: 'Scout and Picker companies', num: true},
+        {key: 'mix', label: 'Who holds it', noSort: true, render: (r) => [['Scout', r.scouts], ['Picker', r.pickers], ['Hybrid', r.hybrids]].filter((x) => x[1]).map((x) => bucket(x[0]) + ' ' + x[1]).join(' ')},
+        {key: 'first', label: 'First Scout or Picker', sortValue: (r) => (r.firsts.Scout || r.firsts.Picker || {}).date, render: (r) => firstCell([r.firsts.Scout, r.firsts.Picker].filter(Boolean).sort((a, b) => a.date.localeCompare(b.date))[0])},
+        ret,
+      ], notYet, {sort: 'lead', page: 50})); else box.querySelector('#a').innerHTML = '<p class="empty">No stock fits yet.</p>';
+      if (arrived.length) mount('#b', table([
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'lead_first', label: 'First Scout or Picker', noSort: true, render: (r) => firstCell([r.firsts.Scout, r.firsts.Picker].filter(Boolean).sort((a, b) => a.date.localeCompare(b.date))[0])},
+        {key: 'conf', label: 'First index fund', noSort: true, render: (r) => firstCell(r.firsts.Confirmer)},
+        {key: 'lag_days', label: 'Days between', num: true},
+        ret,
+      ], arrived, {sort: 'lag_days'})); else box.querySelector('#b').innerHTML = '<p class="empty">None yet. This fills in as index funds add stocks the Scouts and Pickers already hold.</p>';
+    },
+    async bets(box) {
+      const rows = await get('signals/conviction.json');
+      box.innerHTML = '<p class="lede">A fund\'s biggest bets are the stocks it holds far more of than the index funds do on average. ' +
+        'Research finds a manager\'s top bets do better than the rest of their portfolio. These are stocks that are a top-3 bet in funds from 2 or more different companies. ' +
+        'Each fund\'s own top bets are on its fund page.</p><div id="a"></div>';
+      if (!rows.length) { box.querySelector('#a').innerHTML = '<p class="empty">No shared top bets right now.</p>'; return; }
+      mount('#a', table([
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'companies', label: 'Companies', num: true, sortValue: (r) => r.companies.length, render: (r) => r.companies.length},
+        {key: 'funds', label: 'Top bet in', noSort: true, render: (r) => '<span class="moves">' + r.funds.map((f) => '<a href="' + fundHref(f.fund) + '">' + esc(f.fund) + '</a><span class="pct">' + pct(f.weight, 1) + '</span>').join('') + '</span>'},
+        {key: 'avg_weight', label: 'Average weight', num: true, render: (r) => pct(r.avg_weight, 1)},
+        {key: 'index_weight', label: 'Index funds\' weight', num: true, render: (r) => pct(r.index_weight, 2)},
+      ], rows, {sort: 'companies', page: 50}));
+    },
+    async herding(box, summary) {
+      const h = await get('signals/herding.json');
+      let w = params().get('w') === '20' ? 'long' : 'short';
+      box.innerHTML = '<p class="lede">Counting companies that buy a stock can mislead on a busy day when everyone is buying everything. ' +
+        'This score compares each stock with the usual mix of buyers and sellers, and subtracts what chance alone would give. ' +
+        'Only trades a manager chose count: money moving in or out of a fund and rebalance days are left out. Each company counts once, however many funds it runs. ' +
+        'Research finds stocks that many funds buy together beat the ones they sell together over the next six months, though some herds reverse.</p><div id="wctl"></div><p class="note" id="share"></p><div id="a"></div>';
+      const ctl = document.createElement('div'); ctl.className = 'periods';
+      [['short', 'Last 5 days'], ['long', 'Last 20 days']].forEach(([k, label]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === w);
+        b.onclick = () => { w = k; ctl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); setParams({tab: 'herding', w: k === 'long' ? '20' : ''}); go(); };
+        ctl.appendChild(b);
+      });
+      box.querySelector('#wctl').appendChild(ctl);
+      const go = () => {
+        const d = h[w];
+        box.querySelector('#share').textContent = d.buy_share == null ? '' : 'Across all stocks, ' + Math.round(d.buy_share * 100) + '% of company moves in this window were buys.';
+        if (!d.rows.length) { box.querySelector('#a').innerHTML = '<p class="empty">No stock had 3 or more companies trading it in this window yet. This fills in as days add up.</p>'; return; }
+        mount('#a', table([
+          {key: 'name', label: 'Stock', render: stockCell},
+          {key: 'side', label: 'Herd', render: (r) => r.side === 'buy' ? '<span class="up">Buying</span>' : '<span class="down">Selling</span>'},
+          {key: 'herding', label: 'Score', num: true, render: (r) => r.herding.toFixed(2)},
+          {key: 'buyers', label: 'Buyers', num: true, render: (r) => r.buyers + companyList(r.buyer_companies)},
+          {key: 'sellers', label: 'Sellers', num: true, render: (r) => r.sellers + companyList(r.seller_companies)},
+        ], d.rows, {sort: 'herding'}));
+      };
+      go();
+    },
+    async exits(box) {
+      const rows = await get('signals/exits.json');
+      box.innerHTML = '<p class="lede">The opposite of the overlap page: stocks that 2 or more companies dropped completely, from every fund they run, in the last 10 collection days.</p><div id="a"></div>';
+      if (!rows.length) { box.querySelector('#a').innerHTML = '<p class="empty">No stock was dropped by 2 or more companies in the last 10 collection days.</p>'; return; }
+      mount('#a', table([
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'count', label: 'Companies', num: true},
+        {key: 'companies', label: 'Who dropped it', noSort: true, render: (r) => r.companies.map((c) => bucketMark(c.bucket, c.company) + ' <span class="sub" style="display:inline">' + shortDay(c.date) + '</span>').join('<br>')},
+      ], rows, {sort: 'count'}));
+    },
+    async marks(box) {
+      const m = await get('signals/marks.json');
+      box.innerHTML = '<p class="lede">Funds that own a private company have to put a price on it, and each fund company decides its own. ' +
+        'Price per share here is the value a fund reports divided by its share count. Different companies often disagree by 10% or more, and some leave a price unchanged for months. ' +
+        'For companies that have since listed, such as Anthropic, the last column compares the locked-up shares with the public price. Share classes can differ, so compare lines with care.</p>' +
+        '<h2>Price changes</h2><div id="feed"></div><h2>By company</h2><div id="groups"></div>';
+      if (m.feed.length) mount('#feed', table([
+        {key: 'date', label: 'Date', render: (r) => day(r.date)},
+        {key: 'name', label: 'Company held', render: stockCell},
+        {key: 'company', label: 'Marked by', render: (r) => esc(r.company) + '<span class="sub">' + esc(r.line) + '</span>'},
+        {key: 'before', label: 'Before', num: true, render: (r) => price(r.before)},
+        {key: 'after', label: 'After', num: true, render: (r) => price(r.after)},
+        {key: 'change_pct', label: 'Change', num: true, render: (r) => upDown(r.change_pct)},
+      ], m.feed, {sort: 'date', page: 20}));
+      else box.querySelector('#feed').innerHTML = '<p class="empty">No fund has changed a private price since tracking began.</p>';
+      const g = box.querySelector('#groups');
+      m.groups.forEach((grp, i) => {
+        const sec = document.createElement(grp.companies.length > 1 ? 'section' : 'details');
+        const head = '<a href="' + stockHref(grp.id) + '">' + esc(grp.name) + '</a> <span class="note">' + plural(grp.companies.length, 'company', 'companies') +
+          (grp.high > grp.low ? ', prices ' + price(grp.low) + ' to ' + price(grp.high) + ' (' + Math.round((grp.high / grp.low - 1) * 100) + '% apart)' : '') + '</span>';
+        sec.innerHTML = (grp.companies.length > 1 ? '<h3>' + head + '</h3>' : '<summary>' + head + '</summary>') + '<div class="m' + i + '"></div>';
+        g.appendChild(sec);
+        sec.querySelector('.m' + i).appendChild(table([
+          {key: 'company', label: 'Company', render: (l) => esc(l.company) + '<span class="sub"><a href="' + fundHref(l.fund) + '">' + esc(l.fund) + '</a></span>'},
+          {key: 'line', label: 'Shares held as', render: (l) => '<span class="sub" style="display:inline">' + esc(l.line) + '</span>'},
+          {key: 'price', label: 'Price per share', num: true, render: (l) => price(l.price)},
+          {key: 'last_change', label: 'Last changed', render: (l) => l.change_pct == null ? '<span class="sub">not since tracking began</span>' : shortDay(l.last_change) + ' ' + upDown(l.change_pct)},
+          {key: 'vs_public_pct', label: 'Against public price', num: true, render: (l) => upDown(l.vs_public_pct)},
+        ], grp.lines, {sort: 'price'}));
+      });
+    },
+    async flows(box) {
+      const rows = await get('signals/flows.json');
+      box.innerHTML = '<p class="lede">Money moving into or out of the funds, worked out from each fund\'s change in shares outstanding times its price. ' +
+        'Research reads this as a mood gauge, and a contrary one: themes with record inflows have tended to do worse afterwards. ' +
+        '"Hot" and "cold" mark a 5-day total far outside the theme\'s own history, once 30 days are saved. ' +
+        '"Picker moves" is how many more buys than sells the Pickers in that theme made over 20 days, so you can see when the crowd and the managers disagree.</p>' +
+        '<h2>By theme</h2><div id="t"></div><h2>By bucket</h2><div id="b"></div><h2>Daily money in and out</h2><div class="controls"><select id="pick" aria-label="Theme"></select></div><div id="c"></div>';
+      const cols = (kind) => [
+        {key: 'name', label: kind === 'theme' ? 'Theme' : 'Bucket', render: (r) => kind === 'theme' ? esc(r.name) : bucket(r.name)},
+        {key: 'funds', label: 'Funds', num: true, cls: 'hide-sm'},
+        {key: 'assets', label: 'Size', num: true, cls: 'hide-sm', render: (r) => money(r.assets)},
+        {key: 'flow_5d', label: 'Last 5 days', num: true, render: (r) => '<span class="' + (r.flow_5d > 0 ? 'up' : r.flow_5d < 0 ? 'down' : '') + '">' + money(r.flow_5d) + '</span><span class="sub">' + signed(r.flow_5d_pct, 2) + '</span>'},
+        {key: 'flow_20d', label: 'Last 20 days', num: true, render: (r) => '<span class="' + (r.flow_20d > 0 ? 'up' : r.flow_20d < 0 ? 'down' : '') + '">' + money(r.flow_20d) + '</span><span class="sub">' + signed(r.flow_20d_pct, 2) + '</span>'},
+      ].concat(kind === 'theme' ? [{key: 'picker_net_20d', label: 'Picker moves', num: true, render: (r) => r.picker_net_20d == null ? '' : (r.picker_net_20d > 0 ? '+' : '') + r.picker_net_20d}] : [])
+        .concat([{key: 'heat', label: '', noSort: true, render: (r) => r.heat ? '<span class="lvl ' + (r.heat === 'hot' ? 'alert' : 'watch') + '">' + (r.heat === 'hot' ? 'Hot' : 'Cold') + '</span>' : ''}]);
+      mount('#t', table(cols('theme'), rows.filter((r) => r.kind === 'theme'), {sort: 'flow_20d'}));
+      mount('#b', table(cols('bucket'), rows.filter((r) => r.kind === 'bucket'), {sort: 'flow_20d'}));
+      const sel = box.querySelector('#pick');
+      sel.innerHTML = rows.map((r, i) => '<option value="' + i + '">' + esc(r.kind === 'bucket' ? r.name + ' (bucket)' : r.name) + '</option>').join('');
+      const go = () => {
+        const r = rows[+sel.value];
+        let run = 0;
+        lineChart(box.querySelector('#c'), [{name: r.name + ', money in since ' + shortDay(r.daily[0][0]), short: r.name, color: FUND_COLORS[0],
+          points: r.daily.map(([d, v]) => [d, (run += v)])}], {fmt: money, zero: true, label: 'Money in and out of ' + r.name,
+          empty: 'Money flows need two days of shares outstanding.'});
+      };
+      sel.onchange = go; go();
+    },
+    async launches(box) {
+      const l = await get('signals/launches.json');
+      box.innerHTML = '<p class="lede">Fund companies launch new funds when a theme is already popular, so a wave of launches has tended to come near a peak. ' +
+        'Funds launched into hot themes lost about 30% against the market over their first five years in one study. A wave of closings has marked the bottom. ' +
+        'This checks the full list of US-listed ETFs every day for theme funds that appear or disappear, including leveraged and single-stock funds, a common sign of froth.</p>' +
+        (l.checked ? '<p class="note">Last checked ' + day(l.checked) + '.</p>' : '<p class="notice">The first check runs with the next daily collection. It only records what exists; new listings and closings count from then on.</p>') +
+        '<h2>By theme</h2><div id="a"></div><h2>Latest listings and closings</h2><div id="b"></div>';
+      if (l.by_theme.length) mount('#a', table([
+        {key: 'theme', label: 'Theme'},
+        {key: 'new_90d', label: 'New, 90 days', num: true}, {key: 'new_365d', label: 'New, 1 year', num: true},
+        {key: 'closed_90d', label: 'Closed, 90 days', num: true}, {key: 'closed_365d', label: 'Closed, 1 year', num: true},
+      ], l.by_theme, {sort: 'new_90d'})); else box.querySelector('#a').innerHTML = '<p class="empty">No listings or closings counted yet.</p>';
+      if (l.rows.length) mount('#b', table([
+        {key: 'date', label: 'Noticed', render: (r) => day(r.date)},
+        {key: 'symbol', label: 'Fund', render: (r) => '<span class="tk">' + esc(r.symbol) + '</span><span class="sub">' + esc(r.name) + '</span>'},
+        {key: 'theme', label: 'Theme'},
+        {key: 'event', label: '', render: (r) => r.event === 'listed' ? '<span class="up">Listed</span>' : '<span class="down">Closed</span>'},
+      ], l.rows, {sort: 'date', page: 50})); else box.querySelector('#b').innerHTML = '<p class="empty">Nothing yet.</p>';
+    },
+    async newbuys(box) {
+      const n = await get('signals/newbuys.json');
+      box.innerHTML = '<p class="lede">Every time a company buys a stock it didn\'t hold anywhere before, the price that day is saved. ' +
+        'This tracks how each company\'s new buys do afterwards against SPY, at 20, 60 and 120 collection days. Research finds the return on a fund\'s new holdings predicts how the fund does. ' +
+        'Hit rates show once a company has ' + n.min + ' finished buys; until then the sample is too small to mean much.</p><h2>Scorecard</h2><div id="a"></div><h2>Latest new buys</h2><div id="b"></div>';
+      const hz = (h) => ({key: 'avg_excess_' + h, label: h + ' days', num: true, render: (s) => s['n_' + h] ? upDown(s['avg_excess_' + h]) + '<span class="sub">' + (s['hit_' + h] != null ? s['hit_' + h] + '% beat SPY, ' : '') + plural(s['n_' + h], 'buy') + '</span>' : ''});
+      mount('#a', table([
+        {key: 'company', label: 'Company', render: (s) => bucketMark(s.bucket, s.company)},
+        {key: 'new_buys', label: 'New buys', num: true},
+        {key: 'avg_excess_now', label: 'Against SPY so far', num: true, render: (s) => upDown(s.avg_excess_now)},
+      ].concat(n.horizons.map(hz)), n.score, {sort: 'new_buys'}));
+      if (n.rows.length) mount('#b', table([
+        {key: 'date', label: 'Bought', render: (r) => day(r.date)},
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'company', label: 'Company', render: (r) => esc(r.company)},
+        {key: 'entry_price', label: 'Price then', num: true, render: (r) => price(r.entry_price)},
+        {key: 'ret_now', label: 'Since', num: true, render: (r) => upDown(r.ret_now)},
+        {key: 'excess_now', label: 'Against SPY', num: true, render: (r) => upDown(r.excess_now)},
+      ], n.rows, {sort: 'date', page: 50})); else box.querySelector('#b').innerHTML = '<p class="empty">No new buys since tracking began.</p>';
+    },
+    async crowding(box) {
+      const c = await get('signals/crowding.json');
+      box.innerHTML = '<p class="lede">When many funds own a big slice of a company, a wave of selling has fewer buyers to absorb it. ' +
+        'The first list is the share of each US company that these funds own together, using share counts companies report to the SEC. These ' + '158 funds are only part of all owners, so use it to compare stocks, not as a total. ' +
+        'Trading volume is not available from a source that allows automated access, so "days to sell" can\'t be shown yet.</p>' +
+        '<h2>Biggest share owned by these funds</h2><div id="a"></div><h2>Held mostly by funds losing money</h2><p class="note">Share of the tracked dollars in each stock that sit in funds whose shares outstanding fell 5% or more over their last 5 files. If those funds keep shrinking they sell these stocks.</p><div id="b"></div>';
+      if (c.rows.length) mount('#a', table([
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'owned_pct', label: 'Owned by these funds', num: true, render: (r) => pct(r.owned_pct, 2)},
+        {key: 'companies', label: 'Companies', num: true},
+        {key: 'sec_as_of', label: 'SEC count as of', cls: 'hide-sm', render: (r) => day(r.sec_as_of)},
+      ], c.rows, {sort: 'owned_pct', page: 50})); else box.querySelector('#a').innerHTML = '<p class="empty">The SEC share counts load with the next daily run.</p>';
+      if (c.outflow.length) mount('#b', table([
+        {key: 'name', label: 'Stock', render: stockCell},
+        {key: 'outflow_share', label: 'In shrinking funds', num: true, render: (r) => pct(r.outflow_share, 0)},
+        {key: 'companies', label: 'Companies', num: true},
+      ], c.outflow, {sort: 'outflow_share', page: 50})); else box.querySelector('#b').innerHTML = '<p class="empty">No stock is held mostly by shrinking funds.</p>';
+    },
+    async styles(box, summary) {
+      const st = await get('signals/styles.json');
+      box.innerHTML = '<p class="lede">How each fund invests. <strong>Active share</strong> is how much of the fund differs from the index funds\' combined holdings: 0% is a copy, 100% shares nothing. ' +
+        'A Picker below about 60% behaves much like an index fund. <strong>Top 10</strong> is the weight in its ten biggest holdings. <strong>Turnover</strong> is the stocks added and dropped over 20 days as a share of its holdings. ' +
+        '<strong>Days held</strong> is the typical time between buying and selling a stock, once the fund has done both during tracking.</p>' +
+        '<div class="controls"><select id="b" aria-label="Bucket"><option value="">All buckets</option>' + summary.buckets.map((b) => '<option>' + b + '</option>').join('') + '</select></div><div id="a"></div>' +
+        '<h2>Where the money is, by country</h2><p class="note">Share of each bucket\'s dollars by the country where each stock trades, from the latest files.</p><div id="g"></div>';
+      const sel = box.querySelector('#b');
+      const go = () => {
+        const rows = st.funds.filter((f) => !sel.value || f.bucket === sel.value);
+        mount('#a', table([
+          {key: 'fund', label: 'Fund', render: (f) => '<a class="tk" href="' + fundHref(f.fund) + '">' + esc(f.fund) + '</a><span class="sub">' + esc(f.company) + ', ' + esc(f.theme) + '</span>'},
+          {key: 'bucket', label: 'Bucket', cls: 'hide-sm', render: (f) => bucket(f.bucket)},
+          {key: 'active_share', label: 'Active share', num: true, render: (f) => f.active_share == null ? '' : (f.bucket === 'Picker' && f.active_share < 60 ? '<span class="down" title="Looks like an index fund">' + pct(f.active_share, 0) + '</span>' : pct(f.active_share, 0))},
+          {key: 'top10_pct', label: 'Top 10', num: true, render: (f) => pct(f.top10_pct, 0)},
+          {key: 'holdings', label: 'Holdings', num: true, cls: 'hide-sm'},
+          {key: 'turnover_20d_pct', label: 'Turnover', num: true, render: (f) => pct(f.turnover_20d_pct, 0)},
+          {key: 'median_days_held', label: 'Days held', num: true, cls: 'hide-sm'},
+        ], rows, {sort: 'active_share'}));
+      };
+      sel.onchange = go; go();
+      const countries = [...new Set(summary.buckets.flatMap((b) => (st.countries[b] || []).map((c) => c.country)))];
+      const lastOf = (b, c) => { const x = (st.countries[b] || []).find((y) => y.country === c); return x ? x.points[x.points.length - 1][1] : null; };
+      mount('#g', table([{key: 'c', label: 'Country'}].concat(summary.buckets.map((b) => ({key: b, label: b, num: true, render: (r) => r[b] == null ? '' : pct(r[b], 1)}))),
+        countries.map((c) => Object.assign({c}, Object.fromEntries(summary.buckets.map((b) => [b, lastOf(b, c)])))), {sort: 'Scout'}));
+    },
+  };
+
   /* ---------- How it works ---------- */
   async function about() {
     const summary = await get('summary.json');
@@ -579,6 +893,8 @@
       '<li>Prices moving don\'t count: changes are measured in shares, not dollars.</li></ul>' +
       '<h2>Alerts</h2><p>Over the last ' + r.window + ' collection days, the site counts the different fund companies that added or bought more of each stock. ' +
       r.watch_at + ' or more is on the watch list. ' + r.alert_at + ' or more, with at least one Scout or Picker among them, is an alert. When only index funds (Hybrids and Confirmers) are moving, it is labeled "Index funds only", because index funds often rebalance on the same day.</p>' +
+      '<h2>Signals</h2><p>The <a href="#/signals">Signals page</a> reads the same files ten more ways: who got to a stock first, shared big bets, herding, exits, private company prices, money flows by theme, new theme fund launches, a scorecard for each company\'s new buys, crowding, and fund styles. ' +
+      'Each one comes from published research on fund holdings, worked out with plain arithmetic. Changes also take out money moving in and out of a fund using its own share count, once a company\'s timing has been seen on enough days.</p>' +
       '<h2>Same company, different listings</h2><p>Some companies trade in more than one place: TSMC in New York (TSM) and Taiwan (2330), Alibaba in New York and Hong Kong, many Chinese companies in Hong Kong and Shanghai or Shenzhen. These are counted as one company. The list is kept by hand in the project.</p>' +
       '<h2>Estimated numbers</h2><p>Numbers with a dotted underline are worked out, not reported. State Street\'s files have no dollar value per holding, so it is the holding\'s weight times the fund\'s size. A few funds don\'t report their total size, so it is shares out times price per share, or the holdings added up. Holdings shown at $0 are ones the fund itself values at zero, such as Russian stocks since the 2022 sanctions.</p>' +
       '<h2>Where the data comes from</h2><p>Each fund company\'s own public holdings files. For WisdomTree, Global X, Invesco and Neuberger Berman, whose sites turn away automated downloads, the files are read in an ordinary web browser. Fund names come from the Nasdaq symbol directory. Stock codes are matched with OpenFIGI, a free public lookup.</p>' +
@@ -589,7 +905,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'overlap', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {overlap: 'overlap', changes: 'changes', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'overlap';
+    const nav = {overlap: 'overlap', changes: 'changes', signals: 'signals', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'overlap';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -599,6 +915,7 @@
       else if (name === 'fund') await fund(arg);
       else if (name === 'about') await about();
       else if (name === 'compare') await compare();
+      else if (name === 'signals') await signals();
       else await overlap();
     } catch (e) {
       page('<h1>The data did not load</h1><p class="empty">' + esc(e.message) + '. Reload the page; if it keeps happening, the last daily run may still be saving.</p>');

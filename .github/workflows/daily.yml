@@ -45,6 +45,14 @@ jobs:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
         run: python -m collector.main ${{ github.event_name == 'push' && 'inbox' || github.event.inputs.company }}
 
+      - name: Check for new theme ETFs (once a day)
+        continue-on-error: true
+        run: python -m collector.launches
+
+      - name: SEC share counts (once a week)
+        continue-on-error: true
+        run: python -m collector.sec_shares
+
       - name: Build website data
         run: python -m collector.site_data
 

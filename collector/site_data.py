@@ -35,13 +35,15 @@ import re
 import statistics
 from collections import defaultdict
 
-from collector import common
+from collector import common, insights
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
 ALERT_AT = 5          # companies
 WATCH_AT = 3          # companies
 MOVE = 0.10           # 10% share change beyond the fund's own move
+BROAD = 0.03          # the whole fund moved 3+ points more than money in or out explains
+REBALANCE = 0.25      # a quarter or more of the holdings changed in one day
 CHANGE_DAYS = 10      # days of changes kept for the changes page
 BUCKET_ORDER = ["Scout", "Picker", "Hybrid", "Confirmer"]
 
@@ -57,7 +59,8 @@ def load_funds():
     funds = {}
     with open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            funds[r["ticker"]] = {"company": r["company"], "bucket": r["bucket"], "name": (r.get("name") or "").strip()}
+            funds[r["ticker"]] = {"company": r["company"], "bucket": r["bucket"], "name": (r.get("name") or "").strip(),
+                                  "theme": (r.get("theme") or "").strip()}
     return funds
 
 
@@ -132,6 +135,17 @@ def load_link_names():
     return out
 
 
+def tk_plain(t):
+    """NVDA UQ -> NVDA (the ticker without a US exchange code)."""
+    parts = (t or "").upper().split()
+    return parts[0] if parts and (len(parts) == 1 or parts[1] in US_EXCH) else ""
+
+
+def is_us(sid, figi):
+    ex = (figi.get(sid, ("", ""))[1] or "").split(" ")[0]
+    return ex in US_EXCH
+
+
 def pick_name(names):
     """Most common name, preferring one in normal capitals over ALL CAPS."""
     mixed = {n: c for n, c in names.items() if n and n != n.upper()}
@@ -187,8 +201,8 @@ def load_day(path, net_assets=None):
     return lines, stocks
 
 
-def compare(prev, cur):
-    """Changes between two days of one fund's stock lines."""
+def share_moves(prev, cur):
+    """Each stock's change in share count between two days (same listing only)."""
     pct = {}
     for k in prev.keys() & cur.keys():
         if prev[k]["listing"] != cur[k]["listing"]:
@@ -196,8 +210,30 @@ def compare(prev, cur):
         a, b = prev[k]["shares"], cur[k]["shares"]
         if a and b and a > 0:
             pct[k] = b / a - 1
-    fund_move = statistics.median(pct.values()) if pct else 0.0
-    out = {"added": [], "sold": [], "raised": [], "cut": [], "fund_move_pct": round(fund_move * 100, 2)}
+    return pct
+
+
+def compare(prev, cur, flow=None):
+    """Changes between two days of one fund's stock lines.
+
+    An ETF that takes in or pays out money buys or sells a slice of every
+    holding. That part is taken out before deciding what the manager chose.
+    `flow` is the fund's own change in shares outstanding, when the company's
+    timing is known (see insights.learn_offsets); otherwise the median move of
+    the fund's holdings stands in for it. When the holdings all moved together
+    by much more than the money did, the whole fund was resized on purpose:
+    that is shown once (broad_change_pct) instead of as a change in every stock."""
+    pct = share_moves(prev, cur)
+    median = statistics.median(pct.values()) if pct else 0.0
+    base, broad = median, None
+    if flow is not None:
+        if abs(median - flow) <= BROAD:
+            base = flow
+        else:
+            broad = round((median - flow) * 100, 2)
+    out = {"added": [], "sold": [], "raised": [], "cut": [], "fund_move_pct": round(base * 100, 2),
+           "flow_pct": None if flow is None else round(flow * 100, 2), "broad_change_pct": broad}
+    big_flow = flow is not None and abs(flow) >= 0.01
 
     def item(k, s, extra=None):
         d = {"id": k, "ticker": s["ticker"], "name": s["name"]}
@@ -205,15 +241,18 @@ def compare(prev, cur):
         return d
 
     for k in cur.keys() - prev.keys():
-        out["added"].append(item(k, cur[k], {"weight": cur[k]["weight"]}))
+        out["added"].append(item(k, cur[k], {"weight": cur[k]["weight"], "against_flow": big_flow and flow < 0}))
     for k in prev.keys() - cur.keys():
-        out["sold"].append(item(k, prev[k], {"weight_before": prev[k]["weight"]}))
+        out["sold"].append(item(k, prev[k], {"weight_before": prev[k]["weight"], "against_flow": big_flow and flow > 0}))
     for k, p in pct.items():
-        adj = (1 + p) / (1 + fund_move) - 1
+        adj = (1 + p) / (1 + base) - 1
         if abs(adj) < MOVE:
             continue
-        extra = {"change_pct": round(adj * 100, 1), "weight": cur[k]["weight"], "weight_before": prev[k]["weight"]}
+        extra = {"change_pct": round(adj * 100, 1), "weight": cur[k]["weight"], "weight_before": prev[k]["weight"],
+                 "against_flow": big_flow and (adj > 0) != (flow > 0)}
         out["raised" if adj > 0 else "cut"].append(item(k, cur[k], extra))
+    n = sum(len(out[x]) for x in ("added", "sold", "raised", "cut"))
+    out["rebalance"] = n >= 5 and n >= REBALANCE * max(len(prev), len(cur), 1)
     for key in ("added", "raised"):
         out[key].sort(key=lambda d: -(d.get("weight") or 0))
     for key in ("sold", "cut"):
@@ -311,11 +350,16 @@ def build():
     changes = []           # one record per fund per day (recent days)
     events = defaultdict(lambda: {"in": defaultdict(list), "out": defaultdict(list)})   # stock -> companies -> events
     fund_pages = {}
+    slim = {}              # fund -> {date: {stock: few numbers}} for the Signals page
+    private_lines = []     # (fund, date, stock, line name, shares, value) for private-company marks
+    seen_names = {}        # stock -> (name, ticker), latest seen anywhere
+    histories = {}
 
+    # First pass: read every file once; note each fund's median share move per day.
+    loaded = {}
+    medians = {}
     for fund, dates in fund_dates.items():
-        info = funds[fund]
-        history = []
-        daily = []           # (date, stocks) for the holding-history charts
+        loaded[fund] = []
         prev = None
         for d in dates:
             st_d = stats[fund].get(d)
@@ -334,7 +378,33 @@ def build():
                     st_d["net_assets_usd"] = round(total, 2)
                     st_d["size_source"] = "holdings total"
             if prev is not None:
-                c = compare(prev[1], stocks)
+                mv = share_moves(prev, stocks)
+                medians[(fund, d)] = statistics.median(mv.values()) if mv else None
+            for ln in lines:
+                if ln["type"] == "stock" and (ln["restricted"] or ln["id"].startswith(("PRIVATE:", "UNMATCHED:"))) \
+                        and not ln.get("value_est"):
+                    private_lines.append((fund, d, ln.get("company_id") or ln["id"], ln["name"], ln["shares"], ln["value"],
+                                          ln["restricted"]))
+            slim.setdefault(fund, {})[d] = {k: {"shares": x["shares"], "weight": x["weight"], "value": x["value"],
+                                                "price": x["price"], "main": x["listing"] == k, "currency": x["currency"]}
+                                            for k, x in stocks.items()}
+            for k, x in stocks.items():
+                if x["listing"] == k or k not in seen_names:
+                    seen_names[k] = (x["name"], x["ticker"])
+            loaded[fund].append((d, lines, stocks))
+            prev = stocks
+    offsets = insights.learn_offsets(funds, fund_dates, stats, medians)
+
+    # Second pass: compare each day with the one before.
+    for fund, dates in fund_dates.items():
+        info = funds[fund]
+        history = []
+        daily = []           # (date, stocks) for the holding-history charts
+        prev = None
+        for d, lines, stocks in loaded[fund]:
+            if prev is not None:
+                flow = insights.flow_for(fund, d, dates, stats[fund], offsets.get(info["company"]))
+                c = compare(prev[1], stocks, flow)
                 c.update({"fund": fund, "date": d, "previous_date": prev[0]})
                 history.append(c)
                 if d in change_dates:
@@ -343,11 +413,14 @@ def build():
                     for kind, side in (("added", "in"), ("raised", "in"), ("sold", "out"), ("cut", "out")):
                         for it in c[kind]:
                             events[it["id"]][side][info["company"]].append(
-                                {"fund": fund, "date": d, "kind": kind, "change_pct": it.get("change_pct")})
+                                {"fund": fund, "date": d, "kind": kind, "change_pct": it.get("change_pct"),
+                                 "rebalance": c["rebalance"], "against_flow": it.get("against_flow")})
             daily.append((d, stocks))
             prev = (d, stocks)
             if d == dates[-1]:
                 latest[fund] = (d, lines, stocks)
+        loaded[fund] = None
+        histories[fund] = history
 
         write_history(fund, daily)
         st = stats.get(fund, {})
@@ -465,6 +538,70 @@ def build():
         if pts:
             perf["funds"][fund] = pts
     write("perf.json", perf)
+
+    # ---- Signals (collector/insights.py) ----
+    names = dict(seen_names)
+    for st_ in stock_list:
+        names[st_["id"]] = (st_["name"], st_["ticker"])
+    for k, (n, t) in list(names.items()):
+        names[k] = (link_names.get(k) or n, tidy_ticker(t, k, figi))
+    data = insights.Data(funds, fund_dates, slim, stats, all_dates, histories, load_benchmarks(), private_lines,
+                         figi, names)
+    holders_now = {st_["id"]: {h["company"] for h in st_["holders"]} for st_ in stock_list}
+    seen = insights.first_seen(data)
+    bench = insights.index_weights(data)
+    tilts, consensus = insights.conviction(data, bench)
+    active = insights.active_share(data, bench)
+    flows = insights.fund_flow_dollars(data)
+    flow5 = insights.fund_flow_pct(data, flows, 5)
+    near = insights.neighbors(data, holders_now)
+    sec = insights.sec_shares()
+    fund_style, geo = insights.styles(data, active)
+    crowd = []
+    for st_ in stock_list:
+        k = st_["id"]
+        st_["first_seen"] = sorted([[c, company_bucket[c], seen[(k, c)][0], seen[(k, c)][1]]
+                                    for c in holders_now[k] if (k, c) in seen], key=lambda x: (x[2], x[0]))
+        st_["index_weight"] = round(bench.get(k, 0), 3)
+        st_["neighbors"] = [[j, n, names.get(j, (j, ""))[1] or names.get(j, (j, ""))[0]] for j, n in near.get(k, [])]
+        dollars = sum(h["value"] or 0 for h in st_["holders"])
+        out_d = sum(h["value"] or 0 for h in st_["holders"] if flow5.get(h["fund"], 0) <= insights.OUTFLOW)
+        st_["outflow_share"] = round(out_d / dollars * 100, 1) if dollars else None
+        t = tk_plain(st_["ticker"])
+        held_sh = sum(h["shares"] or 0 for h in st_["holders"] if not h["listing"])
+        if t in sec and held_sh and is_us(k, figi):
+            st_["owned_pct"] = round(held_sh / sec[t][0] * 100, 3)
+            crowd.append({"id": k, "name": st_["name"], "ticker": st_["ticker"], "owned_pct": st_["owned_pct"],
+                          "sec_shares": sec[t][0], "sec_as_of": sec[t][1], "companies": st_["companies"],
+                          "outflow_share": st_["outflow_share"]})
+    crowd.sort(key=lambda r: -r["owned_pct"])
+    for fl in fund_list:
+        f = fl["fund"]
+        fl["theme"] = funds[f]["theme"]
+        fl["active_share"] = active.get(f)
+        fl["flow_5d_pct"] = round(flow5[f] * 100, 2) if f in flow5 else None
+        fund_pages[f]["theme"] = funds[f]["theme"]
+        fund_pages[f]["style"] = fund_style.get(f)
+        fund_pages[f]["tilts"] = tilts.get(f, [])
+        fund_pages[f]["flow_5d_pct"] = fl["flow_5d_pct"]
+        fund_pages[f]["flow_timing"] = offsets.get(funds[f]["company"])
+    write("signals/diffusion.json", insights.diffusion(data, seen, holders_now))
+    write("signals/conviction.json", consensus)
+    write("signals/herding.json", {"short": insights.herding(data, 5), "long": insights.herding(data, 20)})
+    write("signals/marks.json", insights.private_marks(data))
+    write("signals/flows.json", insights.theme_flows(data, flows))
+    write("signals/launches.json", insights.launches())
+    write("signals/newbuys.json", insights.new_positions(data, seen))
+    write("signals/exits.json", insights.exits(data))
+    write("signals/crowding.json", {"rows": crowd[:300],
+                                     "outflow": sorted(({"id": x["id"], "name": x["name"], "ticker": x["ticker"],
+                                                         "outflow_share": x["outflow_share"], "companies": x["companies"]}
+                                                        for x in stock_list if (x["outflow_share"] or 0) >= 25 and x["companies"] >= 2),
+                                                       key=lambda r: -r["outflow_share"])[:100]})
+    write("signals/styles.json", {"funds": [dict(fund=f, company=funds[f]["company"], bucket=funds[f]["bucket"],
+                                                 theme=funds[f]["theme"], **v) for f, v in sorted(fund_style.items())],
+                                  "countries": geo,
+                                  "timing": {c: offsets.get(c) for c in companies}})
 
     summary = {
         "built_at": common.COLLECTED_AT,

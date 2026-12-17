@@ -170,3 +170,11 @@ td a.sub { color: var(--link); }
   .brand { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* Signals page */
+.tabs { margin: 4px 0 18px; }
+h3 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+details { margin: 10px 0; }
+details > summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 4px 0; }
+details[open] > summary { margin-bottom: 8px; }
+.facts .v.up { color: var(--in); }
+.facts .v.down { color: var(--out); }
