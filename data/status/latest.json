@@ -1,17 +1,17 @@
 {
-  "run": "2026-12-17 01:02 UTC",
+  "run": "2026-12-17 01:59 UTC",
   "companies": {
     "inbox": {
       "ok": true,
       "source": "data/inbox (browser routine)",
       "funds": {
-        "WTAI": "WisdomTree: saved 54 lines for 2026-12-16 {'stock': 43, 'cash': 10, 'money_market': 1}, weights 100.00%; shares out 17,450,000 as of 2026-12-15",
-        "WCBR": "WisdomTree: saved 32 lines for 2026-12-16 {'stock': 24, 'money_market': 1, 'cash': 7}, weights 100.00%; shares out 6,540,000 as of 2026-12-15",
-        "WCLD": "WisdomTree: saved 66 lines for 2026-12-16 {'stock': 64, 'money_market': 1, 'cash': 1}, weights 100.00%; shares out 6,550,000 as of 2026-12-15",
-        "WQTM": "WisdomTree: saved 59 lines for 2026-12-16 {'stock': 48, 'cash': 10, 'money_market': 1}, weights 100.00%; shares out 11,025,000 as of 2026-12-15",
-        "WDRN": "WisdomTree: saved 67 lines for 2026-12-16 {'stock': 57, 'money_market': 1, 'cash': 9}, weights 100.00%; shares out 700,000 as of 2026-12-15",
-        "WSPC": "WisdomTree: saved 59 lines for 2026-12-16 {'stock': 49, 'money_market': 1, 'cash': 9}, weights 100.06%; shares out 50,000 as of 2026-12-15; 10 cash weights recomputed from market value",
-        "WDNA": "WisdomTree: saved 90 lines for 2026-12-16 {'stock': 83, 'money_market': 1, 'cash': 6}, weights 100.00%; shares out 230,000 as of 2026-12-15",
+        "WTAI": "WisdomTree: already had 54 lines for 2026-12-16 {'stock': 43, 'cash': 10, 'money_market': 1}, weights 100.00%; shares out 17,450,000 as of 2026-12-16",
+        "WCBR": "WisdomTree: already had 32 lines for 2026-12-16 {'stock': 24, 'money_market': 1, 'cash': 7}, weights 100.00%; shares out 6,560,000 as of 2026-12-16",
+        "WCLD": "WisdomTree: already had 66 lines for 2026-12-16 {'stock': 64, 'money_market': 1, 'cash': 1}, weights 100.00%; shares out 6,825,000 as of 2026-12-16",
+        "WQTM": "WisdomTree: already had 59 lines for 2026-12-16 {'stock': 48, 'cash': 10, 'money_market': 1}, weights 100.00%; shares out 11,025,000 as of 2026-12-16",
+        "WDRN": "WisdomTree: already had 67 lines for 2026-12-16 {'stock': 57, 'money_market': 1, 'cash': 9}, weights 100.00%; shares out 700,000 as of 2026-12-16",
+        "WSPC": "WisdomTree: already had 59 lines for 2026-12-16 {'stock': 49, 'money_market': 1, 'cash': 9}, weights 100.06%; shares out 50,000 as of 2026-12-16; 10 cash weights recomputed from market value",
+        "WDNA": "WisdomTree: already had 90 lines for 2026-12-16 {'stock': 83, 'money_market': 1, 'cash': 6}, weights 100.00%; shares out 230,000 as of 2026-12-16",
         "AIQ": "Global X: already had 94 lines for 2026-12-15 {'stock': 89, 'cash': 5}, weights 100.07%; shares out 162,310,002 as of 2026-12-15",
         "BOTZ": "Global X: already had 84 lines for 2026-12-15 {'stock': 80, 'future': 1, 'cash': 3}, weights 100.06%; shares out 90,500,000 as of 2026-12-15",
         "CHPX": "Global X: already had 48 lines for 2026-12-15 {'stock': 44, 'other': 2, 'cash': 2}, weights 100.04%; shares out 1,260,000 as of 2026-12-15",
@@ -44,13 +44,13 @@
         "NBDS": "Neuberger Berman: already had 31 lines for 2026-12-15 {'stock': 29, 'money_market': 1, 'cash': 1}, weights 100.03%; shares out 4,404,000",
         "NBET": "Neuberger Berman: already had 33 lines for 2026-12-15 {'stock': 30, 'money_market': 1, 'cash': 2}, weights 99.99%; shares out 1,375,001"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 7
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 2,
-      "matched": 368,
-      "made_up_ids": 59,
+      "looked_up": 0,
+      "matched": 0,
+      "made_up_ids": 0,
       "linked": 0,
       "still_waiting": 0
     }
