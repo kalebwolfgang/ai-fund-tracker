@@ -10,8 +10,10 @@
    file is saved to Downloads instead so nothing is lost.
 
    When it runs: "Collect now", plus automatically on weekdays at 8am and
-   8pm while Chrome is open. A run that was missed (computer off or asleep)
-   happens the next time Chrome is running that day.
+   8pm while Chrome is running. A run that was missed (computer off or asleep)
+   happens the next time Chrome is running that day. The Windows task in
+   routine/wake-task.xml wakes the computer for these runs and starts Chrome
+   in the background if it isn't running.
 
    If a site shows a bot check that does not clear on its own, that company
    is marked "blocked" and skipped. Nothing tries to get around it. */
@@ -118,9 +120,17 @@ async function collect(how) {
   // 15 seconds keeps it awake, and the heartbeat lets the box notice if a run
   // stopped anyway.
   const keepAwake = setInterval(() => { setStatus({heartbeat: Date.now()}); }, 15000);
-  let tab;
+  let tab, ownWindow;
   try {
-    tab = await chrome.tabs.create({url: 'about:blank', active: false});
+    // When Chrome was started in the background (by the wake-up task) there may
+    // be no window to open a tab in: open a small minimized one and close it after.
+    const windows = await chrome.windows.getAll({windowTypes: ['normal']});
+    if (windows.length) {
+      tab = await chrome.tabs.create({url: 'about:blank', active: false});
+    } else {
+      ownWindow = await chrome.windows.create({url: 'about:blank', state: 'minimized', focused: false});
+      tab = ownWindow.tabs[0];
+    }
     for (const site of SITES) {
       await setStatus({now: site.company});
       let r;
@@ -137,7 +147,7 @@ async function collect(how) {
     }
   } finally {
     clearInterval(keepAwake);
-    if (tab) chrome.tabs.remove(tab.id).catch(() => {});
+    if (tab && !ownWindow) chrome.tabs.remove(tab.id).catch(() => {});
   }
 
   const problems = SITES.filter((s) => {
@@ -160,6 +170,9 @@ async function collect(how) {
     }
   }
   await setStatus({state: 'done', now: '', finished: new Date().toLocaleString(), file, where, uploadError, problems});
+  // Close the add-on's own minimized window only now: if it is Chrome's last
+  // window, Chrome may quit, and the upload above has to be finished first.
+  if (ownWindow) await chrome.windows.remove(ownWindow.id).catch(() => {});
   if (how === 'automatic' && (problems.length || uploadError || !file)) {
     notify((problems.length ? 'Some companies could not be read: ' + problems.join(', ') + '. ' : '') +
            (uploadError ? uploadError + '; the file was saved to Downloads.' : '') +
@@ -184,7 +197,8 @@ async function checkSchedule() {
 }
 
 function setUp() {
-  chrome.alarms.create('check', {periodInMinutes: 15});
+  // Every 5 minutes, so a run is noticed soon after the computer wakes up.
+  chrome.alarms.create('check', {periodInMinutes: 5});
   checkSchedule();
 }
 // Right after installing or updating, don't start a run for a time that has
