@@ -16,8 +16,16 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="#/">AI Fund Tracker</a>
+    <div class="gsearch" role="combobox" aria-haspopup="listbox">
+      <input type="search" id="gsearch" placeholder="Search a stock or fund" aria-label="Search stocks and funds" aria-expanded="false" aria-controls="gresults" autocomplete="off">
+      <div id="gresults" class="gresults" role="listbox" hidden></div>
+    </div>
+    <p class="asof" id="asof"></p>
+  </div>
+  <div class="wrap">
     <nav aria-label="Main">
-      <a href="#/" data-nav="overlap">Overlap</a>
+      <a href="#/" data-nav="today">Today</a>
+      <a href="#/overlap" data-nav="overlap">Overlap</a>
       <a href="#/changes" data-nav="changes">Changes</a>
       <a href="#/signals" data-nav="signals">Signals</a>
       <a href="#/maps" data-nav="maps">Maps</a>
@@ -26,7 +34,6 @@
       <a href="#/compare" data-nav="compare">Compare</a>
       <a href="#/about" data-nav="about">How it works</a>
     </nav>
-    <p class="asof" id="asof"></p>
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
