@@ -1,0 +1,37 @@
+name: Prices
+
+# Manual: fetch daily closing prices (all funds plus SPY and QQQ) into
+# data/prices/. The daily run also does this after collecting holdings.
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Tickers separated by spaces (blank = all funds plus SPY and QQQ)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m collector.prices ${{ github.event.inputs.tickers }}
+      - name: Save result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add data/prices data/status/prices.json
+          git commit -m "Prices" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
