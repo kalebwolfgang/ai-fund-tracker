@@ -557,6 +557,17 @@ def build():
             perf["funds"][fund] = pts
     write("perf.json", perf)
 
+    # ---- premium/discount and spreads (data/fund_trading.csv, SEC Rule 6c-11 figures) ----
+    trading = defaultdict(list)
+    tpath = os.path.join(common.DATA, "fund_trading.csv")
+    if os.path.exists(tpath):
+        with open(tpath, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                trading[r["fund"]].append([r["as_of"], num(r["premium_discount_pct"]), num(r["median_spread_pct"]),
+                                           num(r["market_price"])])
+        for v in trading.values():
+            v.sort()
+
     # ---- Signals (collector/insights.py) ----
     names = dict(seen_names)
     for st_ in stock_list:
@@ -603,6 +614,7 @@ def build():
         fund_pages[f]["tilts"] = tilts.get(f, [])
         fund_pages[f]["flow_5d_pct"] = fl["flow_5d_pct"]
         fund_pages[f]["flow_timing"] = offsets.get(funds[f]["company"])
+        fund_pages[f]["trading"] = trading.get(f, [])[-60:]
     write("signals/health.json", health.build(funds, fund_dates, stats, all_dates, recent_files, histories))
     write("signals/diffusion.json", insights.diffusion(data, seen, holders_now))
     write("signals/conviction.json", consensus)

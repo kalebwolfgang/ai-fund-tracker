@@ -489,6 +489,8 @@
       '<li><span class="v">' + stocksHeld + '</span><span class="k">stocks held</span></li>' +
       (f.flow_5d_pct != null ? '<li><span class="v ' + (f.flow_5d_pct > 0 ? 'up' : f.flow_5d_pct < 0 ? 'down' : '') + '">' + signed(f.flow_5d_pct, 1) + '</span><span class="k">shares out, last 5 files</span></li>' : '') +
       (f.style && f.style.active_share != null ? '<li><span class="v">' + pct(f.style.active_share, 0) + '</span><span class="k">active share</span></li>' : '') +
+      (f.trading && f.trading.length && f.trading[f.trading.length - 1][1] != null ? '<li><span class="v">' + signed(f.trading[f.trading.length - 1][1], 2) +
+        '</span><span class="k">premium or discount to NAV, ' + shortDay(f.trading[f.trading.length - 1][0]) + '</span></li>' : '') +
       '</ul>' + (f.theme ? '<p class="note">Theme: ' + esc(f.theme) + '</p>' : '') +
       '<h2>Performance against SPY and QQQ</h2><p class="note"><a href="#/compare?f=' + encodeURIComponent(f.fund) + '">Compare with other funds</a></p><div id="pctl"></div><div id="perf"></div><p class="note" id="perfnote"></p>' +
       '<h2>Holding history</h2><div class="controls"><select id="hs" aria-label="Stock"></select><span id="hm"></span></div><div id="hist"></div>' +
