@@ -217,6 +217,41 @@ def dumps(obj):
     return one(obj) + "\n"
 
 
+def write_history(fund, daily):
+    """docs/data/history/{FUND}.json: each stock's weight, shares and value on
+    every day we have, for the "holding history" chart on the fund page.
+    A day the fund didn't hold the stock is null."""
+    dates = [d for d, _ in daily]
+    ids = {}
+    for _, stocks in daily:
+        for k, s in stocks.items():
+            ids.setdefault(k, s)
+            ids[k] = s                     # keep the latest name and ticker
+    out = {"fund": fund, "dates": dates, "stocks": {}}
+    for k, s in ids.items():
+        rows = [stocks.get(k) for _, stocks in daily]
+        r = lambda x, n: None if x is None else round(x, n)
+        out["stocks"][k] = {
+            "name": s["name"], "ticker": s["ticker"],
+            "w": [r(x["weight"], 4) if x else None for x in rows],
+            "s": [r(x["shares"], 2) if x else None for x in rows],
+            "v": [r(x["value"], 0) if x else None for x in rows],
+        }
+    write(f"history/{fund}.json", out)
+
+
+def load_benchmarks():
+    """{ticker: [(date, nav)]} from data/benchmarks/ (SPY from State Street's
+    NAV history, QQQ from Invesco through the Chrome add-on)."""
+    out = {}
+    for t in common.BENCHMARKS:
+        path = os.path.join(common.DATA, "benchmarks", t + ".csv")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                out[t] = [(r["date"], float(r["nav"])) for r in csv.DictReader(f)]
+    return out
+
+
 def write(name, obj, ignore=()):
     """Write a file only if its content really changed (keys in `ignore`,
     like the build time, don't count). Unchanged files are left alone, so a
@@ -267,6 +302,7 @@ def build():
     for fund, dates in fund_dates.items():
         info = funds[fund]
         history = []
+        daily = []           # (date, stocks) for the holding-history charts
         prev = None
         for d in dates:
             st_d = stats[fund].get(d)
@@ -295,10 +331,12 @@ def build():
                         for it in c[kind]:
                             events[it["id"]][side][info["company"]].append(
                                 {"fund": fund, "date": d, "kind": kind, "change_pct": it.get("change_pct")})
+            daily.append((d, stocks))
             prev = (d, stocks)
             if d == dates[-1]:
                 latest[fund] = (d, lines, stocks)
 
+        write_history(fund, daily)
         st = stats.get(fund, {})
         stat_rows = [dict(v, date=k) for k, v in sorted(st.items())]
         fund_pages[fund] = {
@@ -399,6 +437,20 @@ def build():
             "shares_change_pct": round((so / so_b - 1) * 100, 2) if so and so_b else None,
             "shares_method": last.get("method"),
         })
+
+    # ---- prices for the performance charts: each fund's NAV and the benchmarks ----
+    perf = {"benchmarks": {t: [[d, v] for d, v in rows] for t, rows in load_benchmarks().items()}, "funds": {}}
+    for fund, st in stats.items():
+        pts = []
+        for d, v in sorted(st.items()):
+            nav = v.get("nav")
+            if not nav and v.get("net_assets_usd") and v.get("shares_outstanding"):
+                nav = v["net_assets_usd"] / v["shares_outstanding"]   # price per share when the NAV itself isn't given
+            if nav:
+                pts.append([d, round(nav, 4)])
+        if pts:
+            perf["funds"][fund] = pts
+    write("perf.json", perf)
 
     summary = {
         "built_at": common.COLLECTED_AT,

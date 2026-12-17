@@ -118,6 +118,11 @@
         } catch (e) { if (attempt === 1) bad.push(fund); else await sleep(1500); }
       }
     }
+    // QQQ is only a comparison line on the website: its daily price (NAV), no holdings.
+    try {
+      var q = await get(B + '46090E103/prices?idType=cusip&productType=ETF&variationType=priceListing');
+      if (q.nav) out.push(block('Invesco', 'QQQ', q.effectiveDate, ['effectiveDate=' + clean(q.effectiveDate), 'nav=' + clean(q.nav)], ['none'], []));
+    } catch (e) { /* the comparison line just skips a day */ }
     return {company: 'Invesco', total: names.length, out: out, bad: bad};
   }
 

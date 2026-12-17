@@ -399,6 +399,32 @@ def stats_row(fund, as_of, as_of_label, *, shares_outstanding=None, net_assets_u
     }
 
 
+BENCHMARKS = ["SPY", "QQQ"]   # compared against on the website; prices only, not holdings
+
+
+def save_benchmark(ticker, prices):
+    """Add daily prices (NAV) of a benchmark fund to data/benchmarks/{ticker}.csv.
+    `prices` is {date: nav}; dates may be date objects or YYYY-MM-DD text.
+    Returns how many new days were added."""
+    path = os.path.join(DATA, "benchmarks", ticker + ".csv")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    have = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            have = {r["date"]: r["nav"] for r in csv.DictReader(f)}
+    before = len(have)
+    for d, nav in prices.items():
+        if nav is None:
+            continue
+        have[d.isoformat() if hasattr(d, "isoformat") else str(d)[:10]] = f"{float(nav):.4f}"
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "nav"])
+        for d in sorted(have):
+            w.writerow([d, have[d]])
+    return len(have) - before
+
+
 def save_stats(stats):
     """Add one row per fund per as_of date to data/fund_stats.csv (no duplicates)."""
     path = os.path.join(DATA, "fund_stats.csv")

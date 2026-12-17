@@ -111,6 +111,11 @@ def run():
             try:
                 company, fund, label, facts, holdings = parse_block(lines)
                 key = f"{name} {fund}"
+                if fund in common.BENCHMARKS:
+                    # A benchmark (QQQ): only its price for the day, no holdings.
+                    added = common.save_benchmark(fund, {facts["effectiveDate"]: float(facts["nav"])})
+                    report["funds"][fund] = f"benchmark: NAV {facts['nav']} for {facts['effectiveDate']} ({added} new)"
+                    continue
                 module = importlib.import_module(f"collector.readers.{MODULES[company]}")
                 as_of, rows, stat, so_note = module.from_inbox(fund, label, facts, holdings)
                 common.save_raw(company, as_of, f"{fund}_inbox.txt", "\n".join(lines) + "\n")

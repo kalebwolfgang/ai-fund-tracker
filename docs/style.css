@@ -131,6 +131,27 @@ tr.alert.sell td:first-child { box-shadow: inset 3px 0 0 var(--out); }
 .prose { max-width: 70ch; }
 .prose ul { padding-left: 20px; }
 .prose li { margin: 6px 0; }
+/* charts */
+.chart-wrap { position: relative; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+svg.chart { display: block; }
+svg.chart .grid { stroke: var(--rule); stroke-width: 1; }
+svg.chart .grid.zero { stroke: #b7bec8; }
+svg.chart .tick { fill: var(--muted); font-size: 12px; font-family: inherit; }
+svg.chart .endlabel { fill: var(--ink); font-size: 12px; font-weight: 600; font-family: inherit; }
+svg.chart .cross { stroke: var(--muted); stroke-width: 1; }
+svg.chart .hit { cursor: crosshair; }
+.tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px;
+  font-size: 13px; box-shadow: 0 2px 8px rgba(24, 34, 48, 0.12); white-space: nowrap; }
+.tip .tip-date { font-weight: 600; margin-bottom: 4px; }
+.tip i, .chips i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.periods { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.periods button, .chip { font: inherit; font-size: 13px; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.periods button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.chip span { color: var(--muted); margin-left: 4px; }
+td a.sub { color: var(--link); }
 .foot { color: var(--muted); font-size: 13px; padding-top: 40px; padding-bottom: 40px; }
 
 @media (max-width: 760px) {

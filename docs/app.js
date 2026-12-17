@@ -109,6 +109,122 @@
   const sizeNote = {'shares x NAV': 'Worked out as shares out times price per share', 'holdings total': 'Added up from the fund\'s holdings'};
   const size = (v, src) => v == null ? '' : sizeNote[src] ? '<span class="est" title="' + sizeNote[src] + '">' + money(v) + '</span>' : money(v);
 
+  /* ---------- line chart (plain SVG) ----------
+     One y-axis only. Series: {name, color, dash, points: [[date, value], ...]}.
+     Dates are placed one step apart (trading days), a crosshair snaps to the
+     nearest day and a tooltip lists every series' value. */
+  const FUND_COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac'];
+  const BENCH = {SPY: {color: '#3d4655', dash: '6 4', label: 'SPY (S&P 500)'}, QQQ: {color: '#8a94a3', dash: '2 3', label: 'QQQ (Nasdaq-100)'}};
+  function lineChart(box, series, opts = {}) {
+    const fmt = opts.fmt || ((v) => v.toFixed(2));
+    const dates = [...new Set(series.flatMap((s) => s.points.map((p) => p[0])))].sort();
+    if (dates.length < 2) { box.innerHTML = '<p class="empty">' + (opts.empty || 'Not enough days yet to draw a line.') + '</p>'; return; }
+    const idx = Object.fromEntries(dates.map((d, i) => [d, i]));
+    const draw = () => {
+      const W = Math.max(300, box.clientWidth || 640), H = opts.height || 260;
+      const m = {l: 56, r: series.length <= 4 && W > 560 ? 120 : 14, t: 12, b: 28};
+      const vals = series.flatMap((s) => s.points.map((p) => p[1])).filter((v) => v != null);
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      if (opts.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+      if (lo === hi) { lo -= 1; hi += 1; }
+      const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+      const step = niceStep((hi - lo) / 5);
+      const ticks = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) ticks.push(+v.toFixed(10));
+      const x = (i) => m.l + (W - m.l - m.r) * (dates.length === 1 ? 0.5 : i / (dates.length - 1));
+      const y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+      const xt = []; const every = Math.max(1, Math.ceil(dates.length / Math.max(2, Math.floor((W - m.l - m.r) / 90))));
+      for (let i = 0; i < dates.length; i += every) xt.push(i);
+      let svg = '<svg class="chart" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(opts.label || 'Line chart') + '">';
+      svg += ticks.map((v) => '<line class="grid' + (opts.zero && v === 0 ? ' zero' : '') + '" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' +
+        '<text class="tick" x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + esc(fmt(v)) + '</text>').join('');
+      svg += xt.map((i) => '<text class="tick" x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 ? 'start' : i === dates.length - 1 ? 'end' : 'middle') + '">' + esc(shortDay(dates[i])) + '</text>').join('');
+      const ends = [];
+      series.forEach((s) => {
+        const pts = s.points.filter((p) => p[1] != null && p[0] in idx);
+        if (!pts.length) return;
+        const d = pts.map((p, j) => (j ? 'L' : 'M') + x(idx[p[0]]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('');
+        svg += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' + (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + '/>';
+        if (pts.length === 1) svg += '<circle cx="' + x(idx[pts[0][0]]) + '" cy="' + y(pts[0][1]) + '" r="4" fill="' + s.color + '"/>';
+        const last = pts[pts.length - 1];
+        ends.push({s, y: y(last[1]), v: last[1]});
+      });
+      if (m.r > 20) {   // names at the line ends, nudged apart so they don't overlap
+        ends.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+        svg += ends.map((e) => '<text class="endlabel" x="' + (W - m.r + 8) + '" y="' + (e.y + 4) + '">' + esc(e.s.short || e.s.name) + ' ' + esc(fmt(e.v)) + '</text>').join('');
+      }
+      svg += '<line class="cross" x1="0" x2="0" y1="' + m.t + '" y2="' + (H - m.b) + '" visibility="hidden"/>';
+      svg += '<rect class="hit" x="' + m.l + '" y="' + m.t + '" width="' + (W - m.l - m.r) + '" height="' + (H - m.t - m.b) + '" fill="transparent"/></svg>';
+      const legend = series.length > 1 ? '<div class="chart-legend">' + series.map((s) => '<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="' + s.color +
+        '" stroke-width="2"' + (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + '/></svg>' + esc(s.name) + '</span>').join('') + '</div>' : '';
+      box.innerHTML = '<div class="chart-wrap">' + svg + '<div class="tip" hidden></div></div>' + legend;
+      const svgEl = box.querySelector('svg.chart'), cross = svgEl.querySelector('.cross'), tip = box.querySelector('.tip');
+      const show = (evt) => {
+        const r = svgEl.getBoundingClientRect();
+        const px = evt.clientX - r.left;
+        const i = Math.max(0, Math.min(dates.length - 1, Math.round((px - m.l) / ((W - m.l - m.r) / Math.max(1, dates.length - 1)))));
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        const rows = series.map((s) => { const p = s.points.find((q) => q[0] === dates[i]); return p && p[1] != null ?
+          '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <b>' + esc(fmt(p[1])) + '</b></div>' : ''; }).join('');
+        tip.innerHTML = '<div class="tip-date">' + esc(day(dates[i])) + '</div>' + (rows || '<div>No data this day</div>');
+        tip.hidden = false;
+        const tx = x(i) + 12, tw = tip.offsetWidth;
+        tip.style.left = (tx + tw > W ? x(i) - tw - 12 : tx) + 'px';
+        tip.style.top = m.t + 'px';
+      };
+      svgEl.querySelector('.hit').addEventListener('pointermove', show);
+      svgEl.querySelector('.hit').addEventListener('pointerdown', show);
+      svgEl.querySelector('.hit').addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); tip.hidden = true; });
+    };
+    draw();
+    let t; const onResize = () => { clearTimeout(t); t = setTimeout(() => { if (document.body.contains(box)) draw(); else window.removeEventListener('resize', onResize); }, 150); };
+    window.addEventListener('resize', onResize);
+  }
+  function niceStep(raw) {
+    const p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  }
+  /* Performance: each line is the % change from the first day of the period. */
+  const PERIODS = [['1m', '1 month', 31], ['3m', '3 months', 92], ['6m', '6 months', 183], ['ytd', 'This year', null], ['1y', '1 year', 366], ['all', 'All', 99999]];
+  function periodStart(key, lastDate) {
+    const end = new Date(lastDate + 'T12:00:00');
+    if (key === 'ytd') return end.getFullYear() + '-01-01';
+    const days = (PERIODS.find((p) => p[0] === key) || PERIODS[5])[2];
+    return new Date(end - days * 864e5).toISOString().slice(0, 10);
+  }
+  function rebase(points, start, end) {
+    const pts = points.filter((p) => p[0] >= start && (!end || p[0] <= end));
+    if (!pts.length) return [];
+    const base = pts[0][1];
+    return pts.map((p) => [p[0], (p[1] / base - 1) * 100]);
+  }
+  function perfChart(box, perf, funds, period, note) {
+    const own = funds.map((f) => perf.funds[f] || []);
+    const firstFund = own.filter((p) => p.length).map((p) => p[0][0]).sort().pop();
+    // The chart ends on the chosen funds' latest day, so a benchmark line never runs on past them.
+    const last = own.flat().map((p) => p[0]).sort().pop();
+    if (!firstFund || !last) { box.innerHTML = '<p class="empty">No prices saved for this fund yet.</p>'; return; }
+    // The period starts where every chosen fund has a price, so the lines start together at 0%.
+    const start = [periodStart(period, last), firstFund].sort().pop();
+    const series = funds.map((f, i) => ({name: f, short: f, color: FUND_COLORS[i % FUND_COLORS.length], points: rebase(perf.funds[f] || [], start, last)}));
+    Object.entries(BENCH).forEach(([t, b]) => { if (perf.benchmarks[t]) series.push({name: b.label, short: t, color: b.color, dash: b.dash, points: rebase(perf.benchmarks[t], start, last)}); });
+    lineChart(box, series, {fmt: (v) => signed(v, 1), zero: true, label: 'Price change since ' + day(start),
+      empty: 'Prices start building up from the first collection day. Check back after a few more days.'});
+    if (note) note.textContent = 'Change in price since ' + day(start) + '. Price only: dividends are not added back. ' +
+      (perf.benchmarks.QQQ && perf.benchmarks.QQQ[0][0] > start ? 'The QQQ line starts ' + day(perf.benchmarks.QQQ[0][0]) + ', when its daily price began to be saved.' : '');
+  }
+  function periodButtons(current, onPick) {
+    const wrap = document.createElement('div');
+    wrap.className = 'periods'; wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Period');
+    PERIODS.forEach(([k, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === current);
+      b.onclick = () => { wrap.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); onPick(k); };
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
   function page(html) { main.innerHTML = html; main.focus({preventScroll: true}); window.scrollTo(0, 0); }
   function mount(sel, el) { const box = main.querySelector(sel); box.innerHTML = ''; box.appendChild(el); }
 
@@ -260,7 +376,7 @@
     }
     if (s) {
       mount('#holders', table([
-        {key: 'fund', label: 'Fund', render: (h) => '<a class="tk" href="' + fundHref(h.fund) + '">' + esc(h.fund) + '</a>' +
+        {key: 'fund', label: 'Fund', render: (h) => '<a class="tk" href="' + fundHref(h.fund) + '?stock=' + encodeURIComponent(id) + '">' + esc(h.fund) + '</a>' +
           (h.listing ? '<span class="sub">as ' + esc(h.listing) + '</span>' : '')},
         {key: 'company', label: 'Company'},
         {key: 'bucket', label: 'Bucket', cls: 'hide-sm', render: (h) => bucket(h.bucket)},
@@ -330,9 +446,47 @@
       '<li><span class="v">' + (int(last.shares_outstanding) || 'n/a') + '</span><span class="k">shares out' + (last.method ? ', ' + method[last.method] : '') + '</span></li>' +
       (last.nav ? '<li><span class="v">$' + last.nav.toFixed(2) + '</span><span class="k">price per share (NAV)</span></li>' : '') +
       '<li><span class="v">' + stocksHeld + '</span><span class="k">stocks held</span></li></ul>' +
+      '<h2>Performance against SPY and QQQ</h2><p class="note"><a href="#/compare?f=' + encodeURIComponent(f.fund) + '">Compare with other funds</a></p><div id="pctl"></div><div id="perf"></div><p class="note" id="perfnote"></p>' +
+      '<h2>Holding history</h2><div class="controls"><select id="hs" aria-label="Stock"></select><span id="hm"></span></div><div id="hist"></div>' +
       '<h2>Recent changes</h2><div id="changes"></div><h2>Holdings</h2><div id="holdings"></div>' +
       '<h2>Size over time</h2><div id="stats"></div>');
-    if (f.changes.length) {
+    const pr = params();
+    const [perf, hist] = await Promise.all([get('perf.json'), get('history/' + encodeURIComponent(ticker) + '.json')]);
+    let period = pr.get('period') || 'all';
+    const drawPerf = () => perfChart(main.querySelector('#perf'), perf, [f.fund], period, main.querySelector('#perfnote'));
+    main.querySelector('#pctl').appendChild(periodButtons(period, (k) => { period = k; setParams({stock: pr.get('stock'), period: k === 'all' ? '' : k}); drawPerf(); }));
+    drawPerf();
+    // Holding history: pick a stock, see its weight, shares or value day by day.
+    const latestIdx = hist.dates.length - 1;
+    const opts = Object.entries(hist.stocks).sort((a, b) => ((b[1].w[latestIdx] || 0) - (a[1].w[latestIdx] || 0)) || a[1].name.localeCompare(b[1].name));
+    const sel = main.querySelector('#hs');
+    sel.innerHTML = opts.map(([id, st]) => '<option value="' + esc(id) + '">' + esc((st.ticker ? tk(st.ticker) + ', ' : '') + st.name) +
+      (st.w[latestIdx] == null ? ' (sold)' : '') + '</option>').join('');
+    if (pr.get('stock') && hist.stocks[pr.get('stock')]) sel.value = pr.get('stock');
+    let measure = 'w';
+    const measures = [['w', 'Weight'], ['s', 'Shares'], ['v', 'Value']];
+    const mwrap = main.querySelector('#hm');
+    mwrap.className = 'periods';
+    measures.forEach(([k, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === measure);
+      b.onclick = () => { measure = k; mwrap.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); drawHist(); };
+      mwrap.appendChild(b);
+    });
+    const drawHist = () => {
+      const st = hist.stocks[sel.value];
+      if (!st) { main.querySelector('#hist').innerHTML = '<p class="empty">No stocks saved for this fund yet.</p>'; return; }
+      setParams({stock: sel.value, period: period === 'all' ? '' : period});
+      const fmtH = measure === 'w' ? (v) => v.toFixed(2) + '%' : measure === 's' ? (v) => int(v) : (v) => money(v);
+      lineChart(main.querySelector('#hist'), [{name: (st.ticker ? tk(st.ticker) : st.name), color: FUND_COLORS[0],
+        points: hist.dates.map((d, i) => [d, st[measure][i]])}], {fmt: fmtH, label: st.name + ' in ' + f.fund,
+        empty: 'This history builds up one day at a time: ' + plural(hist.dates.length, 'day') + ' so far. ' +
+          (st[measure][latestIdx] != null ? 'Latest: ' + fmtH(st[measure][latestIdx]) + '.' : '')});
+    };
+    sel.onchange = drawHist;
+    drawHist();
+    const changed = f.changes.filter((c) => c.added.length + c.raised.length + c.cut.length + c.sold.length);
+    if (changed.length) {
       const list = (items) => '<span class="moves">' + items.map((it) => '<a href="' + stockHref(it.id) + '" title="' + esc(it.name) + '">' + esc(tkOrName(it)) +
         '</a>' + (it.change_pct != null ? '<span class="pct">' + signed(it.change_pct, 0) + '</span>' : '')).join('') + '</span>';
       mount('#changes', table([
@@ -341,13 +495,13 @@
         {key: 'raised', label: 'Bought more', noSort: true, render: (c) => list(c.raised)},
         {key: 'cut', label: 'Sold some', noSort: true, render: (c) => list(c.cut)},
         {key: 'sold', label: 'Sold out', noSort: true, render: (c) => list(c.sold)},
-      ], f.changes, {sort: 'date'}));
+      ], changed, {sort: 'date'}));
     } else {
-      main.querySelector('#changes').innerHTML = '<p class="empty">Changes show up once this fund has two days of holdings.</p>';
+      main.querySelector('#changes').innerHTML = '<p class="empty">' + (f.changes.length ? 'No adds, sales or big changes in the days saved so far.' : 'Changes show up once this fund has two days of holdings.') + '</p>';
     }
     const word = {stock: 'Stock', cash: 'Cash', money_market: 'Money market', swap: 'Swap', future: 'Future', option: 'Option', bond: 'Bond', fund: 'Fund', other: 'Other'};
     mount('#holdings', table([
-      {key: 'name', label: 'Holding', render: (h) => (h.type === 'stock' && h.id ? '<a href="' + stockHref(h.id) + '"><span class="tk">' + esc(tk(h.ticker)) + '</span></a>' : '<span class="tk">' + esc(tk(h.ticker)) + '</span>') +
+      {key: 'name', label: 'Holding', render: (h) => (h.type === 'stock' && h.id ? '<a href="' + stockHref(h.company_id || h.id) + '"><span class="tk">' + esc(tk(h.ticker)) + '</span></a>' : '<span class="tk">' + esc(tk(h.ticker)) + '</span>') +
         '<span class="sub">' + esc(h.name) + (h.restricted ? ' (private)' : '') + '</span>'},
       {key: 'type', label: 'Type', cls: 'hide-sm', render: (h) => word[h.type] || esc(h.type)},
       {key: 'weight', label: 'Weight', num: true, render: (h) => pct(h.weight)},
@@ -370,6 +524,40 @@
     } else {
       main.querySelector('#stats').innerHTML = '<p class="empty">No size data saved for this fund yet.</p>';
     }
+  }
+
+  /* ---------- Compare ---------- */
+  async function compare() {
+    const [perf, fundsAll] = await Promise.all([get('perf.json'), get('funds.json')]);
+    const pr = params();
+    let chosen = (pr.get('f') || 'CHAT').split(',').filter((t) => perf.funds[t]).slice(0, 5);
+    let period = pr.get('period') || 'all';
+    page('<h1>Compare funds with SPY and QQQ</h1><p class="lede">Pick up to five funds. Every line is the change in price from the first day of the period, so they all start at 0%.</p>' +
+      '<div class="controls"><input type="search" id="add" list="fundlist" placeholder="Add a fund, e.g. AIQ or robotics" aria-label="Add a fund">' +
+      '<datalist id="fundlist">' + fundsAll.map((f) => '<option value="' + esc(f.fund) + '">' + esc(f.name || f.company) + '</option>').join('') + '</datalist>' +
+      '<span id="chips" class="chips"></span></div><div id="pctl"></div><div id="perf"></div><p class="note" id="perfnote"></p>');
+    const draw = () => {
+      setParams({f: chosen.join(','), period: period === 'all' ? '' : period});
+      main.querySelector('#chips').innerHTML = chosen.map((t, i) => '<button type="button" class="chip" data-t="' + esc(t) + '" title="Remove ' + esc(t) + '">' +
+        '<i style="background:' + FUND_COLORS[i] + '"></i>' + esc(t) + ' <span aria-hidden="true">&times;</span></button>').join('');
+      main.querySelectorAll('.chip').forEach((c) => { c.onclick = () => { chosen = chosen.filter((t) => t !== c.dataset.t); draw(); }; });
+      if (!chosen.length) { main.querySelector('#perf').innerHTML = '<p class="empty">Add a fund above to see it against SPY and QQQ.</p>'; return; }
+      perfChart(main.querySelector('#perf'), perf, chosen, period, main.querySelector('#perfnote'));
+    };
+    const add = main.querySelector('#add');
+    const tryAdd = () => {
+      const v = add.value.trim().toUpperCase();
+      const hit = perf.funds[v] ? v : (fundsAll.find((f) => (f.name || '').toUpperCase().includes(v) && perf.funds[f.fund]) || {}).fund;
+      if (!v) return;
+      if (!hit) { add.setCustomValidity('No fund matches ' + add.value); add.reportValidity(); return; }
+      add.setCustomValidity('');
+      if (!chosen.includes(hit)) chosen = chosen.concat(hit).slice(-5);
+      add.value = ''; draw();
+    };
+    add.onchange = tryAdd;
+    add.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); tryAdd(); } };
+    main.querySelector('#pctl').appendChild(periodButtons(period, (k) => { period = k; draw(); }));
+    draw();
   }
 
   /* ---------- How it works ---------- */
@@ -401,7 +589,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'overlap', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {overlap: 'overlap', changes: 'changes', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', about: 'about'}[name] || 'overlap';
+    const nav = {overlap: 'overlap', changes: 'changes', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'overlap';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -410,6 +598,7 @@
       else if (name === 'funds') await funds();
       else if (name === 'fund') await fund(arg);
       else if (name === 'about') await about();
+      else if (name === 'compare') await compare();
       else await overlap();
     } catch (e) {
       page('<h1>The data did not load</h1><p class="empty">' + esc(e.message) + '. Reload the page; if it keeps happening, the last daily run may still be saving.</p>');

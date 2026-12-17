@@ -166,6 +166,16 @@ def run():
         except Exception as e:
             report["funds"][fund] = f"FAILED: {type(e).__name__}: {e}"
 
+    # SPY is a State Street fund: its NAV history is the website's S&P 500 comparison line.
+    try:
+        n = common.get(NAVHIST.format("spy"))
+        history = read_navhist(n.content) if n.status_code == 200 and n.content.startswith(b"PK") else {}
+        recent = {d: v[0] for d, v in history.items() if d.isoformat() >= "2023-01-01"}
+        added = common.save_benchmark("SPY", recent)
+        report["benchmark SPY"] = f"{len(recent)} days of NAV since 2023, {added} new"
+    except Exception as e:
+        report["benchmark SPY"] = f"FAILED: {type(e).__name__}: {e}"
+
     report["stats_rows_added"] = common.save_stats(stats)
     problems = [f for f, v in report["funds"].items() if "FAILED" in v or "NOT found" in v]
     if problems:
