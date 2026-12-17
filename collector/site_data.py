@@ -119,6 +119,19 @@ def tidy_ticker(ticker, sid, figi):
     return t
 
 
+def load_link_names():
+    """company_links.csv can give a stock a display name (private companies
+    whose share classes are grouped, e.g. "OpenAI (private)")."""
+    out = {}
+    path = os.path.join(common.ROOT, "company_links.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("security_id") and r.get("name"):
+                    out[r["security_id"]] = r["name"]
+    return out
+
+
 def pick_name(names):
     """Most common name, preferring one in normal capitals over ALL CAPS."""
     mixed = {n: c for n, c in names.items() if n and n != n.upper()}
@@ -370,8 +383,9 @@ def build():
                                  "value_est": bool(s.get("value_est"))})
     stock_list = []
     figi = load_figi_tickers()
+    link_names = load_link_names()
     for k, e in stocks.items():
-        name = pick_name(e["names"])
+        name = link_names.get(k) or pick_name(e["names"])
         ticker = max(e["tickers"], key=e["tickers"].get) if e["tickers"] else ""
         ticker = tidy_ticker(ticker, k, figi)
         ev = events.get(k, {"in": {}, "out": {}})
