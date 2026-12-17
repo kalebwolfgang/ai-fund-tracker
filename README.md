@@ -82,7 +82,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 ## The website
 
-`docs/` is the website, served by GitHub Pages from the `main` branch's `docs` folder. It is plain HTML, CSS and JavaScript with no libraries, and it only reads the small files in `docs/data/`, which `collector/site_data.py` rebuilds after every daily run (also plain Python, no AI).
+`docs/` is the website, served by GitHub Pages from the `main` branch's `docs` folder. When `app.js` or `style.css` changes, bump the `?v=` number on their links in `docs/index.html`, so browsers don't mix a new page with an old cached script. It is plain HTML, CSS and JavaScript with no libraries, and it only reads the small files in `docs/data/`, which `collector/site_data.py` rebuilds after every daily run (also plain Python, no AI).
 
 - **Today (home page):** the latest day at a glance: how many funds changed, new buys, stocks sold out, alerts, then cards for stocks moving together, the biggest new buys, stocks not in index funds yet, where money is going by theme, and private company price changes, each linking to its full page. A search box in the header finds any stock or fund. Stock and fund pages open with a plain-language summary and links to each section.
 - **Overlap:** stocks that 3 or more fund companies added or bought more of over the last 5 collection days; 5 or more, with at least one Scout or Picker, is an alert ("Index funds only" when only Hybrids and Confirmers move, since index funds often rebalance together). Same for selling. Funds more than 2 collection days behind are listed at the top.
