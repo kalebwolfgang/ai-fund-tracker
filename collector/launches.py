@@ -65,9 +65,65 @@ def issuer_of(name):
     return " ".join(words[:2])
 
 
+SNAP_DIR = os.path.join(common.DATA, "raw", "Nasdaq")
+CHANGES = os.path.join(common.DATA, "status", "symbol_changes.csv")
+
+
+def all_securities(text):
+    """{symbol: (name, is_etf)} for every security in the directory file."""
+    lines = text.splitlines()
+    head = lines[0].split("|")
+    out = {}
+    for line in lines[1:]:
+        parts = line.split("|")
+        if len(parts) != len(head):
+            continue
+        row = dict(zip(head, parts))
+        if row.get("Test Issue") == "Y":
+            continue
+        out[row["Symbol"].strip().upper()] = (row["Security Name"].strip(), row.get("ETF") == "Y")
+    return out
+
+
+def snapshot(text, today):
+    """The directory is overwritten every day, so keep a dated, compressed copy,
+    and log ticker and name changes against the previous copy. A ticker change
+    otherwise looks like a fund selling one stock and buying another."""
+    import gzip
+    folder = os.path.join(SNAP_DIR, today)
+    if os.path.exists(os.path.join(folder, "nasdaqtraded.txt.gz")):
+        return "snapshot already saved today"
+    prev_days = sorted(d for d in os.listdir(SNAP_DIR) if d < today) if os.path.isdir(SNAP_DIR) else []
+    common.save_raw("Nasdaq", date.fromisoformat(today), "nasdaqtraded.txt.gz", gzip.compress(text.encode("utf-8")))
+    if not prev_days:
+        return "first snapshot saved"
+    with gzip.open(os.path.join(SNAP_DIR, prev_days[-1], "nasdaqtraded.txt.gz"), "rt", encoding="utf-8") as f:
+        old = all_securities(f.read())
+    new = all_securities(text)
+    changes = []
+    gone = {s: v for s, v in old.items() if s not in new}
+    came = {s: v for s, v in new.items() if s not in old}
+    by_name = {v[0]: s for s, v in came.items()}
+    for sym, (name, etf) in gone.items():
+        if name in by_name:
+            changes.append({"date": today, "kind": "ticker change", "old": sym, "new": by_name[name], "name": name, "etf": etf})
+    for sym in old.keys() & new.keys():
+        if old[sym][0] != new[sym][0]:
+            changes.append({"date": today, "kind": "name change", "old": old[sym][0], "new": new[sym][0], "name": sym, "etf": new[sym][1]})
+    if changes:
+        first = not os.path.exists(CHANGES)
+        with open(CHANGES, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["date", "kind", "old", "new", "name", "etf"])
+            if first:
+                w.writeheader()
+            w.writerows(changes)
+    return f"snapshot saved; {len(changes)} ticker or name changes"
+
+
 def fetch():
     r = requests.get(URL, headers=common.HEADERS, timeout=60)
     r.raise_for_status()
+    print("nasdaq directory:", snapshot(r.text, date.today().isoformat()))
     lines = r.text.splitlines()
     head = lines[0].split("|")
     out = {}
@@ -98,10 +154,10 @@ def read_directory():
 def main():
     today = date.today().isoformat()
     checked, known = read_directory()
+    now = fetch()
     if checked == today:
         print("launches: already checked today")
         return
-    now = fetch()
     if known and len(now) < 0.8 * len(known):
         print(f"launches: directory looks incomplete ({len(now)} theme ETFs, had {len(known)}); skipped")
         return

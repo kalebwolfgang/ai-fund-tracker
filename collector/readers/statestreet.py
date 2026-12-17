@@ -35,6 +35,7 @@ COMPANY = "State Street"
 BASE = "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/"
 HOLDINGS = BASE + "holdings-daily-us-en-{}.xlsx"
 NAVHIST = BASE + "navhist-us-en-{}.xlsx"
+PDHIST = BASE + "pdhist-us-en-{}.xlsx"     # premium/discount history (SEC Rule 6c-11)
 MONTHS = r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\d{2}"
 
 
@@ -84,6 +85,40 @@ def read_navhist(content):
                 continue
             by_date[d] = tuple(common.to_number(x) for x in r[1:4])
     return by_date
+
+
+def read_pdhist(fund, t):
+    """Premium/discount history: closing market price and premium or discount
+    to NAV by day. Columns are found by their header words."""
+    try:
+        r = common.get(PDHIST.format(t))
+        if r.status_code != 200 or not r.content.startswith(b"PK"):
+            return f"not returned (HTTP {r.status_code})"
+        rows = sheet_rows(r.content)
+        hi = next((i for i, x in enumerate(rows) if x and x[0].strip().lower() == "date"), None)
+        if hi is None:
+            return "header not found; first rows " + str(rows[:4])[:200]
+        head = [h.lower() for h in rows[hi]]
+
+        def col(*words):
+            return next((i for i, h in enumerate(head) if all(w in h for w in words)), None)
+        c_nav, c_mkt = col("nav"), col("market") if col("market") is not None else col("closing")
+        c_pd = col("premium") if col("premium") is not None else col("discount")
+        out = []
+        for x in rows[hi + 1:]:
+            if not x or not x[0]:
+                continue
+            try:
+                d = common.parse_date(x[0], ["%d-%b-%Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%m/%d/%Y"])
+            except ValueError:
+                continue
+            g = lambda c: common.to_number(x[c]) if c is not None and c < len(x) else None
+            out.append({"fund": fund, "as_of": d.isoformat(), "collected_at": common.COLLECTED_AT, "nav": g(c_nav),
+                        "market_price": g(c_mkt), "premium_discount_pct": g(c_pd), "source": f"{COMPANY} premium/discount file"})
+        added = common.save_trading(out)
+        return f"{len(out)} days, {added} new (columns: {rows[hi]})"
+    except Exception as e:
+        return f"FAILED: {type(e).__name__}: {e}"
 
 
 def is_currency(ident):
@@ -144,6 +179,9 @@ def run():
 
             n = common.get(NAVHIST.format(t))
             history = read_navhist(n.content) if n.status_code == 200 and n.content.startswith(b"PK") else {}
+            # Every day in the NAV history file, back to the fund's start (once; then only restatements).
+            hist_added, restated = common.save_stats_history(fund, history, f"{COMPANY} NAV history file")
+            trading = read_pdhist(fund, t)
             if as_of in history and history[as_of][1]:
                 nav, so, tna = history[as_of]
                 stats.append(common.stats_row(
@@ -151,7 +189,8 @@ def run():
                     net_assets_usd=tna, nav=nav,
                     shares_method="reported", shares_margin="exact", source=COMPANY,
                 ))
-                so_note = f"shares out {so:,.0f}; NAV history has {len(history):,} days"
+                so_note = (f"shares out {so:,.0f}; NAV history has {len(history):,} days, {hist_added} added, "
+                           f"{restated} restated; premium/discount: {trading}")
             else:
                 so_note = "shares outstanding NOT found for the holdings date"
 

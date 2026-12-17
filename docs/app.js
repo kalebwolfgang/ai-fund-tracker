@@ -304,7 +304,9 @@
         {key: 'fund_move_pct', label: 'Fund grew', num: true, cls: 'hide-sm', render: (x) => '<span class="' + (x.fund_move_pct > 0 ? 'up' : x.fund_move_pct < 0 ? 'down' : '') + '">' + signed(x.fund_move_pct) + '</span>' +
           (x.flow_pct != null ? '<span class="sub">money ' + signed(x.flow_pct) + '</span>' : '') +
           (x.broad_change_pct ? '<span class="sub" title="Every holding moved together by more than the money in or out explains">whole fund ' + signed(x.broad_change_pct) + '</span>' : '') +
-          (x.rebalance ? '<span class="sub" title="A quarter or more of the holdings changed: usually a scheduled rebalance">rebalance</span>' : '')},
+          (x.rebalance ? '<span class="sub" title="A quarter or more of the holdings changed: usually a scheduled rebalance">rebalance</span>' : '') +
+          (x.review_window ? '<span class="sub" title="' + esc(x.review_window) + '">index review week</span>' : '') +
+          ((x.splits || []).length ? '<span class="sub" title="Stock splits, not trades">splits: ' + x.splits.map((s) => esc(tkOrName(s))).join(', ') + '</span>' : '')},
       ], rows, {sort: 'fund', dir: 1}));
     };
     main.querySelectorAll('#d, #c, #only').forEach((el) => { el.onchange = draw; });
@@ -623,7 +625,7 @@
   const TABS = [
     ['first', 'Who got there first'], ['bets', 'Shared big bets'], ['herding', 'Herding'], ['exits', 'Exits'],
     ['marks', 'Private company prices'], ['flows', 'Money flows'], ['launches', 'New theme funds'],
-    ['newbuys', 'New buys scorecard'], ['crowding', 'Crowding'], ['styles', 'Fund styles'],
+    ['newbuys', 'New buys scorecard'], ['crowding', 'Crowding'], ['styles', 'Fund styles'], ['health', 'Data health'],
   ];
   const stockCell = (s) => '<a href="' + stockHref(s.id) + '"><span class="tk">' + esc(tk(s.ticker) || (s.name || '').slice(0, 24)) + '</span></a><span class="sub">' + esc(s.name) + '</span>';
   const upDown = (v, d = 1) => v == null ? '' : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, d) + '</span>';
@@ -655,6 +657,36 @@
   }
   const firstCell = (f) => f ? (f.from_start ? '<span class="sub">held from the start</span>' : day(f.date)) : '';
   const SIGNAL = {
+    async health(box) {
+      const h = await get('signals/health.json');
+      const word = {ok: '<span class="up">OK</span>', warning: '<span class="lvl watch">Check</span>', error: '<span class="down">Error</span>',
+        late: '<span class="down">Late</span>', repeat: '<span class="lvl watch">Repeat</span>'};
+      box.innerHTML = '<p class="lede">How the data itself is doing. Expected days come from the New York Stock Exchange calendar. ' +
+        'Checks look at each fund\'s newest file: weights adding up to about 100%, shares times price matching value, price per share times shares out matching fund size, repeated lines, and big jumps in the number of stocks. ' +
+        'A "repeat" is a company posting a file identical to an earlier one. Nothing is changed or deleted here; problems are only listed.</p>' +
+        '<h2>Sources</h2><div id="s"></div><h2>Funds with missing days or checks to look at</h2><div id="f"></div>' +
+        '<h2>Index review weeks</h2><p class="note">Index funds rebalance around these dates, so their changes here are labeled and left out of herding. ' +
+        'Quarterly reviews are added automatically; other dates are kept by hand in <code>index_calendar.csv</code>.</p><div id="w"></div>';
+      mount('#s', table([
+        {key: 'company', label: 'Company', render: (r) => bucketMark(r.bucket, r.company) + '<span class="sub">' + esc(r.via) + ', ' + plural(r.funds, 'fund') + '</span>'},
+        {key: 'status', label: 'Status', render: (r) => (word[r.status] || esc(r.status)) + (r.last_error ? '<span class="sub">' + esc(r.last_error.slice(0, 120)) + '</span>' : '')},
+        {key: 'latest', label: 'Newest holdings', render: (r) => day(r.latest) + (r.behind ? '<span class="sub down">' + plural(r.behind, 'day') + ' behind</span>' : '')},
+        {key: 'missing_days', label: 'Missing days', num: true},
+        {key: 'flags', label: 'Checks', num: true},
+        {key: 'last_run', label: 'Last run', cls: 'hide-sm', render: (r) => esc(r.last_run || '')},
+      ], h.sources, {sort: 'company', dir: 1}));
+      const bad = h.funds.filter((f) => f.missing.length || f.checks.length);
+      if (bad.length) mount('#f', table([
+        {key: 'fund', label: 'Fund', render: (f) => '<a class="tk" href="' + fundHref(f.fund) + '">' + esc(f.fund) + '</a><span class="sub">' + esc(f.company) + '</span>'},
+        {key: 'missing', label: 'Missing days', sortValue: (f) => f.missing.length, render: (f) => f.missing.length ? plural(f.missing.length, 'day') + '<span class="sub">' + f.missing.slice(-4).map(shortDay).join(', ') + '</span>' : ''},
+        {key: 'checks', label: 'Checks', sortValue: (f) => f.checks.length, render: (f) => f.checks.map(esc).join('<br>')},
+      ], bad, {sort: 'missing'})); else box.querySelector('#f').innerHTML = '<p class="empty">Every fund has every expected day and passes every check.</p>';
+      const cal = h.calendar.map((c) => ({date: c.effective, why: c.index + (c.note ? ': ' + c.note : '')}));
+      mount('#w', table([
+        {key: 'date', label: 'Date', render: (r) => day(r.date)},
+        {key: 'why', label: 'Why'},
+      ], cal.concat(h.review_days.filter((r) => !cal.some((c) => c.date === r.date))).slice(-40), {sort: 'date'}));
+    },
     async first(box) {
       const rows = await get('signals/diffusion.json');
       const notYet = rows.filter((r) => r.status === 'not_confirmed'), arrived = rows.filter((r) => r.status === 'confirmed');

@@ -131,6 +131,10 @@ def run():
 
             n = common.get(base + "fundhistoprices/")
             history = read_navhist(n.content) if n.status_code == 200 and n.content.startswith(b"PK") else {}
+            # Every day in the NAV history file (shares worked out as assets / NAV, as below).
+            full = {d: (n_, round(a_ / n_) if n_ and a_ else None, a_) for d, (n_, a_) in history.items()}
+            hist_added, restated = common.save_stats_history(fund, full, f"{COMPANY} NAV history file (AUM / NAV)",
+                                                             method="derived", margin="about 0.005%")
             nav, aum = history.get(as_of, (None, None))
             if nav and aum:
                 shares = aum / nav
@@ -140,7 +144,8 @@ def run():
                     shares_method="derived", shares_margin=f"+/- {margin:,} shares",
                     source=f"{COMPANY} (AUM / NAV)",
                 ))
-                so_note = f"shares out {round(shares):,} +/- {margin}; NAV history has {len(history):,} days"
+                so_note = (f"shares out {round(shares):,} +/- {margin}; NAV history has {len(history):,} days, "
+                           f"{hist_added} added, {restated} restated")
             else:
                 so_note = "shares outstanding NOT found for the holdings date"
 

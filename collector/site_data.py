@@ -35,7 +35,7 @@ import re
 import statistics
 from collections import defaultdict
 
-from collector import common, insights
+from collector import common, health, insights
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -244,6 +244,17 @@ def compare(prev, cur, flow=None):
         out["added"].append(item(k, cur[k], {"weight": cur[k]["weight"], "against_flow": big_flow and flow < 0}))
     for k in prev.keys() - cur.keys():
         out["sold"].append(item(k, prev[k], {"weight_before": prev[k]["weight"], "against_flow": big_flow and flow > 0}))
+    out["splits"] = []
+    for k, p in list(pct.items()):
+        # A stock split or reverse split: shares jump by a round ratio, the price moves the
+        # other way and the value hardly changes. Not a trade.
+        pa, pb = prev[k].get("price"), cur[k].get("price")
+        r = 1 + p
+        if pa and pb and (r >= 1.4 or r <= 0.7) and abs(r * pb / pa - 1) < 0.05:
+            nice = min((2, 3, 4, 5, 8, 10, 15, 20, 25, 50, 100), key=lambda q: min(abs(r - q), abs(r - 1 / q)))
+            if min(abs(r / nice - 1), abs(r * nice - 1)) < 0.03:
+                out["splits"].append({"id": k, "ticker": cur[k]["ticker"], "name": cur[k]["name"], "ratio": round(r, 4)})
+                del pct[k]
     for k, p in pct.items():
         adj = (1 + p) / (1 + base) - 1
         if abs(adj) < MOVE:
@@ -394,6 +405,8 @@ def build():
             loaded[fund].append((d, lines, stocks))
             prev = stocks
     offsets = insights.learn_offsets(funds, fund_dates, stats, medians)
+    windows = health.review_windows(all_dates)
+    recent_files = {}
 
     # Second pass: compare each day with the one before.
     for fund, dates in fund_dates.items():
@@ -405,7 +418,8 @@ def build():
             if prev is not None:
                 flow = insights.flow_for(fund, d, dates, stats[fund], offsets.get(info["company"]))
                 c = compare(prev[1], stocks, flow)
-                c.update({"fund": fund, "date": d, "previous_date": prev[0]})
+                c.update({"fund": fund, "bucket": info["bucket"], "date": d, "previous_date": prev[0],
+                          "review_window": windows.get(d)})
                 history.append(c)
                 if d in change_dates:
                     changes.append(c)
@@ -417,6 +431,8 @@ def build():
                                  "rebalance": c["rebalance"], "against_flow": it.get("against_flow")})
             daily.append((d, stocks))
             prev = (d, stocks)
+            recent_files.setdefault(fund, []).append((d, lines, stocks))
+            recent_files[fund] = recent_files[fund][-2:]
             if d == dates[-1]:
                 latest[fund] = (d, lines, stocks)
         loaded[fund] = None
@@ -530,6 +546,8 @@ def build():
     for fund, st in stats.items():
         pts = []
         for d, v in sorted(st.items()):
+            if d < "2023-01-01":
+                continue                       # same start as the SPY line
             nav = v.get("nav")
             if not nav and v.get("net_assets_usd") and v.get("shares_outstanding"):
                 nav = v["net_assets_usd"] / v["shares_outstanding"]   # price per share when the NAV itself isn't given
@@ -585,6 +603,7 @@ def build():
         fund_pages[f]["tilts"] = tilts.get(f, [])
         fund_pages[f]["flow_5d_pct"] = fl["flow_5d_pct"]
         fund_pages[f]["flow_timing"] = offsets.get(funds[f]["company"])
+    write("signals/health.json", health.build(funds, fund_dates, stats, all_dates, recent_files, histories))
     write("signals/diffusion.json", insights.diffusion(data, seen, holders_now))
     write("signals/conviction.json", consensus)
     write("signals/herding.json", {"short": insights.herding(data, 5), "long": insights.herding(data, 20)})

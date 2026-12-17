@@ -350,17 +350,55 @@ def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=Non
     return row
 
 
+MANIFEST_COLUMNS = ["collected_at", "company", "as_of", "file", "bytes", "sha256", "repeat_of"]
+
+
+def _last_hashes():
+    """{(company, file): (as_of, sha256)} for the newest saved copy of each file."""
+    path = os.path.join(DATA, "raw", "manifest.csv")
+    out = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                key = (r["company"], re.sub(r"\d", "", r["file"]))
+                if key not in out or r["as_of"] >= out[key][0]:
+                    out[key] = (r["as_of"], r["sha256"])
+    return out
+
+
+_HASHES = None
+
+
 def save_raw(company, as_of, filename, content):
-    """Keep an exact copy of the downloaded file, so nothing is ever lost."""
+    """Keep an exact copy of the downloaded file, so nothing is ever lost, and
+    note it in data/raw/manifest.csv: when it was fetched, its size and its
+    SHA-256 fingerprint. A file identical to the last saved copy under a newer
+    date is marked as a repeat (the company re-posted an old file)."""
+    global _HASHES
+    import hashlib
     folder = os.path.join(DATA, "raw", company, as_of.isoformat())
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, filename)
-    if isinstance(content, (bytes, bytearray)):
-        with open(path, "wb") as f:
-            f.write(content)
-    else:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(content)
+    data = content if isinstance(content, (bytes, bytearray)) else content.encode("utf-8")
+    with open(path, "wb") as f:
+        f.write(data)
+    digest = hashlib.sha256(data).hexdigest()
+    if _HASHES is None:
+        _HASHES = _last_hashes()
+    key = (company, re.sub(r"\d", "", filename))     # dates in file names don't count
+    prev = _HASHES.get(key)
+    repeat = prev[0] if prev and prev[1] == digest and prev[0] != as_of.isoformat() else ""
+    if prev and prev[0] == as_of.isoformat() and prev[1] == digest:
+        return path                              # same file, same day: already noted
+    mpath = os.path.join(DATA, "raw", "manifest.csv")
+    new = not os.path.exists(mpath)
+    with open(mpath, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=MANIFEST_COLUMNS)
+        if new:
+            w.writeheader()
+        w.writerow({"collected_at": COLLECTED_AT, "company": company, "as_of": as_of.isoformat(), "file": filename,
+                    "bytes": len(data), "sha256": digest, "repeat_of": repeat})
+    _HASHES[key] = (as_of.isoformat(), digest)
     return path
 
 
@@ -445,6 +483,72 @@ def save_stats(stats):
         for s in new_rows:
             w.writerow({k: ("" if s.get(k) is None else s.get(k, "")) for k in STATS_COLUMNS})
     return len(new_rows)
+
+
+def save_stats_history(fund, history, source, method="reported", margin="exact"):
+    """Fill in fund_stats.csv from a company's full NAV history file
+    ({date: (nav, shares_outstanding, net_assets)}), so money in and out can be
+    measured back to the fund's start. Days already saved are kept as they are,
+    but if the company has since changed (restated) a number by more than 0.1%,
+    the old and new values go to data/status/restatements.csv."""
+    path = os.path.join(DATA, "fund_stats.csv")
+    have = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["fund"] == fund:
+                    have[r["as_of"]] = r
+    rows, restated = [], []
+    for d, (nav, so, tna) in sorted(history.items()):
+        key = d.isoformat()
+        if key in have:
+            old = have[key]
+            for col, new in (("nav", nav), ("shares_outstanding", so), ("net_assets_usd", tna)):
+                o = to_number(old.get(col))
+                if o and new and abs(new / o - 1) > 0.001:
+                    restated.append({"noticed": COLLECTED_AT, "fund": fund, "as_of": key, "field": col, "old": o, "new": new})
+            continue
+        if not (so or tna):
+            continue
+        rows.append(stats_row(fund, d, key, shares_outstanding=so, net_assets_usd=tna, nav=nav,
+                              shares_method=method, shares_margin=margin, source=source))
+    added = save_stats(rows)
+    if restated:
+        rp = os.path.join(DATA, "status", "restatements.csv")
+        new_file = not os.path.exists(rp)
+        os.makedirs(os.path.dirname(rp), exist_ok=True)
+        with open(rp, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["noticed", "fund", "as_of", "field", "old", "new"])
+            if new_file:
+                w.writeheader()
+            w.writerows(restated)
+    return added, len(restated)
+
+
+TRADING_COLUMNS = ["fund", "as_of", "collected_at", "nav", "market_price", "premium_discount_pct",
+                   "median_spread_pct", "source"]
+
+
+def save_trading(rows):
+    """Add rows to data/fund_trading.csv: each fund's closing market price,
+    premium or discount to NAV, and 30-day median bid-ask spread. ETF websites
+    must post these daily (SEC Rule 6c-11) but overwrite them, so they are kept here."""
+    path = os.path.join(DATA, "fund_trading.csv")
+    have = set()
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            have = {(r["fund"], r["as_of"]) for r in csv.DictReader(f)}
+    new = [r for r in rows if (r["fund"], r["as_of"]) not in have]
+    if not new:
+        return 0
+    first = not os.path.exists(path)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=TRADING_COLUMNS)
+        if first:
+            w.writeheader()
+        for r in new:
+            w.writerow({k: ("" if r.get(k) is None else r.get(k, "")) for k in TRADING_COLUMNS})
+    return len(new)
 
 
 def funds_for(company):

@@ -292,7 +292,10 @@ def active_share(data, bench):
 
 # ---------------------------------------------------------------- 4. herding
 def discretionary(rec):
-    """Change records a manager chose: not a whole-fund resize and not a rebalance day."""
+    """Change records a manager chose: not a whole-fund resize, not a rebalance day,
+    and not an index fund trading in an index review week."""
+    if rec.get("review_window") and rec.get("bucket") in ("Confirmer", "Hybrid"):
+        return False                    # index funds moving in an index review week
     return not rec.get("broad_change_pct") and not rec.get("rebalance")
 
 
