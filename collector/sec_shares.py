@@ -22,7 +22,8 @@ from collector import common
 
 OUT = os.path.join(common.DATA, "status", "sec_shares.csv")
 # The SEC asks automated users to say who they are.
-HEADERS = {"User-Agent": "ai-fund-tracker research project kalebwolfgang@users.noreply.github.com"}
+# The SEC's fair-access rules ask for a name and email in the User-Agent and compressed downloads.
+HEADERS = {"User-Agent": "AI Fund Tracker kalebwolfgang@users.noreply.github.com", "Accept-Encoding": "gzip, deflate"}
 FRAME = "https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{q}I.json"
 
 
@@ -43,6 +44,10 @@ def main():
                 print("sec shares: refreshed within the week")
                 return
     r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=HEADERS, timeout=60)
+    if r.status_code == 403:
+        # The SEC turned the request away. Don't try to get around it.
+        print("sec shares: the SEC refused the request (403); crowding stays empty")
+        return
     r.raise_for_status()
     tickers = [(v["ticker"].upper(), int(v["cik_str"])) for v in r.json().values()]
     shares = {}                                 # cik -> (value, end date)
