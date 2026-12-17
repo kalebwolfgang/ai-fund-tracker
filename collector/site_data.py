@@ -592,7 +592,7 @@ def build():
         st_["first_seen"] = sorted([[c, company_bucket[c], seen[(k, c)][0], seen[(k, c)][1]]
                                     for c in holders_now[k] if (k, c) in seen], key=lambda x: (x[2], x[0]))
         st_["index_weight"] = round(bench.get(k, 0), 3)
-        st_["neighbors"] = [[j, n, names.get(j, (j, ""))[1] or names.get(j, (j, ""))[0]] for j, n in near.get(k, [])]
+        st_["neighbors"] = [[j, n, names.get(j, (j, ""))[1] or names.get(j, (j, ""))[0]] for j, n, _ in near.get(k, [])]
         dollars = sum(h["value"] or 0 for h in st_["holders"])
         out_d = sum(h["value"] or 0 for h in st_["holders"] if flow5.get(h["fund"], 0) <= insights.OUTFLOW)
         st_["outflow_share"] = round(out_d / dollars * 100, 1) if dollars else None
@@ -615,6 +615,39 @@ def build():
         fund_pages[f]["flow_5d_pct"] = fl["flow_5d_pct"]
         fund_pages[f]["flow_timing"] = offsets.get(funds[f]["company"])
         fund_pages[f]["trading"] = trading.get(f, [])[-60:]
+    # ---- Maps page: theme per stock, company look-alike grid, stock network ----
+    broad = {"Broad tech", "Growth and innovation", "Other", ""}
+    for st_ in stock_list:
+        by_theme = defaultdict(float)
+        for h in st_["holders"]:
+            by_theme[funds[h["fund"]]["theme"]] += (h["value"] or 0) + 1      # +1 so funds with no values still count
+        narrow = {t: v for t, v in by_theme.items() if t not in broad}
+        pool = narrow or by_theme
+        st_["theme"] = max(pool, key=pool.get) if pool else ""
+    comp_w = defaultdict(lambda: defaultdict(float))
+    for st_ in stock_list:
+        for h in st_["holders"]:
+            comp_w[h["company"]][st_["id"]] += h["value"] or 0
+    for c, w in comp_w.items():
+        tot = sum(w.values()) or 1
+        for k in w:
+            w[k] = w[k] / tot * 100
+    sim = [[None if a == b else round(sum(min(v, comp_w[b].get(k, 0)) for k, v in comp_w[a].items()), 1)
+            for b in companies] for a in companies]
+    write("signals/similarity.json", {"companies": companies, "buckets": [company_bucket[c] for c in companies], "overlap": sim})
+    lead_n = {st_["id"]: len({h["company"] for h in st_["holders"] if h["bucket"] in insights.NOT_INDEX}) for st_ in stock_list}
+    pick = sorted((st_ for st_ in stock_list if lead_n[st_["id"]] >= 3), key=lambda x: (-lead_n[x["id"]], -(x["value"] or 0)))[:160]
+    ids_ = {x["id"] for x in pick}
+    edges = set()
+    for x in pick:
+        for j, n, sc in near.get(x["id"], [])[:4]:
+            if j in ids_ and n >= 3 and sc >= 0.6:
+                edges.add(tuple(sorted((x["id"], j))) + (n, sc))
+    write("signals/network.json", {
+        "nodes": [{"id": x["id"], "ticker": x["ticker"], "name": x["name"], "theme": x["theme"], "lead": lead_n[x["id"]],
+                   "companies": x["companies"], "value": x["value"]} for x in pick],
+        "edges": [list(e) for e in sorted(edges)]})
+
     write("signals/health.json", health.build(funds, fund_dates, stats, all_dates, recent_files, histories))
     write("signals/diffusion.json", insights.diffusion(data, seen, holders_now))
     write("signals/conviction.json", consensus)

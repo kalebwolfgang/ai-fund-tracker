@@ -550,7 +550,7 @@ def neighbors(data, holders_now, top=8):
         # names everyone owns (Nvidia, Microsoft) don't top every list.
         best = sorted(((n / math.sqrt(len(lc) * len(lead_holders[j])), n, j) for j, n in cnt.items() if n >= 2),
                       reverse=True)[:top]
-        out[k] = [[j, n] for _, n, j in best]
+        out[k] = [[j, n, round(sc, 3)] for sc, n, j in best]
     return out
 
 

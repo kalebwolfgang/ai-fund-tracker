@@ -405,6 +405,9 @@
       main.querySelector('#holders').innerHTML = '<p class="empty">No fund holds it in its latest file.</p>';
     }
     if (s) {
+      const fsBox = document.createElement('div');
+      main.querySelector('#first').before(fsBox);
+      firstSeenChart(fsBox, s.first_seen, summary);
       mount('#first', table([
         {key: 'c', label: 'Company', render: (r) => bucketMark(r[1], r[0])},
         {key: 'd', label: 'First held', sortValue: (r) => r[2], render: (r) => r[3] ? '<span class="sub" style="display:inline">From the start (' + shortDay(r[2]) + ')</span>' : day(r[2])},
@@ -769,7 +772,9 @@
       box.innerHTML = '<p class="lede">Funds that own a private company have to put a price on it, and each fund company decides its own. ' +
         'Price per share here is the value a fund reports divided by its share count. Different companies often disagree by 10% or more, and some leave a price unchanged for months. ' +
         'For companies that have since listed, such as Anthropic, the last column compares the locked-up shares with the public price. Share classes can differ, so compare lines with care.</p>' +
+        '<h2>How far apart the prices are</h2><p class="note">Each dot is one company\'s price for one kind of share, shown against the middle price for that company. Dots far apart mean the fund companies disagree on what it is worth.</p><div class="viz" id="dots"></div>' +
         '<h2>Price changes</h2><div id="feed"></div><h2>By company</h2><div id="groups"></div>';
+      marksDots(box.querySelector('#dots'), m.groups.filter((g) => g.lines.length > 1));
       if (m.feed.length) mount('#feed', table([
         {key: 'date', label: 'Date', render: (r) => day(r.date)},
         {key: 'name', label: 'Company held', render: stockCell},
@@ -908,6 +913,346 @@
     },
   };
 
+
+
+  /* When each company first held a stock: one row per bucket, a dot per company. */
+  function firstSeenChart(box, rows, summary) {
+    if (!rows.length) return;
+    const start = summary.dates[0], end = summary.latest_date;
+    const tds = summary.dates.filter((d) => d >= start && d <= end);
+    const W = Math.max(320, main.clientWidth - 40), lw = 92, rowH = 30, H = summary.buckets.length * rowH + 28;
+    const x = (d) => lw + (W - lw - 20) * (tds.length > 1 ? Math.max(0, tds.indexOf(d)) / (tds.length - 1) : 0.5);
+    let svg = '<svg class="chart" width="' + W + '" height="' + H + '" role="img" aria-label="When each company first held this stock">';
+    summary.buckets.forEach((b, i) => {
+      const y = i * rowH + 16;
+      svg += '<line class="grid" x1="' + lw + '" x2="' + (W - 20) + '" y1="' + y + '" y2="' + y + '"/>';
+      svg += '<text class="tick" x="' + (lw - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + b + '</text>';
+      const mine = rows.filter((r) => r[1] === b);
+      const stack = {};
+      mine.forEach((r) => {
+        const key = r[3] ? start : r[2], n = (stack[key] = (stack[key] || 0) + 1) - 1;
+        const cx = x(key) + n * 9;
+        svg += '<circle class="fs-dot" cx="' + cx + '" cy="' + y + '" r="5" fill="' + (r[3] ? '#fff' : 'var(--c)') + '" stroke="var(--c)" stroke-width="2" style="--c:var(--' + b.toLowerCase() + ')"><title>' +
+          esc(r[0] + (r[3] ? ': held from the start' : ': first held ' + day(r[2]))) + '</title></circle>';
+      });
+    });
+    svg += '<text class="tick" x="' + lw + '" y="' + (H - 4) + '">' + esc(shortDay(start)) + '</text><text class="tick" x="' + (W - 20) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(shortDay(end)) + '</text></svg>';
+    box.innerHTML = '<div class="chart-wrap">' + svg + '</div><p class="note">Hollow dots: held when tracking began. Filled dots: bought during tracking. Hover a dot for the company.</p>';
+  }
+  /* Private company prices: each line's price against the group's middle price. */
+  function marksDots(box, groups) {
+    if (!groups.length) { box.innerHTML = '<p class="empty">No private company has more than one price yet.</p>'; return; }
+    const rows = groups.map((g) => {
+      const ps = g.lines.map((l) => l.price).sort((a, b) => a - b), mid = ps[Math.floor(ps.length / 2)];
+      return {g, pts: g.lines.map((l) => ({l, d: (l.price / mid - 1) * 100}))};
+    });
+    const ext = Math.max(10, ...rows.flatMap((r) => r.pts.map((p) => Math.abs(p.d))));
+    const lim = Math.ceil(ext / 10) * 10;
+    const W = Math.max(320, box.clientWidth || 640), lw = W < 560 ? 110 : 220, rowH = 30, H = rows.length * rowH + 30;
+    const x = (v) => lw + (W - lw - 16) * (v + lim) / (2 * lim);
+    let svg = '<svg class="chart" width="' + W + '" height="' + H + '" role="img" aria-label="Private company prices compared">';
+    [-lim, -lim / 2, 0, lim / 2, lim].forEach((v) => {
+      svg += '<line class="grid' + (v === 0 ? ' zero' : '') + '" x1="' + x(v) + '" x2="' + x(v) + '" y1="4" y2="' + (H - 22) + '"/><text class="tick" x="' + x(v) + '" y="' + (H - 6) + '" text-anchor="middle">' + (v > 0 ? '+' : '') + v + '%</text>';
+    });
+    rows.forEach((r, i) => {
+      const y = i * rowH + 18, name = r.g.name.replace(' (private)', '');
+      svg += '<text class="tick" x="' + (lw - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(name.length > (W < 560 ? 14 : 30) ? name.slice(0, W < 560 ? 13 : 29) + '…' : name) + '</text>';
+      r.pts.forEach((p) => {
+        svg += '<circle cx="' + x(p.d).toFixed(1) + '" cy="' + y + '" r="5" fill="#257de0" fill-opacity="0.75" stroke="#fff" stroke-width="1.5"><title>' +
+          esc(p.l.company + ', ' + p.l.line + ': ' + price(p.l.price) + ' (' + signed(p.d, 1) + ' from the middle)') + '</title></circle>';
+      });
+    });
+    box.innerHTML = '<div class="chart-wrap">' + svg + '</div>';
+  }
+  /* ---------- Maps: four pictures of the same data ---------- */
+  // Money in or buying = blue, money out or selling = red, nothing = gray (a color-blind safe pair).
+  const DIV_POS = [239, 239, 239], DIV_BLUE = [23, 87, 172], DIV_RED = [192, 57, 43];
+  function diverge(t) {           // t from -1 (red) to +1 (blue)
+    const c = t >= 0 ? DIV_BLUE : DIV_RED, a = Math.min(1, Math.abs(t));
+    return 'rgb(' + DIV_POS.map((v, i) => Math.round(v + (c[i] - v) * a)).join(',') + ')';
+  }
+  const SEQ = ['#eef5fd', '#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+  const seq = (t) => SEQ[Math.max(0, Math.min(SEQ.length - 1, Math.floor(t * SEQ.length)))];
+  const inkOn = (rgb) => { const m = rgb.match(/\d+/g); return m && (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 140 ? '#fff' : 'var(--ink)'; };
+  function tipBox(wrap) {
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; wrap.appendChild(tip);
+    return {
+      show(evt, html) {
+        const r = wrap.getBoundingClientRect();
+        tip.innerHTML = html; tip.hidden = false;
+        let x = evt.clientX - r.left + 14, y = evt.clientY - r.top + 14;
+        if (x + tip.offsetWidth > r.width) x = evt.clientX - r.left - tip.offsetWidth - 14;
+        if (y + tip.offsetHeight > r.height) y = Math.max(0, evt.clientY - r.top - tip.offsetHeight - 14);
+        tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      },
+      hide() { tip.hidden = true; },
+    };
+  }
+  const MAPS = [['money', 'Money map'], ['heat', 'Theme heat map'], ['similar', 'Company look-alikes'], ['network', 'Stock network']];
+  async function maps() {
+    let view = params().get('view') || 'money';
+    if (!MAPS.some((m) => m[0] === view)) view = 'money';
+    page('<h1>Maps</h1><p class="lede">The same daily files as pictures. Hover or tap anything for details; click a stock to open it.</p><div id="mtabs"></div><div id="map"></div>');
+    const wrap = document.createElement('div'); wrap.className = 'periods tabs';
+    MAPS.forEach(([k, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === view);
+      b.onclick = () => { view = k; wrap.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); setParams({view: k}); draw(); };
+      wrap.appendChild(b);
+    });
+    main.querySelector('#mtabs').appendChild(wrap);
+    const draw = async () => {
+      const box = main.querySelector('#map'); box.innerHTML = '<p class="loading">Loading.</p>';
+      try { await MAP[view](box); } catch (e) { box.innerHTML = '<p class="empty">' + esc(e.message) + '</p>'; }
+    };
+    draw();
+  }
+  function squarify(items, x, y, w, h) {
+    // items: [{v}], returns same items with x, y, w, h (squarified treemap)
+    const out = [], total = items.reduce((a, b) => a + b.v, 0);
+    if (!total || w <= 0 || h <= 0) return out;
+    const scale = (w * h) / total;
+    let rest = items.map((it) => Object.assign({}, it, {a: it.v * scale}));
+    while (rest.length) {
+      const short = Math.min(w, h);
+      let row = [rest[0]], worst = Infinity;
+      for (let i = 1; i <= rest.length; i++) {
+        const r = rest.slice(0, i), s = r.reduce((a, b) => a + b.a, 0);
+        const wr = Math.max(...r.map((q) => Math.max(short * short * q.a / (s * s), (s * s) / (short * short * q.a))));
+        if (wr > worst) break;
+        worst = wr; row = r;
+      }
+      const s = row.reduce((a, b) => a + b.a, 0), thick = s / short;
+      let off = 0;
+      row.forEach((q) => {
+        const len = q.a / thick;
+        if (w >= h) out.push(Object.assign(q, {x, y: y + off, w: thick, h: len}));
+        else out.push(Object.assign(q, {x: x + off, y, w: len, h: thick}));
+        off += len;
+      });
+      if (w >= h) { x += thick; w -= thick; } else { y += thick; h -= thick; }
+      rest = rest.slice(row.length);
+    }
+    return out;
+  }
+  const MAP = {
+    async money(box) {
+      const [all, summary] = await Promise.all([get('stocks.json'), get('summary.json')]);
+      let by = params().get('by') || 'value';
+      box.innerHTML = '<p class="lede">Every stock as a tile, grouped by theme. Size is the dollars these funds hold (or the number of companies holding it). ' +
+        'Color is the last ' + summary.rules.window + ' collection days: <span style="color:rgb(23,87,172);font-weight:600">blue</span> where more companies bought than sold, ' +
+        '<span style="color:rgb(192,57,43);font-weight:600">red</span> where more sold, gray where nobody moved. The biggest 25 stocks in each theme get their own tile.</p>' +
+        '<div class="controls"><span id="byctl"></span></div><div class="viz" id="tm"></div><div class="scale-legend">' +
+        '<span>More selling</span><i style="background:linear-gradient(90deg,' + diverge(-1) + ',' + diverge(0) + ',' + diverge(1) + ')"></i><span>More buying</span></div>';
+      const ctl = document.createElement('span'); ctl.className = 'periods';
+      [['value', 'Size by dollars'], ['companies', 'Size by companies']].forEach(([k, label]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === by);
+        b.onclick = () => { by = k; ctl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); setParams({view: 'money', by: k === 'value' ? '' : k}); render(); };
+        ctl.appendChild(b);
+      });
+      box.querySelector('#byctl').appendChild(ctl);
+      const el = box.querySelector('#tm');
+      const render = () => {
+        const W = Math.max(320, el.clientWidth), H = Math.round(Math.max(420, Math.min(760, W * 0.62)));
+        const size = (s) => by === 'value' ? (s.value || 0) : s.companies;
+        const groups = {};
+        all.forEach((s) => { if (size(s) > 0) (groups[s.theme || 'Other'] = groups[s.theme || 'Other'] || []).push(s); });
+        const themes = Object.entries(groups).map(([t, xs]) => {
+          xs.sort((a, b) => size(b) - size(a));
+          const top = xs.slice(0, 25), rest = xs.slice(25);
+          const items = top.map((s) => ({v: size(s), s}));
+          if (rest.length) items.push({v: rest.reduce((a, s) => a + size(s), 0), rest: rest.length, theme: t});
+          return {v: items.reduce((a, b) => a + b.v, 0), t, items};
+        }).sort((a, b) => b.v - a.v);
+        let svg = '<svg class="chart" width="' + W + '" height="' + H + '" role="img" aria-label="Treemap of stocks by theme">';
+        squarify(themes, 0, 0, W, H).forEach((g) => {
+          const pad = 2, head = g.h > 40 && g.w > 60 ? 18 : 0;
+          svg += '<rect x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" fill="#fff" stroke="var(--rule)"/>';
+          if (head) svg += '<text class="tm-theme" x="' + (g.x + 5) + '" y="' + (g.y + 13) + '">' + esc(g.t.length * 6.5 > g.w - 10 ? g.t.slice(0, Math.max(3, Math.floor((g.w - 10) / 6.5))) + '…' : g.t) + '</text>';
+          squarify(g.items, g.x + pad, g.y + head + pad, g.w - 2 * pad, g.h - head - 2 * pad).forEach((c) => {
+            if (c.w < 1 || c.h < 1) return;
+            let fill = '#e4e7eb', label = '', tipHtml;
+            if (c.s) {
+              const net = c.s.moved_in.length - c.s.moved_out.length;
+              fill = net ? diverge(Math.max(-1, Math.min(1, net / 4))) : 'rgb(' + DIV_POS.join(',') + ')';
+              label = tk(c.s.ticker) || c.s.name.slice(0, 10);
+            }
+            svg += '<rect class="tm-cell" data-i="' + (c.s ? c.s.id : '') + '" data-t="' + esc(g.t) + '" data-rest="' + (c.rest || '') + '" x="' + (c.x + 1) + '" y="' + (c.y + 1) + '" width="' + Math.max(0, c.w - 2) + '" height="' + Math.max(0, c.h - 2) + '" rx="2" fill="' + fill + '"/>';
+            if (label && c.w > label.length * 7 + 6 && c.h > 16) svg += '<text class="tm-label" x="' + (c.x + 5) + '" y="' + (c.y + 14) + '" fill="' + inkOn(fill) + '">' + esc(label) + '</text>';
+          });
+        });
+        svg += '</svg>';
+        el.innerHTML = '<div class="chart-wrap">' + svg + '</div>';
+        const cw = el.querySelector('.chart-wrap'), tip = tipBox(cw);
+        const byId = Object.fromEntries(all.map((s) => [s.id, s]));
+        cw.querySelectorAll('.tm-cell').forEach((r) => {
+          const s = byId[r.dataset.i];
+          const html = s ? '<div class="tip-date">' + esc(tk(s.ticker)) + ' ' + esc(s.name) + '</div><div>' + esc(s.theme) + '</div><div>' + val(s.value, s.value_est) + ' held, ' + plural(s.companies, 'company', 'companies') + '</div>' +
+            (s.moved_in.length ? '<div class="up">Bought: ' + s.moved_in.map(esc).join(', ') + '</div>' : '') + (s.moved_out.length ? '<div class="down">Sold: ' + s.moved_out.map(esc).join(', ') + '</div>' : '')
+            : '<div class="tip-date">' + esc(r.dataset.t) + '</div><div>' + r.dataset.rest + ' smaller stocks</div>';
+          r.addEventListener('pointermove', (e) => tip.show(e, html));
+          r.addEventListener('pointerleave', () => tip.hide());
+          if (s) r.addEventListener('click', () => { location.hash = stockHref(s.id); });
+        });
+      };
+      render();
+    },
+    async heat(box) {
+      const rows = await get('signals/flows.json');
+      let kind = params().get('rows') === 'bucket' ? 'bucket' : 'theme';
+      box.innerHTML = '<p class="lede">Money moving into and out of the funds each day, as a share of each group\'s size. ' +
+        '<span style="color:rgb(23,87,172);font-weight:600">Blue</span> is money in, <span style="color:rgb(192,57,43);font-weight:600">red</span> is money out. ' +
+        'Rows are sorted by the last 20 days. A column of one color is the whole market moving; a single row lighting up is a theme getting attention.</p>' +
+        '<div class="controls"><span id="kctl"></span></div><div class="viz" id="hm"></div><div class="scale-legend" id="hl"></div>';
+      const ctl = document.createElement('span'); ctl.className = 'periods';
+      [['theme', 'By theme'], ['bucket', 'By bucket']].forEach(([k, label]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === kind);
+        b.onclick = () => { kind = k; ctl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); setParams({view: 'heat', rows: k === 'bucket' ? 'bucket' : ''}); render(); };
+        ctl.appendChild(b);
+      });
+      box.querySelector('#kctl').appendChild(ctl);
+      const el = box.querySelector('#hm');
+      const render = () => {
+        const rs = rows.filter((r) => r.kind === kind && r.assets > 0).sort((a, b) => (b.flow_20d_pct || 0) - (a.flow_20d_pct || 0));
+        const dates = (rs[0] || {daily: []}).daily.map((d) => d[0]);
+        if (dates.length < 2) { el.innerHTML = '<p class="empty">The heat map needs two days of shares outstanding.</p>'; return; }
+        const vals = rs.flatMap((r) => r.daily.map((d) => d[1] / r.assets * 100));
+        const sorted = vals.map(Math.abs).sort((a, b) => a - b);
+        const cap = Math.max(0.05, sorted[Math.floor(sorted.length * 0.95)] || 0.05);
+        const W = Math.max(320, el.clientWidth), lw = W < 560 ? 112 : 230, cw = Math.max(4, (W - lw - 8) / dates.length), ch = 26;
+        const H = rs.length * ch + 30;
+        let svg = '<svg class="chart" width="' + W + '" height="' + H + '" role="img" aria-label="Heat map of money flows">';
+        rs.forEach((r, i) => {
+          svg += '<text class="tick" x="' + (lw - 8) + '" y="' + (i * ch + 17) + '" text-anchor="end">' + esc(W < 560 && r.name.length > 16 ? r.name.slice(0, 15) + '…' : r.name) + '</text>';
+          r.daily.forEach(([d, v], j) => {
+            const pctv = v / r.assets * 100;
+            svg += '<rect class="hm-cell" data-r="' + i + '" data-j="' + j + '" x="' + (lw + j * cw) + '" y="' + (i * ch + 2) + '" width="' + Math.max(1, cw - 2) + '" height="' + (ch - 4) + '" rx="2" fill="' + diverge(pctv / cap) + '"/>';
+          });
+        });
+        const every = Math.max(1, Math.ceil(dates.length / Math.floor((W - lw) / 70)));
+        dates.forEach((d, j) => { if (j % every === 0) svg += '<text class="tick" x="' + (lw + j * cw) + '" y="' + (H - 8) + '">' + esc(shortDay(d)) + '</text>'; });
+        svg += '</svg>';
+        el.innerHTML = '<div class="chart-wrap">' + svg + '</div>';
+        box.querySelector('#hl').innerHTML = '<span>Out ' + cap.toFixed(2) + '%+</span><i style="background:linear-gradient(90deg,' + diverge(-1) + ',' + diverge(0) + ',' + diverge(1) + ')"></i><span>In ' + cap.toFixed(2) + '%+ of the group\'s size, per day</span>';
+        const cwr = el.querySelector('.chart-wrap'), tip = tipBox(cwr);
+        cwr.querySelectorAll('.hm-cell').forEach((c) => {
+          const r = rs[+c.dataset.r], [d, v] = r.daily[+c.dataset.j];
+          c.addEventListener('pointermove', (e) => tip.show(e, '<div class="tip-date">' + esc(r.name) + ', ' + esc(day(d)) + '</div><div>' + money(v) + ' (' + signed(v / r.assets * 100, 2) + ')</div>'));
+          c.addEventListener('pointerleave', () => tip.hide());
+        });
+      };
+      render();
+    },
+    async similar(box) {
+      const s = await get('signals/similarity.json');
+      box.innerHTML = '<p class="lede">How much two fund companies own the same things: the share of their money (all their funds added up) that sits in the same stocks. ' +
+        'Darker blue is more alike. Companies are in bucket order, so a dark block shows a group that thinks alike, and a Scout that looks like the Confirmers isn\'t scouting much.</p><div class="viz" id="sg"></div>' +
+        '<div class="scale-legend"><span>0%</span><i style="background:linear-gradient(90deg,' + SEQ.join(',') + ')"></i><span id="smax"></span></div>';
+      const el = box.querySelector('#sg');
+      const n = s.companies.length, max = Math.max(...s.overlap.flat().filter((v) => v != null));
+      box.querySelector('#smax').textContent = max.toFixed(0) + '% the same';
+      const W = Math.min(Math.max(320, el.clientWidth), 820), lw = W < 560 ? 96 : 150;
+      const c = Math.floor((W - lw - 4) / n), H = lw + c * n + 4;
+      let svg = '<svg class="chart" width="' + (lw + c * n + 4) + '" height="' + H + '" role="img" aria-label="Grid of how alike the fund companies are">';
+      const short = (x) => W < 560 && x.length > 11 ? x.slice(0, 10) + '…' : x;
+      s.companies.forEach((name, i) => {
+        svg += '<rect x="' + (lw - 12) + '" y="' + (lw + i * c + c / 2 - 4) + '" width="8" height="8" rx="2" class="bkfill b-' + s.buckets[i] + '"/>';
+        svg += '<text class="tick" x="' + (lw - 16) + '" y="' + (lw + i * c + c / 2 + 4) + '" text-anchor="end">' + esc(short(name)) + '</text>';
+        svg += '<text class="tick" transform="translate(' + (lw + i * c + c / 2 + 4) + ',' + (lw - 8) + ') rotate(-60)">' + esc(short(name)) + '</text>';
+        s.overlap[i].forEach((v, j) => {
+          svg += '<rect class="sg-cell" data-i="' + i + '" data-j="' + j + '" x="' + (lw + j * c) + '" y="' + (lw + i * c) + '" width="' + (c - 2) + '" height="' + (c - 2) + '" rx="2" fill="' + (v == null ? '#fff' : seq(v / max * 0.999)) + '"' + (v == null ? ' stroke="var(--rule)"' : '') + '/>';
+        });
+      });
+      svg += '</svg>';
+      el.innerHTML = '<div class="chart-wrap" style="display:inline-block">' + svg + '</div>';
+      const cw = el.querySelector('.chart-wrap'), tip = tipBox(cw);
+      cw.querySelectorAll('.sg-cell').forEach((r) => {
+        const i = +r.dataset.i, j = +r.dataset.j, v = s.overlap[i][j];
+        if (v == null) return;
+        r.addEventListener('pointermove', (e) => tip.show(e, '<div class="tip-date">' + esc(s.companies[i]) + ' and ' + esc(s.companies[j]) + '</div><div><b>' + v.toFixed(0) + '%</b> of their money is in the same stocks</div>'));
+        r.addEventListener('pointerleave', () => tip.hide());
+      });
+    },
+    async network(box) {
+      const raw = await get('signals/network.json');
+      // Stocks with no strong link to any other are left out, so they don't float in the corners.
+      const linked = new Set(raw.edges.flatMap((e) => [e[0], e[1]]));
+      const net = {nodes: raw.nodes.filter((n) => linked.has(n.id)), edges: raw.edges};
+      const tcount = {}; net.nodes.forEach((n) => { tcount[n.theme] = (tcount[n.theme] || 0) + 1; });
+      const themes = Object.keys(tcount).filter((t) => tcount[t] >= 2).sort();
+      let pick = params().get('theme') || '';
+      box.innerHTML = '<p class="lede">The ' + net.nodes.length + ' stocks held by the most Scout, Picker and Hybrid companies. A line joins two stocks when mostly the same companies own both, ' +
+        'so stocks that travel together cluster together. Bigger dots are held by more companies. Pick a theme to light it up.</p>' +
+        '<div class="controls"><select id="th" aria-label="Theme"><option value="">Light up a theme</option>' + themes.map((t) => '<option>' + esc(t) + '</option>').join('') + '</select></div><div class="viz" id="nw"></div>';
+      const sel = box.querySelector('#th'); sel.value = pick;
+      const el = box.querySelector('#nw');
+      const W = Math.max(320, el.clientWidth), H = Math.round(Math.max(420, Math.min(720, W * 0.7)));
+      // Force layout (Fruchterman-Reingold): linked dots pull together, all dots push apart,
+      // and moves shrink step by step. Same start every time, so the picture is stable.
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const idx = Object.fromEntries(net.nodes.map((n, i) => [n.id, i]));
+      const P = net.nodes.map(() => ({x: W / 2 + (rnd() - 0.5) * W * 0.9, y: H / 2 + (rnd() - 0.5) * H * 0.9}));
+      const E = net.edges.filter((e) => e[0] in idx && e[1] in idx).map((e) => [idx[e[0]], idx[e[1]], e[2], e[3] || 0.6]);
+      const k = 0.55 * Math.sqrt((W * H) / net.nodes.length);
+      const ITER = 400;
+      for (let it = 0; it < ITER; it++) {
+        const temp = (W / 8) * (1 - it / ITER) + 0.5;
+        const D = P.map(() => ({x: 0, y: 0}));
+        for (let a = 0; a < P.length; a++) for (let b = a + 1; b < P.length; b++) {
+          const dx = P[a].x - P[b].x, dy = P[a].y - P[b].y, d = Math.sqrt(dx * dx + dy * dy) + 0.01, f = (k * k) / d / d;
+          D[a].x += dx * f; D[a].y += dy * f; D[b].x -= dx * f; D[b].y -= dy * f;
+        }
+        E.forEach(([a, b, , sc]) => {
+          const dx = P[a].x - P[b].x, dy = P[a].y - P[b].y, d = Math.sqrt(dx * dx + dy * dy) + 0.01, f = d / k * sc * 2.2;
+          D[a].x -= dx * f; D[a].y -= dy * f; D[b].x += dx * f; D[b].y += dy * f;
+        });
+        P.forEach((p, i) => {
+          D[i].x += (W / 2 - p.x) * 0.08; D[i].y += (H / 2 - p.y) * 0.11;
+          const l = Math.sqrt(D[i].x * D[i].x + D[i].y * D[i].y) + 0.01, m = Math.min(l, temp);
+          p.x = Math.max(14, Math.min(W - 14, p.x + D[i].x / l * m));
+          p.y = Math.max(14, Math.min(H - 14, p.y + D[i].y / l * m));
+        });
+      }
+      const maxLead = Math.max(...net.nodes.map((n) => n.lead));
+      const rad = (n) => 3 + 7 * Math.sqrt(n.lead / maxLead);
+      const labelled = new Set(net.nodes.slice().sort((a, b) => b.lead - a.lead).slice(0, W < 560 ? 12 : 30).map((n) => n.id));
+      const render = () => {
+        setParams({view: 'network', theme: pick});
+        const on = (n) => !pick || n.theme === pick;
+        let svg = '<svg class="chart" width="' + W + '" height="' + H + '" role="img" aria-label="Network of stocks held by the same companies">';
+        E.forEach(([a, b]) => {
+          const lit = pick && on(net.nodes[a]) && on(net.nodes[b]);
+          svg += '<line x1="' + P[a].x.toFixed(1) + '" y1="' + P[a].y.toFixed(1) + '" x2="' + P[b].x.toFixed(1) + '" y2="' + P[b].y.toFixed(1) + '" stroke="' + (lit ? '#84b9f3' : '#dfe3e8') + '" stroke-width="1"/>';
+        });
+        net.nodes.forEach((n, i) => {
+          const lit = on(n);
+          svg += '<circle class="nw-node" data-i="' + i + '" cx="' + P[i].x.toFixed(1) + '" cy="' + P[i].y.toFixed(1) + '" r="' + rad(n).toFixed(1) + '" fill="' + (pick ? (lit ? '#257de0' : '#cfd5dc') : '#5d6878') + '" stroke="#fff" stroke-width="2"/>';
+        });
+        const placed = [];
+        net.nodes.map((n, i) => i).sort((a, b) => net.nodes[b].lead - net.nodes[a].lead).forEach((i) => {
+          const n = net.nodes[i];
+          if (!((labelled.has(n.id) && !pick) || (pick && on(n)))) return;
+          const t = tk(n.ticker) || n.name.slice(0, 12), bx = P[i].x + rad(n) + 3, by = P[i].y - 6, bw = t.length * 6.6, bh = 12;
+          if (placed.some((q) => bx < q.x + q.w && bx + bw > q.x && by < q.y + q.h && by + bh > q.y) || bx + bw > W) return;
+          placed.push({x: bx, y: by, w: bw, h: bh});
+          svg += '<text class="nw-label" x="' + bx.toFixed(1) + '" y="' + (P[i].y + 4).toFixed(1) + '">' + esc(t) + '</text>';
+        });
+        svg += '</svg>';
+        el.innerHTML = '<div class="chart-wrap">' + svg + '</div>';
+        const cw = el.querySelector('.chart-wrap'), tip = tipBox(cw);
+        cw.querySelectorAll('.nw-node').forEach((c) => {
+          const n = net.nodes[+c.dataset.i];
+          const links = E.filter((e) => e[0] === +c.dataset.i || e[1] === +c.dataset.i).map((e) => net.nodes[e[0] === +c.dataset.i ? e[1] : e[0]]);
+          c.addEventListener('pointermove', (e) => tip.show(e, '<div class="tip-date">' + esc(tk(n.ticker)) + ' ' + esc(n.name) + '</div><div>' + esc(n.theme) + '</div><div>' +
+            plural(n.lead, 'Scout, Picker or Hybrid company', 'Scout, Picker or Hybrid companies') + '</div>' + (links.length ? '<div>Linked to ' + links.slice(0, 6).map((l) => esc(tk(l.ticker))).join(', ') + '</div>' : '')));
+          c.addEventListener('pointerleave', () => tip.hide());
+          c.addEventListener('click', () => { location.hash = stockHref(n.id); });
+        });
+      };
+      sel.onchange = () => { pick = sel.value; render(); };
+      render();
+    },
+  };
+
   /* ---------- How it works ---------- */
   async function about() {
     const summary = await get('summary.json');
@@ -939,7 +1284,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'overlap', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {overlap: 'overlap', changes: 'changes', signals: 'signals', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'overlap';
+    const nav = {overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'overlap';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -950,6 +1295,7 @@
       else if (name === 'about') await about();
       else if (name === 'compare') await compare();
       else if (name === 'signals') await signals();
+      else if (name === 'maps') await maps();
       else await overlap();
     } catch (e) {
       page('<h1>The data did not load</h1><p class="empty">' + esc(e.message) + '. Reload the page; if it keeps happening, the last daily run may still be saving.</p>');

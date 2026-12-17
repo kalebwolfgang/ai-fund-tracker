@@ -178,3 +178,15 @@ details > summary { cursor: pointer; font-weight: 600; font-size: 15px; padding:
 details[open] > summary { margin-bottom: 8px; }
 .facts .v.up { color: var(--in); }
 .facts .v.down { color: var(--out); }
+/* Maps page */
+.viz { margin: 4px 0 8px; }
+.viz .chart-wrap { overflow: hidden; }
+svg.chart .tm-theme { fill: var(--ink); font-size: 12px; font-weight: 600; font-family: inherit; }
+svg.chart .tm-label { font-size: 11px; font-weight: 600; font-family: inherit; pointer-events: none; }
+svg.chart .tm-cell, svg.chart .nw-node { cursor: pointer; }
+svg.chart .tm-cell:hover, svg.chart .hm-cell:hover, svg.chart .sg-cell:hover { stroke: var(--ink); stroke-width: 1.5; }
+svg.chart .nw-node:hover { stroke: var(--ink); }
+svg.chart .nw-label { fill: var(--ink); font-size: 11px; font-family: inherit; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+svg.chart .bkfill { fill: var(--c); }
+.scale-legend { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.scale-legend i { display: inline-block; width: 140px; height: 10px; border-radius: 3px; }
