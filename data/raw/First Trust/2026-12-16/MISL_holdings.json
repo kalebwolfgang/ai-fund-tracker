@@ -1,0 +1,416 @@
+{
+ "label": "12/16/2026",
+ "holdings": [
+  {
+   "Security Name": "RTX Corporation",
+   "Identifier": "RTX",
+   "CUSIP": "75513E101",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "198,526",
+   "Market Value": "$39,032,196.86",
+   "Weighting": "8.57%"
+  },
+  {
+   "Security Name": "GE Aerospace",
+   "Identifier": "GE",
+   "CUSIP": "369604301",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "119,789",
+   "Market Value": "$38,356,437.80",
+   "Weighting": "8.42%"
+  },
+  {
+   "Security Name": "Space Exploration Technologies Corp. (Class A)",
+   "Identifier": "SPCX",
+   "CUSIP": "84615Q103",
+   "Classification": "Diversified Telecommunication Services",
+   "Shares / Quantity": "227,085",
+   "Market Value": "$33,429,182.85",
+   "Weighting": "7.34%"
+  },
+  {
+   "Security Name": "Palantir Technologies Inc. (Class A)",
+   "Identifier": "PLTR",
+   "CUSIP": "69608A108",
+   "Classification": "Software",
+   "Shares / Quantity": "176,605",
+   "Market Value": "$32,311,650.80",
+   "Weighting": "7.09%"
+  },
+  {
+   "Security Name": "The Boeing Company",
+   "Identifier": "BA",
+   "CUSIP": "097023105",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "193,924",
+   "Market Value": "$29,189,440.48",
+   "Weighting": "6.41%"
+  },
+  {
+   "Security Name": "Lockheed Martin Corporation",
+   "Identifier": "LMT",
+   "CUSIP": "539830109",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "36,222",
+   "Market Value": "$20,947,182.60",
+   "Weighting": "4.60%"
+  },
+  {
+   "Security Name": "Northrop Grumman Corporation",
+   "Identifier": "NOC",
+   "CUSIP": "666807102",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "38,394",
+   "Market Value": "$20,900,157.84",
+   "Weighting": "4.59%"
+  },
+  {
+   "Security Name": "TransDigm Group Incorporated",
+   "Identifier": "TDG",
+   "CUSIP": "893641100",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "16,669",
+   "Market Value": "$20,603,384.07",
+   "Weighting": "4.52%"
+  },
+  {
+   "Security Name": "General Dynamics Corporation",
+   "Identifier": "GD",
+   "CUSIP": "369550108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "55,726",
+   "Market Value": "$20,004,519.48",
+   "Weighting": "4.39%"
+  },
+  {
+   "Security Name": "L3Harris Technologies, Inc.",
+   "Identifier": "LHX",
+   "CUSIP": "502431109",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "77,905",
+   "Market Value": "$19,976,400.10",
+   "Weighting": "4.39%"
+  },
+  {
+   "Security Name": "HEICO Corporation",
+   "Identifier": "HEI",
+   "CUSIP": "422806109",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "58,898",
+   "Market Value": "$19,822,121.90",
+   "Weighting": "4.35%"
+  },
+  {
+   "Security Name": "Honeywell Aerospace Inc.",
+   "Identifier": "HONA",
+   "CUSIP": "43849R105",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "116,873",
+   "Market Value": "$19,457,017.04",
+   "Weighting": "4.27%"
+  },
+  {
+   "Security Name": "Howmet Aerospace Inc.",
+   "Identifier": "HWM",
+   "CUSIP": "443201108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "81,943",
+   "Market Value": "$19,251,688.42",
+   "Weighting": "4.23%"
+  },
+  {
+   "Security Name": "Rocket Lab Corporation",
+   "Identifier": "RKLB",
+   "CUSIP": "773121108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "270,615",
+   "Market Value": "$14,556,380.85",
+   "Weighting": "3.20%"
+  },
+  {
+   "Security Name": "Woodward, Inc.",
+   "Identifier": "WWD",
+   "CUSIP": "980745103",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "29,354",
+   "Market Value": "$10,430,943.90",
+   "Weighting": "2.29%"
+  },
+  {
+   "Security Name": "FTAI Aviation Ltd.",
+   "Identifier": "FTAI",
+   "CUSIP": "G3730V105",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "51,068",
+   "Market Value": "$9,148,321.52",
+   "Weighting": "2.01%"
+  },
+  {
+   "Security Name": "Curtiss-Wright Corporation",
+   "Identifier": "CW",
+   "CUSIP": "231561101",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "18,366",
+   "Market Value": "$8,766,459.12",
+   "Weighting": "1.92%"
+  },
+  {
+   "Security Name": "Leidos Holdings, Inc.",
+   "Identifier": "LDOS",
+   "CUSIP": "525327102",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "62,403",
+   "Market Value": "$8,325,184.23",
+   "Weighting": "1.83%"
+  },
+  {
+   "Security Name": "CACI International Inc.",
+   "Identifier": "CACI",
+   "CUSIP": "127190304",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "10,982",
+   "Market Value": "$7,581,204.06",
+   "Weighting": "1.66%"
+  },
+  {
+   "Security Name": "Textron Inc.",
+   "Identifier": "TXT",
+   "CUSIP": "883203101",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "85,512",
+   "Market Value": "$6,540,812.88",
+   "Weighting": "1.44%"
+  },
+  {
+   "Security Name": "Huntington Ingalls Industries, Inc.",
+   "Identifier": "HII",
+   "CUSIP": "446413106",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "19,585",
+   "Market Value": "$5,740,559.35",
+   "Weighting": "1.26%"
+  },
+  {
+   "Security Name": "Moog Inc.",
+   "Identifier": "MOG/A",
+   "CUSIP": "615394202",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "15,778",
+   "Market Value": "$5,102,920.76",
+   "Weighting": "1.12%"
+  },
+  {
+   "Security Name": "Leonardo DRS, Inc.",
+   "Identifier": "DRS",
+   "CUSIP": "52661A108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "132,711",
+   "Market Value": "$4,761,670.68",
+   "Weighting": "1.05%"
+  },
+  {
+   "Security Name": "AST SpaceMobile, Inc.",
+   "Identifier": "ASTS",
+   "CUSIP": "00217D100",
+   "Classification": "Diversified Telecommunication Services",
+   "Shares / Quantity": "193,487",
+   "Market Value": "$4,454,070.74",
+   "Weighting": "0.98%"
+  },
+  {
+   "Security Name": "Loar Holdings Inc.",
+   "Identifier": "LOAR",
+   "CUSIP": "53947R105",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "46,578",
+   "Market Value": "$3,611,192.34",
+   "Weighting": "0.79%"
+  },
+  {
+   "Security Name": "AeroVironment, Inc.",
+   "Identifier": "AVAV",
+   "CUSIP": "008073108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "25,276",
+   "Market Value": "$3,120,574.96",
+   "Weighting": "0.68%"
+  },
+  {
+   "Security Name": "Science Applications International Corporation",
+   "Identifier": "SAIC",
+   "CUSIP": "808625107",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "20,838",
+   "Market Value": "$3,055,059.18",
+   "Weighting": "0.67%"
+  },
+  {
+   "Security Name": "Parsons Corporation",
+   "Identifier": "PSN",
+   "CUSIP": "70202L102",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "53,111",
+   "Market Value": "$3,008,207.04",
+   "Weighting": "0.66%"
+  },
+  {
+   "Security Name": "Kratos Defense & Security Solutions, Inc.",
+   "Identifier": "KTOS",
+   "CUSIP": "50077B207",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "93,344",
+   "Market Value": "$2,943,136.32",
+   "Weighting": "0.65%"
+  },
+  {
+   "Security Name": "Hexcel Corporation",
+   "Identifier": "HXL",
+   "CUSIP": "428291108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "37,604",
+   "Market Value": "$2,898,140.28",
+   "Weighting": "0.64%"
+  },
+  {
+   "Security Name": "Mercury Systems, Inc.",
+   "Identifier": "MRCY",
+   "CUSIP": "589378108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "30,260",
+   "Market Value": "$2,576,336.40",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "Karman Holdings Inc.",
+   "Identifier": "KRMN",
+   "CUSIP": "485924104",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "65,901",
+   "Market Value": "$2,261,063.31",
+   "Weighting": "0.50%"
+  },
+  {
+   "Security Name": "KBR, Inc.",
+   "Identifier": "KBR",
+   "CUSIP": "48242W106",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "62,674",
+   "Market Value": "$2,212,392.20",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "AAR CORP.",
+   "Identifier": "AIR",
+   "CUSIP": "000361105",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "19,991",
+   "Market Value": "$2,106,051.85",
+   "Weighting": "0.46%"
+  },
+  {
+   "Security Name": "Astronics Corporation",
+   "Identifier": "ATRO",
+   "CUSIP": "046433108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "21,370",
+   "Market Value": "$1,534,152.30",
+   "Weighting": "0.34%"
+  },
+  {
+   "Security Name": "Firefly Aerospace Inc.",
+   "Identifier": "FLY",
+   "CUSIP": "31816X106",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "83,227",
+   "Market Value": "$1,485,601.95",
+   "Weighting": "0.33%"
+  },
+  {
+   "Security Name": "Ducommun Incorporated",
+   "Identifier": "DCO",
+   "CUSIP": "264147109",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "7,507",
+   "Market Value": "$1,137,986.13",
+   "Weighting": "0.25%"
+  },
+  {
+   "Security Name": "AEVEX Corp. (Class A)",
+   "Identifier": "AVEX",
+   "CUSIP": "00835T107",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "63,035",
+   "Market Value": "$1,011,711.75",
+   "Weighting": "0.22%"
+  },
+  {
+   "Security Name": "Intuitive Machines, Inc. (Class A)",
+   "Identifier": "LUNR",
+   "CUSIP": "46125A100",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "113,824",
+   "Market Value": "$981,162.88",
+   "Weighting": "0.22%"
+  },
+  {
+   "Security Name": "Applied Aerospace & Defense, Inc.",
+   "Identifier": "AADX",
+   "CUSIP": "03815J107",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "85,638",
+   "Market Value": "$679,965.72",
+   "Weighting": "0.15%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "642,233",
+   "Market Value": "$642,233.40",
+   "Weighting": "0.14%"
+  },
+  {
+   "Security Name": "National Presto Industries, Inc.",
+   "Identifier": "NPK",
+   "CUSIP": "637215104",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "3,547",
+   "Market Value": "$537,335.03",
+   "Weighting": "0.12%"
+  },
+  {
+   "Security Name": "Voyager Technologies, Inc. (Class A)",
+   "Identifier": "VOYG",
+   "CUSIP": "92892B103",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "30,317",
+   "Market Value": "$559,651.82",
+   "Weighting": "0.12%"
+  },
+  {
+   "Security Name": "BlackSky Technology Inc. (Class A)",
+   "Identifier": "BKSY",
+   "CUSIP": "09263B207",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "20,316",
+   "Market Value": "$307,787.40",
+   "Weighting": "0.07%"
+  },
+  {
+   "Security Name": "York Space Systems Inc.",
+   "Identifier": "YSS",
+   "CUSIP": "987084100",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "68,173",
+   "Market Value": "$201,792.08",
+   "Weighting": "0.04%"
+  }
+ ],
+ "fund": {
+  "date": "12/16/2026",
+  "nav": 41.22,
+  "net_assets": 455435806.0,
+  "shares": 11050002.0
+ }
+}
