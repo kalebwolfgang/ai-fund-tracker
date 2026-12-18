@@ -3,11 +3,13 @@ name: Daily collect
 on:
   schedule:
     # GitHub uses UTC and does not adjust for daylight saving.
-    # 02:00 UTC = 9pm Eastern in winter (10pm in summer), Tuesday-Saturday UTC
-    # so it covers Monday-Friday evenings in New York.
-    - cron: "0 2 * * 2-6"
-    # 12:30 UTC = 7:30am Eastern in winter (8:30am in summer), Monday-Friday.
-    - cron: "30 12 * * 1-5"
+    # Every day, weekends included: some companies post Friday's holdings on
+    # Saturday, and each site only shows its latest day, so a skipped weekend
+    # could lose a day for good. A run that finds nothing new saves nothing.
+    # 02:00 UTC = 9pm Eastern in winter (10pm in summer).
+    - cron: "0 2 * * *"
+    # 12:30 UTC = 7:30am Eastern in winter (8:30am in summer).
+    - cron: "30 12 * * *"
   # The Chrome add-on's file (uploaded to data/inbox at 8am and 8pm) starts a full run
   # of every company right away. GitHub's own schedules above often start hours late;
   # the add-on runs on time, so between the two a late-posting fund is still caught.

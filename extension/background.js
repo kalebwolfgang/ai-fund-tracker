@@ -9,8 +9,8 @@
    GitHub Action that files it. If there is no key, or the upload fails, the
    file is saved to Downloads instead so nothing is lost.
 
-   When it runs: "Collect now", plus automatically on weekdays at 8am and
-   8pm while Chrome is running. A run that was missed (computer off or asleep)
+   When it runs: "Collect now", plus automatically every day (weekends too) at
+   8am and 8pm while Chrome is running. A run that was missed (computer off or asleep)
    happens the next time Chrome is running that day. The Windows task in
    routine/wake-task.xml wakes the computer for these runs and starts Chrome
    in the background if it isn't running.
@@ -25,7 +25,7 @@ const SITES = [
   {company: 'Neuberger Berman', url: 'https://www.nb.com/products/etfs/disrupters-etf'}
 ];
 const REPO = 'kalebwolfgang/ai-fund-tracker';
-const SLOTS = [8 * 60, 20 * 60];   // automatic runs: 8:00 and 20:00, local time, Monday to Friday
+const SLOTS = [8 * 60, 20 * 60];   // automatic runs: 8:00 and 20:00, local time, every day
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = () => new Date().toLocaleDateString('en-CA');
@@ -186,8 +186,6 @@ async function checkSchedule() {
   const {auto = true, lastSlots = {}} = await chrome.storage.local.get(['auto', 'lastSlots']);
   if (!auto) return;
   const now = new Date();
-  const day = now.getDay();
-  if (day === 0 || day === 6) return;   // weekdays only
   const minutes = now.getHours() * 60 + now.getMinutes();
   const due = SLOTS.filter((slot) => minutes >= slot && lastSlots[slot] !== today());
   if (!due.length || running) return;
