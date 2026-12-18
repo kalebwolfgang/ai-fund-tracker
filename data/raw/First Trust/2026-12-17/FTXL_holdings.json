@@ -1,0 +1,353 @@
+{
+ "label": "12/17/2026",
+ "holdings": [
+  {
+   "Security Name": "Broadcom Inc.",
+   "Identifier": "AVGO",
+   "CUSIP": "11135F101",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "236,079",
+   "Market Value": "$91,846,534.95",
+   "Weighting": "9.20%"
+  },
+  {
+   "Security Name": "QUALCOMM Incorporated",
+   "Identifier": "QCOM",
+   "CUSIP": "747525103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "512,849",
+   "Market Value": "$86,163,760.49",
+   "Weighting": "8.63%"
+  },
+  {
+   "Security Name": "Micron Technology, Inc.",
+   "Identifier": "MU",
+   "CUSIP": "595112103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "91,195",
+   "Market Value": "$78,410,372.95",
+   "Weighting": "7.85%"
+  },
+  {
+   "Security Name": "Intel Corporation",
+   "Identifier": "INTC",
+   "CUSIP": "458140100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "976,766",
+   "Market Value": "$57,228,719.94",
+   "Weighting": "5.73%"
+  },
+  {
+   "Security Name": "NVIDIA Corporation",
+   "Identifier": "NVDA",
+   "CUSIP": "67066G104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "396,006",
+   "Market Value": "$54,557,746.62",
+   "Weighting": "5.46%"
+  },
+  {
+   "Security Name": "NXP Semiconductors N.V.",
+   "Identifier": "NXPI",
+   "CUSIP": "N6596X109",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "194,599",
+   "Market Value": "$53,078,823.24",
+   "Weighting": "5.31%"
+  },
+  {
+   "Security Name": "Texas Instruments Incorporated",
+   "Identifier": "TXN",
+   "CUSIP": "882508104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "167,551",
+   "Market Value": "$48,737,234.88",
+   "Weighting": "4.88%"
+  },
+  {
+   "Security Name": "Advanced Micro Devices, Inc.",
+   "Identifier": "AMD",
+   "CUSIP": "007903107",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "92,869",
+   "Market Value": "$47,101,299.42",
+   "Weighting": "4.72%"
+  },
+  {
+   "Security Name": "Analog Devices, Inc.",
+   "Identifier": "ADI",
+   "CUSIP": "032654105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "120,715",
+   "Market Value": "$43,802,644.90",
+   "Weighting": "4.39%"
+  },
+  {
+   "Security Name": "ON Semiconductor Corporation",
+   "Identifier": "ON",
+   "CUSIP": "682189105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "590,026",
+   "Market Value": "$41,773,840.80",
+   "Weighting": "4.18%"
+  },
+  {
+   "Security Name": "KLA Corporation",
+   "Identifier": "KLAC",
+   "CUSIP": "482480100",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "249,158",
+   "Market Value": "$37,697,605.40",
+   "Weighting": "3.77%"
+  },
+  {
+   "Security Name": "Marvell Technology, Inc.",
+   "Identifier": "MRVL",
+   "CUSIP": "573874104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "206,536",
+   "Market Value": "$36,491,813.20",
+   "Weighting": "3.65%"
+  },
+  {
+   "Security Name": "Applied Materials, Inc.",
+   "Identifier": "AMAT",
+   "CUSIP": "038222105",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "95,368",
+   "Market Value": "$31,144,327.76",
+   "Weighting": "3.12%"
+  },
+  {
+   "Security Name": "Entegris, Inc.",
+   "Identifier": "ENTG",
+   "CUSIP": "29362U104",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "185,417",
+   "Market Value": "$29,937,428.82",
+   "Weighting": "3.00%"
+  },
+  {
+   "Security Name": "Microchip Technology Incorporated",
+   "Identifier": "MCHP",
+   "CUSIP": "595017104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "461,778",
+   "Market Value": "$29,369,080.80",
+   "Weighting": "2.94%"
+  },
+  {
+   "Security Name": "Lam Research Corporation",
+   "Identifier": "LRCX",
+   "CUSIP": "512807306",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "144,994",
+   "Market Value": "$28,948,052.10",
+   "Weighting": "2.90%"
+  },
+  {
+   "Security Name": "Amkor Technology, Inc.",
+   "Identifier": "AMKR",
+   "CUSIP": "031652100",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "861,037",
+   "Market Value": "$28,896,401.72",
+   "Weighting": "2.89%"
+  },
+  {
+   "Security Name": "Monolithic Power Systems, Inc.",
+   "Identifier": "MPWR",
+   "CUSIP": "609839105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "16,867",
+   "Market Value": "$25,974,673.99",
+   "Weighting": "2.60%"
+  },
+  {
+   "Security Name": "Teradyne, Inc.",
+   "Identifier": "TER",
+   "CUSIP": "880770102",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "100,725",
+   "Market Value": "$25,705,020.00",
+   "Weighting": "2.57%"
+  },
+  {
+   "Security Name": "Cirrus Logic, Inc.",
+   "Identifier": "CRUS",
+   "CUSIP": "172755100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "169,114",
+   "Market Value": "$18,678,641.30",
+   "Weighting": "1.87%"
+  },
+  {
+   "Security Name": "Rambus Inc.",
+   "Identifier": "RMBS",
+   "CUSIP": "750917106",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "115,377",
+   "Market Value": "$11,024,272.35",
+   "Weighting": "1.10%"
+  },
+  {
+   "Security Name": "Vishay Intertechnology, Inc.",
+   "Identifier": "VSH",
+   "CUSIP": "928298108",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "366,650",
+   "Market Value": "$9,697,892.50",
+   "Weighting": "0.97%"
+  },
+  {
+   "Security Name": "Lattice Semiconductor Corporation",
+   "Identifier": "LSCC",
+   "CUSIP": "518415104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "48,748",
+   "Market Value": "$8,840,937.28",
+   "Weighting": "0.89%"
+  },
+  {
+   "Security Name": "Diodes Incorporated",
+   "Identifier": "DIOD",
+   "CUSIP": "254543101",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "85,689",
+   "Market Value": "$7,414,669.17",
+   "Weighting": "0.74%"
+  },
+  {
+   "Security Name": "MACOM Technology Solutions Holdings, Inc.",
+   "Identifier": "MTSI",
+   "CUSIP": "55405Y100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "26,921",
+   "Market Value": "$7,298,283.10",
+   "Weighting": "0.73%"
+  },
+  {
+   "Security Name": "Onto Innovation Inc.",
+   "Identifier": "ONTO",
+   "CUSIP": "683344105",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "31,964",
+   "Market Value": "$6,209,326.64",
+   "Weighting": "0.62%"
+  },
+  {
+   "Security Name": "Coherent Corp.",
+   "Identifier": "COHR",
+   "CUSIP": "19247G107",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "20,239",
+   "Market Value": "$5,816,081.43",
+   "Weighting": "0.58%"
+  },
+  {
+   "Security Name": "Advanced Energy Industries, Inc.",
+   "Identifier": "AEIS",
+   "CUSIP": "007973100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "23,282",
+   "Market Value": "$5,414,461.92",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "Credo Technology Group Holding Ltd",
+   "Identifier": "CRDO",
+   "CUSIP": "G25457105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "49,054",
+   "Market Value": "$5,255,645.56",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "Semtech Corporation",
+   "Identifier": "SMTC",
+   "CUSIP": "816850101",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "42,287",
+   "Market Value": "$5,227,518.94",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "Astera Labs, Inc.",
+   "Identifier": "ALAB",
+   "CUSIP": "04626A103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "21,208",
+   "Market Value": "$5,043,474.48",
+   "Weighting": "0.51%"
+  },
+  {
+   "Security Name": "Avnet, Inc.",
+   "Identifier": "AVT",
+   "CUSIP": "053807103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "62,779",
+   "Market Value": "$4,930,034.87",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "FormFactor, Inc.",
+   "Identifier": "FORM",
+   "CUSIP": "346375108",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "55,885",
+   "Market Value": "$4,708,870.10",
+   "Weighting": "0.47%"
+  },
+  {
+   "Security Name": "Adeia Inc.",
+   "Identifier": "ADEA",
+   "CUSIP": "00676P107",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "222,845",
+   "Market Value": "$3,852,990.05",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "AXT, Inc.",
+   "Identifier": "AXTI",
+   "CUSIP": "00246W103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "92,763",
+   "Market Value": "$3,576,941.28",
+   "Weighting": "0.36%"
+  },
+  {
+   "Security Name": "Ultra Clean Holdings, Inc.",
+   "Identifier": "UCTT",
+   "CUSIP": "90385V107",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "82,891",
+   "Market Value": "$3,411,793.56",
+   "Weighting": "0.34%"
+  },
+  {
+   "Security Name": "ACM Research, Inc. (Class A)",
+   "Identifier": "ACMR",
+   "CUSIP": "00108J109",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "77,209",
+   "Market Value": "$3,195,680.51",
+   "Weighting": "0.32%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "2,215,979",
+   "Market Value": "$2,215,979.32",
+   "Weighting": "0.22%"
+  }
+ ],
+ "fund": {
+  "date": "12/17/2026",
+  "nav": 201.7,
+  "net_assets": 998421830.0,
+  "shares": 4950002.0
+ }
+}

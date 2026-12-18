@@ -1,0 +1,686 @@
+{
+ "label": "12/17/2026",
+ "holdings": [
+  {
+   "Security Name": "NVIDIA Corporation",
+   "Identifier": "NVDA",
+   "CUSIP": "67066G104",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "163,418",
+   "Market Value": "$22,514,097.86",
+   "Weighting": "6.60%"
+  },
+  {
+   "Security Name": "Amazon.com, Inc.",
+   "Identifier": "AMZN",
+   "CUSIP": "023135106",
+   "Classification": "Broadline Retail",
+   "Shares / Quantity": "84,763",
+   "Market Value": "$21,990,065.09",
+   "Weighting": "6.45%"
+  },
+  {
+   "Security Name": "Advanced Micro Devices, Inc.",
+   "Identifier": "AMD",
+   "CUSIP": "007903107",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "34,732",
+   "Market Value": "$17,615,375.76",
+   "Weighting": "5.17%"
+  },
+  {
+   "Security Name": "Broadcom Inc.",
+   "Identifier": "AVGO",
+   "CUSIP": "11135F101",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "37,054",
+   "Market Value": "$14,415,858.70",
+   "Weighting": "4.23%"
+  },
+  {
+   "Security Name": "Alphabet Inc. (Class A)",
+   "Identifier": "GOOGL",
+   "CUSIP": "02079K305",
+   "Classification": "Interactive Media & Services",
+   "Shares / Quantity": "51,153",
+   "Market Value": "$14,318,747.76",
+   "Weighting": "4.20%"
+  },
+  {
+   "Security Name": "Eli Lilly and Company",
+   "Identifier": "LLY",
+   "CUSIP": "532457108",
+   "Classification": "Pharmaceuticals",
+   "Shares / Quantity": "9,719",
+   "Market Value": "$12,877,675.00",
+   "Weighting": "3.78%"
+  },
+  {
+   "Security Name": "Micron Technology, Inc.",
+   "Identifier": "MU",
+   "CUSIP": "595112103",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "13,280",
+   "Market Value": "$11,418,276.80",
+   "Weighting": "3.35%"
+  },
+  {
+   "Security Name": "Arista Networks, Inc.",
+   "Identifier": "ANET",
+   "CUSIP": "040413205",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "45,828",
+   "Market Value": "$10,067,036.76",
+   "Weighting": "2.95%"
+  },
+  {
+   "Security Name": "Microsoft Corporation",
+   "Identifier": "MSFT",
+   "CUSIP": "594918104",
+   "Classification": "Software",
+   "Shares / Quantity": "20,342",
+   "Market Value": "$8,934,206.40",
+   "Weighting": "2.62%"
+  },
+  {
+   "Security Name": "Shopify Inc. (Class A)",
+   "Identifier": "SHOP",
+   "CUSIP": "82509L107",
+   "Classification": "IT Services",
+   "Shares / Quantity": "52,389",
+   "Market Value": "$8,729,579.07",
+   "Weighting": "2.56%"
+  },
+  {
+   "Security Name": "Marvell Technology, Inc.",
+   "Identifier": "MRVL",
+   "CUSIP": "573874104",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "47,532",
+   "Market Value": "$8,398,191.48",
+   "Weighting": "2.46%"
+  },
+  {
+   "Security Name": "Palantir Technologies Inc. (Class A)",
+   "Identifier": "PLTR",
+   "CUSIP": "69608A108",
+   "Classification": "Software",
+   "Shares / Quantity": "40,860",
+   "Market Value": "$7,959,528.00",
+   "Weighting": "2.33%"
+  },
+  {
+   "Security Name": "Space Exploration Technologies Corp. (Class A)",
+   "Identifier": "SPCX",
+   "CUSIP": "84615Q103",
+   "Classification": "Diversified Telecommunication Services",
+   "Shares / Quantity": "51,076",
+   "Market Value": "$7,784,493.16",
+   "Weighting": "2.28%"
+  },
+  {
+   "Security Name": "Tesla, Inc.",
+   "Identifier": "TSLA",
+   "CUSIP": "88160R101",
+   "Classification": "Automobiles",
+   "Shares / Quantity": "18,597",
+   "Market Value": "$6,993,029.91",
+   "Weighting": "2.05%"
+  },
+  {
+   "Security Name": "Siemens Energy AG",
+   "Identifier": "ENR.GR",
+   "CUSIP": "D6T47E106",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "43,924",
+   "Market Value": "$6,175,872.11",
+   "Weighting": "1.81%"
+  },
+  {
+   "Security Name": "Schneider Electric SE",
+   "Identifier": "SU.FP",
+   "CUSIP": "F86921107",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "24,516",
+   "Market Value": "$6,026,724.44",
+   "Weighting": "1.77%"
+  },
+  {
+   "Security Name": "Eaton Corporation Plc",
+   "Identifier": "ETN",
+   "CUSIP": "G29183103",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "18,066",
+   "Market Value": "$5,992,130.88",
+   "Weighting": "1.76%"
+  },
+  {
+   "Security Name": "Rubrik, Inc. (Class A)",
+   "Identifier": "RBRK",
+   "CUSIP": "781154109",
+   "Classification": "Software",
+   "Shares / Quantity": "44,985",
+   "Market Value": "$5,383,804.80",
+   "Weighting": "1.58%"
+  },
+  {
+   "Security Name": "Neurocrine Biosciences, Inc.",
+   "Identifier": "NBIX",
+   "CUSIP": "64125C109",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "30,545",
+   "Market Value": "$4,948,290.00",
+   "Weighting": "1.45%"
+  },
+  {
+   "Security Name": "Palo Alto Networks, Inc.",
+   "Identifier": "PANW",
+   "CUSIP": "697435105",
+   "Classification": "Software",
+   "Shares / Quantity": "10,182",
+   "Market Value": "$4,744,710.18",
+   "Weighting": "1.39%"
+  },
+  {
+   "Security Name": "Meta Platforms, Inc. (Class A)",
+   "Identifier": "META",
+   "CUSIP": "30303M102",
+   "Classification": "Interactive Media & Services",
+   "Shares / Quantity": "6,222",
+   "Market Value": "$4,379,043.60",
+   "Weighting": "1.28%"
+  },
+  {
+   "Security Name": "BridgeBio Pharma, Inc.",
+   "Identifier": "BBIO",
+   "CUSIP": "10806X102",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "46,201",
+   "Market Value": "$4,255,574.11",
+   "Weighting": "1.25%"
+  },
+  {
+   "Security Name": "GE Vernova Inc.",
+   "Identifier": "GEV",
+   "CUSIP": "36828A101",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "5,108",
+   "Market Value": "$4,112,961.60",
+   "Weighting": "1.21%"
+  },
+  {
+   "Security Name": "Mirum Pharmaceuticals, Inc.",
+   "Identifier": "MIRM",
+   "CUSIP": "604749101",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "36,448",
+   "Market Value": "$4,040,260.80",
+   "Weighting": "1.18%"
+  },
+  {
+   "Security Name": "Ascendis Pharma A/S",
+   "Identifier": "ASND",
+   "CUSIP": "K08588103",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "14,594",
+   "Market Value": "$3,921,699.68",
+   "Weighting": "1.15%"
+  },
+  {
+   "Security Name": "argenx SE",
+   "Identifier": "ARGX.BB",
+   "CUSIP": "N0610Q109",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "3,394",
+   "Market Value": "$3,878,569.89",
+   "Weighting": "1.14%"
+  },
+  {
+   "Security Name": "Solaris Energy Infrastructure, Inc. (Class A)",
+   "Identifier": "SEI",
+   "CUSIP": "83418M103",
+   "Classification": "Energy Equipment & Services",
+   "Shares / Quantity": "51,073",
+   "Market Value": "$3,506,672.18",
+   "Weighting": "1.03%"
+  },
+  {
+   "Security Name": "Xometry, Inc. (Class A)",
+   "Identifier": "XMTR",
+   "CUSIP": "98423F109",
+   "Classification": "Trading Companies & Distributors",
+   "Shares / Quantity": "28,604",
+   "Market Value": "$3,322,926.68",
+   "Weighting": "0.97%"
+  },
+  {
+   "Security Name": "Toast, Inc. (Class A)",
+   "Identifier": "TOST",
+   "CUSIP": "888787108",
+   "Classification": "Financial Services",
+   "Shares / Quantity": "101,712",
+   "Market Value": "$3,286,314.72",
+   "Weighting": "0.96%"
+  },
+  {
+   "Security Name": "Dell Technologies Inc. (Class C)",
+   "Identifier": "DELL",
+   "CUSIP": "24703L202",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "9,254",
+   "Market Value": "$3,236,679.04",
+   "Weighting": "0.95%"
+  },
+  {
+   "Security Name": "Alkermes Plc",
+   "Identifier": "ALKS",
+   "CUSIP": "G01767105",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "46,495",
+   "Market Value": "$3,208,619.95",
+   "Weighting": "0.94%"
+  },
+  {
+   "Security Name": "Viridian Therapeutics, Inc.",
+   "Identifier": "VRDN",
+   "CUSIP": "92790C104",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "79,107",
+   "Market Value": "$3,211,744.20",
+   "Weighting": "0.94%"
+  },
+  {
+   "Security Name": "Figure Technology Solutions, Inc. (Class A)",
+   "Identifier": "FIGR",
+   "CUSIP": "349381103",
+   "Classification": "Consumer Finance",
+   "Shares / Quantity": "117,863",
+   "Market Value": "$3,158,728.40",
+   "Weighting": "0.93%"
+  },
+  {
+   "Security Name": "Madrigal Pharmaceuticals, Inc.",
+   "Identifier": "MDGL",
+   "CUSIP": "558868105",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "6,788",
+   "Market Value": "$3,155,605.44",
+   "Weighting": "0.93%"
+  },
+  {
+   "Security Name": "Modexus Solutions Inc.",
+   "Identifier": "MOD",
+   "CUSIP": "607828100",
+   "Classification": "Building Products",
+   "Shares / Quantity": "11,967",
+   "Market Value": "$3,030,164.07",
+   "Weighting": "0.89%"
+  },
+  {
+   "Security Name": "Zscaler, Inc.",
+   "Identifier": "ZS",
+   "CUSIP": "98980G102",
+   "Classification": "Software",
+   "Shares / Quantity": "11,292",
+   "Market Value": "$3,036,531.72",
+   "Weighting": "0.89%"
+  },
+  {
+   "Security Name": "Adyen NV",
+   "Identifier": "ADYEN.NA",
+   "CUSIP": "N3501V104",
+   "Classification": "Financial Services",
+   "Shares / Quantity": "3,406",
+   "Market Value": "$2,947,903.64",
+   "Weighting": "0.86%"
+  },
+  {
+   "Security Name": "Spotify Technology S.A.",
+   "Identifier": "SPOT",
+   "CUSIP": "L8681T102",
+   "Classification": "Entertainment",
+   "Shares / Quantity": "4,965",
+   "Market Value": "$2,890,374.75",
+   "Weighting": "0.85%"
+  },
+  {
+   "Security Name": "Everpure, Inc. (Class A)",
+   "Identifier": "P",
+   "CUSIP": "74624M102",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "22,605",
+   "Market Value": "$2,871,287.10",
+   "Weighting": "0.84%"
+  },
+  {
+   "Security Name": "ASML Holding N.V.",
+   "Identifier": "ASML.NA",
+   "CUSIP": "N07059202",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "2,044",
+   "Market Value": "$2,832,490.03",
+   "Weighting": "0.83%"
+  },
+  {
+   "Security Name": "ServiceNow, Inc.",
+   "Identifier": "NOW",
+   "CUSIP": "81762P102",
+   "Classification": "Software",
+   "Shares / Quantity": "34,030",
+   "Market Value": "$2,693,134.20",
+   "Weighting": "0.79%"
+  },
+  {
+   "Security Name": "Cloudflare, Inc. (Class A)",
+   "Identifier": "NET",
+   "CUSIP": "18915M107",
+   "Classification": "IT Services",
+   "Shares / Quantity": "7,272",
+   "Market Value": "$2,661,915.60",
+   "Weighting": "0.78%"
+  },
+  {
+   "Security Name": "Zebra Technologies Corporation",
+   "Identifier": "ZBRA",
+   "CUSIP": "989207105",
+   "Classification": "Electronic Equipment, Instruments & Components",
+   "Shares / Quantity": "7,932",
+   "Market Value": "$2,563,463.76",
+   "Weighting": "0.75%"
+  },
+  {
+   "Security Name": "Kymera Therapeutics, Inc.",
+   "Identifier": "KYMR",
+   "CUSIP": "501575104",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "15,796",
+   "Market Value": "$2,511,564.00",
+   "Weighting": "0.74%"
+  },
+  {
+   "Security Name": "Block, Inc. (Class A)",
+   "Identifier": "XYZ",
+   "CUSIP": "852234103",
+   "Classification": "Financial Services",
+   "Shares / Quantity": "33,610",
+   "Market Value": "$2,471,679.40",
+   "Weighting": "0.72%"
+  },
+  {
+   "Security Name": "Rambus Inc.",
+   "Identifier": "RMBS",
+   "CUSIP": "750917106",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "25,536",
+   "Market Value": "$2,439,964.80",
+   "Weighting": "0.72%"
+  },
+  {
+   "Security Name": "Robinhood Markets, Inc. (Class A)",
+   "Identifier": "HOOD",
+   "CUSIP": "770700102",
+   "Classification": "Capital Markets",
+   "Shares / Quantity": "33,897",
+   "Market Value": "$2,455,159.71",
+   "Weighting": "0.72%"
+  },
+  {
+   "Security Name": "Halozyme Therapeutics, Inc.",
+   "Identifier": "HALO",
+   "CUSIP": "40637H109",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "23,612",
+   "Market Value": "$2,407,479.52",
+   "Weighting": "0.71%"
+  },
+  {
+   "Security Name": "CrowdStrike Holdings, Inc. (Class A)",
+   "Identifier": "CRWD",
+   "CUSIP": "22788C105",
+   "Classification": "Software",
+   "Shares / Quantity": "9,719",
+   "Market Value": "$2,343,250.90",
+   "Weighting": "0.69%"
+  },
+  {
+   "Security Name": "Airbnb, Inc. (Class A)",
+   "Identifier": "ABNB",
+   "CUSIP": "009066101",
+   "Classification": "Hotels, Restaurants & Leisure",
+   "Shares / Quantity": "12,461",
+   "Market Value": "$2,273,509.45",
+   "Weighting": "0.67%"
+  },
+  {
+   "Security Name": "BWX Technologies, Inc.",
+   "Identifier": "BWXT",
+   "CUSIP": "05605H100",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "16,344",
+   "Market Value": "$2,175,222.96",
+   "Weighting": "0.64%"
+  },
+  {
+   "Security Name": "AeroVironment, Inc.",
+   "Identifier": "AVAV",
+   "CUSIP": "008073108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "16,104",
+   "Market Value": "$2,156,647.68",
+   "Weighting": "0.63%"
+  },
+  {
+   "Security Name": "HP Inc.",
+   "Identifier": "HPQ",
+   "CUSIP": "40434L105",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "72,938",
+   "Market Value": "$2,113,743.24",
+   "Weighting": "0.62%"
+  },
+  {
+   "Security Name": "NextEra Energy, Inc.",
+   "Identifier": "NEE",
+   "CUSIP": "65339F101",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "25,536",
+   "Market Value": "$2,076,842.88",
+   "Weighting": "0.61%"
+  },
+  {
+   "Security Name": "Constellation Energy Corporation",
+   "Identifier": "CEG",
+   "CUSIP": "21037T109",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "7,280",
+   "Market Value": "$1,951,258.40",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "Semtech Corporation",
+   "Identifier": "SMTC",
+   "CUSIP": "816850101",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "15,832",
+   "Market Value": "$1,957,151.84",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "Quantinuum Inc. (Class A)",
+   "Identifier": "QNT",
+   "CUSIP": "74768A104",
+   "Classification": "IT Services",
+   "Shares / Quantity": "32,731",
+   "Market Value": "$1,906,253.44",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Synopsys, Inc.",
+   "Identifier": "SNPS",
+   "CUSIP": "871607107",
+   "Classification": "Software",
+   "Shares / Quantity": "3,954",
+   "Market Value": "$1,875,461.28",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "MongoDB, Inc.",
+   "Identifier": "MDB",
+   "CUSIP": "60937P106",
+   "Classification": "IT Services",
+   "Shares / Quantity": "6,645",
+   "Market Value": "$1,792,555.20",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "Leonardo DRS, Inc.",
+   "Identifier": "DRS",
+   "CUSIP": "52661A108",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "47,865",
+   "Market Value": "$1,760,953.35",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "Forgent Power Solutions, Inc. (Class A)",
+   "Identifier": "FPS",
+   "CUSIP": "34631F102",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "73,471",
+   "Market Value": "$1,734,650.31",
+   "Weighting": "0.51%"
+  },
+  {
+   "Security Name": "IDEAYA Biosciences, Inc.",
+   "Identifier": "IDYA",
+   "CUSIP": "45166A102",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "56,734",
+   "Market Value": "$1,576,070.52",
+   "Weighting": "0.46%"
+  },
+  {
+   "Security Name": "Vertiv Holdings Co (Class A)",
+   "Identifier": "VRT",
+   "CUSIP": "92537N108",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "8,240",
+   "Market Value": "$1,568,319.20",
+   "Weighting": "0.46%"
+  },
+  {
+   "Security Name": "Ouster, Inc.",
+   "Identifier": "OUST",
+   "CUSIP": "68989M202",
+   "Classification": "Electronic Equipment, Instruments & Components",
+   "Shares / Quantity": "53,135",
+   "Market Value": "$1,540,915.00",
+   "Weighting": "0.45%"
+  },
+  {
+   "Security Name": "Cellebrite DI Ltd.",
+   "Identifier": "CLBT",
+   "CUSIP": "M2197Q107",
+   "Classification": "Software",
+   "Shares / Quantity": "133,020",
+   "Market Value": "$1,505,786.40",
+   "Weighting": "0.44%"
+  },
+  {
+   "Security Name": "Reddit, Inc. (Class A)",
+   "Identifier": "RDDT",
+   "CUSIP": "75734B100",
+   "Classification": "Interactive Media & Services",
+   "Shares / Quantity": "14,830",
+   "Market Value": "$1,490,859.90",
+   "Weighting": "0.44%"
+  },
+  {
+   "Security Name": "Vistra Corp.",
+   "Identifier": "VST",
+   "CUSIP": "92840M102",
+   "Classification": "Independent Power and Renewable Electricity Producers",
+   "Shares / Quantity": "10,954",
+   "Market Value": "$1,484,267.00",
+   "Weighting": "0.44%"
+  },
+  {
+   "Security Name": "Carpenter Technology Corporation",
+   "Identifier": "CRS",
+   "CUSIP": "144285103",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "4,337",
+   "Market Value": "$1,386,972.60",
+   "Weighting": "0.41%"
+  },
+  {
+   "Security Name": "IonQ, Inc.",
+   "Identifier": "IONQ",
+   "CUSIP": "46222L108",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "40,860",
+   "Market Value": "$1,350,423.00",
+   "Weighting": "0.40%"
+  },
+  {
+   "Security Name": "Intel Corporation",
+   "Identifier": "INTC",
+   "CUSIP": "458140100",
+   "Classification": "Semiconductors & Semiconductor Equipment",
+   "Shares / Quantity": "22,605",
+   "Market Value": "$1,324,426.95",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "Rheinmetall AG",
+   "Identifier": "RHM.GY",
+   "CUSIP": "D65111102",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "1,569",
+   "Market Value": "$1,331,670.23",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "MDA Space Ltd.",
+   "Identifier": "MDA.CT",
+   "CUSIP": "55293N109",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "42,632",
+   "Market Value": "$1,304,985.96",
+   "Weighting": "0.38%"
+  },
+  {
+   "Security Name": "Nurix Therapeutics, Inc.",
+   "Identifier": "NRIX",
+   "CUSIP": "67080M103",
+   "Classification": "Biotechnology",
+   "Shares / Quantity": "70,820",
+   "Market Value": "$1,150,825.00",
+   "Weighting": "0.34%"
+  },
+  {
+   "Security Name": "Karman Holdings Inc.",
+   "Identifier": "KRMN",
+   "CUSIP": "485924104",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "28,822",
+   "Market Value": "$1,033,845.14",
+   "Weighting": "0.30%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "1,028,226",
+   "Market Value": "$1,028,225.90",
+   "Weighting": "0.30%"
+  }
+ ],
+ "fund": {
+  "date": "12/17/2026",
+  "nav": 35.88,
+  "net_assets": 339066393.0,
+  "shares": 9450002.0
+ }
+}

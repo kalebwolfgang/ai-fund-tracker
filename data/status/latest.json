@@ -1,58 +1,258 @@
 {
-  "run": "2026-12-18 13:04 UTC",
+  "run": "2026-12-18 14:57 UTC",
   "companies": {
+    "roundhill": {
+      "ok": true,
+      "source": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12172026.csv",
+      "funds": {
+        "CCML": "already had 15 lines for 2026-12-17 (label 12/18/2026) {'stock': 5, 'swap': 6, 'bond': 1, 'money_market': 1, 'cash': 2}",
+        "CHAT": "already had 43 lines for 2026-12-17 (label 12/18/2026) {'stock': 37, 'cash': 5, 'money_market': 1}",
+        "DRAM": "already had 27 lines for 2026-12-17 (label 12/18/2026) {'stock': 11, 'swap': 5, 'bond': 6, 'cash': 4, 'money_market': 1}",
+        "HUMN": "already had 42 lines for 2026-12-17 (label 12/18/2026) {'stock': 35, 'bond': 1, 'swap': 1, 'cash': 4, 'money_market': 1}",
+        "LYTE": "already had 21 lines for 2026-12-17 (label 12/18/2026) {'swap': 8, 'stock': 8, 'bond': 1, 'cash': 3, 'money_market': 1}",
+        "MARS": "already had 29 lines for 2026-12-17 (label 12/18/2026) {'stock': 27, 'money_market': 1, 'cash': 1}",
+        "NCLD": "already had 23 lines for 2026-12-17 (label 12/18/2026) {'swap': 4, 'bond': 1, 'stock': 16, 'money_market': 1, 'cash': 1}",
+        "QC": "already had 18 lines for 2026-12-17 (label 12/18/2026) {'swap': 3, 'bond': 1, 'stock': 12, 'money_market': 1, 'cash': 1}"
+      },
+      "stats_rows_added": 0
+    },
+    "kraneshares": {
+      "ok": true,
+      "source": "https://kraneshares.com/csv/MM_DD_YYYY_{ticker}_holdings.csv",
+      "funds": {
+        "AGIX": "already had 74 lines for 2026-12-17 {'stock': 68, 'cash': 6}; shares out 9,700,002 as of 2026-12-16",
+        "KOID": "already had 59 lines for 2026-12-17 {'stock': 50, 'cash': 9}; shares out 9,525,002 as of 2026-12-16",
+        "LUMA": "already had 30 lines for 2026-12-17 {'stock': 27, 'cash': 3}; shares out 550,002 as of 2026-12-16",
+        "KSTR": "already had 93 lines for 2026-12-17 {'stock': 91, 'cash': 2}; shares out 14,050,000 as of 2026-12-16",
+        "KWEB": "already had 44 lines for 2026-12-17 {'stock': 43, 'cash': 1}; shares out 197,650,000 as of 2026-12-16",
+        "KTEC": "already had 51 lines for 2026-12-17 {'stock': 49, 'cash': 2}; shares out 4,250,002 as of 2026-12-16",
+        "KARS": "already had 86 lines for 2026-12-17 {'stock': 79, 'cash': 7}; shares out 2,450,002 as of 2026-12-16",
+        "KAIT": "already had 54 lines for 2026-12-17 {'stock': 50, 'cash': 4}; shares out 300,002 as of 2026-12-16",
+        "TORK": "already had 21 lines for 2026-12-17 {'stock': 19, 'cash': 2}; shares out 50,002 as of 2026-12-16",
+        "KEMQ": "already had 65 lines for 2026-12-17 {'stock': 53, 'cash': 12}; shares out 850,002 as of 2026-12-16"
+      },
+      "stats_rows_added": 0
+    },
+    "amplify": {
+      "ok": true,
+      "source": "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv",
+      "funds": {
+        "AHBM": "already had 22 lines for 2026-12-17 (label 12/18/2026) {'stock': 9, 'swap': 10, 'money_market': 1, 'cash': 2}",
+        "AIEQ": "already had 164 lines for 2026-12-17 (label 12/18/2026) {'stock': 162, 'money_market': 1, 'cash': 1}",
+        "AIVC": "already had 50 lines for 2026-12-17 (label 12/18/2026) {'stock': 45, 'money_market': 1, 'cash': 4}",
+        "CPU": "already had 23 lines for 2026-12-17 (label 12/18/2026) {'swap': 11, 'stock': 10, 'money_market': 1, 'cash': 1}",
+        "HACK": "already had 25 lines for 2026-12-17 (label 12/18/2026) {'stock': 23, 'money_market': 1, 'cash': 1}",
+        "ITEQ": "already had 61 lines for 2026-12-17 (label 12/18/2026) {'money_market': 1, 'stock': 59, 'cash': 1}",
+        "ROBX": "already had 26 lines for 2026-12-17 (label 12/18/2026) {'stock': 10, 'swap': 14, 'money_market': 1, 'cash': 1}",
+        "XQBT": "already had 20 lines for 2026-12-17 (label 12/18/2026) {'stock': 10, 'swap': 8, 'money_market': 1, 'cash': 1}",
+        "XWNG": "already had 24 lines for 2026-12-17 (label 12/18/2026) {'stock': 10, 'swap': 12, 'money_market': 1, 'cash': 1}"
+      },
+      "stats_rows_added": 0
+    },
+    "alger": {
+      "ok": true,
+      "source": "https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_{fund name}.csv",
+      "funds": {
+        "ALAI": "already had 74 lines for 2026-12-17 {'cash': 1, 'stock': 73}; shares out 13,900,000 as of 2026-12-17",
+        "CNEQ": "already had 36 lines for 2026-12-17 {'cash': 1, 'stock': 35}; shares out 29,887,500 as of 2026-12-17",
+        "ATFV": "already had 39 lines for 2026-12-17 {'cash': 2, 'stock': 37}; shares out 5,900,000 as of 2026-12-17",
+        "FRTY": "already had 42 lines for 2026-12-17 {'cash': 2, 'stock': 40}; shares out 5,825,000 as of 2026-12-17",
+        "INVN": "already had 52 lines for 2026-12-17 {'cash': 2, 'stock': 50}; shares out 400,000 as of 2026-12-17"
+      },
+      "stats_rows_added": 0
+    },
+    "franklin": {
+      "ok": true,
+      "source": "https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings",
+      "funds": {
+        "IQM": "already had 71 lines for 2026-12-17 {'stock': 68, 'money_market': 1, 'other': 1, 'cash': 1}; shares out 750,000 as of 12/17/2026",
+        "HELX": "already had 70 lines for 2026-12-17 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/17/2026",
+        "XDAT": "already had 49 lines for 2026-12-17 {'stock': 47, 'cash': 1, 'money_market': 1}; shares out 150,000 as of 12/17/2026",
+        "FFOG": "already had 42 lines for 2026-12-17 {'stock': 40, 'cash': 2}; shares out 8,598,775 as of 12/17/2026"
+      },
+      "stats_rows_added": 0
+    },
+    "janus": {
+      "ok": true,
+      "source": "https://www.janushenderson.com/en-us/investor/product/{slug}/full-holdings/",
+      "funds": {
+        "JHAI": "saved 48 lines for 2026-12-17 {'stock': 47, 'cash': 1}; shares out about 900,000 (+/- 180) as of 12/17/2026",
+        "JXX": "saved 25 lines for 2026-12-17 {'stock': 24, 'cash': 1}; shares out about 749,909 (+/- 190) as of 12/17/2026"
+      },
+      "stats_rows_added": 0
+    },
+    "tcw": {
+      "ok": true,
+      "source": "https://www.tcw.com/data/portfolio/holdings/{TICKER}_hold.csv",
+      "funds": {
+        "AIFD": "saved 36 lines for 2026-12-17 (label 2026-12-18) {'stock': 33, 'cash': 3}; shares out 2539741",
+        "PWRD": "saved 26 lines for 2026-12-17 (label 2026-12-18) {'stock': 24, 'cash': 2}; shares out 13940000",
+        "SUPP": "saved 26 lines for 2026-12-17 (label 2026-12-18) {'stock': 24, 'cash': 2}; shares out 150000"
+      },
+      "stats_rows_added": 3
+    },
+    "troweprice": {
+      "ok": true,
+      "source": "https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/{page}.html",
+      "funds": {
+        "TTEQ": "saved 84 lines for 2026-12-17 (label 2026-12-18) {'stock': 77, 'cash': 5, 'other': 2}; shares out 14,200,000 as of 2026-12-17",
+        "TNXT": "saved 265 lines for 2026-12-17 (label 2026-12-18) {'cash': 10, 'other': 9, 'stock': 246}; shares out 700,000 as of 2026-12-17",
+        "TDNA": "saved 82 lines for 2026-12-17 (label 2026-12-18) {'stock': 81, 'cash': 1}; shares out 525,000 as of 2026-12-17",
+        "TMSL": "saved 279 lines for 2026-12-17 (label 2026-12-18) {'cash': 3, 'stock': 276}; shares out 84,450,000 as of 2026-12-17"
+      },
+      "stats_rows_added": 4
+    },
+    "baron": {
+      "ok": true,
+      "source": "https://www.baroncapitalgroup.com/product-detail/{slug}",
+      "funds": {
+        "BCTK": "saved 38 lines for 2026-12-17 {'stock': 36, 'cash': 2}, weights 100.01%; estimated shares out 8,913,713 (total $245,929,329 / NAV 27.59)",
+        "RONB": "saved 24 lines for 2026-12-17 {'stock': 22, 'cash': 2}, weights 100.02%; estimated shares out 14,253,048 (total $366,588,403 / NAV 25.72)"
+      },
+      "stats_rows_added": 2
+    },
+    "goldman": {
+      "ok": true,
+      "source": "https://am.gs.com/services/funds",
+      "funds": {
+        "GTOP": "saved 37 lines for 2026-12-17 (label 2026-12-17) {'stock': 36, 'cash': 1}, weights 100.02%; estimated shares out 14,591,298 +/- 1,900 as of 2026-12-17",
+        "GTEK": "saved 64 lines for 2026-12-17 (label 2026-12-17) {'stock': 58, 'cash': 6}, weights 100.00%; estimated shares out 4,350,349 +/- 600 as of 2026-12-17",
+        "GSGO": "saved 54 lines for 2026-12-17 (label 2026-12-17) {'stock': 53, 'cash': 1}, weights 100.04%; estimated shares out 4,254,851 +/- 700 as of 2026-12-17",
+        "LOUP": "already had 32 lines for 2026-12-17 (label 2026-12-18) {'stock': 30, 'money_market': 1, 'cash': 1}, weights 99.91%; shares out 2,350,001 as of 2026-12-17",
+        "GDOC": "saved 46 lines for 2026-12-17 (label 2026-12-17) {'stock': 41, 'cash': 5}, weights 100.00%; estimated shares out 499,870 +/- 200 as of 2026-12-17"
+      },
+      "stats_rows_added": 4
+    },
+    "jpmorgan": {
+      "ok": true,
+      "source": "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip={cusip}&country=us&role=adv&language=en",
+      "funds": {
+        "JTEK": "already had 71 lines for 2026-12-17 {'stock': 69, 'money_market': 1, 'cash': 1}, weights 100.05%; shares out 46,300,000 as of 2026-12-17",
+        "JGRO": "already had 136 lines for 2026-12-17 {'stock': 134, 'money_market': 1, 'cash': 1}, weights 99.98%; shares out 107,900,000 as of 2026-12-17",
+        "JDOC": "already had 60 lines for 2026-12-17 {'stock': 53, 'cash': 6, 'money_market': 1}, weights 99.96%; shares out 150,000 as of 2026-12-17",
+        "JCHI": "already had 59 lines for 2026-12-17 {'stock': 55, 'money_market': 1, 'cash': 3}, weights 99.78%; shares out 300,000 as of 2026-12-17"
+      },
+      "stats_rows_added": 0
+    },
+    "matthews": {
+      "ok": true,
+      "source": "https://www.matthewsasia.com/funds/etfs/{slug}/",
+      "funds": {
+        "MINV": "already had 41 lines for 2026-12-17 (label 12/18/2026) {'stock': 37, 'cash': 4}, weights 100.1%; estimated shares out 3,550,075 +/- 700 as of 2026-12-17",
+        "MCHS": "already had 47 lines for 2026-12-17 (label 12/18/2026) {'stock': 43, 'cash': 4}, weights 100.3%; estimated shares out 400,061 +/- 300 as of 2026-12-17",
+        "MKOR": "already had 51 lines for 2026-12-17 (label 12/18/2026) {'stock': 50, 'cash': 1}, weights 99.9%; estimated shares out 2,252,951 +/- 500 as of 2026-12-17",
+        "MEMS": "already had 86 lines for 2026-12-17 (label 12/18/2026) {'stock': 80, 'cash': 6}, weights 100.0%; estimated shares out 719,892 +/- 400 as of 2026-12-17"
+      },
+      "stats_rows_added": 4
+    },
+    "blackrock": {
+      "ok": true,
+      "source": "https://www.ishares.com/us/products/{id}/{slug}/latest-holdings.csv",
+      "funds": {
+        "BAI": "saved 72 lines for 2026-12-17 {'stock': 64, 'money_market': 1, 'cash': 4, 'other': 3}, weights 99.99%; shares out 316,720,000",
+        "TEK": "saved 68 lines for 2026-12-17 {'stock': 56, 'money_market': 1, 'cash': 6, 'other': 5}, weights 100.00%; shares out 1,160,000",
+        "RBTX": "already had 59 lines for 2026-12-16 {'stock': 45, 'cash': 6, 'other': 8}, weights 100.01%; shares out 760,000",
+        "IDEF": "saved 167 lines for 2026-12-17 {'stock': 153, 'money_market': 1, 'cash': 12, 'future': 1}, weights 99.97%; shares out 61,460,000",
+        "THRO": "already had 293 lines for 2026-12-16 {'stock': 289, 'money_market': 1, 'cash': 2, 'future': 1}, weights 99.95%; shares out 269,080,000",
+        "SOXX": "saved 36 lines for 2026-12-17 {'stock': 30, 'money_market': 1, 'cash': 4, 'future': 1}, weights 100.00%; shares out 303,350,000",
+        "IGV": "already had 110 lines for 2026-12-16 {'stock': 105, 'money_market': 1, 'cash': 2, 'future': 2}, weights 100.01%; shares out 123,200,000",
+        "IHAK": "saved 49 lines for 2026-12-17 {'stock': 34, 'money_market': 1, 'cash': 12, 'other': 1, 'future': 1}, weights 100.00%; shares out 18,800,000",
+        "ARTY": "saved 74 lines for 2026-12-17 {'money_market': 1, 'stock': 50, 'cash': 15, 'other': 7, 'future': 1}, weights 100.02%; shares out 54,925,000",
+        "AIBF": "already had 103 lines for 2026-12-16 {'stock': 99, 'money_market': 1, 'cash': 2, 'future': 1}, weights 100.01%; shares out 10,760,000",
+        "IDGT": "saved 31 lines for 2026-12-17 {'stock': 25, 'money_market': 1, 'cash': 2, 'future': 3}, weights 100.01%; shares out 2,350,000",
+        "POWR": "saved 80 lines for 2026-12-17 {'stock': 65, 'money_market': 1, 'cash': 12, 'future': 2}, weights 100.01%; shares out 18,050,000",
+        "IDRV": "saved 72 lines for 2026-12-17 {'stock': 53, 'money_market': 1, 'cash': 16, 'future': 2}, weights 100.02%; shares out 6,200,000"
+      },
+      "stats_rows_added": 9
+    },
+    "fidelity": {
+      "ok": true,
+      "source": "https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={cusip}",
+      "funds": {
+        "FBOT": "saved 56 lines for 2026-12-17 {'stock': 47, 'money_market': 2, 'cash': 7}, weights 100.00%, lines add to $169,276,911 vs total $169,276,911; shares out 4,905,492",
+        "FDTX": "saved 52 lines for 2026-12-17 {'money_market': 2, 'stock': 43, 'cash': 7}, weights 100.02%, lines add to $261,462,920 vs total $261,462,920; shares out 5,188,469",
+        "FDCF": "saved 39 lines for 2026-12-17 {'stock': 33, 'money_market': 2, 'cash': 4}, weights 100.05%, lines add to $80,130,207 vs total $80,130,207; shares out 1,607,063",
+        "FCLD": "saved 61 lines for 2026-12-17 {'stock': 50, 'money_market': 1, 'cash': 9, 'future': 1}, weights 99.96%, lines add to $136,917,297 vs total $136,917,297; shares out 3,600,000",
+        "FDRV": "saved 62 lines for 2026-12-17 {'money_market': 1, 'stock': 50, 'cash': 10, 'future': 1}, weights 99.96%, lines add to $19,862,383 vs total $19,862,383; shares out 1,450,000",
+        "FTEC": "saved 293 lines for 2026-12-17 {'stock': 286, 'money_market': 2, 'cash': 2, 'future': 2, 'other': 1}, weights 99.95%, lines add to $19,371,346,799 vs total $19,371,346,799; shares out 75,800,000",
+        "FRNW": "saved 69 lines for 2026-12-17 {'money_market': 2, 'stock': 50, 'cash': 16, 'future': 1}, weights 100.01%, lines add to $82,748,557 vs total $82,748,557; shares out 4,300,000"
+      },
+      "stats_rows_added": 7
+    },
+    "firsttrust": {
+      "ok": true,
+      "source": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker={TICKER}",
+      "funds": {
+        "FAI": "saved 54 lines for 2026-12-17 {'stock': 50, 'cash': 4}, weights 100.01%; shares out 5,450,002 as of 2026-12-17",
+        "ROBT": "saved 118 lines for 2026-12-17 {'stock': 111, 'cash': 7}, weights 99.99%; shares out 12,850,002 as of 2026-12-17",
+        "FTXL": "saved 38 lines for 2026-12-17 {'stock': 37, 'cash': 1}, weights 99.98%; shares out 4,950,002 as of 2026-12-17",
+        "CIBR": "saved 47 lines for 2026-12-17 {'stock': 45, 'cash': 2}, weights 99.97%; shares out 184,750,002 as of 2026-12-17",
+        "SKYY": "saved 66 lines for 2026-12-17 {'stock': 65, 'cash': 1}, weights 99.98%; shares out 20,500,002 as of 2026-12-17",
+        "NXTG": "saved 107 lines for 2026-12-17 {'stock': 98, 'cash': 9}, weights 100.05%; shares out 3,500,002 as of 2026-12-17",
+        "GRID": "saved 130 lines for 2026-12-17 {'stock': 121, 'cash': 9}, weights 100.05%; shares out 64,050,002 as of 2026-12-17",
+        "RCTR": "saved 48 lines for 2026-12-17 {'stock': 44, 'cash': 4}, weights 100.01%; shares out 900,002 as of 2026-12-17",
+        "FSPC": "saved 52 lines for 2026-12-17 {'stock': 49, 'cash': 3}, weights 99.99%; shares out 150,002 as of 2026-12-17",
+        "MISL": "saved 45 lines for 2026-12-17 {'stock': 44, 'cash': 1}, weights 100.02%; shares out 11,050,002 as of 2026-12-17",
+        "AIRR": "saved 56 lines for 2026-12-17 {'stock': 55, 'cash': 1}, weights 99.99%; shares out 78,750,002 as of 2026-12-17",
+        "QTEC": "saved 48 lines for 2026-12-17 {'stock': 47, 'cash': 1}, weights 100.02%; shares out 14,000,002 as of 2026-12-17",
+        "ILDR": "saved 75 lines for 2026-12-17 {'stock': 74, 'cash': 1}, weights 100.01%; shares out 9,450,002 as of 2026-12-17",
+        "FPWR": "saved 65 lines for 2026-12-17 {'stock': 63, 'cash': 2}, weights 100.01%; shares out 900,002 as of 2026-12-17",
+        "XPND": "saved 51 lines for 2026-12-17 {'stock': 50, 'cash': 1}, weights 100.01%; shares out 1,000,002 as of 2026-12-17"
+      },
+      "stats_rows_added": 0
+    },
+    "statestreet": {
+      "ok": true,
+      "source": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker}.xlsx",
+      "funds": {
+        "XLK": "saved 79 lines for 2026-12-17 {'stock': 76, 'money_market': 1, 'cash': 1, 'future': 1}, weights 99.97%; shares out 683,411,794; NAV history has 5,802 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "XSD": "saved 48 lines for 2026-12-17 {'stock': 46, 'money_market': 1, 'cash': 1}, weights 99.96%; shares out 6,650,000; NAV history has 5,254 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "XSW": "saved 131 lines for 2026-12-17 {'stock': 129, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 2,730,000; NAV history has 3,831 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "XITK": "saved 94 lines for 2026-12-17 {'stock': 93, 'money_market': 1}, weights 100.01%; shares out 330,000; NAV history has 2,749 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "XNTK": "saved 36 lines for 2026-12-17 {'stock': 35, 'money_market': 1}, weights 99.99%; shares out 6,880,012; NAV history has 6,591 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "KOMP": "saved 499 lines for 2026-12-17 {'stock': 494, 'money_market': 1, 'cash': 2, 'other': 2}, weights 99.92%; shares out 41,255,000; NAV history has 2,050 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "XAR": "saved 52 lines for 2026-12-17 {'stock': 50, 'money_market': 1, 'cash': 1}, weights 99.99%; shares out 22,025,000; NAV history has 3,831 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "ROKT": "saved 39 lines for 2026-12-17 {'stock': 37, 'money_market': 1, 'cash': 1}, weights 99.95%; shares out 1,380,000; NAV history has 2,050 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "FITE": "saved 80 lines for 2026-12-17 {'stock': 78, 'money_market': 1, 'cash': 1}, weights 99.97%; shares out 1,400,000; NAV history has 2,257 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "CNRG": "saved 38 lines for 2026-12-17 {'stock': 37, 'money_market': 1}, weights 99.78%; shares out 2,055,000; NAV history has 2,050 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "TEKX": "saved 35 lines for 2026-12-17 {'stock': 32, 'money_market': 1, 'cash': 2}, weights 99.99%; shares out 250,000; NAV history has 572 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "XLSR": "saved 30 lines for 2026-12-17 {'fund': 8, 'stock': 20, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 16,650,000; NAV history has 1,940 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "HAIL": "saved 88 lines for 2026-12-17 {'stock': 87, 'money_market': 1}, weights 99.82%; shares out 470,000; NAV history has 2,257 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "SIMS": "saved 54 lines for 2026-12-17 {'stock': 52, 'money_market': 1, 'cash': 1}, weights 99.95%; shares out 180,000; NAV history has 2,257 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])",
+        "XTL": "saved 40 lines for 2026-12-17 {'stock': 39, 'money_market': 1}, weights 99.99%; shares out 1,900,000; NAV history has 4,001 days, 0 added, 0 restated; premium/discount: 492 days, 0 new (columns: ['Date', 'Premium/Discount', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])"
+      },
+      "benchmark SPY": "994 days of NAV since 2023, 0 new",
+      "stats_rows_added": 0
+    },
+    "vaneck": {
+      "ok": true,
+      "source": "https://www.vaneck.com/us/en/investments/{slug}/downloads/holdings/",
+      "funds": {
+        "SMH": "saved 27 lines for 2026-12-17 {'stock': 25, 'cash': 2}, weights 100.00%; shares out 131,941,886 +/- 15; NAV history has 4,147 days, 0 added, 0 restated",
+        "SMHX": "saved 24 lines for 2026-12-17 {'stock': 22, 'cash': 2}, weights 100.01%; shares out 4,700,000 +/- 5; NAV history has 843 days, 0 added, 0 restated",
+        "SMHC": "saved 28 lines for 2026-12-17 {'stock': 25, 'cash': 3}, weights 100.02%; shares out 300,000 +/- 1; NAV history has 178 days, 0 added, 0 restated",
+        "RACK": "saved 53 lines for 2026-12-17 {'stock': 51, 'cash': 2}, weights 100.04%; shares out 1,300,001 +/- 2; NAV history has 200 days, 0 added, 0 restated",
+        "IBOT": "saved 71 lines for 2026-12-17 {'stock': 66, 'cash': 5}, weights 99.99%; shares out 1,799,999 +/- 2; NAV history has 1,307 days, 0 added, 0 restated",
+        "WARP": "saved 23 lines for 2026-12-17 {'stock': 20, 'cash': 3}, weights 99.99%; shares out 2,220,006 +/- 7; NAV history has 226 days, 0 added, 0 restated",
+        "NLR": "saved 30 lines for 2026-12-17 {'stock': 26, 'cash': 4}, weights 100.00%; shares out 29,641,625 +/- 19; NAV history has 5,246 days, 0 added, 0 restated",
+        "MOO": "saved 56 lines for 2026-12-17 {'stock': 49, 'cash': 7}, weights 99.97%; shares out 12,999,997 +/- 9; NAV history has 5,232 days, 0 added, 0 restated",
+        "CNXT": "saved 101 lines for 2026-12-17 {'stock': 98, 'cash': 3}, weights 100.01%; shares out 1,599,998 +/- 3; NAV history has 3,498 days, 0 added, 0 restated"
+      },
+      "stats_rows_added": 0
+    },
     "inbox": {
       "ok": true,
       "source": "data/inbox (browser routine)",
       "funds": {
-        "WTAI": "WisdomTree: already had 54 lines for 2026-12-17 {'stock': 43, 'cash': 10, 'money_market': 1}, weights 100.00%; shares out 17,600,000 as of 2026-12-17",
-        "WCBR": "WisdomTree: already had 31 lines for 2026-12-17 {'stock': 24, 'cash': 6, 'money_market': 1}, weights 100.00%; shares out 6,700,000 as of 2026-12-17",
-        "WCLD": "WisdomTree: already had 66 lines for 2026-12-17 {'stock': 64, 'money_market': 1, 'cash': 1}, weights 100.00%; shares out 6,825,000 as of 2026-12-17",
-        "WQTM": "WisdomTree: already had 62 lines for 2026-12-17 {'stock': 48, 'money_market': 1, 'cash': 13}, weights 100.00%; shares out 11,025,000 as of 2026-12-17",
-        "WDRN": "WisdomTree: already had 67 lines for 2026-12-17 {'stock': 57, 'money_market': 1, 'cash': 9}, weights 100.00%; shares out 700,000 as of 2026-12-17",
-        "WSPC": "WisdomTree: already had 59 lines for 2026-12-17 {'stock': 49, 'money_market': 1, 'cash': 9}, weights 100.05%; shares out 50,000 as of 2026-12-17; 10 cash weights recomputed from market value",
-        "WDNA": "WisdomTree: already had 90 lines for 2026-12-17 {'stock': 83, 'money_market': 1, 'cash': 6}, weights 100.00%; shares out 230,000 as of 2026-12-17",
-        "AIQ": "Global X: saved 93 lines for 2026-12-17 {'stock': 89, 'cash': 4}, weights 100.07%; shares out 162,310,002 as of 2026-12-17",
-        "BOTZ": "Global X: saved 84 lines for 2026-12-17 {'stock': 80, 'future': 1, 'cash': 3}, weights 100.09%; shares out 90,500,000 as of 2026-12-17",
-        "CHPX": "Global X: saved 48 lines for 2026-12-17 {'stock': 44, 'other': 2, 'cash': 2}, weights 100.03%; shares out 1,260,000 as of 2026-12-17",
-        "BUG": "Global X: saved 37 lines for 2026-12-17 {'stock': 34, 'cash': 3}, weights 100.03%; shares out 61,080,000 as of 2026-12-17",
-        "DTCR": "Global X: saved 29 lines for 2026-12-17 {'stock': 25, 'cash': 4}, weights 100.01%; shares out 64,500,000 as of 2026-12-17",
-        "ZAP": "Global X: saved 49 lines for 2026-12-17 {'stock': 47, 'cash': 2}, weights 100.02%; shares out 16,420,000 as of 2026-12-17",
-        "SHLD": "Global X: saved 56 lines for 2026-12-17 {'stock': 50, 'cash': 6}, weights 100.03%; shares out 78,340,000 as of 2026-12-17",
-        "ORBX": "Global X: saved 33 lines for 2026-12-17 {'stock': 31, 'cash': 2}, weights 100.01%; shares out 970,000 as of 2026-12-17",
-        "MLCC": "Global X: saved 22 lines for 2026-12-17 {'stock': 15, 'swap': 4, 'bond': 1, 'cash': 2}, weights 100.02%; shares out 100,000 as of 2026-12-17",
-        "CCHP": "Global X: saved 27 lines for 2026-12-17 {'stock': 25, 'cash': 2}, weights 100.00%; shares out 90,000 as of 2026-12-17",
-        "ACHP": "Global X: saved 28 lines for 2026-12-17 {'stock': 25, 'cash': 3}, weights 100.01%; shares out 150,000 as of 2026-12-17",
-        "LLMA": "Global X: saved 21 lines for 2026-12-17 {'stock': 12, 'swap': 6, 'bond': 1, 'cash': 2}, weights 100.01%; shares out 60,000 as of 2026-12-17",
-        "SMRZ": "Global X: saved 20 lines for 2026-12-17 {'stock': 11, 'swap': 6, 'bond': 1, 'cash': 2}, weights 100.01%; shares out 120,000 as of 2026-12-17",
-        "URA": "Global X: saved 61 lines for 2026-12-17 {'stock': 58, 'fund': 1, 'cash': 2}, weights 100.02%; shares out 138,121,666 as of 2026-12-17",
-        "PAVE": "Global X: saved 100 lines for 2026-12-17 {'stock': 98, 'cash': 2}, weights 100.03%; shares out 249,230,000 as of 2026-12-17",
-        "CLOU": "Global X: saved 41 lines for 2026-12-17 {'stock': 39, 'cash': 2}, weights 100.01%; shares out 13,630,000 as of 2026-12-17",
-        "DRIV": "Global X: saved 77 lines for 2026-12-17 {'stock': 74, 'cash': 3}, weights 100.04%; shares out 10,180,002 as of 2026-12-17",
-        "SNSR": "Global X: saved 72 lines for 2026-12-17 {'stock': 70, 'cash': 2}, weights 100.00%; shares out 4,040,000 as of 2026-12-17",
-        "PSI": "Invesco: saved 33 lines for 2026-12-17 {'stock': 30, 'money_market': 1, 'cash': 2}, weights 100.00%; shares out 15,640,000 as of 2026-12-17",
-        "SOXQ": "Invesco: saved 33 lines for 2026-12-17 {'stock': 30, 'money_market': 1, 'cash': 2}, weights 100.00%; shares out 39,040,001 as of 2026-12-17",
-        "IGPT": "Invesco: saved 113 lines for 2026-12-17 {'stock': 98, 'cash': 14, 'money_market': 1}, weights 100.00%; shares out 14,500,000 as of 2026-12-17",
-        "KNCT": "Invesco: saved 119 lines for 2026-12-17 {'stock': 100, 'money_market': 1, 'cash': 17, 'other': 1}, weights 100.00%; shares out 630,000 as of 2026-12-17",
-        "CQQQ": "Invesco: saved 226 lines for 2026-12-17 {'stock': 219, 'money_market': 1, 'cash': 6}, weights 100.00%; shares out 39,700,000 as of 2026-12-17",
-        "PTF": "Invesco: saved 39 lines for 2026-12-17 {'stock': 35, 'money_market': 1, 'cash': 3}, weights 100.00%; shares out 5,030,000 as of 2026-12-17",
-        "QQQJ": "Invesco: saved 107 lines for 2026-12-17 {'stock': 104, 'money_market': 1, 'cash': 2}, weights 100.00%; shares out 27,020,001 as of 2026-12-17",
-        "QQQS": "Invesco: saved 204 lines for 2026-12-17 {'stock': 196, 'other': 5, 'cash': 3}, weights 100.00%; shares out 640,001 as of 2026-12-17",
-        "PPA": "Invesco: saved 73 lines for 2026-12-17 {'stock': 66, 'future': 1, 'money_market': 1, 'cash': 5}, weights 100.00%; shares out 45,770,000 as of 2026-12-17",
-        "PSCT": "Invesco: saved 75 lines for 2026-12-17 {'stock': 72, 'money_market': 1, 'cash': 2}, weights 100.00%; shares out 6,530,000 as of 2026-12-17",
-        "QQI": "Invesco: saved 104 lines for 2026-12-17 {'stock': 94, 'cash': 9, 'other': 1}, weights 100.00%; shares out 480,001 as of 2026-12-17",
-        "QQQ": "benchmark: NAV 667.336146 for 2026-12-17 (1 new)",
-        "NBDS": "Neuberger Berman: saved 31 lines for 2026-12-17 {'stock': 29, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 4,404,000",
-        "NBET": "Neuberger Berman: saved 34 lines for 2026-12-17 {'stock': 30, 'money_market': 1, 'cash': 3}, weights 99.99%; shares out 1,375,001"
-      },
-      "stats_rows_added": 26
+        "(none)": "inbox is empty"
+      }
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 0,
-      "matched": 1851,
-      "made_up_ids": 161,
-      "linked": 164,
+      "looked_up": 2,
+      "matched": 4788,
+      "made_up_ids": 351,
+      "linked": 119,
       "still_waiting": 0
     }
   }
