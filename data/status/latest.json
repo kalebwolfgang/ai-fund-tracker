@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-18 17:16 UTC",
+  "run": "2026-12-18 17:47 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -65,9 +65,9 @@
       "ok": true,
       "source": "https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings",
       "funds": {
-        "IQM": "already had 71 lines for 2026-12-17 {'stock': 68, 'cash': 1, 'other': 1, 'money_market': 1}; shares out 750,000 as of 12/17/2026",
+        "IQM": "already had 71 lines for 2026-12-17 {'stock': 68, 'cash': 1, 'money_market': 1, 'other': 1}; shares out 750,000 as of 12/17/2026",
         "HELX": "already had 70 lines for 2026-12-17 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/17/2026",
-        "XDAT": "already had 49 lines for 2026-12-17 {'stock': 47, 'cash': 1, 'money_market': 1}; shares out 150,000 as of 12/17/2026",
+        "XDAT": "already had 49 lines for 2026-12-17 {'stock': 47, 'money_market': 1, 'cash': 1}; shares out 150,000 as of 12/17/2026",
         "FFOG": "already had 42 lines for 2026-12-17 {'stock': 40, 'cash': 2}; shares out 8,598,775 as of 12/17/2026"
       },
       "stats_rows_added": 0
@@ -151,10 +151,10 @@
       "funds": {
         "BAI": "already had 72 lines for 2026-12-17 {'stock': 64, 'money_market': 1, 'cash': 4, 'other': 3}, weights 99.99%; shares out 316,720,000",
         "TEK": "already had 68 lines for 2026-12-17 {'stock': 56, 'money_market': 1, 'cash': 6, 'other': 5}, weights 100.00%; shares out 1,160,000",
-        "RBTX": "saved 58 lines for 2026-12-17 {'stock': 45, 'money_market': 1, 'cash': 6, 'other': 6}, weights 99.96%; shares out 760,000",
+        "RBTX": "already had 58 lines for 2026-12-17 {'stock': 45, 'money_market': 1, 'cash': 6, 'other': 6}, weights 99.96%; shares out 760,000",
         "IDEF": "already had 167 lines for 2026-12-17 {'stock': 153, 'money_market': 1, 'cash': 12, 'future': 1}, weights 99.97%; shares out 61,460,000",
         "THRO": "already had 293 lines for 2026-12-17 {'stock': 289, 'money_market': 1, 'cash': 2, 'future': 1}, weights 100.07%; shares out 269,540,000",
-        "SOXX": "already had 36 lines for 2026-12-16 {'stock': 30, 'money_market': 1, 'cash': 4, 'future': 1}, weights 100.00%; shares out 297,600,000",
+        "SOXX": "already had 36 lines for 2026-12-17 {'stock': 30, 'money_market': 1, 'cash': 4, 'future': 1}, weights 100.00%; shares out 303,350,000",
         "IGV": "already had 110 lines for 2026-12-17 {'stock': 105, 'money_market': 1, 'cash': 2, 'future': 2}, weights 100.05%; shares out 123,350,000",
         "IHAK": "already had 49 lines for 2026-12-17 {'stock': 34, 'money_market': 1, 'cash': 12, 'other': 1, 'future': 1}, weights 100.00%; shares out 18,800,000",
         "ARTY": "already had 74 lines for 2026-12-17 {'money_market': 1, 'stock': 50, 'cash': 15, 'other': 7, 'future': 1}, weights 100.02%; shares out 54,925,000",
@@ -163,7 +163,7 @@
         "POWR": "already had 80 lines for 2026-12-17 {'stock': 65, 'money_market': 1, 'cash': 12, 'future': 2}, weights 100.01%; shares out 18,050,000",
         "IDRV": "already had 72 lines for 2026-12-17 {'stock': 53, 'money_market': 1, 'cash': 16, 'future': 2}, weights 100.02%; shares out 6,200,000"
       },
-      "stats_rows_added": 1
+      "stats_rows_added": 0
     },
     "fidelity": {
       "ok": true,
@@ -250,8 +250,8 @@
     "_stock_ids": {
       "ok": true,
       "looked_up": 0,
-      "matched": 46,
-      "made_up_ids": 12,
+      "matched": 0,
+      "made_up_ids": 0,
       "linked": 98,
       "still_waiting": 0
     }
