@@ -180,8 +180,12 @@ def build(funds, fund_dates, stats, all_dates, loaded_latest, histories):
                 n0, n1 = len(recent[-2][2]), len(stocks)
                 if n0 and abs(n1 / n0 - 1) > 0.3:
                     row["checks"].append(f"number of stocks went from {n0} to {n1}")
-        if dates and stats.get(fund) and not (stats[fund].get(dates[-1]) or {}).get("shares_outstanding"):
-            row["checks"].append("no shares outstanding for the latest holdings date")
+        if dates and stats.get(fund):
+            # Some companies (KraneShares) post the share count a day after the holdings.
+            # A count from the day before is normal; only a longer gap is flagged.
+            have = sorted(k for k, v in stats[fund].items() if v.get("shares_outstanding") and k <= dates[-1])
+            if not have or len([t for t in trading_days(have[-1], dates[-1]) if t > have[-1]]) > 1:
+                row["checks"].append("no shares outstanding for the latest holdings date")
         fund_rows.append(row)
 
     reps = manifest_repeats()

@@ -441,6 +441,8 @@
         {key: 'fund_move_pct', label: 'Fund grew', num: true, cls: 'hide-sm', render: (x) => '<span class="' + (x.fund_move_pct > 0 ? 'up' : x.fund_move_pct < 0 ? 'down' : '') + '">' + signed(x.fund_move_pct) + '</span>' +
           (x.flow_pct != null ? '<span class="sub">money ' + signed(x.flow_pct) + '</span>' : '') +
           (x.broad_change_pct ? '<span class="sub" title="Every holding moved together by more than the money in or out explains">whole fund ' + signed(x.broad_change_pct) + '</span>' : '') +
+          (x.resize_pct != null && !x.broad_change_pct ? '<span class="sub" title="Almost every holding moved by the same amount on one day, usually money coming in or going out">whole fund ' + signed(x.resize_pct) + '</span>' : '') +
+          ((x.held_back || []).length ? '<span class="sub" title="These stayed put while the rest of the fund moved, often locked-up or private shares. Not counted as trades.">didn\'t move with the fund: ' + x.held_back.map((s) => esc(tkOrName(s))).join(', ') + '</span>' : '') +
           (x.rebalance ? '<span class="sub" title="A quarter or more of the holdings changed: usually a scheduled rebalance">rebalance</span>' : '') +
           (x.review_window ? '<span class="sub" title="' + esc(x.review_window) + '">index review week</span>' : '') +
           ((x.splits || []).length ? '<span class="sub" title="Stock splits, not trades">splits: ' + x.splits.map((s) => esc(tkOrName(s))).join(', ') + '</span>' : '')},

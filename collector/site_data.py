@@ -44,6 +44,8 @@ WATCH_AT = 3          # companies
 MOVE = 0.10           # 10% share change beyond the fund's own move
 BROAD = 0.03          # the whole fund moved 3+ points more than money in or out explains
 REBALANCE = 0.25      # a quarter or more of the holdings changed in one day
+RESIZE = 0.10         # nearly every holding moved 10%+ the same way on one day
+RESIZE_SHARE = 0.6    # ... where "nearly every" means 60% of holdings within BROAD of the median
 CHANGE_DAYS = 10      # days of changes kept for the changes page
 BUCKET_ORDER = ["Scout", "Picker", "Hybrid", "Confirmer"]
 
@@ -231,8 +233,15 @@ def compare(prev, cur, flow=None):
             base = flow
         else:
             broad = round((median - flow) * 100, 2)
+    # The whole fund grew or shrank on one day (a big investor coming or going, or a
+    # resize), seen from the holdings themselves even when the share count lags or the
+    # company's timing isn't learned yet. Lines that can't move with the rest (locked-up
+    # or private holdings) then only look like trades; they aren't counted as one.
+    together = sum(1 for p in pct.values() if abs(p - median) <= BROAD)
+    resized = bool(pct) and abs(median) >= RESIZE and together >= RESIZE_SHARE * len(pct)
     out = {"added": [], "sold": [], "raised": [], "cut": [], "fund_move_pct": round(base * 100, 2),
-           "flow_pct": None if flow is None else round(flow * 100, 2), "broad_change_pct": broad}
+           "flow_pct": None if flow is None else round(flow * 100, 2), "broad_change_pct": broad,
+           "resize_pct": round(median * 100, 2) if resized else None, "held_back": []}
     big_flow = flow is not None and abs(flow) >= 0.01
 
     def item(k, s, extra=None):
@@ -258,6 +267,11 @@ def compare(prev, cur, flow=None):
     for k, p in pct.items():
         adj = (1 + p) / (1 + base) - 1
         if abs(adj) < MOVE:
+            continue
+        if resized and (adj > 0) != (median > 0) and not (p * median < 0 and abs(p) >= 0.02):
+            # Stayed put or moved only part way while the rest of the fund moved: not a buy
+            # (or sale). It counts only if the share count really went the other way.
+            out["held_back"].append(item(k, cur[k], {"change_pct": round(p * 100, 1), "weight": cur[k]["weight"]}))
             continue
         extra = {"change_pct": round(adj * 100, 1), "weight": cur[k]["weight"], "weight_before": prev[k]["weight"],
                  "against_flow": big_flow and (adj > 0) != (flow > 0)}
