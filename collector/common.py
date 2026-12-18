@@ -440,6 +440,16 @@ def stats_row(fund, as_of, as_of_label, *, shares_outstanding=None, net_assets_u
 BENCHMARKS = ["SPY", "QQQ"]   # compared against on the website; prices only, not holdings
 
 
+def last_benchmark(ticker):
+    """(date, nav) of the newest saved benchmark price, or None."""
+    path = os.path.join(DATA, "benchmarks", ticker + ".csv")
+    if not os.path.exists(path):
+        return None
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    return (rows[-1]["date"], float(rows[-1]["nav"])) if rows else None
+
+
 def save_benchmark(ticker, prices):
     """Add daily prices (NAV) of a benchmark fund to data/benchmarks/{ticker}.csv.
     `prices` is {date: nav}; dates may be date objects or YYYY-MM-DD text.

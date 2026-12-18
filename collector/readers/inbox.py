@@ -113,8 +113,35 @@ def run():
                 key = f"{name} {fund}"
                 if fund in common.BENCHMARKS:
                     # A benchmark (QQQ): only its price for the day, no holdings.
-                    added = common.save_benchmark(fund, {facts["effectiveDate"]: float(facts["nav"])})
-                    report["funds"][fund] = f"benchmark: NAV {facts['nav']} for {facts['effectiveDate']} ({added} new)"
+                    # Invesco's "effectiveDate" moves to the new day before the new price is
+                    # posted, so the price is dated like the Invesco holdings in the same file
+                    # (the last close they describe). A price equal to the last one saved is
+                    # yesterday's price again and is skipped.
+                    nav = float(facts["nav"])
+                    same_file = []
+                    for b in blocks:
+                        if b is lines or not any(x.strip() == "#company " + company for x in b):
+                            continue
+                        try:
+                            same_file.append(parse_block(b)[2])
+                        except Exception:
+                            pass
+                    day = max([d for d in same_file if d], default=None) or facts["effectiveDate"]
+                    last = common.last_benchmark(fund)
+                    if last and abs(last[1] - nav) < 1e-6:
+                        report["funds"][fund] = f"benchmark: NAV {nav} unchanged since {last[0]}; not saved again"
+                        continue
+                    if last and day <= last[0]:
+                        # A new price, but the holdings in this file are not newer yet:
+                        # it is the next trading day's close (never later than effectiveDate).
+                        from collector.health import trading_days
+                        nxt = [d for d in trading_days(last[0], facts["effectiveDate"]) if d > last[0]]
+                        if not nxt:
+                            report["funds"][fund] = f"benchmark: NAV {nav} has no new trading day to go with; not saved"
+                            continue
+                        day = nxt[0]
+                    added = common.save_benchmark(fund, {day: nav})
+                    report["funds"][fund] = f"benchmark: NAV {nav} for {day} ({added} new)"
                     continue
                 module = importlib.import_module(f"collector.readers.{MODULES[company]}")
                 as_of, rows, stat, so_note = module.from_inbox(fund, label, facts, holdings)
