@@ -1017,10 +1017,10 @@
         {key: 'excess_now', label: 'Against SPY', num: true, render: (r) => upDown(r.excess_now)},
       ], n.rows, {sort: 'date', page: 50})); else box.querySelector('#b').innerHTML = '<p class="empty">No new buys since tracking began.</p>';
     },
-    async crowding(box) {
+    async crowding(box, summary) {
       const c = await get('signals/crowding.json');
       box.innerHTML = '<p class="lede">When many funds own a big slice of a company, a wave of selling has fewer buyers to absorb it. ' +
-        'The first list is the share of each US company that these funds own together, using share counts companies report to the SEC. These ' + '158 funds are only part of all owners, so use it to compare stocks, not as a total. ' +
+        'The first list is the share of each US company that these funds own together, using share counts companies report to the SEC. These ' + summary.funds + ' funds are only part of all owners, so use it to compare stocks, not as a total. ' +
         'Trading volume is not available from a source that allows automated access, so "days to sell" can\'t be shown yet.</p>' +
         '<h2>Biggest share owned by these funds</h2><div id="a"></div><h2>Held mostly by funds losing money</h2><p class="note">Share of the tracked dollars in each stock that sit in funds whose shares outstanding fell 5% or more over their last 5 files. If those funds keep shrinking they sell these stocks.</p><div id="b"></div>';
       if (c.rows.length) mount('#a', table([

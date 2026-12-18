@@ -12,11 +12,11 @@ One fund changing its mind means little. Funds have different ideas all the time
 
 The signal is **overlap**: when about **5 different fund companies** add a theme (or meaningfully raise its weight) around the same time, something real is probably happening.
 
-That is why the list is wide (158 funds) and spread across 21 companies, instead of following one or two funds closely.
+That is why the list is wide (157 funds) and spread across 21 companies, instead of following one or two funds closely.
 
 ## The fund list
 
-The full approved list is in [`funds.csv`](funds.csv): 158 funds from 21 companies.
+The full approved list is in [`funds.csv`](funds.csv): 157 funds from 21 companies.
 
 Selection rules:
 
@@ -62,7 +62,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 | Step | Status |
 |---|---|
-| Build the fund list | Done (158 funds, 21 companies) |
+| Build the fund list | Done (157 funds, 21 companies) |
 | Test each company's daily data source | Done: all 21 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
 | Daily collector + GitHub Action | 21 of 21 companies live (WisdomTree, Global X, Invesco and Neuberger Berman through the Chrome add-on in Kaleb's browser; Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck). Every company except Neuberger Berman now has a reader. WisdomTree, Global X and Neuberger Berman block scripts with bot checks, and Invesco's feed refuses GitHub; all four are collected by the Chrome add-on. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
