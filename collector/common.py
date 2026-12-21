@@ -502,9 +502,10 @@ def _write_holdings(path, rows):
 
 
 def _shape(rows):
-    """What matters in a holdings file: how many shares of what (or the value, where there are no shares)."""
-    return sorted((str(r.get("line_type") or ""), str(r.get("name") or ""), str(r.get("ticker") or ""),
-                   round(float(r.get("shares") or r.get("market_value_usd") or 0), 2)) for r in rows)
+    """What matters in a holdings file: how many shares of what (or the value, where there are no
+    shares). Numbers are read the same way from memory and from a saved file (0 and "0.0" match)."""
+    return sorted((str(r.get("line_type") or ""), str(r.get("name") or "").strip(),
+                   round(to_number(r.get("shares")) or to_number(r.get("market_value_usd")) or 0, 2)) for r in rows)
 
 
 def _save_revision(fund, as_of, path, rows):
