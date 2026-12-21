@@ -1,6 +1,6 @@
 """Combos: when several managers' moves point the same way, pretend to buy what they point at.
 
-Plain Python, no AI, no real money. Nine combos, fixed on Dec 21, 2026 so the test stays honest
+Plain Python, no AI, no real money. Twelve combos, fixed on Dec 21, 2026 so the test stays honest
 (trying dozens would make some look good by luck). Six buy a CATEGORY's ETF:
 
   same_stock   4+ companies bought the same stock within 20 trading days -> the stock's category
@@ -19,6 +19,20 @@ than just owning the category?):
                stock in it -> the stock most of them picked
   stock_core   4+ companies are buying a category, and at least three quarters of them own the same
                stock, with no more of them selling it than buying -> the stock most of them own
+
+Three more buy ONE STOCK by points, to learn how much a topic fund should count against a general one
+(added the same day, before any real trade):
+
+  points_mix      both kinds bought it and it has 5+ points -> that stock
+  points_topic    3+ companies' topic funds bought it, no general fund did
+  points_general  3+ companies' general funds bought it, no topic fund did
+
+A TOPIC FUND (optics, space, health ...) can only own its topic. Buying there says which stock is
+best, never that the topic itself is a good idea. A GENERAL FUND (growth, broad tech, AI) could
+have bought anything. So for a stock: a topic fund inside its own topic is 1 point, a general fund
+is 2, a topic fund outside its topic is 0. Each company counts once per kind, and sellers take away
+the same points. For a CATEGORY only general funds count (Relay is the one exception: there the
+niche company that goes first can be a topic fund).
 
 "Buying" means shares bought by choice (collector/buildup.py): price gains and evenly spread new
 cash don't count, and only manager-run funds count.
@@ -55,11 +69,19 @@ STOCK_PTS = 0.1           # a company bought a stock when a fund added at least 
 THEME_PTS = 0.25          # a company is buying (or selling) a category at this net % of a fund
 ROTATE_PTS = 1.0          # a rotation: at least this % of a fund out of one category and into another
 OUTFLOW = -0.01           # investors pulled this share out of a category's funds
+GENERAL = {"AI and software", "Broad tech", "Growth and innovation"}      # fund themes that can own nearly anything
+TOPIC_POINTS, GENERAL_POINTS, ENOUGH = 1, 2, 5       # first guesses: let the three groups' results settle them
+ALONE = 3                 # companies needed when only one kind of fund is buying
 OWN_PCT = 0.5             # a company owns a stock when it is at least this % of one of its funds
 STOCK_COMBOS = [
     ("stock_same", "Same stock", "4 or more companies bought this stock within a month"),
     ("stock_pick", "Group favorite", "4 or more companies are buying the category, and more than half of them bought this stock"),
     ("stock_core", "Shared holding", "4 or more companies are buying the category, and at least 3 out of 4 of them own this stock"),
+]
+POINT_COMBOS = [
+    ("points_mix", "Topic and general together", "Both kinds of fund bought it, adding up to 5 or more points"),
+    ("points_topic", "Topic funds only", "Topic funds from 3 or more companies bought it, and no general fund did"),
+    ("points_general", "General funds only", "General funds from 3 or more companies bought it, and no topic fund did"),
 ]
 COMBOS = [
     ("same_stock", "Same stock", "4 or more companies bought the same stock within a month"),
@@ -71,17 +93,41 @@ COMBOS = [
 ]
 
 
+BY_STOCK = {"stock_same", "points_mix", "points_topic", "points_general"}     # these can fire for several stocks in a category
+
+
 def category_etfs():
     with open(os.path.join(common.ROOT, "category_etfs.csv"), encoding="utf-8") as f:
         return {r["theme"]: r["etf"] for r in csv.DictReader(f)}
 
 
+def topic_owners(builds, d):
+    """theme -> stock -> how many of our funds on that theme own it: a stock can be part of a topic
+    even when its label says something else (a Chinese optics company is labeled China)."""
+    out = defaultdict(lambda: defaultdict(set))
+    for f, days in builds.all_held.items():
+        t = builds.funds[f].get("theme") or ""
+        ds = [x for x in days if x <= d] if t and t not in GENERAL else []
+        if ds:
+            for k in days[max(ds)]:
+                out[t][k].add(f)
+    return out
+
+
+def points(p, k):
+    """Points for a stock: buyers minus sellers."""
+    n = lambda key: len(p[key].get(k, ()))
+    return TOPIC_POINTS * (n("topic_buy") - n("topic_sell")) + GENERAL_POINTS * (n("gen_buy") - n("gen_sell"))
+
+
 def picture(builds, d, first_buy):
     """What managers did in the 20 trading days up to d, by category."""
+    in_topic = topic_owners(builds, d)
     company, bucket = {}, {}
     for f in builds.managers:
         company[f], bucket[f] = builds.funds[f]["company"], builds.funds[f]["bucket"]
-    p = {"buy": defaultdict(set), "sell": defaultdict(set), "stock": defaultdict(set), "rotate": defaultdict(dict),
+    p = {"buy": defaultdict(set), "lead": defaultdict(set), "sell": defaultdict(set), "stock": defaultdict(set), "rotate": defaultdict(dict),
+         "topic_buy": defaultdict(set), "topic_sell": defaultdict(set), "gen_buy": defaultdict(set), "gen_sell": defaultdict(set),
          "stock_sell": defaultdict(set), "own": defaultdict(dict),
          "themes": builds.area_of}
     for f in builds.managers:
@@ -92,6 +138,16 @@ def picture(builds, d, first_buy):
         if not r:
             continue
         c = company[f]
+        mine = builds.funds[f].get("theme") or ""
+        general = mine in GENERAL
+        for side, moved in (("buy", r["bought"]), ("sell", r["sold"])):
+            for k, x in moved.items():
+                if x["pts"] < STOCK_PTS:
+                    continue
+                if general:
+                    p["gen_" + side][k].add(c)
+                elif builds.area_of.get(k) == mine or len(in_topic[mine].get(k, set()) - {f}) >= 2:
+                    p["topic_" + side][k].add(c)
         for k, x in r["bought"].items():
             if x["pts"] >= STOCK_PTS:
                 p["stock"][k].add(c)
@@ -103,6 +159,12 @@ def picture(builds, d, first_buy):
             if w >= OWN_PCT:
                 p["own"][k][c] = max(w, p["own"][k].get(c, 0))
         net = builds.theme_moves(r, f)
+        if not general:                                 # can only own its topic: no say on categories
+            for t, v in net.items():
+                if v >= THEME_PTS and bucket[f] == "Scout":
+                    p["lead"][t].add(c)
+                    first_buy.setdefault((c, bucket[f], t), d)
+            continue
         for t, v in net.items():
             if v >= THEME_PTS:
                 p["buy"][t].add(c)
@@ -113,6 +175,11 @@ def picture(builds, d, first_buy):
         for t, v in net.items():
             if v >= ROTATE_PTS and out:
                 p["rotate"][t].setdefault(c, set()).update(out)
+    for kind in ("topic_", "gen_"):                   # a company on both sides counts on neither
+        for k in set(p[kind + "buy"]) & set(p[kind + "sell"]):
+            both = p[kind + "buy"][k] & p[kind + "sell"][k]
+            p[kind + "buy"][k] -= both
+            p[kind + "sell"][k] -= both
     for k in set(p["stock"]) & set(p["stock_sell"]):
         both = p["stock"][k] & p["stock_sell"][k]
         p["stock"][k] -= both
@@ -121,7 +188,7 @@ def picture(builds, d, first_buy):
         both = p["buy"][t] & p["sell"][t]
         p["buy"][t] -= both
         p["sell"][t] -= both
-    for k in [k for k in first_buy if k[0] not in p["buy"][k[2]]]:
+    for k in [k for k in first_buy if k[0] not in p["buy"][k[2]] and k[0] not in p["lead"][k[2]]]:
         del first_buy[k]                              # stopped buying: a later start is a new start
     return p
 
@@ -197,6 +264,20 @@ def stock_fires(p, etfs, builds):
     for k, cs in p["stock"].items():
         if len(cs) >= 4 and builds.area_of.get(k) in etfs:
             out.append(("stock_same", builds.area_of[k], cs, f"{len(cs)} companies bought it, {len(p['stock_sell'].get(k, ()))} sold", k))
+    for k in set(p["topic_buy"]) | set(p["gen_buy"]):
+        t = builds.area_of.get(k)
+        a, b = p["topic_buy"].get(k, set()), p["gen_buy"].get(k, set())
+        if t not in etfs:
+            continue
+        note = f"{len(a)} topic and {len(b)} general; {points(p, k)} points"
+        less = len(p["topic_sell"].get(k, ())) + len(p["gen_sell"].get(k, ()))
+        note += f", {less} selling" if less else ""
+        if a and b and points(p, k) >= ENOUGH:
+            out.append(("points_mix", t, a | b, note, k))
+        elif not b and not p["gen_sell"].get(k) and len(a) >= ALONE and points(p, k) >= ALONE * TOPIC_POINTS:
+            out.append(("points_topic", t, a, note, k))
+        elif not a and not p["topic_sell"].get(k) and len(b) >= ALONE and points(p, k) >= ALONE * GENERAL_POINTS:
+            out.append(("points_general", t, b, note, k))
     for t in etfs:
         group = p["buy"].get(t, set())
         if len(group) < 4:
@@ -244,10 +325,14 @@ def build(all_dates, builds, funds, stats, known):
         found = [(*x, "") for x in fires(p, first_buy, flow, tr, etfs, builds)] + stock_fires(p, etfs, builds)
         for combo, t, cs, detail, k in found:
             live = d >= START
-            if any(live == (r["logged"] == "live") and r["combo"] == combo and r["theme"] == t and (combo != "stock_same" or r["id"] == k) and r["date"] in pos and abs(pos[r["date"]] - i) < COOLDOWN
+            if any(live == (r["logged"] == "live") and r["combo"] == combo and r["theme"] == t and (combo not in BY_STOCK or r["id"] == k) and r["date"] in pos and abs(pos[r["date"]] - i) < COOLDOWN
                    for r in rows + added):
                 continue
-            tick, name = builds.names.get(k, ("", "")) if k else ("", "")
+            if combo in ("points_topic", "points_general") and any(     # keeps the three groups apart
+                    r["combo"] == "points_mix" and r["id"] == k and r["date"] in pos and i - pos[r["date"]] < COOLDOWN
+                    for r in rows + added):
+                continue
+            name = (builds.names.get(k) or ("",))[0] if k else ""
             added.append({"combo": combo, "kind": "stock" if k else "category", "id": k, "name": name,
                           "symbol": symbol.get(k, "") if k else etfs[t],
                           "abroad": "yes" if k and "US" not in listed.get(k, {"US"}) else "", "date": d, "known_at": common.COLLECTED_AT,
@@ -265,6 +350,8 @@ def build(all_dates, builds, funds, stats, known):
     tr = {**own, **tr}
     trades = [_score(r, tr, days, etfs, all_dates, sellers, known, builds) for r in rows]
     return {"checks": list(CHECKS), "main": MAIN, "combos": [_total(k, n, h, trades) for k, n, h in COMBOS],
+            "point_combos": [_total(k, n, h, trades) for k, n, h in POINT_COMBOS],
+            "points": _point_board(now, builds) if now else [], "enough": ENOUGH,
             "stock_combos": [_total(k, n, h, trades) for k, n, h in STOCK_COMBOS],
             "trades": sorted(trades, key=lambda t: (t["date"], t["combo"]), reverse=True)[:300],
             "board": _board(now, etfs, tr) if now else [], "prices_to": days[-1] if days else None,
@@ -333,6 +420,20 @@ def _total(key, name, help_, trades):
                        "any": round(statistics.mean(x["any"] for x in both), 2) if both else None,
                        "beat": round(100 * sum(x["spy"] > 0 and x["any"] > 0 for x in both) / len(both)) if both else None}
     return out
+
+
+def _point_board(p, builds):
+    """The stocks with the most points now, two companies or more."""
+    out = []
+    for k in set(p["topic_buy"]) | set(p["gen_buy"]):
+        a, b = p["topic_buy"].get(k, set()), p["gen_buy"].get(k, set())
+        if len(a | b) < 2:
+            continue
+        name, tick = (list(builds.names.get(k) or ("", "")) + [""])[:2]
+        out.append({"id": k, "ticker": tick, "name": name, "theme": builds.area_of.get(k) or "", "points": points(p, k),
+                    "topic": sorted(a), "general": sorted(b),
+                    "selling": sorted(p["topic_sell"].get(k, set()) | p["gen_sell"].get(k, set()))})
+    return sorted(out, key=lambda x: (-x["points"], x["name"], x["id"]))[:40]
 
 
 def _board(p, etfs, tr):

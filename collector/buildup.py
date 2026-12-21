@@ -248,6 +248,9 @@ class Builds:
             st = stats.get(f, {})
             self._so[f] = {d: v["shares_outstanding"] for d, v in st.items() if v.get("shares_outstanding")}
             self._na[f] = {d: v["net_assets_usd"] for d, v in st.items() if v.get("net_assets_usd")}
+        # What every fund on our list owns each day, index funds too: stocks at 0.5% or more.
+        self.all_held = {f: {d: {k for k, x in slim.get(f, {}).get(d, {}).items() if (x.get("weight") or 0) >= 0.5}
+                             for d in fund_dates.get(f, [])} for f in funds}
         self._memo = {}
 
     def theme(self, k, f):
