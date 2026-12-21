@@ -5,9 +5,18 @@ No AI and no real money. Every daily build:
    that day (no peeking ahead),
 2. adds new ones to the ledger data/paper/signals.csv (old rows are never
    rewritten, so the record shows what fired at the time),
-3. scores every signal: a pretend buy at the close of the next collection day,
-   checked 5, 10 and 20 collection days later against QQQ (SPY where QQQ has no
-   price yet). A sell signal "wins" when the stock does worse than the benchmark.
+3. scores every signal: a pretend buy at the first market close AFTER the data
+   behind it was actually in hand (no hindsight: some companies post days late),
+   checked 1, 5, 10 and 20 collection days later against QQQ (SPY where QQQ has
+   no price yet). A sell signal "wins" when the stock does worse than the benchmark.
+
+WHEN A SIGNAL WAS KNOWN: each holdings file's collected_at (the moment the
+tracker first saved it). A signal is known when the files that make it fire are
+in: one fund's file for a single-fund signal, the 3rd company's file for
+herding, the 2nd for an exit cluster, and every file of that day for holdings
+and area signals. Days collected when the tracker first started (Dec 14-16, 2026)
+show their setup time, which is later than they were really posted: a cautious
+choice. The first build marks its rows "backfill"; later rows are "live".
 
 Prices come from the funds' own files (the median price across the funds that
 hold the stock that day), so no outside price feed is needed. A stock no fund
@@ -20,15 +29,19 @@ fund grew or shrank evenly (a resize) are left out too. Holdings-based signals
 start once 90% of the funds have a file, so the first days don't fire everything.
 """
 import csv
+import datetime as dt
+import glob
 import os
 import statistics
 from collections import defaultdict
+from zoneinfo import ZoneInfo
 
 from collector import common
 
 LEDGER = os.path.join(common.DATA, "paper", "signals.csv")
-COLUMNS = ["signal", "date", "side", "kind", "id", "ticker", "name", "detail"]
-HORIZONS = (5, 10, 20)
+COLUMNS = ["signal", "date", "known_at", "logged", "side", "kind", "id", "ticker", "name", "detail"]
+HORIZONS = (1, 5, 10, 20)
+ET = ZoneInfo("America/New_York")
 WINDOW = 5            # collection days looked back for herding, exits and area sums
 COOLDOWN = 20         # collection days before the same signal can fire again on the same thing
 INDEX = "Confirmer"
@@ -119,6 +132,18 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
                     level *= 1 + statistics.mean(ch)
             area_px[a][d] = level
 
+    # ---- when each fund's file for each day came in ----
+    known = {}                     # (fund, date) -> collected_at (UTC text)
+    for path in glob.glob(os.path.join(common.DATA, "holdings", "*", "*.csv")):
+        f, d = os.path.basename(os.path.dirname(path)), os.path.basename(path)[:10]
+        with open(path, encoding="utf-8") as fh:
+            r = next(csv.DictReader(fh), None)
+        if r and r.get("collected_at"):
+            known[(f, d)] = r["collected_at"]
+    day_known = defaultdict(str)   # date -> last file of that day in
+    for (f, d), t in known.items():
+        day_known[d] = max(day_known[d], t)
+
     # ---- moves by date (managers only, clean days) ----
     by_date = defaultdict(list)
     for c in recs:
@@ -130,14 +155,14 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
     fired = []
     last_fire = {}
 
-    def fire(key, d, ident, detail, label=None):
+    def fire(key, d, ident, detail, label=None, at=None):
         if (key, ident) in last_fire and pos[d] - pos[last_fire[(key, ident)]] < COOLDOWN:
             return
         last_fire[(key, ident)] = d
         s = SIG[key]
         t, n = names.get(ident, ("", label or ident)) if s[2] == "stock" else ("", ident)
-        fired.append({"signal": key, "date": d, "side": s[1], "kind": s[2], "id": ident,
-                      "ticker": t, "name": n, "detail": detail})
+        fired.append({"signal": key, "date": d, "known_at": at or day_known.get(d, ""), "side": s[1], "kind": s[2],
+                      "id": ident, "ticker": t, "name": n, "detail": detail})
 
     flow_usd = defaultdict(dict)     # fund -> date -> dollars in (+) or out (-)
     for c in recs:
@@ -178,33 +203,36 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
         for c in today:
             f = c["fund"]
             for it in c["added"]:
-                fire("new_buy", d, it["id"], f + " (" + company[f] + "), " + str(round(it.get("weight") or 0, 2)) + "% of the fund")
+                at = known.get((f, d))
+                fire("new_buy", d, it["id"], f + " (" + company[f] + "), " + str(round(it.get("weight") or 0, 2)) + "% of the fund", at=at)
                 last_fire.pop(("new_buy", it["id"]), None)       # every new buy counts
                 if (it.get("weight") or 0) >= 2:
-                    fire("big_bet", d, it["id"], f + " (" + company[f] + ") opened it at " + str(round(it["weight"], 2)) + "%")
+                    fire("big_bet", d, it["id"], f + " (" + company[f] + ") opened it at " + str(round(it["weight"], 2)) + "%", at=at)
             for it in c["added"] + c["raised"]:
                 if it.get("against_flow"):
                     fire("against_flow", d, it["id"], f + " (" + company[f] + ") bought while money left the fund ("
-                         + str(c.get("flow_pct")) + "%)")
+                         + str(c.get("flow_pct")) + "%)", at=known.get((f, d)))
 
         # herding and exit clusters (fire on a day the stock got one of the moves)
-        new_by, out_by = defaultdict(set), defaultdict(set)
+        new_by, out_by = defaultdict(dict), defaultdict(dict)    # stock -> company -> first time known
         for wd in win:
             for c in by_date.get(wd, []):
                 if bucket[c["fund"]] == INDEX or not _usable(c):
                     continue
+                t = known.get((c["fund"], wd), "~")
+                co = company[c["fund"]]
                 for it in c["added"]:
-                    new_by[it["id"]].add(company[c["fund"]])
+                    new_by[it["id"]][co] = min(new_by[it["id"]].get(co, "~"), t)
                 for it in c["sold"]:
-                    out_by[it["id"]].add(company[c["fund"]])
+                    out_by[it["id"]][co] = min(out_by[it["id"]].get(co, "~"), t)
         moved_today = {it["id"] for c in today for it in c["added"]}
         for k, cs in new_by.items():
             if len(cs) >= 3 and k in moved_today:
-                fire("herding", d, k, str(len(cs)) + " companies: " + ", ".join(sorted(cs)))
+                fire("herding", d, k, str(len(cs)) + " companies: " + ", ".join(sorted(cs)), at=sorted(cs.values())[2])
         sold_today = {it["id"] for c in today for it in c["sold"]}
         for k, cs in out_by.items():
             if len(cs) >= 2 and k in sold_today:
-                fire("exit_cluster", d, k, str(len(cs)) + " companies sold out: " + ", ".join(sorted(cs)))
+                fire("exit_cluster", d, k, str(len(cs)) + " companies sold out: " + ", ".join(sorted(cs)), at=sorted(cs.values())[1])
 
         # early before the crowd / crowding (from holdings; the first day is only a baseline)
         hold = holders.get(d, {})
@@ -224,10 +252,13 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
             if len(hs) >= 3 and tot > 0 and sum(v for f, v in hs if f in shrinking) >= 0.4 * tot:
                 crowd.add(k)
         if i > first_full:
+            def seen(k):    # every holder's file for that day is in
+                ts = [known[(f, d)] for f, _ in hold[k] if (f, d) in known]
+                return max(ts) if ts else None
             for k in early - prev_early:
-                fire("early", d, k, "Held by " + str(len({company[f] for f, _ in hold[k]})) + " manager companies, no index fund")
+                fire("early", d, k, "Held by " + str(len({company[f] for f, _ in hold[k]})) + " manager companies, no index fund", at=seen(k))
             for k in crowd - prev_crowd:
-                fire("crowding", d, k, "Most of its tracked dollars sit in funds losing money")
+                fire("crowding", d, k, "Most of its tracked dollars sit in funds losing money", at=seen(k))
         prev_early, prev_crowd = early, crowd
 
         # areas
@@ -249,7 +280,18 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
             prev_mimo = mimo
 
     ledger = _update_ledger(fired, dates)
-    return _score(ledger, dates, pos, px, area_px, bench, company)
+    out = _score(ledger, dates, pos, px, area_px, bench, company)
+    # How late each company's files come in: collection days between a file's
+    # date and the first market close after it was saved.
+    lag = defaultdict(list)
+    for (f, d), t in known.items():
+        if f in company and d in pos:
+            tt = dt.datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(ET)
+            n = sum(1 for x in dates[pos[d]:] if x < tt.date().isoformat() or (x == tt.date().isoformat() and tt.hour >= 16))
+            lag[company[f]].append(n)
+    out["lag"] = sorted(({"company": c, "files": len(v), "median": statistics.median(v), "max": max(v)} for c, v in lag.items()),
+                        key=lambda x: (-x["median"], x["company"]))
+    return out
 
 
 def _update_ledger(fired, dates):
@@ -261,13 +303,14 @@ def _update_ledger(fired, dates):
             rows = list(csv.DictReader(fh))
     key = lambda r: (r["signal"], r["date"], r["id"], r["detail"])
     have = {key(r) for r in rows}
+    logged = "live" if os.path.exists(LEDGER) else "backfill"
     last = max((r["date"] for r in rows), default=None)
     cutoff = None
     if last and last in dates:
         cutoff = dates[max(0, dates.index(last) - REFILL)]
     new = [r for r in fired if key(r) not in have and (cutoff is None or r["date"] >= cutoff)]
     if new or not os.path.exists(LEDGER):
-        rows += [{k: r[k] for k in COLUMNS} for r in new]
+        rows += [dict({k: r.get(k, "") for k in COLUMNS}, logged=logged) for r in new]
         rows.sort(key=lambda r: (r["date"], r["signal"], r["id"]))
         os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
         with open(LEDGER, "w", encoding="utf-8", newline="") as fh:
@@ -281,13 +324,24 @@ def _score(rows, dates, pos, px, area_px, bench, company):
     def price(r, d):
         return (area_px.get(r["id"], {}) if r["kind"] == "area" else px.get(r["id"], {})).get(d)
 
+    def entry_day(at):
+        """First collection day whose 4pm close came after the data was in hand."""
+        if not at or not at[0].isdigit():
+            return None
+        t = dt.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ET)
+        d0, early = t.date().isoformat(), t.hour < 16
+        for d in dates:
+            if d > d0 or (d == d0 and early and common.is_trading_day(t.date())):
+                return d
+        return None
+
     trades = []
     for r in rows:
         if r["date"] not in pos:
             continue
-        i = pos[r["date"]]
         t = dict(r)
-        t["entry_date"] = dates[i + 1] if i + 1 < len(dates) else None
+        t["entry_date"] = entry_day(r.get("known_at"))
+        i = pos[t["entry_date"]] - 1 if t["entry_date"] else None
         t["results"] = {}
         e = price(r, t["entry_date"]) if t["entry_date"] else None
         if e:
@@ -304,7 +358,8 @@ def _score(rows, dates, pos, px, area_px, bench, company):
                 ex = ret - (b1 / b0 - 1) * 100 if b0 and b1 else None
                 win = None if ex is None else (ex > 0 if r["side"] == "buy" else ex < 0)
                 t["results"][str(h)] = {"ret": round(ret, 2), "vs": None if ex is None else round(ex, 2), "bench": b, "win": win}
-        t["status"] = "waiting" if not t["entry_date"] else ("no price" if not e else ("scored" if t["results"] else "open"))
+        t["lag_days"] = (pos[t["entry_date"]] - pos[r["date"]]) if t["entry_date"] else None
+        t["status"] = ("unknown time" if not (r.get("known_at") or "")[:1].isdigit() else "waiting") if not t["entry_date"] else ("no price" if not e else ("scored" if t["results"] else "open"))
         trades.append(t)
 
     def summarize(ts):

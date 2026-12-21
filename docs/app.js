@@ -570,18 +570,20 @@
   }
 
   /* ---------- one stock ---------- */
+  const inHand = (iso) => { const t = new Date(iso); return isNaN(t) ? '' : t.toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York'}) + ' ET'; };
   /* ---------- Paper trades: signals logged each day and scored later (no real money) ---------- */
   async function paperPage() {
     const p = await get('paper.json');
     const pr = params();
-    let h = pr.get('h') || '10', sig = pr.get('sig') || '';
-    if (!p.horizons.map(String).includes(h)) h = '10';
-    page('<h1>Paper trades</h1><p class="lede">Each signal is logged on the day it fires and scored like a pretend buy at the next day\'s price. ' +
+    let h = pr.get('h') || '5', sig = pr.get('sig') || '';
+    if (!p.horizons.map(String).includes(h)) h = '5';
+    page('<h1>Paper trades</h1><p class="lede">Each signal is scored like a pretend buy at the first market close after its data was actually in hand, since some funds post a day or more late. No hindsight. ' +
       'A buy signal wins when the stock beats QQQ; a sell signal wins when it does worse. No real money, no AI. ' +
       'Data since ' + day(p.first_date) + ', so scores fill in as the days add up.</p>' +
       '<div class="controls"><div class="periods" role="group" aria-label="Check after" id="p-h"></div><span class="note">collection days after the pretend buy</span></div>' +
       '<h2>How each signal is doing</h2><div id="p-sigs"></div>' +
       '<h2>Best managers so far</h2><p class="note">Every new buy by each fund company\'s managers (index funds left out), scored the same way.</p><div id="p-co"></div>' +
+      '<h2>How late each company\'s files arrive</h2><p class="note">Trading days from a file\'s date until it could be traded on (1 means the next day\'s close).</p><div id="p-lag"></div>' +
       '<h2>Signal log</h2><div class="controls"><select id="p-sig" aria-label="Signal"><option value="">All signals</option>' +
       p.signals.filter((s) => s.key !== 'new_buy').map((s) => '<option value="' + s.key + '">' + esc(s.name) + '</option>').join('') + '</select></div><div id="p-log"></div>');
     const hBox = main.querySelector('#p-h'), sel = main.querySelector('#p-sig');
@@ -595,7 +597,14 @@
     const signedPct = (v) => v == null ? '<span class="muted">-</span>' : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
     const winCell = (v, n) => v == null ? '<span class="muted">-</span>' : '<b class="' + (v >= 55 ? 'up' : v <= 45 ? 'down' : '') + '">' + v + '%</b><span class="sub">of ' + n + '</span>';
     function draw() {
-      setParams({h: h === '10' ? '' : h, sig});
+      setParams({h: h === '5' ? '' : h, sig});
+      main.querySelector('#p-lag').innerHTML = '';
+      if (p.lag && p.lag.length) mount('#p-lag', table([
+        {key: 'company', label: 'Fund company'},
+        {key: 'files', label: 'Files', num: true},
+        {key: 'median', label: 'Usual lag', num: true, render: (x) => plural(x.median, 'day')},
+        {key: 'max', label: 'Longest', num: true, render: (x) => plural(x.max, 'day')},
+      ], p.lag, {sort: 'median'}));
       main.querySelector('#p-sigs').innerHTML = '';
       mount('#p-sigs', table([
         {key: 'name', label: 'Signal', render: (s) => '<b>' + esc(s.name) + '</b><span class="sub">' + esc(s.help) + '</span>'},
@@ -620,9 +629,10 @@
       const log = p.trades.filter((t) => !sig || t.signal === sig);
       main.querySelector('#p-log').innerHTML = '';
       if (!log.length) { main.querySelector('#p-log').innerHTML = '<p class="empty-sm">Nothing logged for this signal yet.</p>'; return; }
-      const STATUS = {waiting: 'Waiting for the next day\'s price', open: 'Bought, checking in later', 'no price': 'No price (no fund holds it now)'};
+      const STATUS = {waiting: 'Waiting for the close after it came in', 'unknown time': 'Unknown arrival time', open: 'Bought, checking in later', 'no price': 'No price (no fund holds it now)'};
       mount('#p-log', table([
-        {key: 'date', label: 'Fired', render: (t) => shortDay(t.date)},
+        {key: 'date', label: 'Data for', render: (t) => shortDay(t.date) + (t.logged === 'backfill' ? '<span class="sub">backfilled</span>' : '')},
+        {key: 'entry_date', label: 'Pretend buy', render: (t) => t.entry_date ? shortDay(t.entry_date) + '<span class="sub">' + (t.lag_days > 1 ? plural(t.lag_days, 'day') + ' late' : 'next close') + '</span>' : '<span class="muted small">' + (t.known_at ? 'In hand ' + inHand(t.known_at) : '-') + '</span>'},
         {key: 'signal', label: 'Signal', render: (t) => '<span class="' + (t.side === 'buy' ? 'up' : 'down') + '">' + esc(names[t.signal].name) + '</span>'},
         {key: 'name', label: 'Stock or area', render: (t) => t.kind === 'stock' ? '<a href="' + stockHref(t.id) + '"><span class="tk">' + esc(tk(t.ticker) || t.name.slice(0, 24)) + '</span></a><span class="sub">' + esc(t.name) + '</span>' : '<b>' + esc(t.name) + '</b>'},
         {key: 'detail', label: 'Why', cls: 'hide-sm', render: (t) => '<span class="muted">' + esc(t.detail) + '</span>'},
