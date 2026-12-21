@@ -40,7 +40,7 @@ import statistics
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from collector import buildup, common
+from collector import buildup, common, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "signals.csv")
 COLUMNS = ["signal", "date", "known_at", "logged", "side", "kind", "id", "ticker", "name", "detail"]
@@ -454,23 +454,19 @@ def _score(rows, dates, pos, px, area_px, bench, company):
             return o[d0], o[d1], "outside"
         return None
 
-    def entry_day(at):
-        """First collection day whose 4pm close came after the data was in hand."""
-        if not at or not at[0].isdigit():
-            return None
-        t = dt.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ET)
-        d0, early = t.date().isoformat(), t.hour < 16
-        for d in dates:
-            if d > d0 or (d == d0 and early and common.is_trading_day(t.date())):
-                return d
-        return None
+    listed = prices.exchanges()
+
+    def entry_day(r):
+        """First collection day whose close could be traded once the data was in hand."""
+        abroad = r["kind"] == "stock" and "US" not in listed.get(r["id"], {"US"})
+        return prices.first_close(r.get("known_at"), dates, abroad)
 
     trades = []
     for r in rows:
         if r["date"] not in pos:
             continue
         t = dict(r)
-        t["entry_date"] = entry_day(r.get("known_at"))
+        t["entry_date"] = entry_day(r)
         i = pos[t["entry_date"]] - 1 if t["entry_date"] else None
         t["results"] = {}
         e = (price(r, t["entry_date"]) or (outside.get(r["id"], {}).get(t["entry_date"]) if r["kind"] == "stock" else None)) \

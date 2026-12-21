@@ -253,6 +253,12 @@ class Builds:
     def theme(self, k, f):
         return self.area_of.get(k) or self.funds[f].get("theme") or "Other"
 
+    def held(self, f, d):
+        """stock -> % of the fund on date d (swaps included)."""
+        x = self._days[f].get(d, {})
+        size = self._na[f].get(d) or sum(v["value"] for v in x.values())
+        return {k: v["value"] / size * 100 for k, v in x.items()} if size else {}
+
     def window(self, f, d, n, partial=False):
         """Fund f on date d against n files earlier (or as far back as there is, if partial)."""
         ds = self.dates[f]

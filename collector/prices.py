@@ -18,6 +18,7 @@ import os
 import time
 
 import requests
+from zoneinfo import ZoneInfo
 
 from collector import common
 
@@ -31,6 +32,7 @@ SUFFIX = {"JP": ".T", "JT": ".T", "TT": ".TW", "GR": ".DE", "GY": ".DE", "HK": "
           "AV": ".VI", "ID": ".IR", "PL": ".LS", "SP": ".SI", "MK": ".KL", "TB": ".BK", "IN": ".NS", "IS": ".NS",
           "C1": ".SS", "CH": ".SS", "CG": ".SS", "CS": ".SZ", "NZ": ".NZ", "BZ": ".SA", "MM": ".MX", "PW": ".WA"}
 US = {"US", "UQ", "UN", "UW", "UA", "UR", "UP", "UF", "UV"}
+ET = ZoneInfo("America/New_York")
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                          "Chrome/131.0.0.0 Safari/537.36"}
 
@@ -48,6 +50,34 @@ def yahoo_symbol(ticker):
     if len(parts) == 1 and parts[0].replace("/", "").replace(".", "").isalpha():
         return parts[0].replace("/", "-").replace(".", "-")
     return None
+
+
+def exchanges():
+    """stock ID -> the exchange codes it trades on ({'US'}, {'JP'} ...), from data/securities.csv."""
+    out = {}
+    path = os.path.join(common.DATA, "securities.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                code = (r["exch_code"] or "").split(" ")[0]
+                if code:
+                    out.setdefault(r["security_id"], set()).add(code)
+    return out
+
+
+CUTOFF = (15, 30)         # US trading ends at 4pm Eastern: data in by 3:30pm leaves time to act
+
+
+def first_close(at, days, abroad=False):
+    """The first of `days` whose market close could really have been traded, for data that came in
+    at `at` (UTC text). Goes by when the tracker GOT the data, never the date on the holdings.
+    Stocks abroad: Asia's day is already over in the US morning, so only a later date counts."""
+    if not at or not at[:1].isdigit():
+        return None
+    t = dt.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ET)
+    d0 = t.date().isoformat()
+    same_day = not abroad and (t.hour, t.minute) < CUTOFF and common.is_trading_day(t.date())
+    return next((d for d in days if d > d0 or (d == d0 and same_day)), None)
 
 
 def watch_list():

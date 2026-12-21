@@ -37,7 +37,7 @@ import statistics
 from collections import defaultdict
 
 from collector import paper
-from collector import buildup, common, health, insights
+from collector import buildup, combos, common, health, insights, labels
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -724,6 +724,14 @@ def build():
     builds = buildup.Builds(funds, fund_dates, slim, stats, all_recs, stock_list, names, swaps, load_ids())
     write("signals/buildups.json", builds.page(all_dates, flows))
     write("paper.json", paper.build(all_dates, all_recs, slim, seen_names, stats, funds, area_of, builds))
+    # Combos: managers' moves point at a category, and its ETF is the pretend buy (collector/combos.py).
+    known = {}
+    for fund in funds:
+        for d in fund_dates[fund]:
+            with open(os.path.join(common.DATA, "holdings", fund, d + ".csv"), encoding="utf-8") as f:
+                known[(fund, d)] = (next(csv.DictReader(f), None) or {}).get("collected_at") or ""
+    write("combos.json", combos.build(all_dates, builds, funds, stats, known))
+    labels.log(builds.area_of)
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:
         for h in st_["holders"]:

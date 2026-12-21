@@ -83,13 +83,82 @@ def note_response(url, r):
         print("response note skipped:", e)
 
 
+def page_text(raw):
+    """What a page says: the words and numbers a person sees, one per line, then any data the
+    page carries inside its code (several companies put their numbers only there)."""
+    import html as h
+    data = re.findall(r'(?is)<script[^>]*(?:application/json|__NEXT_DATA__)[^>]*>(.*?)</script>', raw)
+    data += re.findall(r"self\.__next_f\.push\((.*?)\)</script>", raw, re.S)
+    data += [h.unescape(x) for x in re.findall(r'="([\[{]&quot;[^"]{200,}|[\[{]&#34;[^"]{200,})"', raw)]
+    t = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>|<!--.*?-->", " ", raw)
+    t = re.sub(r"(?i)<(br|/p|/div|/tr|/li|/h\d|/td|/th|/dd|/dt|/option)\b[^>]*>", "\n", t)
+    t = h.unescape(re.sub(r"<[^>]+>", " ", t))
+    lines = [x for x in (re.sub(r"\s+", " ", line).strip() for line in t.split("\n")) if x]
+    return "\n".join(lines + ["[data inside the page]"] * bool(data) + data)
+
+
+PAGE_COPIES = 2           # at most this many copies of one page a day (morning and evening)
+_PAGES = None
+
+
+def keep_page(url, r):
+    """data/pages/{day}.jsonl.gz: the full text of every fund page or data answer, when it changes.
+    The readers only take the numbers used today. Everything else a page shows (price, premium,
+    spread, fee, sector split, notices ...) is overwritten by the company the next day, so the
+    whole text is kept for ideas nobody has had yet. Never stops a download if it fails."""
+    global _PAGES
+    try:
+        import gzip
+        import hashlib
+        import json
+        kind = r.headers.get("Content-Type", "").lower()
+        if r.status_code != 200 or not ("html" in kind or "json" in kind):
+            return
+        text = page_text(r.text) if "html" in kind else r.text
+        if len(text) < 200:
+            return
+        path = os.path.join(DATA, "pages", "seen.csv")
+        if _PAGES is None:
+            _PAGES = {}
+            if os.path.exists(path):
+                with open(path, newline="", encoding="utf-8") as f:
+                    _PAGES = {x["url"]: (x["sha256"], x["day"], int(x["copies"])) for x in csv.DictReader(f)}
+        digest, day = hashlib.sha256(text.encode("utf-8")).hexdigest(), COLLECTED_AT[:10]
+        was = _PAGES.get(url, ("", "", 0))
+        copies = was[2] if was[1] == day else 0
+        if was[0] == digest or copies >= PAGE_COPIES:
+            return
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with gzip.open(os.path.join(DATA, "pages", day + ".jsonl.gz"), "at", encoding="utf-8") as f:
+            f.write(json.dumps({"at": COLLECTED_AT, "url": url, "text": text}, ensure_ascii=False) + "\n")
+        _PAGES[url] = (digest, day, copies + 1)
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["url", "sha256", "day", "copies"])
+            w.writerows([u, *v] for u, v in sorted(_PAGES.items()))
+    except Exception as e:
+        print("page text skipped:", e)
+
+
+_PATIENCE = 240           # seconds one run may spend waiting for sites that ask us to slow down
+
+
 def get(url, tries=3, **kwargs):
     """Download a page or file, retrying a couple of times if it fails."""
+    global _PATIENCE
     last = None
     for attempt in range(tries):
         try:
             r = requests.get(url, headers=HEADERS, timeout=60, **kwargs)
             note_response(url, r)
+            keep_page(url, r)
+            if r.status_code in (429, 503) and attempt < tries - 1 and _PATIENCE > 0:
+                # The site asked us to slow down: wait as long as it says (a minute at most), then try again.
+                wait = to_number(r.headers.get("Retry-After")) or 20 * (attempt + 1)
+                wait = min(max(wait, 5), 60)
+                _PATIENCE -= wait
+                time.sleep(wait)
+                continue
             return r
         except requests.RequestException as e:
             last = e
