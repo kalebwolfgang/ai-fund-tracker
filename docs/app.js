@@ -570,6 +570,72 @@
   }
 
   /* ---------- one stock ---------- */
+  /* ---------- Paper trades: signals logged each day and scored later (no real money) ---------- */
+  async function paperPage() {
+    const p = await get('paper.json');
+    const pr = params();
+    let h = pr.get('h') || '10', sig = pr.get('sig') || '';
+    if (!p.horizons.map(String).includes(h)) h = '10';
+    page('<h1>Paper trades</h1><p class="lede">Each signal is logged on the day it fires and scored like a pretend buy at the next day\'s price. ' +
+      'A buy signal wins when the stock beats QQQ; a sell signal wins when it does worse. No real money, no AI. ' +
+      'Data since ' + day(p.first_date) + ', so scores fill in as the days add up.</p>' +
+      '<div class="controls"><div class="periods" role="group" aria-label="Check after" id="p-h"></div><span class="note">collection days after the pretend buy</span></div>' +
+      '<h2>How each signal is doing</h2><div id="p-sigs"></div>' +
+      '<h2>Best managers so far</h2><p class="note">Every new buy by each fund company\'s managers (index funds left out), scored the same way.</p><div id="p-co"></div>' +
+      '<h2>Signal log</h2><div class="controls"><select id="p-sig" aria-label="Signal"><option value="">All signals</option>' +
+      p.signals.filter((s) => s.key !== 'new_buy').map((s) => '<option value="' + s.key + '">' + esc(s.name) + '</option>').join('') + '</select></div><div id="p-log"></div>');
+    const hBox = main.querySelector('#p-h'), sel = main.querySelector('#p-sig');
+    sel.value = sig;
+    p.horizons.forEach((x) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = x + ' days'; b.setAttribute('aria-pressed', String(x) === h);
+      b.onclick = () => { h = String(x); hBox.querySelectorAll('button').forEach((y) => y.setAttribute('aria-pressed', y === b)); draw(); };
+      hBox.appendChild(b);
+    });
+    sel.onchange = () => { sig = sel.value; draw(); };
+    const signedPct = (v) => v == null ? '<span class="muted">-</span>' : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
+    const winCell = (v, n) => v == null ? '<span class="muted">-</span>' : '<b class="' + (v >= 55 ? 'up' : v <= 45 ? 'down' : '') + '">' + v + '%</b><span class="sub">of ' + n + '</span>';
+    function draw() {
+      setParams({h: h === '10' ? '' : h, sig});
+      main.querySelector('#p-sigs').innerHTML = '';
+      mount('#p-sigs', table([
+        {key: 'name', label: 'Signal', render: (s) => '<b>' + esc(s.name) + '</b><span class="sub">' + esc(s.help) + '</span>'},
+        {key: 'side', label: 'Side', render: (s) => '<span class="' + (s.side === 'buy' ? 'up' : 'down') + '">' + (s.side === 'buy' ? 'Buy' : 'Sell') + '</span>'},
+        {key: 'fired', label: 'Fired', num: true},
+        {key: 'scored', label: 'Scored', num: true, sortValue: (s) => s[h].n, render: (s) => s[h].n},
+        {key: 'ret', label: 'Avg change', num: true, sortValue: (s) => s[h].ret, render: (s) => signedPct(s[h].ret)},
+        {key: 'vs', label: 'Avg vs QQQ', num: true, sortValue: (s) => s[h].vs, render: (s) => signedPct(s[h].vs)},
+        {key: 'win', label: 'Win rate', num: true, sortValue: (s) => s[h].win, render: (s) => winCell(s[h].win, s[h].n)},
+      ], p.signals, {}));
+      main.querySelector('#p-co').innerHTML = '';
+      const cos = p.by_company.filter((c) => c.fired);
+      if (cos.length) mount('#p-co', table([
+        {key: 'company', label: 'Fund company', render: (c) => esc(c.company)},
+        {key: 'fired', label: 'New buys', num: true},
+        {key: 'scored', label: 'Scored', num: true, sortValue: (c) => c[h].n, render: (c) => c[h].n},
+        {key: 'vs', label: 'Avg vs QQQ', num: true, sortValue: (c) => c[h].vs, render: (c) => signedPct(c[h].vs)},
+        {key: 'win', label: 'Win rate', num: true, sortValue: (c) => c[h].win, render: (c) => winCell(c[h].win, c[h].n)},
+      ], cos, {sort: 'fired'}));
+      else main.querySelector('#p-co').innerHTML = '<p class="empty-sm">No new buys logged yet.</p>';
+      const names = Object.fromEntries(p.signals.map((s) => [s.key, s]));
+      const log = p.trades.filter((t) => !sig || t.signal === sig);
+      main.querySelector('#p-log').innerHTML = '';
+      if (!log.length) { main.querySelector('#p-log').innerHTML = '<p class="empty-sm">Nothing logged for this signal yet.</p>'; return; }
+      const STATUS = {waiting: 'Waiting for the next day\'s price', open: 'Bought, checking in later', 'no price': 'No price (no fund holds it now)'};
+      mount('#p-log', table([
+        {key: 'date', label: 'Fired', render: (t) => shortDay(t.date)},
+        {key: 'signal', label: 'Signal', render: (t) => '<span class="' + (t.side === 'buy' ? 'up' : 'down') + '">' + esc(names[t.signal].name) + '</span>'},
+        {key: 'name', label: 'Stock or area', render: (t) => t.kind === 'stock' ? '<a href="' + stockHref(t.id) + '"><span class="tk">' + esc(tk(t.ticker) || t.name.slice(0, 24)) + '</span></a><span class="sub">' + esc(t.name) + '</span>' : '<b>' + esc(t.name) + '</b>'},
+        {key: 'detail', label: 'Why', cls: 'hide-sm', render: (t) => '<span class="muted">' + esc(t.detail) + '</span>'},
+        {key: 'res', label: 'Result', num: true, sortValue: (t) => t.results[h] ? t.results[h].vs : null, render: (t) => {
+          const r = t.results[h];
+          if (!r) return '<span class="muted small">' + esc(STATUS[t.status] || 'Checking in later') + '</span>';
+          return signedPct(r.ret) + '<span class="sub">' + signed(r.vs, 1) + ' vs ' + r.bench + (r.win ? ', win' : ', loss') + '</span>';
+        }},
+      ], log, {sort: 'date', page: 50}));
+    }
+    draw();
+  }
+
   /* ---------- Rankings: every stock's buying and selling, ranked many ways ----------
      Reads the month files for the chosen range. Counts are funds (one per fund per side);
      dollars add up each move's estimated dollars. */
@@ -1698,7 +1764,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'home', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {home: 'home', rank: 'rank', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
+    const nav = {home: 'home', rank: 'rank', paper: 'paper', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -1712,6 +1778,7 @@
       else if (name === 'maps') await maps();
       else if (name === 'overlap') await overlap();
       else if (name === 'rank') await rank();
+      else if (name === 'paper') await paperPage();
       else if (name === 'overview' || name === 'today') await today();
       else await home();
     } catch (e) {

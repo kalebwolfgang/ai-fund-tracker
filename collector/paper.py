@@ -1,0 +1,331 @@
+"""Paper trading: log trading signals from the funds' moves and score them later.
+
+No AI and no real money. Every daily build:
+1. works out which signals fired on each collection day, using only data up to
+   that day (no peeking ahead),
+2. adds new ones to the ledger data/paper/signals.csv (old rows are never
+   rewritten, so the record shows what fired at the time),
+3. scores every signal: a pretend buy at the close of the next collection day,
+   checked 5, 10 and 20 collection days later against QQQ (SPY where QQQ has no
+   price yet). A sell signal "wins" when the stock does worse than the benchmark.
+
+Prices come from the funds' own files (the median price across the funds that
+hold the stock that day), so no outside price feed is needed. A stock no fund
+holds anymore has no price and can't be scored. Area signals are scored on the
+area's theme funds (their average daily price change).
+
+Index funds (bucket Confirmer) are left out of every signal, so their scheduled
+rebalances never count; "manager" means every other fund. Moves on a day a whole
+fund grew or shrank evenly (a resize) are left out too. Holdings-based signals
+start once 90% of the funds have a file, so the first days don't fire everything.
+"""
+import csv
+import os
+import statistics
+from collections import defaultdict
+
+from collector import common
+
+LEDGER = os.path.join(common.DATA, "paper", "signals.csv")
+COLUMNS = ["signal", "date", "side", "kind", "id", "ticker", "name", "detail"]
+HORIZONS = (5, 10, 20)
+WINDOW = 5            # collection days looked back for herding, exits and area sums
+COOLDOWN = 20         # collection days before the same signal can fire again on the same thing
+INDEX = "Confirmer"
+REFILL = 3            # collection days at the end of the ledger that may still get late rows
+
+SIGNALS = [
+    # key, side, kind (stock or area), name, what it means
+    ("herding", "buy", "stock", "Herding",
+     "3 or more fund companies (not index funds) bought it new within 5 days"),
+    ("big_bet", "buy", "stock", "Big new bet",
+     "A manager opened a new position at 2% or more of the fund"),
+    ("against_flow", "buy", "stock", "Buying against the flow",
+     "A manager bought or added while money was leaving the fund"),
+    ("early", "buy", "stock", "Early before the crowd",
+     "3 or more manager companies hold it and no index fund does yet"),
+    ("area_turn", "buy", "area", "Area turning",
+     "Managers' net dollars into an area flipped from out to in over 5 days"),
+    ("new_buy", "buy", "stock", "Every new buy",
+     "Any manager's new position; scored by fund company to find the best managers"),
+    ("exit_cluster", "sell", "stock", "Exit cluster",
+     "2 or more fund companies (not index funds) sold out of it within 5 days"),
+    ("crowding", "sell", "stock", "Crowding",
+     "40% or more of the tracked dollars in it sit in funds losing money (5%+ over 5 days)"),
+    ("money_in_mgr_out", "sell", "area", "Money in, managers selling",
+     "New money came into an area's funds over 5 days while their managers were net sellers"),
+]
+SIG = {s[0]: s for s in SIGNALS}
+
+
+def _usable(c):
+    # Index funds are left out everywhere, so a busy day only matters for them; a
+    # manager's busy day is still real buying. A whole-fund resize is not a choice.
+    return c.get("resize_pct") is None
+
+
+def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
+    """slim: fund -> date -> stock -> {price, value, ...}; seen_names: stock -> (name, ticker)."""
+    dates = list(all_dates)
+    pos = {d: i for i, d in enumerate(dates)}
+    company = {f: v["company"] for f, v in funds.items()}
+    bucket = {f: v["bucket"] for f, v in funds.items()}
+    theme = {f: v.get("theme") or "" for f, v in funds.items()}
+
+    # ---- prices ----
+    px = defaultdict(dict)        # stock -> date -> price
+    names = {}
+    holders = defaultdict(lambda: defaultdict(list))   # date -> stock -> [(fund, value)]
+    for k, (n, t) in seen_names.items():
+        names[k] = (t or "", n or "")
+    for f, by_d in slim.items():
+        for d, stocks in by_d.items():
+            for k, x in stocks.items():
+                if x.get("price"):
+                    px[k].setdefault(d, []).append(x["price"])
+        # holdings carry forward to days a fund hasn't posted yet, so a late fund
+        # doesn't look like it sold everything
+        cur = None
+        for d in dates:
+            cur = by_d.get(d, cur)
+            if cur:
+                for k, x in cur.items():
+                    holders[d][k].append((f, x.get("value") or 0))
+    for k, by in px.items():
+        for d, v in by.items():
+            by[d] = statistics.median(v)
+    bench = {}
+    for b in ("QQQ", "SPY"):
+        p = os.path.join(common.DATA, "benchmarks", b + ".csv")
+        bench[b] = {}
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as fh:
+                bench[b] = {r["date"]: float(r["nav"]) for r in csv.DictReader(fh) if r["nav"]}
+    # area baskets: average daily NAV change of each theme's funds, chained
+    navs = defaultdict(dict)
+    for f, by in stats.items():
+        for d, s in by.items():
+            if s.get("nav"):
+                navs[f][d] = s["nav"]
+    area_px = defaultdict(dict)
+    for a in {theme[f] for f in funds}:
+        fs = [f for f in funds if theme[f] == a]
+        level = 100.0
+        for i, d in enumerate(dates):
+            if i:
+                ch = [navs[f][d] / navs[f][dates[i - 1]] - 1 for f in fs
+                      if navs[f].get(d) and navs[f].get(dates[i - 1])]
+                if ch:
+                    level *= 1 + statistics.mean(ch)
+            area_px[a][d] = level
+
+    # ---- moves by date (managers only, clean days) ----
+    by_date = defaultdict(list)
+    for c in recs:
+        by_date[c["date"]].append(c)
+
+    def area(sid, f):
+        return area_of.get(sid) or theme.get(f) or "Other"
+
+    fired = []
+    last_fire = {}
+
+    def fire(key, d, ident, detail, label=None):
+        if (key, ident) in last_fire and pos[d] - pos[last_fire[(key, ident)]] < COOLDOWN:
+            return
+        last_fire[(key, ident)] = d
+        s = SIG[key]
+        t, n = names.get(ident, ("", label or ident)) if s[2] == "stock" else ("", ident)
+        fired.append({"signal": key, "date": d, "side": s[1], "kind": s[2], "id": ident,
+                      "ticker": t, "name": n, "detail": detail})
+
+    flow_usd = defaultdict(dict)     # fund -> date -> dollars in (+) or out (-)
+    for c in recs:
+        na = (stats.get(c["fund"], {}).get(c["date"]) or {}).get("net_assets_usd")
+        if c.get("flow_pct") is not None and na:
+            flow_usd[c["fund"]][c["date"]] = c["flow_pct"] / 100 * na
+
+    def area_net(win):
+        net, buyers = defaultdict(float), defaultdict(set)
+        for d in win:
+            for c in by_date.get(d, []):
+                f = c["fund"]
+                if bucket[f] == INDEX or not _usable(c):
+                    continue
+                for kind in ("added", "raised", "sold", "cut"):
+                    for it in c[kind]:
+                        a = area(it["id"], f)
+                        u = it.get("usd") or 0
+                        if kind in ("added", "raised"):
+                            net[a] += u
+                            buyers[a].add(company[f])
+                        else:
+                            net[a] -= u
+        return net, buyers
+
+    # the first day most funds have a file: holdings signals compare against it
+    first_full = len(dates)
+    for i, d in enumerate(dates):
+        if len({f for f, _ in (h for hs in holders.get(d, {}).values() for h in hs)}) >= 0.9 * len(funds):
+            first_full = i
+            break
+    prev_early, prev_crowd, prev_area, prev_mimo = set(), set(), None, set()
+    for i, d in enumerate(dates):
+        win = dates[max(0, i - WINDOW + 1): i + 1]
+        today = [c for c in by_date.get(d, []) if bucket[c["fund"]] != INDEX and _usable(c)]
+
+        # every new buy, big bets, against the flow
+        for c in today:
+            f = c["fund"]
+            for it in c["added"]:
+                fire("new_buy", d, it["id"], f + " (" + company[f] + "), " + str(round(it.get("weight") or 0, 2)) + "% of the fund")
+                last_fire.pop(("new_buy", it["id"]), None)       # every new buy counts
+                if (it.get("weight") or 0) >= 2:
+                    fire("big_bet", d, it["id"], f + " (" + company[f] + ") opened it at " + str(round(it["weight"], 2)) + "%")
+            for it in c["added"] + c["raised"]:
+                if it.get("against_flow"):
+                    fire("against_flow", d, it["id"], f + " (" + company[f] + ") bought while money left the fund ("
+                         + str(c.get("flow_pct")) + "%)")
+
+        # herding and exit clusters (fire on a day the stock got one of the moves)
+        new_by, out_by = defaultdict(set), defaultdict(set)
+        for wd in win:
+            for c in by_date.get(wd, []):
+                if bucket[c["fund"]] == INDEX or not _usable(c):
+                    continue
+                for it in c["added"]:
+                    new_by[it["id"]].add(company[c["fund"]])
+                for it in c["sold"]:
+                    out_by[it["id"]].add(company[c["fund"]])
+        moved_today = {it["id"] for c in today for it in c["added"]}
+        for k, cs in new_by.items():
+            if len(cs) >= 3 and k in moved_today:
+                fire("herding", d, k, str(len(cs)) + " companies: " + ", ".join(sorted(cs)))
+        sold_today = {it["id"] for c in today for it in c["sold"]}
+        for k, cs in out_by.items():
+            if len(cs) >= 2 and k in sold_today:
+                fire("exit_cluster", d, k, str(len(cs)) + " companies sold out: " + ", ".join(sorted(cs)))
+
+        # early before the crowd / crowding (from holdings; the first day is only a baseline)
+        hold = holders.get(d, {})
+        early, crowd = set(), set()
+        shrinking = set()
+        for f in funds:
+            fl = [flow_usd[f].get(wd) for wd in win]
+            na = (stats.get(f, {}).get(d) or {}).get("net_assets_usd")
+            if na and sum(x for x in fl if x) <= -0.05 * na:
+                shrinking.add(f)
+        for k, hs in hold.items():
+            mgr = {company[f] for f, _ in hs if bucket[f] != INDEX}
+            idx = [f for f, _ in hs if bucket[f] == INDEX]
+            if len(mgr) >= 3 and not idx:
+                early.add(k)
+            tot = sum(v for _, v in hs)
+            if len(hs) >= 3 and tot > 0 and sum(v for f, v in hs if f in shrinking) >= 0.4 * tot:
+                crowd.add(k)
+        if i > first_full:
+            for k in early - prev_early:
+                fire("early", d, k, "Held by " + str(len({company[f] for f, _ in hold[k]})) + " manager companies, no index fund")
+            for k in crowd - prev_crowd:
+                fire("crowding", d, k, "Most of its tracked dollars sit in funds losing money")
+        prev_early, prev_crowd = early, crowd
+
+        # areas
+        if i > first_full:
+            net, buyers = area_net(win)
+            if prev_area is not None:
+                for a, v in net.items():
+                    if v > 0 and prev_area.get(a, 0) <= 0 and len(buyers[a]) >= 2:
+                        fire("area_turn", d, a, "Net $" + format(round(v / 1e6, 1), ",") + "M in from " + str(len(buyers[a])) + " companies")
+            prev_area = net
+            money = defaultdict(float)
+            for f in funds:
+                for wd in win:
+                    money[theme[f]] += flow_usd[f].get(wd) or 0
+            mimo = {a for a in money if money[a] > 0 and net.get(a, 0) < 0}
+            for a in mimo - prev_mimo:
+                fire("money_in_mgr_out", d, a, "$" + format(round(money[a] / 1e6, 1), ",") + "M into its funds, managers net $"
+                     + format(round(-net[a] / 1e6, 1), ",") + "M out")
+            prev_mimo = mimo
+
+    ledger = _update_ledger(fired, dates)
+    return _score(ledger, dates, pos, px, area_px, bench, company)
+
+
+def _update_ledger(fired, dates):
+    """Append new signals; never rewrite old ones. The last few days may still
+    get rows, since some companies post a day late."""
+    rows = []
+    if os.path.exists(LEDGER):
+        with open(LEDGER, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+    key = lambda r: (r["signal"], r["date"], r["id"], r["detail"])
+    have = {key(r) for r in rows}
+    last = max((r["date"] for r in rows), default=None)
+    cutoff = None
+    if last and last in dates:
+        cutoff = dates[max(0, dates.index(last) - REFILL)]
+    new = [r for r in fired if key(r) not in have and (cutoff is None or r["date"] >= cutoff)]
+    if new or not os.path.exists(LEDGER):
+        rows += [{k: r[k] for k in COLUMNS} for r in new]
+        rows.sort(key=lambda r: (r["date"], r["signal"], r["id"]))
+        os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+        with open(LEDGER, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=COLUMNS)
+            w.writeheader()
+            w.writerows(rows)
+    return rows
+
+
+def _score(rows, dates, pos, px, area_px, bench, company):
+    def price(r, d):
+        return (area_px.get(r["id"], {}) if r["kind"] == "area" else px.get(r["id"], {})).get(d)
+
+    trades = []
+    for r in rows:
+        if r["date"] not in pos:
+            continue
+        i = pos[r["date"]]
+        t = dict(r)
+        t["entry_date"] = dates[i + 1] if i + 1 < len(dates) else None
+        t["results"] = {}
+        e = price(r, t["entry_date"]) if t["entry_date"] else None
+        if e:
+            for h in HORIZONS:
+                j = i + 1 + h
+                if j >= len(dates):
+                    continue
+                x = price(r, dates[j])
+                if not x:
+                    continue
+                b = "QQQ" if bench["QQQ"].get(t["entry_date"]) and bench["QQQ"].get(dates[j]) else "SPY"
+                b0, b1 = bench[b].get(t["entry_date"]), bench[b].get(dates[j])
+                ret = (x / e - 1) * 100
+                ex = ret - (b1 / b0 - 1) * 100 if b0 and b1 else None
+                win = None if ex is None else (ex > 0 if r["side"] == "buy" else ex < 0)
+                t["results"][str(h)] = {"ret": round(ret, 2), "vs": None if ex is None else round(ex, 2), "bench": b, "win": win}
+        t["status"] = "waiting" if not t["entry_date"] else ("no price" if not e else ("scored" if t["results"] else "open"))
+        trades.append(t)
+
+    def summarize(ts):
+        out = {"fired": len(ts)}
+        for h in HORIZONS:
+            done = [t["results"][str(h)] for t in ts if str(h) in t["results"] and t["results"][str(h)]["vs"] is not None]
+            out[str(h)] = {"n": len(done),
+                           "ret": round(statistics.mean(x["ret"] for x in done), 2) if done else None,
+                           "vs": round(statistics.mean(x["vs"] for x in done), 2) if done else None,
+                           "win": round(100 * sum(1 for x in done if x["win"]) / len(done)) if done else None}
+        return out
+
+    sigs = []
+    for key, side, kind, name, help_ in SIGNALS:
+        ts = [t for t in trades if t["signal"] == key]
+        sigs.append(dict(key=key, side=side, kind=kind, name=name, help=help_, **summarize(ts)))
+    by_company = []
+    nb = [t for t in trades if t["signal"] == "new_buy"]
+    for co in sorted({t["detail"].split("(")[1].split(")")[0] for t in nb if "(" in t["detail"]}):
+        ts = [t for t in nb if "(" + co + ")" in t["detail"]]
+        by_company.append(dict(company=co, **summarize(ts)))
+    recent = sorted((t for t in trades if t["signal"] != "new_buy"), key=lambda t: (t["date"], t["signal"]), reverse=True)[:400]
+    return {"horizons": list(HORIZONS), "first_date": dates[0] if dates else None, "latest_date": dates[-1] if dates else None,
+            "signals": sigs, "by_company": by_company, "trades": recent}

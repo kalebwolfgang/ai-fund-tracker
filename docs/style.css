@@ -353,3 +353,4 @@ td.bar-cell .half i { display: block; height: 100%; }
 td.bar-cell .half i.neg { background: var(--out); border-radius: 3px 0 0 3px; }
 td.bar-cell .half i.pos { background: var(--in); border-radius: 0 3px 3px 0; }
 @media (max-width: 640px) { td.bar-cell { min-width: 90px; } }
+.small { font-size: 12.5px; }

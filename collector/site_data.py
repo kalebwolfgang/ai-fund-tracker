@@ -35,6 +35,7 @@ import re
 import statistics
 from collections import defaultdict
 
+from collector import paper
 from collector import common, health, insights
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
@@ -701,6 +702,9 @@ def build():
         by_month[c["date"][:7]].append(c)
     for mo, recs in by_month.items():
         write("moves/" + mo + ".json", build_moves(recs, stock_list, funds))
+    # Paper trading: signals logged to data/paper/signals.csv and scored (no AI, no real money).
+    write("paper.json", paper.build(all_dates, all_recs, slim, seen_names, stats, funds,
+                                    {st["id"]: st.get("theme") or "" for st in stock_list}))
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:
         for h in st_["holders"]:
