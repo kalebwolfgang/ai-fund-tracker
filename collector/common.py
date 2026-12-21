@@ -289,7 +289,7 @@ def guess_line_type(name="", security_type="", ticker="", money_market_flag=""):
         return "cash"
     if str(money_market_flag).strip().upper() in ("Y", "YES", "TRUE", "1"):
         return "money_market"
-    if re.search(r"\bSWAP\b|\bTRS\b", text):
+    if re.search(r"\bSWAP\b|\bTRS\b|\bSWP\b", text):     # SWP: Roundhill's short form (DRAM, Dec 18, 2026)
         return "swap"
     MONTH_YEAR = r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s?\d{2}\b"
     if "FUTURE" in str(security_type).upper() or re.search(r"E-MINI|\bFUT\b|\bFUTURES?\b.*" + MONTH_YEAR, text):
