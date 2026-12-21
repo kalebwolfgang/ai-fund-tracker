@@ -22,6 +22,7 @@ new_buy,2026-12-16,2026-12-17T07:55:07Z,backfill,buy,stock,BBG0118LR3P8,ANT,ANTH
 new_buy,2026-12-16,2026-12-17T07:55:07Z,backfill,buy,stock,BBG0118LR3P8,ANT,ANTHROPIC PBC CL A,"XDAT (Franklin Templeton), 4.02% of the fund"
 new_buy,2026-12-16,2026-12-17T15:38:31Z,backfill,buy,stock,BBG01BNNTQP2,NAMS,NEWAMSTERDAM PHARMA CO NV COMMON STOCK,"TDNA (T. Rowe Price), 0.35% of the fund"
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Defense,,Defense,Net $5.2M in from 5 companies
+area_turn,2026-12-17,2026-12-19T01:01:59Z,live,buy,area,Defense,,Defense,Net $4.4M in from 4 companies
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Health and biotech,,Health and biotech,Net $0.4M in from 4 companies
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,"Power, nuclear and infrastructure",,"Power, nuclear and infrastructure",Net $20.1M in from 2 companies
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Semiconductors and memory,,Semiconductors and memory,Net $93.0M in from 5 companies
@@ -40,6 +41,7 @@ new_buy,2026-12-17,2026-12-18T07:30:58Z,backfill,buy,stock,BBG011ZTRJ49,CRWV,Cor
 area_turn,2026-12-18,2026-12-21T13:01:55Z,backfill,buy,area,Cloud and data centers,,Cloud and data centers,Net $89.4M in from 3 companies
 area_turn,2026-12-18,2026-12-21T21:14:03Z,live,buy,area,Cloud and data centers,,Cloud and data centers,Net $90.7M in from 4 companies
 area_turn,2026-12-18,2026-12-21T13:01:55Z,backfill,buy,area,Components and optics,,Components and optics,Net $3.2M in from 2 companies
+area_turn,2026-12-18,2026-12-21T21:14:03Z,live,buy,area,Connectivity,,Connectivity,Net $0.7M in from 2 companies
 big_bet,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG001S5PQL7,AMZN,AMAZON.COM INC,ARTY (BlackRock) opened it at 4.43%
 big_bet,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001S5TD05,MSFT,MICROSOFT CORP,AIBF (BlackRock) opened it at 2.0%
 big_bet,2026-12-18,2026-12-19T01:01:59Z,backfill,buy,stock,BBG001S68BK8,TSEM,TOWER SEMICONDUCTOR LTD,LYTE (Roundhill) opened it at 5.11%
@@ -91,10 +93,13 @@ c_two_new,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG00ZXBJ162,MRVL,M
 early,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001S76R05,BMRN,BIOMARIN PHARMACEUTICAL,"Held by 3 manager companies, no index fund"
 early,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG001S8QPN0,053800 KQ,AHNLAB INC,"Held by 3 manager companies, no index fund"
 early,2026-12-18,2026-12-19T07:37:06Z,backfill,buy,stock,BBG001SGH9Y6,3081,LANDMARK OPTOELECTRONICS CORP.,"Held by 3 manager companies, no index fund"
+early,2026-12-18,2026-12-21T13:01:55Z,live,buy,stock,BBG008NVB1F7,MNST,MONSTER BEVERAGE,"Held by 3 manager companies, no index fund"
+exit_cluster,2026-12-18,2026-12-20T01:01:48Z,live,sell,stock,BBG001T21JT7,IRDM,Iridium Communications Inc,"2 companies sold out: BlackRock, Roundhill"
 exit_cluster,2026-12-18,2026-12-19T17:14:11Z,backfill,sell,stock,BBG001T21KQ7,WDAY,WORKDAY INC CLASS A,"2 companies sold out: BlackRock, JPMorgan"
 exit_cluster,2026-12-18,2026-12-21T13:01:55Z,backfill,sell,stock,BBG001T4JFC0,NOW,SERVICENOW INC,"2 companies sold out: Franklin Templeton, Neuberger Berman"
 exit_cluster,2026-12-18,2026-12-21T08:36:49Z,backfill,sell,stock,BBG007DLZ629,RYTM,RHYTHM PHARMACEUTICALS,"2 companies sold out: Goldman Sachs, T. Rowe Price"
 herding,2026-12-18,2026-12-21T13:01:55Z,backfill,buy,stock,BBG0118LR3P8,ANT,ANTHROPIC PBC CL A,"3 companies: BlackRock, Franklin Templeton, Neuberger Berman"
+money_in_mgr_out,2026-12-18,2026-12-21T21:14:03Z,live,sell,area,AI and software,,AI and software,"$5.1M into its funds, managers net $32.7M out"
 money_in_mgr_out,2026-12-18,2026-12-21T13:01:55Z,backfill,sell,area,Cybersecurity,,Cybersecurity,"$8.7M into its funds, managers net $272.0M out"
 money_in_mgr_out,2026-12-18,2026-12-21T21:14:03Z,live,sell,area,Cybersecurity,,Cybersecurity,"$8.7M into its funds, managers net $273.1M out"
 new_buy,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001S5N8V8,AAPL,APPLE INC,"AIBF (BlackRock), 1.96% of the fund"
