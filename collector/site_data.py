@@ -11,6 +11,7 @@ data/fund_stats.csv, funds.csv) and writes:
     docs/data/stocks.json    every stock held today, with every fund that holds it
     docs/data/funds.json     the fund list with size and money in or out
     docs/data/funds/{FUND}.json   one fund: holdings, history, changes
+    docs/data/signals/buildups.json   positions and themes managers are building (collector/buildup.py)
 
 How a change is decided (stock lines only, compared with the fund's own
 previous file):
@@ -36,7 +37,7 @@ import statistics
 from collections import defaultdict
 
 from collector import paper
-from collector import common, health, insights
+from collector import buildup, common, health, insights
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -64,7 +65,7 @@ def load_funds():
     with open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
             funds[r["ticker"]] = {"company": r["company"], "bucket": r["bucket"], "name": (r.get("name") or "").strip(),
-                                  "theme": (r.get("theme") or "").strip()}
+                                  "theme": (r.get("theme") or "").strip(), "style": (r.get("style") or "").strip()}
     return funds
 
 
@@ -99,6 +100,19 @@ def load_links():
 
 LINKS = {}
 US_EXCH = {"US", "UN", "UW", "UQ", "UA", "UR", "UP", "UF", "UV", "UD", "UX"}
+
+
+def load_ids():
+    """CUSIP and SEDOL -> security ID (from the lookup cache), to match swap lines to their stock."""
+    out = {}
+    path = os.path.join(common.DATA, "securities.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                kind, _, code = r["lookup"].partition(":")
+                if r["security_id"] and kind in ("ID_CUSIP", "ID_SEDOL"):
+                    out[code] = LINKS.get(r["security_id"], r["security_id"])
+    return out
 
 
 def load_figi_tickers():
@@ -432,6 +446,7 @@ def build():
     private_lines = []     # (fund, date, stock, line name, shares, value) for private-company marks
     seen_names = {}        # stock -> (name, ticker), latest seen anywhere
     histories = {}
+    swaps = defaultdict(dict)   # fund -> {date: [(line name, shares, value, code)]}, for build-ups
 
     # First pass: read every file once; note each fund's median share move per day.
     loaded = {}
@@ -458,6 +473,7 @@ def build():
             if prev is not None:
                 mv = share_moves(prev, stocks)
                 medians[(fund, d)] = statistics.median(mv.values()) if mv else None
+            swaps[fund][d] = [(ln["name"], ln["shares"], ln["value"], ln["ticker"]) for ln in lines if ln["type"] == "swap"]
             for ln in lines:
                 if ln["type"] == "stock" and (ln["restricted"] or ln["id"].startswith(("PRIVATE:", "UNMATCHED:"))) \
                         and not ln.get("value_est"):
@@ -703,8 +719,11 @@ def build():
     for mo, recs in by_month.items():
         write("moves/" + mo + ".json", build_moves(recs, stock_list, funds))
     # Paper trading: signals logged to data/paper/signals.csv and scored (no AI, no real money).
-    write("paper.json", paper.build(all_dates, all_recs, slim, seen_names, stats, funds,
-                                    {st["id"]: st.get("theme") or "" for st in stock_list}))
+    area_of = {st["id"]: st.get("theme") or "" for st in stock_list}
+    # Build-ups and rotation: what managers chose to buy and sell over 5 and 20 days, in shares.
+    builds = buildup.Builds(funds, fund_dates, slim, stats, all_recs, stock_list, names, swaps, load_ids())
+    write("signals/buildups.json", builds.page(all_dates, flows))
+    write("paper.json", paper.build(all_dates, all_recs, slim, seen_names, stats, funds, area_of, builds))
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:
         for h in st_["holders"]:

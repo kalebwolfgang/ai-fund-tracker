@@ -24,8 +24,11 @@ saves Yahoo Finance closes (data/prices/outside.csv); a trade uses one source fo
 both ends, never a mix. Area signals are scored on the
 area's theme funds (their average daily price change).
 
-Index funds (bucket Confirmer) are left out of every signal, so their scheduled
-rebalances never count; "manager" means every other fund. Moves on a day a whole
+Index funds are left out of every signal, so their scheduled rebalances never
+count; "manager" means a fund whose style in funds.csv is "active". The label is
+per fund, not per company: many companies run both kinds. (Until Dec 21, 2026 it
+was per company, and BlackRock's index funds made most of the "new buys". Rows
+that only fired because of that stay in the ledger but aren't scored.) Moves on a day a whole
 fund grew or shrank evenly (a resize) are left out too. Holdings-based signals
 start once 90% of the funds have a file, so the first days don't fire everything.
 """
@@ -37,7 +40,7 @@ import statistics
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from collector import common
+from collector import buildup, common
 
 LEDGER = os.path.join(common.DATA, "paper", "signals.csv")
 COLUMNS = ["signal", "date", "known_at", "logged", "side", "kind", "id", "ticker", "name", "detail"]
@@ -45,7 +48,7 @@ HORIZONS = (1, 5, 10, 20)
 ET = ZoneInfo("America/New_York")
 WINDOW = 5            # collection days looked back for herding, exits and area sums
 COOLDOWN = 20         # collection days before the same signal can fire again on the same thing
-INDEX = "Confirmer"
+STYLE_FIX = "2026-12-21"   # rows up to this date were logged with per-company labels
 REFILL = 3            # collection days at the end of the ledger that may still get late rows
 
 SIGNALS = [
@@ -72,6 +75,16 @@ SIGNALS = [
      "2 or more companies bought on 2+ separate days within 5 days, no sellers"),
     ("c_sell_setup", "sell", "stock", "Combo: sell setup",
      "3 or more companies cut or sold out within 5 days and net dollars fell 5%+ of the funds' holdings"),
+    ("build_rot", "buy", "stock", "Build-up, paid by selling",
+     "A manager's buying at least doubled a position and added 2%+ of the fund within 5 or 20 days, mostly paid for by selling other holdings"),
+    ("build_cash", "buy", "stock", "Build-up, paid with cash",
+     "The same build-up, but nothing much was sold: new investor money or cash on hand was aimed at it"),
+    ("theme_build", "buy", "area", "Theme build-up",
+     "3 or more companies' managers each moved 1%+ of a fund into the same theme within 5 or 20 days, and at least twice as many as moved out"),
+    ("trim_down", "sell", "stock", "Trimmed down",
+     "A manager sold at least half of a position worth 2%+ of the fund within 5 or 20 days, beyond paying investors back"),
+    ("theme_trim", "sell", "area", "Theme sell-down",
+     "3 or more companies' managers each moved 1%+ of a fund out of the same theme within 5 or 20 days, and at least twice as many as moved in"),
     ("exit_cluster", "sell", "stock", "Exit cluster",
      "2 or more fund companies (not index funds) sold out of it within 5 days"),
     ("crowding", "sell", "stock", "Crowding",
@@ -80,6 +93,8 @@ SIGNALS = [
      "New money came into an area's funds over 5 days while their managers were net sellers"),
 ]
 SIG = {s[0]: s for s in SIGNALS}
+# These fire once per stock or theme per day, however their "why" text changes later.
+ONE_A_DAY = {"build_rot", "build_cash", "theme_build", "trim_down", "theme_trim"}
 
 
 def _usable(c):
@@ -88,12 +103,13 @@ def _usable(c):
     return c.get("resize_pct") is None
 
 
-def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
+def build(all_dates, recs, slim, seen_names, stats, funds, area_of, builds=None):
     """slim: fund -> date -> stock -> {price, value, ...}; seen_names: stock -> (name, ticker)."""
     dates = list(all_dates)
     pos = {d: i for i, d in enumerate(dates)}
     company = {f: v["company"] for f, v in funds.items()}
     bucket = {f: v["bucket"] for f, v in funds.items()}
+    manager = {f: buildup.is_manager(v) for f, v in funds.items()}
     theme = {f: v.get("theme") or "" for f, v in funds.items()}
 
     # ---- prices ----
@@ -186,7 +202,7 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
         for d in win:
             for c in by_date.get(d, []):
                 f = c["fund"]
-                if bucket[f] == INDEX or not _usable(c):
+                if not manager[f] or not _usable(c):
                     continue
                 for kind in ("added", "raised", "sold", "cut"):
                     for it in c[kind]:
@@ -208,7 +224,7 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
     prev_early, prev_crowd, prev_area, prev_mimo = set(), set(), None, set()
     for i, d in enumerate(dates):
         win = dates[max(0, i - WINDOW + 1): i + 1]
-        today = [c for c in by_date.get(d, []) if bucket[c["fund"]] != INDEX and _usable(c)]
+        today = [c for c in by_date.get(d, []) if manager[c["fund"]] and _usable(c)]
 
         # every new buy, big bets, against the flow
         for c in today:
@@ -228,7 +244,7 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
         new_by, out_by = defaultdict(dict), defaultdict(dict)    # stock -> company -> first time known
         for wd in win:
             for c in by_date.get(wd, []):
-                if bucket[c["fund"]] == INDEX or not _usable(c):
+                if not manager[c["fund"]] or not _usable(c):
                     continue
                 t = known.get((c["fund"], wd), "~")
                 co = company[c["fund"]]
@@ -252,7 +268,7 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
             for wd in win:
                 for c in by_date.get(wd, []):
                     f = c["fund"]
-                    if bucket[f] == INDEX or not _usable(c):
+                    if not manager[f] or not _usable(c):
                         continue
                     t = known.get((f, wd), "~")
                     for kind in ("added", "raised", "sold", "cut"):
@@ -287,6 +303,35 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
                 if len(a["out"]) >= 3 and pct <= -5:
                     fire("c_sell_setup", d, k, str(len(a["out"])) + " companies selling, net " + str(round(pct, 1)) + "% of holdings", at=at)
 
+        # build-ups: shares bought or sold by choice over 5 and 20 trading days (collector/buildup.py)
+        if builds:
+            t_in, t_out = defaultdict(dict), defaultdict(dict)     # theme -> company -> when known
+            for f in builds.managers:
+                for n in buildup.WINDOWS:
+                    r = builds.window(f, d, n)
+                    if not r:
+                        continue
+                    at, co, span = known.get((f, d)), company[f], " in " + str(n) + " days"
+                    for k, x in r["bought"].items():
+                        if buildup.is_build(x):
+                            how = str(round(r["rotated"] * 100)) + "% paid by selling" if r["paid"] == "rotation" else "paid with " + r["paid"]
+                            fire("build_rot" if r["paid"] == "rotation" else "build_cash", d, k, f + " (" + co + ") " + str(round(x["w0"], 1)) + "% to "
+                                 + str(round(x["w1"], 1)) + "%" + span + ", " + str(round(x["pts"], 1)) + " points from buying, " + how, at=at)
+                    for k, x in r["sold"].items():
+                        if buildup.is_trim(x):
+                            fire("trim_down", d, k, f + " (" + co + ") " + str(round(x["w0"], 1)) + "% to " + str(round(x["w1"], 1)) + "%" + span
+                                 + ", " + str(round(x["pts"], 1)) + " points sold", at=at)
+                    for a, pts in builds.theme_moves(r, f).items():
+                        if abs(pts) >= buildup.THEME_POINTS:
+                            side = (t_in if pts > 0 else t_out)[(a, n)]
+                            side[co] = min(side.get(co, "~"), at or "~")
+            for ins, outs, key, word in ((t_in, t_out, "theme_build", "into"), (t_out, t_in, "theme_trim", "out of")):
+                for (a, n), cs in ins.items():
+                    other = set(outs.get((a, n), ())) - set(cs)
+                    if len(cs) >= buildup.THEME_COMPANIES and len(cs) >= 2 * len(other):
+                        fire(key, d, a, str(len(cs)) + " companies moved " + word + " it in " + str(n) + " days: " + ", ".join(sorted(cs)),
+                             at=sorted(cs.values())[buildup.THEME_COMPANIES - 1])
+
         # early before the crowd / crowding (from holdings; the first day is only a baseline)
         hold = holders.get(d, {})
         early, crowd = set(), set()
@@ -297,8 +342,8 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
             if na and sum(x for x in fl if x) <= -0.05 * na:
                 shrinking.add(f)
         for k, hs in hold.items():
-            mgr = {company[f] for f, _ in hs if bucket[f] != INDEX}
-            idx = [f for f, _ in hs if bucket[f] == INDEX]
+            mgr = {company[f] for f, _ in hs if manager[f]}
+            idx = [f for f, _ in hs if not manager[f]]
             if len(mgr) >= 3 and not idx:
                 early.add(k)
             tot = sum(v for _, v in hs)
@@ -333,7 +378,10 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
             prev_mimo = mimo
 
     ledger = _update_ledger(fired, dates)
-    out = _score(ledger, dates, pos, px, area_px, bench, company)
+    fits = {(r["signal"], r["date"], r["id"]) for r in fired}
+    kept = [r for r in ledger if r["date"] > STYLE_FIX or (r["signal"], r["date"], r["id"]) in fits]
+    out = _score(kept, dates, pos, px, area_px, bench, company)
+    out["set_aside"] = len(ledger) - len(kept)
     # How late each company's files come in: collection days between a file's
     # date and the first market close after it was saved.
     lag = defaultdict(list)
@@ -354,7 +402,7 @@ def _update_ledger(fired, dates):
     if os.path.exists(LEDGER):
         with open(LEDGER, encoding="utf-8", newline="") as fh:
             rows = list(csv.DictReader(fh))
-    key = lambda r: (r["signal"], r["date"], r["id"], r["detail"])
+    key = lambda r: (r["signal"], r["date"], r["id"], "" if r["signal"] in ONE_A_DAY else r["detail"])
     have = {key(r) for r in rows}
     logged = "live" if os.path.exists(LEDGER) else "backfill"
     last = max((r["date"] for r in rows), default=None)
@@ -365,7 +413,8 @@ def _update_ledger(fired, dates):
     old_sigs = {r["signal"] for r in rows}
     new = [r for r in fired if key(r) not in have and (cutoff is None or r["date"] >= cutoff or r["signal"] not in old_sigs)]
     if new or not os.path.exists(LEDGER):
-        rows += [dict({k: r.get(k, "") for k in COLUMNS}, logged=logged if r["signal"] in old_sigs or logged == "backfill" else "backfill")
+        rows += [dict({k: r.get(k, "") for k in COLUMNS}, logged=logged if r["signal"] in old_sigs or logged == "backfill"
+                  or (r["signal"] in ONE_A_DAY and cutoff and r["date"] >= cutoff) else "backfill")
                  for r in new]
         rows.sort(key=lambda r: (r["date"], r["signal"], r["id"]))
         os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
