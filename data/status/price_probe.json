@@ -1,0 +1,497 @@
+{
+ "checked_at": "2026-12-21T20:28:33Z",
+ "results": [
+  {
+   "stock": "AAPL",
+   "source": "yahoo_chart_q1",
+   "how": "plain",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1748,
+   "price": 341.6000061035156,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"AAPL\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "AAPL",
+   "source": "yahoo_chart_q1",
+   "how": "browser",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1748,
+   "price": 341.6099853515625,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"AAPL\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "AAPL",
+   "source": "yahoo_chart_q2",
+   "how": "plain",
+   "url": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1748,
+   "price": 341.6099853515625,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"AAPL\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "AAPL",
+   "source": "yahoo_chart_q2",
+   "how": "browser",
+   "url": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1748,
+   "price": 341.6099853515625,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"AAPL\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "AAPL",
+   "source": "yahoo_page",
+   "how": "plain",
+   "url": "https://finance.yahoo.com/quote/AAPL/",
+   "status": 200,
+   "bytes": 1353801,
+   "price": 32.72,
+   "start": "<!doctype html> <html lang=\"en-US\" theme=\"auto\" data-color-theme-enabled=\"true\" data-color-scheme=\"auto\" class=\"desktop neo-green dock-upscale\">     <head>     "
+  },
+  {
+   "stock": "AAPL",
+   "source": "yahoo_page",
+   "how": "browser",
+   "url": "https://finance.yahoo.com/quote/AAPL/",
+   "status": 200,
+   "bytes": 1080470,
+   "price": 32.72,
+   "start": "<!doctype html> <html lang=\"en-US\" theme=\"auto\" data-color-theme-enabled=\"true\" data-color-scheme=\"auto\" class=\"desktop neo-green dock-upscale\">     <head>     "
+  },
+  {
+   "stock": "AAPL",
+   "source": "stooq_csv",
+   "how": "plain",
+   "url": "https://stooq.com/q/d/l/?s=aapl.us&i=d",
+   "status": 200,
+   "bytes": 796,
+   "price": null,
+   "start": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"></head><body><noscript>This site requires JavaScript to verify y"
+  },
+  {
+   "stock": "AAPL",
+   "source": "stooq_csv",
+   "how": "browser",
+   "url": "https://stooq.com/q/d/l/?s=aapl.us&i=d",
+   "status": 200,
+   "bytes": 796,
+   "price": null,
+   "start": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"></head><body><noscript>This site requires JavaScript to verify y"
+  },
+  {
+   "stock": "AAPL",
+   "source": "nasdaq_api",
+   "how": "plain",
+   "url": "https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&limit=5",
+   "status": null,
+   "error": "HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=20)",
+   "price": null
+  },
+  {
+   "stock": "AAPL",
+   "source": "nasdaq_api",
+   "how": "browser",
+   "url": "https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&limit=5",
+   "status": null,
+   "error": "HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=20)",
+   "price": null
+  },
+  {
+   "stock": "AAPL",
+   "source": "cnbc_api",
+   "how": "plain",
+   "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=AAPL&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
+   "status": 200,
+   "bytes": 1647,
+   "price": 341.66,
+   "start": "{\"FormattedQuoteResult\":{\"FormattedQuote\":[{\"symbol\":\"AAPL\",\"symbolType\":\"symbol\",\"code\":0,\"name\":\"Apple Inc.\",\"shortName\":\"AAPL\",\"onAirName\":\"Apple Inc.\",\"altN"
+  },
+  {
+   "stock": "AAPL",
+   "source": "cnbc_api",
+   "how": "browser",
+   "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=AAPL&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
+   "status": 200,
+   "bytes": 1647,
+   "price": 341.66,
+   "start": "{\"FormattedQuoteResult\":{\"FormattedQuote\":[{\"symbol\":\"AAPL\",\"symbolType\":\"symbol\",\"code\":0,\"name\":\"Apple Inc.\",\"shortName\":\"AAPL\",\"onAirName\":\"Apple Inc.\",\"altN"
+  },
+  {
+   "stock": "AAPL",
+   "source": "google_finance",
+   "how": "plain",
+   "url": "https://www.google.com/finance/quote/AAPL:NASDAQ",
+   "status": 200,
+   "bytes": 83147,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;a"
+  },
+  {
+   "stock": "AAPL",
+   "source": "google_finance",
+   "how": "browser",
+   "url": "https://www.google.com/finance/quote/AAPL:NASDAQ",
+   "status": 200,
+   "bytes": 84844,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;a"
+  },
+  {
+   "stock": "AAPL",
+   "source": "marketwatch_page",
+   "how": "plain",
+   "url": "https://www.marketwatch.com/investing/stock/aapl",
+   "status": 401,
+   "bytes": 778,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>marketwatch.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><b"
+  },
+  {
+   "stock": "AAPL",
+   "source": "marketwatch_page",
+   "how": "browser",
+   "url": "https://www.marketwatch.com/investing/stock/aapl",
+   "status": 401,
+   "bytes": 775,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>marketwatch.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><b"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "yahoo_chart_q1",
+   "how": "plain",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1506,
+   "price": 178100.0,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"KRW\",\"symbol\":\"005930.KS\",\"exchangeName\":\"KSC\",\"isCMEFuture\":false,\"fullExchangeName\":\"KSE\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "005930.KS",
+   "source": "yahoo_chart_q1",
+   "how": "browser",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1506,
+   "price": 178100.0,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"KRW\",\"symbol\":\"005930.KS\",\"exchangeName\":\"KSC\",\"isCMEFuture\":false,\"fullExchangeName\":\"KSE\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "005930.KS",
+   "source": "yahoo_chart_q2",
+   "how": "plain",
+   "url": "https://query2.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1506,
+   "price": 178100.0,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"KRW\",\"symbol\":\"005930.KS\",\"exchangeName\":\"KSC\",\"isCMEFuture\":false,\"fullExchangeName\":\"KSE\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "005930.KS",
+   "source": "yahoo_chart_q2",
+   "how": "browser",
+   "url": "https://query2.finance.yahoo.com/v8/finance/chart/005930.KS?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1506,
+   "price": 178100.0,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"KRW\",\"symbol\":\"005930.KS\",\"exchangeName\":\"KSC\",\"isCMEFuture\":false,\"fullExchangeName\":\"KSE\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "005930.KS",
+   "source": "yahoo_page",
+   "how": "plain",
+   "url": "https://finance.yahoo.com/quote/005930.KS/",
+   "status": 200,
+   "bytes": 1180267,
+   "price": 32.765,
+   "start": "<!doctype html> <html lang=\"en-US\" theme=\"auto\" data-color-theme-enabled=\"true\" data-color-scheme=\"auto\" class=\"desktop neo-green dock-upscale\">     <head>     "
+  },
+  {
+   "stock": "005930.KS",
+   "source": "yahoo_page",
+   "how": "browser",
+   "url": "https://finance.yahoo.com/quote/005930.KS/",
+   "status": 200,
+   "bytes": 999488,
+   "price": 32.765,
+   "start": "<!doctype html> <html lang=\"en-US\" theme=\"auto\" data-color-theme-enabled=\"true\" data-color-scheme=\"auto\" class=\"desktop neo-green dock-upscale\">     <head>     "
+  },
+  {
+   "stock": "005930.KS",
+   "source": "stooq_csv",
+   "how": "plain",
+   "url": "https://stooq.com/q/d/l/?s=005930.kr&i=d",
+   "status": 200,
+   "bytes": 796,
+   "price": null,
+   "start": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"></head><body><noscript>This site requires JavaScript to verify y"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "stooq_csv",
+   "how": "browser",
+   "url": "https://stooq.com/q/d/l/?s=005930.kr&i=d",
+   "status": 200,
+   "bytes": 796,
+   "price": null,
+   "start": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"></head><body><noscript>This site requires JavaScript to verify y"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "nasdaq_api",
+   "how": "plain",
+   "url": "https://api.nasdaq.com/api/quote/005930/historical?assetclass=stocks&limit=5",
+   "status": null,
+   "error": "HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=20)",
+   "price": null
+  },
+  {
+   "stock": "005930.KS",
+   "source": "nasdaq_api",
+   "how": "browser",
+   "url": "https://api.nasdaq.com/api/quote/005930/historical?assetclass=stocks&limit=5",
+   "status": null,
+   "error": "HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=20)",
+   "price": null
+  },
+  {
+   "stock": "005930.KS",
+   "source": "cnbc_api",
+   "how": "plain",
+   "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=005930&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
+   "status": 200,
+   "bytes": 74,
+   "price": null,
+   "start": "{\"FormattedQuoteResult\":{\"FormattedQuote\":[{\"symbol\":\"005930\",\"code\":1}]}}"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "cnbc_api",
+   "how": "browser",
+   "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=005930&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
+   "status": 200,
+   "bytes": 74,
+   "price": null,
+   "start": "{\"FormattedQuoteResult\":{\"FormattedQuote\":[{\"symbol\":\"005930\",\"code\":1}]}}"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "google_finance",
+   "how": "plain",
+   "url": "https://www.google.com/finance/quote/005930:KRX",
+   "status": 200,
+   "bytes": 83102,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;a"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "google_finance",
+   "how": "browser",
+   "url": "https://www.google.com/finance/quote/005930:KRX",
+   "status": 200,
+   "bytes": 84688,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;a"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "marketwatch_page",
+   "how": "plain",
+   "url": "https://www.marketwatch.com/investing/stock/005930",
+   "status": 401,
+   "bytes": 778,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>marketwatch.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><b"
+  },
+  {
+   "stock": "005930.KS",
+   "source": "marketwatch_page",
+   "how": "browser",
+   "url": "https://www.marketwatch.com/investing/stock/005930",
+   "status": 401,
+   "bytes": 775,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>marketwatch.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><b"
+  },
+  {
+   "stock": "IRDM",
+   "source": "yahoo_chart_q1",
+   "how": "plain",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/IRDM?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1342,
+   "price": 48.459999084472656,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"IRDM\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "IRDM",
+   "source": "yahoo_chart_q1",
+   "how": "browser",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/IRDM?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1342,
+   "price": 48.459999084472656,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"IRDM\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "IRDM",
+   "source": "yahoo_chart_q2",
+   "how": "plain",
+   "url": "https://query2.finance.yahoo.com/v8/finance/chart/IRDM?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1342,
+   "price": 48.459999084472656,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"IRDM\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "IRDM",
+   "source": "yahoo_chart_q2",
+   "how": "browser",
+   "url": "https://query2.finance.yahoo.com/v8/finance/chart/IRDM?range=5d&interval=1d",
+   "status": 200,
+   "bytes": 1342,
+   "price": 48.459999084472656,
+   "start": "{\"chart\":{\"result\":[{\"meta\":{\"currency\":\"USD\",\"symbol\":\"IRDM\",\"exchangeName\":\"NMS\",\"isCMEFuture\":false,\"fullExchangeName\":\"NasdaqGS\",\"instrumentType\":\"EQUITY\",\""
+  },
+  {
+   "stock": "IRDM",
+   "source": "yahoo_page",
+   "how": "plain",
+   "url": "https://finance.yahoo.com/quote/IRDM/",
+   "status": 200,
+   "bytes": 1204992,
+   "price": 32.78,
+   "start": "<!doctype html> <html lang=\"en-US\" theme=\"auto\" data-color-theme-enabled=\"true\" data-color-scheme=\"auto\" class=\"desktop neo-green dock-upscale\">     <head>     "
+  },
+  {
+   "stock": "IRDM",
+   "source": "yahoo_page",
+   "how": "browser",
+   "url": "https://finance.yahoo.com/quote/IRDM/",
+   "status": 200,
+   "bytes": 1001601,
+   "price": 32.78,
+   "start": "<!doctype html> <html lang=\"en-US\" theme=\"auto\" data-color-theme-enabled=\"true\" data-color-scheme=\"auto\" class=\"desktop neo-green dock-upscale\">     <head>     "
+  },
+  {
+   "stock": "IRDM",
+   "source": "stooq_csv",
+   "how": "plain",
+   "url": "https://stooq.com/q/d/l/?s=irdm.us&i=d",
+   "status": 200,
+   "bytes": 796,
+   "price": null,
+   "start": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"></head><body><noscript>This site requires JavaScript to verify y"
+  },
+  {
+   "stock": "IRDM",
+   "source": "stooq_csv",
+   "how": "browser",
+   "url": "https://stooq.com/q/d/l/?s=irdm.us&i=d",
+   "status": 200,
+   "bytes": 796,
+   "price": null,
+   "start": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"></head><body><noscript>This site requires JavaScript to verify y"
+  },
+  {
+   "stock": "IRDM",
+   "source": "nasdaq_api",
+   "how": "plain",
+   "url": "https://api.nasdaq.com/api/quote/IRDM/historical?assetclass=stocks&limit=5",
+   "status": null,
+   "error": "HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=20)",
+   "price": null
+  },
+  {
+   "stock": "IRDM",
+   "source": "nasdaq_api",
+   "how": "browser",
+   "url": "https://api.nasdaq.com/api/quote/IRDM/historical?assetclass=stocks&limit=5",
+   "status": null,
+   "error": "HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=20)",
+   "price": null
+  },
+  {
+   "stock": "IRDM",
+   "source": "cnbc_api",
+   "how": "plain",
+   "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=IRDM&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
+   "status": 200,
+   "bytes": 72,
+   "price": null,
+   "start": "{\"FormattedQuoteResult\":{\"FormattedQuote\":[{\"symbol\":\"IRDM\",\"code\":1}]}}"
+  },
+  {
+   "stock": "IRDM",
+   "source": "cnbc_api",
+   "how": "browser",
+   "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=IRDM&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
+   "status": 200,
+   "bytes": 72,
+   "price": null,
+   "start": "{\"FormattedQuoteResult\":{\"FormattedQuote\":[{\"symbol\":\"IRDM\",\"code\":1}]}}"
+  },
+  {
+   "stock": "IRDM",
+   "source": "google_finance",
+   "how": "plain",
+   "url": "https://www.google.com/finance/quote/IRDM:NASDAQ",
+   "status": 200,
+   "bytes": 83419,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;a"
+  },
+  {
+   "stock": "IRDM",
+   "source": "google_finance",
+   "how": "browser",
+   "url": "https://www.google.com/finance/quote/IRDM:NASDAQ",
+   "status": 200,
+   "bytes": 84645,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;a"
+  },
+  {
+   "stock": "IRDM",
+   "source": "marketwatch_page",
+   "how": "plain",
+   "url": "https://www.marketwatch.com/investing/stock/irdm",
+   "status": 401,
+   "bytes": 778,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>marketwatch.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><b"
+  },
+  {
+   "stock": "IRDM",
+   "source": "marketwatch_page",
+   "how": "browser",
+   "url": "https://www.marketwatch.com/investing/stock/irdm",
+   "status": 401,
+   "bytes": 775,
+   "price": null,
+   "start": "<html lang=\"en\"><head><title>marketwatch.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style></head><b"
+  }
+ ],
+ "works": {
+  "yahoo_chart_q1 / plain": "3 of 3",
+  "yahoo_chart_q1 / browser": "3 of 3",
+  "yahoo_chart_q2 / plain": "3 of 3",
+  "yahoo_chart_q2 / browser": "3 of 3",
+  "yahoo_page / plain": "3 of 3",
+  "yahoo_page / browser": "3 of 3",
+  "cnbc_api / plain": "1 of 3",
+  "cnbc_api / browser": "1 of 3",
+  "stooq_csv / plain": "0 of 3",
+  "stooq_csv / browser": "0 of 3",
+  "nasdaq_api / plain": "0 of 3",
+  "nasdaq_api / browser": "0 of 3",
+  "google_finance / plain": "0 of 3",
+  "google_finance / browser": "0 of 3",
+  "marketwatch_page / plain": "0 of 3",
+  "marketwatch_page / browser": "0 of 3"
+ }
+}
