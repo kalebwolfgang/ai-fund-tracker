@@ -61,6 +61,16 @@ SIGNALS = [
      "Managers' net dollars into an area flipped from out to in over 5 days"),
     ("new_buy", "buy", "stock", "Every new buy",
      "Any manager's new position; scored by fund company to find the best managers"),
+    ("c_two_new", "buy", "stock", "Combo: 2+ new, no sellers",
+     "2 or more companies bought it new within 5 days and no manager sold or cut it"),
+    ("c_pickers", "buy", "stock", "Combo: 3+ buying with a Picker",
+     "3 or more companies bought or added within 5 days, at least one a Picker fund, no sellers"),
+    ("c_conviction", "buy", "stock", "Combo: conviction money",
+     "Managers' net dollars in the last 5 days came to 5%+ of all the funds' holdings in it, from 2+ companies"),
+    ("c_steady", "buy", "stock", "Combo: steady buying",
+     "2 or more companies bought on 2+ separate days within 5 days, no sellers"),
+    ("c_sell_setup", "sell", "stock", "Combo: sell setup",
+     "3 or more companies cut or sold out within 5 days and net dollars fell 5%+ of the funds' holdings"),
     ("exit_cluster", "sell", "stock", "Exit cluster",
      "2 or more fund companies (not index funds) sold out of it within 5 days"),
     ("crowding", "sell", "stock", "Crowding",
@@ -234,6 +244,48 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of):
             if len(cs) >= 2 and k in sold_today:
                 fire("exit_cluster", d, k, str(len(cs)) + " companies sold out: " + ", ".join(sorted(cs)), at=sorted(cs.values())[1])
 
+        # basic combos (managers only, last 5 days, on a day the stock got a move)
+        if i > first_full:
+            moved = {it["id"] for c in today for kind in ("added", "raised", "sold", "cut") for it in c[kind]}
+            agg = {}
+            for wd in win:
+                for c in by_date.get(wd, []):
+                    f = c["fund"]
+                    if bucket[f] == INDEX or not _usable(c):
+                        continue
+                    t = known.get((f, wd), "~")
+                    for kind in ("added", "raised", "sold", "cut"):
+                        for it in c[kind]:
+                            if it["id"] not in moved:
+                                continue
+                            a = agg.setdefault(it["id"], {"new": set(), "add": set(), "out": set(), "picker": False,
+                                                          "net": 0.0, "days": defaultdict(set), "at": ""})
+                            a["at"] = max(a["at"], t)
+                            u = it.get("usd") or 0
+                            if kind in ("added", "raised"):
+                                a["new" if kind == "added" else "add"].add(company[f])
+                                a["picker"] |= bucket[f] == "Picker"
+                                a["days"][company[f]].add(wd)
+                                a["net"] += u
+                            else:
+                                a["out"].add(company[f])
+                                a["net"] -= u
+            for k, a in agg.items():
+                held = sum(v for _, v in holders.get(d, {}).get(k, []))
+                buyers = a["new"] | a["add"]
+                pct = a["net"] / held * 100 if held else 0
+                at = a["at"] if a["at"][:1].isdigit() else None
+                if len(a["new"]) >= 2 and not a["out"]:
+                    fire("c_two_new", d, k, str(len(a["new"])) + " new buyers: " + ", ".join(sorted(a["new"])), at=at)
+                if len(buyers) >= 3 and a["picker"] and not a["out"]:
+                    fire("c_pickers", d, k, str(len(buyers)) + " companies buying, incl. a Picker", at=at)
+                if pct >= 5 and len(buyers) >= 2:
+                    fire("c_conviction", d, k, "Net $" + format(round(a["net"] / 1e6, 1), ",") + "M in, " + str(round(pct, 1)) + "% of holdings", at=at)
+                if sum(1 for ds in a["days"].values() if len(ds) >= 2) >= 2 and not a["out"]:
+                    fire("c_steady", d, k, "Bought on several days by " + ", ".join(sorted(c for c, ds in a["days"].items() if len(ds) >= 2)), at=at)
+                if len(a["out"]) >= 3 and pct <= -5:
+                    fire("c_sell_setup", d, k, str(len(a["out"])) + " companies selling, net " + str(round(pct, 1)) + "% of holdings", at=at)
+
         # early before the crowd / crowding (from holdings; the first day is only a baseline)
         hold = holders.get(d, {})
         early, crowd = set(), set()
@@ -308,9 +360,12 @@ def _update_ledger(fired, dates):
     cutoff = None
     if last and last in dates:
         cutoff = dates[max(0, dates.index(last) - REFILL)]
-    new = [r for r in fired if key(r) not in have and (cutoff is None or r["date"] >= cutoff)]
+    # A signal added later is backfilled over all the history once, marked "backfill".
+    old_sigs = {r["signal"] for r in rows}
+    new = [r for r in fired if key(r) not in have and (cutoff is None or r["date"] >= cutoff or r["signal"] not in old_sigs)]
     if new or not os.path.exists(LEDGER):
-        rows += [dict({k: r.get(k, "") for k in COLUMNS}, logged=logged) for r in new]
+        rows += [dict({k: r.get(k, "") for k in COLUMNS}, logged=logged if r["signal"] in old_sigs or logged == "backfill" else "backfill")
+                 for r in new]
         rows.sort(key=lambda r: (r["date"], r["signal"], r["id"]))
         os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
         with open(LEDGER, "w", encoding="utf-8", newline="") as fh:

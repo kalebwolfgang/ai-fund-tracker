@@ -25,6 +25,7 @@ area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Defense,,Defense,Net
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Health and biotech,,Health and biotech,Net $0.4M in from 4 companies
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,"Power, nuclear and infrastructure",,"Power, nuclear and infrastructure",Net $20.1M in from 2 companies
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Semiconductors and memory,,Semiconductors and memory,Net $93.0M in from 5 companies
+c_conviction,2026-12-17,2026-12-18T14:57:54Z,backfill,buy,stock,BBG01N6CGX05,GRAL,GRAIL INC COMMON STOCK,"Net $0.6M in, 21.0% of holdings"
 exit_cluster,2026-12-17,2026-12-18T03:14:35Z,backfill,sell,stock,BBG001T21JT7,IRDM,Iridium Communications Inc,"2 companies sold out: Global X, Roundhill"
 new_buy,2026-12-17,2026-12-18T07:30:58Z,backfill,buy,stock,BBG001SFJKF2,TTMI,TTM TECHNOLOGIES,"JTEK (JPMorgan), 0.12% of the fund"
 new_buy,2026-12-17,2026-12-18T03:14:35Z,backfill,buy,stock,BBG001SL5460,1560,KINIK CO.,"MEMS (Matthews), 0.8% of the fund"
@@ -60,6 +61,22 @@ big_bet,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG00ZXBJ162,MRVL,Mar
 big_bet,2026-12-18,2026-12-19T07:37:06Z,backfill,buy,stock,BBG015RGX648,RDDT,REDDIT INC CL A,INVN (Alger) opened it at 2.42%
 big_bet,2026-12-18,2026-12-20T07:46:24Z,backfill,buy,stock,BBG020Q9K346,543A JP,ARCHION CORP,IDRV (BlackRock) opened it at 2.12%
 big_bet,2026-12-18,2026-12-19T01:01:59Z,backfill,buy,stock,UNMATCHED:BTMTQT8_SWP,BTMTQT8 SWP,BTMTQT8 SWP,DRAM (Roundhill) opened it at 2.31%
+c_conviction,2026-12-18,2026-12-21T08:36:49Z,backfill,buy,stock,BBG001S68LJ8,VRTX,VERTEX PHARMACEUTICALS INC,"Net $3.2M in, 36.4% of holdings"
+c_conviction,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001S7FTC8,ALNY,ALNYLAM PHARMACEUTICALS INC,"Net $0.7M in, 14.1% of holdings"
+c_conviction,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG001S8QPN0,053800 KQ,AHNLAB INC,"Net $17.6M in, 25.9% of holdings"
+c_conviction,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG001SB5756,YSN GR,SECUNET SECURITY AG,"Net $38.0M in, 100.0% of holdings"
+c_conviction,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001SCP8D1,FFIV,F5 INC,"Net $262.9M in, 16.7% of holdings"
+c_conviction,2026-12-18,2026-12-19T01:01:59Z,backfill,buy,stock,BBG001SGH9Y6,3081,LANDMARK OPTOELECTRONICS CORP.,"Net $0.6M in, 18.5% of holdings"
+c_conviction,2026-12-18,2026-12-19T07:37:06Z,backfill,buy,stock,BBG001V11J34,ENRG,ENERGIX-RENEWABLE ENERGIES LTD,"Net $0.6M in, 27.8% of holdings"
+c_conviction,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG008D32614,RBRK,RUBRIK INC A,"Net $63.9M in, 5.0% of holdings"
+c_conviction,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG00BLZ2CF9,FIG,FIGMA INC CL A,"Net $19.5M in, 37.9% of holdings"
+c_conviction,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG00ZXBJ162,MRVL,Marvell Technology Inc,"Net $461.9M in, 6.6% of holdings"
+c_conviction,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG011ZTRJ49,CRWV,Coreweave Inc,"Net $99.4M in, 20.3% of holdings"
+c_pickers,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001S7FTC8,ALNY,ALNYLAM PHARMACEUTICALS INC,"3 companies buying, incl. a Picker"
+c_pickers,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG00KHY5SY8,AVGO,Broadcom Inc,"3 companies buying, incl. a Picker"
+c_two_new,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG001SB5756,YSN GR,SECUNET SECURITY AG,"2 new buyers: Amplify, BlackRock"
+c_two_new,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG008D32614,RBRK,RUBRIK INC A,"2 new buyers: BlackRock, Janus Henderson"
+c_two_new,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG00ZXBJ162,MRVL,Marvell Technology Inc,"2 new buyers: BlackRock, JPMorgan"
 early,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001S76R05,BMRN,BIOMARIN PHARMACEUTICAL,"Held by 3 manager companies, no index fund"
 early,2026-12-18,2026-12-19T17:14:11Z,backfill,buy,stock,BBG001S8QPN0,053800 KQ,AHNLAB INC,"Held by 3 manager companies, no index fund"
 early,2026-12-18,2026-12-19T07:37:06Z,backfill,buy,stock,BBG001SGH9Y6,3081,LANDMARK OPTOELECTRONICS CORP.,"Held by 3 manager companies, no index fund"
