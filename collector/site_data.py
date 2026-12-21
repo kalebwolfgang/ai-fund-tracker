@@ -412,6 +412,7 @@ def build():
     change_dates = set(all_dates[-CHANGE_DAYS:])
     move_dates = set(all_dates[-MOVE_DAYS:])
     move_recs = []         # fund-day comparisons for the home page (moves.json)
+    all_recs = []          # every fund-day comparison, for the month files (moves/YYYY-MM.json)
 
     latest = {}            # fund -> (date, lines, stocks)
     changes = []           # one record per fund per day (recent days)
@@ -481,6 +482,7 @@ def build():
                     changes.append(c)
                 if d in move_dates:
                     move_recs.append(c)
+                all_recs.append(c)
                 if d in window_dates:
                     for kind, side in (("added", "in"), ("raised", "in"), ("sold", "out"), ("cut", "out")):
                         for it in c[kind]:
@@ -683,6 +685,13 @@ def build():
         pool = narrow or by_theme
         st_["theme"] = max(pool, key=pool.get) if pool else ""
     write("moves.json", build_moves(move_recs, stock_list, funds))
+    # Every move ever, one file per month, for any date range on a stock page.
+    # Old months stop changing, so they don't churn the repo.
+    by_month = defaultdict(list)
+    for c in all_recs:
+        by_month[c["date"][:7]].append(c)
+    for mo, recs in by_month.items():
+        write("moves/" + mo + ".json", build_moves(recs, stock_list, funds))
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:
         for h in st_["holders"]:
@@ -729,6 +738,7 @@ def build():
     summary = {
         "built_at": common.COLLECTED_AT,
         "latest_date": main_date,
+        "move_months": sorted({c["date"][:7] for c in all_recs}),
         "newest_date": all_dates[-1] if all_dates else None,
         "dates": all_dates,
         "window_dates": sorted(window_dates),

@@ -570,6 +570,61 @@
   }
 
   /* ---------- one stock ---------- */
+  /* ---------- Stock page: one bar of buying against selling, any date range ----------
+     Reads the month files (moves/YYYY-MM.json) the range needs. Buys = funds that
+     bought it new or added more; sells = funds that sold out or cut back. */
+  async function stockFlow(box, id, held, summary) {
+    const all = summary.dates.filter((d) => d <= summary.latest_date);
+    if (!all.length || !summary.move_months) { box.remove(); return; }
+    const first = all[0], last = all[all.length - 1];
+    const SPANS = [['1', '1 day'], ['5', '5 days'], ['22', '1 month'], ['66', '3 months'], ['all', 'All'], ['custom', 'Custom']];
+    let span = params().get('w') || '5', from = params().get('from') || '', to = params().get('to') || '';
+    if (!SPANS.some((x) => x[0] === span)) span = '5';
+    box.innerHTML = '<h2>Buying and selling</h2><p class="note">How many funds bought this stock (new buys and added more) against how many sold it (sold out and cut back). ' +
+      'The bar is out of the ' + plural(Math.max(1, held), 'fund') + ' that hold it.</p>' +
+      '<div class="controls"><div class="periods" role="group" aria-label="Time span"></div>' +
+      '<span class="custom-range" hidden><label>From <input type="date" class="f-from"></label><label>To <input type="date" class="f-to"></label></span>' +
+      '<span class="note f-range"></span></div><ul class="plain area-bars one-bar"></ul><p class="note f-detail"></p>';
+    const btns = box.querySelector('.periods'), cr = box.querySelector('.custom-range'), fIn = box.querySelector('.f-from'), tIn = box.querySelector('.f-to');
+    [fIn, tIn].forEach((x) => { x.min = first; x.max = last; });
+    SPANS.forEach(([k, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === span);
+      b.onclick = () => { span = k; btns.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); };
+      btns.appendChild(b);
+    });
+    fIn.onchange = tIn.onchange = () => draw();
+    async function draw() {
+      let a, z;
+      if (span === 'custom') {
+        cr.hidden = false;
+        if (!fIn.value) fIn.value = from || all[Math.max(0, all.length - 5)];
+        if (!tIn.value) tIn.value = to || last;
+        a = fIn.value; z = tIn.value; if (a > z) [a, z] = [z, a];
+      } else {
+        cr.hidden = true;
+        const days = span === 'all' ? all : all.slice(-(+span));
+        a = days[0]; z = days[days.length - 1];
+      }
+      setParams(span === 'custom' ? {w: 'custom', from: a, to: z} : {w: span === '5' ? '' : span});
+      box.querySelector('.f-range').textContent = a === z ? day(z) : shortDay(a) + ' to ' + day(z);
+      const months = summary.move_months.filter((m) => m >= a.slice(0, 7) && m <= z.slice(0, 7));
+      const files = await Promise.all(months.map((m) => get('moves/' + m + '.json').catch(() => null)));
+      const sides = [new Set(), new Set()], kinds = [new Set(), new Set(), new Set(), new Set()];
+      files.forEach((f) => f && f.moves.forEach(([d, fund, k, s]) => {
+        if (s !== id || d < a || d > z) return;
+        kinds[k].add(fund); sides[k < 2 ? 0 : 1].add(fund);
+      }));
+      const b = sides[0].size, s = sides[1].size, net = b - s, mx = Math.max(1, held, b, s);
+      box.querySelector('.one-bar').innerHTML = '<li><span class="two"><span class="half l"><i class="neg" style="width:' + (s / mx * 100).toFixed(0) + '%"></i></span>' +
+        '<span class="half r"><i class="pos" style="width:' + (b / mx * 100).toFixed(0) + '%"></i></span></span>' +
+        '<span class="right"><span class="down">' + s + ' sells</span><span class="up">' + b + ' buys</span><b class="' + (net > 0 ? 'up' : net < 0 ? 'down' : '') + '">' +
+        (b + s === 0 ? 'No moves' : net > 0 ? 'Growing' : net < 0 ? 'Shrinking' : 'Even') + '</b></span></li>';
+      box.querySelector('.f-detail').textContent = plural(kinds[0].size, 'fund') + ' bought it new, ' + kinds[1].size + ' added more, ' +
+        kinds[2].size + ' sold out, ' + kinds[3].size + ' cut back.';
+    }
+    draw();
+  }
+
   async function stock(id) {
     const [summary, all, changesAll, alerts] = await Promise.all([get('summary.json'), get('stocks.json'), get('changes.json'), get('alerts.json')]);
     const s = all.find((x) => x.id === id);
@@ -601,11 +656,13 @@
       '<p>' + strip(summary, alert ? alert.companies : (s ? s.moved_in : []), heldBy, 'in') + '</p>' + legend(summary) +
       jumpLinks([['moves', 'Recent moves'], ['holders', 'Who holds it']].concat(s ? [['first-h', 'Who got there first']] : []).concat(s && s.neighbors.length ? [['near-h', 'Often held with']] : [])) +
       (s && s.outflow_share >= 25 ? '<p class="notice">' + pct(s.outflow_share, 0) + ' of the tracked dollars in this stock sit in funds that shrank 5% or more over their last 5 files. If they keep shrinking, they sell it. <a href="#/signals?tab=crowding">More on crowding</a></p>' : '') +
+      '<section class="card wide flow-card" id="flow"></section>' +
       '<h2 id="moves-h">Recent moves</h2><div id="moves"></div><h2 id="holders-h">Who holds it</h2><div id="holders"></div>' +
       (s ? '<h2 id="first-h">Who got there first</h2><p class="note">The first day each company held it. "From the start" means it already held it when tracking began, so the real first day is earlier. <a href="#/signals">More signals</a></p><div id="first"></div>' : '') +
       (s && s.neighbors.length ? '<h2 id="near-h">Often held with</h2><p class="note">Stocks whose Scout, Picker and Hybrid owners overlap most with this one\'s, allowing for how widely each is held. Stocks with shared owners tend to move together, especially when those funds see money leave.</p><p class="moves">' +
         s.neighbors.map(([j, n, t]) => '<a href="' + stockHref(j) + '">' + esc(tk(t)) + '</a><span class="pct">' + n + ' shared</span>').join('') + '</p>' : '') +
       '<div id="marks"></div>');
+    stockFlow(main.querySelector('#flow'), id, s ? s.funds : 0, summary);
     if (moves.length) {
       const word = {added: 'Added', raised: 'Bought more', cut: 'Sold some', sold: 'Sold out'};
       mount('#moves', table([

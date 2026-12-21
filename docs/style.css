@@ -331,3 +331,14 @@ ul.plain.sub-list li { padding: 5px 0; font-size: 14px; border-top: 1px dashed v
   .area-bars li { flex-wrap: wrap; }
   .area-name { flex-basis: 100%; }
 }
+.flow-card { margin: 18px 0 8px; }
+.one-bar li { padding: 14px 0 6px; }
+.one-bar .half { height: 18px; }
+.custom-range { display: inline-flex; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.custom-range input { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); margin-left: 4px; }
+.custom-range[hidden] { display: none; }
+@media (max-width: 640px) {
+  .one-bar li { flex-wrap: wrap; }
+  .one-bar .two { flex-basis: 100%; }
+  ul.plain.one-bar .right { margin-left: 0; }
+}
