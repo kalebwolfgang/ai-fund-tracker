@@ -33,7 +33,11 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    env:
+      # Keeps lists in the same order on every run, so unchanged website files stay unchanged
+      # and the project doesn't grow for nothing.
+      PYTHONHASHSEED: "0"
     steps:
       - uses: actions/checkout@v4
 
@@ -72,6 +76,11 @@ jobs:
       - name: Outside prices for stocks no fund holds anymore (paper trading)
         continue-on-error: true
         run: python -m collector.prices
+
+      - name: Market prices and volume (funds, gauges, and a share of the stocks each run)
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python -m collector.market
 
       - name: Build website data
         run: python -m collector.site_data
