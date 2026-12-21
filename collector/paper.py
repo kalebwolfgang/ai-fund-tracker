@@ -19,8 +19,9 @@ show their setup time, which is later than they were really posted: a cautious
 choice. The first build marks its rows "backfill"; later rows are "live".
 
 Prices come from the funds' own files (the median price across the funds that
-hold the stock that day), so no outside price feed is needed. A stock no fund
-holds anymore has no price and can't be scored. Area signals are scored on the
+hold the stock that day). For a stock no fund holds anymore, collector/prices.py
+saves Yahoo Finance closes (data/prices/outside.csv); a trade uses one source for
+both ends, never a mix. Area signals are scored on the
 area's theme funds (their average daily price change).
 
 Index funds (bucket Confirmer) are left out of every signal, so their scheduled
@@ -375,9 +376,34 @@ def _update_ledger(fired, dates):
     return rows
 
 
+def _outside():
+    """data/prices/outside.csv (collector/prices.py): Yahoo closes for stocks no fund holds anymore."""
+    out = defaultdict(dict)
+    p = os.path.join(common.DATA, "prices", "outside.csv")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["close"]:
+                    out[r["id"]][r["date"]] = float(r["close"])
+    return out
+
+
 def _score(rows, dates, pos, px, area_px, bench, company):
+    outside = _outside()
+
     def price(r, d):
         return (area_px.get(r["id"], {}) if r["kind"] == "area" else px.get(r["id"], {})).get(d)
+
+    def pair(r, d0, d1):
+        """Entry and later price from ONE source (the funds' files, else outside
+        prices), so a fund price in dollars never meets a local-currency price."""
+        a, b = price(r, d0), price(r, d1)
+        if a and b:
+            return a, b, "funds"
+        o = outside.get(r["id"], {}) if r["kind"] == "stock" else {}
+        if o.get(d0) and o.get(d1):
+            return o[d0], o[d1], "outside"
+        return None
 
     def entry_day(at):
         """First collection day whose 4pm close came after the data was in hand."""
@@ -398,21 +424,24 @@ def _score(rows, dates, pos, px, area_px, bench, company):
         t["entry_date"] = entry_day(r.get("known_at"))
         i = pos[t["entry_date"]] - 1 if t["entry_date"] else None
         t["results"] = {}
-        e = price(r, t["entry_date"]) if t["entry_date"] else None
+        e = (price(r, t["entry_date"]) or (outside.get(r["id"], {}).get(t["entry_date"]) if r["kind"] == "stock" else None)) \
+            if t["entry_date"] else None
         if e:
             for h in HORIZONS:
                 j = i + 1 + h
                 if j >= len(dates):
                     continue
-                x = price(r, dates[j])
-                if not x:
+                pr_ = pair(r, t["entry_date"], dates[j])
+                if not pr_:
                     continue
+                e, x, src = pr_
                 b = "QQQ" if bench["QQQ"].get(t["entry_date"]) and bench["QQQ"].get(dates[j]) else "SPY"
                 b0, b1 = bench[b].get(t["entry_date"]), bench[b].get(dates[j])
                 ret = (x / e - 1) * 100
                 ex = ret - (b1 / b0 - 1) * 100 if b0 and b1 else None
                 win = None if ex is None else (ex > 0 if r["side"] == "buy" else ex < 0)
-                t["results"][str(h)] = {"ret": round(ret, 2), "vs": None if ex is None else round(ex, 2), "bench": b, "win": win}
+                t["results"][str(h)] = {"ret": round(ret, 2), "vs": None if ex is None else round(ex, 2), "bench": b, "win": win,
+                                        "src": src}
         t["lag_days"] = (pos[t["entry_date"]] - pos[r["date"]]) if t["entry_date"] else None
         t["status"] = ("unknown time" if not (r.get("known_at") or "")[:1].isdigit() else "waiting") if not t["entry_date"] else ("no price" if not e else ("scored" if t["results"] else "open"))
         trades.append(t)

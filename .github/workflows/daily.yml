@@ -57,6 +57,10 @@ jobs:
         continue-on-error: true
         run: python -m collector.sec_shares
 
+      - name: Outside prices for stocks no fund holds anymore (paper trading)
+        continue-on-error: true
+        run: python -m collector.prices
+
       - name: Build website data
         run: python -m collector.site_data
 
