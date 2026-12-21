@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-21 22:20 UTC",
+  "run": "2026-12-21 22:44 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -17,7 +17,7 @@
       "stats_rows_added": 0
     },
     "kraneshares": {
-      "ok": false,
+      "ok": true,
       "source": "https://kraneshares.com/csv/MM_DD_YYYY_{ticker}_holdings.csv",
       "funds": {
         "AGIX": "already had 74 lines for 2026-12-18 {'stock': 68, 'cash': 6}; shares out 9,350,002 as of 2026-12-18",
@@ -29,12 +29,9 @@
         "KARS": "already had 86 lines for 2026-12-18 {'stock': 79, 'cash': 7}; shares out 2,450,002 as of 2026-12-18",
         "KAIT": "already had 54 lines for 2026-12-18 {'stock': 50, 'cash': 4}; shares out 300,002 as of 2026-12-18",
         "TORK": "already had 21 lines for 2026-12-18 {'stock': 19, 'cash': 2}; shares out 50,002 as of 2026-12-18",
-        "KEMQ": "FAILED: RuntimeError: No holdings file found in the last 7 days"
+        "KEMQ": "already had 67 lines for 2026-12-18 {'stock': 54, 'cash': 13}; shares out 850,002 as of 2026-12-18"
       },
-      "stats_rows_added": 0,
-      "problems": [
-        "KEMQ"
-      ]
+      "stats_rows_added": 0
     },
     "amplify": {
       "ok": true,
