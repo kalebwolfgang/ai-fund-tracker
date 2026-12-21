@@ -579,7 +579,8 @@
     if (!p.horizons.map(String).includes(h)) h = '5';
     page('<h1>Paper trades</h1><p class="lede">Each signal is scored like a pretend buy at the first market close after its data was actually in hand, since some funds post a day or more late. No hindsight. ' +
       'A buy signal wins when the stock beats QQQ; a sell signal wins when it does worse. No real money, no AI. ' +
-      'Data since ' + day(p.first_date) + ', so scores fill in as the days add up.</p>' +
+      'Data since ' + day(p.first_date) + ', so scores fill in as the days add up.' +
+      (p.set_aside ? ' ' + plural(p.set_aside, 'early row') + ' came from index funds counted as managers by mistake; they stay in the log file but are not scored.' : '') + '</p>' +
       '<div class="controls"><div class="periods" role="group" aria-label="Check after" id="p-h"></div><span class="note">collection days after the pretend buy</span></div>' +
       '<h2>How each signal is doing</h2><div id="p-sigs"></div>' +
       '<h2>Best managers so far</h2><p class="note">Every new buy by each fund company\'s managers (index funds left out), scored the same way.</p><div id="p-co"></div>' +
@@ -642,6 +643,82 @@
           return signedPct(r.ret) + '<span class="sub">' + signed(r.vs, 1) + ' vs ' + r.bench + (r.win ? ', win' : ', loss') + '</span>';
         }},
       ], log, {sort: 'date', page: 50}));
+    }
+    draw();
+  }
+
+  /* ---------- Build-ups: what managers chose to buy and sell, in shares, over 5 and 20 days ---------- */
+  async function buildPage() {
+    const b = await get('signals/buildups.json');
+    const keys = Object.keys(b.windows);
+    if (!keys.length) { page('<h1>Build-ups</h1><p class="empty">Needs at least two days of files.</p>'); return; }
+    const pr = params();
+    let w = keys.includes(pr.get('w')) ? pr.get('w') : keys[0];
+    page('<h1>Build-ups and rotation</h1><p class="lede">What managers chose to buy and sell, counted in shares owned, so a position that only went up in price does not count. ' +
+      'Funds that follow an index are left out.</p>' +
+      '<div class="controls"><div class="periods" role="group" aria-label="Look back" id="b-w"></div><span class="note" id="b-note"></span></div>' +
+      '<h2>Themes managers are building or leaving</h2><p class="note">A company counts when one of its funds moved 1% or more of its money into (or out of) the theme by choice. ' +
+      'New investor cash is money people put into all the tracked funds on that theme, index funds too: demand, not a manager\'s choice.</p><div id="b-themes"></div>' +
+      '<h2>Money moving between themes</h2><p class="note">Inside one fund: sold one theme, bought another.</p><div id="b-rot"></div>' +
+      '<h2>Positions being built</h2><p class="note">"From buying" is how much of the growth came from adding shares, beyond the stock\'s even share of new cash. ' +
+      'The bold ones doubled the position and added 2% or more of the fund. Moves paid for by selling something else rank higher than moves paid with cash.</p><div id="b-builds"></div>' +
+      '<h2>Positions being cut</h2><p class="note">Sold beyond what was needed to pay investors back.</p><div id="b-trims"></div>' +
+      '<h2>How each fund paid for it</h2><p class="note">Percent of the fund\'s size.</p><div id="b-funds"></div>');
+    const box = main.querySelector('#b-w');
+    keys.forEach((k) => {
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = k + ' days'; x.setAttribute('aria-pressed', k === w);
+      x.onclick = () => { w = k; box.querySelectorAll('button').forEach((y) => y.setAttribute('aria-pressed', y === x)); draw(); };
+      box.appendChild(x);
+    });
+    const dash = '<span class="muted">-</span>';
+    const flow = (v) => !v ? dash : '<span class="' + (v > 0 ? 'up' : 'down') + '">' + (v > 0 ? '+' : '') + money(v) + '</span>';
+    const cos = (xs) => xs.length ? '<b>' + xs.length + '</b><span class="sub" style="white-space:normal;max-width:240px">' + esc(xs.join(', ')) + '</span>' : dash;
+    const PAID = {rotation: 'Sold other holdings', 'new cash': 'New investor cash', 'own cash': 'Cash on hand'};
+    const stockCell = (x) => '<a href="' + stockHref(x.id) + '"><span class="tk">' + esc(tkOrName(x)) + '</span></a><span class="sub">' + esc(x.name) + '</span>';
+    const fundCell = (x) => '<a href="' + fundHref(x.fund) + '"><span class="tk">' + esc(x.fund) + '</span></a><span class="sub">' + esc(x.company) + '</span>';
+    const fill = (id, cols, rows, opts, none) => {
+      const el = main.querySelector(id); el.innerHTML = '';
+      if (rows.length) mount(id, table(cols, rows, opts)); else el.innerHTML = '<p class="empty-sm">' + none + '</p>';
+    };
+    function draw() {
+      const d = b.windows[w];
+      setParams({w: w === keys[0] ? '' : w});
+      main.querySelector('#b-note').textContent = shortDay(d.from) + ' to ' + shortDay(d.to) + ', ' + d.funds + ' manager-run funds' +
+        (d.full ? '' : '. Only the first days so far, so read it lightly: the ' + w + '-day view fills in as files add up');
+      fill('#b-themes', [
+        {key: 'theme', label: 'Theme', render: (t) => '<b>' + esc(t.theme) + '</b>'},
+        {key: 'building', label: 'Companies building', sortValue: (t) => t.building.length, render: (t) => cos(t.building)},
+        {key: 'trimming', label: 'Companies leaving', sortValue: (t) => t.trimming.length, render: (t) => cos(t.trimming)},
+        {key: 'net', label: 'Managers\' net move', num: true, render: (t) => flow(t.net)},
+        {key: 'investors', label: 'New investor cash', num: true, render: (t) => flow(t.investors)},
+      ], d.themes.filter((t) => t.net || t.investors), {}, 'No theme moves yet.');
+      fill('#b-rot', [
+        {key: 'from', label: 'Sold'}, {key: 'to', label: 'Bought', render: (r) => '<b>' + esc(r.to) + '</b>'},
+        {key: 'usd', label: 'Moved', num: true, render: (r) => money(r.usd)},
+        {key: 'companies', label: 'By', sortValue: (r) => r.companies.length, render: (r) => esc(r.companies.join(', '))},
+      ], d.rotations, {sort: 'usd', page: 10}, 'No money moved between themes in this window.');
+      fill('#b-builds', [
+        {key: 'name', label: 'Stock', render: stockCell}, {key: 'fund', label: 'Fund', render: fundCell},
+        {key: 'theme', label: 'Theme', cls: 'hide-sm'},
+        {key: 'w1', label: 'Share of fund', num: true, render: (x) => (x.new ? 'New' : pct(x.w0, 1)) + ' to ' + (x.big ? '<b>' + pct(x.w1, 1) + '</b>' : pct(x.w1, 1))},
+        {key: 'pts', label: 'From buying', num: true, render: (x) => '<span class="up">' + signed(x.pts) + '</span>'},
+        {key: 'price_pts', label: 'From price', num: true, cls: 'hide-sm', render: (x) => Math.abs(x.price_pts) < 0.05 ? dash : signed(x.price_pts)},
+        {key: 'paid', label: 'Paid with', render: (x) => PAID[x.paid] + (x.rotated && x.rotated < 100 ? '<span class="sub">' + x.rotated + '% from selling</span>' : '')},
+        {key: 'days', label: 'Days bought', num: true, cls: 'hide-sm'},
+        {key: 'score', label: 'Weight', num: true, render: (x) => x.score.toFixed(1)},
+      ], d.builds, {sort: 'score', page: 15}, 'Nothing built up in this window.');
+      fill('#b-trims', [
+        {key: 'name', label: 'Stock', render: stockCell}, {key: 'fund', label: 'Fund', render: fundCell},
+        {key: 'theme', label: 'Theme', cls: 'hide-sm'},
+        {key: 'w0', label: 'Share of fund', num: true, render: (x) => pct(x.w0, 1) + ' to ' + (x.left ? pct(x.w1, 1) : 'sold out')},
+        {key: 'pts', label: 'From selling', num: true, render: (x) => '<span class="down">' + signed(-x.pts) + '</span>'},
+      ], d.trims, {sort: 'pts', page: 15}, 'Nothing cut in this window.');
+      fill('#b-funds', [
+        {key: 'fund', label: 'Fund', render: fundCell}, {key: 'what', label: 'What it did'},
+        {key: 'cash_pct', label: 'Investor cash', num: true, render: (x) => Math.abs(x.cash_pct) < 0.05 ? dash : signed(x.cash_pct)},
+        {key: 'bought_pct', label: 'Bought by choice', num: true, render: (x) => x.bought_pct ? '<span class="up">' + pct(x.bought_pct, 1) + '</span>' : dash},
+        {key: 'sold_pct', label: 'Sold by choice', num: true, render: (x) => x.sold_pct ? '<span class="down">' + pct(x.sold_pct, 1) + '</span>' : dash},
+      ], d.fund_rows, {page: 15}, 'No funds yet.');
     }
     draw();
   }
@@ -1774,7 +1851,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'home', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {home: 'home', rank: 'rank', paper: 'paper', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
+    const nav = {home: 'home', rank: 'rank', paper: 'paper', build: 'build', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -1789,6 +1866,7 @@
       else if (name === 'overlap') await overlap();
       else if (name === 'rank') await rank();
       else if (name === 'paper') await paperPage();
+      else if (name === 'build') await buildPage();
       else if (name === 'overview' || name === 'today') await today();
       else await home();
     } catch (e) {
