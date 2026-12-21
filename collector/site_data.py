@@ -368,6 +368,15 @@ def build():
         files = sorted(glob.glob(os.path.join(common.DATA, "holdings", fund, "*.csv")))
         fund_dates[fund] = [os.path.basename(p)[:-4] for p in files]
     all_dates = sorted({d for ds in fund_dates.values() for d in ds})
+    # The site's "latest day" (Today page, header): the newest day at least half
+    # the funds have, so one company posting early (or with an odd date) can't
+    # take over the page with only its own funds.
+    per_day = defaultdict(int)
+    for ds in fund_dates.values():
+        for d in ds:
+            per_day[d] += 1
+    main_date = max((d for d in all_dates if per_day[d] * 2 >= len(fund_dates)), default=None) or \
+        (all_dates[-1] if all_dates else None)
     window_dates = set(all_dates[-WINDOW:])
     change_dates = set(all_dates[-CHANGE_DAYS:])
 
@@ -683,7 +692,8 @@ def build():
 
     summary = {
         "built_at": common.COLLECTED_AT,
-        "latest_date": all_dates[-1] if all_dates else None,
+        "latest_date": main_date,
+        "newest_date": all_dates[-1] if all_dates else None,
         "dates": all_dates,
         "window_dates": sorted(window_dates),
         "funds": len(funds), "companies": companies,

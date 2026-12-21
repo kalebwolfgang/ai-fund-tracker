@@ -15,7 +15,9 @@ application/json and Origin: https://www.invesco.com). Without them its cache
 returns an empty HTTP 406.
 
 DATE RULE: same day. effectiveDate 2026-12-15 carries Dec 15 prices (NVDA
-119.22, AVGO 349.95, META 657.72 match other funds' Dec 15 files).
+119.22, AVGO 349.95, META 657.72 match other funds' Dec 15 files). On weekends the
+effectiveDate can be the calendar day (Sunday, Dec 20 carried Friday Dec 18
+prices), so a weekend or holiday date is filed under the trading day before.
 
 STOCK IDS: foreign tickers have no exchange ("700", "VOD"). The reader adds
 the exchange from the stock's local currency when that points to one market
@@ -128,7 +130,9 @@ def run():
             label = data.get("effectiveDate")
             if not holdings or not label:
                 raise RuntimeError("holdings not found in answer")
-            as_of = common.parse_date(label, ["%Y-%m-%d"])
+            # On weekends the feed's effectiveDate can be the calendar day (Sunday)
+            # while the holdings are still Friday's: file them under Friday.
+            as_of = common.market_day(common.parse_date(label, ["%Y-%m-%d"]))
 
             p = requests.get(PRICES.format(cusip), headers={**common.HEADERS, **HEADERS}, timeout=60)
             facts = p.json() if p.status_code == 200 else {}
@@ -175,7 +179,7 @@ def from_inbox(fund, label, facts, holdings):
     """Data saved by the browser routine (routine/invesco.js): the holdings
     feed's lines plus the prices feed (effectiveDate, nav, marketValue,
     sharesOutstanding)."""
-    as_of = common.parse_date(label[:10], ["%Y-%m-%d"])
+    as_of = common.market_day(common.parse_date(label[:10], ["%Y-%m-%d"]))
     rows = [to_row(fund, as_of, label, h) for h in holdings]
     stat, so_note = None, "shares outstanding NOT found"
     so = common.to_number(facts.get("sharesOutstanding"))

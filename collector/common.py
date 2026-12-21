@@ -164,6 +164,13 @@ def previous_trading_day(d):
     return d
 
 
+def market_day(d):
+    """The trading day a holdings date stands for. A weekend or NYSE holiday
+    label (Invesco dated Friday's holdings "Sunday, Dec 20") means the last
+    trading day before it, since no trading happened in between."""
+    return d if is_trading_day(d) else previous_trading_day(d)
+
+
 def parse_date(text, formats):
     """Try several date formats and return a date."""
     s = str(text).strip()
@@ -376,6 +383,7 @@ def save_raw(company, as_of, filename, content):
     date is marked as a repeat (the company re-posted an old file)."""
     global _HASHES
     import hashlib
+    as_of = market_day(as_of)          # filed like the holdings (see save_holdings)
     folder = os.path.join(DATA, "raw", company, as_of.isoformat())
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, filename)
@@ -407,7 +415,13 @@ def holdings_path(fund, as_of):
 
 
 def save_holdings(fund, as_of, rows):
-    """Save one fund's holdings for one date. Saves nothing if that date already exists."""
+    """Save one fund's holdings for one date. Saves nothing if that date already exists.
+    A weekend or holiday date is filed under the trading day before it (see
+    market_day); the company's own label stays in as_of_label."""
+    if not is_trading_day(as_of):
+        as_of = market_day(as_of)
+        for r in rows:
+            r["as_of"] = as_of.isoformat()
     path = holdings_path(fund, as_of)
     if os.path.exists(path):
         return False
@@ -464,7 +478,10 @@ def save_benchmark(ticker, prices):
     for d, nav in prices.items():
         if nav is None:
             continue
-        have[d.isoformat() if hasattr(d, "isoformat") else str(d)[:10]] = f"{float(nav):.4f}"
+        key = d.isoformat() if hasattr(d, "isoformat") else str(d)[:10]
+        if key not in have and not is_trading_day(dt.date.fromisoformat(key)):
+            continue          # no trading that day: a weekend or holiday price is Friday's again
+        have[key] = f"{float(nav):.4f}"
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["date", "nav"])

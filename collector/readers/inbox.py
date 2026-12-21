@@ -25,6 +25,7 @@ keeps the inbox file in data/raw/ and removes it from the inbox. Nothing is
 downloaded here: the files are already in the repo.
 """
 
+import datetime as dt
 import importlib
 import os
 
@@ -127,6 +128,7 @@ def run():
                         except Exception:
                             pass
                     day = max([d for d in same_file if d], default=None) or facts["effectiveDate"]
+                    day = common.market_day(dt.date.fromisoformat(day[:10])).isoformat()
                     last = common.last_benchmark(fund)
                     if last and abs(last[1] - nav) < 1e-6:
                         report["funds"][fund] = f"benchmark: NAV {nav} unchanged since {last[0]}; not saved again"
@@ -145,6 +147,7 @@ def run():
                     continue
                 module = importlib.import_module(f"collector.readers.{MODULES[company]}")
                 as_of, rows, stat, so_note = module.from_inbox(fund, label, facts, holdings)
+                as_of = common.market_day(as_of)     # weekend/holiday label -> trading day before
                 common.save_raw(company, as_of, f"{fund}_inbox.txt", "\n".join(lines) + "\n")
                 saved = common.save_holdings(fund, as_of, rows)
                 if stat:

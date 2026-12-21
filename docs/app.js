@@ -1070,7 +1070,7 @@
   /* When each company first held a stock: one row per bucket, a dot per company. */
   function firstSeenChart(box, rows, summary) {
     if (!rows.length) return;
-    const start = summary.dates[0], end = summary.latest_date;
+    const start = summary.dates[0], end = summary.newest_date || summary.latest_date;
     const tds = summary.dates.filter((d) => d >= start && d <= end);
     const W = Math.max(320, main.clientWidth - 40), lw = 92, rowH = 30, H = summary.buckets.length * rowH + 28;
     const x = (d) => lw + (W - lw - 20) * (tds.length > 1 ? Math.max(0, tds.indexOf(d)) / (tds.length - 1) : 0.5);
