@@ -295,3 +295,39 @@ section > h3 { margin-top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } .tile:hover { transform: none; } }
 .pad { padding: 8px; margin: 0; }
+
+/* ---------- Buys and sells (home) ---------- */
+.card h2 .count { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.moves-list > li { display: block; padding: 0; min-width: 0; }
+.moves-list details { margin: 0; background: none; border: 0; border-radius: 0; padding: 0; min-width: 0; }
+.moves-list details > summary { display: flex; align-items: center; gap: 8px; padding: 9px 0; margin: 0; cursor: pointer; list-style: none; min-width: 0; font-weight: 400; font-size: 15px; }
+.moves-list summary .tk { white-space: nowrap; }
+.moves-list details > summary::-webkit-details-marker { display: none; }
+.moves-list details > summary::before { content: "\25B8"; color: var(--muted); font-size: 12px; flex: 0 0 auto; transition: transform .15s; }
+.moves-list details[open] > summary::before { transform: rotate(90deg); }
+.moves-list summary .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-size: 14px; }
+.moves-list summary .right b { font-size: 16px; }
+.moves-list .small { font-size: 12.5px; font-weight: 400; }
+.moves-list details[open] { padding-bottom: 8px; }
+.area-tag { margin: 0 0 4px 20px; font-size: 12.5px; color: var(--muted); }
+ul.plain.sub-list { margin-left: 20px; }
+ul.plain.sub-list li { padding: 5px 0; font-size: 14px; border-top: 1px dashed var(--row); }
+.area-chip { margin: 0 0 4px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.area-bars li { gap: 12px; }
+.area-bars li.on { background: var(--in-soft); border-radius: 8px; }
+.area-name { font: inherit; font-size: 14px; text-align: left; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; flex: 0 0 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.area-name:hover { text-decoration: underline; }
+.area-bars .two { flex: 1 1 auto; display: flex; min-width: 80px; }
+.area-bars .half { flex: 1 1 50%; display: flex; height: 12px; }
+.area-bars .half.l { justify-content: flex-end; border-right: 1px solid var(--ink); }
+.area-bars .half i { display: block; height: 100%; }
+.area-bars .half i.neg { background: var(--out); border-radius: 3px 0 0 3px; }
+.area-bars .half i.pos { background: var(--in); border-radius: 0 3px 3px 0; }
+.area-bars .right { font-size: 13.5px; gap: 10px; }
+.area-bars .right b { min-width: 72px; text-align: right; }
+@media (max-width: 640px) {
+  .moves-list .small { display: none; }
+  .card { padding-left: 14px; padding-right: 14px; }
+  .area-bars li { flex-wrap: wrap; }
+  .area-name { flex-basis: 100%; }
+}

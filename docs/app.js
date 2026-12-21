@@ -233,7 +233,93 @@
   function mount(sel, el) { const box = main.querySelector(sel); box.innerHTML = ''; box.appendChild(el); }
 
 
-  /* ---------- Today (home) ---------- */
+  /* ---------- Home: every stock move, each stock once ----------
+     moves.json: [date, fund, kind (0 new buy, 1 added more, 2 sold out, 3 cut back), stock, weight].
+     Each list counts the funds that made that move on the stock in the chosen window. */
+  async function home() {
+    const [summary, mv] = await Promise.all([get('summary.json'), get('moves.json')]);
+    const all = summary.dates.filter((d) => d <= summary.latest_date);
+    const pr = params();
+    let span = {'1': 1, '5': 5, '22': 22}[pr.get('w')] || 1, area = pr.get('area') || '';
+    const KINDS = [['New buys', 'Stocks a fund did not own before.', 'up'], ['Added more', 'Stocks a fund bought more of.', 'up'],
+      ['Sold out', 'Stocks a fund dropped completely.', 'down'], ['Cut back', 'Stocks a fund sold part of.', 'down']];
+    page('<h1>What the funds are buying and selling</h1>' +
+      '<p class="lede">Each stock shows once, with the number of funds that made that move. Click a stock to see which funds. ' +
+      'Funds that track an index (grey tag) move on a schedule, not by choice.</p>' +
+      '<div class="controls"><div class="periods" role="group" aria-label="Time span" id="span"></div><span class="note" id="span-note"></span></div>' +
+      '<div id="area-chip"></div><div class="cards" id="lists"></div>' +
+      '<section class="card wide"><h2>Areas growing and shrinking</h2><p class="note">Each area counts the funds\' buys (new buys and added more) against their sells ' +
+      '(sold out and cut back) for its stocks. Click an area to see only its stocks above.</p><div id="areas"></div></section>');
+    const spanBox = main.querySelector('#span');
+    [[1, '1 day'], [5, '5 days'], [22, '1 month']].forEach(([n, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', n === span);
+      b.onclick = () => { span = n; spanBox.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); };
+      spanBox.appendChild(b);
+    });
+    const fundTag = (f) => { const i = mv.funds[f] || ['', '']; return '<a href="' + fundHref(f) + '">' + esc(f) + '</a> ' + bucketMark(i[1], '') + '<span class="muted">' + esc(i[0]) + '</span>'; };
+    function draw() {
+      setParams({w: span === 1 ? '' : span, area});
+      const days = all.slice(-span), from = days[0], to = days[days.length - 1];
+      main.querySelector('#span-note').textContent = (days.length === 1 ? day(to) : shortDay(from) + ' to ' + day(to)) +
+        (days.length < span ? ' (all the data so far)' : '');
+      const inWin = mv.moves.filter((m) => m[0] >= from && m[0] <= to);
+      // per kind: stock -> {fund -> [dates, weight]}
+      const by = [{}, {}, {}, {}], areaCount = {};
+      inWin.forEach(([d, f, k, s, w]) => {
+        const st = mv.stocks[s] || ['', '', 0], a = mv.areas[st[2]];
+        const ac = areaCount[a] = areaCount[a] || {buy: new Set(), sell: new Set()};
+        (k < 2 ? ac.buy : ac.sell).add(f + '|' + s);
+        if (area && a !== area) return;
+        const e = by[k][s] = by[k][s] || {};
+        const r = e[f] = e[f] || {dates: [], w: null};
+        r.dates.push(d); if (w != null) r.w = w;
+      });
+      main.querySelector('#area-chip').innerHTML = area ? '<p class="area-chip">Showing only <b>' + esc(area) + '</b> <button type="button" class="chip" id="clear-area">Show all areas</button></p>' : '';
+      const clr = main.querySelector('#clear-area'); if (clr) clr.onclick = () => { area = ''; draw(); };
+      const lists = main.querySelector('#lists'); lists.innerHTML = '';
+      KINDS.forEach(([title, help, cls], k) => {
+        const rows = Object.entries(by[k]).map(([s, fs]) => {
+          const funds = Object.keys(fs), comps = new Set(funds.map((f) => (mv.funds[f] || [''])[0]));
+          return {s, fs, n: funds.length, c: comps.size, w: Math.max(0, ...funds.map((f) => fs[f].w || 0))};
+        }).sort((a, b) => b.n - a.n || b.c - a.c || b.w - a.w);
+        const sec = document.createElement('section'); sec.className = 'card';
+        sec.innerHTML = '<h2><span class="' + cls + '">' + title + '</span> <span class="count">' + rows.length + '</span></h2><p class="note">' + help + '</p><div class="mlist"></div>';
+        lists.appendChild(sec);
+        const box = sec.querySelector('.mlist');
+        let shown = 12;
+        const render = () => {
+          box.innerHTML = rows.length ? '<ul class="plain moves-list">' + rows.slice(0, shown).map((r) => {
+            const st = mv.stocks[r.s] || ['', '', 0];
+            const detail = Object.entries(r.fs).sort((a, b) => (b[1].w || 0) - (a[1].w || 0)).map(([f, x]) =>
+              '<li>' + fundTag(f) + '<span class="right">' + (span > 1 ? '<span class="muted">' + x.dates.map(shortDay).join(', ') + '</span>' : '') +
+              (x.w != null ? pct(x.w, 1) : '') + '</span></li>').join('');
+            return '<li><details><summary><a href="' + stockHref(r.s) + '"><span class="tk">' + esc(tk(st[0]) || st[1].slice(0, 24)) + '</span></a>' +
+              '<span class="muted">' + esc(st[1]) + '</span><span class="right"><b class="' + cls + '">' + r.n + '</b> ' + (r.n === 1 ? 'fund' : 'funds') +
+              (r.n > 1 ? '<span class="muted small">' + plural(r.c, 'company', 'companies') + '</span>' : '') + '</span></summary>' +
+              '<p class="area-tag">' + esc(mv.areas[st[2]]) + '</p><ul class="plain sub-list">' + detail + '</ul></details></li>';
+          }).join('') + '</ul>' + (rows.length > shown ? '<button class="more" type="button">Show all ' + rows.length + '</button>' : '') :
+            '<p class="empty-sm">None' + (area ? ' in this area' : '') + ' for this time span.</p>';
+          const more = box.querySelector('button.more'); if (more) more.onclick = () => { shown = rows.length; render(); };
+        };
+        render();
+      });
+      // areas: growing at the top, shrinking at the bottom
+      const ar = Object.entries(areaCount).map(([a, c]) => ({a, b: c.buy.size, s: c.sell.size, net: c.buy.size - c.sell.size}))
+        .sort((x, y) => y.net - x.net || y.b - x.b);
+      const mx = Math.max(1, ...ar.map((r) => Math.max(r.b, r.s)));
+      main.querySelector('#areas').innerHTML = ar.length ? '<ul class="plain area-bars">' + ar.map((r) =>
+        '<li class="' + (r.a === area ? 'on' : '') + '"><button type="button" class="area-name" data-a="' + esc(r.a) + '">' + esc(r.a) + '</button>' +
+        '<span class="two"><span class="half l"><i class="neg" style="width:' + (r.s / mx * 100).toFixed(0) + '%"></i></span><span class="half r"><i class="pos" style="width:' + (r.b / mx * 100).toFixed(0) + '%"></i></span></span>' +
+        '<span class="right"><span class="down">' + r.s + ' sells</span><span class="up">' + r.b + ' buys</span><b class="' + (r.net > 0 ? 'up' : r.net < 0 ? 'down' : '') + '">' +
+        (r.net > 0 ? 'Growing' : r.net < 0 ? 'Shrinking' : 'Even') + '</b></span></li>').join('') + '</ul>' :
+        '<p class="empty-sm">No moves in this time span.</p>';
+      main.querySelectorAll('.area-name').forEach((b) => { b.onclick = () => { area = area === b.dataset.a ? '' : b.dataset.a; draw(); window.scrollTo({top: 0, behavior: 'smooth'}); }; });
+    }
+    draw();
+  }
+
+  /* ---------- Overview (the old home page) ---------- */
   async function today() {
     const [summary, alerts, ch, fundsAll] = await Promise.all([get('summary.json'), get('alerts.json'), get('changes.json'), get('funds.json')]);
     const d = summary.latest_date;
@@ -1435,8 +1521,8 @@
   /* ---------- router ---------- */
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
-    const name = parts[0] || 'today', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'today';
+    const name = parts[0] || 'home', arg = decodeURIComponent(parts.slice(1).join('/'));
+    const nav = {home: 'home', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -1449,7 +1535,8 @@
       else if (name === 'signals') await signals();
       else if (name === 'maps') await maps();
       else if (name === 'overlap') await overlap();
-      else await today();
+      else if (name === 'overview' || name === 'today') await today();
+      else await home();
     } catch (e) {
       page('<h1>The data did not load</h1><p class="empty">' + esc(e.message) + '. Reload the page; if it keeps happening, the last daily run may still be saving.</p>');
     }

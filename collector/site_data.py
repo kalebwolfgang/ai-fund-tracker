@@ -47,6 +47,7 @@ REBALANCE = 0.25      # a quarter or more of the holdings changed in one day
 RESIZE = 0.10         # nearly every holding moved 10%+ the same way on one day
 RESIZE_SHARE = 0.6    # ... where "nearly every" means 60% of holdings within BROAD of the median
 CHANGE_DAYS = 10      # days of changes kept for the changes page
+MOVE_DAYS = 22        # days of stock moves kept for the home page (about a month)
 BUCKET_ORDER = ["Scout", "Picker", "Hybrid", "Confirmer"]
 
 
@@ -353,6 +354,36 @@ def write(name, obj, ignore=()):
     return True
 
 
+
+def build_moves(recs, stock_list, funds):
+    """Home page data: every stock move (new buy, added more, sold out, cut back)
+    by every fund over about a month, kept small so the page can add them up
+    per stock and per area for any window. Area = the stock's theme (the
+    narrowest theme among the funds holding it); a stock no fund holds anymore
+    takes the theme of the fund that sold it."""
+    area_of = {st["id"]: st.get("theme") or "" for st in stock_list}
+    areas, area_ix = [], {}
+    stocks = {}
+    moves = []
+    kinds = ("added", "raised", "sold", "cut")
+    for c in recs:
+        f = c["fund"]
+        for k, kind in enumerate(kinds):
+            for it in c[kind]:
+                sid = it["id"]
+                if sid not in stocks:
+                    a = area_of.get(sid) or funds[f]["theme"] or "Other"
+                    if a not in area_ix:
+                        area_ix[a] = len(areas)
+                        areas.append(a)
+                    stocks[sid] = [it.get("ticker") or "", it.get("name") or "", area_ix[a]]
+                w = it.get("weight") if kind != "sold" else it.get("weight_before", it.get("weight"))
+                moves.append([c["date"], f, k, sid, round(w, 2) if w is not None else None])
+    moves.sort()
+    return {"kinds": list(kinds), "areas": areas, "stocks": stocks,
+            "funds": {f: [funds[f]["company"], funds[f]["bucket"]] for f in sorted({m[1] for m in moves})},
+            "moves": moves}
+
 def build():
     from collector import listings
     print("listing links:", listings.update())
@@ -379,6 +410,8 @@ def build():
         (all_dates[-1] if all_dates else None)
     window_dates = set(all_dates[-WINDOW:])
     change_dates = set(all_dates[-CHANGE_DAYS:])
+    move_dates = set(all_dates[-MOVE_DAYS:])
+    move_recs = []         # fund-day comparisons for the home page (moves.json)
 
     latest = {}            # fund -> (date, lines, stocks)
     changes = []           # one record per fund per day (recent days)
@@ -446,6 +479,8 @@ def build():
                 history.append(c)
                 if d in change_dates:
                     changes.append(c)
+                if d in move_dates:
+                    move_recs.append(c)
                 if d in window_dates:
                     for kind, side in (("added", "in"), ("raised", "in"), ("sold", "out"), ("cut", "out")):
                         for it in c[kind]:
@@ -647,6 +682,7 @@ def build():
         narrow = {t: v for t, v in by_theme.items() if t not in broad}
         pool = narrow or by_theme
         st_["theme"] = max(pool, key=pool.get) if pool else ""
+    write("moves.json", build_moves(move_recs, stock_list, funds))
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:
         for h in st_["holders"]:
