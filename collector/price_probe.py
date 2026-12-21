@@ -86,6 +86,17 @@ def main():
         summary.setdefault(k, 0)
         summary[k] += 1 if r.get("price") else 0
     out["works"] = {k: f"{v} of {len(TESTS)}" for k, v in sorted(summary.items(), key=lambda kv: -kv[1])}
+    # full answers for a closer look at the 3-month history
+    out["raw"] = {}
+    for sym in ("IRDM", "AAPL"):
+        try:
+            r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=3mo&interval=1d",
+                             headers=BROWSER, timeout=20)
+            j = r.json()["chart"]["result"][0]
+            out["raw"][sym] = {"meta": j["meta"], "timestamps": j.get("timestamp"),
+                               "closes": j["indicators"]["quote"][0].get("close")}
+        except Exception as e:
+            out["raw"][sym] = {"error": str(e)[:300]}
     path = os.path.join(common.DATA, "status", "price_probe.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
