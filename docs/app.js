@@ -725,16 +725,18 @@
 
   /* ---------- Combos: managers' moves point at a category, and its ETF is the pretend buy ---------- */
   async function combosPage() {
-    const c = await get('combos.json');
+    const c = Object.assign({point_combos: [], points: [], enough: 5}, await get('combos.json'));
     const dash = '<span class="muted">-</span>';
     const pts = (v) => v == null ? dash : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
-    const NAME = Object.fromEntries(c.combos.concat(c.stock_combos).map((x) => [x.key, x.name]));
+    const NAME = Object.fromEntries(c.combos.concat(c.stock_combos, c.point_combos).map((x) => [x.key, x.name]));
     const STATE = {waiting: 'Waiting to buy', holding: 'Holding', done: 'Done', 'no price': 'No price yet', 'sold early': 'Sold early', practice: 'Practice, not scored'};
     page('<h1>Combos</h1><p class="lede">When several managers\' moves point the same way, this pretends to buy what they point at and hold it for a month. ' +
       'Every pretend buy is at the first close after the tracker actually got the data, not the date on the holdings.</p>' +
       '<h2>Buying the category</h2><p class="note">Buys the category\'s ETF. Average after about a month (21 trading days). It should beat both SPY and a category picked at random. Under 20 or so finished trades, treat it as luck.</p><div id="c-score"></div>' +
       '<h2>Buying the group\'s stock</h2><p class="note">Buys the one stock the group agrees on. It should beat both SPY and its own category\'s ETF, or owning the ETF is simpler.</p><div id="c-stocks"></div>' +
-      '<h2>Where each category stands</h2><p class="note">Buying and selling by managers over the last 20 trading days. ' + (c.through ? 'Holdings through ' + shortDay(c.through) + '.' : '') + '</p><div id="c-board"></div>' +
+      '<h2>Topic funds against general funds</h2><p class="note">A topic fund (optics, space) can only own its topic, so buying a stock there is 1 point. A general fund could have bought anything, so it is 2. Sellers take the same points away, and each company counts once per kind. The three groups show which kind of buying is worth following.</p><div id="c-points"></div>' +
+      '<h2>Stocks with the most points</h2><p class="note">Managers\' moves over the last 20 trading days, two companies or more. ' + c.enough + ' points with both kinds buying starts a pretend trade.</p><div id="c-top"></div>' +
+      '<h2>Where each category stands</h2><p class="note">Buying and selling by general funds over the last 20 trading days (topic funds can only own their topic, so they have no say here). ' + (c.through ? 'Holdings through ' + shortDay(c.through) + '.' : '') + '</p><div id="c-board"></div>' +
       '<h2>Every pretend trade</h2><p class="note">"Got the data" is when the last file needed came in and the rule fired; the pretend buy is the next close after that. "Sold early" is what you would have made leaving once half of the managers behind it turned into sellers.</p><div id="c-log"></div>');
     const cos = (xs) => xs.length ? '<b>' + xs.length + '</b><span class="sub" style="white-space:normal;max-width:240px">' + esc(xs.join(', ')) + '</span>' : dash;
     const m = String(c.main);
@@ -749,6 +751,16 @@
     ], rows, {}));
     score('#c-score', c.combos, 'Against a random category');
     score('#c-stocks', c.stock_combos, 'Against its category ETF');
+    score('#c-points', c.point_combos, 'Against its category ETF');
+    if (!c.points.length) main.querySelector('#c-top').innerHTML = '<p class="empty-sm">No stock has been bought by two companies yet.</p>';
+    else mount('#c-top', table([
+      {key: 'name', label: 'Stock', render: (x) => '<a href="' + stockHref(x.id) + '"><span class="tk">' + esc(tkOrName(x)) + '</span></a><span class="sub">' + esc(x.name) + '</span>'},
+      {key: 'theme', label: 'Category', cls: 'hide-sm'},
+      {key: 'points', label: 'Points', num: true, render: (x) => '<b>' + x.points + '</b>'},
+      {key: 'topic', label: 'Topic funds from', sortValue: (x) => x.topic.length, render: (x) => cos(x.topic)},
+      {key: 'general', label: 'General funds from', sortValue: (x) => x.general.length, render: (x) => cos(x.general)},
+      {key: 'selling', label: 'Selling', sortValue: (x) => x.selling.length, render: (x) => cos(x.selling)},
+    ], c.points, {sort: 'points', page: 10}));
     mount('#c-board', table([
       {key: 'theme', label: 'Category', render: (x) => '<b>' + esc(x.theme) + '</b><span class="sub">' + esc(x.etf) + '</span>'},
       {key: 'buying', label: 'Companies buying', sortValue: (x) => x.buying.length, render: (x) => cos(x.buying)},
