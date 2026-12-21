@@ -48,6 +48,10 @@ def ask(op, query, variables):
         headers={**common.HEADERS, "Content-Type": "application/json", "Accept": "application/json"},
         timeout=60,
     )
+    key = f"{API.format(op)}#{op}-{variables.get('productId')}"
+    common.note_response(key, r)
+    if op != "Holdings":                # holdings are already saved whole in data/raw
+        common.keep_page(key, r)
     if r.status_code != 200:
         raise RuntimeError(f"{op}: HTTP {r.status_code} from server '{r.headers.get('server', '?')}'")
     return r.json()

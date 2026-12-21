@@ -22,6 +22,7 @@ import datetime as dt
 import html
 import io
 import re
+import time
 
 from collector import common
 
@@ -34,6 +35,9 @@ def fetch_csv(fund):
     day = common.today_eastern()
     for back in range(7):
         d = day - dt.timedelta(days=back)
+        if not common.is_trading_day(d):
+            continue                    # no file is ever posted for these: don't ask
+        time.sleep(1)                   # the site limits how fast it can be asked (429 on Dec 21, 2026)
         url = CSV_URL.format(d.strftime("%m_%d_%Y"), fund.lower())
         r = common.get(url)
         if r.status_code == 200 and "Holdings" in r.text[:60] and "As of" in r.text[:80]:

@@ -45,6 +45,9 @@ def fetch(url, referer=None, accept_json=False):
     if referer:
         headers["Referer"] = referer
     r = common.requests.get(url, headers=headers, timeout=60)
+    common.note_response(url, r)
+    if not accept_json:                 # the holdings answer is already saved whole in data/raw
+        common.keep_page(url, r)
     if r.status_code != 200:
         who = r.headers.get("server", "?")
         hints = [h for h in ("cf-ray", "x-akamai-transformed", "x-iinfo", "x-cdn") if h in r.headers]

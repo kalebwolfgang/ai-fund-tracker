@@ -121,6 +121,7 @@ def run():
         try:
             cusip = CUSIPS[fund]
             r = requests.get(HOLDINGS.format(cusip), headers={**common.HEADERS, **HEADERS}, timeout=60)
+            common.note_response(HOLDINGS.format(cusip), r)
             if r.status_code != 200:
                 common.save_raw(COMPANY, common.today_eastern(), f"debug_{fund}_{r.status_code}.txt",
                                 f"{dict(r.headers)}\n\n{r.text[:3000]}")
@@ -135,6 +136,7 @@ def run():
             as_of = common.market_day(common.parse_date(label, ["%Y-%m-%d"]))
 
             p = requests.get(PRICES.format(cusip), headers={**common.HEADERS, **HEADERS}, timeout=60)
+            common.note_response(PRICES.format(cusip), p)
             facts = p.json() if p.status_code == 200 else {}
 
             common.save_raw(COMPANY, as_of, f"{fund}_holdings.json",

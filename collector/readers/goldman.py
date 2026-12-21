@@ -84,6 +84,7 @@ def fetch(pv, share_class, query):
             time.sleep(3 * (attempt + 1))
     else:
         raise last
+    common.note_response(f"{URL}#{pv}-{share_class}", r)
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")
     detail = (r.json().get("data") or {}).get("fundsDetail")
