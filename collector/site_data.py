@@ -250,10 +250,15 @@ def compare(prev, cur, flow=None):
         d.update(extra or {})
         return d
 
+    def usd(v):
+        return round(abs(v)) if v is not None else None
+
     for k in cur.keys() - prev.keys():
-        out["added"].append(item(k, cur[k], {"weight": cur[k]["weight"], "against_flow": big_flow and flow < 0}))
+        out["added"].append(item(k, cur[k], {"weight": cur[k]["weight"], "against_flow": big_flow and flow < 0,
+                                             "usd": usd(cur[k].get("value"))}))
     for k in prev.keys() - cur.keys():
-        out["sold"].append(item(k, prev[k], {"weight_before": prev[k]["weight"], "against_flow": big_flow and flow > 0}))
+        out["sold"].append(item(k, prev[k], {"weight_before": prev[k]["weight"], "against_flow": big_flow and flow > 0,
+                                             "usd": usd(prev[k].get("value"))}))
     out["splits"] = []
     for k, p in list(pct.items()):
         # A stock split or reverse split: shares jump by a round ratio, the price moves the
@@ -274,8 +279,12 @@ def compare(prev, cur, flow=None):
             # (or sale). It counts only if the share count really went the other way.
             out["held_back"].append(item(k, cur[k], {"change_pct": round(p * 100, 1), "weight": cur[k]["weight"]}))
             continue
+        # Dollars traded: the part of the share move beyond the fund's own growth or
+        # shrinking, at today's price (or the share of the old value when shares aren't known).
+        sh, px = prev[k].get("shares"), cur[k].get("price") or prev[k].get("price")
+        traded = adj * sh * px if sh and px else (adj * prev[k]["value"] if prev[k].get("value") is not None else None)
         extra = {"change_pct": round(adj * 100, 1), "weight": cur[k]["weight"], "weight_before": prev[k]["weight"],
-                 "against_flow": big_flow and (adj > 0) != (flow > 0)}
+                 "against_flow": big_flow and (adj > 0) != (flow > 0), "usd": usd(traded)}
         out["raised" if adj > 0 else "cut"].append(item(k, cur[k], extra))
     n = sum(len(out[x]) for x in ("added", "sold", "raised", "cut"))
     out["rebalance"] = n >= 5 and n >= REBALANCE * max(len(prev), len(cur), 1)
@@ -356,7 +365,7 @@ def write(name, obj, ignore=()):
 
 
 def build_moves(recs, stock_list, funds):
-    """Home page data: every stock move (new buy, added more, sold out, cut back)
+    """Home page data: every stock move (date, fund, kind, stock, weight %, dollars) (new buy, added more, sold out, cut back)
     by every fund over about a month, kept small so the page can add them up
     per stock and per area for any window. Area = the stock's theme (the
     narrowest theme among the funds holding it); a stock no fund holds anymore
@@ -378,7 +387,7 @@ def build_moves(recs, stock_list, funds):
                         areas.append(a)
                     stocks[sid] = [it.get("ticker") or "", it.get("name") or "", area_ix[a]]
                 w = it.get("weight") if kind != "sold" else it.get("weight_before", it.get("weight"))
-                moves.append([c["date"], f, k, sid, round(w, 2) if w is not None else None])
+                moves.append([c["date"], f, k, sid, round(w, 2) if w is not None else None, it.get("usd")])
     moves.sort()
     return {"kinds": list(kinds), "areas": areas, "stocks": stocks,
             "funds": {f: [funds[f]["company"], funds[f]["bucket"]] for f in sorted({m[1] for m in moves})},

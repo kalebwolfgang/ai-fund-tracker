@@ -570,6 +570,125 @@
   }
 
   /* ---------- one stock ---------- */
+  /* ---------- Rankings: every stock's buying and selling, ranked many ways ----------
+     Reads the month files for the chosen range. Counts are funds (one per fund per side);
+     dollars add up each move's estimated dollars. */
+  async function rank() {
+    const summary = await get('summary.json');
+    const all = summary.dates.filter((d) => d <= summary.latest_date);
+    const first = all[0], last = all[all.length - 1];
+    const SPANS = [['1', '1 day'], ['5', '5 days'], ['22', '1 month'], ['66', '3 months'], ['all', 'All'], ['custom', 'Custom']];
+    // [key, label, value of a row, bar kind ('n' counts or '$' dollars), help]
+    const RANKS = [
+      ['buys', 'Most buying', (r) => r.b, 'n', 'Most funds buying (new buys and added more)'],
+      ['sells', 'Most selling', (r) => r.s, 'n', 'Most funds selling (sold out and cut back)'],
+      ['new', 'Most new buys', (r) => r.k[0], 'n', 'Most funds buying it for the first time'],
+      ['more', 'Most added more', (r) => r.k[1], 'n', 'Most funds adding to it'],
+      ['out', 'Most sold out', (r) => r.k[2], 'n', 'Most funds dropping it completely'],
+      ['cut', 'Most cut back', (r) => r.k[3], 'n', 'Most funds selling part of it'],
+      ['volume', 'Most moves', (r) => r.b + r.s, 'n', 'Most fund moves either way (buys plus sells)'],
+      ['netin', 'Most net buying', (r) => r.b - r.s, 'n', 'Buys minus sells, highest first'],
+      ['netout', 'Most net selling', (r) => r.s - r.b, 'n', 'Sells minus buys, highest first'],
+      ['usdin', 'Most dollars bought', (r) => r.ub, '$', 'Estimated dollars the funds put in'],
+      ['usdout', 'Most dollars sold', (r) => r.us, '$', 'Estimated dollars the funds took out'],
+      ['usdall', 'Most dollars traded', (r) => r.ub + r.us, '$', 'Dollars bought plus dollars sold'],
+      ['usdnetin', 'Most net dollars in', (r) => r.ub - r.us, '$', 'Dollars bought minus dollars sold'],
+      ['usdnetout', 'Most net dollars out', (r) => r.us - r.ub, '$', 'Dollars sold minus dollars bought'],
+      ['comps', 'Most companies buying', (r) => r.cb, 'n', 'Most different fund companies buying, the herding signal'],
+    ];
+    const pr = params();
+    let span = pr.get('w') || '5', by = pr.get('by') || 'buys', area = pr.get('area') || '', noIdx = !!pr.get('picked');
+    if (!SPANS.some((x) => x[0] === span)) span = '5';
+    if (!RANKS.some((x) => x[0] === by)) by = 'buys';
+    page('<h1>Stock rankings</h1><p class="lede">Every stock the funds bought or sold, ranked the way you pick. Red is selling, blue is buying. ' +
+      'Dollars are estimates from each fund\'s own files.</p>' +
+      '<div class="controls"><div class="periods" role="group" aria-label="Time span" id="r-span"></div>' +
+      '<span class="custom-range" hidden><label>From <input type="date" id="r-from"></label><label>To <input type="date" id="r-to"></label></span>' +
+      '<span class="note" id="r-range"></span></div>' +
+      '<div class="periods rank-by" role="group" aria-label="Rank by" id="r-by"></div>' +
+      '<div class="controls"><select id="r-area" aria-label="Area"><option value="">All areas</option></select>' +
+      '<label class="check"><input type="checkbox" id="r-idx"> Leave out index funds</label><span class="note" id="r-help"></span></div>' +
+      '<div id="r-list"></div>');
+    const spanBox = main.querySelector('#r-span'), byBox = main.querySelector('#r-by'), cr = main.querySelector('.custom-range');
+    const fIn = main.querySelector('#r-from'), tIn = main.querySelector('#r-to'), areaSel = main.querySelector('#r-area'), idxBox = main.querySelector('#r-idx');
+    [fIn, tIn].forEach((x) => { x.min = first; x.max = last; });
+    if (pr.get('from')) fIn.value = pr.get('from');
+    if (pr.get('to')) tIn.value = pr.get('to');
+    idxBox.checked = noIdx;
+    const pills = (box, list, cur, onPick) => list.forEach(([k, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', k === cur);
+      b.onclick = () => { box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); onPick(k); };
+      box.appendChild(b);
+    });
+    pills(spanBox, SPANS, span, (k) => { span = k; draw(); });
+    pills(byBox, RANKS, by, (k) => { by = k; draw(); });
+    fIn.onchange = tIn.onchange = () => draw();
+    areaSel.onchange = () => { area = areaSel.value; draw(); };
+    idxBox.onchange = () => { noIdx = idxBox.checked; draw(); };
+    let areasFilled = false;
+    async function draw() {
+      let a, z;
+      if (span === 'custom') {
+        cr.hidden = false;
+        if (!fIn.value) fIn.value = all[Math.max(0, all.length - 5)];
+        if (!tIn.value) tIn.value = last;
+        a = fIn.value; z = tIn.value; if (a > z) [a, z] = [z, a];
+      } else {
+        cr.hidden = true;
+        const days = span === 'all' ? all : all.slice(-(+span));
+        a = days[0]; z = days[days.length - 1];
+      }
+      setParams({w: span === '5' ? '' : span, from: span === 'custom' ? a : '', to: span === 'custom' ? z : '', by: by === 'buys' ? '' : by, area, picked: noIdx});
+      main.querySelector('#r-range').textContent = a === z ? day(z) : shortDay(a) + ' to ' + day(z);
+      const R = RANKS.find((x) => x[0] === by);
+      main.querySelector('#r-help').textContent = R[4] + '.';
+      const months = summary.move_months.filter((m) => m >= a.slice(0, 7) && m <= z.slice(0, 7));
+      const files = (await Promise.all(months.map((m) => get('moves/' + m + '.json').catch(() => null)))).filter(Boolean);
+      const rows = {}, areaNames = new Set();
+      files.forEach((f) => f.moves.forEach(([d, fund, k, s, w, usd]) => {
+        if (d < a || d > z) return;
+        const fi = f.funds[fund] || ['', ''];
+        if (noIdx && fi[1] === 'Confirmer') return;
+        const st = f.stocks[s] || ['', '', 0], ar = f.areas[st[2]] || 'Other';
+        areaNames.add(ar);
+        if (area && ar !== area) return;
+        const r = rows[s] = rows[s] || {id: s, t: st[0], n: st[1], ar, buy: new Set(), sell: new Set(), cb: new Set(), kk: [new Set(), new Set(), new Set(), new Set()], ub: 0, us: 0};
+        r.kk[k].add(fund);
+        if (k < 2) { r.buy.add(fund); r.cb.add(fi[0]); r.ub += usd || 0; } else { r.sell.add(fund); r.us += usd || 0; }
+      }));
+      if (!areasFilled && areaNames.size) {
+        areaSel.innerHTML = '<option value="">All areas</option>' + [...areaNames].sort().map((x) => '<option>' + esc(x) + '</option>').join('');
+        areaSel.value = area; areasFilled = true;
+      }
+      const list = Object.values(rows).map((r) => ({id: r.id, t: r.t, n: r.n, ar: r.ar, b: r.buy.size, s: r.sell.size, cb: r.cb.size,
+        k: r.kk.map((x) => x.size), ub: r.ub, us: r.us}))
+        .filter((r) => R[2](r) > 0).sort((x, y) => R[2](y) - R[2](x) || (y.b + y.s) - (x.b + x.s) || (y.ub + y.us) - (x.ub + x.us));
+      const dollars = R[3] === '$';
+      const mx = Math.max(1, ...list.map((r) => dollars ? Math.max(r.ub, r.us) : Math.max(r.b, r.s)));
+      const cols = [
+        {key: 'n', label: 'Stock', render: (r) => '<a href="' + stockHref(r.id) + '"><span class="tk">' + esc(tk(r.t) || r.n.slice(0, 24)) + '</span></a><span class="sub">' + esc(r.n) + '</span>'},
+        {key: 'ar', label: 'Area', cls: 'hide-sm', render: (r) => '<span class="muted">' + esc(r.ar) + '</span>'},
+        {key: 'bar', label: dollars ? 'Dollars sold / bought' : 'Funds selling / buying', noSort: true, cls: 'bar-cell', render: (r) => {
+          const sv = dollars ? r.us : r.s, bv = dollars ? r.ub : r.b;
+          return '<span class="two"><span class="half l"><i class="neg" style="width:' + (sv / mx * 100).toFixed(1) + '%"></i></span><span class="half r"><i class="pos" style="width:' + (bv / mx * 100).toFixed(1) + '%"></i></span></span>';
+        }},
+        {key: 's', label: 'Sells', num: true, render: (r) => '<span class="down">' + r.s + '</span>'},
+        {key: 'b', label: 'Buys', num: true, render: (r) => '<span class="up">' + r.b + '</span>'},
+        {key: 'us', label: '$ sold', num: true, cls: 'hide-sm', render: (r) => r.us ? '<span class="down">' + money(r.us) + '</span>' : ''},
+        {key: 'ub', label: '$ bought', num: true, cls: 'hide-sm', render: (r) => r.ub ? '<span class="up">' + money(r.ub) + '</span>' : ''},
+        {key: 'net', label: 'Net', num: true, sortValue: (r) => dollars ? r.ub - r.us : r.b - r.s, render: (r) => {
+          const v = dollars ? r.ub - r.us : r.b - r.s;
+          return '<b class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + (v > 0 ? '+' : v < 0 ? '-' : '') + (dollars ? money(Math.abs(v)) : Math.abs(v)) + '</b>';
+        }},
+      ];
+      const box = main.querySelector('#r-list');
+      box.innerHTML = '<p class="note">' + plural(list.length, 'stock') + '</p>';
+      if (!list.length) { box.innerHTML = '<p class="empty">No stock fits this ranking for these dates.</p>'; return; }
+      box.appendChild(table(cols, list, {page: 50}));
+    }
+    draw();
+  }
+
   /* ---------- Stock page: one bar of buying against selling, any date range ----------
      Reads the month files (moves/YYYY-MM.json) the range needs. Buys = funds that
      bought it new or added more; sells = funds that sold out or cut back. */
@@ -1579,7 +1698,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'home', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {home: 'home', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
+    const nav = {home: 'home', rank: 'rank', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -1592,6 +1711,7 @@
       else if (name === 'signals') await signals();
       else if (name === 'maps') await maps();
       else if (name === 'overlap') await overlap();
+      else if (name === 'rank') await rank();
       else if (name === 'overview' || name === 'today') await today();
       else await home();
     } catch (e) {

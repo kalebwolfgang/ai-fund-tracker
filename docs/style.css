@@ -342,3 +342,14 @@ ul.plain.sub-list li { padding: 5px 0; font-size: 14px; border-top: 1px dashed v
   .one-bar .two { flex-basis: 100%; }
   ul.plain.one-bar .right { margin-left: 0; }
 }
+
+/* ---------- Rankings ---------- */
+.rank-by { margin-bottom: 4px; }
+td.bar-cell { width: 34%; min-width: 160px; }
+td.bar-cell .two { display: flex; width: 100%; }
+td.bar-cell .half { flex: 1 1 50%; display: flex; height: 12px; }
+td.bar-cell .half.l { justify-content: flex-end; border-right: 1px solid var(--ink); }
+td.bar-cell .half i { display: block; height: 100%; }
+td.bar-cell .half i.neg { background: var(--out); border-radius: 3px 0 0 3px; }
+td.bar-cell .half i.pos { background: var(--in); border-radius: 0 3px 3px 0; }
+@media (max-width: 640px) { td.bar-cell { min-width: 90px; } }
