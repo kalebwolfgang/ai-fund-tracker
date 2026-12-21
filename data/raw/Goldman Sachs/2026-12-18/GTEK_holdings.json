@@ -1221,18 +1221,18 @@
  "quickStats": [
   {
    "label": "netAssetValue",
-   "asAtDate": "2026-12-17",
-   "value": "48.78",
+   "asAtDate": "2026-12-18",
+   "value": "49.23",
    "currency": "USD",
    "suffix": null,
-   "upDownValue": "1.90",
-   "upDownPctValue": "4.05",
+   "upDownValue": "0.45",
+   "upDownPctValue": "0.92",
    "__typename": "FundStats"
   },
   {
    "label": "totalFundAssetsDaily",
-   "asAtDate": "2026-12-17",
-   "value": "212.21",
+   "asAtDate": "2026-12-18",
+   "value": "214.16",
    "currency": "USD",
    "suffix": "MM",
    "upDownValue": null,
@@ -1261,11 +1261,11 @@
   }
  ],
  "basePrice": {
-  "asAtDate": "2026-12-17",
+  "asAtDate": "2026-12-18",
   "label": "netAssetValue",
   "currency": "USD",
-  "upDownValue": "1",
-  "value": "48",
+  "upDownValue": "0",
+  "value": "49",
   "__typename": "FundStats"
  }
 }
