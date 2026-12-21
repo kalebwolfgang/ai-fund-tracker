@@ -600,7 +600,7 @@
     let span = pr.get('w') || '5', by = pr.get('by') || 'buys', area = pr.get('area') || '', noIdx = !!pr.get('picked');
     if (!SPANS.some((x) => x[0] === span)) span = '5';
     if (!RANKS.some((x) => x[0] === by)) by = 'buys';
-    page('<h1>Stock rankings</h1><p class="lede">Every stock the funds bought or sold, ranked the way you pick. Red is selling, blue is buying. ' +
+    page('<h1>Stock rankings</h1><p class="lede">Every stock the funds bought or sold, ranked the way you pick. The bar is dollars: red sold, blue bought. ' +
       'Dollars are estimates from each fund\'s own files.</p>' +
       '<div class="controls"><div class="periods" role="group" aria-label="Time span" id="r-span"></div>' +
       '<span class="custom-range" hidden><label>From <input type="date" id="r-from"></label><label>To <input type="date" id="r-to"></label></span>' +
@@ -663,22 +663,22 @@
       const list = Object.values(rows).map((r) => ({id: r.id, t: r.t, n: r.n, ar: r.ar, b: r.buy.size, s: r.sell.size, cb: r.cb.size,
         k: r.kk.map((x) => x.size), ub: r.ub, us: r.us}))
         .filter((r) => R[2](r) > 0).sort((x, y) => R[2](y) - R[2](x) || (y.b + y.s) - (x.b + x.s) || (y.ub + y.us) - (x.ub + x.us));
-      const dollars = R[3] === '$';
-      const mx = Math.max(1, ...list.map((r) => dollars ? Math.max(r.ub, r.us) : Math.max(r.b, r.s)));
+      // The bar and Net are always dollars, so a few funds selling a lot outweigh many small buys.
+      const mx = Math.max(1, ...list.map((r) => Math.max(r.ub, r.us)));
       const cols = [
         {key: 'n', label: 'Stock', render: (r) => '<a href="' + stockHref(r.id) + '"><span class="tk">' + esc(tk(r.t) || r.n.slice(0, 24)) + '</span></a><span class="sub">' + esc(r.n) + '</span>'},
         {key: 'ar', label: 'Area', cls: 'hide-sm', render: (r) => '<span class="muted">' + esc(r.ar) + '</span>'},
-        {key: 'bar', label: dollars ? 'Dollars sold / bought' : 'Funds selling / buying', noSort: true, cls: 'bar-cell', render: (r) => {
-          const sv = dollars ? r.us : r.s, bv = dollars ? r.ub : r.b;
+        {key: 'bar', label: 'Dollars sold / bought', noSort: true, cls: 'bar-cell', render: (r) => {
+          const sv = r.us, bv = r.ub;
           return '<span class="two"><span class="half l"><i class="neg" style="width:' + (sv / mx * 100).toFixed(1) + '%"></i></span><span class="half r"><i class="pos" style="width:' + (bv / mx * 100).toFixed(1) + '%"></i></span></span>';
         }},
-        {key: 's', label: 'Sells', num: true, render: (r) => '<span class="down">' + r.s + '</span>'},
-        {key: 'b', label: 'Buys', num: true, render: (r) => '<span class="up">' + r.b + '</span>'},
+        {key: 's', label: 'Funds selling', num: true, render: (r) => '<span class="down">' + r.s + '</span>'},
+        {key: 'b', label: 'Funds buying', num: true, render: (r) => '<span class="up">' + r.b + '</span>'},
         {key: 'us', label: '$ sold', num: true, cls: 'hide-sm', render: (r) => r.us ? '<span class="down">' + money(r.us) + '</span>' : ''},
         {key: 'ub', label: '$ bought', num: true, cls: 'hide-sm', render: (r) => r.ub ? '<span class="up">' + money(r.ub) + '</span>' : ''},
-        {key: 'net', label: 'Net', num: true, sortValue: (r) => dollars ? r.ub - r.us : r.b - r.s, render: (r) => {
-          const v = dollars ? r.ub - r.us : r.b - r.s;
-          return '<b class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + (v > 0 ? '+' : v < 0 ? '-' : '') + (dollars ? money(Math.abs(v)) : Math.abs(v)) + '</b>';
+        {key: 'net', label: 'Net $', num: true, sortValue: (r) => r.ub - r.us, render: (r) => {
+          const v = r.ub - r.us;
+          return '<b class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + (v > 0 ? '+' : v < 0 ? '-' : '') + money(Math.abs(v)) + '</b>';
         }},
       ];
       const box = main.querySelector('#r-list');
