@@ -48,12 +48,49 @@ COLLECTED_AT = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 # Downloading
 # ---------------------------------------------------------------------------
 
+RESPONSE_COLUMNS = ["first_seen", "url", "http_status", "bytes", "posted_at", "etag", "sha256"]
+_SEEN = None
+
+
+def note_response(url, r):
+    """data/raw/responses.csv: one row each time a page or file changes, with the
+    time the company's own server says it was posted (its Last-Modified header).
+    That time can't be found out later. Never stops a download if it fails."""
+    global _SEEN
+    try:
+        import hashlib
+        path = os.path.join(DATA, "raw", "responses.csv")
+        if _SEEN is None:
+            _SEEN = {}
+            if os.path.exists(path):
+                with open(path, newline="", encoding="utf-8") as f:
+                    for x in csv.DictReader(f):
+                        _SEEN[x["url"]] = (x["http_status"], x["sha256"])
+        digest = hashlib.sha256(r.content).hexdigest()
+        if _SEEN.get(url) == (str(r.status_code), digest):
+            return
+        new = not os.path.exists(path)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=RESPONSE_COLUMNS)
+            if new:
+                w.writeheader()
+            w.writerow({"first_seen": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "url": url,
+                        "http_status": r.status_code, "bytes": len(r.content),
+                        "posted_at": r.headers.get("Last-Modified", ""), "etag": r.headers.get("ETag", ""), "sha256": digest})
+        _SEEN[url] = (str(r.status_code), digest)
+    except Exception as e:
+        print("response note skipped:", e)
+
+
 def get(url, tries=3, **kwargs):
     """Download a page or file, retrying a couple of times if it fails."""
     last = None
     for attempt in range(tries):
         try:
-            return requests.get(url, headers=HEADERS, timeout=60, **kwargs)
+            r = requests.get(url, headers=HEADERS, timeout=60, **kwargs)
+            note_response(url, r)
+            return r
         except requests.RequestException as e:
             last = e
             time.sleep(3 * (attempt + 1))
@@ -360,6 +397,23 @@ def holding_row(fund, as_of, as_of_label, *, name, ticker="", ids=(), shares=Non
 MANIFEST_COLUMNS = ["collected_at", "company", "as_of", "file", "bytes", "sha256", "repeat_of"]
 
 
+def _free_name(path):
+    """X.csv -> X__v2.csv, X__v3.csv ... the first name not taken."""
+    stem, ext = os.path.splitext(path)
+    n = 2
+    while os.path.exists(f"{stem}__v{n}{ext}"):
+        n += 1
+    return f"{stem}__v{n}{ext}"
+
+
+def _saved_versions(path):
+    stem, ext = os.path.splitext(path)
+    n = 2
+    while os.path.exists(path):
+        yield path
+        path, n = f"{stem}__v{n}{ext}", n + 1
+
+
 def _last_hashes():
     """{(company, file): (as_of, sha256)} for the newest saved copy of each file."""
     path = os.path.join(DATA, "raw", "manifest.csv")
@@ -367,7 +421,7 @@ def _last_hashes():
     if os.path.exists(path):
         with open(path, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                key = (r["company"], re.sub(r"\d", "", r["file"]))
+                key = (r["company"], re.sub(r"\d", "", re.sub(r"__v\d+", "", r["file"])))
                 if key not in out or r["as_of"] >= out[key][0]:
                     out[key] = (r["as_of"], r["sha256"])
     return out
@@ -379,7 +433,9 @@ _HASHES = None
 def save_raw(company, as_of, filename, content):
     """Keep an exact copy of the downloaded file, so nothing is ever lost, and
     note it in data/raw/manifest.csv: when it was fetched, its size and its
-    SHA-256 fingerprint. A file identical to the last saved copy under a newer
+    SHA-256 fingerprint. If the company posts a different file for a date already
+    saved, the first copy stays and the new one is kept next to it (__v2, __v3 ...).
+    A file identical to the last saved copy under a newer
     date is marked as a repeat (the company re-posted an old file)."""
     global _HASHES
     import hashlib
@@ -388,9 +444,15 @@ def save_raw(company, as_of, filename, content):
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, filename)
     data = content if isinstance(content, (bytes, bytearray)) else content.encode("utf-8")
+    digest = hashlib.sha256(data).hexdigest()
+    for old in _saved_versions(path):
+        with open(old, "rb") as f:
+            if hashlib.sha256(f.read()).hexdigest() == digest:
+                return old                       # this exact version is already kept
+    if os.path.exists(path):
+        path = _free_name(path)
     with open(path, "wb") as f:
         f.write(data)
-    digest = hashlib.sha256(data).hexdigest()
     if _HASHES is None:
         _HASHES = _last_hashes()
     key = (company, re.sub(r"\d", "", filename))     # dates in file names don't count
@@ -404,7 +466,7 @@ def save_raw(company, as_of, filename, content):
         w = csv.DictWriter(f, fieldnames=MANIFEST_COLUMNS)
         if new:
             w.writeheader()
-        w.writerow({"collected_at": COLLECTED_AT, "company": company, "as_of": as_of.isoformat(), "file": filename,
+        w.writerow({"collected_at": COLLECTED_AT, "company": company, "as_of": as_of.isoformat(), "file": os.path.basename(path),
                     "bytes": len(data), "sha256": digest, "repeat_of": repeat})
     _HASHES[key] = (as_of.isoformat(), digest)
     return path
@@ -424,14 +486,39 @@ def save_holdings(fund, as_of, rows):
             r["as_of"] = as_of.isoformat()
     path = holdings_path(fund, as_of)
     if os.path.exists(path):
+        _save_revision(fund, as_of, path, rows)
         return False
+    _write_holdings(path, rows)
+    return True
+
+
+def _write_holdings(path, rows):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=HOLDING_COLUMNS)
         w.writeheader()
         for r in rows:
             w.writerow({k: ("" if r.get(k) is None else r.get(k, "")) for k in HOLDING_COLUMNS})
-    return True
+
+
+def _shape(rows):
+    """What matters in a holdings file: how many shares of what (or the value, where there are no shares)."""
+    return sorted((str(r.get("line_type") or ""), str(r.get("name") or ""), str(r.get("ticker") or ""),
+                   round(float(r.get("shares") or r.get("market_value_usd") or 0), 2)) for r in rows)
+
+
+def _save_revision(fund, as_of, path, rows):
+    """The company changed a day already saved. The first copy stays as it was (it is
+    what could be known then); the changed one goes to data/holdings_revised/."""
+    folder = os.path.join(DATA, "holdings_revised", fund)
+    have = [path] + sorted(os.path.join(folder, n) for n in (os.listdir(folder) if os.path.isdir(folder) else [])
+                           if n.startswith(as_of.isoformat()))
+    now = _shape(rows)
+    for p in have:
+        with open(p, newline="", encoding="utf-8") as f:
+            if _shape(csv.DictReader(f)) == now:
+                return
+    _write_holdings(os.path.join(folder, f"{as_of.isoformat()}__v{len(have) + 1}.csv"), rows)
 
 
 def stats_row(fund, as_of, as_of_label, *, shares_outstanding=None, net_assets_usd=None,
@@ -493,11 +580,12 @@ def save_benchmark(ticker, prices):
 def save_stats(stats):
     """Add one row per fund per as_of date to data/fund_stats.csv (no duplicates)."""
     path = os.path.join(DATA, "fund_stats.csv")
-    existing = set()
+    existing = {}
     if os.path.exists(path):
         with open(path, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                existing.add((r["fund"], r["as_of"]))
+                existing[(r["fund"], r["as_of"])] = r
+    _save_stat_changes(stats, existing)
     new_rows = [s for s in stats if (s["fund"], s["as_of"]) not in existing]
     if not new_rows:
         return 0
@@ -510,6 +598,40 @@ def save_stats(stats):
         for s in new_rows:
             w.writerow({k: ("" if s.get(k) is None else s.get(k, "")) for k in STATS_COLUMNS})
     return len(new_rows)
+
+
+CHANGE_COLUMNS = ["noticed", "fund", "as_of", "field", "first", "later", "source"]
+
+
+def _save_stat_changes(stats, existing):
+    """data/fund_stats_changes.csv: a number first missing or later corrected for a day
+    already saved (fund price, fund size, shares out). The first number stays in
+    fund_stats.csv, so both what was known then and what is right are kept."""
+    path = os.path.join(DATA, "fund_stats_changes.csv")
+    last = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                last[(r["fund"], r["as_of"], r["field"])] = r["later"]
+    out = []
+    for s in stats:
+        old = existing.get((s["fund"], s["as_of"]))
+        for k in ("nav", "net_assets_usd", "shares_outstanding"):
+            new = to_number(s.get(k))
+            if old is None or not new:
+                continue
+            was = to_number(last.get((s["fund"], s["as_of"], k)) or old.get(k))
+            if was and abs(new / was - 1) <= 0.00001:
+                continue
+            out.append({"noticed": COLLECTED_AT, "fund": s["fund"], "as_of": s["as_of"], "field": k,
+                        "first": old.get(k) or "", "later": new, "source": s.get("source") or ""})
+    if out:
+        first = not os.path.exists(path)
+        with open(path, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=CHANGE_COLUMNS)
+            if first:
+                w.writeheader()
+            w.writerows(out)
 
 
 def save_stats_history(fund, history, source, method="reported", margin="exact"):
