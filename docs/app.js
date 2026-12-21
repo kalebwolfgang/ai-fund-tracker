@@ -723,6 +723,55 @@
     draw();
   }
 
+  /* ---------- Combos: managers' moves point at a category, and its ETF is the pretend buy ---------- */
+  async function combosPage() {
+    const c = await get('combos.json');
+    const dash = '<span class="muted">-</span>';
+    const pts = (v) => v == null ? dash : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
+    const NAME = Object.fromEntries(c.combos.concat(c.stock_combos).map((x) => [x.key, x.name]));
+    const STATE = {waiting: 'Waiting to buy', holding: 'Holding', done: 'Done', 'no price': 'No price yet', 'sold early': 'Sold early', practice: 'Practice, not scored'};
+    page('<h1>Combos</h1><p class="lede">When several managers\' moves point the same way, this pretends to buy what they point at and hold it for a month. ' +
+      'Every pretend buy is at the first close after the tracker actually got the data, not the date on the holdings.</p>' +
+      '<h2>Buying the category</h2><p class="note">Buys the category\'s ETF. Average after about a month (21 trading days). It should beat both SPY and a category picked at random. Under 20 or so finished trades, treat it as luck.</p><div id="c-score"></div>' +
+      '<h2>Buying the group\'s stock</h2><p class="note">Buys the one stock the group agrees on. It should beat both SPY and its own category\'s ETF, or owning the ETF is simpler.</p><div id="c-stocks"></div>' +
+      '<h2>Where each category stands</h2><p class="note">Buying and selling by managers over the last 20 trading days. ' + (c.through ? 'Holdings through ' + shortDay(c.through) + '.' : '') + '</p><div id="c-board"></div>' +
+      '<h2>Every pretend trade</h2><p class="note">"Got the data" is when the last file needed came in and the rule fired; the pretend buy is the next close after that. "Sold early" is what you would have made leaving once half of the managers behind it turned into sellers.</p><div id="c-log"></div>');
+    const cos = (xs) => xs.length ? '<b>' + xs.length + '</b><span class="sub" style="white-space:normal;max-width:240px">' + esc(xs.join(', ')) + '</span>' : dash;
+    const m = String(c.main);
+    const score = (id, rows, anyLabel) => mount(id, table([
+      {key: 'name', label: 'Combo', render: (x) => '<b>' + esc(x.name) + '</b><span class="sub" style="white-space:normal;max-width:340px">' + esc(x.help) + '</span>'},
+      {key: 'fired', label: 'Trades', num: true},
+      {key: 'n', label: 'Finished', num: true, sortValue: (x) => x[m].n, render: (x) => x[m].n},
+      {key: 'ret', label: 'Made', num: true, sortValue: (x) => x[m].ret, render: (x) => pts(x[m].ret)},
+      {key: 'spy', label: 'Against SPY', num: true, sortValue: (x) => x[m].spy, render: (x) => pts(x[m].spy)},
+      {key: 'any', label: anyLabel, num: true, sortValue: (x) => x[m].any, render: (x) => pts(x[m].any)},
+      {key: 'beat', label: 'Beat both', num: true, sortValue: (x) => x[m].beat, render: (x) => x[m].beat == null ? dash : x[m].beat + '%'},
+    ], rows, {}));
+    score('#c-score', c.combos, 'Against a random category');
+    score('#c-stocks', c.stock_combos, 'Against its category ETF');
+    mount('#c-board', table([
+      {key: 'theme', label: 'Category', render: (x) => '<b>' + esc(x.theme) + '</b><span class="sub">' + esc(x.etf) + '</span>'},
+      {key: 'buying', label: 'Companies buying', sortValue: (x) => x.buying.length, render: (x) => cos(x.buying)},
+      {key: 'selling', label: 'Companies selling', sortValue: (x) => x.selling.length, render: (x) => cos(x.selling)},
+      {key: 'top_stock', label: 'Most on one stock', num: true, render: (x) => x.top_stock || dash},
+      {key: 'rotating', label: 'Rotating in', num: true, render: (x) => x.rotating || dash},
+      {key: 'gap', label: 'ETF against SPY', num: true, render: (x) => pts(x.gap)},
+      {key: 'flow', label: 'Investor money', num: true, render: (x) => x.flow == null ? dash : signed(x.flow, 1)},
+    ], c.board, {}));
+    if (!c.trades.length) { main.querySelector('#c-log').innerHTML = '<p class="empty-sm">Nothing has fired yet.</p>'; return; }
+    const res = (r, stock) => r ? pts(r.ret) + '<span class="sub">' + signed(r.spy, 1) + ' vs SPY' + (r.any == null ? '' : ', ' + signed(r.any, 1) + (stock ? ' vs its ETF' : ' vs random')) + '</span>' : dash;
+    mount('#c-log', table([
+      {key: 'date', label: 'Holdings of', render: (t) => shortDay(t.date)},
+      {key: 'known_at', label: 'Got the data', render: (t) => inHand(t.known_at) + (t.late > 0 ? '<span class="sub">cost ' + plural(t.late, 'trading day') + '</span>' : '')},
+      {key: 'combo', label: 'Combo', render: (t) => esc(NAME[t.combo] || t.combo)},
+      {key: 'symbol', label: 'Pretend buy', render: (t) => (t.kind === 'stock' ? '<a href="' + stockHref(t.id) + '"><span class="tk">' + esc(t.symbol || t.name) + '</span></a>' : '<b>' + esc(t.symbol) + '</b>') + '<span class="sub">' + esc(t.theme) + '</span>'},
+      {key: 'detail', label: 'Why', cls: 'hide-sm', render: (t) => '<span style="white-space:normal;display:block;min-width:200px">' + esc(t.detail) + '<span class="sub" style="white-space:normal">' + esc(t.companies.join(', ')) + '</span></span>'},
+      {key: 'status', label: 'Status', render: (t) => STATE[t.status] + (t.buy ? '<span class="sub">bought ' + shortDay(t.buy) + '</span>' : '')},
+      {key: 'm', label: 'After a month', num: true, sortValue: (t) => (t.results[m] || {}).spy, render: (t) => res(t.results[m], t.kind === 'stock')},
+      {key: 'early', label: 'Sold early', num: true, cls: 'hide-sm', sortValue: (t) => (t.early || {}).spy, render: (t) => t.early && t.early.ret != null ? res(t.early, t.kind === 'stock') : dash},
+    ], c.trades, {page: 25}));
+  }
+
   /* ---------- Rankings: every stock's buying and selling, ranked many ways ----------
      Reads the month files for the chosen range. Counts are funds (one per fund per side);
      dollars add up each move's estimated dollars. */
@@ -1851,7 +1900,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'home', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {home: 'home', rank: 'rank', paper: 'paper', build: 'build', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
+    const nav = {home: 'home', rank: 'rank', paper: 'paper', build: 'build', combos: 'combos', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -1867,6 +1916,7 @@
       else if (name === 'rank') await rank();
       else if (name === 'paper') await paperPage();
       else if (name === 'build') await buildPage();
+      else if (name === 'combos') await combosPage();
       else if (name === 'overview' || name === 'today') await today();
       else await home();
     } catch (e) {
