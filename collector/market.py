@@ -181,6 +181,10 @@ def stock_list():
             for r in _read(p):
                 if r["line_type"] == "stock" and not r["security_id"].startswith(("PRIVATE:", "UNMATCHED:")):
                     t, on = r["ticker"], listed.get(r["security_id"], {"US"})
+                    num = t.split(" ")[0]
+                    if num.isdigit() and "US" not in on:      # a number is an Asian stock, never a German ticker
+                        on = on - {"GR", "GY"}
+                        t = num if t.endswith((" GR", " GY")) else t
                     if t and " " not in t and "US" not in on:       # a foreign stock with no exchange given
                         t = next((f"{t} {x}" for x in sorted(on) if x in prices.SUFFIX), t)
                     s = prices.yahoo_symbol(t)

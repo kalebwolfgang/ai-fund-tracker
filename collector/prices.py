@@ -46,7 +46,12 @@ def yahoo_symbol(ticker):
         base, ex = parts
         if ex in US:
             return base.replace("/", "-").replace(".", "-")
-        return base + SUFFIX[ex]
+        end = SUFFIX[ex]
+        if end == ".HK":
+            base = base.zfill(4)                             # Hong Kong numbers have at least 4 digits
+        if end in (".SS", ".SZ") and base.isdigit():
+            end = ".SS" if base[0] in "69" else ".SZ"        # Shanghai starts with 6, Shenzhen with 0, 2 or 3
+        return base + end
     if len(parts) == 1 and parts[0].replace("/", "").replace(".", "").isalpha():
         return parts[0].replace("/", "-").replace(".", "-")
     return None
