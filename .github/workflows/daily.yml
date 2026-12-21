@@ -49,6 +49,18 @@ jobs:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
         run: python -m collector.main ${{ github.event.inputs.company }}
 
+      # Saved before anything else runs, so a bug in the website build or another later
+      # step can never throw away the day's data.
+      - name: Save the collected data right away
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "Collected $(date -u +'%Y-%m-%d %H:%M UTC')"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
+
       - name: Check for new theme ETFs (once a day)
         continue-on-error: true
         run: python -m collector.launches
@@ -64,6 +76,12 @@ jobs:
       - name: Build website data
         run: python -m collector.site_data
 
+      # Notes any fund with a missing day; the last step then turns the run red.
+      - name: Check for missing days
+        id: alarm
+        continue-on-error: true
+        run: python -m collector.alarm
+
       - name: Save new data to the repo
         run: |
           git config user.name "github-actions[bot]"
@@ -75,3 +93,11 @@ jobs:
             git commit -m "Daily data $(date -u +'%Y-%m-%d %H:%M UTC')"
             for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
+
+      # Last on purpose: everything is saved by now. A red run makes GitHub email the
+      # owner while the missing day may still be fixable.
+      - name: Alarm if a fund is missing a day
+        if: steps.alarm.outcome == 'failure'
+        run: |
+          echo "A fund is missing a day. See the step 'Check for missing days' for which one."
+          exit 1
