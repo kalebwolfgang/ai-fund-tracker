@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-21 21:14 UTC",
+  "run": "2026-12-21 22:20 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -146,7 +146,7 @@
         "MKOR": "already had 51 lines for 2026-12-18 (label 12/21/2026) {'stock': 50, 'cash': 1}, weights 99.9%; estimated shares out 2,252,867 +/- 500 as of 2026-12-18",
         "MEMS": "already had 88 lines for 2026-12-18 (label 12/21/2026) {'stock': 81, 'cash': 7}, weights 100.2%; estimated shares out 719,985 +/- 400 as of 2026-12-18"
       },
-      "stats_rows_added": 4
+      "stats_rows_added": 0
     },
     "blackrock": {
       "ok": true,
@@ -172,15 +172,15 @@
       "ok": true,
       "source": "https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={cusip}",
       "funds": {
-        "FBOT": "saved 56 lines for 2026-12-18 {'stock': 47, 'money_market': 2, 'cash': 7}, weights 100.00%, lines add to $170,454,194 vs total $170,454,194; shares out 4,905,492",
-        "FDTX": "saved 52 lines for 2026-12-18 {'money_market': 2, 'stock': 43, 'cash': 7}, weights 99.99%, lines add to $265,424,420 vs total $265,424,420; shares out 5,188,469",
-        "FDCF": "saved 39 lines for 2026-12-18 {'stock': 33, 'money_market': 2, 'cash': 4}, weights 99.99%, lines add to $81,995,076 vs total $81,995,076; shares out 1,607,063",
-        "FCLD": "saved 66 lines for 2026-12-18 {'stock': 50, 'money_market': 1, 'cash': 14, 'future': 1}, weights 99.96%, lines add to $131,219,586 vs total $131,219,586; shares out 3,400,000",
-        "FDRV": "saved 68 lines for 2026-12-18 {'money_market': 1, 'cash': 16, 'stock': 50, 'future': 1}, weights 99.98%, lines add to $20,079,974 vs total $20,079,974; shares out 1,450,000",
-        "FTEC": "saved 293 lines for 2026-12-18 {'stock': 286, 'money_market': 2, 'cash': 2, 'future': 2, 'other': 1}, weights 99.97%, lines add to $19,715,817,227 vs total $19,715,817,227; shares out 75,850,000",
-        "FRNW": "saved 76 lines for 2026-12-18 {'money_market': 2, 'stock': 50, 'cash': 23, 'future': 1}, weights 99.97%, lines add to $83,134,956 vs total $83,134,956; shares out 4,300,000"
+        "FBOT": "already had 56 lines for 2026-12-18 {'stock': 47, 'money_market': 2, 'cash': 7}, weights 100.00%, lines add to $170,454,194 vs total $170,454,194; shares out 4,905,492",
+        "FDTX": "already had 52 lines for 2026-12-18 {'money_market': 2, 'stock': 43, 'cash': 7}, weights 99.99%, lines add to $265,424,420 vs total $265,424,420; shares out 5,188,469",
+        "FDCF": "already had 39 lines for 2026-12-18 {'stock': 33, 'money_market': 2, 'cash': 4}, weights 99.99%, lines add to $81,995,076 vs total $81,995,076; shares out 1,607,063",
+        "FCLD": "already had 66 lines for 2026-12-18 {'stock': 50, 'money_market': 1, 'cash': 14, 'future': 1}, weights 99.96%, lines add to $131,219,586 vs total $131,219,586; shares out 3,400,000",
+        "FDRV": "already had 68 lines for 2026-12-18 {'money_market': 1, 'cash': 16, 'stock': 50, 'future': 1}, weights 99.98%, lines add to $20,079,974 vs total $20,079,974; shares out 1,450,000",
+        "FTEC": "already had 293 lines for 2026-12-18 {'stock': 286, 'money_market': 2, 'cash': 2, 'future': 2, 'other': 1}, weights 99.97%, lines add to $19,715,817,227 vs total $19,715,817,227; shares out 75,850,000",
+        "FRNW": "already had 76 lines for 2026-12-18 {'money_market': 2, 'stock': 50, 'cash': 23, 'future': 1}, weights 99.97%, lines add to $83,134,956 vs total $83,134,956; shares out 4,300,000"
       },
-      "stats_rows_added": 7
+      "stats_rows_added": 0
     },
     "firsttrust": {
       "ok": true,
@@ -252,9 +252,9 @@
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 13,
-      "matched": 560,
-      "made_up_ids": 90,
+      "looked_up": 0,
+      "matched": 0,
+      "made_up_ids": 0,
       "linked": 130,
       "still_waiting": 0
     }
