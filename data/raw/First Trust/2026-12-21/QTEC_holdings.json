@@ -1,0 +1,434 @@
+{
+ "label": "12/21/2026",
+ "holdings": [
+  {
+   "Security Name": "Anthropic, PBC (Class A)",
+   "Identifier": "ANT",
+   "CUSIP": "03703U107",
+   "Classification": "Software",
+   "Shares / Quantity": "730,143",
+   "Market Value": "$108,426,235.50",
+   "Weighting": "2.90%"
+  },
+  {
+   "Security Name": "Fortinet, Inc.",
+   "Identifier": "FTNT",
+   "CUSIP": "34959E109",
+   "Classification": "Software",
+   "Shares / Quantity": "538,181",
+   "Market Value": "$105,015,258.53",
+   "Weighting": "2.81%"
+  },
+  {
+   "Security Name": "Shopify Inc. (Class A)",
+   "Identifier": "SHOP",
+   "CUSIP": "82509L107",
+   "Classification": "Consumer Digital Services",
+   "Shares / Quantity": "567,906",
+   "Market Value": "$98,616,876.90",
+   "Weighting": "2.64%"
+  },
+  {
+   "Security Name": "Broadcom Inc.",
+   "Identifier": "AVGO",
+   "CUSIP": "11135F101",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "239,666",
+   "Market Value": "$95,816,070.14",
+   "Weighting": "2.57%"
+  },
+  {
+   "Security Name": "Palantir Technologies Inc. (Class A)",
+   "Identifier": "PLTR",
+   "CUSIP": "69608A108",
+   "Classification": "Software",
+   "Shares / Quantity": "461,568",
+   "Market Value": "$95,563,038.72",
+   "Weighting": "2.56%"
+  },
+  {
+   "Security Name": "Palo Alto Networks, Inc.",
+   "Identifier": "PANW",
+   "CUSIP": "697435105",
+   "Classification": "Software",
+   "Shares / Quantity": "192,405",
+   "Market Value": "$94,905,690.30",
+   "Weighting": "2.54%"
+  },
+  {
+   "Security Name": "Applovin Corp. (Class A)",
+   "Identifier": "APP",
+   "CUSIP": "03831W108",
+   "Classification": "Software",
+   "Shares / Quantity": "190,081",
+   "Market Value": "$94,310,588.96",
+   "Weighting": "2.53%"
+  },
+  {
+   "Security Name": "Marvell Technology, Inc.",
+   "Identifier": "MRVL",
+   "CUSIP": "573874104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "536,286",
+   "Market Value": "$93,796,421.40",
+   "Weighting": "2.51%"
+  },
+  {
+   "Security Name": "Datadog, Inc. (Class A)",
+   "Identifier": "DDOG",
+   "CUSIP": "23804L103",
+   "Classification": "Software",
+   "Shares / Quantity": "454,898",
+   "Market Value": "$92,862,877.72",
+   "Weighting": "2.49%"
+  },
+  {
+   "Security Name": "Advanced Micro Devices, Inc.",
+   "Identifier": "AMD",
+   "CUSIP": "007903107",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "181,692",
+   "Market Value": "$91,743,558.48",
+   "Weighting": "2.46%"
+  },
+  {
+   "Security Name": "Monolithic Power Systems, Inc.",
+   "Identifier": "MPWR",
+   "CUSIP": "609839105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "59,068",
+   "Market Value": "$90,524,072.72",
+   "Weighting": "2.42%"
+  },
+  {
+   "Security Name": "Micron Technology, Inc.",
+   "Identifier": "MU",
+   "CUSIP": "595112103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "112,568",
+   "Market Value": "$90,054,400.00",
+   "Weighting": "2.41%"
+  },
+  {
+   "Security Name": "Arm Holdings Plc",
+   "Identifier": "ARM",
+   "CUSIP": "042068205",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "453,674",
+   "Market Value": "$89,464,512.80",
+   "Weighting": "2.40%"
+  },
+  {
+   "Security Name": "Meta Platforms, Inc. (Class A)",
+   "Identifier": "META",
+   "CUSIP": "30303M102",
+   "Classification": "Consumer Digital Services",
+   "Shares / Quantity": "122,697",
+   "Market Value": "$88,647,355.53",
+   "Weighting": "2.37%"
+  },
+  {
+   "Security Name": "Western Digital Corporation",
+   "Identifier": "WDC",
+   "CUSIP": "958102105",
+   "Classification": "Computer Hardware",
+   "Shares / Quantity": "241,654",
+   "Market Value": "$88,554,108.30",
+   "Weighting": "2.37%"
+  },
+  {
+   "Security Name": "Synopsys, Inc.",
+   "Identifier": "SNPS",
+   "CUSIP": "871607107",
+   "Classification": "Software",
+   "Shares / Quantity": "181,856",
+   "Market Value": "$85,939,689.92",
+   "Weighting": "2.30%"
+  },
+  {
+   "Security Name": "CrowdStrike Holdings, Inc. (Class A)",
+   "Identifier": "CRWD",
+   "CUSIP": "22788C105",
+   "Classification": "Software",
+   "Shares / Quantity": "330,402",
+   "Market Value": "$84,622,560.24",
+   "Weighting": "2.27%"
+  },
+  {
+   "Security Name": "Seagate Technology Holdings Plc",
+   "Identifier": "STX",
+   "CUSIP": "G7997R103",
+   "Classification": "Computer Hardware",
+   "Shares / Quantity": "137,910",
+   "Market Value": "$84,356,788.80",
+   "Weighting": "2.26%"
+  },
+  {
+   "Security Name": "ASML Holding N.V. (New York Registry Shares)",
+   "Identifier": "ASML",
+   "CUSIP": "N07059210",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "59,055",
+   "Market Value": "$83,182,510.80",
+   "Weighting": "2.23%"
+  },
+  {
+   "Security Name": "NXP Semiconductors N.V.",
+   "Identifier": "NXPI",
+   "CUSIP": "N6596X109",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "301,547",
+   "Market Value": "$82,126,325.45",
+   "Weighting": "2.20%"
+  },
+  {
+   "Security Name": "Cadence Design Systems, Inc.",
+   "Identifier": "CDNS",
+   "CUSIP": "127387108",
+   "Classification": "Software",
+   "Shares / Quantity": "253,237",
+   "Market Value": "$81,646,141.17",
+   "Weighting": "2.19%"
+  },
+  {
+   "Security Name": "Texas Instruments Incorporated",
+   "Identifier": "TXN",
+   "CUSIP": "882508104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "273,252",
+   "Market Value": "$81,710,545.56",
+   "Weighting": "2.19%"
+  },
+  {
+   "Security Name": "Analog Devices, Inc.",
+   "Identifier": "ADI",
+   "CUSIP": "032654105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "221,517",
+   "Market Value": "$81,566,989.74",
+   "Weighting": "2.18%"
+  },
+  {
+   "Security Name": "DoorDash, Inc. (Class A)",
+   "Identifier": "DASH",
+   "CUSIP": "25809K105",
+   "Classification": "Consumer Digital Services",
+   "Shares / Quantity": "462,313",
+   "Market Value": "$81,163,670.28",
+   "Weighting": "2.17%"
+  },
+  {
+   "Security Name": "Nebius Group N.V.",
+   "Identifier": "NBIS",
+   "CUSIP": "N97284108",
+   "Classification": "Consumer Digital Services",
+   "Shares / Quantity": "815,314",
+   "Market Value": "$81,017,752.18",
+   "Weighting": "2.17%"
+  },
+  {
+   "Security Name": "Teradyne, Inc.",
+   "Identifier": "TER",
+   "CUSIP": "880770102",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "328,501",
+   "Market Value": "$80,256,079.31",
+   "Weighting": "2.15%"
+  },
+  {
+   "Security Name": "Astera Labs, Inc.",
+   "Identifier": "ALAB",
+   "CUSIP": "04626A103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "354,497",
+   "Market Value": "$79,581,031.53",
+   "Weighting": "2.13%"
+  },
+  {
+   "Security Name": "Intuit Inc.",
+   "Identifier": "INTU",
+   "CUSIP": "461202103",
+   "Classification": "Software",
+   "Shares / Quantity": "287,290",
+   "Market Value": "$79,427,066.30",
+   "Weighting": "2.13%"
+  },
+  {
+   "Security Name": "Sandisk Corporation",
+   "Identifier": "SNDK",
+   "CUSIP": "80004C200",
+   "Classification": "Computer Hardware",
+   "Shares / Quantity": "865,230",
+   "Market Value": "$79,471,375.50",
+   "Weighting": "2.13%"
+  },
+  {
+   "Security Name": "KLA Corporation",
+   "Identifier": "KLAC",
+   "CUSIP": "482480100",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "532,463",
+   "Market Value": "$78,293,359.52",
+   "Weighting": "2.10%"
+  },
+  {
+   "Security Name": "Intel Corporation",
+   "Identifier": "INTC",
+   "CUSIP": "458140100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "1,312,902",
+   "Market Value": "$77,723,798.40",
+   "Weighting": "2.08%"
+  },
+  {
+   "Security Name": "PDD Holdings Inc. (ADR)",
+   "Identifier": "PDD",
+   "CUSIP": "722304102",
+   "Classification": "Consumer Digital Services",
+   "Shares / Quantity": "881,622",
+   "Market Value": "$77,353,514.28",
+   "Weighting": "2.07%"
+  },
+  {
+   "Security Name": "Apple Inc.",
+   "Identifier": "AAPL",
+   "CUSIP": "037833100",
+   "Classification": "Computer Hardware",
+   "Shares / Quantity": "219,557",
+   "Market Value": "$75,090,689.57",
+   "Weighting": "2.01%"
+  },
+  {
+   "Security Name": "Lam Research Corporation",
+   "Identifier": "LRCX",
+   "CUSIP": "512807306",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "392,386",
+   "Market Value": "$74,996,736.18",
+   "Weighting": "2.01%"
+  },
+  {
+   "Security Name": "QUALCOMM Incorporated",
+   "Identifier": "QCOM",
+   "CUSIP": "747525103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "455,246",
+   "Market Value": "$75,183,876.90",
+   "Weighting": "2.01%"
+  },
+  {
+   "Security Name": "Applied Materials, Inc.",
+   "Identifier": "AMAT",
+   "CUSIP": "038222105",
+   "Classification": "Production Technology Equipment",
+   "Shares / Quantity": "234,369",
+   "Market Value": "$74,470,749.75",
+   "Weighting": "1.99%"
+  },
+  {
+   "Security Name": "Microsoft Corporation",
+   "Identifier": "MSFT",
+   "CUSIP": "594918104",
+   "Classification": "Software",
+   "Shares / Quantity": "159,531",
+   "Market Value": "$73,186,441.56",
+   "Weighting": "1.96%"
+  },
+  {
+   "Security Name": "Roper Technologies, Inc.",
+   "Identifier": "ROP",
+   "CUSIP": "776696106",
+   "Classification": "Software",
+   "Shares / Quantity": "161,207",
+   "Market Value": "$72,652,770.76",
+   "Weighting": "1.95%"
+  },
+  {
+   "Security Name": "Workday, Inc. (Class A)",
+   "Identifier": "WDAY",
+   "CUSIP": "98138H101",
+   "Classification": "Software",
+   "Shares / Quantity": "437,635",
+   "Market Value": "$72,397,958.05",
+   "Weighting": "1.94%"
+  },
+  {
+   "Security Name": "NVIDIA Corporation",
+   "Identifier": "NVDA",
+   "CUSIP": "67066G104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "509,498",
+   "Market Value": "$72,063,397.12",
+   "Weighting": "1.93%"
+  },
+  {
+   "Security Name": "Thomson Reuters Corporation",
+   "Identifier": "TRI",
+   "CUSIP": "884903881",
+   "Classification": "Software",
+   "Shares / Quantity": "721,132",
+   "Market Value": "$71,464,181.20",
+   "Weighting": "1.91%"
+  },
+  {
+   "Security Name": "Adobe Incorporated",
+   "Identifier": "ADBE",
+   "CUSIP": "00724F101",
+   "Classification": "Software",
+   "Shares / Quantity": "343,257",
+   "Market Value": "$69,547,300.77",
+   "Weighting": "1.86%"
+  },
+  {
+   "Security Name": "Autodesk, Inc.",
+   "Identifier": "ADSK",
+   "CUSIP": "052769106",
+   "Classification": "Software",
+   "Shares / Quantity": "321,757",
+   "Market Value": "$69,489,859.29",
+   "Weighting": "1.86%"
+  },
+  {
+   "Security Name": "Strategy Incorporated (Class A)",
+   "Identifier": "MSTR",
+   "CUSIP": "594972408",
+   "Classification": "Software",
+   "Shares / Quantity": "977,045",
+   "Market Value": "$56,649,069.10",
+   "Weighting": "1.52%"
+  },
+  {
+   "Security Name": "Alphabet Inc. (Class A)",
+   "Identifier": "GOOGL",
+   "CUSIP": "02079K305",
+   "Classification": "Consumer Digital Services",
+   "Shares / Quantity": "131,663",
+   "Market Value": "$38,203,336.08",
+   "Weighting": "1.02%"
+  },
+  {
+   "Security Name": "Alphabet Inc. (Class C)",
+   "Identifier": "GOOG",
+   "CUSIP": "02079K107",
+   "Classification": "Consumer Digital Services",
+   "Shares / Quantity": "133,191",
+   "Market Value": "$38,075,311.17",
+   "Weighting": "1.02%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "3,409,254",
+   "Market Value": "$3,409,254.02",
+   "Weighting": "0.09%"
+  }
+ ],
+ "fund": {
+  "date": "12/21/2026",
+  "nav": 283.84,
+  "net_assets": 3789217484.0,
+  "shares": 13350002.0
+ }
+}

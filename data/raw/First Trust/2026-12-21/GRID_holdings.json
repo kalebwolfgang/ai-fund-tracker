@@ -1,0 +1,1190 @@
+{
+ "label": "12/21/2026",
+ "holdings": [
+  {
+   "Security Name": "Quanta Services, Inc.",
+   "Identifier": "PWR",
+   "CUSIP": "74762E102",
+   "Classification": "Engineering and Contracting Services",
+   "Shares / Quantity": "1,266,047",
+   "Market Value": "$838,933,384.08",
+   "Weighting": "8.66%"
+  },
+  {
+   "Security Name": "Eaton Corporation Plc",
+   "Identifier": "ETN",
+   "CUSIP": "G29183103",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "2,284,346",
+   "Market Value": "$769,915,975.84",
+   "Weighting": "7.95%"
+  },
+  {
+   "Security Name": "Johnson Controls International Plc",
+   "Identifier": "JCI",
+   "CUSIP": "G51502105",
+   "Classification": "Electronic Equipment: Control and Filter",
+   "Shares / Quantity": "5,400,952",
+   "Market Value": "$764,612,774.64",
+   "Weighting": "7.89%"
+  },
+  {
+   "Security Name": "Schneider Electric SE",
+   "Identifier": "SU.FP",
+   "CUSIP": "F86921107",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "3,079,462",
+   "Market Value": "$762,618,485.21",
+   "Weighting": "7.87%"
+  },
+  {
+   "Security Name": "ABB Ltd",
+   "Identifier": "ABBN.SW",
+   "CUSIP": "H0010V101",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "9,408,747",
+   "Market Value": "$752,178,469.97",
+   "Weighting": "7.76%"
+  },
+  {
+   "Security Name": "Prysmian SpA",
+   "Identifier": "PRY.IM",
+   "CUSIP": "T7630L105",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "3,290,451",
+   "Market Value": "$369,243,109.43",
+   "Weighting": "3.81%"
+  },
+  {
+   "Security Name": "E.ON SE",
+   "Identifier": "EOAN.GY",
+   "CUSIP": "D24914133",
+   "Classification": "Multi-utilities",
+   "Shares / Quantity": "18,315,141",
+   "Market Value": "$368,242,643.69",
+   "Weighting": "3.80%"
+  },
+  {
+   "Security Name": "National Grid Plc",
+   "Identifier": "NG/.LN",
+   "CUSIP": "G6S9A7120",
+   "Classification": "Multi-utilities",
+   "Shares / Quantity": "23,126,773",
+   "Market Value": "$368,052,702.85",
+   "Weighting": "3.80%"
+  },
+  {
+   "Security Name": "Hubbell Incorporated",
+   "Identifier": "HUBB",
+   "CUSIP": "443510607",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "606,610",
+   "Market Value": "$266,975,127.10",
+   "Weighting": "2.76%"
+  },
+  {
+   "Security Name": "nVent Electric plc",
+   "Identifier": "NVT",
+   "CUSIP": "G6700G107",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "2,034,150",
+   "Market Value": "$247,067,859.00",
+   "Weighting": "2.55%"
+  },
+  {
+   "Security Name": "Cisco Systems, Inc.",
+   "Identifier": "CSCO",
+   "CUSIP": "17275R102",
+   "Classification": "Telecommunications Equipment",
+   "Shares / Quantity": "1,744,484",
+   "Market Value": "$229,399,646.00",
+   "Weighting": "2.37%"
+  },
+  {
+   "Security Name": "TERNA - Rete Elettrica Nazionale SpA",
+   "Identifier": "TRN.IM",
+   "CUSIP": "T9471R100",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "18,072,308",
+   "Market Value": "$182,192,451.64",
+   "Weighting": "1.88%"
+  },
+  {
+   "Security Name": "Tesla, Inc.",
+   "Identifier": "TSLA",
+   "CUSIP": "88160R101",
+   "Classification": "Automobiles",
+   "Shares / Quantity": "456,152",
+   "Market Value": "$178,601,754.08",
+   "Weighting": "1.84%"
+  },
+  {
+   "Security Name": "NVIDIA Corporation",
+   "Identifier": "NVDA",
+   "CUSIP": "67066G104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "1,237,113",
+   "Market Value": "$174,977,262.72",
+   "Weighting": "1.81%"
+  },
+  {
+   "Security Name": "Hydro One Limited",
+   "Identifier": "H.CT",
+   "CUSIP": "448811208",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "4,399,493",
+   "Market Value": "$174,755,513.84",
+   "Weighting": "1.80%"
+  },
+  {
+   "Security Name": "HD Hyundai Electric Co., Ltd.",
+   "Identifier": "267260.KS",
+   "CUSIP": "Y3R1DD103",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "291,258",
+   "Market Value": "$124,762,429.17",
+   "Weighting": "1.29%"
+  },
+  {
+   "Security Name": "Belimo Holding AG",
+   "Identifier": "BEAN.SE",
+   "CUSIP": "H07171129",
+   "Classification": "Building: Climate Control",
+   "Shares / Quantity": "127,620",
+   "Market Value": "$120,424,020.52",
+   "Weighting": "1.24%"
+  },
+  {
+   "Security Name": "Oracle Corporation",
+   "Identifier": "ORCL",
+   "CUSIP": "68389X105",
+   "Classification": "Software",
+   "Shares / Quantity": "987,604",
+   "Market Value": "$119,480,331.92",
+   "Weighting": "1.23%"
+  },
+  {
+   "Security Name": "Texas Instruments Incorporated",
+   "Identifier": "TXN",
+   "CUSIP": "882508104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "399,739",
+   "Market Value": "$119,533,953.17",
+   "Weighting": "1.23%"
+  },
+  {
+   "Security Name": "SAP SE",
+   "Identifier": "SAP.GY",
+   "CUSIP": "D66992104",
+   "Classification": "Software",
+   "Shares / Quantity": "580,672",
+   "Market Value": "$118,122,202.87",
+   "Weighting": "1.22%"
+  },
+  {
+   "Security Name": "International Business Machines Corporation",
+   "Identifier": "IBM",
+   "CUSIP": "459200101",
+   "Classification": "Computer Services",
+   "Shares / Quantity": "418,220",
+   "Market Value": "$117,703,836.80",
+   "Weighting": "1.21%"
+  },
+  {
+   "Security Name": "SPIE S.A.",
+   "Identifier": "SPIE.FP",
+   "CUSIP": "F8691R101",
+   "Classification": "Engineering and Contracting Services",
+   "Shares / Quantity": "2,199,776",
+   "Market Value": "$113,377,464.17",
+   "Weighting": "1.17%"
+  },
+  {
+   "Security Name": "LS Electric Co., Ltd.",
+   "Identifier": "010120.KS",
+   "CUSIP": "Y5355Q105",
+   "Classification": "Electronic Components",
+   "Shares / Quantity": "914,292",
+   "Market Value": "$107,479,037.18",
+   "Weighting": "1.11%"
+  },
+  {
+   "Security Name": "Elia Group SA/NV",
+   "Identifier": "ELI.BB",
+   "CUSIP": "B35656105",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "694,010",
+   "Market Value": "$105,126,078.98",
+   "Weighting": "1.08%"
+  },
+  {
+   "Security Name": "Red Electrica Corporacion S.A.",
+   "Identifier": "RED.SM",
+   "CUSIP": "E42807110",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "5,613,453",
+   "Market Value": "$100,883,665.82",
+   "Weighting": "1.04%"
+  },
+  {
+   "Security Name": "Siemens AG",
+   "Identifier": "SIE.GY",
+   "CUSIP": "D69671218",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "349,967",
+   "Market Value": "$96,570,418.28",
+   "Weighting": "1.00%"
+  },
+  {
+   "Security Name": "GE Vernova Inc.",
+   "Identifier": "GEV",
+   "CUSIP": "36828A101",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "117,120",
+   "Market Value": "$96,292,550.40",
+   "Weighting": "0.99%"
+  },
+  {
+   "Security Name": "Equatorial Energia SA",
+   "Identifier": "EQTL3.BZ",
+   "CUSIP": "P3773H104",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "14,692,210",
+   "Market Value": "$92,486,909.91",
+   "Weighting": "0.95%"
+  },
+  {
+   "Security Name": "Hitachi, Ltd.",
+   "Identifier": "6501.JP",
+   "CUSIP": "J20454112",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "2,279,220",
+   "Market Value": "$83,140,826.78",
+   "Weighting": "0.86%"
+  },
+  {
+   "Security Name": "Analog Devices, Inc.",
+   "Identifier": "ADI",
+   "CUSIP": "032654105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "211,155",
+   "Market Value": "$77,751,494.10",
+   "Weighting": "0.80%"
+  },
+  {
+   "Security Name": "Fortune Electric Co., Ltd.",
+   "Identifier": "1519.TT",
+   "CUSIP": "Y26168107",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "4,038,817",
+   "Market Value": "$75,609,487.96",
+   "Weighting": "0.78%"
+  },
+  {
+   "Security Name": "NKT A/S",
+   "Identifier": "NKT.DC",
+   "CUSIP": "K7037A107",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "683,651",
+   "Market Value": "$75,228,071.87",
+   "Weighting": "0.78%"
+  },
+  {
+   "Security Name": "Iberdrola S.A.",
+   "Identifier": "IBE.SM",
+   "CUSIP": "E6165F166",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "2,919,185",
+   "Market Value": "$73,291,935.73",
+   "Weighting": "0.76%"
+  },
+  {
+   "Security Name": "Companhia Paranaense de Energia-Copel",
+   "Identifier": "CPLE3.BZ",
+   "CUSIP": "P30557105",
+   "Classification": "Alternative Electricity",
+   "Shares / Quantity": "26,402,112",
+   "Market Value": "$70,975,052.16",
+   "Weighting": "0.73%"
+  },
+  {
+   "Security Name": "Forgent Power Solutions, Inc. (Class A)",
+   "Identifier": "FPS",
+   "CUSIP": "34631F102",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "2,658,206",
+   "Market Value": "$67,890,581.24",
+   "Weighting": "0.70%"
+  },
+  {
+   "Security Name": "Nexans S.A.",
+   "Identifier": "NEX.FP",
+   "CUSIP": "F65277109",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "538,569",
+   "Market Value": "$58,362,284.16",
+   "Weighting": "0.60%"
+  },
+  {
+   "Security Name": "MYR Group Inc.",
+   "Identifier": "MYRG",
+   "CUSIP": "55405W104",
+   "Classification": "Engineering and Contracting Services",
+   "Shares / Quantity": "172,303",
+   "Market Value": "$54,278,891.06",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Energisa SA (Units)",
+   "Identifier": "ENGI11.BZ",
+   "CUSIP": "P3769S114",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "5,291,772",
+   "Market Value": "$47,415,279.14",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "Itron, Inc.",
+   "Identifier": "ITRI",
+   "CUSIP": "465741106",
+   "Classification": "Electronic Equipment: Gauges and Meters",
+   "Shares / Quantity": "473,239",
+   "Market Value": "$47,773,477.05",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "Emerson Electric Co.",
+   "Identifier": "EMR",
+   "CUSIP": "291011104",
+   "Classification": "Electronic Equipment: Other",
+   "Shares / Quantity": "256,540",
+   "Market Value": "$41,713,404.00",
+   "Weighting": "0.43%"
+  },
+  {
+   "Security Name": "Enel SpA",
+   "Identifier": "ENEL.IM",
+   "CUSIP": "T3679P115",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "3,447,811",
+   "Market Value": "$36,654,214.27",
+   "Weighting": "0.38%"
+  },
+  {
+   "Security Name": "Honeywell International Inc.",
+   "Identifier": "HON",
+   "CUSIP": "438516205",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "148,428",
+   "Market Value": "$34,079,068.80",
+   "Weighting": "0.35%"
+  },
+  {
+   "Security Name": "Mitsubishi Electric Corporation",
+   "Identifier": "6503.JP",
+   "CUSIP": "J43873116",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "1,061,000",
+   "Market Value": "$33,762,520.47",
+   "Weighting": "0.35%"
+  },
+  {
+   "Security Name": "Infineon Technologies AG",
+   "Identifier": "IFX.GY",
+   "CUSIP": "D35415104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "610,680",
+   "Market Value": "$32,529,765.26",
+   "Weighting": "0.34%"
+  },
+  {
+   "Security Name": "Transmissora Alianca de Energia Electrica S.A. (Unit)",
+   "Identifier": "TAEE11.BZ",
+   "CUSIP": "P9T5CD126",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "4,765,360",
+   "Market Value": "$32,907,300.86",
+   "Weighting": "0.34%"
+  },
+  {
+   "Security Name": "Enphase Energy, Inc.",
+   "Identifier": "ENPH",
+   "CUSIP": "29355A107",
+   "Classification": "Renewable Energy Equipment",
+   "Shares / Quantity": "1,464,215",
+   "Market Value": "$32,022,382.05",
+   "Weighting": "0.33%"
+  },
+  {
+   "Security Name": "NXP Semiconductors N.V.",
+   "Identifier": "NXPI",
+   "CUSIP": "N6596X109",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "112,796",
+   "Market Value": "$30,719,990.60",
+   "Weighting": "0.32%"
+  },
+  {
+   "Security Name": "Meidensha Corporation",
+   "Identifier": "6508.JP",
+   "CUSIP": "J41594102",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "584,499",
+   "Market Value": "$30,158,363.40",
+   "Weighting": "0.31%"
+  },
+  {
+   "Security Name": "Alupar Investimento S.A (Unit)",
+   "Identifier": "ALUP11.BZ",
+   "CUSIP": "P0R676126",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "4,559,631",
+   "Market Value": "$27,121,111.11",
+   "Weighting": "0.28%"
+  },
+  {
+   "Security Name": "Voltronic Power Technology Corp.",
+   "Identifier": "6409.TT",
+   "CUSIP": "Y937BE103",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "1,138,416",
+   "Market Value": "$26,648,540.38",
+   "Weighting": "0.28%"
+  },
+  {
+   "Security Name": "Stella-Jones Inc.",
+   "Identifier": "SJ.CT",
+   "CUSIP": "85853F105",
+   "Classification": "Forestry",
+   "Shares / Quantity": "581,338",
+   "Market Value": "$26,630,336.19",
+   "Weighting": "0.27%"
+  },
+  {
+   "Security Name": "Daihen Corporation",
+   "Identifier": "6622.JP",
+   "CUSIP": "J09114109",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "1,621,400",
+   "Market Value": "$24,123,231.79",
+   "Weighting": "0.25%"
+  },
+  {
+   "Security Name": "Sigenergy Technology Co., Ltd. (Class H)",
+   "Identifier": "6656.HK",
+   "CUSIP": "Y7T3Q2108",
+   "Classification": "Renewable Energy Equipment",
+   "Shares / Quantity": "9,879,477",
+   "Market Value": "$24,591,758.08",
+   "Weighting": "0.25%"
+  },
+  {
+   "Security Name": "Taihan Cable & Solution Co., Ltd.",
+   "Identifier": "001440.KS",
+   "CUSIP": "Y8373R105",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "1,500,234",
+   "Market Value": "$23,803,412.75",
+   "Weighting": "0.25%"
+  },
+  {
+   "Security Name": "Engie S.A.",
+   "Identifier": "ENGI.FP",
+   "CUSIP": "F7629A107",
+   "Classification": "Multi-utilities",
+   "Shares / Quantity": "831,122",
+   "Market Value": "$23,054,132.11",
+   "Weighting": "0.24%"
+  },
+  {
+   "Security Name": "Panasonic Holdings Corporation",
+   "Identifier": "6752.JP",
+   "CUSIP": "J6354Y104",
+   "Classification": "Consumer Electronics",
+   "Shares / Quantity": "1,235,370",
+   "Market Value": "$22,917,539.23",
+   "Weighting": "0.24%"
+  },
+  {
+   "Security Name": "Shihlin Electric & Engineering Corporation",
+   "Identifier": "1503.TT",
+   "CUSIP": "Y7745Q100",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "4,578,576",
+   "Market Value": "$23,471,001.06",
+   "Weighting": "0.24%"
+  },
+  {
+   "Security Name": "Sanil Electric Co., Ltd.",
+   "Identifier": "062040.KS",
+   "CUSIP": "Y7T0PL103",
+   "Classification": "Electronic Equipment: Other",
+   "Shares / Quantity": "208,480",
+   "Market Value": "$22,286,871.18",
+   "Weighting": "0.23%"
+  },
+  {
+   "Security Name": "Isa Energia Brasil SA (Preference)",
+   "Identifier": "ISAE4.BZ",
+   "CUSIP": "P30576113",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "4,632,779",
+   "Market Value": "$21,538,275.88",
+   "Weighting": "0.22%"
+  },
+  {
+   "Security Name": "Landis+Gyr Group AG",
+   "Identifier": "LAND.SE",
+   "CUSIP": "H893NZ107",
+   "Classification": "Electronic Equipment: Gauges and Meters",
+   "Shares / Quantity": "315,908",
+   "Market Value": "$21,586,834.10",
+   "Weighting": "0.22%"
+  },
+  {
+   "Security Name": "Cenergy Holdings SA",
+   "Identifier": "CENER.GA",
+   "CUSIP": "B1R3JD102",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "881,361",
+   "Market Value": "$18,950,966.51",
+   "Weighting": "0.20%"
+  },
+  {
+   "Security Name": "Legrand S.A.",
+   "Identifier": "LR.FP",
+   "CUSIP": "F56196185",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "132,906",
+   "Market Value": "$19,335,926.36",
+   "Weighting": "0.20%"
+  },
+  {
+   "Security Name": "SSE Plc",
+   "Identifier": "SSE.LN",
+   "CUSIP": "G8842P102",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "573,276",
+   "Market Value": "$19,293,957.11",
+   "Weighting": "0.20%"
+  },
+  {
+   "Security Name": "REN - Redes Energeticas Nacionais, SGPS, S.A.",
+   "Identifier": "RENE.PL",
+   "CUSIP": "X70955103",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "4,429,943",
+   "Market Value": "$18,221,157.76",
+   "Weighting": "0.19%"
+  },
+  {
+   "Security Name": "SMA Solar Technology AG",
+   "Identifier": "S92.GR",
+   "CUSIP": "D7008K108",
+   "Classification": "Renewable Energy Equipment",
+   "Shares / Quantity": "312,009",
+   "Market Value": "$18,257,273.79",
+   "Weighting": "0.19%"
+  },
+  {
+   "Security Name": "Astor Enerji A.S.",
+   "Identifier": "ASTOR.TI",
+   "CUSIP": "M1505L115",
+   "Classification": "Machinery: Industrial",
+   "Shares / Quantity": "6,009,609",
+   "Market Value": "$17,044,724.73",
+   "Weighting": "0.18%"
+  },
+  {
+   "Security Name": "American Superconductor Corporation",
+   "Identifier": "AMSC",
+   "CUSIP": "030111207",
+   "Classification": "Renewable Energy Equipment",
+   "Shares / Quantity": "616,633",
+   "Market Value": "$16,112,620.29",
+   "Weighting": "0.17%"
+  },
+  {
+   "Security Name": "Fortis Inc.",
+   "Identifier": "FTS.CN",
+   "CUSIP": "349553107",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "259,361",
+   "Market Value": "$15,094,359.51",
+   "Weighting": "0.16%"
+  },
+  {
+   "Security Name": "Hammond Power Solutions Inc.",
+   "Identifier": "HPS/A.CT",
+   "CUSIP": "408549103",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "126,251",
+   "Market Value": "$15,571,688.46",
+   "Weighting": "0.16%"
+  },
+  {
+   "Security Name": "Iljin Electric Co., Ltd.",
+   "Identifier": "103590.KS",
+   "CUSIP": "Y3878F102",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "331,222",
+   "Market Value": "$15,728,696.83",
+   "Weighting": "0.16%"
+  },
+  {
+   "Security Name": "SolarEdge Technologies, Inc.",
+   "Identifier": "SEDG",
+   "CUSIP": "83417M104",
+   "Classification": "Renewable Energy Equipment",
+   "Shares / Quantity": "702,278",
+   "Market Value": "$15,155,159.24",
+   "Weighting": "0.16%"
+  },
+  {
+   "Security Name": "Willdan Group, Inc.",
+   "Identifier": "WLDN",
+   "CUSIP": "96924N100",
+   "Classification": "Engineering and Contracting Services",
+   "Shares / Quantity": "197,165",
+   "Market Value": "$15,142,272.00",
+   "Weighting": "0.16%"
+  },
+  {
+   "Security Name": "Renesas Electronics Corporation",
+   "Identifier": "6723.JP",
+   "CUSIP": "J4881V107",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "896,000",
+   "Market Value": "$14,175,654.20",
+   "Weighting": "0.15%"
+  },
+  {
+   "Security Name": "Sumitomo Electric Industries, Ltd.",
+   "Identifier": "5802.JP",
+   "CUSIP": "J77411114",
+   "Classification": "Auto Parts",
+   "Shares / Quantity": "1,503,500",
+   "Market Value": "$14,531,554.75",
+   "Weighting": "0.15%"
+  },
+  {
+   "Security Name": "BYD Company Limited (Class H)",
+   "Identifier": "1211.HK",
+   "CUSIP": "Y1023R104",
+   "Classification": "Automobiles",
+   "Shares / Quantity": "1,852,934",
+   "Market Value": "$13,323,309.92",
+   "Weighting": "0.14%"
+  },
+  {
+   "Security Name": "Fujikura Ltd.",
+   "Identifier": "5803.JP",
+   "CUSIP": "J14784128",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "895,000",
+   "Market Value": "$13,670,036.85",
+   "Weighting": "0.14%"
+  },
+  {
+   "Security Name": "PowerX, Inc.",
+   "Identifier": "485A.JP",
+   "CUSIP": "J6391R104",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "1,233,700",
+   "Market Value": "$12,328,226.81",
+   "Weighting": "0.13%"
+  },
+  {
+   "Security Name": "Brazilian Real",
+   "Identifier": "$BRL",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "57,580,128",
+   "Market Value": "$10,188,468.26",
+   "Weighting": "0.11%"
+  },
+  {
+   "Security Name": "Samsung SDI Co., Ltd.",
+   "Identifier": "006400.KS",
+   "CUSIP": "Y74866107",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "30,326",
+   "Market Value": "$10,692,588.22",
+   "Weighting": "0.11%"
+  },
+  {
+   "Security Name": "Allis Electric Co., Ltd.",
+   "Identifier": "1514.TT",
+   "CUSIP": "Y0089Q109",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "3,948,773",
+   "Market Value": "$9,219,576.16",
+   "Weighting": "0.10%"
+  },
+  {
+   "Security Name": "R&S Group Holding AG",
+   "Identifier": "RSGN.SE",
+   "CUSIP": "H9232B116",
+   "Classification": "Electronic Equipment: Other",
+   "Shares / Quantity": "406,942",
+   "Market Value": "$9,713,811.27",
+   "Weighting": "0.10%"
+  },
+  {
+   "Security Name": "Ta Ya Electric Wire & Cable Co., Ltd.",
+   "Identifier": "1609.TT",
+   "CUSIP": "Y8548S103",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "11,131,153",
+   "Market Value": "$9,291,389.95",
+   "Weighting": "0.10%"
+  },
+  {
+   "Security Name": "Fluence Energy, Inc. (Class A)",
+   "Identifier": "FLNC",
+   "CUSIP": "34379V103",
+   "Classification": "Renewable Energy Equipment",
+   "Shares / Quantity": "1,248,760",
+   "Market Value": "$8,254,303.60",
+   "Weighting": "0.09%"
+  },
+  {
+   "Security Name": "WEG S.A.",
+   "Identifier": "WEGE3.BZ",
+   "CUSIP": "P9832B129",
+   "Classification": "Machinery: Industrial",
+   "Shares / Quantity": "1,055,258",
+   "Market Value": "$8,896,920.19",
+   "Weighting": "0.09%"
+  },
+  {
+   "Security Name": "Advantech Co., Ltd.",
+   "Identifier": "2395.TT",
+   "CUSIP": "Y0017P108",
+   "Classification": "Computer Hardware",
+   "Shares / Quantity": "284,131",
+   "Market Value": "$7,329,917.90",
+   "Weighting": "0.08%"
+  },
+  {
+   "Security Name": "AXIA Energia SA",
+   "Identifier": "AXIA3.BZ",
+   "CUSIP": "P22835113",
+   "Classification": "Alternative Electricity",
+   "Shares / Quantity": "898,123",
+   "Market Value": "$7,942,449.19",
+   "Weighting": "0.08%"
+  },
+  {
+   "Security Name": "PFISTERER Holding SE",
+   "Identifier": "PFS0.GY",
+   "CUSIP": "D6S83H113",
+   "Classification": "Electronic Equipment: Other",
+   "Shares / Quantity": "103,235",
+   "Market Value": "$7,366,043.82",
+   "Weighting": "0.08%"
+  },
+  {
+   "Security Name": "Wasion Holdings Limited",
+   "Identifier": "3393.HK",
+   "CUSIP": "G9463P108",
+   "Classification": "Electronic Equipment: Gauges and Meters",
+   "Shares / Quantity": "6,630,669",
+   "Market Value": "$7,803,626.56",
+   "Weighting": "0.08%"
+  },
+  {
+   "Security Name": "EDP - Energias de Portugal, S.A.",
+   "Identifier": "EDP.PL",
+   "CUSIP": "X67925119",
+   "Classification": "Alternative Electricity",
+   "Shares / Quantity": "1,325,389",
+   "Market Value": "$7,074,983.11",
+   "Weighting": "0.07%"
+  },
+  {
+   "Security Name": "Energy Vault Holdings, Inc.",
+   "Identifier": "NRGV",
+   "CUSIP": "29280W109",
+   "Classification": "Renewable Energy Equipment",
+   "Shares / Quantity": "1,913,369",
+   "Market Value": "$6,581,989.36",
+   "Weighting": "0.07%"
+  },
+  {
+   "Security Name": "Pound Sterling",
+   "Identifier": "$GBP",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "5,189,663",
+   "Market Value": "$6,628,756.79",
+   "Weighting": "0.07%"
+  },
+  {
+   "Security Name": "WESCO International, Inc.",
+   "Identifier": "WCC",
+   "CUSIP": "95082P105",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "22,036",
+   "Market Value": "$7,055,266.12",
+   "Weighting": "0.07%"
+  },
+  {
+   "Security Name": "Fuji Electric Co., Ltd.",
+   "Identifier": "6504.JP",
+   "CUSIP": "J14112106",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "72,500",
+   "Market Value": "$5,624,168.89",
+   "Weighting": "0.06%"
+  },
+  {
+   "Security Name": "Generac Holdings Inc.",
+   "Identifier": "GNRC",
+   "CUSIP": "368736104",
+   "Classification": "Machinery: Engines",
+   "Shares / Quantity": "26,069",
+   "Market Value": "$5,954,941.67",
+   "Weighting": "0.06%"
+  },
+  {
+   "Security Name": "MasTec, Inc.",
+   "Identifier": "MTZ",
+   "CUSIP": "576323109",
+   "Classification": "Engineering and Contracting Services",
+   "Shares / Quantity": "28,643",
+   "Market Value": "$5,473,963.73",
+   "Weighting": "0.06%"
+  },
+  {
+   "Security Name": "Preformed Line Products Company",
+   "Identifier": "PLPC",
+   "CUSIP": "740444104",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "21,591",
+   "Market Value": "$5,820,717.69",
+   "Weighting": "0.06%"
+  },
+  {
+   "Security Name": "Furukawa Electric Co., Ltd.",
+   "Identifier": "5801.JP",
+   "CUSIP": "J16464117",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "332,400",
+   "Market Value": "$4,442,893.86",
+   "Weighting": "0.05%"
+  },
+  {
+   "Security Name": "Takaoka Toko Co., Ltd.",
+   "Identifier": "6617.JP",
+   "CUSIP": "J80551104",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "145,400",
+   "Market Value": "$4,612,447.29",
+   "Weighting": "0.05%"
+  },
+  {
+   "Security Name": "Trimble Inc.",
+   "Identifier": "TRMB",
+   "CUSIP": "896239100",
+   "Classification": "Electronic Equipment: Gauges and Meters",
+   "Shares / Quantity": "94,515",
+   "Market Value": "$5,320,249.35",
+   "Weighting": "0.05%"
+  },
+  {
+   "Security Name": "Advanced Energy Industries, Inc.",
+   "Identifier": "AEIS",
+   "CUSIP": "007973100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "17,320",
+   "Market Value": "$4,007,501.60",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "Contemporary Amperex Technology Co., Ltd. (Class H)",
+   "Identifier": "3750.HK",
+   "CUSIP": "Y1R48E113",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "101,500",
+   "Market Value": "$3,966,717.25",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "Hyosung Heavy Industries Corporation",
+   "Identifier": "298040.KS",
+   "CUSIP": "Y3R1E4102",
+   "Classification": "Electronic Components",
+   "Shares / Quantity": "2,301",
+   "Market Value": "$3,839,027.30",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "Littelfuse, Inc.",
+   "Identifier": "LFUS",
+   "CUSIP": "537008104",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "10,854",
+   "Market Value": "$4,306,541.58",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "LS Eco Energy Ltd.",
+   "Identifier": "229640.KS",
+   "CUSIP": "Y5S4B9102",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "130,222",
+   "Market Value": "$3,907,637.01",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "NGK Corp.",
+   "Identifier": "5333.JP",
+   "CUSIP": "J49076110",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "132,925",
+   "Market Value": "$4,059,714.61",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "Osaki Electric Co., Ltd.",
+   "Identifier": "6644.JP",
+   "CUSIP": "J62965116",
+   "Classification": "Electronic Equipment: Gauges and Meters",
+   "Shares / Quantity": "582,900",
+   "Market Value": "$4,318,177.90",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "STMicroelectronics N.V.",
+   "Identifier": "STM",
+   "CUSIP": "861012102",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "78,153",
+   "Market Value": "$3,681,787.83",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "Valmont Industries, Inc.",
+   "Identifier": "VMI",
+   "CUSIP": "920253101",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "8,773",
+   "Market Value": "$3,576,488.91",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "Verbund AG",
+   "Identifier": "VER.AV",
+   "CUSIP": "A91460104",
+   "Classification": "Alternative Electricity",
+   "Shares / Quantity": "59,945",
+   "Market Value": "$4,334,921.01",
+   "Weighting": "0.04%"
+  },
+  {
+   "Security Name": "Alfen Beheer BV",
+   "Identifier": "ALFEN.NA",
+   "CUSIP": "N0227W101",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "300,862",
+   "Market Value": "$2,993,172.27",
+   "Weighting": "0.03%"
+  },
+  {
+   "Security Name": "Azbil Corporation",
+   "Identifier": "6845.JP",
+   "CUSIP": "J0370G106",
+   "Classification": "Electronic Equipment: Gauges and Meters",
+   "Shares / Quantity": "227,900",
+   "Market Value": "$2,339,387.01",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "AZZ Inc.",
+   "Identifier": "AZZ",
+   "CUSIP": "002474104",
+   "Classification": "Paints and Coatings",
+   "Shares / Quantity": "11,873",
+   "Market Value": "$1,504,427.83",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "BKW AG",
+   "Identifier": "BKW.SW",
+   "CUSIP": "H10053108",
+   "Classification": "Conventional Electricity",
+   "Shares / Quantity": "9,830",
+   "Market Value": "$1,467,095.94",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "EnerSys",
+   "Identifier": "ENS",
+   "CUSIP": "29275Y102",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "14,491",
+   "Market Value": "$1,977,007.13",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "ESCO Technologies Inc.",
+   "Identifier": "ESE",
+   "CUSIP": "296315104",
+   "Classification": "Diversified Industrials",
+   "Shares / Quantity": "10,422",
+   "Market Value": "$2,372,568.30",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "Europower Enerji ve Otomasyon Teknolojileri Sanayi ve Ticaret AS",
+   "Identifier": "EUPWR.TI",
+   "CUSIP": "M4117J114",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "4,066,727",
+   "Market Value": "$2,357,442.71",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "GS Yuasa Corporation",
+   "Identifier": "6674.JP",
+   "CUSIP": "J1770L109",
+   "Classification": "Auto Parts",
+   "Shares / Quantity": "53,335",
+   "Market Value": "$1,509,204.21",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "Primoris Services Corporation",
+   "Identifier": "PRIM",
+   "CUSIP": "74164F103",
+   "Classification": "Construction",
+   "Shares / Quantity": "20,043",
+   "Market Value": "$1,492,602.21",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "Tantalus Systems Holding Inc.",
+   "Identifier": "GRID.CT",
+   "CUSIP": "87601F106",
+   "Classification": "Electronic Components",
+   "Shares / Quantity": "608,219",
+   "Market Value": "$1,853,216.86",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "Belden Inc.",
+   "Identifier": "BDC",
+   "CUSIP": "077454106",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "12,608",
+   "Market Value": "$1,330,900.48",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Canadian Dollar",
+   "Identifier": "$CAD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "1,363,983",
+   "Market Value": "$949,056.03",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Chung-Hsin Electric and Machinery Manufacturing Corp.",
+   "Identifier": "1513.TT",
+   "CUSIP": "Y1612A108",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "220,358",
+   "Market Value": "$933,014.98",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Digi International Inc.",
+   "Identifier": "DGII",
+   "CUSIP": "253798102",
+   "Classification": "Telecommunications Equipment",
+   "Shares / Quantity": "15,288",
+   "Market Value": "$952,595.28",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Tatung Co., Ltd.",
+   "Identifier": "2371.TT",
+   "CUSIP": "Y8548J103",
+   "Classification": "Electrical Components",
+   "Shares / Quantity": "1,030,667",
+   "Market Value": "$790,183.15",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Euro",
+   "Identifier": "$EUR",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "289,621",
+   "Market Value": "$309,865.81",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Hong Kong Dollar",
+   "Identifier": "$HKD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "0",
+   "Market Value": "$0.00",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "New Taiwan Dollar",
+   "Identifier": "$TWD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "10,268,398",
+   "Market Value": "$310,683.43",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "New Turkish Lira",
+   "Identifier": "$TRY",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "5,668,144",
+   "Market Value": "$110,161.16",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "South Korean Won",
+   "Identifier": "$KRW",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "604,435,027",
+   "Market Value": "$452,997.85",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Swiss Franc",
+   "Identifier": "$CHF",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "-243,908",
+   "Market Value": "($281,583.35)",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "-13,292,713",
+   "Market Value": "($13,292,713.35)",
+   "Weighting": "-0.14%"
+  }
+ ],
+ "fund": {
+  "date": "12/21/2026",
+  "nav": 159.94,
+  "net_assets": 9947969645.0,
+  "shares": 62200002.0
+ }
+}
