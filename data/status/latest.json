@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-21 22:55 UTC",
+  "run": "2026-12-22 00:02 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -53,13 +53,13 @@
       "ok": true,
       "source": "https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_{fund name}.csv",
       "funds": {
-        "ALAI": "already had 74 lines for 2026-12-18 {'cash': 1, 'stock': 73}; shares out 10,712,500 as of 2026-12-18",
-        "CNEQ": "already had 36 lines for 2026-12-18 {'cash': 1, 'stock': 35}; shares out 29,962,500 as of 2026-12-18",
-        "ATFV": "already had 39 lines for 2026-12-18 {'cash': 2, 'stock': 37}; shares out 5,962,500 as of 2026-12-18",
-        "FRTY": "already had 42 lines for 2026-12-18 {'cash': 2, 'stock': 40}; shares out 5,825,000 as of 2026-12-18",
-        "INVN": "already had 58 lines for 2026-12-18 {'cash': 2, 'stock': 56}; shares out 450,000 as of 2026-12-18"
+        "ALAI": "already had 74 lines for 2026-12-18 {'cash': 1, 'stock': 73}; shares out 10,587,500 as of 2026-12-21",
+        "CNEQ": "already had 36 lines for 2026-12-18 {'cash': 1, 'stock': 35}; shares out 30,425,000 as of 2026-12-21",
+        "ATFV": "already had 39 lines for 2026-12-18 {'cash': 2, 'stock': 37}; shares out 5,962,500 as of 2026-12-21",
+        "FRTY": "already had 42 lines for 2026-12-18 {'cash': 2, 'stock': 40}; shares out 5,812,500 as of 2026-12-21",
+        "INVN": "already had 58 lines for 2026-12-18 {'cash': 2, 'stock': 56}; shares out 400,000 as of 2026-12-21"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 5
     },
     "franklin": {
       "ok": true,
@@ -67,7 +67,7 @@
       "funds": {
         "IQM": "already had 72 lines for 2026-12-18 {'stock': 68, 'money_market': 1, 'cash': 2, 'other': 1}; shares out 750,000 as of 12/18/2026",
         "HELX": "already had 70 lines for 2026-12-18 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/18/2026",
-        "XDAT": "already had 49 lines for 2026-12-18 {'stock': 47, 'cash': 1, 'money_market': 1}; shares out 150,000 as of 12/18/2026",
+        "XDAT": "already had 49 lines for 2026-12-18 {'stock': 47, 'money_market': 1, 'cash': 1}; shares out 150,000 as of 12/18/2026",
         "FFOG": "already had 42 lines for 2026-12-18 {'stock': 40, 'cash': 2}; shares out 8,598,775 as of 12/18/2026"
       },
       "stats_rows_added": 0
@@ -103,13 +103,17 @@
       "stats_rows_added": 0
     },
     "baron": {
-      "ok": true,
+      "ok": false,
       "source": "https://www.baroncapitalgroup.com/product-detail/{slug}",
       "funds": {
-        "BCTK": "already had 38 lines for 2026-12-18 {'stock': 36, 'cash': 2}, weights 99.99%; estimated shares out 8,911,669 (total $250,685,262 / NAV 28.13)",
-        "RONB": "already had 24 lines for 2026-12-18 {'stock': 22, 'cash': 2}, weights 99.98%; estimated shares out 14,253,493 (total $373,441,525 / NAV 26.2)"
+        "BCTK": "already had 38 lines for 2026-12-18 {'stock': 36, 'cash': 2}, weights 99.99%; shares outstanding NOT estimated: NAV date 2026-12-21 does not match holdings 2026-12-18",
+        "RONB": "already had 24 lines for 2026-12-18 {'stock': 22, 'cash': 2}, weights 99.98%; shares outstanding NOT estimated: NAV date 2026-12-21 does not match holdings 2026-12-18"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 0,
+      "problems": [
+        "BCTK",
+        "RONB"
+      ]
     },
     "goldman": {
       "ok": true,
@@ -135,15 +139,21 @@
       "stats_rows_added": 0
     },
     "matthews": {
-      "ok": true,
+      "ok": false,
       "source": "https://www.matthewsasia.com/funds/etfs/{slug}/",
       "funds": {
-        "MINV": "already had 42 lines for 2026-12-18 (label 12/21/2026) {'stock': 37, 'cash': 5}, weights 100.1%; estimated shares out 3,550,508 +/- 700 as of 2026-12-18",
-        "MCHS": "already had 47 lines for 2026-12-18 (label 12/21/2026) {'stock': 43, 'cash': 4}, weights 100.2%; estimated shares out 399,940 +/- 300 as of 2026-12-18",
-        "MKOR": "already had 51 lines for 2026-12-18 (label 12/21/2026) {'stock': 50, 'cash': 1}, weights 99.9%; estimated shares out 2,252,867 +/- 500 as of 2026-12-18",
-        "MEMS": "already had 88 lines for 2026-12-18 (label 12/21/2026) {'stock': 81, 'cash': 7}, weights 100.2%; estimated shares out 719,985 +/- 400 as of 2026-12-18"
+        "MINV": "saved 43 lines for 2026-12-21 (label 12/22/2026) {'stock': 38, 'cash': 5}, weights 100.0%; shares outstanding NOT estimated: NAV (12/18/2026) and fund assets (12/21/2026) missing or not the same date",
+        "MCHS": "saved 48 lines for 2026-12-21 (label 12/22/2026) {'stock': 44, 'cash': 4}, weights 100.0%; shares outstanding NOT estimated: NAV (12/18/2026) and fund assets (12/21/2026) missing or not the same date",
+        "MKOR": "saved 51 lines for 2026-12-21 (label 12/22/2026) {'stock': 50, 'cash': 1}, weights 100.1%; shares outstanding NOT estimated: NAV (12/18/2026) and fund assets (12/21/2026) missing or not the same date",
+        "MEMS": "saved 87 lines for 2026-12-21 (label 12/22/2026) {'stock': 81, 'cash': 6}, weights 100.0%; shares outstanding NOT estimated: NAV (12/18/2026) and fund assets (12/21/2026) missing or not the same date"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 0,
+      "problems": [
+        "MINV",
+        "MCHS",
+        "MKOR",
+        "MEMS"
+      ]
     },
     "blackrock": {
       "ok": true,
@@ -249,9 +259,9 @@
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 0,
-      "matched": 0,
-      "made_up_ids": 0,
+      "looked_up": 2,
+      "matched": 213,
+      "made_up_ids": 16,
       "linked": 130,
       "still_waiting": 0
     }
