@@ -1,0 +1,614 @@
+{
+ "label": "12/18/2026",
+ "holdings": [
+  {
+   "Security Name": "Everpure, Inc. (Class A)",
+   "Identifier": "P",
+   "CUSIP": "74624M102",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "1,020,652",
+   "Market Value": "$136,420,346.32",
+   "Weighting": "4.14%"
+  },
+  {
+   "Security Name": "Arista Networks, Inc.",
+   "Identifier": "ANET",
+   "CUSIP": "040413205",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "594,862",
+   "Market Value": "$134,557,784.40",
+   "Weighting": "4.08%"
+  },
+  {
+   "Security Name": "DigitalOcean Holdings, Inc.",
+   "Identifier": "DOCN",
+   "CUSIP": "25402D102",
+   "Classification": "IT Services",
+   "Shares / Quantity": "1,408,323",
+   "Market Value": "$122,383,268.70",
+   "Weighting": "3.71%"
+  },
+  {
+   "Security Name": "International Business Machines Corporation",
+   "Identifier": "IBM",
+   "CUSIP": "459200101",
+   "Classification": "IT Services",
+   "Shares / Quantity": "441,781",
+   "Market Value": "$122,187,788.98",
+   "Weighting": "3.71%"
+  },
+  {
+   "Security Name": "Oracle Corporation",
+   "Identifier": "ORCL",
+   "CUSIP": "68389X105",
+   "Classification": "Software",
+   "Shares / Quantity": "981,005",
+   "Market Value": "$118,171,862.30",
+   "Weighting": "3.59%"
+  },
+  {
+   "Security Name": "Nutanix, Inc. (Class A)",
+   "Identifier": "NTNX",
+   "CUSIP": "67059N108",
+   "Classification": "Software",
+   "Shares / Quantity": "2,314,016",
+   "Market Value": "$115,284,277.12",
+   "Weighting": "3.50%"
+  },
+  {
+   "Security Name": "Amazon.com, Inc.",
+   "Identifier": "AMZN",
+   "CUSIP": "023135106",
+   "Classification": "Broadline Retail",
+   "Shares / Quantity": "418,730",
+   "Market Value": "$110,703,837.40",
+   "Weighting": "3.36%"
+  },
+  {
+   "Security Name": "CoreWeave, Inc. (Class A)",
+   "Identifier": "CRWV",
+   "CUSIP": "21873S108",
+   "Classification": "IT Services",
+   "Shares / Quantity": "1,882,511",
+   "Market Value": "$104,498,185.61",
+   "Weighting": "3.17%"
+  },
+  {
+   "Security Name": "Alphabet Inc. (Class A)",
+   "Identifier": "GOOGL",
+   "CUSIP": "02079K305",
+   "Classification": "Interactive Media & Services",
+   "Shares / Quantity": "367,063",
+   "Market Value": "$103,691,626.87",
+   "Weighting": "3.15%"
+  },
+  {
+   "Security Name": "Microsoft Corporation",
+   "Identifier": "MSFT",
+   "CUSIP": "594918104",
+   "Classification": "Software",
+   "Shares / Quantity": "222,377",
+   "Market Value": "$100,547,760.55",
+   "Weighting": "3.05%"
+  },
+  {
+   "Security Name": "Cisco Systems, Inc.",
+   "Identifier": "CSCO",
+   "CUSIP": "17275R102",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "736,046",
+   "Market Value": "$96,399,944.62",
+   "Weighting": "2.92%"
+  },
+  {
+   "Security Name": "Akamai Technologies, Inc.",
+   "Identifier": "AKAM",
+   "CUSIP": "00971T101",
+   "Classification": "IT Services",
+   "Shares / Quantity": "767,568",
+   "Market Value": "$91,471,078.56",
+   "Weighting": "2.78%"
+  },
+  {
+   "Security Name": "Lumen Technologies, Inc.",
+   "Identifier": "LUMN",
+   "CUSIP": "550241103",
+   "Classification": "Diversified Telecommunication Services",
+   "Shares / Quantity": "17,317,034",
+   "Market Value": "$91,780,280.20",
+   "Weighting": "2.78%"
+  },
+  {
+   "Security Name": "Cloudflare, Inc. (Class A)",
+   "Identifier": "NET",
+   "CUSIP": "18915M107",
+   "Classification": "IT Services",
+   "Shares / Quantity": "217,719",
+   "Market Value": "$81,607,612.77",
+   "Weighting": "2.48%"
+  },
+  {
+   "Security Name": "MongoDB, Inc.",
+   "Identifier": "MDB",
+   "CUSIP": "60937P106",
+   "Classification": "IT Services",
+   "Shares / Quantity": "275,352",
+   "Market Value": "$74,449,673.76",
+   "Weighting": "2.26%"
+  },
+  {
+   "Security Name": "Netskope, Inc. (Class A)",
+   "Identifier": "NTSK",
+   "CUSIP": "64119N608",
+   "Classification": "Software",
+   "Shares / Quantity": "1,891,450",
+   "Market Value": "$74,315,070.50",
+   "Weighting": "2.25%"
+  },
+  {
+   "Security Name": "SentinelOne, Inc. (Class A)",
+   "Identifier": "S",
+   "CUSIP": "81730H109",
+   "Classification": "Software",
+   "Shares / Quantity": "2,092,358",
+   "Market Value": "$71,161,095.58",
+   "Weighting": "2.16%"
+  },
+  {
+   "Security Name": "Shopify Inc. (Class A)",
+   "Identifier": "SHOP",
+   "CUSIP": "82509L107",
+   "Classification": "IT Services",
+   "Shares / Quantity": "395,815",
+   "Market Value": "$65,590,503.65",
+   "Weighting": "1.99%"
+  },
+  {
+   "Security Name": "Applovin Corp. (Class A)",
+   "Identifier": "APP",
+   "CUSIP": "03831W108",
+   "Classification": "Media",
+   "Shares / Quantity": "132,481",
+   "Market Value": "$65,142,232.51",
+   "Weighting": "1.98%"
+  },
+  {
+   "Security Name": "NetApp, Inc.",
+   "Identifier": "NTAP",
+   "CUSIP": "64110D104",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "320,161",
+   "Market Value": "$63,414,289.27",
+   "Weighting": "1.92%"
+  },
+  {
+   "Security Name": "Rubrik, Inc. (Class A)",
+   "Identifier": "RBRK",
+   "CUSIP": "781154109",
+   "Classification": "Software",
+   "Shares / Quantity": "464,072",
+   "Market Value": "$60,909,450.00",
+   "Weighting": "1.85%"
+  },
+  {
+   "Security Name": "GitLab Inc. (Class A)",
+   "Identifier": "GTLB",
+   "CUSIP": "37637K108",
+   "Classification": "Software",
+   "Shares / Quantity": "1,172,029",
+   "Market Value": "$60,289,171.76",
+   "Weighting": "1.83%"
+  },
+  {
+   "Security Name": "Hewlett Packard Enterprise Company",
+   "Identifier": "HPE",
+   "CUSIP": "42824C109",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "1,213,239",
+   "Market Value": "$58,623,708.48",
+   "Weighting": "1.78%"
+  },
+  {
+   "Security Name": "Dell Technologies Inc. (Class C)",
+   "Identifier": "DELL",
+   "CUSIP": "24703L202",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "164,955",
+   "Market Value": "$58,435,308.75",
+   "Weighting": "1.77%"
+  },
+  {
+   "Security Name": "Fastly, Inc. (Class A)",
+   "Identifier": "FSLY",
+   "CUSIP": "31188V100",
+   "Classification": "IT Services",
+   "Shares / Quantity": "2,634,284",
+   "Market Value": "$55,767,792.28",
+   "Weighting": "1.69%"
+  },
+  {
+   "Security Name": "RingCentral, Inc. (Class A)",
+   "Identifier": "RNG",
+   "CUSIP": "76680R206",
+   "Classification": "Software",
+   "Shares / Quantity": "775,647",
+   "Market Value": "$54,085,865.31",
+   "Weighting": "1.64%"
+  },
+  {
+   "Security Name": "ServiceTitan, Inc. (Class A)",
+   "Identifier": "TTAN",
+   "CUSIP": "81764X103",
+   "Classification": "Software",
+   "Shares / Quantity": "741,664",
+   "Market Value": "$51,612,397.76",
+   "Weighting": "1.57%"
+  },
+  {
+   "Security Name": "Adobe Incorporated",
+   "Identifier": "ADBE",
+   "CUSIP": "00724F101",
+   "Classification": "Software",
+   "Shares / Quantity": "239,240",
+   "Market Value": "$49,065,731.60",
+   "Weighting": "1.49%"
+  },
+  {
+   "Security Name": "Workiva Inc.",
+   "Identifier": "WK",
+   "CUSIP": "98139A105",
+   "Classification": "Software",
+   "Shares / Quantity": "794,765",
+   "Market Value": "$49,005,209.90",
+   "Weighting": "1.49%"
+  },
+  {
+   "Security Name": "Twilio Inc. (Class A)",
+   "Identifier": "TWLO",
+   "CUSIP": "90138F102",
+   "Classification": "IT Services",
+   "Shares / Quantity": "288,944",
+   "Market Value": "$48,805,531.04",
+   "Weighting": "1.48%"
+  },
+  {
+   "Security Name": "Atlassian Corporation (Class A)",
+   "Identifier": "TEAM",
+   "CUSIP": "049468101",
+   "Classification": "Software",
+   "Shares / Quantity": "373,646",
+   "Market Value": "$47,710,857.74",
+   "Weighting": "1.45%"
+  },
+  {
+   "Security Name": "ServiceNow, Inc.",
+   "Identifier": "NOW",
+   "CUSIP": "81762P102",
+   "Classification": "Software",
+   "Shares / Quantity": "597,388",
+   "Market Value": "$47,486,372.12",
+   "Weighting": "1.44%"
+  },
+  {
+   "Security Name": "Salesforce, Inc.",
+   "Identifier": "CRM",
+   "CUSIP": "79466L302",
+   "Classification": "Software",
+   "Shares / Quantity": "279,867",
+   "Market Value": "$44,123,831.22",
+   "Weighting": "1.34%"
+  },
+  {
+   "Security Name": "HubSpot, Inc.",
+   "Identifier": "HUBS",
+   "CUSIP": "443573100",
+   "Classification": "Software",
+   "Shares / Quantity": "272,231",
+   "Market Value": "$43,709,409.36",
+   "Weighting": "1.33%"
+  },
+  {
+   "Security Name": "Appian Corporation",
+   "Identifier": "APPN",
+   "CUSIP": "03782L101",
+   "Classification": "Software",
+   "Shares / Quantity": "657,457",
+   "Market Value": "$36,035,218.17",
+   "Weighting": "1.09%"
+  },
+  {
+   "Security Name": "Five9, Inc.",
+   "Identifier": "FIVN",
+   "CUSIP": "338307101",
+   "Classification": "Software",
+   "Shares / Quantity": "1,315,991",
+   "Market Value": "$34,807,961.95",
+   "Weighting": "1.06%"
+  },
+  {
+   "Security Name": "SAP SE (ADR)",
+   "Identifier": "SAP",
+   "CUSIP": "803054204",
+   "Classification": "Software",
+   "Shares / Quantity": "174,347",
+   "Market Value": "$34,838,017.54",
+   "Weighting": "1.06%"
+  },
+  {
+   "Security Name": "Wix.com Ltd.",
+   "Identifier": "WIX",
+   "CUSIP": "M98068105",
+   "Classification": "IT Services",
+   "Shares / Quantity": "545,448",
+   "Market Value": "$31,251,443.40",
+   "Weighting": "0.95%"
+  },
+  {
+   "Security Name": "Palo Alto Networks, Inc.",
+   "Identifier": "PANW",
+   "CUSIP": "697435105",
+   "Classification": "Software",
+   "Shares / Quantity": "44,700",
+   "Market Value": "$21,789,015.00",
+   "Weighting": "0.66%"
+  },
+  {
+   "Security Name": "Datadog, Inc. (Class A)",
+   "Identifier": "DDOG",
+   "CUSIP": "23804L103",
+   "Classification": "Software",
+   "Shares / Quantity": "105,684",
+   "Market Value": "$21,466,534.08",
+   "Weighting": "0.65%"
+  },
+  {
+   "Security Name": "Qualys, Inc.",
+   "Identifier": "QLYS",
+   "CUSIP": "74758T303",
+   "Classification": "Software",
+   "Shares / Quantity": "85,778",
+   "Market Value": "$20,627,035.66",
+   "Weighting": "0.63%"
+  },
+  {
+   "Security Name": "Zscaler, Inc.",
+   "Identifier": "ZS",
+   "CUSIP": "98980G102",
+   "Classification": "Software",
+   "Shares / Quantity": "69,328",
+   "Market Value": "$19,720,349.60",
+   "Weighting": "0.60%"
+  },
+  {
+   "Security Name": "CrowdStrike Holdings, Inc. (Class A)",
+   "Identifier": "CRWD",
+   "CUSIP": "22788C105",
+   "Classification": "Software",
+   "Shares / Quantity": "76,760",
+   "Market Value": "$19,584,546.40",
+   "Weighting": "0.59%"
+  },
+  {
+   "Security Name": "The Trade Desk, Inc. (Class A)",
+   "Identifier": "TTD",
+   "CUSIP": "88339J105",
+   "Classification": "Media",
+   "Shares / Quantity": "1,236,784",
+   "Market Value": "$19,170,152.00",
+   "Weighting": "0.58%"
+  },
+  {
+   "Security Name": "DocuSign, Inc.",
+   "Identifier": "DOCU",
+   "CUSIP": "256163106",
+   "Classification": "Software",
+   "Shares / Quantity": "233,446",
+   "Market Value": "$18,825,085.44",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "AppFolio, Inc. (Class A)",
+   "Identifier": "APPF",
+   "CUSIP": "03783C100",
+   "Classification": "Software",
+   "Shares / Quantity": "86,422",
+   "Market Value": "$18,361,218.12",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Box, Inc. (Class A)",
+   "Identifier": "BOX",
+   "CUSIP": "10316T104",
+   "Classification": "Software",
+   "Shares / Quantity": "408,900",
+   "Market Value": "$18,547,704.00",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Intuit Inc.",
+   "Identifier": "INTU",
+   "CUSIP": "461202103",
+   "Classification": "Software",
+   "Shares / Quantity": "66,744",
+   "Market Value": "$18,538,813.44",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Paycom Software, Inc.",
+   "Identifier": "PAYC",
+   "CUSIP": "70432V102",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "75,391",
+   "Market Value": "$18,320,013.00",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Veeva Systems Inc. (Class A)",
+   "Identifier": "VEEV",
+   "CUSIP": "922475108",
+   "Classification": "Health Care Technology",
+   "Shares / Quantity": "68,178",
+   "Market Value": "$18,444,194.34",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Snowflake Inc. (Class A)",
+   "Identifier": "SNOW",
+   "CUSIP": "833445109",
+   "Classification": "IT Services",
+   "Shares / Quantity": "62,007",
+   "Market Value": "$18,284,624.16",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Zoom Communications, Inc. (Class A)",
+   "Identifier": "ZM",
+   "CUSIP": "98980L101",
+   "Classification": "Software",
+   "Shares / Quantity": "205,217",
+   "Market Value": "$18,059,096.00",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Dropbox, Inc. (Class A)",
+   "Identifier": "DBX",
+   "CUSIP": "26210C104",
+   "Classification": "Software",
+   "Shares / Quantity": "503,263",
+   "Market Value": "$17,820,542.83",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "Paylocity Holding Corporation",
+   "Identifier": "PCTY",
+   "CUSIP": "70438V106",
+   "Classification": "Professional Services",
+   "Shares / Quantity": "101,029",
+   "Market Value": "$17,696,239.64",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "Toast, Inc. (Class A)",
+   "Identifier": "TOST",
+   "CUSIP": "888787108",
+   "Classification": "Financial Services",
+   "Shares / Quantity": "527,059",
+   "Market Value": "$17,403,488.18",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "BlackLine, Inc.",
+   "Identifier": "BL",
+   "CUSIP": "09239B109",
+   "Classification": "Software",
+   "Shares / Quantity": "659,377",
+   "Market Value": "$17,051,489.22",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "Elastic N.V.",
+   "Identifier": "ESTC",
+   "CUSIP": "N14506104",
+   "Classification": "Software",
+   "Shares / Quantity": "212,511",
+   "Market Value": "$16,881,873.84",
+   "Weighting": "0.51%"
+  },
+  {
+   "Security Name": "Workday, Inc. (Class A)",
+   "Identifier": "WDAY",
+   "CUSIP": "98138H101",
+   "Classification": "Software",
+   "Shares / Quantity": "101,673",
+   "Market Value": "$16,675,388.73",
+   "Weighting": "0.51%"
+  },
+  {
+   "Security Name": "Blackbaud, Inc.",
+   "Identifier": "BLKB",
+   "CUSIP": "09227Q100",
+   "Classification": "Software",
+   "Shares / Quantity": "345,325",
+   "Market Value": "$16,458,189.50",
+   "Weighting": "0.50%"
+  },
+  {
+   "Security Name": "Open Text Corporation",
+   "Identifier": "OTEX",
+   "CUSIP": "683715106",
+   "Classification": "Software",
+   "Shares / Quantity": "756,792",
+   "Market Value": "$16,096,965.84",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "Figma, Inc. (Class A)",
+   "Identifier": "FIG",
+   "CUSIP": "316841105",
+   "Classification": "Software",
+   "Shares / Quantity": "1,057,823",
+   "Market Value": "$15,571,154.56",
+   "Weighting": "0.47%"
+  },
+  {
+   "Security Name": "Q2 Holdings, Inc.",
+   "Identifier": "QTWO",
+   "CUSIP": "74736L109",
+   "Classification": "Software",
+   "Shares / Quantity": "261,887",
+   "Market Value": "$15,561,325.54",
+   "Weighting": "0.47%"
+  },
+  {
+   "Security Name": "Asana, Inc. (Class A)",
+   "Identifier": "ASAN",
+   "CUSIP": "04342Y104",
+   "Classification": "Software",
+   "Shares / Quantity": "1,900,742",
+   "Market Value": "$14,141,520.48",
+   "Weighting": "0.43%"
+  },
+  {
+   "Security Name": "Klaviyo, Inc. (Class A)",
+   "Identifier": "KVYO",
+   "CUSIP": "49845K101",
+   "Classification": "Software",
+   "Shares / Quantity": "751,751",
+   "Market Value": "$14,125,401.29",
+   "Weighting": "0.43%"
+  },
+  {
+   "Security Name": "Sprout Social, Inc. (Class A)",
+   "Identifier": "SPT",
+   "CUSIP": "85209W109",
+   "Classification": "Software",
+   "Shares / Quantity": "993,668",
+   "Market Value": "$9,211,302.36",
+   "Weighting": "0.28%"
+  },
+  {
+   "Security Name": "Rackspace Technology, Inc.",
+   "Identifier": "RXT",
+   "CUSIP": "750102105",
+   "Classification": "IT Services",
+   "Shares / Quantity": "4,065,175",
+   "Market Value": "$8,414,912.25",
+   "Weighting": "0.26%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "2,546,093",
+   "Market Value": "$2,546,092.96",
+   "Weighting": "0.08%"
+  }
+ ],
+ "fund": {
+  "date": "12/21/2026",
+  "nav": 161.44,
+  "net_assets": 3325663758.0,
+  "shares": 20600002.0
+ }
+}
