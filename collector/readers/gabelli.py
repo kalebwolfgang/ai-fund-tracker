@@ -62,8 +62,8 @@ def to_row(fund, as_of, label, r, size):
 
 def page_numbers(text):
     """(day, NAV, net assets) from the page, all for the same day or None."""
-    a = re.search(r"Total Net Assets as of (\d\d?/\d\d?/\d{4})\s+\$([\d.,]+)\s*([MB])", text, re.I)
-    n = re.search(r"\bNAV as of (\d\d?/\d\d?/\d{4})\s+\$([\d.,]+)", text, re.I)
+    a = re.search(r"Total Net Assets as of\s+(\d\d?/\d\d?/\d{4})\s+\$([\d.,]+)\s*([MB])", text, re.I)
+    n = re.search(r"\bNAV as of\s+(\d\d?/\d\d?/\d{4})\s+\$([\d.,]+)", text, re.I)
     if not a or not n or a.group(1) != n.group(1):
         return None
     size = common.to_number(a.group(2)) * (1e9 if a.group(3).upper() == "B" else 1e6)

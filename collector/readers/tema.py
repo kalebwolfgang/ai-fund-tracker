@@ -4,16 +4,22 @@ Page: https://temaetfs.com/{ticker, lower case}
   Links the newest file, and shows AUM, shares outstanding (exact) and NAV, each "As of" a date.
 File: https://temaetfs.com/hubfs/Website/Holdings/{TICKER}-holdings-{MMDDYYYY}.csv
   holdings_date, ticker, cusip, proper_name, shares, market_value, percent_of_nav (0.19 = 19%),
-  is_cash, country, sector. If the page's link can't be read, the last few days are tried by name.
+  is_cash, country, sector.
 
-DATE RULE: same day. The file dated 2026-12-18 has SpaceX at 154.00 and Rocket Lab at 59.93,
-the Dec 18 closes in other funds' files (checked Dec 21, 2026).
+DATE RULE: only the NEWEST file is what its name says. Each evening Tema writes the new day's file
+and also overwrites the one before it with the same lines, changing only the date column. So a file
+that isn't the newest really holds the NEXT trading day. Checked Dec 21, 2026 by price: Rocket Lab is
+at 61.12 (its Dec 21 close) in both the 12/21 and 12/18 files, at 59.93 (Dec 18) in the 12/17 file
+and at 56.75 (Dec 17) in the 12/16 file. The link on the page can point to the older one, so it
+isn't used. The upside: a missed day can still be fetched, from the file named one trading day earlier.
+(data/raw/Tema/2026-12-18/NASA_holdings.csv, the first download, is really Dec 21.)
 
 SpaceX held through a special purpose vehicle ("SPACEX SPV EXPOSURE") is joined to the listed
 stock by company_links.csv and marked restricted, as for the other funds.
 """
 import csv
 import io
+import os
 import re
 
 from collector import common
@@ -24,15 +30,33 @@ FILE = "https://temaetfs.com/hubfs/Website/Holdings/{}-holdings-{}.csv"
 DATE = r"([A-Z][a-z]+ \d{1,2}, \d{4})"
 
 
-def file_days(fund, page_html):
-    """Days to try: the one the page links, then the last six trading days."""
-    days = [common.parse_date(x, ["%m%d%Y"]) for x in re.findall(fund + r"-holdings-(\d{8})\.csv", page_html)]
+REFILL = 5                # missed trading days that are filled in from older files
+
+
+def fetch(fund, named):
+    r = common.get(FILE.format(fund, named.strftime("%m%d%Y")))
+    ok = r.status_code == 200 and r.text.lstrip("\ufeff").startswith("holdings_date")
+    return r if ok else None
+
+
+def newest(fund):
+    """(day, file) for the newest file."""
     d = common.today_eastern()
-    recent = [d] if common.is_trading_day(d) else []
-    while len(recent) < 6:
+    if not common.is_trading_day(d):
         d = common.previous_trading_day(d)
-        recent.append(d)
-    return list(dict.fromkeys(sorted(set(days), reverse=True) + recent))
+    for _ in range(6):
+        r = fetch(fund, d)
+        if r:
+            return d, r
+        d = common.previous_trading_day(d)
+    raise RuntimeError("no holdings file found for the last 6 trading days")
+
+
+def save(fund, as_of, r):
+    lines = list(csv.DictReader(io.StringIO(r.text.lstrip("\ufeff"))))
+    common.save_raw(COMPANY, as_of, f"{fund}_holdings.csv", r.content)
+    rows = [to_row(fund, as_of, x["holdings_date"], x) for x in lines]
+    return rows, common.save_holdings(fund, as_of, rows)
 
 
 def to_row(fund, as_of, label, r):
@@ -66,21 +90,19 @@ def run():
     stats = []
     for fund in common.funds_for(COMPANY):
         try:
+            day, r = newest(fund)
+            rows, saved = save(fund, day, r)
+            filled, d = [], day
+            for _ in range(REFILL):
+                d = common.previous_trading_day(d)
+                if not os.path.exists(common.holdings_path(fund, d)):
+                    old = fetch(fund, common.previous_trading_day(d))
+                    if old:
+                        save(fund, d, old)
+                        filled.append(d.isoformat())
+
             page = common.get(PAGE.format(fund.lower()))
             html = page.text if page.status_code == 200 else ""
-            for day in file_days(fund, html):
-                r = common.get(FILE.format(fund, day.strftime("%m%d%Y")))
-                if r.status_code == 200 and r.text.lstrip("\ufeff").startswith("holdings_date"):
-                    break
-            else:
-                raise RuntimeError(f"no holdings file found (page HTTP {page.status_code}, last file HTTP {r.status_code})")
-            lines = list(csv.DictReader(io.StringIO(r.text.lstrip("\ufeff"))))
-            label = lines[0]["holdings_date"]
-            as_of = common.parse_date(label, ["%Y-%m-%d", "%m/%d/%Y"])
-            common.save_raw(COMPANY, as_of, f"{fund}_holdings.csv", r.content)
-            rows = [to_row(fund, as_of, label, x) for x in lines]
-            saved = common.save_holdings(fund, as_of, rows)
-
             got = page_numbers(common.page_text(html)) if html else None
             note = "shares outstanding NOT found"
             if got:
@@ -89,7 +111,7 @@ def run():
                                               shares_method="reported", shares_margin="exact", source=f"{COMPANY} fund page"))
                 note = f"shares out {shares:,.0f} for {d}, NAV {nav}"
             weights = sum(x["weight_pct"] or 0 for x in rows)
-            report["funds"][fund] = f"{'saved' if saved else 'already had'} {len(rows)} lines for {as_of}, weights {weights:.2f}%; {note}"
+            report["funds"][fund] = f"{'saved' if saved else 'already had'} {len(rows)} lines for {day}, weights {weights:.2f}%; {note}" + (f"; filled in {', '.join(filled)}" if filled else "")
         except Exception as e:
             report["funds"][fund] = f"FAILED: {type(e).__name__}: {e}"
     report["stats_rows_added"] = common.save_stats(stats)
