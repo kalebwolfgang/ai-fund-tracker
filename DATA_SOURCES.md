@@ -39,6 +39,9 @@ Each date rule was checked by comparing a stock's price (market value ÷ shares)
 | 19 | Invesco | 11 | Public data feed (JSON) | Paused: feed refuses requests from GitHub (HTTP 406) | Same day | Exact |
 | 20 | State Street | 15 | Excel holdings per fund plus daily shares history | Live | Same day | Exact |
 | 21 | VanEck | 9 | Excel holdings plus daily NAV and fund size history | Live | Same day | Derived: fund size ÷ NAV, +/- 1 to 19 shares |
+| 22 | U.S. Global | 1 | Holdings table and fund numbers on the fund page | Live | Same day | Exact |
+| 23 | Gabelli | 1 | One CSV per fund plus fund page | Live | File is dated the next trading day; page is same day | Estimated: net assets (rounded) ÷ NAV, +/- 0.2% |
+| 24 | Tema | 1 | One dated CSV per fund plus fund page | Live | Same day | Exact |
 
 **Reachability check (Dec 16, 2026):** one plain request per company from GitHub's servers (`.github/workflows/probe.yml`, results in `data/status/probe.json`). Everything answered except Neuberger Berman (Vercel bot check). BlackRock's fund list file returned a server error (not a block), and Invesco refused the request format until asked for JSON. For Franklin, Janus, Baron, Goldman and Matthews only the main site was tested, so their exact data links get their real test when each reader is built.
 
@@ -925,6 +928,14 @@ All 9 checked (holdings dated 12/15/2026):
 | NLR | uranium-nuclear-energy-etf-nlr | 30 | 29,866,646 | 5,244 |
 | MOO | agribusiness-etf-moo | 56 | 13,000,000 | 5,230 |
 | CNXT | chinext-innovators-etf-cnxt | 101 | 1,600,000 | 3,496 |
+
+## 22 to 24. U.S. Global (WAR), Gabelli (GCAD) and Tema (NASA) (added Dec 21, 2026)
+
+Addresses, columns and date checks are at the top of each reader: `collector/readers/usglobal.py`, `gabelli.py` and `tema.py`.
+
+- **WAR** spreads across defense, chips, cybersecurity and data centers, so its theme is Broad tech and it counts as a general fund in the combos.
+- **GCAD**: the file dated Dec 21 has Dec 18 prices, so it is saved under the trading day before its label. It has no market values and prices foreign stocks in their own currency; values come from the weights.
+- **NASA** holds SpaceX both as listed shares and through a special purpose vehicle; both count as the same stock.
 
 ## Notes for the rest
 
