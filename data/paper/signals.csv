@@ -3,6 +3,7 @@ new_buy,2026-12-15,2026-12-16T18:13:24Z,backfill,buy,stock,BBG00TDKHWK6,ALAB,Ast
 big_bet,2026-12-16,2026-12-17T07:55:07Z,backfill,buy,stock,BBG001S6P675,MU,Micron Technology Inc,FFOG (Franklin Templeton) opened it at 2.73%
 big_bet,2026-12-16,2026-12-17T07:55:07Z,backfill,buy,stock,BBG0118LR3P8,ANT,ANTHROPIC PBC CL A,IQM (Franklin Templeton) opened it at 3.95%
 early,2026-12-16,2026-12-17T15:38:31Z,backfill,buy,stock,BBG001S64CQ4,AM FP,DASSAULT AVIATION SA,"Held by 3 manager companies, no index fund"
+money_in_mgr_out,2026-12-16,2026-12-22T02:17:02Z,live,sell,area,Broad tech,,Broad tech,"$8.8M into its funds, managers net $2.6M out"
 new_buy,2026-12-16,2026-12-17T07:55:07Z,backfill,buy,stock,BBG001S5WMZ3,TER,Teradyne Inc,"JTEK (JPMorgan), 0.19% of the fund"
 new_buy,2026-12-16,2026-12-17T15:38:31Z,backfill,buy,stock,BBG001S64CQ4,AM FP,DASSAULT AVIATION SA,"TNXT (T. Rowe Price), 0.25% of the fund"
 new_buy,2026-12-16,2026-12-17T15:38:31Z,backfill,buy,stock,BBG001S694D1,,L'Oreal SA,"TNXT (T. Rowe Price), 0.19% of the fund"
@@ -27,8 +28,10 @@ area_turn,2026-12-17,2026-12-22T02:17:02Z,live,buy,area,Defense,,Defense,Net $4.
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Health and biotech,,Health and biotech,Net $0.4M in from 4 companies
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,"Power, nuclear and infrastructure",,"Power, nuclear and infrastructure",Net $20.1M in from 2 companies
 area_turn,2026-12-17,2026-12-19T01:01:59Z,backfill,buy,area,Semiconductors and memory,,Semiconductors and memory,Net $93.0M in from 5 companies
+area_turn,2026-12-17,2026-12-22T02:17:02Z,live,buy,area,Semiconductors and memory,,Semiconductors and memory,Net $97.2M in from 5 companies
 c_conviction,2026-12-17,2026-12-18T14:57:54Z,backfill,buy,stock,BBG01N6CGX05,GRAL,GRAIL INC COMMON STOCK,"Net $0.6M in, 21.0% of holdings"
 exit_cluster,2026-12-17,2026-12-18T03:14:35Z,backfill,sell,stock,BBG001T21JT7,IRDM,Iridium Communications Inc,"2 companies sold out: Global X, Roundhill"
+money_in_mgr_out,2026-12-17,2026-12-22T02:17:02Z,live,sell,area,Growth and innovation,,Growth and innovation,"$37.4M into its funds, managers net $9.3M out"
 new_buy,2026-12-17,2026-12-18T07:30:58Z,backfill,buy,stock,BBG001SFJKF2,TTMI,TTM TECHNOLOGIES,"JTEK (JPMorgan), 0.12% of the fund"
 new_buy,2026-12-17,2026-12-18T03:14:35Z,backfill,buy,stock,BBG001SL5460,1560,KINIK CO.,"MEMS (Matthews), 0.8% of the fund"
 new_buy,2026-12-17,2026-12-18T13:04:31Z,backfill,buy,stock,BBG001T21JT7,IRDM,Iridium Communications Inc,"SNSR (Global X), 0% of the fund"
@@ -102,6 +105,7 @@ exit_cluster,2026-12-18,2026-12-21T13:01:55Z,backfill,sell,stock,BBG001T4JFC0,NO
 exit_cluster,2026-12-18,2026-12-21T08:36:49Z,backfill,sell,stock,BBG007DLZ629,RYTM,RHYTHM PHARMACEUTICALS,"2 companies sold out: Goldman Sachs, T. Rowe Price"
 herding,2026-12-18,2026-12-21T13:01:55Z,backfill,buy,stock,BBG0118LR3P8,ANT,ANTHROPIC PBC CL A,"3 companies: BlackRock, Franklin Templeton, Neuberger Berman"
 money_in_mgr_out,2026-12-18,2026-12-21T21:14:03Z,live,sell,area,AI and software,,AI and software,"$5.1M into its funds, managers net $32.7M out"
+money_in_mgr_out,2026-12-18,2026-12-22T02:17:02Z,live,sell,area,AI and software,,AI and software,"$5.1M into its funds, managers net $29.4M out"
 money_in_mgr_out,2026-12-18,2026-12-21T13:01:55Z,backfill,sell,area,Cybersecurity,,Cybersecurity,"$8.7M into its funds, managers net $272.0M out"
 money_in_mgr_out,2026-12-18,2026-12-21T21:14:03Z,live,sell,area,Cybersecurity,,Cybersecurity,"$8.7M into its funds, managers net $273.1M out"
 new_buy,2026-12-18,2026-12-20T01:01:48Z,backfill,buy,stock,BBG001S5N8V8,AAPL,APPLE INC,"AIBF (BlackRock), 1.96% of the fund"
