@@ -335,7 +335,7 @@
       const b = byComp[co] = byComp[co] || {buy: 0, sell: 0};
       b.buy += c.added.length + c.raised.length; b.sell += c.sold.length + c.cut.length;
     });
-    const board = '<div class="board" role="img" aria-label="Buys and sells by each fund company"><div class="board-head"><span>The 21 fund companies, ' + esc(shortDay(d)) + '</span><span>buys / sells</span></div><div class="board-grid">' +
+    const board = '<div class="board" role="img" aria-label="Buys and sells by each fund company"><div class="board-head"><span>The ' + summary.companies.length + ' fund companies, ' + esc(shortDay(d)) + '</span><span>buys / sells</span></div><div class="board-grid">' +
       summary.companies.map((co) => {
         const b = byComp[co] || {buy: 0, sell: 0}, net = b.buy - b.sell;
         return '<div class="board-cell ' + (net > 0 ? 'hot' : net < 0 ? 'cold' : '') + '" style="--c:var(--' + summary.company_bucket[co].toLowerCase() + ')" title="' + esc(co + ': ' + b.buy + ' buys, ' + b.sell + ' sells') + '">' +
