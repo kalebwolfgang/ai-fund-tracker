@@ -1453,3 +1453,107 @@ first_seen,url,http_status,bytes,posted_at,etag,sha256
 2026-12-23T13:04:08Z,https://gabelli.com/wp-content/uploads/Holdings_GCAD.csv,200,5467,"Wed, 23 Dec 2026 06:57:12 GMT",,72b2bbdbd98cc9d60fb43c043376c218a4d5f8dab946ca03a2a3c823f92f954f
 2026-12-23T13:04:08Z,https://gabelli.com/ticker/GCAD/,403,1662,,,bc466bbcf0c8dfff03d733a812d779e7b42a27aadd3606db973305cbaddce1f5
 2026-12-23T13:04:09Z,https://temaetfs.com/nasa,200,343861,"Wed, 23 Dec 2026 12:06:32 GMT",,3666860752646fa54808f270cffdbe0d81a98cd560ecaa0f73e69e083cbe23c5
+2026-12-23T19:14:11Z,https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12232026.csv,200,65199,"Thu, 17 Dec 2026 20:35:43 GMT",,7478e91c38ac8f0011e5f9b3c7125a52320fe0a9e80112c85f893f918a86fc9f
+2026-12-23T19:14:13Z,https://kraneshares.com/csv/12_23_2026_agix_holdings.csv,404,105043,,,2edb070dcf869344686dae2f6037ec67558bacd8af538c1412ffcb6868a68cc2
+2026-12-23T19:14:14Z,https://kraneshares.com/etf/agix/,200,207662,,,9e427bd441dc13584abe3f87f8ee668bd9a66d51f4deb4d7ff184d651ef515b2
+2026-12-23T19:14:16Z,https://kraneshares.com/csv/12_23_2026_koid_holdings.csv,404,105043,,,bfa19dc22aeafd09d8fef6581ef1e173d111d41857e26bbd517beabd6e3a51fa
+2026-12-23T19:14:17Z,https://kraneshares.com/etf/koid/,200,206337,,,72e5532934775eac56ceb70f3325368426c3e925736594494e2921f4ab5b65ff
+2026-12-23T19:14:18Z,https://kraneshares.com/csv/12_23_2026_luma_holdings.csv,404,105043,,,0b39554b51006690ec7e17f63000e2f7968d9881e20640f87b02db35abf2e955
+2026-12-23T19:14:20Z,https://kraneshares.com/etf/luma/,200,174584,,,2985b42fcf1c5aec86afc7c614fc8542de10e2a15f511e80a8461cc7bb785bdd
+2026-12-23T19:14:21Z,https://kraneshares.com/csv/12_23_2026_kstr_holdings.csv,404,105043,,,54861decc5fd3199ba933ab02eb3e9f56b222df26d4afe6eef198b77d8e6cca2
+2026-12-23T19:14:22Z,https://kraneshares.com/etf/kstr/,200,205101,,,4a16fea571d1045558ca4f7a2259ae939dab586e34d7eebada7f38d975843f51
+2026-12-23T19:14:24Z,https://kraneshares.com/csv/12_23_2026_kweb_holdings.csv,404,105043,,,cfc399fa88d87071d8a159c6f2d6777b61979a0eab05ad1caa61f64bd3a9827f
+2026-12-23T19:14:25Z,https://kraneshares.com/etf/kweb/,200,207391,,,d3e2c5dd8625895d121dacb1eb2eb03c682373b3058a6402b4211230b0b0c74b
+2026-12-23T19:14:26Z,https://kraneshares.com/csv/12_23_2026_ktec_holdings.csv,404,105043,,,6ce298bba2ab1b62614493abfcd0fc25fcd06a5513465a06ff546c94d50aaf6a
+2026-12-23T19:14:28Z,https://kraneshares.com/etf/ktec/,200,188501,,,2b8894e4d16bc2bf5636607ba22400845b21f7d71b15803b8072473f32214fa6
+2026-12-23T19:14:29Z,https://kraneshares.com/csv/12_23_2026_kars_holdings.csv,404,105043,,,953a1ebc7412818603b72d423c81c914051e3d8f243db045d1f02784a7facf18
+2026-12-23T19:14:30Z,https://kraneshares.com/etf/kars/,200,208335,,,a4664269edc43842f49c606d114697747f00319a9aa2bfd509096883dd64e81a
+2026-12-23T19:14:32Z,https://kraneshares.com/csv/12_23_2026_kait_holdings.csv,404,105043,,,b2bde70b8aa6007941e2860b7f72f5113d9770bef397ab5012f315abdf61a282
+2026-12-23T19:14:33Z,https://kraneshares.com/etf/kait/,200,187706,,,1aff074d7af4846f286e9e2af95c8b73504b38ed64de9f6b6bd7624295205eb8
+2026-12-23T19:14:34Z,https://kraneshares.com/csv/12_23_2026_tork_holdings.csv,404,105043,,,f82e579b781ea20f52ef289244183ec5325ba01121cfb0447c5a8688c7e8e2c0
+2026-12-23T19:14:36Z,https://kraneshares.com/etf/tork/,200,174516,,,a7676e0445ecab636bd0692581d09c75746ae5eb0452dbceb2aa1697f53160dc
+2026-12-23T19:14:37Z,https://kraneshares.com/csv/12_23_2026_kemq_holdings.csv,404,105043,,,c8ba679e1270fbab23932702e996cd364e536b5c6bb60234b9c0d21a9e410699
+2026-12-23T19:14:38Z,https://kraneshares.com/etf/kemq/,200,199582,,,ef2646282d3a6358c89c35ed43dd90eaf0c8434a20d03f5f3e66431b62365a32
+2026-12-23T19:15:01Z,https://www-sse-rem.alger.com/ProductPages/?productCode=2495&vehicle=ETF,200,376153,,,81ccc23b653d77490cff63910e1b68b7e9150cf46ee6f75bd8bdf668190e43c7
+2026-12-23T19:15:07Z,https://www-sse-rem.alger.com/ProductPages/?productCode=2489&vehicle=ETF,200,367318,,,9f5cf9184a6b03aa9eba0afe7bfb1e40fb0bc04f5c33a7d09448204673056095
+2026-12-23T19:15:10Z,https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings#Holdings-29098,200,22786,,"W/""5902-JWqnG+P4TOaRjgo5Ca/gJ7U5Xt0""",63211ba808adf7b1542e43e3b07f076375924f5fe05e014006ca836a95d91083
+2026-12-23T19:15:10Z,https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings#Holdings-29097,200,22224,,"W/""56d0-Mazizwd42eZ+MtKF8Xvu+rVUI3Y""",208a38204d4076010c22d56f98ebeb189a5c979646f7670a272e51966e1e32a9
+2026-12-23T19:15:10Z,https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings#Holdings-30780,200,15383,,"W/""3c17-y0B2Vbr2hzM5bPNJhEwnxza/xf4""",928a4cde9eea2951e0045743f70792796f7ea232894c76fa03d7e5455be02008
+2026-12-23T19:15:11Z,https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings#Holdings-36370,200,13839,,"W/""360f-b9QqX2+nwbOh4DLhXsdlmJ+d81o""",1d1fa3a43096f031b2ef69755dcfd5825b29636d612aeb2981aade7bff58d6bd
+2026-12-23T19:15:11Z,https://www.janushenderson.com/en-us/investor/product/global-artificial-intelligence-etf-jhai/,200,496650,,,3e5a016207517547fb8b12521d912af447e2dff85d75a691e3cf8a0e3540bd5d
+2026-12-23T19:15:12Z,https://www.janushenderson.com/en-us/investor/product/transformational-growth-etf-jxx/,200,479675,,,99d490534e1328ba90296cc379b2129f2054c2a442a6158d371047435fe205d7
+2026-12-23T19:15:14Z,https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/technology-etf.html,200,237500,"Wed, 23 Dec 2026 18:54:33 GMT","W/""95fbaafb81abe1825a8c4c543201979c""",f2295c38aa3982443026febc58b30a33bbdddaccd0db9bca361c24f6c08faded
+2026-12-23T19:15:14Z,https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/innovation-leaders-etf.html,200,283789,"Wed, 23 Dec 2026 18:54:37 GMT","W/""21404752eed1b054a5b0ea9ac7c0c21a""",0d8e0d6e07e64f8b5568053ec5628d579c34e99d01ee2f244f76df8cebfc180e
+2026-12-23T19:15:15Z,https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/biotech-etf.html,200,152599,"Wed, 23 Dec 2026 18:54:57 GMT","W/""a1c556710e64c7a297a5dbfa5a75ba47""",6b021cbcc9f7f9048520347b258657aa4aa5c75ec9e577d047c1b60bbc7012d9
+2026-12-23T19:15:15Z,https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/small-mid-cap-etf.html,200,361398,"Wed, 23 Dec 2026 18:54:41 GMT","W/""1c4467102db85ec88174367399869793""",d78f60d5028a7d6c886d84b3e99cd755d56377104f1af209ae4f2c44766aac88
+2026-12-23T19:15:16Z,https://www.baroncapitalgroup.com/product-detail/baron-technology-etf-bctk,200,582666,,"""vq8iekjh2bcheg""",7286067b2e1b7c20b1939930771120d81e298c518eab3c62db1d7b241848987e
+2026-12-23T19:15:17Z,https://www.baroncapitalgroup.com/product-detail/baron-first-principles-etf-ronb,200,417190,,"""169vvvt2sm08xqz""",bfdf8aee1b63acd2a44d614c2e1b0d94be8ef65c9de335db06ac2744cc9aed5d
+2026-12-23T19:15:20Z,https://am.gs.com/services/funds#PV110151-45782C862,200,404748,,,821913152fd5ed36ecce88ccd54d0837a85680cc7b8e3a9ecc1961d91883d46b
+2026-12-23T19:15:23Z,https://www.matthewsasia.com/funds/etfs/asia-innovators-active-etf/,200,336103,,,fca22cd30b3a3bfb4d80ebec65a37fb7f3a55add92bedf5fe891f989a37dbdbd
+2026-12-23T19:15:23Z,https://www.matthewsasia.com/funds/etfs/china-innovators-active-etf/,200,292235,,,a8cb22096c9a255abd5586068848586eddffd49f376ebb6a15e100020a5f7eef
+2026-12-23T19:15:24Z,https://www.matthewsasia.com/funds/etfs/korea-active-etf/,200,299946,,,07cbf7a385df9bddd43f26ec44606739549d31eb9e26de9b3d95d68c838175fa
+2026-12-23T19:15:24Z,https://www.matthewsasia.com/funds/etfs/emerging-markets-discovery-active-etf/,200,321429,,,5aaf2b5fd26a62d4df1a46c5d702e20cfe49f366d9ede54f790c75e7af046a73
+2026-12-23T19:15:24Z,https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf/latest-holdings.csv,200,18408,,,c71355bab5579594057479e1d211352d379b3b2b8a41de515b030bfb9ee4449e
+2026-12-23T19:15:25Z,https://www.ishares.com/us/products/339083/ishares-technology-opportunities-active-etf/latest-holdings.csv,200,14777,,,d32bfd6727ac4a329f8a21d9a6eef1a00f9fa4353efe901bfd7b554ac7580ecc
+2026-12-23T19:15:25Z,https://www.ishares.com/us/products/354128/ishares-future-robotics-and-related-technologies-active-etf/latest-holdings.csv,200,13079,,,e0f482a8b7ff1b432b11fad35e1dc13b7ceaab0710dee47d9813f9ff518ee480
+2026-12-23T19:15:26Z,https://www.ishares.com/us/products/343529/ishares-defense-industrials-and-tech-active-etf/latest-holdings.csv,200,33519,,,95814360f6c1f572e6d558ed9db41903a345dbb7887e8da1b3c390b9f44d2c46
+2026-12-23T19:15:26Z,https://www.ishares.com/us/products/325384/ishares-u-s-thematic-rotation-active-etf/latest-holdings.csv,200,49663,,,11f7ccd07acc6e2d35f51b1737d23b6b409c5a989a4f3e8e37869d43946f4b09
+2026-12-23T19:15:26Z,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv,200,11038,,,b29ff32c9d3191825bf4aff452e0e6104af70a5860ba16acaab45116a791d72e
+2026-12-23T19:15:26Z,https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv,200,23700,,,fbfd6d8eb34f5e1008eb69277862b0908017682f03d8a7702437c75236f6edbb
+2026-12-23T19:15:26Z,https://www.ishares.com/us/products/307352/ishares-cybersecurity-and-tech-etf/latest-holdings.csv,200,14496,,,e18001da0ee9c71bcb1d8b187c11418321a6f2b13862e90df09a61e61dc008df
+2026-12-23T19:15:27Z,https://www.ishares.com/us/products/297905/ishares-future-ai-tech-etf/latest-holdings.csv,200,16820,,,e06c51f16a7a7922ce43b152f266b518bb2e15f07e53510284bf248fe5d314ba
+2026-12-23T19:15:27Z,https://www.ishares.com/us/products/239770/ishares-u-s-digital-infrastructure-and-real-estate-etf/latest-holdings.csv,200,10446,,,e500fedc548c609a10c04bc2bf385a14f50cdfb0c5a1edb9a03655895647c808
+2026-12-23T19:15:27Z,https://www.ishares.com/us/products/239653/ishares-u-s-power-infrastructure-etf/latest-holdings.csv,200,16653,,,990781663e7810e86e946bc4665a1dc66f4c5f7be7aa6b9636334c3d4212dae5
+2026-12-23T19:15:36Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAI,200,230290,,,67bb563189cabd5ca26796420feed862d6a4215c480c0cc012615c99a911b6e3
+2026-12-23T19:15:37Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=FAI,200,440389,,,efd16d185952d35327998075495ebd12d9d93294e6e2b56ab9eba01d67773ed8
+2026-12-23T19:15:38Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=ROBT,200,359555,,,d9dcebc427219ab66e218227c939cb831795672fcd3641e0586aa9736c95e38c
+2026-12-23T19:15:39Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=ROBT,200,1099667,,,4609f5b334609faf26f35c23722abe0545dbc129d8ee00e80af6e7e0ab524ba3
+2026-12-23T19:15:39Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FTXL,200,323248,,,76132718c3eee0b264189656c2ac2117beda004095cf6d88a3b21de2eaf6966a
+2026-12-23T19:15:41Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=FTXL,200,1226497,,,3094ddb0a371fcf95d138456e55a361c42c83d23daa8445d6168d0c7da74263e
+2026-12-23T19:15:41Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=CIBR,200,337624,,,fa373e029bcd8b88c8e58d3c25f43c413e79beb13f6a14b6793d5afdb09d20f8
+2026-12-23T19:15:43Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=CIBR,200,1355945,,,bdb583bad63893c6525a76f09347de5f7f411ae2b8400931e6d0e7878f933868
+2026-12-23T19:15:43Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=SKYY,200,387247,,,6ab30bb976657705efc8b97aed4b8f7ca66c1530f08ea428990a26cf8615ab9d
+2026-12-23T19:15:45Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=SKYY,200,1728893,,,36d976ea92a5aa75dbd43e19d7505dc90d118f1f038527de4f0f72bb5208a1ec
+2026-12-23T19:15:46Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=NXTG,200,454160,,,71c619b26e08d2a38b6131a2f2caeca69f57beb5a7b620b921cefab0b76b165f
+2026-12-23T19:15:48Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=NXTG,200,1789401,,,9708ef6af382944f6b01c816463883d4c2badd14bceaa2529820be25fdfa258f
+2026-12-23T19:15:48Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=GRID,200,480658,,,8a8452fe19e06b5fd30b4c0041ac301a90b23ba6e8be723972cf9ce04f61388a
+2026-12-23T19:15:51Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=GRID,200,1905446,,,1f6e4070e8412b73f008a9f738d7db7202c9beae5fa3894100861b09b6fb75a4
+2026-12-23T19:15:51Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=RCTR,200,218296,,,8b3b389f3a07c100083bfae8d5b351c0e3b158749e1cb722e367ab0350c3ad7a
+2026-12-23T19:15:52Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=RCTR,200,379890,,,276c79b8f57bc1da6ef4055abade0e9efc4dd0920a6e52aeab088a4c3515763d
+2026-12-23T19:15:52Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FSPC,200,203812,,,80f2a6c4fcc4ed3feade5eaa0fddcb24e0719a75abfbad2c2a4b5e3024e50816
+2026-12-23T19:15:53Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=FSPC,200,268530,,,473fd1e0cf4b46924ac64efcd3122a6a68185a265d331cef6eb3dfca65677284
+2026-12-23T19:15:53Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=MISL,200,252873,,,3cf77333443b2a34af535206db1c11eab540ea18c59b14f81cfcbeb52b6f3e00
+2026-12-23T19:15:54Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=MISL,200,644517,,,c250b876e9fd404940960b8ba08ed319eeddb3735a814d90a740827e5bdb6d22
+2026-12-23T19:15:55Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=AIRR,200,355998,,,fee8de78de932b95e917c5f0cee7432868db740f46b6a7ee067f8bcfeb1de831
+2026-12-23T19:15:57Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=AIRR,200,1474673,,,66b14ed437bbb4063d70990d856f8e30bd9cbe38eb869be4be28c47219d1deed
+2026-12-23T19:15:57Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=QTEC,200,412599,,,841742c11ddadcd8a20e73d11367c102be4060f9e346adfcbc02732f71cced37
+2026-12-23T19:15:59Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=QTEC,200,2214098,,,440a9a8fff6537fdf4c56822c515da0922d8f00ca39a6e2e3578d5121d4646e9
+2026-12-23T19:16:00Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=ILDR,200,277833,,,9614ffefa2b3dac1b93c1b3cf849cc9fadb7088f37ad256a12200b649b0775b8
+2026-12-23T19:16:01Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=ILDR,200,565173,,,bee96ce52cc443418cc5e7fec7d9b055bee2ca0961020d47b60b08dfabc606ed
+2026-12-23T19:16:01Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FPWR,200,325702,,,c84d4b205eb4be11680e75f9f72cefb7f7211a5ffd66733e95fc590fa5faf796
+2026-12-23T19:16:02Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=FPWR,200,677218,,,24e85a53352ba9744eda267b2a71b6c821e5b17f3916b6a86c6936f0902b6ff1
+2026-12-23T19:16:03Z,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=XPND,200,270823,,,9664315caaedc7d2a8003f64c5ba1b52c564f16d868241269c8739a4af4b9a78
+2026-12-23T19:16:04Z,https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=XPND,200,544838,,,d692c2b681d89f67c021dae2ad93bea0a7df2ef1e651ae0f39e24bad456611f1
+2026-12-23T19:16:15Z,https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-komp.xlsx,200,53544,"Wed, 23 Dec 2026 14:00:03 GMT","""0x8DF60FD0AAFE123""",355d6da276338fb957ca18129bd6ee3e52b896b94c5a538ddb884b4b1819d5f0
+2026-12-23T19:16:28Z,https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-hail.xlsx,200,23360,"Wed, 23 Dec 2026 14:00:09 GMT","""0x8DF60FD0E33FBD5""",97cbe0e39b9f62ec5baac9357f2589715c4fc3c4970f0bd442a719fc7c118ac8
+2026-12-23T19:16:34Z,https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/downloads/holdings/,200,5399,,,c2caa0d2a6e7e50ae76541970b00b585e7d1ee1e5b3f796fbc1505cdf4771a85
+2026-12-23T19:16:37Z,https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/downloads/fundhistoprices/,200,326541,,,7e62cfd4ca53a8db719c68befa09c73c3c7e4f9f73cbb20be2be237e9ef009ac
+2026-12-23T19:16:38Z,https://www.vaneck.com/us/en/investments/fabless-semiconductor-etf-smhx/downloads/holdings/,200,5084,,,d62da00f906e35bcfaaf6cbb2833c7c537882aa0c61764a97c92c63858c148b0
+2026-12-23T19:16:38Z,https://www.vaneck.com/us/en/investments/fabless-semiconductor-etf-smhx/downloads/fundhistoprices/,200,61408,,,73278b9e4975594d44f0eeea9dbf5f87c52f94c675366fd093c6982f7eed76d4
+2026-12-23T19:16:39Z,https://www.vaneck.com/us/en/investments/china-semiconductor-etf-smhc/downloads/holdings/,200,5462,,,51691d37555a4a0244e6381877723957589922ca9b8c6e74860a9c4c219e31e7
+2026-12-23T19:16:39Z,https://www.vaneck.com/us/en/investments/china-semiconductor-etf-smhc/downloads/fundhistoprices/,200,16204,,,2bc0aa0384300fbf5d6abd7f10119044eb9fb53a0db7e99ec1148cf50660200c
+2026-12-23T19:16:40Z,https://www.vaneck.com/us/en/investments/data-center-supply-chain-etf-rack/downloads/holdings/,200,7257,,,93efec692f0e32f382771c13cb0829f799d613d180fe198e4cc4835418f994d6
+2026-12-23T19:16:41Z,https://www.vaneck.com/us/en/investments/data-center-supply-chain-etf-rack/downloads/fundhistoprices/,200,17521,,,5cb673caf99eee1d930912f35ff1806787f5a2040cdf63d88959b33d87aa91bf
+2026-12-23T19:16:41Z,https://www.vaneck.com/us/en/investments/robotics-etf-ibot/downloads/holdings/,200,8586,,,2558cd055d57b8442b40d2315ced3410248790e18ce89b1482eaf3edd39e5af4
+2026-12-23T19:16:42Z,https://www.vaneck.com/us/en/investments/robotics-etf-ibot/downloads/fundhistoprices/,200,91496,,,9adc16a649d6d918c0e3479728121ea47f0b4590ef92a4f15b89fac2d6a45c67
+2026-12-23T19:16:43Z,https://www.vaneck.com/us/en/investments/space-etf-warp/downloads/holdings/,200,4980,,,e6e9a2044cf347f0893f2e4805ef05688d4adde69b695581cee42cb302474ab6
+2026-12-23T19:16:43Z,https://www.vaneck.com/us/en/investments/space-etf-warp/downloads/fundhistoprices/,200,19340,,,1ce08561554b8e16b62d8453abe4e31000d22bd579859e7423321dbb563fc8f9
+2026-12-23T19:16:44Z,https://www.vaneck.com/us/en/investments/uranium-nuclear-energy-etf-nlr/downloads/holdings/,200,5747,,,e0f0b3ea367cbddda593d018c0fbffd520a41f6717941153261b6c51b7e61bd1
+2026-12-23T19:16:47Z,https://www.vaneck.com/us/en/investments/uranium-nuclear-energy-etf-nlr/downloads/fundhistoprices/,200,398762,,,346f7cacb1674b90b7614d5d520aa0e2a54b605dedff877f62ce81c295752f28
+2026-12-23T19:16:48Z,https://www.vaneck.com/us/en/investments/agribusiness-etf-moo/downloads/holdings/,200,7456,,,57b47b4d534b55b16d7c0282d37372f67cdf5d79b22e71fd4e4867641018aead
+2026-12-23T19:16:50Z,https://www.vaneck.com/us/en/investments/agribusiness-etf-moo/downloads/fundhistoprices/,200,404987,,,9946f4671f3630329fc312c941cbd519ae58d3b4d95dcb5228339540cd3bb245
+2026-12-23T19:16:51Z,https://www.vaneck.com/us/en/investments/chinext-innovators-etf-cnxt/downloads/holdings/,200,11209,,,006774b4d8a5943669a4f877f8d1cb83324d02a16f3d343e09924579e2122e33
+2026-12-23T19:16:53Z,https://www.vaneck.com/us/en/investments/chinext-innovators-etf-cnxt/downloads/fundhistoprices/,200,263649,,,3a5bb613a14a4407f3002d96535ccf18ce5e25842266c9ffe0dae851a8f48672
+2026-12-23T19:16:55Z,https://usglobaletfs.com/fund/war/,200,125837,,,3829701497106f77c4830214ac4856f534d4950bfec75d104cae615c2b77e267
+2026-12-23T19:16:55Z,https://gabelli.com/ticker/GCAD/,403,1662,,,b708b2bbfe3e851e0d5f893dfbaf9af0949c1c75ecbd0fee1882518aefa1d058
+2026-12-23T19:16:56Z,https://temaetfs.com/nasa,200,343861,"Wed, 23 Dec 2026 14:05:38 GMT",,36daab897febf39b7e16941bd817bf572ca2b360694934c09aa26c60b7cace15
