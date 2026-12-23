@@ -249,9 +249,11 @@ new_buy,2026-12-21,2026-12-22T13:01:47Z,live,buy,stock,BBG003NJHZW5,DDOG,DATADOG
 new_buy,2026-12-21,2026-12-22T00:02:09Z,live,buy,stock,BBG008G5QN22,SWIGGY,"SWIGGY, LTD.","MINV (Matthews), 1.0% of the fund"
 new_buy,2026-12-21,2026-12-22T13:01:47Z,live,buy,stock,BBG00QNSY276,SITM,SiTime Corp,"JHAI (Janus Henderson), 0.3% of the fund"
 new_buy,2026-12-21,2026-12-22T01:01:53Z,live,buy,stock,UNMATCHED:BRITISH_POUNDS,GBP,BRITISH POUNDS,"MARS (Roundhill), 1.31% of the fund"
+area_turn,2026-12-22,2026-12-23T19:14:10Z,live,buy,area,AI and software,,AI and software,Net $212.4M in from 11 companies
 big_bet,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG001S6C0G2,LSCC,Lattice Semiconductor Corp,QC (Roundhill) opened it at 4.14%
 big_bet,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG001SCP8D1,FFIV,F5 INC,QC (Roundhill) opened it at 4.05%
 build_rot,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG00FDMGR42,HAWK,HAWKEYE 360 INC,"MARS (Roundhill) 0.0% to 2.9% in 5 days, 2.9 points from buying, 100% paid by selling"
+c_pickers,2026-12-22,2026-12-23T19:14:10Z,live,buy,stock,BBG001T53796,PLTR,PALANTIR TECHNOLOGIES INC-A,"3 companies buying, incl. a Picker"
 c_steady,2026-12-22,2026-12-23T13:01:50Z,backfill,buy,stock,BBG001S5S6N6,COHR,COHERENT CORP,"Bought on several days by JPMorgan, Janus Henderson"
 c_two_new,2026-12-22,2026-12-23T13:01:50Z,live,buy,stock,BBG00ZXBJ162,MRVL,Marvell Technology Inc,"2 new buyers: JPMorgan, T. Rowe Price"
 new_buy,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG001S60618,BB,BLACKBERRY LTD,"QC (Roundhill), 1.19% of the fund"
@@ -260,9 +262,12 @@ new_buy,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG001S7Q253,SILC,Silicom
 new_buy,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG001S7RF80,RMBS,Rambus Inc,"QC (Roundhill), 1.64% of the fund"
 new_buy,2026-12-22,2026-12-23T13:01:50Z,live,buy,stock,BBG001SC5SP6,FLEX,FLEX LTD,"JHAI (Janus Henderson), 0.5% of the fund"
 new_buy,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG001SCP8D1,FFIV,F5 INC,"QC (Roundhill), 4.05% of the fund"
+new_buy,2026-12-22,2026-12-23T19:14:10Z,live,buy,stock,BBG001SJ6N80,2454 TT,MediaTek Inc,"BAI (BlackRock), 0.77% of the fund"
 new_buy,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG001T2ND52,QNC,Quantum Emotion Corp,"QC (Roundhill), 0.5% of the fund"
+new_buy,2026-12-22,2026-12-23T19:14:10Z,live,buy,stock,BBG001T53796,PLTR,PALANTIR TECHNOLOGIES INC-A,"BAI (BlackRock), 0.63% of the fund"
 new_buy,2026-12-22,2026-12-23T01:02:01Z,live,buy,stock,BBG00LJZLHG7,GODIGIT,GO DIGIT GENERAL INSURANCE L,"MEMS (Matthews), 0.1% of the fund"
 new_buy,2026-12-22,2026-12-23T13:01:50Z,live,buy,stock,BBG00ZXBJ162,MRVL,Marvell Technology Inc,"TNXT (T. Rowe Price), 0.33% of the fund"
+theme_build,2026-12-22,2026-12-23T19:14:10Z,live,buy,area,AI and software,,AI and software,"3 companies moved into it in 5 days: BlackRock, Franklin Templeton, Neuberger Berman"
 theme_build,2026-12-22,2026-12-23T08:32:22Z,live,buy,area,Semiconductors and memory,,Semiconductors and memory,"3 companies moved into it in 5 days: JPMorgan, Matthews, Roundhill"
 theme_trim,2026-12-22,2026-12-23T13:01:50Z,live,sell,area,Cloud and data centers,,Cloud and data centers,"4 companies moved out of it in 5 days: Franklin Templeton, JPMorgan, Neuberger Berman, Roundhill"
 trim_down,2026-12-22,2026-12-23T13:01:50Z,live,sell,stock,BBG001S9SKW7,INSM,Insmed Inc,"TDNA (T. Rowe Price) 3.7% to 0.0% in 5 days, 3.6 points sold"
