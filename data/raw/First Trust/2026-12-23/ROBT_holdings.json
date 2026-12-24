@@ -1,0 +1,1082 @@
+{
+ "label": "12/23/2026",
+ "holdings": [
+  {
+   "Security Name": "Minimax Group Inc",
+   "Identifier": "100.HK",
+   "CUSIP": "G6181S109",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "695,005",
+   "Market Value": "$21,760,450.87",
+   "Weighting": "3.14%"
+  },
+  {
+   "Security Name": "AeroVironment, Inc.",
+   "Identifier": "AVAV",
+   "CUSIP": "008073108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "101,104",
+   "Market Value": "$13,898,766.88",
+   "Weighting": "2.01%"
+  },
+  {
+   "Security Name": "Cisco Systems, Inc.",
+   "Identifier": "CSCO",
+   "CUSIP": "17275R102",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "103,298",
+   "Market Value": "$13,541,334.82",
+   "Weighting": "1.95%"
+  },
+  {
+   "Security Name": "SentinelOne, Inc. (Class A)",
+   "Identifier": "S",
+   "CUSIP": "81730H109",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "391,528",
+   "Market Value": "$13,437,240.96",
+   "Weighting": "1.94%"
+  },
+  {
+   "Security Name": "Z AI Co., Ltd. (Class H)",
+   "Identifier": "2513.HK",
+   "CUSIP": "Y615F6108",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "221,590",
+   "Market Value": "$13,095,719.87",
+   "Weighting": "1.89%"
+  },
+  {
+   "Security Name": "Palantir Technologies Inc. (Class A)",
+   "Identifier": "PLTR",
+   "CUSIP": "69608A108",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "60,198",
+   "Market Value": "$12,510,950.34",
+   "Weighting": "1.81%"
+  },
+  {
+   "Security Name": "Palo Alto Networks, Inc.",
+   "Identifier": "PANW",
+   "CUSIP": "697435105",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "25,094",
+   "Market Value": "$12,461,680.40",
+   "Weighting": "1.80%"
+  },
+  {
+   "Security Name": "Cloudflare, Inc. (Class A)",
+   "Identifier": "NET",
+   "CUSIP": "18915M107",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "30,555",
+   "Market Value": "$12,080,530.35",
+   "Weighting": "1.74%"
+  },
+  {
+   "Security Name": "Meta Platforms, Inc. (Class A)",
+   "Identifier": "META",
+   "CUSIP": "30303M102",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "16,002",
+   "Market Value": "$11,684,980.44",
+   "Weighting": "1.69%"
+  },
+  {
+   "Security Name": "International Business Machines Corporation",
+   "Identifier": "IBM",
+   "CUSIP": "459200101",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "41,334",
+   "Market Value": "$11,576,826.72",
+   "Weighting": "1.67%"
+  },
+  {
+   "Security Name": "Dynatrace, Inc.",
+   "Identifier": "DT",
+   "CUSIP": "268150109",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "218,416",
+   "Market Value": "$11,442,814.24",
+   "Weighting": "1.65%"
+  },
+  {
+   "Security Name": "QinetiQ Group Plc",
+   "Identifier": "QQ/.LN",
+   "CUSIP": "G7303P106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,622,691",
+   "Market Value": "$11,342,317.36",
+   "Weighting": "1.64%"
+  },
+  {
+   "Security Name": "Tempus AI, Inc. (Class A)",
+   "Identifier": "TEM",
+   "CUSIP": "88023B103",
+   "Classification": "Health Care",
+   "Shares / Quantity": "169,311",
+   "Market Value": "$11,374,312.98",
+   "Weighting": "1.64%"
+  },
+  {
+   "Security Name": "UBTech Robotics Corp Ltd (Class H)",
+   "Identifier": "9880.HK",
+   "CUSIP": "Y901ER107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,196,233",
+   "Market Value": "$11,269,334.43",
+   "Weighting": "1.63%"
+  },
+  {
+   "Security Name": "Fanuc Corporation",
+   "Identifier": "6954.JP",
+   "CUSIP": "J13440102",
+   "Classification": "Industrials",
+   "Shares / Quantity": "295,500",
+   "Market Value": "$11,186,249.42",
+   "Weighting": "1.61%"
+  },
+  {
+   "Security Name": "Illumina, Inc.",
+   "Identifier": "ILMN",
+   "CUSIP": "452327109",
+   "Classification": "Health Care",
+   "Shares / Quantity": "47,592",
+   "Market Value": "$11,037,060.72",
+   "Weighting": "1.59%"
+  },
+  {
+   "Security Name": "Horizon Robotics, Inc.",
+   "Identifier": "9660.HK",
+   "CUSIP": "G4602S105",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "24,087,874",
+   "Market Value": "$10,854,915.07",
+   "Weighting": "1.57%"
+  },
+  {
+   "Security Name": "AutoStore Holdings Ltd.",
+   "Identifier": "AUTO.NO",
+   "CUSIP": "G0670A109",
+   "Classification": "Industrials",
+   "Shares / Quantity": "6,043,453",
+   "Market Value": "$10,771,263.99",
+   "Weighting": "1.55%"
+  },
+  {
+   "Security Name": "Appian Corporation",
+   "Identifier": "APPN",
+   "CUSIP": "03782L101",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "184,538",
+   "Market Value": "$10,511,284.48",
+   "Weighting": "1.52%"
+  },
+  {
+   "Security Name": "Dassault Systemes SE",
+   "Identifier": "DSY.FP",
+   "CUSIP": "F24571451",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "418,433",
+   "Market Value": "$10,484,215.17",
+   "Weighting": "1.51%"
+  },
+  {
+   "Security Name": "Mobileye Global Inc. (Class A)",
+   "Identifier": "MBLY",
+   "CUSIP": "60741F104",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "2,218,088",
+   "Market Value": "$10,469,375.36",
+   "Weighting": "1.51%"
+  },
+  {
+   "Security Name": "Siemens AG",
+   "Identifier": "SIE.GY",
+   "CUSIP": "D69671218",
+   "Classification": "Industrials",
+   "Shares / Quantity": "36,847",
+   "Market Value": "$10,373,128.19",
+   "Weighting": "1.50%"
+  },
+  {
+   "Security Name": "Intuitive Surgical, Inc.",
+   "Identifier": "ISRG",
+   "CUSIP": "46120E602",
+   "Classification": "Health Care",
+   "Shares / Quantity": "23,638",
+   "Market Value": "$10,306,168.00",
+   "Weighting": "1.49%"
+  },
+  {
+   "Security Name": "NICE Ltd. (ADR)",
+   "Identifier": "NICE",
+   "CUSIP": "653656108",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "113,120",
+   "Market Value": "$10,038,268.80",
+   "Weighting": "1.45%"
+  },
+  {
+   "Security Name": "Synopsys, Inc.",
+   "Identifier": "SNPS",
+   "CUSIP": "871607107",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "23,718",
+   "Market Value": "$10,018,720.38",
+   "Weighting": "1.45%"
+  },
+  {
+   "Security Name": "Hexagon AB (Class B)",
+   "Identifier": "HEXAB.SS",
+   "CUSIP": "W4R431112",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "961,853",
+   "Market Value": "$9,957,257.26",
+   "Weighting": "1.44%"
+  },
+  {
+   "Security Name": "Baidu, Inc. (ADR)",
+   "Identifier": "BIDU",
+   "CUSIP": "056752108",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "157,060",
+   "Market Value": "$9,869,650.40",
+   "Weighting": "1.42%"
+  },
+  {
+   "Security Name": "Ocado Group Plc",
+   "Identifier": "OCDO.LN",
+   "CUSIP": "G6718L106",
+   "Classification": "Consumer Staples",
+   "Shares / Quantity": "2,584,446",
+   "Market Value": "$9,862,106.11",
+   "Weighting": "1.42%"
+  },
+  {
+   "Security Name": "Alibaba Group Holding Limited (ADR)",
+   "Identifier": "BABA",
+   "CUSIP": "01609W102",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "115,150",
+   "Market Value": "$9,801,568.00",
+   "Weighting": "1.41%"
+  },
+  {
+   "Security Name": "Recursion Pharmaceuticals, Inc. (Class A)",
+   "Identifier": "RXRX",
+   "CUSIP": "75629V104",
+   "Classification": "Health Care",
+   "Shares / Quantity": "3,334,429",
+   "Market Value": "$9,669,844.10",
+   "Weighting": "1.40%"
+  },
+  {
+   "Security Name": "Pegasystems Inc.",
+   "Identifier": "PEGA",
+   "CUSIP": "705573103",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "345,607",
+   "Market Value": "$9,587,138.18",
+   "Weighting": "1.38%"
+  },
+  {
+   "Security Name": "Rainbow Robotics",
+   "Identifier": "277810.KS",
+   "CUSIP": "Y7S740108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "23,439",
+   "Market Value": "$9,324,279.39",
+   "Weighting": "1.35%"
+  },
+  {
+   "Security Name": "Cadence Design Systems, Inc.",
+   "Identifier": "CDNS",
+   "CUSIP": "127387108",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "33,027",
+   "Market Value": "$9,203,964.36",
+   "Weighting": "1.33%"
+  },
+  {
+   "Security Name": "ServiceNow, Inc.",
+   "Identifier": "NOW",
+   "CUSIP": "81762P102",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "111,785",
+   "Market Value": "$8,728,172.80",
+   "Weighting": "1.26%"
+  },
+  {
+   "Security Name": "BigBear.ai Holdings, Inc.",
+   "Identifier": "BBAI",
+   "CUSIP": "08975B109",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "5,307,154",
+   "Market Value": "$8,544,517.94",
+   "Weighting": "1.23%"
+  },
+  {
+   "Security Name": "Symbotic Inc. (Class A)",
+   "Identifier": "SYM",
+   "CUSIP": "87151X101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "253,480",
+   "Market Value": "$8,521,997.60",
+   "Weighting": "1.23%"
+  },
+  {
+   "Security Name": "Salesforce, Inc.",
+   "Identifier": "CRM",
+   "CUSIP": "79466L302",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "52,369",
+   "Market Value": "$8,054,352.20",
+   "Weighting": "1.16%"
+  },
+  {
+   "Security Name": "UiPath, Inc. (Class A)",
+   "Identifier": "PATH",
+   "CUSIP": "90364P105",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "838,433",
+   "Market Value": "$7,537,512.67",
+   "Weighting": "1.09%"
+  },
+  {
+   "Security Name": "NIDEC CORP.",
+   "Identifier": "6594.JP",
+   "CUSIP": "J52968104",
+   "Classification": "Industrials",
+   "Shares / Quantity": "473,100",
+   "Market Value": "$6,156,080.98",
+   "Weighting": "0.89%"
+  },
+  {
+   "Security Name": "Broadcom Inc.",
+   "Identifier": "AVGO",
+   "CUSIP": "11135F101",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "14,939",
+   "Market Value": "$5,970,371.35",
+   "Weighting": "0.86%"
+  },
+  {
+   "Security Name": "Yaskawa Electric Corporation",
+   "Identifier": "6506.JP",
+   "CUSIP": "J9690T102",
+   "Classification": "Industrials",
+   "Shares / Quantity": "217,200",
+   "Market Value": "$5,975,241.97",
+   "Weighting": "0.86%"
+  },
+  {
+   "Security Name": "Mirle Automation Corporation",
+   "Identifier": "2464.TT",
+   "CUSIP": "Y6076J107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,075,155",
+   "Market Value": "$5,864,443.31",
+   "Weighting": "0.85%"
+  },
+  {
+   "Security Name": "Proto Labs, Inc.",
+   "Identifier": "PRLB",
+   "CUSIP": "743713109",
+   "Classification": "Industrials",
+   "Shares / Quantity": "75,889",
+   "Market Value": "$5,882,915.28",
+   "Weighting": "0.85%"
+  },
+  {
+   "Security Name": "Advanced Micro Devices, Inc.",
+   "Identifier": "AMD",
+   "CUSIP": "007903107",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "11,326",
+   "Market Value": "$5,522,784.12",
+   "Weighting": "0.80%"
+  },
+  {
+   "Security Name": "Marvell Technology, Inc.",
+   "Identifier": "MRVL",
+   "CUSIP": "573874104",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "33,428",
+   "Market Value": "$5,501,580.24",
+   "Weighting": "0.79%"
+  },
+  {
+   "Security Name": "Micron Technology, Inc.",
+   "Identifier": "MU",
+   "CUSIP": "595112103",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "7,016",
+   "Market Value": "$5,409,546.48",
+   "Weighting": "0.78%"
+  },
+  {
+   "Security Name": "Tecan Group AG (Registered)",
+   "Identifier": "TECN.SW",
+   "CUSIP": "H84774167",
+   "Classification": "Health Care",
+   "Shares / Quantity": "16,784",
+   "Market Value": "$5,207,517.92",
+   "Weighting": "0.75%"
+  },
+  {
+   "Security Name": "Amazon.com, Inc.",
+   "Identifier": "AMZN",
+   "CUSIP": "023135106",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "18,724",
+   "Market Value": "$5,116,145.76",
+   "Weighting": "0.74%"
+  },
+  {
+   "Security Name": "Daifuku Co., Ltd.",
+   "Identifier": "6383.JP",
+   "CUSIP": "J08988107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "174,600",
+   "Market Value": "$5,137,006.01",
+   "Weighting": "0.74%"
+  },
+  {
+   "Security Name": "NXP Semiconductors N.V.",
+   "Identifier": "NXPI",
+   "CUSIP": "N6596X109",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "18,796",
+   "Market Value": "$5,070,033.04",
+   "Weighting": "0.73%"
+  },
+  {
+   "Security Name": "OMRON Corporation",
+   "Identifier": "6645.JP",
+   "CUSIP": "J61374120",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "162,600",
+   "Market Value": "$5,022,668.48",
+   "Weighting": "0.73%"
+  },
+  {
+   "Security Name": "Yokogawa Electric Corporation",
+   "Identifier": "6841.JP",
+   "CUSIP": "J97272124",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "176,600",
+   "Market Value": "$5,041,308.58",
+   "Weighting": "0.73%"
+  },
+  {
+   "Security Name": "Schneider Electric SE",
+   "Identifier": "SU.FP",
+   "CUSIP": "F86921107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "19,763",
+   "Market Value": "$5,016,496.46",
+   "Weighting": "0.72%"
+  },
+  {
+   "Security Name": "ABB Ltd",
+   "Identifier": "ABBN.SW",
+   "CUSIP": "H0010V101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "60,383",
+   "Market Value": "$4,946,405.85",
+   "Weighting": "0.71%"
+  },
+  {
+   "Security Name": "ATS Corp.",
+   "Identifier": "ATS.CN",
+   "CUSIP": "00217Y104",
+   "Classification": "Industrials",
+   "Shares / Quantity": "267,670",
+   "Market Value": "$4,892,812.25",
+   "Weighting": "0.71%"
+  },
+  {
+   "Security Name": "Keyence Corporation",
+   "Identifier": "6861.JP",
+   "CUSIP": "J32491102",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "51,200",
+   "Market Value": "$4,902,381.55",
+   "Weighting": "0.71%"
+  },
+  {
+   "Security Name": "Rockwell Automation, Inc.",
+   "Identifier": "ROK",
+   "CUSIP": "773903109",
+   "Classification": "Industrials",
+   "Shares / Quantity": "12,244",
+   "Market Value": "$4,932,862.72",
+   "Weighting": "0.71%"
+  },
+  {
+   "Security Name": "Valmet Oyj",
+   "Identifier": "VALMT.FH",
+   "CUSIP": "X96478114",
+   "Classification": "Industrials",
+   "Shares / Quantity": "157,820",
+   "Market Value": "$4,873,589.31",
+   "Weighting": "0.70%"
+  },
+  {
+   "Security Name": "Alphabet Inc. (Class A)",
+   "Identifier": "GOOGL",
+   "CUSIP": "02079K305",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "16,414",
+   "Market Value": "$4,750,539.88",
+   "Weighting": "0.69%"
+  },
+  {
+   "Security Name": "C3.ai, Inc. (Class A)",
+   "Identifier": "AI",
+   "CUSIP": "12468P104",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "969,088",
+   "Market Value": "$4,700,076.80",
+   "Weighting": "0.68%"
+  },
+  {
+   "Security Name": "Cognex Corporation",
+   "Identifier": "CGNX",
+   "CUSIP": "192422103",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "97,225",
+   "Market Value": "$4,732,913.00",
+   "Weighting": "0.68%"
+  },
+  {
+   "Security Name": "KLA Corporation",
+   "Identifier": "KLAC",
+   "CUSIP": "482480100",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "33,190",
+   "Market Value": "$4,665,518.30",
+   "Weighting": "0.67%"
+  },
+  {
+   "Security Name": "QUALCOMM Incorporated",
+   "Identifier": "QCOM",
+   "CUSIP": "747525103",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "28,377",
+   "Market Value": "$4,659,219.63",
+   "Weighting": "0.67%"
+  },
+  {
+   "Security Name": "SK Hynix Inc.",
+   "Identifier": "000660.KS",
+   "CUSIP": "Y8085F100",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "5,189",
+   "Market Value": "$4,662,126.33",
+   "Weighting": "0.67%"
+  },
+  {
+   "Security Name": "Taiwan Semiconductor Manufacturing Company Limited (ADR)",
+   "Identifier": "TSM",
+   "CUSIP": "874039100",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "13,260",
+   "Market Value": "$4,639,011.00",
+   "Weighting": "0.67%"
+  },
+  {
+   "Security Name": "Teradyne, Inc.",
+   "Identifier": "TER",
+   "CUSIP": "880770102",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "20,477",
+   "Market Value": "$4,635,788.03",
+   "Weighting": "0.67%"
+  },
+  {
+   "Security Name": "Microsoft Corporation",
+   "Identifier": "MSFT",
+   "CUSIP": "594918104",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "9,944",
+   "Market Value": "$4,576,328.24",
+   "Weighting": "0.66%"
+  },
+  {
+   "Security Name": "Renesas Electronics Corporation",
+   "Identifier": "6723.JP",
+   "CUSIP": "J4881V107",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "288,300",
+   "Market Value": "$4,542,829.26",
+   "Weighting": "0.66%"
+  },
+  {
+   "Security Name": "Samsung Electronics Co., Ltd.",
+   "Identifier": "005930.KS",
+   "CUSIP": "Y74718100",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "33,484",
+   "Market Value": "$4,597,753.48",
+   "Weighting": "0.66%"
+  },
+  {
+   "Security Name": "NVIDIA Corporation",
+   "Identifier": "NVDA",
+   "CUSIP": "67066G104",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "31,758",
+   "Market Value": "$4,471,843.98",
+   "Weighting": "0.65%"
+  },
+  {
+   "Security Name": "Ambarella, Inc.",
+   "Identifier": "AMBA",
+   "CUSIP": "G037AX101",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "132,878",
+   "Market Value": "$4,415,535.94",
+   "Weighting": "0.64%"
+  },
+  {
+   "Security Name": "Lam Research Corporation",
+   "Identifier": "LRCX",
+   "CUSIP": "512807306",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "24,458",
+   "Market Value": "$4,433,746.24",
+   "Weighting": "0.64%"
+  },
+  {
+   "Security Name": "Delta Electronics Inc.",
+   "Identifier": "2308.TT",
+   "CUSIP": "Y20263102",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "137,048",
+   "Market Value": "$4,223,517.71",
+   "Weighting": "0.61%"
+  },
+  {
+   "Security Name": "SoftBank Group Corp.",
+   "Identifier": "9984.JP",
+   "CUSIP": "J7596P109",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "138,200",
+   "Market Value": "$3,881,383.05",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Arista Networks, Inc.",
+   "Identifier": "ANET",
+   "CUSIP": "040413205",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "14,666",
+   "Market Value": "$3,400,018.78",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "Akamai Technologies, Inc.",
+   "Identifier": "AKAM",
+   "CUSIP": "00971T101",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "28,386",
+   "Market Value": "$3,334,787.28",
+   "Weighting": "0.48%"
+  },
+  {
+   "Security Name": "Kawasaki Heavy Industries, Ltd.",
+   "Identifier": "7012.JP",
+   "CUSIP": "J31502131",
+   "Classification": "Industrials",
+   "Shares / Quantity": "259,400",
+   "Market Value": "$3,158,017.20",
+   "Weighting": "0.46%"
+  },
+  {
+   "Security Name": "Datadog, Inc. (Class A)",
+   "Identifier": "DDOG",
+   "CUSIP": "23804L103",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "15,633",
+   "Market Value": "$3,051,561.60",
+   "Weighting": "0.44%"
+  },
+  {
+   "Security Name": "Hyundai Motor Company",
+   "Identifier": "005380.KS",
+   "CUSIP": "Y38472109",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "12,550",
+   "Market Value": "$3,012,542.00",
+   "Weighting": "0.43%"
+  },
+  {
+   "Security Name": "Space Exploration Technologies Corp. (Class A)",
+   "Identifier": "SPCX",
+   "CUSIP": "84615Q103",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "19,367",
+   "Market Value": "$3,000,141.97",
+   "Weighting": "0.43%"
+  },
+  {
+   "Security Name": "Mitsubishi Electric Corporation",
+   "Identifier": "6503.JP",
+   "CUSIP": "J43873116",
+   "Classification": "Industrials",
+   "Shares / Quantity": "88,600",
+   "Market Value": "$2,933,887.11",
+   "Weighting": "0.42%"
+  },
+  {
+   "Security Name": "DENSO Corporation",
+   "Identifier": "6902.JP",
+   "CUSIP": "J12075107",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "218,000",
+   "Market Value": "$2,744,347.80",
+   "Weighting": "0.40%"
+  },
+  {
+   "Security Name": "Northrop Grumman Corporation",
+   "Identifier": "NOC",
+   "CUSIP": "666807102",
+   "Classification": "Industrials",
+   "Shares / Quantity": "4,782",
+   "Market Value": "$2,766,913.02",
+   "Weighting": "0.40%"
+  },
+  {
+   "Security Name": "Seiko Epson Corporation",
+   "Identifier": "6724.JP",
+   "CUSIP": "J7030F105",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "151,500",
+   "Market Value": "$2,768,166.17",
+   "Weighting": "0.40%"
+  },
+  {
+   "Security Name": "Valeo S.A.",
+   "Identifier": "FR.FP",
+   "CUSIP": "F96221340",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "217,113",
+   "Market Value": "$2,752,676.31",
+   "Weighting": "0.40%"
+  },
+  {
+   "Security Name": "Emerson Electric Co.",
+   "Identifier": "EMR",
+   "CUSIP": "291011104",
+   "Classification": "Industrials",
+   "Shares / Quantity": "16,415",
+   "Market Value": "$2,698,626.00",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "GXO Logistics, Inc.",
+   "Identifier": "GXO",
+   "CUSIP": "36262G101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "46,731",
+   "Market Value": "$2,696,846.01",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "JD.com, Inc. (ADR)",
+   "Identifier": "JD",
+   "CUSIP": "47215P106",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "100,419",
+   "Market Value": "$2,707,296.24",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "PTC Inc.",
+   "Identifier": "PTC",
+   "CUSIP": "69370C100",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "13,592",
+   "Market Value": "$2,669,876.56",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "Snowflake Inc. (Class A)",
+   "Identifier": "SNOW",
+   "CUSIP": "833445109",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "9,172",
+   "Market Value": "$2,686,937.40",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "Tencent Holdings Limited",
+   "Identifier": "700.HK",
+   "CUSIP": "G87572163",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "58,231",
+   "Market Value": "$2,670,811.70",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "Aptiv Plc",
+   "Identifier": "APTV",
+   "CUSIP": "G3265R107",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "70,834",
+   "Market Value": "$2,642,816.54",
+   "Weighting": "0.38%"
+  },
+  {
+   "Security Name": "Intel Corporation",
+   "Identifier": "INTC",
+   "CUSIP": "458140100",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "45,121",
+   "Market Value": "$2,617,018.00",
+   "Weighting": "0.38%"
+  },
+  {
+   "Security Name": "Magna International Inc.",
+   "Identifier": "MGA",
+   "CUSIP": "559222401",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "42,487",
+   "Market Value": "$2,606,577.45",
+   "Weighting": "0.38%"
+  },
+  {
+   "Security Name": "Medtronic Plc",
+   "Identifier": "MDT",
+   "CUSIP": "G5960L103",
+   "Classification": "Health Care",
+   "Shares / Quantity": "28,194",
+   "Market Value": "$2,631,627.96",
+   "Weighting": "0.38%"
+  },
+  {
+   "Security Name": "Apple Inc.",
+   "Identifier": "AAPL",
+   "CUSIP": "037833100",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "7,546",
+   "Market Value": "$2,583,976.78",
+   "Weighting": "0.37%"
+  },
+  {
+   "Security Name": "BlackLine, Inc.",
+   "Identifier": "BL",
+   "CUSIP": "09239B109",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "97,540",
+   "Market Value": "$2,544,818.60",
+   "Weighting": "0.37%"
+  },
+  {
+   "Security Name": "Deere & Company",
+   "Identifier": "DE",
+   "CUSIP": "244199105",
+   "Classification": "Industrials",
+   "Shares / Quantity": "4,053",
+   "Market Value": "$2,586,138.24",
+   "Weighting": "0.37%"
+  },
+  {
+   "Security Name": "Kakao Corp.",
+   "Identifier": "035720.KS",
+   "CUSIP": "Y4519H119",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "112,353",
+   "Market Value": "$2,597,257.64",
+   "Weighting": "0.37%"
+  },
+  {
+   "Security Name": "NAVER Corporation",
+   "Identifier": "035420.KS",
+   "CUSIP": "Y62579100",
+   "Classification": "Communication Services",
+   "Shares / Quantity": "21,554",
+   "Market Value": "$2,552,036.17",
+   "Weighting": "0.37%"
+  },
+  {
+   "Security Name": "Tesla, Inc.",
+   "Identifier": "TSLA",
+   "CUSIP": "88160R101",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "6,456",
+   "Market Value": "$2,543,793.12",
+   "Weighting": "0.37%"
+  },
+  {
+   "Security Name": "Cognizant Technology Solutions Corporation",
+   "Identifier": "CTSH",
+   "CUSIP": "192446102",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "42,138",
+   "Market Value": "$2,516,481.36",
+   "Weighting": "0.36%"
+  },
+  {
+   "Security Name": "Johnson & Johnson",
+   "Identifier": "JNJ",
+   "CUSIP": "478160104",
+   "Classification": "Health Care",
+   "Shares / Quantity": "9,858",
+   "Market Value": "$2,525,323.86",
+   "Weighting": "0.36%"
+  },
+  {
+   "Security Name": "Sony Group Corp.",
+   "Identifier": "6758.JP",
+   "CUSIP": "J76379106",
+   "Classification": "Consumer Discretionary",
+   "Shares / Quantity": "95,600",
+   "Market Value": "$2,520,293.58",
+   "Weighting": "0.36%"
+  },
+  {
+   "Security Name": "Adobe Incorporated",
+   "Identifier": "ADBE",
+   "CUSIP": "00724F101",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "11,797",
+   "Market Value": "$2,419,092.82",
+   "Weighting": "0.35%"
+  },
+  {
+   "Security Name": "Elastic N.V.",
+   "Identifier": "ESTC",
+   "CUSIP": "N14506104",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "31,437",
+   "Market Value": "$2,433,538.17",
+   "Weighting": "0.35%"
+  },
+  {
+   "Security Name": "Stryker Corporation",
+   "Identifier": "SYK",
+   "CUSIP": "863667101",
+   "Classification": "Health Care",
+   "Shares / Quantity": "8,173",
+   "Market Value": "$2,414,631.12",
+   "Weighting": "0.35%"
+  },
+  {
+   "Security Name": "Autodesk, Inc.",
+   "Identifier": "ADSK",
+   "CUSIP": "052769106",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "11,058",
+   "Market Value": "$2,386,316.40",
+   "Weighting": "0.34%"
+  },
+  {
+   "Security Name": "Omnicell, Inc.",
+   "Identifier": "OMCL",
+   "CUSIP": "68213N109",
+   "Classification": "Health Care",
+   "Shares / Quantity": "74,571",
+   "Market Value": "$2,348,986.50",
+   "Weighting": "0.34%"
+  },
+  {
+   "Security Name": "MongoDB, Inc.",
+   "Identifier": "MDB",
+   "CUSIP": "60937P106",
+   "Classification": "Information Technology",
+   "Shares / Quantity": "8,146",
+   "Market Value": "$2,298,556.82",
+   "Weighting": "0.33%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "627,456",
+   "Market Value": "$627,455.63",
+   "Weighting": "0.09%"
+  },
+  {
+   "Security Name": "South Korean Won",
+   "Identifier": "$KRW",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "142,423,042",
+   "Market Value": "$106,486.11",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "Danish Krone",
+   "Identifier": "$DKK",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "53",
+   "Market Value": "$7.50",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Euro",
+   "Identifier": "$EUR",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "-8,721",
+   "Market Value": "($9,311.02)",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Hong Kong Dollar",
+   "Identifier": "$HKD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "0",
+   "Market Value": "$0.00",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "New Taiwan Dollar",
+   "Identifier": "$TWD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "400,437",
+   "Market Value": "$12,093.05",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Norwegian Krone",
+   "Identifier": "$NOK",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "164",
+   "Market Value": "$16.52",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Pound Sterling",
+   "Identifier": "$GBP",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "34",
+   "Market Value": "$43.84",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Swedish Krona",
+   "Identifier": "$SEK",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "0",
+   "Market Value": "$0.02",
+   "Weighting": "0.00%"
+  }
+ ],
+ "fund": {
+  "date": "12/23/2026",
+  "nav": 53.9,
+  "net_assets": 692647523.0,
+  "shares": 12850002.0
+ }
+}
