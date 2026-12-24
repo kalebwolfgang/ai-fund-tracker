@@ -33,6 +33,7 @@ def _prices(rows):
     out = {}
     for r in rows:
         t, p = (r.get("ticker") or "").strip(), common.to_number(r.get("price_usd"))
+        t = re.sub(r" (US|UQ|UN|UW|UP|UR|UA)$", "", t)          # WisdomTree writes "NVDA US"
         if r.get("line_type") == "stock" and r.get("restricted") != "yes" and p and US.fullmatch(t):
             out[t] = p
     return out
