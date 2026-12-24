@@ -1,0 +1,992 @@
+{
+ "label": "12/22/2026",
+ "holdings": [
+  {
+   "Security Name": "Advantech Co., Ltd.",
+   "Identifier": "2395.TT",
+   "CUSIP": "Y0017P108",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "247,787",
+   "Market Value": "$6,113,768.46",
+   "Weighting": "1.44%"
+  },
+  {
+   "Security Name": "Arista Networks, Inc.",
+   "Identifier": "ANET",
+   "CUSIP": "040413205",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "26,874",
+   "Market Value": "$6,081,586.20",
+   "Weighting": "1.43%"
+  },
+  {
+   "Security Name": "Broadcom Inc.",
+   "Identifier": "AVGO",
+   "CUSIP": "11135F101",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "15,664",
+   "Market Value": "$6,092,356.16",
+   "Weighting": "1.43%"
+  },
+  {
+   "Security Name": "Advanced Micro Devices, Inc.",
+   "Identifier": "AMD",
+   "CUSIP": "007903107",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "12,404",
+   "Market Value": "$5,899,838.56",
+   "Weighting": "1.39%"
+  },
+  {
+   "Security Name": "Ciena Corporation",
+   "Identifier": "CIEN",
+   "CUSIP": "171779309",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "21,639",
+   "Market Value": "$5,884,942.44",
+   "Weighting": "1.38%"
+  },
+  {
+   "Security Name": "Super Micro Computer, Inc.",
+   "Identifier": "SMCI",
+   "CUSIP": "86800U302",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "225,936",
+   "Market Value": "$5,869,817.28",
+   "Weighting": "1.38%"
+  },
+  {
+   "Security Name": "F5, Inc.",
+   "Identifier": "FFIV",
+   "CUSIP": "315616102",
+   "Classification": "Systems Software",
+   "Shares / Quantity": "13,051",
+   "Market Value": "$5,806,259.39",
+   "Weighting": "1.37%"
+  },
+  {
+   "Security Name": "Microchip Technology Incorporated",
+   "Identifier": "MCHP",
+   "CUSIP": "595017104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "88,360",
+   "Market Value": "$5,844,130.40",
+   "Weighting": "1.37%"
+  },
+  {
+   "Security Name": "Lumentum Holdings Inc.",
+   "Identifier": "LITE",
+   "CUSIP": "55024U109",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "9,146",
+   "Market Value": "$5,788,229.02",
+   "Weighting": "1.36%"
+  },
+  {
+   "Security Name": "Cisco Systems, Inc.",
+   "Identifier": "CSCO",
+   "CUSIP": "17275R102",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "43,541",
+   "Market Value": "$5,687,325.42",
+   "Weighting": "1.34%"
+  },
+  {
+   "Security Name": "Hewlett Packard Enterprise Company",
+   "Identifier": "HPE",
+   "CUSIP": "42824C109",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "115,498",
+   "Market Value": "$5,605,117.94",
+   "Weighting": "1.32%"
+  },
+  {
+   "Security Name": "Marvell Technology, Inc.",
+   "Identifier": "MRVL",
+   "CUSIP": "573874104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "34,816",
+   "Market Value": "$5,623,828.48",
+   "Weighting": "1.32%"
+  },
+  {
+   "Security Name": "STMicroelectronics NV",
+   "Identifier": "STMMI.IM",
+   "CUSIP": "N83574108",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "125,019",
+   "Market Value": "$5,589,326.19",
+   "Weighting": "1.31%"
+  },
+  {
+   "Security Name": "Keysight Technologies, Inc.",
+   "Identifier": "KEYS",
+   "CUSIP": "49338L103",
+   "Classification": "Electronic Equipment & Instruments",
+   "Shares / Quantity": "17,563",
+   "Market Value": "$5,533,750.04",
+   "Weighting": "1.30%"
+  },
+  {
+   "Security Name": "Micron Technology, Inc.",
+   "Identifier": "MU",
+   "CUSIP": "595112103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "7,121",
+   "Market Value": "$5,511,048.74",
+   "Weighting": "1.30%"
+  },
+  {
+   "Security Name": "Mitsubishi Electric Corporation",
+   "Identifier": "6503.JP",
+   "CUSIP": "J43873116",
+   "Classification": "Heavy Electrical Equipment",
+   "Shares / Quantity": "168,165",
+   "Market Value": "$5,515,874.40",
+   "Weighting": "1.30%"
+  },
+  {
+   "Security Name": "Wiwynn Corporation",
+   "Identifier": "6669.TT",
+   "CUSIP": "Y9673D101",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "112,844",
+   "Market Value": "$5,531,068.07",
+   "Weighting": "1.30%"
+  },
+  {
+   "Security Name": "Analog Devices, Inc.",
+   "Identifier": "ADI",
+   "CUSIP": "032654105",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "15,414",
+   "Market Value": "$5,496,478.26",
+   "Weighting": "1.29%"
+  },
+  {
+   "Security Name": "Nokia Corporation (ADR)",
+   "Identifier": "NOK",
+   "CUSIP": "654902204",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "670,318",
+   "Market Value": "$5,469,794.88",
+   "Weighting": "1.29%"
+  },
+  {
+   "Security Name": "Equinix, Inc.",
+   "Identifier": "EQIX",
+   "CUSIP": "29444U700",
+   "Classification": "Data Center REITs",
+   "Shares / Quantity": "5,166",
+   "Market Value": "$5,447,133.72",
+   "Weighting": "1.28%"
+  },
+  {
+   "Security Name": "NVIDIA Corporation",
+   "Identifier": "NVDA",
+   "CUSIP": "67066G104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "40,250",
+   "Market Value": "$5,430,932.50",
+   "Weighting": "1.28%"
+  },
+  {
+   "Security Name": "ZTE Corporation (Class H)",
+   "Identifier": "763.HK",
+   "CUSIP": "Y0004F105",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "2,133,557",
+   "Market Value": "$5,439,162.22",
+   "Weighting": "1.28%"
+  },
+  {
+   "Security Name": "American Tower Corporation",
+   "Identifier": "AMT",
+   "CUSIP": "03027X100",
+   "Classification": "Telecom Tower REITs",
+   "Shares / Quantity": "26,881",
+   "Market Value": "$5,393,941.46",
+   "Weighting": "1.27%"
+  },
+  {
+   "Security Name": "Intel Corporation",
+   "Identifier": "INTC",
+   "CUSIP": "458140100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "94,861",
+   "Market Value": "$5,394,745.07",
+   "Weighting": "1.27%"
+  },
+  {
+   "Security Name": "LG Electronics Inc.",
+   "Identifier": "066570.KS",
+   "CUSIP": "Y5275H177",
+   "Classification": "Consumer Electronics",
+   "Shares / Quantity": "43,081",
+   "Market Value": "$5,389,546.63",
+   "Weighting": "1.27%"
+  },
+  {
+   "Security Name": "QUALCOMM Incorporated",
+   "Identifier": "QCOM",
+   "CUSIP": "747525103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "33,260",
+   "Market Value": "$5,381,135.40",
+   "Weighting": "1.27%"
+  },
+  {
+   "Security Name": "Taiwan Semiconductor Manufacturing Company Limited (ADR)",
+   "Identifier": "TSM",
+   "CUSIP": "874039100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "15,587",
+   "Market Value": "$5,410,091.83",
+   "Weighting": "1.27%"
+  },
+  {
+   "Security Name": "Digital Realty Trust, Inc.",
+   "Identifier": "DLR",
+   "CUSIP": "253868103",
+   "Classification": "Data Center REITs",
+   "Shares / Quantity": "31,237",
+   "Market Value": "$5,344,963.07",
+   "Weighting": "1.26%"
+  },
+  {
+   "Security Name": "Infineon Technologies AG",
+   "Identifier": "IFX.GY",
+   "CUSIP": "D35415104",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "102,796",
+   "Market Value": "$5,354,872.77",
+   "Weighting": "1.26%"
+  },
+  {
+   "Security Name": "Cellnex Telecom, S.A.",
+   "Identifier": "CLNX.SM",
+   "CUSIP": "E2R41M104",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "187,329",
+   "Market Value": "$5,296,693.04",
+   "Weighting": "1.25%"
+  },
+  {
+   "Security Name": "Crown Castle Inc.",
+   "Identifier": "CCI",
+   "CUSIP": "22822V101",
+   "Classification": "Telecom Tower REITs",
+   "Shares / Quantity": "58,647",
+   "Market Value": "$5,299,929.39",
+   "Weighting": "1.25%"
+  },
+  {
+   "Security Name": "Hon Hai Precision Industry Co., Ltd. (Foxconn)",
+   "Identifier": "2317.TT",
+   "CUSIP": "Y36861105",
+   "Classification": "Electronic Manufacturing Services",
+   "Shares / Quantity": "783,235",
+   "Market Value": "$5,327,406.06",
+   "Weighting": "1.25%"
+  },
+  {
+   "Security Name": "NXP Semiconductors N.V.",
+   "Identifier": "NXPI",
+   "CUSIP": "N6596X109",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "20,115",
+   "Market Value": "$5,331,279.60",
+   "Weighting": "1.25%"
+  },
+  {
+   "Security Name": "SBA Communications Corporation",
+   "Identifier": "SBAC",
+   "CUSIP": "78410G104",
+   "Classification": "Telecom Tower REITs",
+   "Shares / Quantity": "28,057",
+   "Market Value": "$5,308,384.40",
+   "Weighting": "1.25%"
+  },
+  {
+   "Security Name": "Coherent Corp.",
+   "Identifier": "COHR",
+   "CUSIP": "19247G107",
+   "Classification": "Electronic Components",
+   "Shares / Quantity": "21,130",
+   "Market Value": "$5,253,551.90",
+   "Weighting": "1.24%"
+  },
+  {
+   "Security Name": "Motorola Solutions, Inc.",
+   "Identifier": "MSI",
+   "CUSIP": "620076307",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "9,280",
+   "Market Value": "$5,255,728.00",
+   "Weighting": "1.24%"
+  },
+  {
+   "Security Name": "Skyworks Solutions, Inc.",
+   "Identifier": "SWKS",
+   "CUSIP": "83088M102",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "67,023",
+   "Market Value": "$5,283,423.09",
+   "Weighting": "1.24%"
+  },
+  {
+   "Security Name": "NEC Corporation",
+   "Identifier": "6701.JP",
+   "CUSIP": "J48818207",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "147,195",
+   "Market Value": "$5,221,359.68",
+   "Weighting": "1.23%"
+  },
+  {
+   "Security Name": "Sony Group Corp.",
+   "Identifier": "6758.JP",
+   "CUSIP": "J76379106",
+   "Classification": "Consumer Electronics",
+   "Shares / Quantity": "198,480",
+   "Market Value": "$5,227,325.45",
+   "Weighting": "1.23%"
+  },
+  {
+   "Security Name": "BT Group Plc",
+   "Identifier": "BT/A.LN",
+   "CUSIP": "G16612106",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "1,809,043",
+   "Market Value": "$5,184,432.45",
+   "Weighting": "1.22%"
+  },
+  {
+   "Security Name": "NTT Inc.",
+   "Identifier": "9432.JP",
+   "CUSIP": "J59396101",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "4,672,850",
+   "Market Value": "$5,190,931.57",
+   "Weighting": "1.22%"
+  },
+  {
+   "Security Name": "Telefonaktiebolaget LM Ericsson (Class B)",
+   "Identifier": "ERICB.SS",
+   "CUSIP": "W26049119",
+   "Classification": "Communications Equipment",
+   "Shares / Quantity": "496,423",
+   "Market Value": "$5,176,974.65",
+   "Weighting": "1.22%"
+  },
+  {
+   "Security Name": "Fujitsu Limited",
+   "Identifier": "6702.JP",
+   "CUSIP": "J15708159",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "202,020",
+   "Market Value": "$5,128,127.91",
+   "Weighting": "1.21%"
+  },
+  {
+   "Security Name": "Kyocera Corporation",
+   "Identifier": "6971.JP",
+   "CUSIP": "J37479110",
+   "Classification": "Electronic Components",
+   "Shares / Quantity": "281,084",
+   "Market Value": "$5,148,787.77",
+   "Weighting": "1.21%"
+  },
+  {
+   "Security Name": "China Tower Corporation Limited (Class H)",
+   "Identifier": "788.HK",
+   "CUSIP": "Y15076121",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "4,543,510",
+   "Market Value": "$5,104,155.03",
+   "Weighting": "1.20%"
+  },
+  {
+   "Security Name": "Delta Electronics Inc.",
+   "Identifier": "2308.TT",
+   "CUSIP": "Y20263102",
+   "Classification": "Electronic Components",
+   "Shares / Quantity": "159,817",
+   "Market Value": "$5,109,824.74",
+   "Weighting": "1.20%"
+  },
+  {
+   "Security Name": "Fujikura Ltd.",
+   "Identifier": "5803.JP",
+   "CUSIP": "J14784128",
+   "Classification": "Electrical Components & Equipment",
+   "Shares / Quantity": "342,000",
+   "Market Value": "$5,083,197.77",
+   "Weighting": "1.20%"
+  },
+  {
+   "Security Name": "International Business Machines Corporation",
+   "Identifier": "IBM",
+   "CUSIP": "459200101",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "18,156",
+   "Market Value": "$5,097,478.56",
+   "Weighting": "1.20%"
+  },
+  {
+   "Security Name": "Xiaomi Corporation (Class B)",
+   "Identifier": "1810.HK",
+   "CUSIP": "G9830T106",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "1,630,819",
+   "Market Value": "$5,092,275.74",
+   "Weighting": "1.20%"
+  },
+  {
+   "Security Name": "Apple Inc.",
+   "Identifier": "AAPL",
+   "CUSIP": "037833100",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "14,803",
+   "Market Value": "$5,055,816.62",
+   "Weighting": "1.19%"
+  },
+  {
+   "Security Name": "Murata Manufacturing Co. Ltd.",
+   "Identifier": "6981.JP",
+   "CUSIP": "J46840104",
+   "Classification": "Electronic Components",
+   "Shares / Quantity": "149,500",
+   "Market Value": "$5,063,627.65",
+   "Weighting": "1.19%"
+  },
+  {
+   "Security Name": "Prysmian SpA",
+   "Identifier": "PRY.IM",
+   "CUSIP": "T7630L105",
+   "Classification": "Electrical Components & Equipment",
+   "Shares / Quantity": "45,704",
+   "Market Value": "$5,045,339.78",
+   "Weighting": "1.19%"
+  },
+  {
+   "Security Name": "Tech Mahindra Ltd.",
+   "Identifier": "TECHM.IS",
+   "CUSIP": "Y85491127",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "494,583",
+   "Market Value": "$5,068,033.16",
+   "Weighting": "1.19%"
+  },
+  {
+   "Security Name": "ASE Technology Holding Co., Ltd.",
+   "Identifier": "3711.TT",
+   "CUSIP": "Y0249T100",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "311,583",
+   "Market Value": "$4,981,117.56",
+   "Weighting": "1.17%"
+  },
+  {
+   "Security Name": "Lenovo Group Limited",
+   "Identifier": "992.HK",
+   "CUSIP": "Y5257Y107",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "2,155,069",
+   "Market Value": "$4,982,293.70",
+   "Weighting": "1.17%"
+  },
+  {
+   "Security Name": "Samsung SDS Co., Ltd.",
+   "Identifier": "018260.KS",
+   "CUSIP": "Y7T72C103",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "22,713",
+   "Market Value": "$4,967,462.12",
+   "Weighting": "1.17%"
+  },
+  {
+   "Security Name": "MediaTek Inc.",
+   "Identifier": "2454.TT",
+   "CUSIP": "Y5945U103",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "44,007",
+   "Market Value": "$4,951,169.13",
+   "Weighting": "1.16%"
+  },
+  {
+   "Security Name": "United Microelectronics Corporation",
+   "Identifier": "2303.TT",
+   "CUSIP": "Y92370108",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "1,895,668",
+   "Market Value": "$4,911,708.81",
+   "Weighting": "1.16%"
+  },
+  {
+   "Security Name": "Wipro Limited (ADR)",
+   "Identifier": "WIT",
+   "CUSIP": "97651M109",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "2,329,124",
+   "Market Value": "$4,914,451.64",
+   "Weighting": "1.16%"
+  },
+  {
+   "Security Name": "Tata Consultancy Services Limited",
+   "Identifier": "TCS.IS",
+   "CUSIP": "Y85279100",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "175,507",
+   "Market Value": "$4,791,412.51",
+   "Weighting": "1.13%"
+  },
+  {
+   "Security Name": "Samsung Electronics Co., Ltd.",
+   "Identifier": "005930.KS",
+   "CUSIP": "Y74718100",
+   "Classification": "Technology Hardware, Storage & Peripherals",
+   "Shares / Quantity": "35,728",
+   "Market Value": "$4,771,022.77",
+   "Weighting": "1.12%"
+  },
+  {
+   "Security Name": "Infosys Limited (ADR)",
+   "Identifier": "INFY",
+   "CUSIP": "456788108",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "388,187",
+   "Market Value": "$4,700,944.57",
+   "Weighting": "1.11%"
+  },
+  {
+   "Security Name": "HCL Technologies Limited",
+   "Identifier": "HCLT.IS",
+   "CUSIP": "Y3121G147",
+   "Classification": "IT Consulting & Other Services",
+   "Shares / Quantity": "300,644",
+   "Market Value": "$4,676,090.37",
+   "Weighting": "1.10%"
+  },
+  {
+   "Security Name": "Renesas Electronics Corporation",
+   "Identifier": "6723.JP",
+   "CUSIP": "J4881V107",
+   "Classification": "Semiconductors",
+   "Shares / Quantity": "300,459",
+   "Market Value": "$4,655,325.78",
+   "Weighting": "1.10%"
+  },
+  {
+   "Security Name": "Vodafone Group Plc",
+   "Identifier": "VOD.LN",
+   "CUSIP": "G93882192",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "1,558,960",
+   "Market Value": "$2,510,108.52",
+   "Weighting": "0.59%"
+  },
+  {
+   "Security Name": "Orange",
+   "Identifier": "ORA.FP",
+   "CUSIP": "F6866T100",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "133,746",
+   "Market Value": "$2,438,315.64",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "Space Exploration Technologies Corp. (Class A)",
+   "Identifier": "SPCX",
+   "CUSIP": "84615Q103",
+   "Classification": "Alternative Carriers",
+   "Shares / Quantity": "16,135",
+   "Market Value": "$2,425,897.25",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "Telefonica, S.A.",
+   "Identifier": "TEF.SM",
+   "CUSIP": "879382109",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "609,628",
+   "Market Value": "$2,408,107.84",
+   "Weighting": "0.57%"
+  },
+  {
+   "Security Name": "Airtel Africa Plc",
+   "Identifier": "AAF.LN",
+   "CUSIP": "G01415101",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "623,808",
+   "Market Value": "$2,368,749.57",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "AT&T Inc.",
+   "Identifier": "T",
+   "CUSIP": "00206R102",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "99,969",
+   "Market Value": "$2,394,257.55",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Deutsche Telekom AG",
+   "Identifier": "DTE.GY",
+   "CUSIP": "D2035M136",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "77,641",
+   "Market Value": "$2,398,859.89",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "EchoStar Corporation (Class A)",
+   "Identifier": "ECHO",
+   "CUSIP": "278768106",
+   "Classification": "Cable & Satellite",
+   "Shares / Quantity": "23,849",
+   "Market Value": "$2,396,347.52",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Koninklijke (Royal) KPN N.V.",
+   "Identifier": "KPN.NA",
+   "CUSIP": "N4297B146",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "466,854",
+   "Market Value": "$2,380,234.85",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Swisscom AG",
+   "Identifier": "SCMN.SW",
+   "CUSIP": "H8398N104",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "2,859",
+   "Market Value": "$2,390,622.93",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Telefonica Brasil, S.A. (ADR)",
+   "Identifier": "VIV",
+   "CUSIP": "87936R205",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "187,819",
+   "Market Value": "$2,379,666.73",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Ooredoo Q.P.S.C.",
+   "Identifier": "ORDS.QD",
+   "CUSIP": "M8180V102",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "596,563",
+   "Market Value": "$2,341,358.29",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Rogers Communications Inc. (Class B)",
+   "Identifier": "RCI/B.CN",
+   "CUSIP": "775109200",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "62,232",
+   "Market Value": "$2,353,469.51",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "SoftBank Corp.",
+   "Identifier": "9434.JP",
+   "CUSIP": "J75963132",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "1,502,880",
+   "Market Value": "$2,336,935.42",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Tele2 AB (Class B)",
+   "Identifier": "TEL2B.SS",
+   "CUSIP": "W95878166",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "143,583",
+   "Market Value": "$2,324,224.51",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Telenor ASA",
+   "Identifier": "TEL.NO",
+   "CUSIP": "R89923107",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "168,148",
+   "Market Value": "$2,338,516.88",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Telia Company AB",
+   "Identifier": "TELIA.SS",
+   "CUSIP": "W95890104",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "465,479",
+   "Market Value": "$2,339,259.53",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "T-Mobile US, Inc.",
+   "Identifier": "TMUS",
+   "CUSIP": "872590104",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "13,915",
+   "Market Value": "$2,352,261.19",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Verizon Communications Inc.",
+   "Identifier": "VZ",
+   "CUSIP": "92343V104",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "46,788",
+   "Market Value": "$2,358,583.08",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Advanced Info Service Pcl",
+   "Identifier": "ADVANC.TB",
+   "CUSIP": "Y0014U191",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "231,000",
+   "Market Value": "$2,290,349.10",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "America Movil, S.A.B. de C.V. (Class B)",
+   "Identifier": "AMXB.MM",
+   "CUSIP": "P0280A192",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "1,827,218",
+   "Market Value": "$2,301,588.83",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "Chunghwa Telecom Co., Ltd.",
+   "Identifier": "2412.TT",
+   "CUSIP": "Y1613J108",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "439,207",
+   "Market Value": "$2,285,259.80",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "Emirates Telecommunications Group Company PJSC",
+   "Identifier": "ETISALAT.UH",
+   "CUSIP": "M4040L103",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "323,301",
+   "Market Value": "$2,286,753.51",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "KDDI Corporation",
+   "Identifier": "9433.JP",
+   "CUSIP": "J31843105",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "128,596",
+   "Market Value": "$2,305,063.92",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "PT Telekomunikasi Indonesia (Persero) Tbk",
+   "Identifier": "TLKM.IJ",
+   "CUSIP": "Y71474145",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "19,551,420",
+   "Market Value": "$2,291,430.67",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "Vodacom Group Limited",
+   "Identifier": "VOD.SJ",
+   "CUSIP": "S9453B108",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "209,328",
+   "Market Value": "$2,307,573.15",
+   "Weighting": "0.54%"
+  },
+  {
+   "Security Name": "Bharti Airtel Ltd.",
+   "Identifier": "BHARTI.IS",
+   "CUSIP": "Y0885K108",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "104,241",
+   "Market Value": "$2,235,761.99",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "KT Corporation (ADR)",
+   "Identifier": "KT",
+   "CUSIP": "48268K101",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "129,599",
+   "Market Value": "$2,273,166.46",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "Singapore Telecommunications Limited",
+   "Identifier": "ST.SP",
+   "CUSIP": "Y79985209",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "690,352",
+   "Market Value": "$2,255,705.40",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "Taiwan Mobile Co., Ltd.",
+   "Identifier": "3045.TT",
+   "CUSIP": "Y84153215",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "586,766",
+   "Market Value": "$2,238,889.48",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "Telstra Group Ltd",
+   "Identifier": "TLS.AU",
+   "CUSIP": "Q8975N105",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "658,850",
+   "Market Value": "$2,236,846.83",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "TELUS Corporation",
+   "Identifier": "T.CN",
+   "CUSIP": "87971M103",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "225,739",
+   "Market Value": "$2,242,831.29",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "BCE Inc.",
+   "Identifier": "BCE.CN",
+   "CUSIP": "05534B760",
+   "Classification": "Integrated Telecommunication Services",
+   "Shares / Quantity": "105,438",
+   "Market Value": "$2,205,431.43",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "SK Telecom Co., Ltd.",
+   "Identifier": "017670.KS",
+   "CUSIP": "Y4935N104",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "40,434",
+   "Market Value": "$2,203,241.04",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "Far EasTone Telecommunications Co., Ltd.",
+   "Identifier": "4904.TT",
+   "CUSIP": "Y7540C108",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "706,914",
+   "Market Value": "$2,185,584.64",
+   "Weighting": "0.51%"
+  },
+  {
+   "Security Name": "MTN Group Limited",
+   "Identifier": "MTN.SJ",
+   "CUSIP": "S8039R108",
+   "Classification": "Wireless Telecommunication Services",
+   "Shares / Quantity": "165,650",
+   "Market Value": "$2,087,771.23",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "808,040",
+   "Market Value": "$808,039.69",
+   "Weighting": "0.19%"
+  },
+  {
+   "Security Name": "Canadian Dollar",
+   "Identifier": "$CAD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "95,802",
+   "Market Value": "$66,779.60",
+   "Weighting": "0.02%"
+  },
+  {
+   "Security Name": "Euro",
+   "Identifier": "$EUR",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "42,036",
+   "Market Value": "$44,982.54",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Hong Kong Dollar",
+   "Identifier": "$HKD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "214,836",
+   "Market Value": "$27,423.22",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Indian Rupee",
+   "Identifier": "$INR",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "2,253,240",
+   "Market Value": "$24,284.53",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "Malaysian Ringgit",
+   "Identifier": "$MYR",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "138,827",
+   "Market Value": "$33,249.65",
+   "Weighting": "0.01%"
+  },
+  {
+   "Security Name": "New Taiwan Dollar",
+   "Identifier": "$TWD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "1",
+   "Market Value": "$0.03",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Pound Sterling",
+   "Identifier": "$GBP",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "20",
+   "Market Value": "$25.58",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Swiss Franc",
+   "Identifier": "$CHF",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "6",
+   "Market Value": "$6.61",
+   "Weighting": "0.00%"
+  }
+ ],
+ "fund": {
+  "date": "12/23/2026",
+  "nav": 122.22,
+  "net_assets": 427778988.0,
+  "shares": 3500002.0
+ }
+}

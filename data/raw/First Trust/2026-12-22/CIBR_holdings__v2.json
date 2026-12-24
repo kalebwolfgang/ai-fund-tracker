@@ -1,0 +1,434 @@
+{
+ "label": "12/22/2026",
+ "holdings": [
+  {
+   "Security Name": "Cisco Systems, Inc.",
+   "Identifier": "CSCO",
+   "CUSIP": "17275R102",
+   "Classification": "Telecommunications Equipment",
+   "Shares / Quantity": "15,525,153",
+   "Market Value": "$2,027,895,484.86",
+   "Weighting": "9.17%"
+  },
+  {
+   "Security Name": "Palo Alto Networks, Inc.",
+   "Identifier": "PANW",
+   "CUSIP": "697435105",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "3,771,392",
+   "Market Value": "$1,858,843,688.96",
+   "Weighting": "8.40%"
+  },
+  {
+   "Security Name": "Broadcom Inc.",
+   "Identifier": "AVGO",
+   "CUSIP": "11135F101",
+   "Classification": "Technology Hardware and Equipment",
+   "Shares / Quantity": "4,697,770",
+   "Market Value": "$1,827,150,663.80",
+   "Weighting": "8.26%"
+  },
+  {
+   "Security Name": "Cloudflare, Inc. (Class A)",
+   "Identifier": "NET",
+   "CUSIP": "18915M107",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "4,592,275",
+   "Market Value": "$1,784,512,142.25",
+   "Weighting": "8.07%"
+  },
+  {
+   "Security Name": "CrowdStrike Holdings, Inc. (Class A)",
+   "Identifier": "CRWD",
+   "CUSIP": "22788C105",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "6,476,293",
+   "Market Value": "$1,641,481,223.78",
+   "Weighting": "7.42%"
+  },
+  {
+   "Security Name": "Fortinet, Inc.",
+   "Identifier": "FTNT",
+   "CUSIP": "34959E109",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "5,274,480",
+   "Market Value": "$1,037,648,450.40",
+   "Weighting": "4.69%"
+  },
+  {
+   "Security Name": "Zscaler, Inc.",
+   "Identifier": "ZS",
+   "CUSIP": "98980G102",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "2,906,127",
+   "Market Value": "$821,678,347.98",
+   "Weighting": "3.71%"
+  },
+  {
+   "Security Name": "Okta, Inc.",
+   "Identifier": "OKTA",
+   "CUSIP": "679295105",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "3,497,512",
+   "Market Value": "$790,262,836.40",
+   "Weighting": "3.57%"
+  },
+  {
+   "Security Name": "F5, Inc.",
+   "Identifier": "FFIV",
+   "CUSIP": "315616102",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,476,822",
+   "Market Value": "$657,023,339.58",
+   "Weighting": "2.97%"
+  },
+  {
+   "Security Name": "Rubrik, Inc. (Class A)",
+   "Identifier": "RBRK",
+   "CUSIP": "781154109",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "4,593,571",
+   "Market Value": "$644,799,561.27",
+   "Weighting": "2.91%"
+  },
+  {
+   "Security Name": "Arista Networks, Inc.",
+   "Identifier": "ANET",
+   "CUSIP": "040413205",
+   "Classification": "Telecommunications Equipment",
+   "Shares / Quantity": "2,091,191",
+   "Market Value": "$473,236,523.30",
+   "Weighting": "2.14%"
+  },
+  {
+   "Security Name": "NetApp, Inc.",
+   "Identifier": "NTAP",
+   "CUSIP": "64110D104",
+   "Classification": "Technology Hardware and Equipment",
+   "Shares / Quantity": "2,251,033",
+   "Market Value": "$450,791,868.58",
+   "Weighting": "2.04%"
+  },
+  {
+   "Security Name": "Thales S.A.",
+   "Identifier": "HO.FP",
+   "CUSIP": "F9156M108",
+   "Classification": "Aerospace and Defense",
+   "Shares / Quantity": "1,471,741",
+   "Market Value": "$441,490,600.89",
+   "Weighting": "2.00%"
+  },
+  {
+   "Security Name": "Datadog, Inc. (Class A)",
+   "Identifier": "DDOG",
+   "CUSIP": "23804L103",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "2,229,151",
+   "Market Value": "$437,916,713.95",
+   "Weighting": "1.98%"
+  },
+  {
+   "Security Name": "International Business Machines Corporation",
+   "Identifier": "IBM",
+   "CUSIP": "459200101",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,553,070",
+   "Market Value": "$436,039,933.20",
+   "Weighting": "1.97%"
+  },
+  {
+   "Security Name": "Gen Digital Inc.",
+   "Identifier": "GEN",
+   "CUSIP": "668771108",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "13,313,025",
+   "Market Value": "$432,540,182.25",
+   "Weighting": "1.96%"
+  },
+  {
+   "Security Name": "Check Point Software Technologies Ltd.",
+   "Identifier": "CHKP",
+   "CUSIP": "M22465104",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "2,385,283",
+   "Market Value": "$426,679,423.04",
+   "Weighting": "1.93%"
+  },
+  {
+   "Security Name": "Akamai Technologies, Inc.",
+   "Identifier": "AKAM",
+   "CUSIP": "00971T101",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "3,502,508",
+   "Market Value": "$415,327,398.64",
+   "Weighting": "1.88%"
+  },
+  {
+   "Security Name": "Leidos Holdings, Inc.",
+   "Identifier": "LDOS",
+   "CUSIP": "525327102",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "2,912,754",
+   "Market Value": "$406,795,223.64",
+   "Weighting": "1.84%"
+  },
+  {
+   "Security Name": "Dynatrace, Inc.",
+   "Identifier": "DT",
+   "CUSIP": "268150109",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "7,497,417",
+   "Market Value": "$386,042,001.33",
+   "Weighting": "1.75%"
+  },
+  {
+   "Security Name": "JFrog Ltd.",
+   "Identifier": "FROG",
+   "CUSIP": "M6191J100",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "3,258,514",
+   "Market Value": "$377,270,750.92",
+   "Weighting": "1.71%"
+  },
+  {
+   "Security Name": "Alphabet Inc. (Class A)",
+   "Identifier": "GOOGL",
+   "CUSIP": "02079K305",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,290,365",
+   "Market Value": "$374,102,620.80",
+   "Weighting": "1.69%"
+  },
+  {
+   "Security Name": "Accenture plc",
+   "Identifier": "ACN",
+   "CUSIP": "G1151C101",
+   "Classification": "Industrial Support Services",
+   "Shares / Quantity": "1,597,969",
+   "Market Value": "$357,545,563.75",
+   "Weighting": "1.62%"
+  },
+  {
+   "Security Name": "Microsoft Corporation",
+   "Identifier": "MSFT",
+   "CUSIP": "594918104",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "781,770",
+   "Market Value": "$358,762,070.70",
+   "Weighting": "1.62%"
+  },
+  {
+   "Security Name": "Infosys Limited (ADR)",
+   "Identifier": "INFY",
+   "CUSIP": "456788108",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "29,410,893",
+   "Market Value": "$356,165,914.23",
+   "Weighting": "1.61%"
+  },
+  {
+   "Security Name": "SentinelOne, Inc. (Class A)",
+   "Identifier": "S",
+   "CUSIP": "81730H109",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "9,361,553",
+   "Market Value": "$318,480,033.06",
+   "Weighting": "1.44%"
+  },
+  {
+   "Security Name": "Booz Allen Hamilton Holding Corporation",
+   "Identifier": "BAH",
+   "CUSIP": "099502106",
+   "Classification": "Industrial Support Services",
+   "Shares / Quantity": "2,843,699",
+   "Market Value": "$306,437,004.24",
+   "Weighting": "1.39%"
+  },
+  {
+   "Security Name": "Netskope, Inc. (Class A)",
+   "Identifier": "NTSK",
+   "CUSIP": "64119N608",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "6,487,156",
+   "Market Value": "$252,285,496.84",
+   "Weighting": "1.14%"
+  },
+  {
+   "Security Name": "BlackBerry Ltd.",
+   "Identifier": "BB",
+   "CUSIP": "09228F103",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "18,045,088",
+   "Market Value": "$236,210,201.92",
+   "Weighting": "1.07%"
+  },
+  {
+   "Security Name": "Elastic N.V.",
+   "Identifier": "ESTC",
+   "CUSIP": "N14506104",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "2,664,299",
+   "Market Value": "$210,000,047.18",
+   "Weighting": "0.95%"
+  },
+  {
+   "Security Name": "Qualys, Inc.",
+   "Identifier": "QLYS",
+   "CUSIP": "74758T303",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "858,471",
+   "Market Value": "$199,362,720.33",
+   "Weighting": "0.90%"
+  },
+  {
+   "Security Name": "Trend Micro Incorporated",
+   "Identifier": "4704.JP",
+   "CUSIP": "J9298Q104",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "3,895,973",
+   "Market Value": "$195,262,528.15",
+   "Weighting": "0.88%"
+  },
+  {
+   "Security Name": "Commvault Systems, Inc.",
+   "Identifier": "CVLT",
+   "CUSIP": "204166102",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "993,531",
+   "Market Value": "$178,835,580.00",
+   "Weighting": "0.81%"
+  },
+  {
+   "Security Name": "Science Applications International Corporation",
+   "Identifier": "SAIC",
+   "CUSIP": "808625107",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,094,735",
+   "Market Value": "$164,921,827.75",
+   "Weighting": "0.75%"
+  },
+  {
+   "Security Name": "Varonis Systems, Inc.",
+   "Identifier": "VRNS",
+   "CUSIP": "922280102",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "3,012,584",
+   "Market Value": "$149,514,543.92",
+   "Weighting": "0.68%"
+  },
+  {
+   "Security Name": "Tenable Holdings, Inc.",
+   "Identifier": "TENB",
+   "CUSIP": "88025T102",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "2,152,378",
+   "Market Value": "$117,562,886.36",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "Open Text Corporation",
+   "Identifier": "OTEX.CN",
+   "CUSIP": "683715106",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "5,048,893",
+   "Market Value": "$107,543,092.93",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "A10 Networks, Inc.",
+   "Identifier": "ATEN",
+   "CUSIP": "002121101",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,727,561",
+   "Market Value": "$78,275,788.91",
+   "Weighting": "0.35%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "77,697,554",
+   "Market Value": "$77,697,554.14",
+   "Weighting": "0.35%"
+  },
+  {
+   "Security Name": "Fastly, Inc. (Class A)",
+   "Identifier": "FSLY",
+   "CUSIP": "31188V100",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "3,567,747",
+   "Market Value": "$73,031,781.09",
+   "Weighting": "0.33%"
+  },
+  {
+   "Security Name": "NetScout Systems, Inc.",
+   "Identifier": "NTCT",
+   "CUSIP": "64115T104",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,703,986",
+   "Market Value": "$66,694,012.04",
+   "Weighting": "0.30%"
+  },
+  {
+   "Security Name": "Radware Ltd.",
+   "Identifier": "RDWR",
+   "CUSIP": "M81873107",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "970,209",
+   "Market Value": "$45,396,079.11",
+   "Weighting": "0.21%"
+  },
+  {
+   "Security Name": "Ziff Davis, Inc.",
+   "Identifier": "ZD",
+   "CUSIP": "48123V102",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "763,120",
+   "Market Value": "$38,278,099.20",
+   "Weighting": "0.17%"
+  },
+  {
+   "Security Name": "Rapid7, Inc.",
+   "Identifier": "RPD",
+   "CUSIP": "753422104",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,643,288",
+   "Market Value": "$33,177,984.72",
+   "Weighting": "0.15%"
+  },
+  {
+   "Security Name": "OneSpan Inc.",
+   "Identifier": "OSPN",
+   "CUSIP": "68287N100",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "1,032,043",
+   "Market Value": "$27,514,266.38",
+   "Weighting": "0.12%"
+  },
+  {
+   "Security Name": "Atos Group",
+   "Identifier": "ATO.FP",
+   "CUSIP": "F04805275",
+   "Classification": "Software and Computer Services",
+   "Shares / Quantity": "783,864",
+   "Market Value": "$22,029,387.23",
+   "Weighting": "0.10%"
+  },
+  {
+   "Security Name": "Canadian Dollar",
+   "Identifier": "$CAD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "5,037",
+   "Market Value": "$3,511.13",
+   "Weighting": "0.00%"
+  }
+ ],
+ "fund": {
+  "date": "12/23/2026",
+  "nav": 118.13,
+  "net_assets": 22326794706.0,
+  "shares": 189000002.0
+ }
+}
