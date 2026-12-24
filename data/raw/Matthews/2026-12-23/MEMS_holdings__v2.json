@@ -1,0 +1,707 @@
+{
+ "label": "12/24/2026",
+ "holdings": [
+  {
+   "ticker": "145020",
+   "name": "HUGEL, INC.",
+   "sedol": "BZ1G175",
+   "market_value": "$534,426",
+   "shares": "3,534",
+   "weight": "2.9"
+  },
+  {
+   "ticker": "CARTRAD",
+   "name": "CARTRADE TECH, LTD.",
+   "sedol": "BNK8Z10",
+   "market_value": "$453,373",
+   "shares": "17,166",
+   "weight": "2.5"
+  },
+  {
+   "ticker": "LEGN",
+   "name": "LEGEND BIOTECH CORP. ADR",
+   "sedol": "BMX9K07",
+   "market_value": "$427,519",
+   "shares": "25,297",
+   "weight": "2.3"
+  },
+  {
+   "ticker": "267250",
+   "name": "HD HYUNDAI CO., LTD.",
+   "sedol": "BD4HFT1",
+   "market_value": "$427,047",
+   "shares": "3,740",
+   "weight": "2.3"
+  },
+  {
+   "ticker": "425",
+   "name": "MINTH GROUP, LTD.",
+   "sedol": "B0RJCG9",
+   "market_value": "$402,533",
+   "shares": "127,600",
+   "weight": "2.2"
+  },
+  {
+   "ticker": "PHNX",
+   "name": "PHOENIX MILLS, LTD.",
+   "sedol": "B0SXY97",
+   "market_value": "$379,087",
+   "shares": "15,305",
+   "weight": "2.1"
+  },
+  {
+   "ticker": "BHARTIH",
+   "name": "BHARTI HEXACOM, LTD.",
+   "sedol": "BMDR2V6",
+   "market_value": "$378,799",
+   "shares": "23,533",
+   "weight": "2.1"
+  },
+  {
+   "ticker": "6285",
+   "name": "WNC CORP.",
+   "sedol": "6682598",
+   "market_value": "$374,853",
+   "shares": "44,000",
+   "weight": "2.0"
+  },
+  {
+   "ticker": "603699",
+   "name": "NEWAY VALVE SUZHOU CO., LTD. A SHARES",
+   "sedol": "BS7K3W1",
+   "market_value": "$355,473",
+   "shares": "49,600",
+   "weight": "1.9"
+  },
+  {
+   "ticker": "RDCK",
+   "name": "RADICO KHAITAN, LTD.",
+   "sedol": "B0VY3T0",
+   "market_value": "$355,331",
+   "shares": "7,654",
+   "weight": "1.9"
+  },
+  {
+   "ticker": "5274",
+   "name": "ASPEED TECHNOLOGY, INC.",
+   "sedol": "B80VKP3",
+   "market_value": "$349,391",
+   "shares": "1,100",
+   "weight": "1.9"
+  },
+  {
+   "ticker": "028050",
+   "name": "SAMSUNG E&A CO., LTD.",
+   "sedol": "6765239",
+   "market_value": "$348,789",
+   "shares": "6,514",
+   "weight": "1.9"
+  },
+  {
+   "ticker": "BLACKBU",
+   "name": "BLACKBUCK, LTD.",
+   "sedol": "BT6PDB3",
+   "market_value": "$344,323",
+   "shares": "59,982",
+   "weight": "1.9"
+  },
+  {
+   "ticker": "IMP",
+   "name": "IMPALA PLATINUM HOLDINGS, LTD.",
+   "sedol": "B1FFT76",
+   "market_value": "$340,989",
+   "shares": "32,937",
+   "weight": "1.9"
+  },
+  {
+   "ticker": "5904",
+   "name": "POYA INTERNATIONAL CO., LTD.",
+   "sedol": "6541826",
+   "market_value": "$324,634",
+   "shares": "178,500",
+   "weight": "1.8"
+  },
+  {
+   "ticker": "TPEIR",
+   "name": "PIRAEUS BANK SA",
+   "sedol": "BVLKBV3",
+   "market_value": "$319,980",
+   "shares": "33,278",
+   "weight": "1.7"
+  },
+  {
+   "ticker": "YMM",
+   "name": "FULL TRUCK ALLIANCE CO., LTD. ADR",
+   "sedol": "BMD2L36",
+   "market_value": "$319,160",
+   "shares": "35,034",
+   "weight": "1.7"
+  },
+  {
+   "ticker": "ATAT",
+   "name": "ATOUR LIFESTYLE HOLDINGS, LTD. ADR",
+   "sedol": "BLN9P16",
+   "market_value": "$318,939",
+   "shares": "8,442",
+   "weight": "1.7"
+  },
+  {
+   "ticker": "MWG",
+   "name": "MOBILE WORLD INVESTMENT CORP.",
+   "sedol": "BP3RNW5",
+   "market_value": "$306,294",
+   "shares": "118,200",
+   "weight": "1.7"
+  },
+  {
+   "ticker": "2383",
+   "name": "ELITE MATERIAL CO., LTD.",
+   "sedol": "6316121",
+   "market_value": "$280,052",
+   "shares": "3,000",
+   "weight": "1.5"
+  },
+  {
+   "ticker": "TBCG",
+   "name": "TBC BANK GROUP PLC",
+   "sedol": "BYT1830",
+   "market_value": "$279,792",
+   "shares": "3,661",
+   "weight": "1.5"
+  },
+  {
+   "ticker": "1590",
+   "name": "AIRTAC INTERNATIONAL GROUP",
+   "sedol": "B52J816",
+   "market_value": "$273,255",
+   "shares": "9,000",
+   "weight": "1.5"
+  },
+  {
+   "ticker": "SHADOWF",
+   "name": "SHADOWFAX TECHNOLOGIES, LTD.",
+   "sedol": "BV980T0",
+   "market_value": "$270,171",
+   "shares": "77,551",
+   "weight": "1.5"
+  },
+  {
+   "ticker": "CROMPTO",
+   "name": "CROMPTON GREAVES CONSUMER ELECTRICALS, LTD.",
+   "sedol": "BD87BS8",
+   "market_value": "$255,827",
+   "shares": "108,380",
+   "weight": "1.4"
+  },
+  {
+   "ticker": "3661",
+   "name": "ALCHIP TECHNOLOGIES, LTD.",
+   "sedol": "B4TPSL0",
+   "market_value": "$253,769",
+   "shares": "2,000",
+   "weight": "1.4"
+  },
+  {
+   "ticker": "HORIZON",
+   "name": "HORIZON INDUSTRIAL PARKS, LTD.",
+   "sedol": "C04VYP0",
+   "market_value": "$243,455",
+   "shares": "508,250",
+   "weight": "1.3"
+  },
+  {
+   "ticker": "BANDHAN",
+   "name": "BANDHAN BANK, LTD.",
+   "sedol": "BG1SV45",
+   "market_value": "$242,726",
+   "shares": "148,294",
+   "weight": "1.3"
+  },
+  {
+   "ticker": "1519",
+   "name": "FORTUNE ELECTRIC CO., LTD.",
+   "sedol": "6347604",
+   "market_value": "$231,359",
+   "shares": "12,980",
+   "weight": "1.3"
+  },
+  {
+   "ticker": "ACCE",
+   "name": "ACTION CONSTRUCTION EQUIPMENT, LTD.",
+   "sedol": "B131PK1",
+   "market_value": "$231,016",
+   "shares": "16,162",
+   "weight": "1.3"
+  },
+  {
+   "ticker": "241710",
+   "name": "COSMECCA KOREA CO., LTD.",
+   "sedol": "BDQZDX3",
+   "market_value": "$228,175",
+   "shares": "2,692",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "1560",
+   "name": "KINIK CO.",
+   "sedol": "B00P963",
+   "market_value": "$224,646",
+   "shares": "13,000",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "BZ",
+   "name": "KANZHUN, LTD. ADR",
+   "sedol": "BM91SH0",
+   "market_value": "$223,457",
+   "shares": "14,605",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "1789",
+   "name": "AK MEDICAL HOLDINGS, LTD.",
+   "sedol": "BFD6SZ0",
+   "market_value": "$221,714",
+   "shares": "342,000",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "GENTERA",
+   "name": "GENTERA SAB DE CV",
+   "sedol": "BHWQZW1",
+   "market_value": "$220,739",
+   "shares": "110,600",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "278470",
+   "name": "APR CORP.",
+   "sedol": "BNNJP32",
+   "market_value": "$220,386",
+   "shares": "997",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "UNOMIND",
+   "name": "UNO MINDA, LTD.",
+   "sedol": "BYVC6Y8",
+   "market_value": "$219,728",
+   "shares": "15,213",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "LUN",
+   "name": "LUNDIN MINING CORP.",
+   "sedol": "2866857",
+   "market_value": "$216,401",
+   "shares": "12,000",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "SMFT3",
+   "name": "SMARTFIT ESCOLA DE GINASTICA E DANCA SA",
+   "sedol": "BF4XNJ9",
+   "market_value": "$215,980",
+   "shares": "61,500",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "SM",
+   "name": "SM INVESTMENTS CORP.",
+   "sedol": "B068DB9",
+   "market_value": "$215,028",
+   "shares": "22,350",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "319660",
+   "name": "PSK, INC.",
+   "sedol": "BJBW4Q1",
+   "market_value": "$213,856",
+   "shares": "3,326",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "084370",
+   "name": "EUGENE TECHNOLOGY CO., LTD.",
+   "sedol": "B0TBHH9",
+   "market_value": "$212,494",
+   "shares": "4,019",
+   "weight": "1.2"
+  },
+  {
+   "ticker": "MTARTEC",
+   "name": "MTAR TECHNOLOGIES, LTD.",
+   "sedol": "BN92WP6",
+   "market_value": "$207,352",
+   "shares": "2,609",
+   "weight": "1.1"
+  },
+  {
+   "ticker": "BLX",
+   "name": "BLADEX, INC.",
+   "sedol": "2069485",
+   "market_value": "$201,430",
+   "shares": "4,080",
+   "weight": "1.1"
+  },
+  {
+   "ticker": "003230",
+   "name": "SAMYANG FOODS CO., LTD.",
+   "sedol": "6771838",
+   "market_value": "$191,215",
+   "shares": "225",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "SHFL",
+   "name": "SHRIRAM FINANCE, LTD.",
+   "sedol": "BS4DBX0",
+   "market_value": "$189,936",
+   "shares": "20,173",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "1882",
+   "name": "HAITIAN INTERNATIONAL HOLDINGS, LTD.",
+   "sedol": "B1L2RC2",
+   "market_value": "$189,285",
+   "shares": "85,000",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "KPITTEC",
+   "name": "KPIT TECHNOLOGIES, LTD.",
+   "sedol": "BFMX0X4",
+   "market_value": "$186,791",
+   "shares": "31,377",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "3696",
+   "name": "INSILICO MEDICINE CAYMAN TOPCO",
+   "sedol": "BTCFVN5",
+   "market_value": "$186,423",
+   "shares": "48,500",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "MBB",
+   "name": "MILITARY COMMERCIAL JOINT STOCK BANK",
+   "sedol": "B6SDL09",
+   "market_value": "$185,770",
+   "shares": "274,945",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "6187",
+   "name": "ALL RING TECH CO., LTD.",
+   "sedol": "6431660",
+   "market_value": "$185,191",
+   "shares": "10,000",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "SWIGGY",
+   "name": "SWIGGY, LTD.",
+   "sedol": "BSF1LT9",
+   "market_value": "$183,110",
+   "shares": "82,261",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "ORVR3",
+   "name": "ORIZON VALORIZACAO DE RESIDUOS SA",
+   "sedol": "BKPSYD9",
+   "market_value": "$182,749",
+   "shares": "57,700",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "IFS",
+   "name": "INTERCORP FINANCIAL SERVICES, INC.",
+   "sedol": "",
+   "market_value": "$178,671",
+   "shares": "3,787",
+   "weight": "1.0"
+  },
+  {
+   "ticker": "MTC/F",
+   "name": "MUANGTHAI CAPITAL PUBLIC CO., LTD.",
+   "sedol": "BFXP664",
+   "market_value": "$174,121",
+   "shares": "206,700",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "GVTD",
+   "name": "GE VERNOVA T&D INDIA, LTD.",
+   "sedol": "6139890",
+   "market_value": "$172,384",
+   "shares": "3,890",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "MULT3",
+   "name": "MULTIPLAN EMPREENDIMENTOS IMOBILIARIOS SA",
+   "sedol": "B23DZG0",
+   "market_value": "$172,207",
+   "shares": "34,600",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "8996",
+   "name": "KAORI HEAT TREATMENT CO., LTD.",
+   "sedol": "B02Q5L1",
+   "market_value": "$171,445",
+   "shares": "5,000",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "3023",
+   "name": "SINBON ELECTRONICS CO., LTD.",
+   "sedol": "6349354",
+   "market_value": "$171,294",
+   "shares": "18,000",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "HDBFS",
+   "name": "HDB FINANCIAL SERVICES, LTD.",
+   "sedol": "BNDBL41",
+   "market_value": "$170,316",
+   "shares": "31,489",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "600885",
+   "name": "HONGFA TECHNOLOGY CO., LTD. A SHARES",
+   "sedol": "BYQDM93",
+   "market_value": "$168,964",
+   "shares": "33,640",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "6515",
+   "name": "WINWAY TECHNOLOGY CO., LTD.",
+   "sedol": "BV1VXB0",
+   "market_value": "$161,022",
+   "shares": "2,000",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "3324",
+   "name": "AURAS TECHNOLOGY CO., LTD.",
+   "sedol": "B015YP6",
+   "market_value": "$160,509",
+   "shares": "7,000",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "2368",
+   "name": "GOLD CIRCUIT ELECTRONICS, LTD.",
+   "sedol": "6107585",
+   "market_value": "$159,602",
+   "shares": "9,000",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "RAINBOW",
+   "name": "RAINBOW CHILDREN'S MEDICARE, LTD.",
+   "sedol": "BNG3NL5",
+   "market_value": "$157,538",
+   "shares": "11,167",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "357780",
+   "name": "SOULBRAIN CO., LTD.",
+   "sedol": "BKPN4N4",
+   "market_value": "$157,322",
+   "shares": "910",
+   "weight": "0.9"
+  },
+  {
+   "ticker": "YDUQ3",
+   "name": "YDUQS PARTICIPACOES SA",
+   "sedol": "BJGV3C2",
+   "market_value": "$154,383",
+   "shares": "87,700",
+   "weight": "0.8"
+  },
+  {
+   "ticker": "KLBF",
+   "name": "PT KALBE FARMA TBK",
+   "sedol": "B7311V6",
+   "market_value": "$152,152",
+   "shares": "3,617,300",
+   "weight": "0.8"
+  },
+  {
+   "ticker": "300012",
+   "name": "CENTRE TESTING INTERNATIONAL GROUP CO., LTD. A SHARES",
+   "sedol": "B4VM756",
+   "market_value": "$142,520",
+   "shares": "58,200",
+   "weight": "0.8"
+  },
+  {
+   "ticker": "CMRY",
+   "name": "PT CISARUA MOUNTAIN DAIRY TBK",
+   "sedol": "BMZQ6M0",
+   "market_value": "$140,327",
+   "shares": "598,500",
+   "weight": "0.8"
+  },
+  {
+   "ticker": "282330",
+   "name": "BGF RETAIL CO., LTD.",
+   "sedol": "BD95QN1",
+   "market_value": "$135,958",
+   "shares": "1,283",
+   "weight": "0.7"
+  },
+  {
+   "ticker": "082740",
+   "name": "HANWHA ENGINE CO., LTD.",
+   "sedol": "B5WJFC6",
+   "market_value": "$127,988",
+   "shares": "5,675",
+   "weight": "0.7"
+  },
+  {
+   "ticker": "3081",
+   "name": "LANDMARK OPTOELECTRONICS CORP.",
+   "sedol": "BL951P4",
+   "market_value": "$121,900",
+   "shares": "3,000",
+   "weight": "0.7"
+  },
+  {
+   "ticker": "6415",
+   "name": "SILERGY CORP.",
+   "sedol": "BH4DMW9",
+   "market_value": "$116,915",
+   "shares": "12,000",
+   "weight": "0.6"
+  },
+  {
+   "ticker": "VAMO3",
+   "name": "VAMOS LOCACAO DE CAMINHOES MAQUINAS E EQUIPAMENTOS SA",
+   "sedol": "BJLSQZ2",
+   "market_value": "$115,408",
+   "shares": "222,100",
+   "weight": "0.6"
+  },
+  {
+   "ticker": "TADAWUL",
+   "name": "SAUDI TADAWUL GROUP HOLDING CO.",
+   "sedol": "BMZQ749",
+   "market_value": "$111,957",
+   "shares": "4,118",
+   "weight": "0.6"
+  },
+  {
+   "ticker": "ASTOR",
+   "name": "ASTOR TRANSFORMATOR ENERJI TURIZM INSAAT VE PETROL SANAYI TICARET AS",
+   "sedol": "BMHB9P7",
+   "market_value": "$104,486",
+   "shares": "42,724",
+   "weight": "0.6"
+  },
+  {
+   "ticker": "600885",
+   "name": "HONGFA TECHNOLOGY CO., LTD. A SHARES",
+   "sedol": "6950347",
+   "market_value": "$57,312",
+   "shares": "11,400",
+   "weight": "0.3"
+  },
+  {
+   "ticker": "2252",
+   "name": "SHANGHAI MICROPORT MEDBOT GROUP CO., LTD. H SHARES",
+   "sedol": "BMX6SZ9",
+   "market_value": "$42,023",
+   "shares": "23,500",
+   "weight": "0.2"
+  },
+  {
+   "ticker": "GODIGIT",
+   "name": "GO DIGIT GENERAL INSURANCE L",
+   "sedol": "BQ0K6B4",
+   "market_value": "$39,914",
+   "shares": "15,091",
+   "weight": "0.2"
+  },
+  {
+   "ticker": "ACMESOL",
+   "name": "ACME SOLAR HOLDINGS LTD",
+   "sedol": "BNG1TG6",
+   "market_value": "$19,999",
+   "shares": "4,627",
+   "weight": "0.1"
+  },
+  {
+   "ticker": "BX9K0K1",
+   "name": "SMARTFIT ESCOLA",
+   "sedol": "BX9K0K1",
+   "market_value": "$3,287",
+   "shares": "2,707",
+   "weight": "0.0"
+  },
+  {
+   "ticker": "CASH",
+   "name": "CASH AND OTHERS",
+   "sedol": "",
+   "market_value": "$-82,116",
+   "shares": "",
+   "weight": "-0.4"
+  },
+  {
+   "ticker": "CURR",
+   "name": "BRL",
+   "sedol": "",
+   "market_value": "$0",
+   "shares": "",
+   "weight": "0.0"
+  },
+  {
+   "ticker": "CURR",
+   "name": "CNY",
+   "sedol": "",
+   "market_value": "$1",
+   "shares": "",
+   "weight": "0.0"
+  },
+  {
+   "ticker": "CURR",
+   "name": "EUR",
+   "sedol": "",
+   "market_value": "$0",
+   "shares": "",
+   "weight": "0.0"
+  },
+  {
+   "ticker": "CURR",
+   "name": "GBP",
+   "sedol": "",
+   "market_value": "$0",
+   "shares": "",
+   "weight": "0.0"
+  },
+  {
+   "ticker": "CURR",
+   "name": "INR",
+   "sedol": "",
+   "market_value": "$326,316",
+   "shares": "",
+   "weight": "1.8"
+  }
+ ],
+ "fund": {
+  "fund_assets": 18350000.0,
+  "fund_assets_date": "12/23/2026",
+  "nav": 25.49,
+  "nav_date": "12/23/2026"
+ }
+}
