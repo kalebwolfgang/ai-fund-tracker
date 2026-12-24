@@ -22,6 +22,7 @@ What is saved, where, since when, and how to read it. Start here when testing a 
 | New and closing theme ETFs | `data/status/launches.csv` | December 2026 | |
 | Every US-listed security, daily | `data/raw/Nasdaq/`, changes in `data/status/symbol_changes.csv` | December 2026 | |
 | Lost days | `data/status/alarms.csv` | Dec 21, 2026 | Check it before trusting a gap |
+| Fund prices and sizes corrected later | `data/fund_stats_changes.csv` | Dec 24, 2026 | First entries: Invesco, Dec 17, 2026 (Dec 16 numbers had been saved under Dec 17; corrected in `fund_stats.csv`) |
 
 ## Market data
 

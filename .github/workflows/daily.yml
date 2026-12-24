@@ -108,5 +108,5 @@ jobs:
       - name: Alarm if a fund is missing a day
         if: steps.alarm.outcome == 'failure'
         run: |
-          echo "A fund is missing a day. See the step 'Check for missing days' for which one."
+          echo "A fund is missing a day or has the wrong date. See the step 'Check for missing days' for which one."
           exit 1

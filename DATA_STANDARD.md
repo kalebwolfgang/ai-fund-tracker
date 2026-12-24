@@ -36,6 +36,8 @@ Companies label dates differently. Each reader states its rule, for example:
 
 Trading days skip weekends and NYSE holidays.
 
+A company's label is checked, not trusted (since Dec 24, 2026): a day whose trading isn't over yet is never accepted, and for the companies collected by the Chrome add-on the stock prices must match that day in other companies' files (`collector/daycheck.py`). Every company gets the same price check in the alarm, which turns the run red if a file has the wrong day.
+
 ## 3. Stock IDs
 
 Every ID the company gives is saved in its own column: `ticker`, `cusip`, `isin`, `sedol`, `figi`, `other_id`.

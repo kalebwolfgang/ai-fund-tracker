@@ -821,6 +821,8 @@ All 11 checked (holdings dated 2026-12-15):
 | PSCT | 46138E115 | 76 | 6,650,000 |
 | QQI | 46138G367 | 103 | 480,001 |
 
+**The date can run ahead (found Dec 24, 2026).** At 8am on Dec 24 the holdings said Dec 24 but had Dec 23 prices, so all 11 funds were saved under the wrong day and Dec 23 was reported lost. The files, 11 fund sizes and the QQQ price were moved to Dec 23. The price feed's date also moves before its new price is posted (Dec 17, 2026). Both are now caught: see `common.settled_day`, `collector/daycheck.py` and `invesco.from_inbox`.
+
 ## 20. State Street / SPDR (tested Dec 16, 2026)
 
 **Date check (Dec 16, 2026): same day.** The holdings file has no market values, so prices were worked out from the weights (weight × total net assets ÷ shares). For 12 large stocks they match other funds' Dec 15 closing prices, all about 0.18% high, and are 1% to 3% off Dec 14's.

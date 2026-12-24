@@ -29,7 +29,7 @@ import datetime as dt
 import importlib
 import os
 
-from collector import common
+from collector import common, daycheck
 
 INBOX = os.path.join(common.DATA, "inbox")
 MODULES = {
@@ -90,6 +90,24 @@ def inbox_files():
     return sorted(found)
 
 
+def check_days(blocks):
+    """{(company, label): the trading day those holdings really are}. The company's own date
+    is only a claim: it can't be a day that isn't over, and the stock prices in the lines
+    have to match that day in other companies' files (see collector/daycheck.py)."""
+    groups = {}
+    for lines in blocks:
+        try:
+            company, fund, label, facts, holdings = parse_block(lines)
+            if fund in common.BENCHMARKS:
+                continue
+            module = importlib.import_module(f"collector.readers.{MODULES[company]}")
+            as_of, rows, _, _ = module.from_inbox(fund, label, facts, holdings)
+            groups.setdefault((company, label, common.settled_day(as_of)), []).extend(rows)
+        except Exception:
+            continue                 # run() reports a block that can't be read
+    return {(c, label): daycheck.real_day(c, day, rows) for (c, label, day), rows in groups.items()}
+
+
 def run():
     report = {"source": "data/inbox (browser routine)", "funds": {}}
     stats = []
@@ -104,6 +122,7 @@ def run():
             text = f.read()
         blocks = split_blocks(text)
         failed = 0
+        days = check_days(blocks)
         if not blocks:
             report["funds"][name] = "FAILED: file is empty"
             continue
@@ -119,25 +138,17 @@ def run():
                     # (the last close they describe). A price equal to the last one saved is
                     # yesterday's price again and is skipped.
                     nav = float(facts["nav"])
-                    same_file = []
-                    for b in blocks:
-                        if b is lines or not any(x.strip() == "#company " + company for x in b):
-                            continue
-                        try:
-                            same_file.append(parse_block(b)[2])
-                        except Exception:
-                            pass
-                    day = max([d for d in same_file if d], default=None) or facts["effectiveDate"]
-                    day = common.market_day(dt.date.fromisoformat(day[:10])).isoformat()
+                    effective = common.settled_day(dt.date.fromisoformat(facts["effectiveDate"][:10]))
+                    day = max([d for (c, _), d in days.items() if c == company], default=effective).isoformat()
                     last = common.last_benchmark(fund)
-                    if last and abs(last[1] - nav) < 1e-6:
+                    if last and abs(last[1] - nav) < 0.0001:      # saved with 4 decimals
                         report["funds"][fund] = f"benchmark: NAV {nav} unchanged since {last[0]}; not saved again"
                         continue
                     if last and day <= last[0]:
                         # A new price, but the holdings in this file are not newer yet:
                         # it is the next trading day's close (never later than effectiveDate).
                         from collector.health import trading_days
-                        nxt = [d for d in trading_days(last[0], facts["effectiveDate"]) if d > last[0]]
+                        nxt = [d for d in trading_days(last[0], effective.isoformat()) if d > last[0]]
                         if not nxt:
                             report["funds"][fund] = f"benchmark: NAV {nav} has no new trading day to go with; not saved"
                             continue
@@ -147,17 +158,22 @@ def run():
                     continue
                 module = importlib.import_module(f"collector.readers.{MODULES[company]}")
                 as_of, rows, stat, so_note = module.from_inbox(fund, label, facts, holdings)
-                as_of = common.market_day(as_of)     # weekend/holiday label -> trading day before
+                claimed, as_of = as_of, days.get((company, label), common.settled_day(as_of))
+                for x in rows:
+                    x["as_of"] = as_of.isoformat()
+                moved = "" if label[:10] == as_of.isoformat() or claimed == as_of else f" (the site said {label})"
                 common.save_raw(company, as_of, f"{fund}_inbox.txt", "\n".join(lines) + "\n")
                 saved = common.save_holdings(fund, as_of, rows)
                 if stat:
+                    if as_of < claimed and stat["as_of"] == claimed.isoformat():
+                        stat["as_of"] = as_of.isoformat()      # the price came with the mislabeled holdings
                     stats.append(stat)
                 types = {}
                 for x in rows:
                     types[x["line_type"]] = types.get(x["line_type"], 0) + 1
                 weights = sum(x["weight_pct"] or 0 for x in rows)
                 report["funds"][fund] = (
-                    f"{company}: {'saved' if saved else 'already had'} {len(rows)} lines for {as_of} {types}, "
+                    f"{company}: {'saved' if saved else 'already had'} {len(rows)} lines for {as_of}{moved} {types}, "
                     f"weights {weights:.2f}%; {so_note}"
                 )
             except Exception as e:

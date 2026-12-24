@@ -18,6 +18,12 @@ DATE RULE: same day. effectiveDate 2026-12-15 carries Dec 15 prices (NVDA
 119.22, AVGO 349.95, META 657.72 match other funds' Dec 15 files). On weekends the
 effectiveDate can be the calendar day (Sunday, Dec 20 carried Friday Dec 18
 prices), so a weekend or holiday date is filed under the trading day before.
+The date can also run AHEAD: at 8am on Dec 24, 2026 the holdings said Dec 24 but
+carried Dec 23 prices. A day whose trading isn't over is never accepted
+(common.settled_day), and the inbox checks the prices against other companies'
+files (collector/daycheck.py). The prices feed's date moves before its new price
+is posted (Dec 17, 2026 evening: new date, Dec 16 price), so a price equal to the
+last one saved is not saved again under a new date.
 
 STOCK IDS: foreign tickers have no exchange ("700", "VOD"). The reader adds
 the exchange from the stock's local currency when that points to one market
@@ -133,7 +139,7 @@ def run():
                 raise RuntimeError("holdings not found in answer")
             # On weekends the feed's effectiveDate can be the calendar day (Sunday)
             # while the holdings are still Friday's: file them under Friday.
-            as_of = common.market_day(common.parse_date(label, ["%Y-%m-%d"]))
+            as_of = common.settled_day(common.parse_date(label, ["%Y-%m-%d"]))
 
             p = requests.get(PRICES.format(cusip), headers={**common.HEADERS, **HEADERS}, timeout=60)
             common.note_response(PRICES.format(cusip), p)
@@ -181,12 +187,16 @@ def from_inbox(fund, label, facts, holdings):
     """Data saved by the browser routine (routine/invesco.js): the holdings
     feed's lines plus the prices feed (effectiveDate, nav, marketValue,
     sharesOutstanding)."""
-    as_of = common.market_day(common.parse_date(label[:10], ["%Y-%m-%d"]))
+    as_of = common.settled_day(common.parse_date(label[:10], ["%Y-%m-%d"]))
     rows = [to_row(fund, as_of, label, h) for h in holdings]
     stat, so_note = None, "shares outstanding NOT found"
     so = common.to_number(facts.get("sharesOutstanding"))
     if so and facts.get("effectiveDate"):
-        d = common.parse_date(facts["effectiveDate"][:10], ["%Y-%m-%d"])
+        d = common.settled_day(common.parse_date(facts["effectiveDate"][:10], ["%Y-%m-%d"]))
+        last, nav = common.last_nav(fund), common.to_number(facts.get("nav"))
+        if last and nav and last[0] < d.isoformat() and abs(last[1] - nav) < 1e-6:
+            # The date moved but the price didn't: the new day's numbers aren't posted yet.
+            return as_of, rows, None, f"price for {d} not posted yet (still {last[0]}'s)"
         stat = common.stats_row(
             fund, d, facts["effectiveDate"], shares_outstanding=so,
             net_assets_usd=common.to_number(facts.get("marketValue")),

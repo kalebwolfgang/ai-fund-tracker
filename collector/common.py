@@ -277,6 +277,25 @@ def market_day(d):
     return d if is_trading_day(d) else previous_trading_day(d)
 
 
+def closes_at(d):
+    """When New York trading ends that day: 4pm Eastern, or 1pm on the usual half days."""
+    from zoneinfo import ZoneInfo
+    half = (d.month, d.day) in ((12, 24), (7, 3)) or d == _nth_weekday(d.year, 11, 3, 4) + dt.timedelta(days=1)
+    return dt.datetime.combine(d, dt.time(13 if half else 16), ZoneInfo("America/New_York"))
+
+
+def settled_day(d, at=None):
+    """The trading day a company's date can really stand for. A fund's end-of-day holdings
+    can't exist before that day's trading is over, so a date whose close is still to come
+    means the last finished trading day. (Invesco dated its Dec 23, 2026 holdings Dec 24 at
+    8am on Dec 24.) Weekends and holidays go back to the trading day before, as in market_day."""
+    at = at or dt.datetime.fromisoformat(COLLECTED_AT.replace("Z", "+00:00"))
+    d = market_day(d)
+    while at < closes_at(d):
+        d = previous_trading_day(d)
+    return d
+
+
 def parse_date(text, formats):
     """Try several date formats and return a date."""
     s = str(text).strip()
@@ -547,10 +566,11 @@ def holdings_path(fund, as_of):
 
 def save_holdings(fund, as_of, rows):
     """Save one fund's holdings for one date. Saves nothing if that date already exists.
-    A weekend or holiday date is filed under the trading day before it (see
-    market_day); the company's own label stays in as_of_label."""
-    if not is_trading_day(as_of):
-        as_of = market_day(as_of)
+    A weekend or holiday date, or a day whose trading isn't over yet, is filed under the
+    last finished trading day (see settled_day); the company's own label stays in as_of_label."""
+    day = settled_day(as_of)
+    if day != as_of:
+        as_of = day
         for r in rows:
             r["as_of"] = as_of.isoformat()
     path = holdings_path(fund, as_of)
@@ -608,6 +628,18 @@ def stats_row(fund, as_of, as_of_label, *, shares_outstanding=None, net_assets_u
     }
 
 
+def last_nav(fund):
+    """(date, nav) of the fund's newest saved price in data/fund_stats.csv, or None."""
+    path = os.path.join(DATA, "fund_stats.csv")
+    best = None
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["fund"] == fund and to_number(r["nav"]) and (best is None or r["as_of"] > best[0]):
+                    best = (r["as_of"], to_number(r["nav"]))
+    return best
+
+
 BENCHMARKS = ["SPY", "QQQ"]   # compared against on the website; prices only, not holdings
 
 
@@ -648,7 +680,10 @@ def save_benchmark(ticker, prices):
 
 
 def save_stats(stats):
-    """Add one row per fund per as_of date to data/fund_stats.csv (no duplicates)."""
+    """Add one row per fund per as_of date to data/fund_stats.csv (no duplicates).
+    Dates follow the same rule as holdings (see settled_day)."""
+    for s in stats:
+        s["as_of"] = settled_day(dt.date.fromisoformat(s["as_of"])).isoformat()
     path = os.path.join(DATA, "fund_stats.csv")
     existing = {}
     if os.path.exists(path):
