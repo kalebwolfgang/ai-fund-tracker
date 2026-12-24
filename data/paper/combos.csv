@@ -13,3 +13,7 @@ same_theme,category,2026-12-22,2026-12-23T19:18:10Z,live,Components and optics,L
 points_general,stock,2026-12-22,2026-12-23T19:18:10Z,live,Semiconductors and memory,SMH,BBG00ZXBJ162,MRVL,"Marvell Technology, Inc.",,BlackRock|JPMorgan|T. Rowe Price,0 topic and 3 general; 6 points
 points_general,stock,2026-12-22,2026-12-23T19:18:10Z,live,Defense,PPA,BBG001T53796,PLTR,Palantir Technologies Inc. (Class A),,BlackRock|Goldman Sachs|JPMorgan,0 topic and 3 general; 6 points
 stock_core,stock,2026-12-22,2026-12-23T19:18:10Z,live,Components and optics,LYTE,BBG0073F9RS8,LITE,Lumentum Holdings Inc,,Baron|BlackRock|JPMorgan|Janus Henderson,4 companies are buying Components and optics; 4 of them own this stock
+same_stock,category,2026-12-23,2026-12-24T13:04:40Z,live,Semiconductors and memory,SMH,,SMH,,,BlackRock|Goldman Sachs|JPMorgan|T. Rowe Price,4 companies bought MRVL
+same_theme,category,2026-12-23,2026-12-24T13:04:40Z,live,AI and software,IGV,,IGV,,,Baron|Janus Henderson|Neuberger Berman|Roundhill|TCW,"5 companies buying, 1 selling"
+vs_crowd,category,2026-12-23,2026-12-24T13:04:40Z,live,Defense,PPA,,PPA,,,BlackRock|Goldman Sachs|JPMorgan,"3 companies buying, 1 selling; investors pulled 1.2% out of its funds"
+stock_same,stock,2026-12-23,2026-12-24T13:04:40Z,live,Semiconductors and memory,SMH,BBG00ZXBJ162,MRVL,"Marvell Technology, Inc.",,BlackRock|Goldman Sachs|JPMorgan|T. Rowe Price,"4 companies bought it, 0 sold"
