@@ -730,7 +730,7 @@ def build():
         for d in fund_dates[fund]:
             with open(os.path.join(common.DATA, "holdings", fund, d + ".csv"), encoding="utf-8") as f:
                 known[(fund, d)] = (next(csv.DictReader(f), None) or {}).get("collected_at") or ""
-    write("combos.json", combos.build(all_dates, builds, funds, stats, known))
+    write("combos.json", combos.build(all_dates, builds, funds, stats, known, slim))
     labels.log(builds.area_of)
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:

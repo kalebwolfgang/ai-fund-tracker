@@ -37,6 +37,9 @@ niche company that goes first can be a topic fund).
 "Buying" means shares bought by choice (collector/buildup.py): price gains and evenly spread new
 cash don't count, and only manager-run funds count.
 
+Two short ones buy ONE STOCK on a down day and hold it 5 trading days, compared with SPY and QQQ
+(added Dec 24, 2026; rules in collector/dips.py): dip_buyer and breather.
+
 THE PRETEND TRADE. One ETF per category, fixed ahead of time in category_etfs.csv. Bought at the
 first close after the tracker GOT the data (known_at), never by the date on the holdings: some
 companies post days late, and those days count against the trade. Then checked 5, 10 and 21 trading days later (21 is about a
@@ -50,11 +53,12 @@ data/paper/combos.csv is only ever added to. Rows from before the rules existed 
 only be at a close that hadn't happened yet.
 """
 import csv
+import datetime as dt
 import os
 import statistics
 from collections import defaultdict
 
-from collector import buildup, common, market, prices
+from collector import buildup, common, dips, market, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "combos.csv")
 COLUMNS = ["combo", "kind", "date", "known_at", "logged", "theme", "etf", "id", "symbol", "name", "abroad", "companies", "detail"]
@@ -93,7 +97,17 @@ COMBOS = [
 ]
 
 
-BY_STOCK = {"stock_same", "points_mix", "points_topic", "points_general"}     # these can fire for several stocks in a category
+SHORT = {k for k, _, _ in dips.RULES}         # held 5 trading days, compared with QQQ instead of a category ETF
+SHORT_MAIN = 5
+BY_STOCK = {"stock_same", "points_mix", "points_topic", "points_general"} | SHORT     # these can fire for several stocks in a category
+
+
+def main_check(combo):
+    return SHORT_MAIN if combo in SHORT else MAIN
+
+
+def cooldown(combo):
+    return SHORT_MAIN if combo in SHORT else COOLDOWN
 
 
 def category_etfs():
@@ -302,9 +316,9 @@ def _known(known, builds, d, companies):
     return max(ts, default="")
 
 
-def build(all_dates, builds, funds, stats, known):
+def build(all_dates, builds, funds, stats, known, slim=None):
     etfs = category_etfs()
-    tr = market.total_returns(set(etfs.values()) | {"SPY"})
+    tr = market.total_returns(set(etfs.values()) | {"SPY", "QQQ"})
     days = sorted(tr.get("SPY", {}))
     rows, fresh = [], not os.path.exists(LEDGER)
     if not fresh:
@@ -313,6 +327,9 @@ def build(all_dates, builds, funds, stats, known):
     pos = {d: i for i, d in enumerate(all_dates)}
     first_buy, sellers, added, now = {}, {}, [], None
     symbol, listed = market.symbols_by_id(), prices.exchanges()
+    px, traded = dips.load_prices(slim or {}, listed, symbol)
+    short_days = [d for d in sorted(px) if common.is_trading_day(dt.date.fromisoformat(d))]
+    ready = dips.ready_day(px, short_days)
     for i, d in enumerate(all_dates):
         p = picture(builds, d, first_buy)
         p["date"], p["days"] = d, all_dates
@@ -323,9 +340,11 @@ def build(all_dates, builds, funds, stats, known):
         flow = investor_flow(funds, stats, all_dates[max(0, i - LOOK):i + 1])
         p["flow"] = flow
         found = [(*x, "") for x in fires(p, first_buy, flow, tr, etfs, builds)] + stock_fires(p, etfs, builds)
+        if d == ready and d >= dips.START:
+            found += dips.fires(px, traded, builds, d, short_days)
         for combo, t, cs, detail, k in found:
             live = d >= START
-            if any(live == (r["logged"] == "live") and r["combo"] == combo and r["theme"] == t and (combo not in BY_STOCK or r["id"] == k) and r["date"] in pos and abs(pos[r["date"]] - i) < COOLDOWN
+            if any(live == (r["logged"] == "live") and r["combo"] == combo and r["theme"] == t and (combo not in BY_STOCK or r["id"] == k) and r["date"] in pos and abs(pos[r["date"]] - i) < cooldown(combo)
                    for r in rows + added):
                 continue
             if combo in ("points_topic", "points_general") and any(     # keeps the three groups apart
@@ -336,7 +355,7 @@ def build(all_dates, builds, funds, stats, known):
             added.append({"combo": combo, "kind": "stock" if k else "category", "id": k, "name": name,
                           "symbol": symbol.get(k, "") if k else etfs[t],
                           "abroad": "yes" if k and "US" not in listed.get(k, {"US"}) else "", "date": d, "known_at": common.COLLECTED_AT,
-                          "logged": "live" if live else "practice", "theme": t, "etf": etfs[t],
+                          "logged": "live" if live else "practice", "theme": t, "etf": "QQQ" if combo in SHORT else etfs[t],
                           "companies": "|".join(sorted(cs)), "detail": detail})
     if added or fresh:
         os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
@@ -351,6 +370,7 @@ def build(all_dates, builds, funds, stats, known):
     trades = [_score(r, tr, days, etfs, all_dates, sellers, known, builds) for r in rows]
     return {"checks": list(CHECKS), "main": MAIN, "combos": [_total(k, n, h, trades) for k, n, h in COMBOS],
             "point_combos": [_total(k, n, h, trades) for k, n, h in POINT_COMBOS],
+            "short_combos": [_total(k, n, h, trades) for k, n, h in dips.RULES], "short_main": SHORT_MAIN,
             "points": _point_board(now, builds) if now else [], "enough": ENOUGH,
             "stock_combos": [_total(k, n, h, trades) for k, n, h in STOCK_COMBOS],
             "trades": sorted(trades, key=lambda t: (t["date"], t["combo"]), reverse=True)[:300],
@@ -365,7 +385,7 @@ def _change(tr, s, a, b):
 
 def _against(tr, trade, etfs, a, b):
     """The trade's return, and its lead on SPY and on `any`: for a category the average of all the
-    category ETFs, for a stock its own category's ETF."""
+    category ETFs, for a stock its own category's ETF (QQQ for the short trades)."""
     r, spy = _change(tr, trade["symbol"], a, b), _change(tr, "SPY", a, b)
     peers = [trade["etf"]] if trade["kind"] == "stock" else sorted(set(etfs.values()))
     rest = [v for v in (_change(tr, e, a, b) for e in peers) if v is not None]
@@ -394,7 +414,7 @@ def _score(r, tr, days, etfs, all_dates, sellers, known, builds):
         if i + n < len(days):
             t["results"][str(n)] = _against(tr, r, etfs, buy, days[i + n])
     end = days[i + MAIN] if i + MAIN < len(days) else None
-    for d in all_dates:                      # did half of the companies behind it turn into sellers?
+    for d in [] if r["combo"] in SHORT else all_dates:                      # did half of the companies behind it turn into sellers?
         if d <= r["date"]:
             continue
         left = set(t["companies"]) & sellers.get(d, {}).get(r["id"] or r["theme"], set())
@@ -404,7 +424,7 @@ def _score(r, tr, days, etfs, all_dates, sellers, known, builds):
                 t["early"] = dict(_against(tr, r, etfs, buy, out) or {}, sold=out)
             break
     t["late"] = sum(1 for d in days if r["date"] < d <= buy) - 1      # days lost to late files
-    t["status"] = "done" if t["results"].get(str(MAIN)) else "sold early" if t["early"] else "holding"
+    t["status"] = "done" if t["results"].get(str(main_check(r["combo"]))) else "sold early" if t["early"] else "holding"
     return t
 
 

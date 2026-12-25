@@ -725,22 +725,23 @@
 
   /* ---------- Combos: managers' moves point at a category, and its ETF is the pretend buy ---------- */
   async function combosPage() {
-    const c = Object.assign({point_combos: [], points: [], enough: 5}, await get('combos.json'));
+    const c = Object.assign({point_combos: [], short_combos: [], short_main: 5, points: [], enough: 5}, await get('combos.json'));
     const dash = '<span class="muted">-</span>';
     const pts = (v) => v == null ? dash : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
-    const NAME = Object.fromEntries(c.combos.concat(c.stock_combos, c.point_combos).map((x) => [x.key, x.name]));
+    const NAME = Object.fromEntries(c.combos.concat(c.stock_combos, c.point_combos, c.short_combos).map((x) => [x.key, x.name]));
     const STATE = {waiting: 'Waiting to buy', holding: 'Holding', done: 'Done', 'no price': 'No price yet', 'sold early': 'Sold early', practice: 'Practice, not scored'};
     page('<h1>Combos</h1><p class="lede">When several managers\' moves point the same way, this pretends to buy what they point at and hold it for a month. ' +
       'Every pretend buy is at the first close after the tracker actually got the data, not the date on the holdings.</p>' +
       '<h2>Buying the category</h2><p class="note">Buys the category\'s ETF. Average after about a month (21 trading days). It should beat both SPY and a category picked at random. Under 20 or so finished trades, treat it as luck.</p><div id="c-score"></div>' +
       '<h2>Buying the group\'s stock</h2><p class="note">Buys the one stock the group agrees on. It should beat both SPY and its own category\'s ETF, or owning the ETF is simpler.</p><div id="c-stocks"></div>' +
+      '<h2>Buying a down day</h2><p class="note">Short trades: buys one stock managers like after it falls against its category, and holds it for a week (5 trading days). It should beat both SPY and QQQ. Started with holdings of Dec 24, 2026.</p><div id="c-short"></div>' +
       '<h2>Topic funds against general funds</h2><p class="note">A topic fund (optics, space) can only own its topic, so buying a stock there is 1 point. A general fund could have bought anything, so it is 2. Sellers take the same points away, and each company counts once per kind. The three groups show which kind of buying is worth following.</p><div id="c-points"></div>' +
       '<h2>Stocks with the most points</h2><p class="note">Managers\' moves over the last 20 trading days, two companies or more. ' + c.enough + ' points with both kinds buying starts a pretend trade.</p><div id="c-top"></div>' +
       '<h2>Where each category stands</h2><p class="note">Buying and selling by general funds over the last 20 trading days (topic funds can only own their topic, so they have no say here). ' + (c.through ? 'Holdings through ' + shortDay(c.through) + '.' : '') + '</p><div id="c-board"></div>' +
       '<h2>Every pretend trade</h2><p class="note">"Got the data" is when the last file needed came in and the rule fired; the pretend buy is the next close after that. "Sold early" is what you would have made leaving once half of the managers behind it turned into sellers.</p><div id="c-log"></div>');
     const cos = (xs) => xs.length ? '<b>' + xs.length + '</b><span class="sub" style="white-space:normal;max-width:240px">' + esc(xs.join(', ')) + '</span>' : dash;
     const m = String(c.main);
-    const score = (id, rows, anyLabel) => mount(id, table([
+    const score = (id, rows, anyLabel, m = String(c.main)) => mount(id, table([
       {key: 'name', label: 'Combo', render: (x) => '<b>' + esc(x.name) + '</b><span class="sub" style="white-space:normal;max-width:340px">' + esc(x.help) + '</span>'},
       {key: 'fired', label: 'Trades', num: true},
       {key: 'n', label: 'Finished', num: true, sortValue: (x) => x[m].n, render: (x) => x[m].n},
@@ -752,6 +753,9 @@
     score('#c-score', c.combos, 'Against a random category');
     score('#c-stocks', c.stock_combos, 'Against its category ETF');
     score('#c-points', c.point_combos, 'Against its category ETF');
+    const isShort = new Set(c.short_combos.map((x) => x.key));
+    const end = (t) => t.results[isShort.has(t.combo) ? String(c.short_main) : m];
+    score('#c-short', c.short_combos, 'Against QQQ', String(c.short_main));
     if (!c.points.length) main.querySelector('#c-top').innerHTML = '<p class="empty-sm">No stock has been bought by two companies yet.</p>';
     else mount('#c-top', table([
       {key: 'name', label: 'Stock', render: (x) => '<a href="' + stockHref(x.id) + '"><span class="tk">' + esc(tkOrName(x)) + '</span></a><span class="sub">' + esc(x.name) + '</span>'},
@@ -771,7 +775,7 @@
       {key: 'flow', label: 'Investor money', num: true, render: (x) => x.flow == null ? dash : signed(x.flow, 1)},
     ], c.board, {}));
     if (!c.trades.length) { main.querySelector('#c-log').innerHTML = '<p class="empty-sm">Nothing has fired yet.</p>'; return; }
-    const res = (r, stock) => r ? pts(r.ret) + '<span class="sub">' + signed(r.spy, 1) + ' vs SPY' + (r.any == null ? '' : ', ' + signed(r.any, 1) + (stock ? ' vs its ETF' : ' vs random')) + '</span>' : dash;
+    const res = (r, stock, qqq) => r ? pts(r.ret) + '<span class="sub">' + signed(r.spy, 1) + ' vs SPY' + (r.any == null ? '' : ', ' + signed(r.any, 1) + (stock ? (qqq ? ' vs QQQ' : ' vs its ETF') : ' vs random')) + '</span>' : dash;
     mount('#c-log', table([
       {key: 'date', label: 'Holdings of', render: (t) => shortDay(t.date)},
       {key: 'known_at', label: 'Got the data', render: (t) => inHand(t.known_at) + (t.late > 0 ? '<span class="sub">cost ' + plural(t.late, 'trading day') + '</span>' : '')},
@@ -779,7 +783,7 @@
       {key: 'symbol', label: 'Pretend buy', render: (t) => (t.kind === 'stock' ? '<a href="' + stockHref(t.id) + '"><span class="tk">' + esc(t.symbol || t.name) + '</span></a>' : '<b>' + esc(t.symbol) + '</b>') + '<span class="sub">' + esc(t.theme) + '</span>'},
       {key: 'detail', label: 'Why', cls: 'hide-sm', render: (t) => '<span style="white-space:normal;display:block;min-width:200px">' + esc(t.detail) + '<span class="sub" style="white-space:normal">' + esc(t.companies.join(', ')) + '</span></span>'},
       {key: 'status', label: 'Status', render: (t) => STATE[t.status] + (t.buy ? '<span class="sub">bought ' + shortDay(t.buy) + '</span>' : '')},
-      {key: 'm', label: 'After a month', num: true, sortValue: (t) => (t.results[m] || {}).spy, render: (t) => res(t.results[m], t.kind === 'stock')},
+      {key: 'm', label: 'Result', num: true, sortValue: (t) => (end(t) || {}).spy, render: (t) => res(end(t), t.kind === 'stock', isShort.has(t.combo)) + (isShort.has(t.combo) ? '<span class="sub">after a week</span>' : '')},
       {key: 'early', label: 'Sold early', num: true, cls: 'hide-sm', sortValue: (t) => (t.early || {}).spy, render: (t) => t.early && t.early.ret != null ? res(t.early, t.kind === 'stock') : dash},
     ], c.trades, {page: 25}));
   }
