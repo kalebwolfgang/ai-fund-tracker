@@ -531,6 +531,7 @@
           ((x.held_back || []).length ? '<span class="sub" title="These stayed put while the rest of the fund moved, often locked-up or private shares. Not counted as trades.">didn\'t move with the fund: ' + x.held_back.map((s) => esc(tkOrName(s))).join(', ') + '</span>' : '') +
           (x.rebalance ? '<span class="sub" title="A quarter or more of the holdings changed: usually a scheduled rebalance">rebalance</span>' : '') +
           (x.review_window ? '<span class="sub" title="' + esc(x.review_window) + '">index review week</span>' : '') +
+          ((x.deals || []).length ? '<span class="sub" title="Shares handed over because a company this fund owned was bought with stock. Not a purchase.">from a merger: ' + x.deals.map((s) => esc(tkOrName(s))).join(', ') + '</span>' : '') +
           ((x.splits || []).length ? '<span class="sub" title="Stock splits, not trades">splits: ' + x.splits.map((s) => esc(tkOrName(s))).join(', ') + '</span>' : '')},
       ], rows, {sort: 'fund', dir: 1}));
     };
@@ -731,7 +732,7 @@
     const dash = '<span class="muted">-</span>';
     const pts = (v) => v == null ? dash : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
     const NAME = Object.fromEntries(c.combos.concat(c.stock_combos, c.point_combos, c.short_combos).map((x) => [x.key, x.name]));
-    const STATE = {waiting: 'Waiting to buy', holding: 'Holding', done: 'Done', 'no price': 'No price yet', 'sold early': 'Sold early', practice: 'Practice, not scored'};
+    const STATE = {waiting: 'Waiting to buy', holding: 'Holding', done: 'Done', 'no price': 'No price yet', 'sold early': 'Sold early', practice: 'Practice, not scored', voided: 'Set aside: tracker mistake'};
     page('<h1>Combos</h1><p class="lede">When several managers\' moves point the same way, this pretends to buy what they point at and hold it for a month. ' +
       'Every pretend buy is at the first close after the tracker actually got the data, not the date on the holdings.</p>' +
       '<h2>Buying the category</h2><p class="note">Buys the category\'s ETF. Average after about a month (21 trading days). It should beat both SPY and a category picked at random. Under 20 or so finished trades, treat it as luck.</p><div id="c-score"></div>' +

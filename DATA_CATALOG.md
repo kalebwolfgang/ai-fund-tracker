@@ -47,6 +47,8 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | Paper trades, single stocks and areas. Some signals from before Dec 25, 2026 are in here two or three times (a late file changed their wording): count only the first per signal and stock or area in 20 days | `data/paper/signals.csv` |
 | Paper trades, baskets (since Dec 24, 2026): one row per rule and day with what it bought, when the data was in, and the VIX. A count of 0 means nothing fit that day | `data/paper/baskets.csv` |
 | Paper trades, combos | `data/paper/combos.csv` |
+| Combo trades set aside because of a tracker mistake, with the reason (they stay in `combos.csv` but aren't scored) | `data/paper/voided.csv` |
+| Companies bought with stock, found from the holdings: old stock, new stock, new shares per old share | `data/status/mergers.csv` |
 | Everything the website shows | `docs/data/` |
 
 ## Not collected

@@ -483,12 +483,13 @@ def launches():
 
 
 # ---------------------------------------------------------------- 8. new positions
-def new_positions(data, seen):
+def new_positions(data, seen, handed=None):
+    given = {(k, data.funds[f]["company"], d) for f, (got, _) in (handed or {}).items() for d, ks in got.items() for k in ks}
     prices = data.prices()
     idx = {d: i for i, d in enumerate(data.all_dates)}
     rows = []
     for (k, comp), (d, from_start) in seen.items():
-        if from_start:
+        if from_start or (k, comp, d) in given:         # handed over by a merger: not a buy
             continue
         px = prices.get(k)
         if not px:

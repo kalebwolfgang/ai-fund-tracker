@@ -48,7 +48,10 @@ average of all the category ETFs over the same days: what picking a category at 
 made. A combo is only worth something if it beats both. A second score sells early, at the first
 close after half of the companies that started it are net sellers of the category.
 
-data/paper/combos.csv is only ever added to. Rows from before the rules existed are marked
+data/paper/combos.csv is only ever added to. A trade that fired because of a mistake in the tracker (not
+one that just lost money) is listed with its reason in data/paper/voided.csv: it stays visible, isn't
+scored, and doesn't stop the same combo from firing for real.
+ Rows from before the rules existed are marked
 "practice" and never scored. known_at is when the rule actually fired, so the pretend buy can
 only be at a close that hadn't happened yet.
 """
@@ -61,6 +64,7 @@ from collections import defaultdict
 from collector import common, dips, market, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "combos.csv")
+VOIDED = os.path.join(common.DATA, "paper", "voided.csv")          # combo, date, id, reason, noted
 COLUMNS = ["combo", "kind", "date", "known_at", "logged", "theme", "etf", "id", "symbol", "name", "abroad", "companies", "detail"]
 LOOK = 20                 # trading days looked back
 CHECKS = (5, 10, 21)
@@ -316,6 +320,13 @@ def _known(known, builds, d, companies):
     return max(ts, default="")
 
 
+def voided():
+    if not os.path.exists(VOIDED):
+        return {}
+    with open(VOIDED, newline="", encoding="utf-8") as f:
+        return {(r["combo"], r["date"], r["id"]): r["reason"] for r in csv.DictReader(f)}
+
+
 def build(all_dates, builds, funds, stats, known, slim=None, px=None, traded=None):
     etfs = category_etfs()
     tr = market.total_returns(set(etfs.values()) | {"SPY", "QQQ"})
@@ -324,6 +335,8 @@ def build(all_dates, builds, funds, stats, known, slim=None, px=None, traded=Non
     if not fresh:
         with open(LEDGER, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
+    void = voided()
+    good = [r for r in rows if (r["combo"], r["date"], r["id"]) not in void]
     pos = {d: i for i, d in enumerate(all_dates)}
     first_buy, sellers, added, now = {}, {}, [], None
     symbol, listed = market.symbols_by_id(), prices.exchanges()
@@ -346,11 +359,11 @@ def build(all_dates, builds, funds, stats, known, slim=None, px=None, traded=Non
         for combo, t, cs, detail, k in found:
             live = d >= START
             if any(live == (r["logged"] == "live") and r["combo"] == combo and r["theme"] == t and (combo not in BY_STOCK or r["id"] == k) and r["date"] in pos and abs(pos[r["date"]] - i) < cooldown(combo)
-                   for r in rows + added):
+                   for r in good + added):
                 continue
             if combo in ("points_topic", "points_general") and any(     # keeps the three groups apart
                     r["combo"] == "points_mix" and r["id"] == k and r["date"] in pos and i - pos[r["date"]] < COOLDOWN
-                    for r in rows + added):
+                    for r in good + added):
                 continue
             name = (builds.names.get(k) or ("",))[0] if k else ""
             added.append({"combo": combo, "kind": "stock" if k else "category", "id": k, "name": name,
@@ -368,7 +381,7 @@ def build(all_dates, builds, funds, stats, known, slim=None, px=None, traded=Non
         rows += added
     own = market.carry_stopped(market.total_returns({r["symbol"] for r in rows if r["kind"] == "stock"}, "stocks"), days)
     tr = {**own, **tr}
-    trades = [_score(r, tr, days, etfs, all_dates, sellers, known, builds) for r in rows]
+    trades = [_score(r, tr, days, etfs, all_dates, sellers, known, builds, void) for r in rows]
     return {"checks": list(CHECKS), "main": MAIN, "combos": [_total(k, n, h, trades) for k, n, h in COMBOS],
             "point_combos": [_total(k, n, h, trades) for k, n, h in POINT_COMBOS],
             "short_combos": [_total(k, n, h, trades) for k, n, h in dips.RULES], "short_main": SHORT_MAIN,
@@ -395,10 +408,13 @@ def _against(tr, trade, etfs, a, b):
     return {"ret": round(r, 2), "spy": round(r - spy, 2), "any": round(r - statistics.mean(rest), 2) if rest else None}
 
 
-def _score(r, tr, days, etfs, all_dates, sellers, known, builds):
+def _score(r, tr, days, etfs, all_dates, sellers, known, builds, void=()):
     t = dict(r, companies=r["companies"].split("|"), buy=None, results={}, early=None)
     if r["logged"] == "practice":
         t["status"] = "practice"
+        return t
+    if (r["combo"], r["date"], r["id"]) in void:
+        t["status"], t["why"] = "voided", void[(r["combo"], r["date"], r["id"])]
         return t
     if r["kind"] == "stock" and r["symbol"] not in tr and prices.first_close(r["known_at"], days):
         t["status"] = "no price"             # fetched on the next run, unless the source can't find it
@@ -430,7 +446,7 @@ def _score(r, tr, days, etfs, all_dates, sellers, known, builds):
 
 
 def _total(key, name, help_, trades):
-    ts = [t for t in trades if t["combo"] == key and t["logged"] != "practice"]
+    ts = [t for t in trades if t["combo"] == key and t["logged"] != "practice" and t["status"] != "voided"]
     out = {"key": key, "name": name, "help": help_, "fired": len(ts)}
     for n in CHECKS:
         done = [t["results"][str(n)] for t in ts if t["results"].get(str(n))]

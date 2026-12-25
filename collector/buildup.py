@@ -29,6 +29,9 @@ THEMES. A stock's theme here is the one whose funds hold the most of it on avera
 if that is clearly ahead (THEME_LEAD); otherwise the website's usual label. The usual
 label goes by dollars, so big AI funds pull in stocks like SpaceX or Eli Lilly.
 
+MERGERS. Shares handed to a fund because a company it owned was bought with stock are
+not a purchase, and the bought-out company leaving is not a sale (collector/mergers.py).
+
 SWAPS. Some funds own part of a stock through swaps. Swap shares are added to the
 stock's own shares, so moving from one to the other isn't a buy or a sale.
 """
@@ -140,8 +143,9 @@ def _split_factor(splits, k, d0, d1):
     return f
 
 
-def compare(days, dates, i, n, so, assets, splits):
-    """One fund, file i against file i-n. Returns None when it can't be judged."""
+def compare(days, dates, i, n, so, assets, splits, got=None, gone=None):
+    """One fund, file i against file i-n. Returns None when it can't be judged.
+    `got` and `gone`: shares handed over by mergers and stocks bought out (collector/mergers.py), by date."""
     j = i - n
     if j < 0:
         return None
@@ -156,9 +160,15 @@ def compare(days, dates, i, n, so, assets, splits):
         x = a.get(k)
         return None if x is None or x["shares"] is None else x["shares"] * _split_factor(splits, k, d0, d1)
 
+    span = [d for d in dates[j + 1:i + 1]]
+    handed, bought_out = Counter(), set()
+    for d in span:
+        bought_out |= (gone or {}).get(d, set())
+        for k, x in ((got or {}).get(d) or {}).items():
+            handed[k] += x * _split_factor(splits, k, d, d1)
     ratios = []
     for k in a.keys() & b.keys():
-        s0 = before(k)
+        s0 = before(k) if k not in handed else None
         if s0 and b[k]["shares"] and a[k]["main"] == b[k]["main"]:
             ratios.append(b[k]["shares"] / s0)
     med = statistics.median(ratios) if len(ratios) >= MIN_HOLDINGS else 1.0
@@ -171,6 +181,10 @@ def compare(days, dates, i, n, so, assets, splits):
         if (x and x["shares"] is None) or (y and y["shares"] is None) or (x and y and x["main"] != y["main"]):
             continue
         s0, s1 = (before(k) if x else 0.0), (y["shares"] if y else 0.0)
+        if k in bought_out and not y:
+            continue                        # the company was bought out: not a sale
+        if k in handed:                     # a merger's shares are not a purchase (and selling only those is not a sale)
+            s0 += min(handed[k], max(0.0, s1 - s0))
         p1 = y["price"] if y else x["price"] / _split_factor(splits, k, d0, d1)
         w0 = x["value"] / na0 * 100 if x else 0.0
         w1 = y["value"] / na * 100 if y else 0.0
@@ -181,6 +195,7 @@ def compare(days, dates, i, n, so, assets, splits):
                 u, v = days[dates[m - 1]].get(k), days[dates[m]].get(k)
                 if v and v["shares"]:
                     su = (u["shares"] or 0) * _split_factor(splits, k, dates[m - 1], dates[m]) if u else 0
+                    su += ((got or {}).get(dates[m]) or {}).get(k, 0)
                     steps += v["shares"] > su * 1.005
             bought[k] = {"usd": usd, "pts": usd / na * 100, "times": s1 / (s0 * hi) if s0 else None, "w0": w0, "w1": w1,
                          "days": steps, "new": not s0}
@@ -194,7 +209,7 @@ def compare(days, dates, i, n, so, assets, splits):
     # investors' own withdrawals as what paid for it.
     if B and so.get(d0) and so.get(d1):
         S = max(S, sum(max(0.0, before(k) * min(1.0, q) - (b[k]["shares"] if k in b else 0)) * a[k]["price"]
-                       for k in a if a[k]["shares"] and (k not in b or b[k]["shares"])))
+                       for k in a if a[k]["shares"] and (k not in b or b[k]["shares"]) and not (k in bought_out and k not in b)))
     rot = min(1.0, S / B) if B else 0.0
     paid = "rotation" if rot >= 0.5 else "new cash" if cash_in >= 0.5 * (B - S) and cash_in > 0 else "own cash"
     return {"from": d0, "to": d1, "assets": na, "bought": bought, "sold": sold, "bought_usd": B, "sold_usd": S,
@@ -233,7 +248,8 @@ def summary(r):
 class Builds:
     """Works out every manager-run fund's moves once; the paper trades and the website share it."""
 
-    def __init__(self, funds, fund_dates, slim, stats, recs, stock_list, names, swaps, ids):
+    def __init__(self, funds, fund_dates, slim, stats, recs, stock_list, names, swaps, ids, handed=None):
+        self.handed = handed or {}            # fund -> (shares handed over by mergers, stocks bought out), by date
         self.funds, self.area_of, self.names = funds, stock_themes(stock_list, funds), names
         self.managers = [f for f in funds if is_manager(funds[f])]
         splits = defaultdict(lambda: defaultdict(list))
@@ -275,7 +291,8 @@ class Builds:
             return None
         key = (f, i, n)
         if key not in self._memo:
-            self._memo[key] = compare(self._days[f], ds, i, n, self._so[f], self._na[f], self._splits[f])
+            self._memo[key] = compare(self._days[f], ds, i, n, self._so[f], self._na[f], self._splits[f],
+                                      *self.handed.get(f, ({}, {})))
         return self._memo[key]
 
     def theme_moves(self, r, f):

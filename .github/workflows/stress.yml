@@ -22,4 +22,5 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt freezegun
       - run: python tests/checks.py
+      - run: python tests/stress_mergers.py
       - run: python tests/stress_paper.py 1 2

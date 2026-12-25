@@ -18,7 +18,8 @@ previous file):
   - added:  the stock is in today's file and not in the previous one
   - sold:   the stock was in the previous file and is gone today
   - raised / cut: the fund's share count of the stock moved by 10% or more
-    beyond the fund's own overall move that day. ETFs grow and shrink as
+    beyond the fund's own overall move that day. Shares handed over when a company
+    was bought with stock are not a trade (collector/mergers.py). ETFs grow and shrink as
     investors buy and sell the ETF, which moves every position by the same
     amount; taking out the fund's typical (median) move keeps that from
     counting as buying or selling.
@@ -39,7 +40,7 @@ import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, papercheck, prices, common, health, insights, labels
+from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -273,7 +274,7 @@ def share_moves(prev, cur):
     return pct
 
 
-def compare(prev, cur, flow=None):
+def compare(prev, cur, flow=None, got=None, gone=()):
     """Changes between two days of one fund's stock lines.
 
     An ETF that takes in or pays out money buys or sells a slice of every
@@ -282,7 +283,9 @@ def compare(prev, cur, flow=None):
     timing is known (see insights.learn_offsets); otherwise the median move of
     the fund's holdings stands in for it. When the holdings all moved together
     by much more than the money did, the whole fund was resized on purpose:
-    that is shown once (broad_change_pct) instead of as a change in every stock."""
+    that is shown once (broad_change_pct) instead of as a change in every stock.
+    `got` is shares a merger handed the fund since the file before and `gone` the stocks that
+    were bought out (collector/mergers.py): neither is a trade."""
     pct = share_moves(prev, cur)
     median = statistics.median(pct.values()) if pct else 0.0
     base, broad = median, None
@@ -310,14 +313,25 @@ def compare(prev, cur, flow=None):
     def usd(v):
         return round(abs(v)) if v is not None else None
 
-    for k in cur.keys() - prev.keys():
+    out["deals"] = []
+    before = {}                                 # what the fund had, plus what a merger handed it
+    for k, n in (got or {}).items():
+        out["deals"].append(item(k, cur[k], {"shares": round(n)}))
+        old = (prev[k]["shares"] if k in prev else 0) or 0
+        if not cur[k]["shares"] or (k in prev and k not in pct):
+            continue
+        before[k] = old + n
+        pct[k] = cur[k]["shares"] / before[k] - 1
+    for k in cur.keys() - prev.keys() - before.keys():
         out["added"].append(item(k, cur[k], {"weight": cur[k]["weight"], "against_flow": big_flow and flow < 0,
                                              "usd": usd(cur[k].get("value"))}))
-    for k in prev.keys() - cur.keys():
+    for k in prev.keys() - cur.keys() - set(gone):
         out["sold"].append(item(k, prev[k], {"weight_before": prev[k]["weight"], "against_flow": big_flow and flow > 0,
                                              "usd": usd(prev[k].get("value"))}))
     out["splits"] = []
     for k, p in list(pct.items()):
+        if k in before:
+            continue
         # A stock split or reverse split: shares jump by a round ratio, the price moves the
         # other way and the value hardly changes. Not a trade.
         pa, pb = prev[k].get("price"), cur[k].get("price")
@@ -338,9 +352,10 @@ def compare(prev, cur, flow=None):
             continue
         # Dollars traded: the part of the share move beyond the fund's own growth or
         # shrinking, at today's price (or the share of the old value when shares aren't known).
-        sh, px = prev[k].get("shares"), cur[k].get("price") or prev[k].get("price")
-        traded = adj * sh * px if sh and px else (adj * prev[k]["value"] if prev[k].get("value") is not None else None)
-        extra = {"change_pct": round(adj * 100, 1), "weight": cur[k]["weight"], "weight_before": prev[k]["weight"],
+        was = prev.get(k) or {}
+        sh, px = before.get(k) or was.get("shares"), cur[k].get("price") or was.get("price")
+        traded = adj * sh * px if sh and px else (adj * was["value"] if was.get("value") is not None else None)
+        extra = {"change_pct": round(adj * 100, 1), "weight": cur[k]["weight"], "weight_before": was.get("weight"),
                  "against_flow": big_flow and (adj > 0) != (flow > 0), "usd": usd(traded)}
         out["raised" if adj > 0 else "cut"].append(item(k, cur[k], extra))
     n = sum(len(out[x]) for x in ("added", "sold", "raised", "cut"))
@@ -533,6 +548,12 @@ def build():
     windows = health.review_windows(all_dates)
     recent_files = {}
 
+    # Companies bought with stock: the shares a fund was handed are not a purchase.
+    held_days = {f: [(d, {k: x["shares"] for k, x in stocks_.items()}) for d, _, stocks_ in rows] for f, rows in loaded.items()}
+    deals = mergers.known(held_days, {f: v["company"] for f, v in funds.items()}, seen_names)
+    handed = {f: mergers.handed(deals, rows) for f, rows in held_days.items()} if deals else {}
+    held_days = None
+
     # Second pass: compare each day with the one before.
     for fund, dates in fund_dates.items():
         info = funds[fund]
@@ -542,7 +563,8 @@ def build():
         for d, lines, stocks in loaded[fund]:
             if prev is not None:
                 flow = insights.flow_for(fund, d, dates, stats[fund], offsets.get(info["company"]))
-                c = compare(prev[1], stocks, flow)
+                got, gone = handed.get(fund, ({}, {}))
+                c = compare(prev[1], stocks, flow, got.get(d), gone.get(d, ()))
                 c.update({"fund": fund, "bucket": info["bucket"], "date": d, "previous_date": prev[0],
                           "review_window": windows.get(d)})
                 history.append(c)
@@ -763,7 +785,7 @@ def build():
     # Paper trading: signals logged to data/paper/signals.csv and scored (no AI, no real money).
     area_of = {st["id"]: st.get("theme") or "" for st in stock_list}
     # Build-ups and rotation: what managers chose to buy and sell over 5 and 20 days, in shares.
-    builds = buildup.Builds(funds, fund_dates, slim, stats, all_recs, stock_list, names, swaps, load_ids())
+    builds = buildup.Builds(funds, fund_dates, slim, stats, all_recs, stock_list, names, swaps, load_ids(), handed)
     write("signals/buildups.json", builds.page(all_dates, flows))
     write("paper.json", paper.build(all_dates, all_recs, slim, seen_names, stats, funds, area_of, builds))
     # Combos: managers' moves point at a category, and its ETF is the pretend buy (collector/combos.py).
@@ -824,7 +846,7 @@ def build():
     write("signals/marks.json", insights.private_marks(data))
     write("signals/flows.json", insights.theme_flows(data, flows))
     write("signals/launches.json", insights.launches())
-    write("signals/newbuys.json", insights.new_positions(data, seen))
+    write("signals/newbuys.json", insights.new_positions(data, seen, handed))
     write("signals/exits.json", insights.exits(data))
     write("signals/crowding.json", {"rows": crowd[:300],
                                      "outflow": sorted(({"id": x["id"], "name": x["name"], "ticker": x["ticker"],
