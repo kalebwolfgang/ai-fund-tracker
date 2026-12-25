@@ -7,6 +7,7 @@ the newest files on every run:
   - a file has the WRONG DAY when its stock prices are another day's in other companies'
     files (see collector/daycheck.py),
   - a day is LOST when a fund has files before and after it but none for it.
+  - the paper trading stalled, crashed or shows an impossible score (collector/papercheck.py).
 A lost day is reported once (data/status/alarms.csv), so the alarm doesn't repeat it.
 Plain Python, no AI.
 """
@@ -17,7 +18,7 @@ import sys
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from collector import common, daycheck
+from collector import common, daycheck, papercheck
 from collector.health import trading_days
 
 LOG = os.path.join(common.DATA, "status", "alarms.csv")
@@ -68,9 +69,12 @@ def main():
     wrong = daycheck.wrong_days(due)
     for company, said, really, fs in wrong:
         print(f"::error::WRONG DAY: {company} files dated {said} hold {really}'s prices ({', '.join(fs)})")
-    if late or new or wrong:
+    paper = papercheck.problems(due)
+    for x in paper:
+        print(f"::error::PAPER {x}")
+    if late or new or wrong or paper:
         sys.exit(1)
-    print(f"All funds have their {due} file; no lost days.")
+    print(f"All funds have their {due} file; no lost days; paper trading is recording.")
 
 
 if __name__ == "__main__":

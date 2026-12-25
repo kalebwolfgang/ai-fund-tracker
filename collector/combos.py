@@ -366,7 +366,7 @@ def build(all_dates, builds, funds, stats, known, slim=None, px=None, traded=Non
                 w.writeheader()
             w.writerows(added)
         rows += added
-    own = market.total_returns({r["symbol"] for r in rows if r["kind"] == "stock"}, "stocks")
+    own = market.carry_stopped(market.total_returns({r["symbol"] for r in rows if r["kind"] == "stock"}, "stocks"), days)
     tr = {**own, **tr}
     trades = [_score(r, tr, days, etfs, all_dates, sellers, known, builds) for r in rows]
     return {"checks": list(CHECKS), "main": MAIN, "combos": [_total(k, n, h, trades) for k, n, h in COMBOS],
@@ -403,7 +403,7 @@ def _score(r, tr, days, etfs, all_dates, sellers, known, builds):
     if r["kind"] == "stock" and r["symbol"] not in tr and prices.first_close(r["known_at"], days):
         t["status"] = "no price"             # fetched on the next run, unless the source can't find it
         return t
-    # Days both the stock and SPY traded, so every comparison covers the same days.
+    # Days both the stock and SPY traded (see market.carry_stopped for one that stopped), so every comparison covers the same days.
     days = [d for d in days if d in tr.get(r["symbol"], {})] if r["symbol"] in tr else days
     buy = prices.first_close(r["known_at"], days, bool(r["abroad"]))
     if not buy:

@@ -1,0 +1,24 @@
+name: Stress test
+
+# Runs the paper-trading code on made-up markets where things go wrong (see
+# tests/stress_paper.py) whenever the collector's code changes. Touches no data.
+on:
+  push:
+    branches: [main]
+    paths: ["collector/**", "tests/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt freezegun
+      - run: python tests/stress_paper.py 1 2

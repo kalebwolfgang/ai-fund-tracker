@@ -14,6 +14,9 @@ One pretend trade per rule per day: buy equal amounts of the whole basket at the
   look_alike     each stock's closest look-alike is the one that moved most like it over 15 days
                  (0.85+ correlation): the 10% furthest behind their look-alike over 5 days
   twin_funds     the 5 tracked funds furthest behind other funds with the same theme over 5 days
+  quiet_buying   2+ manager companies own it. Among those stocks: the weakest 30% over 5 days that are
+                 also in the top 40% for closing near the day's high, averaged over the same 5 days
+                 (0 = closed at the day's low, 1 = at its high). Added late on Dec 24, 2026
 
 "Against its category" means minus the middle return of the US-listed stocks in it (collector/dips.py).
 
@@ -21,6 +24,12 @@ data/paper/baskets.csv is only ever added to: one row per rule and day, written 
 prices (and trading volume, where used) are in for nearly every stock. `known_at` is that moment, so
 the pretend buy is always a close that hadn't happened yet. `vix` and `vix_usual` (the 20-day
 average) are kept because research says snap-backs pay more when the market is nervous.
+
+A row with a count of 0 means the data was all in but fewer than 4 stocks fit the rule that day. No
+row means the data never came in, which collector/papercheck.py watches for.
+
+A trade is finished only when every stock in it has its price for the last day. One that was
+halted that day or stopped trading (bought out, delisted) counts at its last price.
 
 Days overlap: five baskets in a row share most of a week. `weeks` counts trades that don't overlap,
 which is the honest number of tests.
@@ -37,6 +46,7 @@ from collector import common, dips, market, prices
 LEDGER = os.path.join(common.DATA, "paper", "baskets.csv")
 COLUMNS = ["rule", "date", "known_at", "kind", "vix", "vix_usual", "count", "symbols"]
 START = "2026-12-24"
+PAGE_ROWS = 160           # newest baskets shown on the page (every one stays in the ledger and the averages)
 HOLD = 5
 BACK = 15                 # days that say what "usual" trading is
 JUMP = 1.5
@@ -47,8 +57,45 @@ RULES = [
     ("small_fund", "Small-fund favorites", "The 3 biggest bets of every manager-run fund under $250 million"),
     ("team_vote", "Team vote", "The 25 stocks that score best on five weak signs added together"),
     ("look_alike", "Look-alikes", "Stocks that fell furthest behind the one stock that usually moves with them"),
+    ("quiet_buying", "Quiet buying", "Owned by managers at 2+ companies, among the weakest over 5 days, but kept closing near the day's high"),
     ("twin_funds", "Twin funds", "The 5 funds that fell furthest behind other funds with the same theme over 5 days"),
 ]
+
+
+FULL = 0.95               # quiet_buying waits until this share of its stocks has the day's high and low
+
+
+def day_ranges(ids):
+    """day -> stock -> where it closed between the day's low (0) and high (1). Rows that can't be
+    right (no high or low, a close outside them) are left out, and so are days with no trading range."""
+    out = defaultdict(dict)
+    for p in sorted(glob.glob(os.path.join(common.DATA, "market", "stocks", "*.csv")))[-3:]:
+        with open(p, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["currency"] != "USD" or r["id"] not in ids:
+                    continue
+                try:
+                    hi, lo, c = float(r["high"]), float(r["low"]), float(r["close"])
+                except ValueError:
+                    continue
+                slack = 0.001 * c
+                if 0 < lo < hi and lo - slack <= c <= hi + slack:
+                    out[r["date"]][r["id"]] = min(1.0, max(0.0, (c - lo) / (hi - lo)))
+    return out
+
+
+def quiet_buying(px, ranges, own, days, i):
+    """The weak stocks that kept closing near the day's high, or None while prices are still coming in."""
+    span = days[i - HOLD + 1:i + 1]
+    pool = [k for k in own if len(own[k]) >= 2 and any(k in ranges.get(x, {}) for x in span)]
+    if len(pool) < 100 or any(sum(k in ranges.get(x, {}) for k in pool) < FULL * len(pool) for x in span):
+        return None
+    ks = [k for k in pool if all(k in ranges[x] for x in span) and px[days[i]].get(k) and px[days[i - HOLD]].get(k)]
+    gain = {k: px[days[i]][k] / px[days[i - HOLD]][k] - 1 for k in ks}
+    gain = {k: v for k, v in gain.items() if abs(v) < 1}
+    near = _rank({k: statistics.mean(ranges[x][k] for x in span) for k in gain})
+    weak = _rank(gain)
+    return sorted(k for k in gain if weak[k] <= 0.3 and near[k] >= 0.6)
 
 
 def dollars_traded(ids):
@@ -127,8 +174,8 @@ def look_alikes(px, days, i, held):
     return {k: float(five[a] - five[b]) for a, (k, b) in enumerate(zip(ks, best)) if c[a, b] >= 0.85}
 
 
-def stock_baskets(px, vol, traded, builds, sizes, d, days):
-    """rule -> [stock IDs] for day d. A rule is left out while its data isn't all in."""
+def stock_baskets(px, vol, traded, builds, sizes, d, days, ranges=None):
+    """rule -> [stock IDs] for day d ([] if fewer than 4 fit). A rule is left out while its data isn't all in."""
     i = days.index(d)
     if i < HOLD:
         return {}
@@ -136,7 +183,7 @@ def stock_baskets(px, vol, traded, builds, sizes, d, days):
     own, weights = owners(builds, d)
     if not week:
         return {}
-    out = {}
+    out = {"snap_back": [], "small_fund": [], "look_alike": []}
     pool = sorted((k for k in week if len(own.get(k, ())) >= 5), key=lambda k: week[k])
     if len(pool) >= 25:
         out["snap_back"] = pool[:round(len(pool) * 0.2)]
@@ -147,6 +194,7 @@ def stock_baskets(px, vol, traded, builds, sizes, d, days):
             favorites |= set(sorted(x, key=lambda k: -x[k])[:3])
     if favorites:
         out["small_fund"] = sorted(favorites)
+    out["quiet_buying"] = quiet_buying(px, ranges or {}, {k: v for k, v in own.items() if k in week}, days, i)
     gap = look_alikes(px, days, i, [k for k in week if own.get(k)])
     if len(gap) >= 100:
         out["look_alike"] = sorted(gap, key=lambda k: gap[k])[:round(len(gap) * 0.1)]
@@ -159,7 +207,7 @@ def stock_baskets(px, vol, traded, builds, sizes, d, days):
                  (_rank({k: traded.get(k, 0) for k in busy}), 1), (_rank(busy), -0.5)]
         score = {k: sum(w * p[k] for p, w in parts) for k in busy}
         out["team_vote"] = sorted(score, key=lambda k: (-score[k], k))[:25]
-    return {r: ks for r, ks in out.items() if len(ks) >= 4}
+    return {r: ks if len(ks) >= 4 else [] for r, ks in out.items() if ks is not None}
 
 
 def fund_basket(tr, funds, d, days):
@@ -187,8 +235,12 @@ def _score(row, tr, days):
     if i + HOLD >= len(days):
         return t
     end = days[i + HOLD]
-    got = [tr[s][end] / tr[s][buy] - 1 for s in t["symbols"] if buy in tr.get(s, {}) and end in tr[s]]
-    if len(got) < dips.NEARLY_ALL * len(t["symbols"]):
+    owned = [s for s in t["symbols"] if buy in tr.get(s, {})]
+    settled = i + HOLD + 10 < len(days)      # by then a price that is still missing isn't coming: use the last one
+    last = {s: max(d for d in tr[s] if d <= end) if settled else end for s in owned}
+    got = [tr[s][last[s]] / tr[s][buy] - 1 for s in owned if last[s] in tr[s]]
+    if any(end not in tr.get(s, {}) or buy not in tr[s] for s in ("SPY", "QQQ")) or \
+            (len(got) < len(t["symbols"]) and not settled) or len(got) < dips.NEARLY_ALL * len(t["symbols"]):
         t["status"] = "prices coming"
         return t
     r = statistics.mean(got) * 100
@@ -232,7 +284,7 @@ def build(px, traded, builds, funds, stats, symbol):
         return st[max(ds)]["net_assets_usd"] if ds else 0
 
     def add(rule, d, kind, symbols):
-        if (rule, d) in have or d < START or not symbols:
+        if (rule, d) in have or d < START:
             return
         v = [vix[x] for x in sorted(vix) if x <= d][-20:]
         now = vix.get(d)
@@ -243,10 +295,11 @@ def build(px, traded, builds, funds, stats, symbol):
     stock_days = [d for d in sorted(px) if common.is_trading_day(dt.date.fromisoformat(d))]
     ready = dips.ready_day(px, stock_days)
     if ready and ready >= START:
-        for rule, ks in stock_baskets(px, dollars_traded(set(px[ready])), traded, builds, sizes, ready, stock_days).items():
+        for rule, ks in stock_baskets(px, dollars_traded(set(px[ready])), traded, builds, sizes, ready, stock_days, day_ranges(set(px[ready]))).items():
             add(rule, ready, "stock", [symbol[k] for k in ks if symbol.get(k)])
-    if days:
-        add("twin_funds", days[-1], "etf", fund_basket(etf, funds, days[-1], days))
+    twins = fund_basket(etf, funds, days[-1], days) if days else []
+    if twins:
+        add("twin_funds", days[-1], "etf", twins)
     fresh = not os.path.exists(LEDGER)
     if added or fresh:
         os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
@@ -256,7 +309,7 @@ def build(px, traded, builds, funds, stats, symbol):
                 w.writeheader()
             w.writerows(added)
         rows += added
-    stocks = market.total_returns({s for r in rows if r["kind"] == "stock" for s in r["symbols"].split("|")}, "stocks")
-    trades = [_score(r, {**stocks, **{k: etf[k] for k in ("SPY", "QQQ") if k in etf}} if r["kind"] == "stock" else etf, days) for r in rows]
+    stocks = market.carry_stopped(market.total_returns({s for r in rows if r["kind"] == "stock" and r["symbols"] for s in r["symbols"].split("|")}, "stocks"), days)
+    trades = [_score(r, {**stocks, **{k: etf[k] for k in ("SPY", "QQQ") if k in etf}} if r["kind"] == "stock" else etf, days) for r in rows if r["symbols"]]
     return {"hold": HOLD, "start": START, "rules": [_total(k, n, h, trades) for k, n, h in RULES],
-            "trades": sorted(trades, key=lambda t: (t["date"], t["rule"]), reverse=True)[:120]}
+            "trades": sorted(trades, key=lambda t: (t["date"], t["rule"]), reverse=True)[:PAGE_ROWS]}

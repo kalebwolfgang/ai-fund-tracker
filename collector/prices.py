@@ -70,7 +70,7 @@ def exchanges():
     return out
 
 
-CUTOFF = (15, 30)         # US trading ends at 4pm Eastern: data in by 3:30pm leaves time to act
+CUTOFF = dt.timedelta(minutes=30)     # data in half an hour before the close leaves time to act: 3:30pm, 12:30pm on half days
 
 
 def first_close(at, days, abroad=False):
@@ -81,7 +81,7 @@ def first_close(at, days, abroad=False):
         return None
     t = dt.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ET)
     d0 = t.date().isoformat()
-    same_day = not abroad and (t.hour, t.minute) < CUTOFF and common.is_trading_day(t.date())
+    same_day = not abroad and common.is_trading_day(t.date()) and t < common.closes_at(t.date()) - CUTOFF
     return next((d for d in days if d > d0 or (d == d0 and same_day)), None)
 
 

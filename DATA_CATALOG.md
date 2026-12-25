@@ -44,7 +44,7 @@ These can be rebuilt from the saved files at any time, except the two trade logs
 | What | Where |
 |---|---|
 | Paper trades, single stocks and areas | `data/paper/signals.csv` |
-| Paper trades, baskets | `data/paper/baskets.csv` | Dec 24, 2026 | One row per rule and day: what it bought, when the data was in, and the VIX |
+| Paper trades, baskets | `data/paper/baskets.csv` | Dec 24, 2026 | One row per rule and day: what it bought, when the data was in, and the VIX. A count of 0 means nothing fit that day |
 | Paper trades, combos | `data/paper/combos.csv` |
 | Everything the website shows | `docs/data/` |
 

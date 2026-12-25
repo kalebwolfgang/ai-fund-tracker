@@ -16,6 +16,7 @@ Trading ideas found in the data, written down exactly so the rules can't drift. 
 | 8. Avoid rules: Sprinter, Lone Chaser | Parked, look again later | Dec 24, 2026 |
 | 9. Look-alikes | Paper trading (basket) | Dec 24, 2026 |
 | 10. Twin Funds | Paper trading (basket) | Dec 24, 2026 |
+| 11. Quiet Buying | Paper trading (basket) | Dec 24, 2026 |
 
 All results are on the Combos page. Single-stock rules are in `collector/dips.py`, baskets in `collector/baskets.py`.
 
@@ -95,12 +96,27 @@ The professional version is called pairs trading. For each stock owned by a mana
 
 Snap-back for whole funds: buy the 5 tracked funds furthest behind other funds with the same theme over 5 days, hold 5. The only idea here tested on two years (492 start days): +0.65% a week against SPY +0.24% and QQQ +0.32%, and +0.39 points against its twins. Beat both SPY and QQQ half the time. The edge was zero in calm markets and about 0.5 to 0.6 points otherwise, which is why every basket now saves the VIX (the market's fear gauge).
 
+## 11. Quiet Buying (paper trading)
+
+**Idea:** a stock that is weak for the week but keeps closing near the top of its daily range may have buyers stepping in every afternoon.
+
+**Exact rule**
+1. Use US-listed stocks owned by manager-picked funds at 2 or more companies.
+2. Find the weakest 30% by 5-trading-day return.
+3. Keep those also in the top 40% for where they closed between the day's low and high, averaged over the same 5 days.
+4. Buy equal amounts at the next close, sell 5 trading days later, compare with SPY and QQQ. Fewer than 4 stocks: no trade that day.
+
+First look, 9 overlapping starts bought Dec 4 to 16: +5.6% against SPY +0.7% and QQQ +2.4%; beat both from 7 of 9. The same weak stocks closing LOW in their range made +2.0%. On two years of funds a similar rule made 0.45% over 3 days against SPY 0.16%.
+
+**Weak spots:** it was the best of 17 signals tried, nearly all of the gain came from baskets bought Dec 10 to 15, and the picks can bunch up in one category (on Dec 23 mostly chip stocks).
+
 ## Worth watching
 
 - After the VIX jumps 20% above its 20-day average, QQQ made 1.0% over the next week against 0.3% usually. Only 45 days in two years, so just a few separate scares.
 
 ## Tried and didn't work
 
+- Learning models on two years of fund data (weighted formula, random forest, boosted trees, neural net, look-alike days, evolved rules, following the hot signal): none kept an edge in the second half of the test. Try again on stocks once there are 3+ months of prices.
 - Buying a stock because the other stocks its owners hold have run up: behind its category, and beat both SPY and QQQ from only 1 of 11 starts.
 - Buying what funds were forced to sell when investors pulled out: no clear effect in one week.
 - Buying at the close and selling at the next open: over two years SPY made 23% overnight and 4% in the daytime, but trading costs of only 0.04% a day wiped out nearly all of it.

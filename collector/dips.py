@@ -21,11 +21,12 @@ is counted. Plain Python, no AI.
 """
 import csv
 import glob
+import math
 import os
 import statistics
 from collections import defaultdict
 
-from collector import common
+from collector import common, market
 
 START = "2026-12-24"      # first holdings day that counts: the rules were set that evening
 ADDED = 1.10              # shares grew this many times beyond the fund's even share
@@ -56,18 +57,30 @@ def load_prices(slim, listed, symbol):
             for k, x in held.items():
                 if x.get("shares") and x.get("value") and home(k):
                     seen[d][k].append(x["value"] / x["shares"])
+    # Prices from before a split are put on today's scale, so a 2-for-1 split doesn't look like a 50% fall.
+    scales, splits = market.old_scales(), defaultdict(list)
+    for r in market._read(os.path.join(market.ROOT, "events.csv")):
+        if r["kind"] == "split" and float(r["value"]) > 0:
+            splits[r["symbol"]].append((r["date"], float(r["value"])))
     px = defaultdict(dict)
     for d, by in seen.items():
-        px[d] = {k: statistics.median(v) for k, v in by.items()}
+        px[d] = {k: statistics.median(v) / math.prod([x for when, x in splits.get(symbol[k], ()) if d < when]) for k, v in by.items()}
     held = {k for by in seen.values() for k in by}
-    traded = defaultdict(list)
+    traded, closes = defaultdict(list), defaultdict(set)
     for p in sorted(glob.glob(os.path.join(common.DATA, "market", "stocks", "*.csv")))[-2:]:
         with open(p, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                if r["currency"] == "USD" and r["id"] in held and r["close"]:
-                    px[r["date"]][r["id"]] = float(r["close"])
+                if r["currency"] == "USD" and r["id"] in held and r["close"] and float(r["close"]) > 0:
+                    px[r["date"]][r["id"]] = float(r["close"]) / market.scale(scales, r["symbol"], r["date"])
+                    closes[r["date"]].add(r["id"])
                     if r["volume"]:
                         traded[r["id"]].append(float(r["close"]) * float(r["volume"]))
+    # News of a split comes with the market close. Until that is in, a fund's own price for the newest
+    # days that moved by more than 35% is left out.
+    days = sorted(px)[-6:]
+    for a, b in zip(days, days[1:]):
+        for k in [k for k in px[b] if k not in closes.get(b, ()) and px[a].get(k) and not 0.65 < px[b][k] / px[a][k] < 1.55]:
+            del px[b][k]
     return px, {k: statistics.median(v[-21:]) for k, v in traded.items()}
 
 

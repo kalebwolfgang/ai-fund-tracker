@@ -14,7 +14,9 @@ Run with:  python -m collector.market
 Source: Yahoo Finance's chart service (the one free price source that answers GitHub).
 Funds are fetched once a day; the first time, two years back. US stocks are fetched once a day too,
 and stocks abroad about once a week, a month at a time; a run stops after
-STOCK_SECONDS and the next run carries on. A day is only saved once its trading is over.
+STOCK_SECONDS and the next run carries on. From 8pm Eastern until some time in the night the source
+leaves the day that just ended blank; its summary of the last session is used instead (see session), and
+if that is missing too, the run skips the stocks that only wait for that day. A day is only saved once its trading is over.
 Rows are only ever added. Plain Python, no AI, no key.
 """
 import csv
@@ -46,7 +48,8 @@ STOCK_COLUMNS = ["date", "id", "symbol", "high", "low", "close", "volume", "curr
 EVENT_COLUMNS = ["date", "symbol", "kind", "value", "noticed"]
 STATE_COLUMNS = ["symbol", "fetched", "status"]
 STOCK_EVERY = 6            # days between fetches of one stock abroad (each fetch covers a month)
-STOCK_SECONDS = 540
+STOCK_SECONDS = 840        # enough for every US stock in one run (about 1,800 at 0.4 seconds each)
+NOT_YET = 25               # US stocks in a row without the newest day: the source doesn't have it yet
 PAUSE = 0.3
 SISTER = {".TW": ".TWO", ".KS": ".KQ", ".KQ": ".KS"}     # Taiwan and Korea each have two exchanges
 
@@ -82,11 +85,32 @@ def parse(js, now):
         num = lambda k: None if (q.get(k) or [None] * (i + 1))[i] is None else q[k][i]
         rows.append({"date": d, "close": round(c, 4), "volume": num("volume"),
                      **{k: None if num(k) is None else round(num(k), 4) for k in ("open", "high", "low")}})
+    late = session(res["meta"], last, {r["date"] for r in rows}, day)
+    if late:
+        rows.append(late)
     ev = res.get("events") or {}
     events = [(day(x["date"]), "dividend", round(x["amount"], 6)) for x in (ev.get("dividends") or {}).values()]
     events += [(day(x["date"]), "split", round(x["numerator"] / x["denominator"], 6))
                for x in (ev.get("splits") or {}).values() if x.get("denominator")]
     return rows, [e for e in events if e[0] <= last.isoformat()], res["meta"].get("currency", "")
+
+
+def session(meta, last, have, day):
+    """The newest finished US trading day from the answer's own summary, for when its daily row is blank.
+    From 8pm Eastern the source blanks that row, and on Dec 23, 2026 it stayed blank until 8pm the next
+    day. The summary keeps the final price, high, low and volume until the next open. If the daily row
+    later says something else, Notes.close writes it down and total_returns uses the later number."""
+    when, close = meta.get("regularMarketTime"), meta.get("regularMarketPrice")
+    if not when or not close or meta.get("exchangeTimezoneName") != "America/New_York":
+        return None
+    d = day(when)
+    if d in have or d > last.isoformat() or d < max(have, default="") or not common.is_trading_day(dt.date.fromisoformat(d)):
+        return None
+    hi, lo = meta.get("regularMarketDayHigh"), meta.get("regularMarketDayLow")
+    if not hi or not lo or not lo * 0.999 <= close <= hi * 1.001:
+        hi = lo = None
+    return {"date": d, "close": round(close, 4), "volume": meta.get("regularMarketVolume"), "open": None,
+            "high": None if hi is None else round(hi, 4), "low": None if lo is None else round(lo, 4)}
 
 
 def _read(path):
@@ -223,17 +247,26 @@ def stocks(notes, seconds=STOCK_SECONDS):
             have[(r["symbol"], r["date"])] = float(r["close"])
             latest[r["symbol"]] = max(r["date"], latest.get(r["symbol"], ""))
     home = lambda s: "." not in s and state.get(s, {}).get("status") == "ok"
-    due = lambda s: latest.get(s, "") < newest if home(s) else s not in state or s in first and state[s]["status"] == "ok" or (today - dt.date.fromisoformat(state[s]["fetched"])).days >= \
-        (STOCK_EVERY if state[s]["status"] == "ok" else 30)
+    # One that can't be found is tried again after a month, or every day while it had a price lately
+    # (the source sometimes loses a stock for a day).
+    lately = (today - dt.timedelta(days=21)).isoformat()
+    wait = lambda s: STOCK_EVERY if state[s]["status"] == "ok" else 1 if latest.get(s, "") > lately else 30
+    due = lambda s: latest.get(s, "") < newest if home(s) else s not in state or s in first and state[s]["status"] == "ok" or \
+        (today - dt.date.fromisoformat(state[s]["fetched"])).days >= wait(s)
     todo = sorted((s for s in ids if due(s)), key=lambda s: (s not in first, not home(s), state.get(s, {}).get("fetched", ""), s))
-    start, add, done, lost = time.time(), [], 0, 0
+    start, add, done, lost, later, without = time.time(), [], 0, 0, 0, 0
+    before = common.previous_trading_day(dt.date.fromisoformat(newest)).isoformat()
     for s in todo:
         if time.time() - start > seconds:
             break
+        if without >= NOT_YET and home(s) and latest.get(s, "") >= before:
+            continue
         try:
             try:
                 rows, events, cur = fetch(s, "1mo")
-            except requests.HTTPError:
+            except requests.HTTPError as e:
+                if e.response is not None and e.response.status_code >= 500:
+                    raise
                 end = next((x for x in SISTER if s.endswith(x)), None)
                 if not end:
                     raise
@@ -245,13 +278,20 @@ def stocks(notes, seconds=STOCK_SECONDS):
                     notes.close(s, r["date"], have[(s, r["date"])], r["close"])
                 else:
                     add.append(dict(r, symbol=s, id=ids[s][0], currency=cur))
+            if home(s) and rows:
+                without = 0 if rows[-1]["date"] >= newest else without + 1 if without < NOT_YET else without
             notes.event(s, events)
             state[s] = {"symbol": s, "fetched": today.isoformat(), "status": "ok"}
             done += 1
         except SlowDown:
             print("stocks: asked to slow down, stopping for this run")
             break
+        except (requests.ConnectionError, requests.Timeout):
+            later += 1                       # a hiccup, not a missing stock: still due on the next run
         except Exception as e:
+            if isinstance(e, requests.HTTPError) and e.response is not None and e.response.status_code >= 500:
+                later += 1
+                continue
             state[s] = {"symbol": s, "fetched": today.isoformat(),
                         "status": "different company" if isinstance(e, LookupError) and not isinstance(e, (KeyError, IndexError))
                         else type(e).__name__}
@@ -262,12 +302,14 @@ def stocks(notes, seconds=STOCK_SECONDS):
         by_month[r["date"][:7]].append(r)
     for m, rows in by_month.items():
         _append(os.path.join(ROOT, "stocks", m + ".csv"), STOCK_COLUMNS, rows)
+    if without >= NOT_YET:
+        print(f"stocks: the source doesn't have {newest} yet, left for the next run")
     os.makedirs(ROOT, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=STATE_COLUMNS)
         w.writeheader()
         w.writerows(state[s] for s in sorted(state))
-    print(f"stocks: {len(ids)} held, {len(todo)} due, {done} fetched, {lost} not found, {len(add)} rows added")
+    print(f"stocks: {len(ids)} held, {len(todo)} due, {done} fetched, {lost} not found, {later} to retry, {len(add)} rows added")
 
 
 def symbols_by_id():
@@ -281,32 +323,73 @@ def symbols_by_id():
     return {k: v[1] for k, v in out.items()}
 
 
+def old_scales():
+    """symbol -> [(first day, last day, times)]: closes saved for those days have to be divided by `times`.
+    Either they are from before a split, or the source later corrected that one day. A split is known for sure from data/market/adjustments.csv: after a split the source
+    changes every earlier close by exactly that much. (A close the source had already adjusted when it
+    was first saved has no such change, so it is left alone.)"""
+    value, steps, splits = {}, defaultdict(list), defaultdict(list)
+    for r in _read(os.path.join(ROOT, "adjustments.csv")):
+        k, now = (r["date"], r["symbol"]), float(r["later"])
+        was = value.get(k, float(r["first"]))
+        value[k] = now
+        if was and now:
+            steps[r["symbol"]].append((r["date"], was / now, r["noticed"][:10]))
+    out = defaultdict(list)
+    for r in _read(os.path.join(ROOT, "events.csv")):
+        if r["kind"] == "split" and float(r["value"]) > 0:
+            k = float(r["value"])
+            splits[r["symbol"]].append((r["date"], k))
+            old = [d for d, x, seen in steps[r["symbol"]] if d < r["date"] <= seen and abs(x / k - 1) < 0.02]
+            if old:
+                out[r["symbol"]].append(("", max(old), k))
+    for s, changes in steps.items():
+        for d, x, seen in changes:
+            if not any(d < when <= seen and abs(x / k - 1) < 0.02 for when, k in splits[s]):
+                out[s].append((d, d, x))
+    return out
+
+
+def scale(scales, symbol, d):
+    """What a price saved for day d has to be divided by to be on today's scale."""
+    by = 1.0
+    for a, b, times in scales.get(symbol, ()):
+        if a <= d <= b:
+            by *= times
+    return by
+
+
 def total_returns(symbols, kind="etf"):
     """symbol -> {date: value of $1 with dividends put back in}. Splits are taken out, whether or
     not the source had already adjusted the saved closes for them."""
-    closes = defaultdict(dict)
+    closes, scales = defaultdict(dict), old_scales()
     for p in sorted(glob.glob(os.path.join(ROOT, kind, "*.csv"))) if symbols else []:
         for r in _read(p):
-            if r["symbol"] in symbols:
-                closes[r["symbol"]][r["date"]] = float(r["close"])
-    div, split = defaultdict(float), {}
+            if r["symbol"] in symbols and float(r["close"]) > 0:
+                closes[r["symbol"]][r["date"]] = float(r["close"]) / scale(scales, r["symbol"], r["date"])
+    div = defaultdict(float)
     for r in _read(os.path.join(ROOT, "events.csv")):
         if r["kind"] == "dividend":
-            div[(r["symbol"], r["date"])] += float(r["value"])
-        else:
-            split[(r["symbol"], r["date"])] = float(r["value"])
+            div[(r["symbol"], r["date"])] += float(r["value"]) / scale(scales, r["symbol"], r["date"])
     out = {}
     for s, by in closes.items():
         level, prev, out[s] = 1.0, None, {}
         for d in sorted(by):
             if prev:
-                r = (by[d] + div[(s, d)]) / prev
-                k = split.get((s, d))
-                if k and abs(r * k - 1) < abs(r - 1):
-                    r *= k
-                level *= r
+                level *= (by[d] + div[(s, d)]) / prev
             out[s][d], prev = level, by[d]
     return out
+
+
+def carry_stopped(tr, days, after=10):
+    """A stock that was bought out or delisted stops having prices. Once it has had none for `after`
+    trading days its last price is kept for the days that follow, so a pretend trade in it still
+    finishes (dropping it instead would hide the losers that went away)."""
+    for s, by in tr.items():
+        if by and len(days) > after and max(by) < days[-after]:
+            end = max(by)
+            by.update({d: by[end] for d in days if d > end})
+    return tr
 
 
 def main():

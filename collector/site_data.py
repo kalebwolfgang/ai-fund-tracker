@@ -34,10 +34,11 @@ import json
 import os
 import re
 import statistics
+import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, prices, common, health, insights, labels
+from collector import baskets, buildup, combos, dips, market, papercheck, prices, common, health, insights, labels
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -732,9 +733,24 @@ def build():
                 known[(fund, d)] = (next(csv.DictReader(f), None) or {}).get("collected_at") or ""
     symbol = market.symbols_by_id()
     px, traded = dips.load_prices(slim, prices.exchanges(), symbol)
-    write("combos.json", combos.build(all_dates, builds, funds, stats, known, slim, px, traded))
+    # A bug in one paper-trading page must not stop the rest of the site. Its old page stays up and
+    # collector/alarm.py turns the run red until it is fixed.
+    crashes = []
+
+    def paper_page(name, make):
+        try:
+            write(name, make())
+        except Exception as e:
+            traceback.print_exc()
+            crashes.append(f"{name}: {type(e).__name__}: {e}")
+    paper_page("combos.json", lambda: combos.build(all_dates, builds, funds, stats, known, slim, px, traded))
     # Baskets: rules that pick a group of stocks or funds every day (collector/baskets.py).
-    write("baskets.json", baskets.build(px, traded, builds, funds, stats, symbol))
+    paper_page("baskets.json", lambda: baskets.build(px, traded, builds, funds, stats, symbol))
+    if crashes:
+        with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
+            f.write("; ".join(crashes) + "\n")
+    elif os.path.exists(papercheck.CRASH_LOG):
+        os.remove(papercheck.CRASH_LOG)
     labels.log(builds.area_of)
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:
