@@ -1,0 +1,452 @@
+{
+ "label": "12/24/2026",
+ "holdings": [
+  {
+   "Security Name": "Talen Energy Corporation",
+   "Identifier": "TLN",
+   "CUSIP": "87422Q109",
+   "Classification": "Independent Power and Renewable Electricity Producers",
+   "Shares / Quantity": "3,567",
+   "Market Value": "$1,567,054.44",
+   "Weighting": "6.39%"
+  },
+  {
+   "Security Name": "Duke Energy Corporation",
+   "Identifier": "DUK",
+   "CUSIP": "26441C204",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "10,025",
+   "Market Value": "$1,294,628.50",
+   "Weighting": "5.28%"
+  },
+  {
+   "Security Name": "The Southern Company",
+   "Identifier": "SO",
+   "CUSIP": "842587107",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "13,669",
+   "Market Value": "$1,290,080.22",
+   "Weighting": "5.26%"
+  },
+  {
+   "Security Name": "Constellation Energy Corporation",
+   "Identifier": "CEG",
+   "CUSIP": "21037T109",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "4,443",
+   "Market Value": "$1,246,950.14",
+   "Weighting": "5.09%"
+  },
+  {
+   "Security Name": "Vistra Corp.",
+   "Identifier": "VST",
+   "CUSIP": "92840M102",
+   "Classification": "Independent Power and Renewable Electricity Producers",
+   "Shares / Quantity": "8,172",
+   "Market Value": "$1,215,503.28",
+   "Weighting": "4.96%"
+  },
+  {
+   "Security Name": "Entergy Corporation",
+   "Identifier": "ETR",
+   "CUSIP": "29364G103",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "11,339",
+   "Market Value": "$1,210,211.47",
+   "Weighting": "4.94%"
+  },
+  {
+   "Security Name": "BWX Technologies, Inc.",
+   "Identifier": "BWXT",
+   "CUSIP": "05605H100",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "8,486",
+   "Market Value": "$1,196,950.30",
+   "Weighting": "4.88%"
+  },
+  {
+   "Security Name": "Hitachi, Ltd.",
+   "Identifier": "6501.JP",
+   "CUSIP": "J20454112",
+   "Classification": "Industrial Conglomerates",
+   "Shares / Quantity": "32,800",
+   "Market Value": "$1,190,793.15",
+   "Weighting": "4.86%"
+  },
+  {
+   "Security Name": "Rolls-Royce Holdings Plc",
+   "Identifier": "RR/.LN",
+   "CUSIP": "G76225104",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "58,469",
+   "Market Value": "$1,122,863.51",
+   "Weighting": "4.58%"
+  },
+  {
+   "Security Name": "BHP Group Limited",
+   "Identifier": "BHP.AU",
+   "CUSIP": "Q1498M100",
+   "Classification": "Metals & Mining",
+   "Shares / Quantity": "26,826",
+   "Market Value": "$1,025,917.10",
+   "Weighting": "4.19%"
+  },
+  {
+   "Security Name": "Mitsubishi Heavy Industries, Ltd.",
+   "Identifier": "7011.JP",
+   "CUSIP": "J44002178",
+   "Classification": "Machinery",
+   "Shares / Quantity": "47,200",
+   "Market Value": "$1,006,513.45",
+   "Weighting": "4.11%"
+  },
+  {
+   "Security Name": "GE Vernova Inc.",
+   "Identifier": "GEV",
+   "CUSIP": "36828A101",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "1,158",
+   "Market Value": "$942,310.92",
+   "Weighting": "3.84%"
+  },
+  {
+   "Security Name": "Cameco Corp.",
+   "Identifier": "CCO.CN",
+   "CUSIP": "13321L108",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "13,416",
+   "Market Value": "$908,711.18",
+   "Weighting": "3.71%"
+  },
+  {
+   "Security Name": "CEZ, a.s.",
+   "Identifier": "CEZ.CP",
+   "CUSIP": "X2337V121",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "14,901",
+   "Market Value": "$830,698.67",
+   "Weighting": "3.39%"
+  },
+  {
+   "Security Name": "Doosan Enerbility Co., Ltd.",
+   "Identifier": "034020.KS",
+   "CUSIP": "Y2102C109",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "18,977",
+   "Market Value": "$780,139.53",
+   "Weighting": "3.18%"
+  },
+  {
+   "Security Name": "The Kansai Electric Power Company, Incorporated",
+   "Identifier": "9503.JP",
+   "CUSIP": "J30169106",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "44,300",
+   "Market Value": "$763,099.52",
+   "Weighting": "3.11%"
+  },
+  {
+   "Security Name": "CGN Power Co., Ltd. (Class H)",
+   "Identifier": "1816.HK",
+   "CUSIP": "Y1300C101",
+   "Classification": "Independent Power and Renewable Electricity Producers",
+   "Shares / Quantity": "1,683,493",
+   "Market Value": "$718,381.38",
+   "Weighting": "2.93%"
+  },
+  {
+   "Security Name": "Huntington Ingalls Industries, Inc.",
+   "Identifier": "HII",
+   "CUSIP": "446413106",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "1,804",
+   "Market Value": "$581,212.72",
+   "Weighting": "2.37%"
+  },
+  {
+   "Security Name": "Fortum Oyj",
+   "Identifier": "FORTUM.FH",
+   "CUSIP": "X2978Z118",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "19,344",
+   "Market Value": "$471,668.34",
+   "Weighting": "1.92%"
+  },
+  {
+   "Security Name": "Mirion Technologies, Inc.",
+   "Identifier": "MIR",
+   "CUSIP": "60471A101",
+   "Classification": "Electronic Equipment, Instruments & Components",
+   "Shares / Quantity": "21,657",
+   "Market Value": "$436,821.69",
+   "Weighting": "1.78%"
+  },
+  {
+   "Security Name": "NexGen Energy Ltd.",
+   "Identifier": "NXE.CT",
+   "CUSIP": "65340P106",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "58,573",
+   "Market Value": "$434,509.29",
+   "Weighting": "1.77%"
+  },
+  {
+   "Security Name": "Babcock International Group Plc",
+   "Identifier": "BAB.LN",
+   "CUSIP": "G0689Q152",
+   "Classification": "Aerospace & Defense",
+   "Shares / Quantity": "22,013",
+   "Market Value": "$352,289.17",
+   "Weighting": "1.44%"
+  },
+  {
+   "Security Name": "IHI Corporation",
+   "Identifier": "7013.JP",
+   "CUSIP": "J2398N113",
+   "Classification": "Machinery",
+   "Shares / Quantity": "18,600",
+   "Market Value": "$319,651.63",
+   "Weighting": "1.30%"
+  },
+  {
+   "Security Name": "Shanghai Electric Group Company Ltd. (Class H)",
+   "Identifier": "2727.HK",
+   "CUSIP": "Y76824104",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "1,103,867",
+   "Market Value": "$295,722.05",
+   "Weighting": "1.21%"
+  },
+  {
+   "Security Name": "Huaneng Power International, Inc. (Class H)",
+   "Identifier": "902.HK",
+   "CUSIP": "Y3744A105",
+   "Classification": "Independent Power and Renewable Electricity Producers",
+   "Shares / Quantity": "365,514",
+   "Market Value": "$289,563.13",
+   "Weighting": "1.18%"
+  },
+  {
+   "Security Name": "Dongfang Electric Corporation Limited (Class H)",
+   "Identifier": "1072.HK",
+   "CUSIP": "Y20958107",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "151,252",
+   "Market Value": "$281,516.58",
+   "Weighting": "1.15%"
+  },
+  {
+   "Security Name": "Oklo Inc. (Class A)",
+   "Identifier": "OKLO",
+   "CUSIP": "02156V109",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "13,576",
+   "Market Value": "$281,294.72",
+   "Weighting": "1.15%"
+  },
+  {
+   "Security Name": "Uranium Energy Corp.",
+   "Identifier": "UEC",
+   "CUSIP": "916896103",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "44,899",
+   "Market Value": "$267,149.05",
+   "Weighting": "1.09%"
+  },
+  {
+   "Security Name": "Korea Electric Power Corporation (KEPCO)",
+   "Identifier": "015760.KS",
+   "CUSIP": "Y48406105",
+   "Classification": "Electric Utilities",
+   "Shares / Quantity": "12,035",
+   "Market Value": "$245,575.46",
+   "Weighting": "1.00%"
+  },
+  {
+   "Security Name": "AtkinsRealis Group Inc.",
+   "Identifier": "ATRL.CN",
+   "CUSIP": "04764T104",
+   "Classification": "Construction & Engineering",
+   "Shares / Quantity": "2,979",
+   "Market Value": "$202,421.63",
+   "Weighting": "0.83%"
+  },
+  {
+   "Security Name": "Paladin Energy Ltd",
+   "Identifier": "PDN.AU",
+   "CUSIP": "Q7264T252",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "40,812",
+   "Market Value": "$192,903.54",
+   "Weighting": "0.79%"
+  },
+  {
+   "Security Name": "Hyundai Engineering & Construction Co., Ltd.",
+   "Identifier": "000720.KS",
+   "CUSIP": "Y38382100",
+   "Classification": "Construction & Engineering",
+   "Shares / Quantity": "2,828",
+   "Market Value": "$191,646.24",
+   "Weighting": "0.78%"
+  },
+  {
+   "Security Name": "Denison Mines Corp",
+   "Identifier": "DML.CN",
+   "CUSIP": "248356107",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "83,253",
+   "Market Value": "$170,069.93",
+   "Weighting": "0.69%"
+  },
+  {
+   "Security Name": "Energy Fuels Inc.",
+   "Identifier": "EFR.CT",
+   "CUSIP": "292671708",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "23,831",
+   "Market Value": "$160,833.90",
+   "Weighting": "0.66%"
+  },
+  {
+   "Security Name": "Yellow Cake Plc",
+   "Identifier": "YCA.LN",
+   "CUSIP": "G98334108",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "23,177",
+   "Market Value": "$158,010.88",
+   "Weighting": "0.64%"
+  },
+  {
+   "Security Name": "Worley Limited",
+   "Identifier": "WOR.AU",
+   "CUSIP": "Q9858A103",
+   "Classification": "Construction & Engineering",
+   "Shares / Quantity": "20,567",
+   "Market Value": "$147,227.06",
+   "Weighting": "0.60%"
+  },
+  {
+   "Security Name": "Centrus Energy Corp. (Class A)",
+   "Identifier": "LEU",
+   "CUSIP": "15643U104",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "1,737",
+   "Market Value": "$138,386.79",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Aecon Group Inc.",
+   "Identifier": "ARE.CN",
+   "CUSIP": "00762V109",
+   "Classification": "Construction & Engineering",
+   "Shares / Quantity": "3,134",
+   "Market Value": "$129,397.93",
+   "Weighting": "0.53%"
+  },
+  {
+   "Security Name": "NuScale Power Corporation (Class A)",
+   "Identifier": "SMR",
+   "CUSIP": "67079K100",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "31,159",
+   "Market Value": "$94,411.77",
+   "Weighting": "0.39%"
+  },
+  {
+   "Security Name": "KEPCO Engineering & Construction Company, Inc.",
+   "Identifier": "052690.KS",
+   "CUSIP": "Y4611U109",
+   "Classification": "Construction & Engineering",
+   "Shares / Quantity": "1,320",
+   "Market Value": "$81,446.71",
+   "Weighting": "0.33%"
+  },
+  {
+   "Security Name": "CGN Mining Company, Ltd.",
+   "Identifier": "1164.HK",
+   "CUSIP": "G2029E105",
+   "Classification": "Oil, Gas & Consumable Fuels",
+   "Shares / Quantity": "238,894",
+   "Market Value": "$60,037.02",
+   "Weighting": "0.24%"
+  },
+  {
+   "Security Name": "X-Energy, Inc. (Class A)",
+   "Identifier": "XE",
+   "CUSIP": "98386P102",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "5,328",
+   "Market Value": "$57,276.00",
+   "Weighting": "0.23%"
+  },
+  {
+   "Security Name": "KEPCO Plant Service & Engineering Co., Ltd.",
+   "Identifier": "051600.KS",
+   "CUSIP": "Y7076A104",
+   "Classification": "Commercial Services & Supplies",
+   "Shares / Quantity": "1,902",
+   "Market Value": "$53,052.95",
+   "Weighting": "0.22%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "53,372",
+   "Market Value": "$53,372.46",
+   "Weighting": "0.22%"
+  },
+  {
+   "Security Name": "Harbin Electric Company Limited (Class H)",
+   "Identifier": "1133.HK",
+   "CUSIP": "Y30683109",
+   "Classification": "Electrical Equipment",
+   "Shares / Quantity": "37,238",
+   "Market Value": "$51,304.77",
+   "Weighting": "0.21%"
+  },
+  {
+   "Security Name": "Canadian Dollar",
+   "Identifier": "$CAD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "513",
+   "Market Value": "$357.43",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Czech Koruna",
+   "Identifier": "$CZK",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "125",
+   "Market Value": "$5.48",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Euro",
+   "Identifier": "$EUR",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "0",
+   "Market Value": "$0.01",
+   "Weighting": "0.00%"
+  },
+  {
+   "Security Name": "Pound Sterling",
+   "Identifier": "$GBP",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "693",
+   "Market Value": "$887.05",
+   "Weighting": "0.00%"
+  }
+ ],
+ "fund": {
+  "date": "12/24/2026",
+  "nav": 30.63,
+  "net_assets": 24503716.0,
+  "shares": 800002.0
+ }
+}
