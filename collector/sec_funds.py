@@ -8,7 +8,7 @@ away GitHub's machines, so this reads an open copy of them (Apache 2.0 license, 
 https://huggingface.co/datasets/ZipLime/fund-holdings-nport
 
 WHAT IT SAVES in data/sec_funds/ (each a packed .csv.xz):
-  moves     stock x month the reports became public x kind of fund: funds holding it, and how many bought it new,
+  moves     US-traded stock x month the reports became public x kind of fund: funds holding it, and how many bought it new,
             bought more, cut or sold out BY CHOICE, plus the points of the fund that moved
   areas     area x month x kind of fund: how many funds moved money into or out of the area by choice
   members   area x quarter x stock: average weight in that area's own topic funds (what the area was made of then)
@@ -111,7 +111,10 @@ def main(save):
     run("""create table sp as with r as (select k, d0, d, median(b1 / b0) r, count(*) n from c group by all having count(*) >= 3 and (median(b1 / b0) >= 1.35 or median(b1 / b0) <= 0.74)),
              s as (select unnest([1.5,2,3,4,5,6,7,8,10,12,15,20,25,30,40,50]) x), t as (select x from s union all select 1 / x from s)
            select r.k, r.d0, r.d, arg_min(t.x, abs(ln(r.r / t.x))) x from r join px a on a.k = r.k and a.d = r.d0 join px b on b.k = r.k and b.d = r.d, t
-           where abs(ln(r.r / t.x)) < 0.1 and abs(ln(b.p / a.p * t.x)) < 0.5 group by all""")
+           where abs(ln(r.r / t.x)) < 0.1 and abs(ln(b.p / a.p * t.x)) < 0.5 and abs(ln(b.p / a.p * t.x)) < abs(ln(b.p / a.p)) group by all""")
+    # in a real split nearly everyone's shares change by exactly the same number of times
+    run("""delete from sp where not exists (select 1 from (select c.k, c.d0, c.d, avg(case when abs(b1 / b0 / sp.x - 1) < 0.02 then 1.0 else 0 end) same from c join sp using (k, d0, d) group by all) z
+           where z.k = sp.k and z.d0 = sp.d0 and z.d = sp.d and z.same >= 0.4)""")
     print("splits", run("select count(*), count(distinct k) from sp").fetchone())
     run("""create table c2 as select c.*, b1 / (b0 * coalesce(sp.x, 1)) r from c left join sp on sp.k = c.k and sp.d0 = c.d0 and sp.d = c.d""")
     run("""create table g as select rid, median(r) g, count(*) n, avg(case when abs(r / m - 1) < 0.02 then 1.0 else 0 end) even from (select *, median(r) over (partition by rid) m from c2) group by rid""")
@@ -134,8 +137,8 @@ def main(save):
                           count(*) filter (what = 'out') n_out, sum(least(greatest(pts, -10), 10)) filter (what <> 'x' or abs(ch) > 0.05) pts from mvf group by all)
            select k, mon, kind, coalesce(holders, 0) holders, round(weight, 2) weight, coalesce(n_new, 0) n_new, coalesce(n_up, 0) n_up, coalesce(n_down, 0) n_down, coalesce(n_out, 0) n_out,
                   round(coalesce(pts, 0), 2) pts from hold full join m using (k, mon, kind)""")
-    # stocks at least 10 funds held at some point
-    run("create table keep as select k from (select k, mon, sum(holders) n from moves group by all) group by k having max(n) >= 10")
+    # US-traded stocks at least 10 funds held at some point (a CUSIP has 9 characters; stocks only traded abroad have a 12-character ISIN)
+    run("create table keep as select k from (select k, mon, sum(holders) n from moves where length(k) = 9 group by all) group by k having max(n) >= 10")
     # what each area was made of, from its topic funds' reports filed that quarter
     run("""create table mem as with t as (select rid, area, year(strptime(mon, '%Y-%m')) || 'Q' || quarter(strptime(mon, '%Y-%m')) qt from fund where area is not null),
              n as (select area, qt, count(*) n from t group by all)
