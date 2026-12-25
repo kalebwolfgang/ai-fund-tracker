@@ -112,9 +112,9 @@ def main(save):
              s as (select unnest([1.5,2,3,4,5,6,7,8,10,12,15,20,25,30,40,50]) x), t as (select x from s union all select 1 / x from s)
            select r.k, r.d0, r.d, arg_min(t.x, abs(ln(r.r / t.x))) x from r join px a on a.k = r.k and a.d = r.d0 join px b on b.k = r.k and b.d = r.d, t
            where abs(ln(r.r / t.x)) < 0.1 and abs(ln(b.p / a.p * t.x)) < 0.5 and abs(ln(b.p / a.p * t.x)) < abs(ln(b.p / a.p)) group by all""")
-    # in a real split nearly everyone's shares change by exactly the same number of times
-    run("""delete from sp where not exists (select 1 from (select c.k, c.d0, c.d, avg(case when abs(b1 / b0 / sp.x - 1) < 0.02 then 1.0 else 0 end) same from c join sp using (k, d0, d) group by all) z
-           where z.k = sp.k and z.d0 = sp.d0 and z.d = sp.d and z.same >= 0.4)""")
+    # in a real split most funds' shares change by about the same number of times, give or take investors' money
+    run("""delete from sp where not exists (select 1 from (select c.k, c.d0, c.d, avg(case when abs(b1 / b0 / sp.x - 1) < (case when sp.x between 0.6 and 1.6 then 0.08 else 0.2 end) then 1.0 else 0 end) same from c join sp using (k, d0, d) group by all) z
+           where z.k = sp.k and z.d0 = sp.d0 and z.d = sp.d and z.same >= 0.55)""")
     print("splits", run("select count(*), count(distinct k) from sp").fetchone())
     run("""create table c2 as select c.*, b1 / (b0 * coalesce(sp.x, 1)) r from c left join sp on sp.k = c.k and sp.d0 = c.d0 and sp.d = c.d""")
     run("""create table g as select rid, median(r) g, count(*) n, avg(case when abs(r / m - 1) < 0.02 then 1.0 else 0 end) even from (select *, median(r) over (partition by rid) m from c2) group by rid""")
