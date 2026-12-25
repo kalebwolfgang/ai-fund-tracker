@@ -17,7 +17,7 @@ from datetime import date
 
 import requests
 
-from collector import common
+from collector import archive, common
 
 URL = "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt"
 DIR_FILE = os.path.join(common.DATA, "status", "etf_directory.csv")
@@ -65,7 +65,6 @@ def issuer_of(name):
     return " ".join(words[:2])
 
 
-SNAP_DIR = os.path.join(common.DATA, "raw", "Nasdaq")
 CHANGES = os.path.join(common.DATA, "status", "symbol_changes.csv")
 
 
@@ -86,20 +85,24 @@ def all_securities(text):
 
 
 def snapshot(text, today):
-    """The directory is overwritten every day, so keep a dated, compressed copy,
-    and log ticker and name changes against the previous copy. A ticker change
+    """The directory is overwritten every day, so keep a dated copy (a full one each month,
+    then each day's changes: see collector/archive.py), and log ticker and name changes against the previous copy. A ticker change
     otherwise looks like a fund selling one stock and buying another."""
-    import gzip
     today = common.market_day(date.fromisoformat(today)).isoformat()     # filed like everything in data/raw
-    folder = os.path.join(SNAP_DIR, today)
-    if os.path.exists(os.path.join(folder, "nasdaqtraded.txt.gz")):
+    folder = archive.nasdaq_folder()
+    if archive.newest_file(today):
         return "snapshot already saved today"
-    prev_days = sorted(d for d in os.listdir(SNAP_DIR) if d < today) if os.path.isdir(SNAP_DIR) else []
-    common.save_raw("Nasdaq", date.fromisoformat(today), "nasdaqtraded.txt.gz", gzip.compress(text.encode("utf-8")))
-    if not prev_days:
+    prev_days = sorted(d for d in os.listdir(folder) if d < today and archive.newest_file(d)) if os.path.isdir(folder) else []
+    before = archive.newest_file(prev_days[-1]) if prev_days else None
+    try:
+        earlier = archive.read_nasdaq(before) if before else None
+    except Exception as e:
+        print(f"::warning::the last Nasdaq list can't be read ({e}); saving a full copy")
+        before = earlier = None
+    common.save_raw("Nasdaq", date.fromisoformat(today), *archive.pack_nasdaq(today, text, before))
+    if earlier is None:
         return "first snapshot saved"
-    with gzip.open(os.path.join(SNAP_DIR, prev_days[-1], "nasdaqtraded.txt.gz"), "rt", encoding="utf-8") as f:
-        old = all_securities(f.read())
+    old = all_securities(earlier)
     new = all_securities(text)
     changes = []
     gone = {s: v for s, v in old.items() if s not in new}

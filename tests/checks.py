@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from collector import common, health, launches, market, paper, papercheck, prices, site_data      # noqa: E402
+from collector import archive, common, health, launches, market, paper, papercheck, prices, site_data      # noqa: E402
 
 BAD = []
 
@@ -75,7 +75,7 @@ old = [sig("area_turn", dates[3], "a"), sig("area_turn", dates[3], "b"), sig("ar
 check(paper._once(old, {d: i for i, d in enumerate(dates)})[1] == 1, "repeats logged in the past are not scored twice")
 
 # the Nasdaq list on a holiday or weekend
-launches.SNAP_DIR, launches.CHANGES = os.path.join(common.DATA, "raw", "Nasdaq"), os.path.join(common.DATA, "status", "symbol_changes.csv")
+launches.CHANGES = os.path.join(common.DATA, "status", "symbol_changes.csv")
 os.makedirs(os.path.join(common.DATA, "status"))
 head = "Symbol|Security Name|ETF|Test Issue\n"
 launches.snapshot(head + "AA|Alpha|N|N\n", "2026-12-23")
@@ -84,7 +84,34 @@ for d in ("2026-12-25", "2026-12-25", "2026-12-26", "2026-12-27"):
     launches.snapshot(head + "AB|Alpha|N|N\n", d)
 with open(launches.CHANGES) as f:
     check(len(list(csv.DictReader(f))) == 1, "a ticker change is logged once, not again on every holiday run")
-check(sorted(os.listdir(os.path.join(launches.SNAP_DIR, "2026-12-24"))) == ["nasdaqtraded.txt.gz"], "the list is saved once a day")
+check(sorted(os.listdir(os.path.join(archive.nasdaq_folder(), "2026-12-24"))) == [archive.CHANGES], "the list is saved once a day, as changes")
+launches.snapshot(head + "AB|Alpha|N|N\nZZ|Zé 中|Y|N", "2026-12-28")
+launches.snapshot(head + "ZZ|Zé 中|Y|N\n", "2027-01-04")
+check(archive.nasdaq("2026-12-23") == head + "AA|Alpha|N|N\n" and archive.nasdaq("2026-12-28") == head + "AB|Alpha|N|N\nZZ|Zé 中|Y|N"
+      and archive.newest_file("2027-01-04").endswith(archive.FULL), "every day's list can be rebuilt exactly, with a full copy each month")
+with open(os.path.join(archive.nasdaq_folder(), "2026-12-24", archive.CHANGES), "wb") as f:
+    f.write(b"broken")
+launches.snapshot(head + "ZZ|Zé 中|Y|N\n", "2027-01-05")
+check(archive.nasdaq("2027-01-05") == head + "ZZ|Zé 中|Y|N\n", "a broken old copy doesn't stop new ones")
+
+
+# fund pages: one packed file per run
+class Page:
+    status_code, headers = 200, {"Content-Type": "application/json"}
+
+    def __init__(self, text):
+        self.text = text
+
+
+text = "Página\r\n中文 " + "x" * 300
+common.keep_page("https://a", Page(text))
+common.keep_page("https://b", Page(text + "b"))
+common.keep_page("https://a", Page(text))
+common.save_pages()
+common.keep_page("https://a", Page(text + "new"))
+common.save_pages()
+got = archive.pages(common.COLLECTED_AT[:10])
+check([(p["url"], p["text"]) for p in got] == [("https://a", text), ("https://b", text + "b"), ("https://a", text + "new")], "saved pages read back exactly")
 
 # a broken paper page is reported
 papercheck.CRASH_LOG = os.path.join(common.DATA, "crash.txt")

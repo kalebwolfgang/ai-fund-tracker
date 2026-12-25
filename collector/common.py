@@ -99,18 +99,18 @@ def page_text(raw):
 
 PAGE_COPIES = 2           # at most this many copies of one page a day (morning and evening)
 _PAGES = None
+_NEW_PAGES = []
 
 
 def keep_page(url, r):
-    """data/pages/{day}.jsonl.gz: the full text of every fund page or data answer, when it changes.
+    """data/pages/{day}_{time}.jsonl.xz, one file per run: the full text of every fund page or data answer, when it changes.
     The readers only take the numbers used today. Everything else a page shows (price, premium,
     spread, fee, sector split, notices ...) is overwritten by the company the next day, so the
     whole text is kept for ideas nobody has had yet. Never stops a download if it fails."""
     global _PAGES
     try:
-        import gzip
+        import atexit
         import hashlib
-        import json
         kind = r.headers.get("Content-Type", "").lower()
         if r.status_code != 200 or not ("html" in kind or "json" in kind):
             return
@@ -128,16 +128,32 @@ def keep_page(url, r):
         copies = was[2] if was[1] == day else 0
         if was[0] == digest or copies >= PAGE_COPIES:
             return
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with gzip.open(os.path.join(DATA, "pages", day + ".jsonl.gz"), "at", encoding="utf-8") as f:
-            f.write(json.dumps({"at": COLLECTED_AT, "url": url, "text": text}, ensure_ascii=False) + "\n")
+        if not _NEW_PAGES:
+            atexit.register(save_pages)      # also saved if the run stops early
+        _NEW_PAGES.append({"at": COLLECTED_AT, "url": url, "text": text})
         _PAGES[url] = (digest, day, copies + 1)
-        with open(path, "w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["url", "sha256", "day", "copies"])
-            w.writerows([u, *v] for u, v in sorted(_PAGES.items()))
     except Exception as e:
         print("page text skipped:", e)
+
+
+def save_pages():
+    """Writes the pages this run kept, packed together: 2 to 3 times smaller than one at a time.
+    Read them back with collector/archive.py."""
+    if not _NEW_PAGES:
+        return
+    import json
+    import lzma
+    folder = os.path.join(DATA, "pages")
+    os.makedirs(folder, exist_ok=True)
+    name = f"{COLLECTED_AT[:10]}_{COLLECTED_AT[11:19].replace(':', '')}.jsonl.xz"
+    with lzma.open(os.path.join(folder, name), "at", encoding="utf-8", newline="\n", preset=6 | lzma.PRESET_EXTREME) as f:
+        for p in _NEW_PAGES:
+            f.write(json.dumps(p, ensure_ascii=False) + "\n")
+    _NEW_PAGES.clear()
+    with open(os.path.join(folder, "seen.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["url", "sha256", "day", "copies"])
+        w.writerows([u, *v] for u, v in sorted(_PAGES.items()))
 
 
 _PATIENCE = 240           # seconds one run may spend waiting for sites that ask us to slow down

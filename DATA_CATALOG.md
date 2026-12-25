@@ -13,14 +13,14 @@ What is saved, where, since when, and how to read it. Start here when testing a 
 | Daily holdings of every fund | `data/holdings/{fund}/{date}.csv` | Mid-December 2026 | One line per holding: shares, value, weight, price, IDs. Columns are in `DATA_STANDARD.md` |
 | Holdings a company changed after posting | `data/holdings_revised/{fund}/{date}__vN.csv` | Dec 21, 2026 | The first version stays in `holdings`. Eight files from Dec 21 (AIFD, ATFV, FRTY, INVN, TDNA, TMSL, TNXT, TTEQ) are the same as the originals: ignore them |
 | The companies' own files | `data/raw/{company}/{date}/`, listed in `data/raw/manifest.csv` | Mid-December 2026 | |
-| Full text of fund pages and data answers | `data/pages/{date}.jsonl.gz` | Dec 21, 2026 | One JSON line per page: `at`, `url`, `text`. Saved when a page changes, up to twice a day. Has whatever the page showed: price, premium, spread, fees, sector split, notices |
+| Full text of fund pages and data answers | `data/pages/{date}_{time}.jsonl.xz`, one file per run (until Dec 24, 2026: `{date}.jsonl.gz`) | Dec 21, 2026 | Read with `archive.pages(day)` in `collector/archive.py`. One JSON line per page: `at`, `url`, `text`. Saved when a page changes, up to twice a day. Has whatever the page showed: price, premium, spread, fees, sector split, notices |
 | When each file was posted | `data/raw/responses.csv` | Dec 21, 2026 | `posted_at` is the company's own server time, when it gives one |
 | Shares outstanding, fund size, NAV | `data/fund_stats.csv` | Mid-December 2026; State Street and VanEck back to each fund's start | Change in shares outstanding = investors' money in or out. `shares_method` says if it is reported or estimated |
 | Fund numbers a company later corrected | `data/fund_stats_changes.csv`, `data/status/restatements.csv` | December 2026 | |
 | Fund labels over time | `data/labels/funds.csv` | Dec 21, 2026 | Every fund added or removed, and every change of name, bucket, style or theme |
 | Stock theme labels over time | `data/labels/stock_themes.csv` | Dec 21, 2026 | The label on a day is the last row on or before it |
 | New and closing theme ETFs | `data/status/launches.csv` | December 2026 | |
-| Every US-listed security, daily | `data/raw/Nasdaq/`, changes in `data/status/symbol_changes.csv` | December 2026 | |
+| Every US-listed security, daily | `data/raw/Nasdaq/`, ticker and name changes in `data/status/symbol_changes.csv` | December 2026 | A full copy each month, then only each day's changes. `archive.nasdaq(day)` in `collector/archive.py` rebuilds any day exactly |
 | Lost days | `data/status/alarms.csv` | Dec 21, 2026 | Check it before trusting a gap |
 | Fund prices and sizes corrected later | `data/fund_stats_changes.csv` | Dec 24, 2026 | First entries: Invesco, Dec 17, 2026 (Dec 16 numbers had been saved under Dec 17; corrected in `fund_stats.csv`) |
 

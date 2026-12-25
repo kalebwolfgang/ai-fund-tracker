@@ -65,6 +65,11 @@ def main(only=None):
         print(f"{name}: {'OK' if results[name]['ok'] else 'FAILED'}")
         print(json.dumps(results[name], indent=2, default=str))
 
+    try:
+        common.save_pages()
+    except Exception as e:
+        print(f"::warning::the fund pages' text could not be saved: {type(e).__name__}: {e}")
+
     # Give every new holdings line its master stock ID (see collector/ids.py).
     try:
         from collector import ids
