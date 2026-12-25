@@ -40,7 +40,7 @@ import statistics
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from collector import buildup, common, prices
+from collector import buildup, common, market, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "signals.csv")
 COLUMNS = ["signal", "date", "known_at", "logged", "side", "kind", "id", "ticker", "name", "detail"]
@@ -93,8 +93,10 @@ SIGNALS = [
      "New money came into an area's funds over 5 days while their managers were net sellers"),
 ]
 SIG = {s[0]: s for s in SIGNALS}
-# These fire once per stock or theme per day, however their "why" text changes later.
-ONE_A_DAY = {"build_rot", "build_cash", "theme_build", "trim_down", "theme_trim"}
+# Only "every new buy" can fire more than once for the same stock (once per fund). Everything else fires
+# once per stock or area in COOLDOWN days, however its "why" text changes when a late file comes in.
+EACH_FUND = {"new_buy"}
+ONE_A_DAY = {"build_rot", "build_cash", "theme_build", "trim_down", "theme_trim"}    # added later than the others
 
 
 def _usable(c):
@@ -118,11 +120,14 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of, builds=None)
     holders = defaultdict(lambda: defaultdict(list))   # date -> stock -> [(fund, value)]
     for k, (n, t) in seen_names.items():
         names[k] = (t or "", n or "")
+    # Only the stock's main listing: a New York ADR and the home share have different prices.
+    main = {k for by_d in slim.values() for stocks in by_d.values() for k, x in stocks.items() if x.get("price") and x.get("main")}
+    splits = market.splits_by_id(recs)
     for f, by_d in slim.items():
         for d, stocks in by_d.items():
             for k, x in stocks.items():
-                if x.get("price"):
-                    px[k].setdefault(d, []).append(x["price"])
+                if x.get("price") and (x.get("main") or k not in main):
+                    px[k].setdefault(d, []).append(x["price"] / market.before_splits(splits, k, d))
         # holdings carry forward to days a fund hasn't posted yet, so a late fund
         # doesn't look like it sold everything
         cur = None
@@ -301,7 +306,8 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of, builds=None)
                 if sum(1 for ds in a["days"].values() if len(ds) >= 2) >= 2 and not a["out"]:
                     fire("c_steady", d, k, "Bought on several days by " + ", ".join(sorted(c for c, ds in a["days"].items() if len(ds) >= 2)), at=at)
                 if len(a["out"]) >= 3 and pct <= -5:
-                    fire("c_sell_setup", d, k, str(len(a["out"])) + " companies selling, net " + str(round(pct, 1)) + "% of holdings", at=at)
+                    fire("c_sell_setup", d, k, str(len(a["out"])) + " companies selling, "
+                         + str(round(100 * a["net"] / (a["net"] - held), 1)) + "% of what all the funds held", at=at)
 
         # build-ups: shares bought or sold by choice over 5 and 20 trading days (collector/buildup.py)
         if builds:
@@ -380,8 +386,10 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of, builds=None)
     ledger = _update_ledger(fired, dates)
     fits = {(r["signal"], r["date"], r["id"]) for r in fired}
     kept = [r for r in ledger if r["date"] > STYLE_FIX or (r["signal"], r["date"], r["id"]) in fits]
+    early_rows = len(ledger) - len(kept)
+    kept, repeats = _once(kept, pos)
     out = _score(kept, dates, pos, px, area_px, bench, company)
-    out["set_aside"] = len(ledger) - len(kept)
+    out["set_aside"], out["repeats"] = early_rows, repeats
     # How late each company's files come in: collection days between a file's
     # date and the first market close after it was saved.
     lag = defaultdict(list)
@@ -395,6 +403,22 @@ def build(all_dates, recs, slim, seen_names, stats, funds, area_of, builds=None)
     return out
 
 
+def _once(rows, pos):
+    """(rows, how many were left out). Until Dec 24, 2026 a signal was logged again when a late file changed
+    its wording, so one trade could be counted two or three times. The first one logged is scored."""
+    last, keep = {}, set()
+    order = sorted(range(len(rows)), key=lambda i: (rows[i]["date"], rows[i]["known_at"], i))
+    for i in order:
+        r = rows[i]
+        k = (r["signal"], r["id"])
+        if r["signal"] not in EACH_FUND and r["date"] in pos:
+            if k in last and pos[r["date"]] - last[k] < COOLDOWN:
+                continue
+            last[k] = pos[r["date"]]
+        keep.add(i)
+    return [r for i, r in enumerate(rows) if i in keep], len(rows) - len(keep)
+
+
 def _update_ledger(fired, dates):
     """Append new signals; never rewrite old ones. The last few days may still
     get rows, since some companies post a day late."""
@@ -402,8 +426,14 @@ def _update_ledger(fired, dates):
     if os.path.exists(LEDGER):
         with open(LEDGER, encoding="utf-8", newline="") as fh:
             rows = list(csv.DictReader(fh))
-    key = lambda r: (r["signal"], r["date"], r["id"], "" if r["signal"] in ONE_A_DAY else r["detail"])
+    key = lambda r: (r["signal"], r["date"], r["id"], r["detail"] if r["signal"] in EACH_FUND else "")
     have = {key(r) for r in rows}
+    pos = {d: i for i, d in enumerate(dates)}
+    before = defaultdict(list)
+    for r in rows:
+        if r["signal"] not in EACH_FUND and r["date"] in pos:
+            before[(r["signal"], r["id"])].append(pos[r["date"]])
+    again = lambda r: any(abs(pos[r["date"]] - p) < COOLDOWN for p in before.get((r["signal"], r["id"]), ()))
     logged = "live" if os.path.exists(LEDGER) else "backfill"
     last = max((r["date"] for r in rows), default=None)
     cutoff = None
@@ -411,7 +441,7 @@ def _update_ledger(fired, dates):
         cutoff = dates[max(0, dates.index(last) - REFILL)]
     # A signal added later is backfilled over all the history once, marked "backfill".
     old_sigs = {r["signal"] for r in rows}
-    new = [r for r in fired if key(r) not in have and (cutoff is None or r["date"] >= cutoff or r["signal"] not in old_sigs)]
+    new = [r for r in fired if key(r) not in have and not again(r) and (cutoff is None or r["date"] >= cutoff or r["signal"] not in old_sigs)]
     if new or not os.path.exists(LEDGER):
         rows += [dict({k: r.get(k, "") for k in COLUMNS}, logged=logged if r["signal"] in old_sigs or logged == "backfill"
                   or (r["signal"] in ONE_A_DAY and cutoff and r["date"] >= cutoff) else "backfill")

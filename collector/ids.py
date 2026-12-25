@@ -12,6 +12,7 @@ Optional: set an OPENFIGI_API_KEY secret in GitHub for faster lookups.
 """
 
 import csv
+import datetime as dt
 import glob
 import os
 import re
@@ -28,6 +29,7 @@ URL = "https://api.openfigi.com/v3/mapping"
 API_KEY = os.environ.get("OPENFIGI_API_KEY", "").strip()
 JOBS_PER_REQUEST = 100 if API_KEY else 10
 PAUSE = 0.3 if API_KEY else 2.6          # stay under the free rate limit
+ASK_AGAIN = 14                           # days
 MAX_LOOKUPS_PER_RUN = 20000 if API_KEY else 3000  # the rest finish on the next run
 
 
@@ -224,6 +226,8 @@ def match_all():
     files = sorted(glob.glob(os.path.join(common.DATA, "holdings", "*", "*.csv")))
 
     # 1. Gather lines still missing an ID, and the lookups they need.
+    # "Not found" is asked again after two weeks: a newly listed stock can take a while to appear.
+    old = (dt.datetime.utcnow() - dt.timedelta(days=ASK_AGAIN)).strftime("%Y-%m-%dT%H:%M:%SZ")
     pending = {}
     file_rows = {}
     linked_total = 0
@@ -248,7 +252,7 @@ def match_all():
                 continue
             for job in candidate_lookups(r):
                 key = lookup_key(*job)
-                if key not in cache:
+                if key not in cache or not cache[key].get("security_id") and cache[key].get("looked_up", "") < old:
                     pending[key] = job
 
     for _, target, _, lookup in links:
@@ -260,7 +264,11 @@ def match_all():
     asked = 0
     for i in range(0, len(jobs), JOBS_PER_REQUEST):
         batch = jobs[i:i + JOBS_PER_REQUEST]
-        answers = _ask_openfigi(batch)
+        try:
+            answers = _ask_openfigi(batch)
+        except (requests.RequestException, RuntimeError, ValueError) as e:
+            print(f"stock IDs: lookups stopped ({type(e).__name__}); the rest are done on the next run")
+            break                    # keep every answer so far
         for job, ans in zip(batch, answers):
             data = (ans or {}).get("data") or []
             hit = data[0] if data else {}

@@ -11,7 +11,10 @@ and also overwrites the one before it with the same lines, changing only the dat
 that isn't the newest really holds the NEXT trading day. Checked Dec 21, 2026 by price: Rocket Lab is
 at 61.12 (its Dec 21 close) in both the 12/21 and 12/18 files, at 59.93 (Dec 18) in the 12/17 file
 and at 56.75 (Dec 17) in the 12/16 file. The link on the page can point to the older one, so it
-isn't used. The upside: a missed day can still be fetched, from the file named one trading day earlier.
+isn't used. In the evening there is a gap: the old file already holds the new day, but the new day's
+own file isn't up yet (seen three evenings in a row, Dec 22 to 24, 2026). So a "newest" file that
+differs from what was saved for its day is left for the next run, unless other companies' prices
+prove which day it is. The upside: a missed day can still be fetched, from the file named one trading day earlier.
 (data/raw/Tema/2026-12-18/NASA_holdings.csv, the first download, is really Dec 21.)
 
 SpaceX held through a special purpose vehicle ("SPACEX SPV EXPOSURE") is joined to the listed
@@ -22,7 +25,7 @@ import io
 import os
 import re
 
-from collector import common
+from collector import common, daycheck
 
 COMPANY = "Tema"
 PAGE = "https://temaetfs.com/{}"
@@ -52,10 +55,13 @@ def newest(fund):
     raise RuntimeError("no holdings file found for the last 6 trading days")
 
 
+def parse(fund, as_of, r):
+    return [to_row(fund, as_of, x["holdings_date"], x) for x in csv.DictReader(io.StringIO(r.text.lstrip("\ufeff")))]
+
+
 def save(fund, as_of, r):
-    lines = list(csv.DictReader(io.StringIO(r.text.lstrip("\ufeff"))))
     common.save_raw(COMPANY, as_of, f"{fund}_holdings.csv", r.content)
-    rows = [to_row(fund, as_of, x["holdings_date"], x) for x in lines]
+    rows = parse(fund, as_of, r)
     return rows, common.save_holdings(fund, as_of, rows)
 
 
@@ -91,7 +97,18 @@ def run():
     for fund in common.funds_for(COMPANY):
         try:
             day, r = newest(fund)
-            rows, saved = save(fund, day, r)
+            path, early = common.holdings_path(fund, day), ""
+            if os.path.exists(path):
+                rows = parse(fund, day, r)
+                with open(path, newline="", encoding="utf-8") as f:
+                    if common._shape(csv.DictReader(f)) != common._shape(rows):
+                        real = daycheck.real_day(COMPANY, day, rows)
+                        early = "" if real > day else f"; the file for {day} already holds a newer day, left for the next run"
+                        day = max(day, real)
+            if early:
+                saved = False
+            else:
+                rows, saved = save(fund, day, r)
             filled, d = [], day
             for _ in range(REFILL):
                 d = common.previous_trading_day(d)
@@ -111,7 +128,7 @@ def run():
                                               shares_method="reported", shares_margin="exact", source=f"{COMPANY} fund page"))
                 note = f"shares out {shares:,.0f} for {d}, NAV {nav}"
             weights = sum(x["weight_pct"] or 0 for x in rows)
-            report["funds"][fund] = f"{'saved' if saved else 'already had'} {len(rows)} lines for {day}, weights {weights:.2f}%; {note}" + (f"; filled in {', '.join(filled)}" if filled else "")
+            report["funds"][fund] = f"{'saved' if saved else 'already had'} {len(rows)} lines for {day}, weights {weights:.2f}%; {note}{early}" + (f"; filled in {', '.join(filled)}" if filled else "")
         except Exception as e:
             report["funds"][fund] = f"FAILED: {type(e).__name__}: {e}"
     report["stats_rows_added"] = common.save_stats(stats)

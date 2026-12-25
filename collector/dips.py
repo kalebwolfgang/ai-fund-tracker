@@ -55,7 +55,7 @@ def load_prices(slim, listed, symbol):
     for days in slim.values():
         for d, held in days.items():
             for k, x in held.items():
-                if x.get("shares") and x.get("value") and home(k):
+                if x.get("shares") and x.get("value") and x.get("main", True) and home(k):     # not another listing's price
                     seen[d][k].append(x["value"] / x["shares"])
     # Prices from before a split are put on today's scale, so a 2-for-1 split doesn't look like a 50% fall.
     scales, splits = market.old_scales(), defaultdict(list)

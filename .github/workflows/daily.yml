@@ -62,7 +62,8 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -m "Collected $(date -u +'%Y-%m-%d %H:%M UTC')"
-            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+            ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+            if [ -z "$ok" ]; then echo "::warning::Not saved yet; the step at the end tries again"; fi
           fi
 
       - name: Check for new theme ETFs (once a day)
@@ -82,8 +83,16 @@ jobs:
         timeout-minutes: 20
         run: python -m collector.market
 
+      # If this fails, everything collected is still saved, the website keeps its last good pages,
+      # and the last step turns the run red.
       - name: Build website data
+        id: site
+        continue-on-error: true
         run: python -m collector.site_data
+
+      - name: Keep the last good website pages
+        if: steps.site.outcome == 'failure'
+        run: git checkout -- docs/data && git clean -fdq docs/data
 
       # Notes any fund with a missing day; the last step then turns the run red.
       - name: Check for missing days
@@ -100,11 +109,20 @@ jobs:
             echo "No new data."
           else
             git commit -m "Daily data $(date -u +'%Y-%m-%d %H:%M UTC')"
-            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
+          if [ -n "$(git log origin/main..HEAD --oneline)" ]; then
+            ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+            if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi
           fi
 
       # Last on purpose: everything is saved by now. A red run makes GitHub email the
       # owner while the missing day may still be fixable.
+      - name: Alarm if the website could not be built
+        if: steps.site.outcome == 'failure'
+        run: |
+          echo "::error::The website data could not be built. See the step 'Build website data'."
+          exit 1
+
       - name: Alarm if a fund is missing a day
         if: steps.alarm.outcome == 'failure'
         run: |

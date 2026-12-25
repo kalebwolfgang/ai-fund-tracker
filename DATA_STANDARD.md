@@ -1,6 +1,6 @@
 # Data Standard
 
-Every company reader must follow these rules, so all 158 funds can be compared side by side.
+Every company reader must follow these rules, so all 159 funds can be compared side by side.
 
 ## 1. Every line is kept
 

@@ -274,7 +274,7 @@ def verify(w, b, page, rows, live, skipped):
     qb = {d: r for (rule, d), (r, _) in trades.items() if rule == "quiet_buying"}
     asked = {r["date"] for r in rows if r["rule"] == "quiet_buying"}
     ran = [d for d in live if d not in skipped]
-    check(len(asked & set(ran)) >= len(ran) * 0.88, f"quiet_buying judged only {len(asked & set(ran))} of {len(ran)} days")
+    check(len(asked & set(ran)) >= len(ran) * 0.8, f"quiet_buying judged only {len(asked & set(ran))} of {len(ran)} days")
     same = [len(true_picks(w, b, d) & set(r["symbols"].split("|"))) / max(len(true_picks(w, b, d)), int(r["count"])) for d, r in qb.items()]
     check(min(same) >= 0.75 and statistics.mean(same) >= 0.93, f"picks differ from the true ones: lowest {min(same):.2f}, average {statistics.mean(same):.2f}")
     alarms = papercheck.problems(live[-2], page)

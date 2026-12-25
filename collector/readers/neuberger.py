@@ -69,4 +69,4 @@ def from_inbox(fund, label, facts, holdings):
 
 
 def run():
-    raise RuntimeError("Neuberger Berman is collected by the browser routine (see BROWSER_ROUTINE.md)")
+    raise RuntimeError("Neuberger Berman is collected by the browser routine (see README.md)")

@@ -90,6 +90,7 @@ def snapshot(text, today):
     and log ticker and name changes against the previous copy. A ticker change
     otherwise looks like a fund selling one stock and buying another."""
     import gzip
+    today = common.market_day(date.fromisoformat(today)).isoformat()     # filed like everything in data/raw
     folder = os.path.join(SNAP_DIR, today)
     if os.path.exists(os.path.join(folder, "nasdaqtraded.txt.gz")):
         return "snapshot already saved today"
@@ -123,7 +124,7 @@ def snapshot(text, today):
 def fetch():
     r = requests.get(URL, headers=common.HEADERS, timeout=60)
     r.raise_for_status()
-    print("nasdaq directory:", snapshot(r.text, date.today().isoformat()))
+    print("nasdaq directory:", snapshot(r.text, common.today_eastern().isoformat()))
     lines = r.text.splitlines()
     head = lines[0].split("|")
     out = {}
@@ -152,7 +153,7 @@ def read_directory():
 
 
 def main():
-    today = date.today().isoformat()
+    today = common.today_eastern().isoformat()
     checked, known = read_directory()
     now = fetch()
     if checked == today:

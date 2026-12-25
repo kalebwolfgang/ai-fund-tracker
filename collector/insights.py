@@ -26,7 +26,7 @@ import os
 import statistics
 from collections import defaultdict
 
-from collector import common
+from collector import common, market
 
 LEAD = ("Scout", "Picker")              # the buckets expected to move first
 NOT_INDEX = ("Scout", "Picker", "Hybrid")
@@ -134,7 +134,8 @@ def flow_for(fund, d, dates, stats, lag):
 class Data:
     """Everything the signals need, gathered once by site_data.build()."""
 
-    def __init__(self, funds, fund_dates, days, stats, all_dates, histories, benchmarks, private_lines, figi, names):
+    def __init__(self, funds, fund_dates, days, stats, all_dates, histories, benchmarks, private_lines, figi, names, splits=None):
+        self.splits = splits or {}            # stock_id -> [(day, times)]
         self.funds = funds                    # fund -> info (company, bucket, theme, name)
         self.fund_dates = fund_dates          # fund -> [dates]
         self.days = days                      # fund -> {date: {stock_id: slim dict}}
@@ -169,7 +170,7 @@ class Data:
                 for d, held in by_day.items():
                     for k, s in held.items():
                         if s["price"] and s["main"]:
-                            p[k][d].append(s["price"])
+                            p[k][d].append(s["price"] / market.before_splits(self.splits, k, d))
             self._prices = {k: sorted((d, statistics.median(v)) for d, v in ds.items()) for k, ds in p.items()}
         return self._prices
 

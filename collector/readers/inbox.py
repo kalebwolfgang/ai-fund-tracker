@@ -1,7 +1,7 @@
 """Inbox: data collected in a real browser for companies that block scripts.
 
 WisdomTree, Global X, Invesco and Neuberger Berman turn away requests from
-GitHub's servers. A Claude browser routine (see BROWSER_ROUTINE.md) opens
+GitHub's servers. A Claude browser routine (see README.md) opens
 their pages in Kaleb's Chrome, reads the data inside the page with the
 scripts in routine/, and saves one text file per company per day, which is
 uploaded here:

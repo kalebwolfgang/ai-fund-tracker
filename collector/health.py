@@ -9,65 +9,18 @@ import datetime as dt
 import os
 import re
 from collections import defaultdict
+from zoneinfo import ZoneInfo
 
 from collector import common
 
 
-# ---------------------------------------------------------------- NYSE trading calendar
-def _easter(y):
-    a, b, c = y % 19, y // 100, y % 100
-    d, e = b // 4, b % 4
-    f = (b + 8) // 25
-    g = (b - f + 1) // 3
-    h = (19 * a + b - d - g + 15) % 30
-    i, k = c // 4, c % 4
-    l_ = (32 + 2 * e + 2 * i - h - k) % 7
-    m = (a + 11 * h + 22 * l_) // 451
-    month = (h + l_ - 7 * m + 114) // 31
-    return dt.date(y, month, ((h + l_ - 7 * m + 114) % 31) + 1)
-
-
-def _nth(y, month, weekday, n):
-    d = dt.date(y, month, 1)
-    d += dt.timedelta((weekday - d.weekday()) % 7)
-    return d + dt.timedelta(7 * (n - 1))
-
-
-def _last(y, month, weekday):
-    d = dt.date(y, month + 1, 1) - dt.timedelta(1) if month < 12 else dt.date(y, 12, 31)
-    return d - dt.timedelta((d.weekday() - weekday) % 7)
-
-
-def _observed(d):
-    return d - dt.timedelta(1) if d.weekday() == 5 else d + dt.timedelta(1) if d.weekday() == 6 else d
-
-
-def nyse_holidays(y):
-    """The New York Stock Exchange's full-day holidays (regular rules)."""
-    days = {
-        _nth(y, 1, 0, 3),                       # Martin Luther King Jr. Day
-        _nth(y, 2, 0, 3),                       # Presidents' Day
-        _easter(y) - dt.timedelta(2),           # Good Friday
-        _last(y, 5, 0),                         # Memorial Day
-        _observed(dt.date(y, 7, 4)),
-        _nth(y, 9, 0, 1),                       # Labor Day
-        _nth(y, 11, 3, 4),                      # Thanksgiving
-        _observed(dt.date(y, 12, 25)),
-    }
-    ny = dt.date(y, 1, 1)
-    if ny.weekday() != 5:                       # a Saturday New Year's Day is not made up on Friday
-        days.add(_observed(ny))
-    if y >= 2022:
-        days.add(_observed(dt.date(y, 6, 19)))  # Juneteenth
-    return days
-
-
+# ---------------------------------------------------------------- trading days (the calendar is in common.py)
 def trading_days(start, end):
     """NYSE trading days from start to end, both included (ISO date strings)."""
     a, b = dt.date.fromisoformat(start), dt.date.fromisoformat(end)
     hol = set()
     for y in range(a.year, b.year + 1):
-        hol |= nyse_holidays(y)
+        hol |= common.nyse_holidays(y)
     out, d = [], a
     while d <= b:
         if d.weekday() < 5 and d not in hol:
@@ -78,7 +31,7 @@ def trading_days(start, end):
 
 # ---------------------------------------------------------------- index review calendar
 def third_friday(y, m):
-    return _nth(y, m, 4, 3)
+    return common._nth_weekday(y, m, 4, 3)
 
 
 def load_index_calendar():
@@ -142,7 +95,9 @@ def run_history():
 
 def build(funds, fund_dates, stats, all_dates, loaded_latest, histories):
     """loaded_latest: fund -> (date, lines, stocks) for its two newest files [(d, lines, stocks), ...]."""
+    from collector import alarm                  # imported here: alarm uses this file too
     end = all_dates[-1] if all_dates else None
+    due = alarm.due_day(dt.datetime.now(ZoneInfo("America/New_York"))).isoformat()
     fund_rows = []
     for fund, dates in fund_dates.items():
         info = funds[fund]
@@ -151,7 +106,8 @@ def build(funds, fund_dates, stats, all_dates, loaded_latest, histories):
         if dates and end:
             expected = trading_days(dates[0], end)
             have = set(dates)
-            row["missing"] = [d for d in expected if d not in have]
+            # The newest day isn't missing while companies are still posting it.
+            row["missing"] = [d for d in expected if d not in have and (d < dates[-1] or d <= due)]
             off = [d for d in dates if d not in set(expected)]
             if off:
                 row["checks"].append(f"files dated on non-trading days: {', '.join(off[-3:])}")
@@ -168,7 +124,8 @@ def build(funds, fund_dates, stats, all_dates, loaded_latest, histories):
                         bad += 1
             if bad:
                 row["checks"].append(f"{bad} lines where shares x price is more than 2% off the value")
-            dupes = len(lines) - len({(x["id"], x["shares"], x["value"]) for x in lines})
+            real = [x for x in lines if x["type"] == "stock" and x["value"]]
+            dupes = len(real) - len({(x["id"], x["name"], x["shares"], x["value"]) for x in real})
             if dupes > 0:
                 row["checks"].append(f"{dupes} repeated lines")
             st = (stats.get(fund) or {}).get(d) or {}

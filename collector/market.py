@@ -350,6 +350,33 @@ def old_scales():
     return out
 
 
+def splits_by_id(recs=()):
+    """stock ID -> [(day, times)]: every split known. For stocks the price source doesn't have, the ones
+    seen in the funds' own share counts (recs: site_data's fund-day comparisons)."""
+    seen = defaultdict(list)
+    for r in _read(os.path.join(ROOT, "events.csv")):
+        if r["kind"] == "split" and float(r["value"]) > 0:
+            seen[r["symbol"]].append((r["date"], float(r["value"])))
+    out = {k: seen[s] for k, s in symbols_by_id().items() if s in seen}
+    own = defaultdict(dict)
+    for c in recs:
+        for x in c.get("splits") or []:
+            r = x["ratio"]
+            own[x["id"]].setdefault(c["date"], round(r) if r > 1.8 else 1 / round(1 / r) if r < 0.55 else r)
+    for k, by in own.items():
+        out.setdefault(k, sorted(by.items()))
+    return out
+
+
+def before_splits(splits, k, d):
+    """What stock k's price on day d (as it was that day) has to be divided by to be on today's scale."""
+    by = 1.0
+    for day, times in splits.get(k, ()):
+        if d < day:
+            by *= times
+    return by
+
+
 def scale(scales, symbol, d):
     """What a price saved for day d has to be divided by to be on today's scale."""
     by = 1.0

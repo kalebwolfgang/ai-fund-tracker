@@ -21,6 +21,7 @@ import requests
 from collector import common
 
 OUT = os.path.join(common.DATA, "status", "sec_shares.csv")
+DONE = os.path.join(common.DATA, "status", "sec_shares_day.txt")
 # The SEC asks automated users to say who they are.
 # The SEC's fair-access rules ask for a name and email in the User-Agent and compressed downloads.
 HEADERS = {"User-Agent": "AI Fund Tracker kalebwolfgang@users.noreply.github.com", "Accept-Encoding": "gzip, deflate"}
@@ -38,9 +39,10 @@ def quarters(n=5):
 
 
 def main():
-    if os.path.exists(OUT) and time.time() - os.path.getmtime(OUT) < 6 * 86400:
-        with open(OUT, encoding="utf-8") as f:
-            if sum(1 for _ in f) > 100:
+    # The day is kept in a file: on GitHub every file looks brand new on every run.
+    if os.path.exists(OUT) and os.path.exists(DONE):
+        with open(DONE, encoding="utf-8") as f:
+            if (date.today() - date.fromisoformat(f.read().strip())).days < 6:
                 print("sec shares: refreshed within the week")
                 return
     r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=HEADERS, timeout=60)
@@ -70,6 +72,8 @@ def main():
         w = csv.DictWriter(f, fieldnames=["ticker", "cik", "shares", "as_of"])
         w.writeheader()
         w.writerows(sorted(rows, key=lambda x: x["ticker"]))
+    with open(DONE, "w", encoding="utf-8") as f:
+        f.write(date.today().isoformat() + "\n")
     print(f"sec shares: {len(rows)} tickers")
 
 

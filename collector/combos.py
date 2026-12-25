@@ -58,7 +58,7 @@ import os
 import statistics
 from collections import defaultdict
 
-from collector import buildup, common, dips, market, prices
+from collector import common, dips, market, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "combos.csv")
 COLUMNS = ["combo", "kind", "date", "known_at", "logged", "theme", "etf", "id", "symbol", "name", "abroad", "companies", "detail"]

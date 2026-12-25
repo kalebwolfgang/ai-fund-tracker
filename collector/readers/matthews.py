@@ -149,7 +149,9 @@ def run():
             if stat:
                 stats.append(stat)
             else:
-                so_note = "shares outstanding NOT estimated: " + so_note
+                waiting = common.stats_current(fund, common.previous_trading_day(as_of))
+                so_note = ("shares outstanding waiting for the page to finish updating: " if waiting else
+                           "shares outstanding NOT estimated: ") + so_note
 
             total = sum(x["market_value_usd"] or 0 for x in rows)
             if stat and abs(total / stat["net_assets_usd"] - 1) > 0.05:

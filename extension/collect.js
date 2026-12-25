@@ -1,5 +1,5 @@
 /* Daily holdings collector for the four companies that block scripts.
-   Loaded by a short bookmark (see BROWSER_ROUTINE.md). Click it on a
+   Loaded by a short bookmark (see README.md). Click it on a
    WisdomTree, Global X, Invesco or Neuberger Berman page: it reads that
    company's funds inside the page and keeps them in the tab (window.name,
    which stays with the tab when it moves to the next site). A "Next" button

@@ -29,9 +29,7 @@ The raw PDF is always kept in data/raw/Fidelity/ (under the posting date if
 it could not be read), so it can be re-read if the layout changes.
 """
 
-import datetime as dt
 import io
-import os
 import re
 
 from collector import common

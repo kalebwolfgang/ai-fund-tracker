@@ -344,7 +344,7 @@
           '<span>' + (b.buy || b.sell ? '<span class="bu">' + b.buy + '</span> / <span class="se">' + b.sell + '</span>' : '<span class="quiet">quiet</span>') + '</span></div>';
       }).join('') + '</div><div class="board-foot">' + summary.buckets.map(bucket).join('') + '</div></div>';
     page('<div class="hero"><div><h1>What the AI funds did ' + (d ? 'on ' + day(d) : 'lately') + '</h1>' +
-      '<p class="lede">Every weekday this site reads the full holdings of ' + summary.funds + ' AI and theme funds from ' + summary.companies.length +
+      '<p class="lede">Every day this site reads the full holdings of ' + summary.funds + ' AI and theme funds from ' + summary.companies.length +
       ' fund companies, and looks for the moment several companies move into the same idea. <a href="#/about">How it works</a></p></div>' + board + '</div>' +
       '<ul class="facts big">' +
       '<li><span class="v">' + changed + '</span><span class="k">funds made changes</span></li>' +
@@ -580,7 +580,8 @@
     page('<h1>Paper trades</h1><p class="lede">Each signal is scored like a pretend buy at the first market close after its data was actually in hand, since some funds post a day or more late. No hindsight. ' +
       'A buy signal wins when the stock beats QQQ; a sell signal wins when it does worse. No real money, no AI. ' +
       'Data since ' + day(p.first_date) + ', so scores fill in as the days add up.' +
-      (p.set_aside ? ' ' + plural(p.set_aside, 'early row') + ' came from index funds counted as managers by mistake; they stay in the log file but are not scored.' : '') + '</p>' +
+      (p.set_aside ? ' ' + plural(p.set_aside, 'early row') + ' came from index funds counted as managers by mistake; they stay in the log file but are not scored.' : '') +
+      (p.repeats ? ' ' + plural(p.repeats, 'repeat') + ' of a signal already logged ' + (p.repeats === 1 ? 'is' : 'are') + ' not counted again.' : '') + '</p>' +
       '<div class="controls"><div class="periods" role="group" aria-label="Check after" id="p-h"></div><span class="note">collection days after the pretend buy</span></div>' +
       '<h2>How each signal is doing</h2><div id="p-sigs"></div>' +
       '<h2>Best managers so far</h2><p class="note">Every new buy by each fund company\'s managers (index funds left out), scored the same way.</p><div id="p-co"></div>' +
@@ -1916,7 +1917,7 @@
     const r = summary.rules;
     page('<h1>How this works</h1><div class="prose">' +
       '<p>Many fund companies post every holding of their ETFs on their websites each day. This site collects those files for ' + summary.funds +
-      ' AI and theme ETFs from ' + summary.companies.length + ' fund companies every weekday and compares each day with the one before. No AI is used anywhere in the daily process: it is plain scripts and simple math.</p>' +
+      ' AI and theme ETFs from ' + summary.companies.length + ' fund companies every day and compares each trading day with the one before. No AI is used anywhere in the daily process: it is plain scripts and simple math.</p>' +
       '<h2>Why overlap matters</h2><p>One fund changing its mind means little. When several different fund companies buy into the same stock around the same time, something real is probably happening. That is the signal this site looks for.</p>' +
       '<h2>The four buckets</h2><ul>' +
       '<li>' + bucket('Scout') + ': niche specialists, usually first to a new theme.</li>' +

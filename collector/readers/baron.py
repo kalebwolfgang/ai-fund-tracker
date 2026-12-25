@@ -133,7 +133,9 @@ def run():
             if stat:
                 stats.append(stat)
             else:
-                so_note = "shares outstanding NOT estimated: " + so_note
+                waiting = common.stats_current(fund, as_of)
+                so_note = ("shares outstanding waiting for the page to finish updating: " if waiting else
+                           "shares outstanding NOT estimated: ") + so_note
 
             types = {}
             for x in rows:

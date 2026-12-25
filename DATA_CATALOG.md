@@ -39,12 +39,12 @@ Prices come from Yahoo Finance and could be downloaded again, but closed funds a
 
 ## Worked out from the above
 
-These can be rebuilt from the saved files at any time, except the two trade logs, which are the record of what fired when.
+These can be rebuilt from the saved files at any time, except the three trade logs, which are the record of what fired when.
 
 | What | Where |
 |---|---|
-| Paper trades, single stocks and areas | `data/paper/signals.csv` |
-| Paper trades, baskets | `data/paper/baskets.csv` | Dec 24, 2026 | One row per rule and day: what it bought, when the data was in, and the VIX. A count of 0 means nothing fit that day |
+| Paper trades, single stocks and areas. Some signals from before Dec 25, 2026 are in here two or three times (a late file changed their wording): count only the first per signal and stock or area in 20 days | `data/paper/signals.csv` |
+| Paper trades, baskets (since Dec 24, 2026): one row per rule and day with what it bought, when the data was in, and the VIX. A count of 0 means nothing fit that day | `data/paper/baskets.csv` |
 | Paper trades, combos | `data/paper/combos.csv` |
 | Everything the website shows | `docs/data/` |
 

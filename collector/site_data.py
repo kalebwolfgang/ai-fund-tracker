@@ -29,6 +29,7 @@ alert; WATCH_AT or more is on the watch list. The same is done for sales.
 """
 
 import csv
+import datetime as dt
 import glob
 import json
 import os
@@ -71,11 +72,16 @@ def load_funds():
 
 
 def load_stats():
-    stats = defaultdict(dict)
+    stats, open_days = defaultdict(dict), {}
     path = os.path.join(common.DATA, "fund_stats.csv")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             for r in csv.DictReader(f):
+                # VanEck's history file repeats Friday's numbers on weekends and holidays.
+                if r["as_of"] not in open_days:
+                    open_days[r["as_of"]] = common.is_trading_day(dt.date.fromisoformat(r["as_of"]))
+                if not open_days[r["as_of"]]:
+                    continue
                 stats[r["fund"]][r["as_of"]] = {
                     "shares_outstanding": num(r["shares_outstanding"]),
                     "net_assets_usd": num(r["net_assets_usd"]),
@@ -84,7 +90,42 @@ def load_stats():
                     "margin": r["shares_margin"],
                     "size_source": "reported" if r["net_assets_usd"] else "",
                 }
+    for by in stats.values():
+        fund_splits(by)
     return stats
+
+
+SPLITS = (1.5, 2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 50)
+
+
+def fund_splits(by):
+    """Puts a fund's own share splits on today's scale, in place (XLK, 2 for 1, Dec 5, 2025). Otherwise
+    a split looks like investors doubling the fund overnight, and its price like a 50% crash. It is a split
+    only when the price and the share count jump by the same round ratio in opposite directions, within
+    3 days of each other (some companies update one before the other)."""
+    days = sorted(by)
+    price = lambda v: v["nav"] or (v["net_assets_usd"] / v["shares_outstanding"] if v["net_assets_usd"] and v["shares_outstanding"] else None)
+
+    def jumps(get):
+        out, last = [], None
+        for i, d in enumerate(days):
+            x = get(by[d])
+            if x:
+                if last and not 0.72 < x / last < 1.4:
+                    out.append((i, x / last))
+                last = x
+        return out
+    ps, ns = jumps(price), jumps(lambda v: v["shares_outstanding"])
+    for i, p in ps:
+        for j, n in ns:
+            k = min((q for r in SPLITS for q in (r, 1 / r)), key=lambda q: abs(n / q - 1))
+            if abs(i - j) <= 3 and abs(n / k - 1) < 0.15 and abs(p * k - 1) < 0.15:
+                for m, d in enumerate(days):
+                    if m < i and by[d]["nav"]:
+                        by[d]["nav"] /= k
+                    if m < j and by[d]["shares_outstanding"]:
+                        by[d]["shares_outstanding"] *= k
+                break
 
 
 def load_links():
@@ -662,7 +703,7 @@ def build():
     for k, (n, t) in list(names.items()):
         names[k] = (link_names.get(k) or n, tidy_ticker(t, k, figi))
     data = insights.Data(funds, fund_dates, slim, stats, all_dates, histories, load_benchmarks(), private_lines,
-                         figi, names)
+                         figi, names, market.splits_by_id(all_recs))
     holders_now = {st_["id"]: {h["company"] for h in st_["holders"]} for st_ in stock_list}
     seen = insights.first_seen(data)
     bench = insights.index_weights(data)

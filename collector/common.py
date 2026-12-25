@@ -248,12 +248,13 @@ def nyse_holidays(year):
         _nth_weekday(year, 2, 0, 3),     # Presidents Day
         _easter(year) - dt.timedelta(days=2),  # Good Friday
         _last_weekday(year, 5, 0),       # Memorial Day
-        _observed(dt.date(year, 6, 19)), # Juneteenth
         _observed(dt.date(year, 7, 4)),
         _nth_weekday(year, 9, 0, 1),     # Labor Day
         _nth_weekday(year, 11, 3, 4),    # Thanksgiving
         _observed(dt.date(year, 12, 25)),
     }
+    if year >= 2022:
+        days.add(_observed(dt.date(year, 6, 19)))    # Juneteenth, a market holiday since 2022
     # New Year's Day falling on a Saturday is not observed on the Friday before.
     days.discard(dt.date(year - 1, 12, 31))
     return days
@@ -308,8 +309,9 @@ def parse_date(text, formats):
 
 
 def today_eastern():
-    """Today's date in New York time (UTC-5; never a day off at our run times)."""
-    return (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()
+    """Today's date in New York (winter and summer time)."""
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo("America/New_York")).date()
 
 
 # ---------------------------------------------------------------------------
@@ -628,6 +630,16 @@ def stats_row(fund, as_of, as_of_label, *, shares_outstanding=None, net_assets_u
     }
 
 
+def stats_current(fund, as_of):
+    """Is a price or share count already saved for this day (or a newer one)? Then a company whose
+    page is between two updates (the new price is up, the new holdings aren't) isn't a problem."""
+    path = os.path.join(DATA, "fund_stats.csv")
+    if not os.path.exists(path):
+        return False
+    with open(path, newline="", encoding="utf-8") as f:
+        return any(r["fund"] == fund and r["as_of"] >= as_of.isoformat() and to_number(r["shares_outstanding"]) for r in csv.DictReader(f))
+
+
 def last_nav(fund):
     """(date, nav) of the fund's newest saved price in data/fund_stats.csv, or None."""
     path = os.path.join(DATA, "fund_stats.csv")
@@ -691,7 +703,11 @@ def save_stats(stats):
             for r in csv.DictReader(f):
                 existing[(r["fund"], r["as_of"])] = r
     _save_stat_changes(stats, existing)
-    new_rows = [s for s in stats if (s["fund"], s["as_of"]) not in existing]
+    new_rows, taken = [], set(existing)
+    for s in stats:                   # a weekend row filed under Friday can come right after Friday's own
+        if (s["fund"], s["as_of"]) not in taken:
+            taken.add((s["fund"], s["as_of"]))
+            new_rows.append(s)
     if not new_rows:
         return 0
     write_header = not os.path.exists(path)
