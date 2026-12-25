@@ -30,6 +30,7 @@ What is saved, where, since when, and how to read it. Start here when testing a 
 |---|---|---|---|
 | Open, high, low, close, volume for every tracked fund and 37 market gauges | `data/market/etf/{year}.csv` | About two years back | Gauges: SPY, QQQ, small companies, 11 sectors, momentum, growth, value, regions, bonds, gold, oil, copper, dollar, VIX, 10-year rate, Bitcoin (the list with names is in `collector/market.py`) |
 | High, low, close, volume for held stocks | `data/market/stocks/{year-month}.csv` | Late November 2026 | In the stock's own currency. US stocks are fetched every day since Dec 24, 2026; stocks abroad about once a week, a month at a time, so the newest days can be up to a week behind |
+| Two years of prices for the US stocks held in Dec 2026 | `data/market/history/us_stocks_2y.csv.xz` | Dec 2024 | One-time download (`collector/price_history.py`). Only stocks funds own now, so past winners are over-represented: compare with the average of all of them |
 | Stocks the price source can't match | `data/market/stocks_state.csv` | Dec 21, 2026 | Their prices are still in the holdings files |
 | Dividends and splits | `data/market/events.csv` | Same as the prices | |
 | Closes that changed after being saved | `data/market/adjustments.csv` | Dec 21, 2026 | Usually a split |
