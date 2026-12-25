@@ -1,20 +1,20 @@
 {
-  "run": "2026-12-25 00:07 UTC",
+  "run": "2026-12-25 00:20 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
       "source": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12242026.csv",
       "funds": {
-        "CCML": "saved 16 lines for 2026-12-24 (label 12/28/2026) {'stock': 5, 'swap': 6, 'bond': 1, 'money_market': 1, 'cash': 3}",
-        "CHAT": "saved 42 lines for 2026-12-24 (label 12/28/2026) {'stock': 36, 'cash': 5, 'money_market': 1}",
-        "DRAM": "saved 28 lines for 2026-12-24 (label 12/28/2026) {'stock': 10, 'swap': 7, 'bond': 6, 'cash': 4, 'money_market': 1}",
-        "HUMN": "saved 42 lines for 2026-12-24 (label 12/28/2026) {'stock': 35, 'bond': 1, 'swap': 1, 'cash': 4, 'money_market': 1}",
-        "LYTE": "saved 23 lines for 2026-12-24 (label 12/28/2026) {'swap': 8, 'stock': 10, 'bond': 1, 'cash': 3, 'money_market': 1}",
-        "MARS": "saved 27 lines for 2026-12-24 (label 12/28/2026) {'stock': 23, 'cash': 3, 'money_market': 1}",
-        "NCLD": "saved 23 lines for 2026-12-24 (label 12/28/2026) {'stock': 16, 'swap': 4, 'bond': 1, 'money_market': 1, 'cash': 1}",
-        "QC": "saved 24 lines for 2026-12-24 (label 12/28/2026) {'swap': 3, 'bond': 1, 'stock': 18, 'money_market': 1, 'cash': 1}"
+        "CCML": "already had 16 lines for 2026-12-24 (label 12/28/2026) {'stock': 5, 'swap': 6, 'bond': 1, 'money_market': 1, 'cash': 3}",
+        "CHAT": "already had 42 lines for 2026-12-24 (label 12/28/2026) {'stock': 36, 'cash': 5, 'money_market': 1}",
+        "DRAM": "already had 28 lines for 2026-12-24 (label 12/28/2026) {'stock': 10, 'swap': 7, 'bond': 6, 'cash': 4, 'money_market': 1}",
+        "HUMN": "already had 42 lines for 2026-12-24 (label 12/28/2026) {'stock': 35, 'bond': 1, 'swap': 1, 'cash': 4, 'money_market': 1}",
+        "LYTE": "already had 23 lines for 2026-12-24 (label 12/28/2026) {'swap': 8, 'stock': 10, 'bond': 1, 'cash': 3, 'money_market': 1}",
+        "MARS": "already had 27 lines for 2026-12-24 (label 12/28/2026) {'stock': 23, 'cash': 3, 'money_market': 1}",
+        "NCLD": "already had 23 lines for 2026-12-24 (label 12/28/2026) {'stock': 16, 'swap': 4, 'bond': 1, 'money_market': 1, 'cash': 1}",
+        "QC": "already had 24 lines for 2026-12-24 (label 12/28/2026) {'swap': 3, 'bond': 1, 'stock': 18, 'money_market': 1, 'cash': 1}"
       },
-      "stats_rows_added": 8
+      "stats_rows_added": 0
     },
     "kraneshares": {
       "ok": true,
@@ -59,7 +59,7 @@
         "FRTY": "already had 42 lines for 2026-12-23 {'cash': 2, 'stock': 40}; shares out 5,812,500 as of 2026-12-24",
         "INVN": "already had 52 lines for 2026-12-23 {'cash': 2, 'stock': 50}; shares out 400,000 as of 2026-12-24"
       },
-      "stats_rows_added": 5
+      "stats_rows_added": 0
     },
     "franklin": {
       "ok": true,
@@ -67,8 +67,8 @@
       "funds": {
         "IQM": "already had 72 lines for 2026-12-23 {'stock': 68, 'money_market': 1, 'cash': 2, 'other': 1}; shares out 750,000 as of 12/23/2026",
         "HELX": "already had 70 lines for 2026-12-23 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/23/2026",
-        "XDAT": "already had 49 lines for 2026-12-23 {'stock': 47, 'cash': 1, 'money_market': 1}; shares out 150,000 as of 12/23/2026",
-        "FFOG": "already had 42 lines for 2026-12-23 {'stock': 40, 'cash': 1, 'money_market': 1}; shares out 8,598,775 as of 12/23/2026"
+        "XDAT": "already had 49 lines for 2026-12-23 {'stock': 47, 'money_market': 1, 'cash': 1}; shares out 150,000 as of 12/23/2026",
+        "FFOG": "already had 42 lines for 2026-12-23 {'stock': 40, 'money_market': 1, 'cash': 1}; shares out 8,598,775 as of 12/23/2026"
       },
       "stats_rows_added": 0
     },
@@ -142,10 +142,10 @@
       "ok": false,
       "source": "https://www.matthewsasia.com/funds/etfs/{slug}/",
       "funds": {
-        "MINV": "saved 42 lines for 2026-12-24 (label 12/28/2026) {'stock': 38, 'cash': 4}, weights 99.9%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date",
-        "MCHS": "saved 46 lines for 2026-12-24 (label 12/28/2026) {'stock': 43, 'cash': 3}, weights 100.3%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date",
-        "MKOR": "saved 51 lines for 2026-12-24 (label 12/28/2026) {'stock': 50, 'cash': 1}, weights 99.9%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date",
-        "MEMS": "saved 87 lines for 2026-12-24 (label 12/28/2026) {'stock': 81, 'cash': 6}, weights 99.5%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date"
+        "MINV": "already had 42 lines for 2026-12-24 (label 12/28/2026) {'stock': 38, 'cash': 4}, weights 99.9%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date",
+        "MCHS": "already had 46 lines for 2026-12-24 (label 12/28/2026) {'stock': 43, 'cash': 3}, weights 100.3%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date",
+        "MKOR": "already had 51 lines for 2026-12-24 (label 12/28/2026) {'stock': 50, 'cash': 1}, weights 99.9%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date",
+        "MEMS": "already had 87 lines for 2026-12-24 (label 12/28/2026) {'stock': 81, 'cash': 6}, weights 99.5%; shares outstanding NOT estimated: NAV (12/23/2026) and fund assets (12/24/2026) missing or not the same date"
       },
       "stats_rows_added": 0,
       "problems": [
@@ -254,7 +254,7 @@
       "ok": true,
       "source": "https://usglobaletfs.com/fund/{}/",
       "funds": {
-        "WAR": "already had 32 lines for 2026-12-23, weights 100.00%; shares out 900,000 for 2026-12-23, NAV 26.2293"
+        "WAR": "saved 32 lines for 2026-12-24, weights 100.02%; shares out 900,000 for 2026-12-23, NAV 26.2293"
       },
       "stats_rows_added": 0
     },
@@ -276,8 +276,8 @@
     "_stock_ids": {
       "ok": true,
       "looked_up": 0,
-      "matched": 384,
-      "made_up_ids": 67,
+      "matched": 30,
+      "made_up_ids": 2,
       "linked": 226,
       "still_waiting": 0
     }
