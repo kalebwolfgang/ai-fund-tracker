@@ -6,13 +6,14 @@ Run with:  python -m collector.market
                                     gold, oil, dollar, volatility ...): open, high, low, close, volume
   data/market/stocks/{year-month}.csv   every stock any tracked fund holds or recently held:
                                     high, low, close, volume, in the stock's own currency
+                                    (US ones every day since Dec 24, 2026: the baskets need fresh volume)
   data/market/events.csv            dividends and splits
   data/market/adjustments.csv       a saved close that the source later changed (first and later value)
   data/market/stocks_state.csv      when each stock was last fetched, and which can't be found
 
 Source: Yahoo Finance's chart service (the one free price source that answers GitHub).
-Funds are fetched once a day; the first time, two years back. Stocks are fetched about once
-a week each, a month at a time, so every day is covered with few requests; a run stops after
+Funds are fetched once a day; the first time, two years back. US stocks are fetched once a day too,
+and stocks abroad about once a week, a month at a time; a run stops after
 STOCK_SECONDS and the next run carries on. A day is only saved once its trading is over.
 Rows are only ever added. Plain Python, no AI, no key.
 """
@@ -44,8 +45,8 @@ ETF_COLUMNS = ["date", "symbol", "open", "high", "low", "close", "volume", "coll
 STOCK_COLUMNS = ["date", "id", "symbol", "high", "low", "close", "volume", "currency"]
 EVENT_COLUMNS = ["date", "symbol", "kind", "value", "noticed"]
 STATE_COLUMNS = ["symbol", "fetched", "status"]
-STOCK_EVERY = 6            # days between fetches of one stock (each fetch covers a month)
-STOCK_SECONDS = 300
+STOCK_EVERY = 6            # days between fetches of one stock abroad (each fetch covers a month)
+STOCK_SECONDS = 540
 PAUSE = 0.3
 SISTER = {".TW": ".TWO", ".KS": ".KQ", ".KQ": ".KS"}     # Taiwan and Korea each have two exchanges
 
@@ -214,13 +215,17 @@ def stocks(notes, seconds=STOCK_SECONDS):
     ids = stock_list()
     today = dt.datetime.now(ET).date()
     first = picks()
-    due = lambda s: s not in state or s in first and state[s]["status"] == "ok" or (today - dt.date.fromisoformat(state[s]["fetched"])).days >= \
-        (STOCK_EVERY if state[s]["status"] == "ok" else 30)
-    todo = sorted((s for s in ids if due(s)), key=lambda s: (s not in first, state.get(s, {}).get("fetched", ""), s))
-    have = {}
+    now = dt.datetime.now(ET)
+    newest = (today if common.is_trading_day(today) and now.hour >= 18 else common.previous_trading_day(today)).isoformat()
+    have, latest = {}, {}
     for p in sorted(glob.glob(os.path.join(ROOT, "stocks", "*.csv")))[-3:]:
         for r in _read(p):
             have[(r["symbol"], r["date"])] = float(r["close"])
+            latest[r["symbol"]] = max(r["date"], latest.get(r["symbol"], ""))
+    home = lambda s: "." not in s and state.get(s, {}).get("status") == "ok"
+    due = lambda s: latest.get(s, "") < newest if home(s) else s not in state or s in first and state[s]["status"] == "ok" or (today - dt.date.fromisoformat(state[s]["fetched"])).days >= \
+        (STOCK_EVERY if state[s]["status"] == "ok" else 30)
+    todo = sorted((s for s in ids if due(s)), key=lambda s: (s not in first, not home(s), state.get(s, {}).get("fetched", ""), s))
     start, add, done, lost = time.time(), [], 0, 0
     for s in todo:
         if time.time() - start > seconds:

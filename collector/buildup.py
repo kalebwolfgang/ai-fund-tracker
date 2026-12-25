@@ -251,6 +251,8 @@ class Builds:
         # What every fund on our list owns each day, index funds too: stocks at 0.5% or more.
         self.all_held = {f: {d: {k for k, x in slim.get(f, {}).get(d, {}).items() if (x.get("weight") or 0) >= 0.5}
                              for d in fund_dates.get(f, [])} for f in funds}
+        # Every stock each fund holds, to see when an index fund adds a new one.
+        self.every_stock = {f: {d: set(slim.get(f, {}).get(d, {})) for d in fund_dates.get(f, [])} for f in funds}
         self._memo = {}
 
     def theme(self, k, f):

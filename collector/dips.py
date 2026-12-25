@@ -1,9 +1,12 @@
-"""Two short trades on ONE STOCK, added Dec 24, 2026: a down day in a stock managers like.
+"""Three short trades on ONE STOCK, added Dec 24, 2026: two buy a down day in a stock managers like.
 
   dip_buyer   a manager-run fund added 10%+ to the stock (or opened it) in its last 3 files, the
               stock fell against its category that day, and it is one of the 500 most traded
   breather    a manager-run fund has 4%+ of itself in the stock, it had beaten its category over
               5 days, and it fell against its category that day
+  tug_of_war  within the last 20 files: 2+ manager-run funds added 10%+ (or opened it), another
+              one cut 5%+, and a rules-based fund added it new. One of those happened in the
+              fund's last 3 files, so it is news. The same stock can't fire again for 21 trading days
 
 "Against its category": the stock's return minus the middle (median) return of every US-listed
 stock the funds hold in the same category. "Fell" is the lowest quarter of all those stocks that
@@ -32,9 +35,13 @@ QUARTER = 0.25
 TRADED = 500
 DAYS = 5
 NEARLY_ALL = 0.8          # a day is ready when this share of the usual number of stocks has a price
+MONTH = 20
+CUT = 0.95
+AGAIN = {"tug_of_war": 21}      # trading days before the same stock can fire again (others: 5)
 RULES = [
     ("dip_buyer", "Dip buyer", "A manager added 10% or more, the stock fell against its category that day, and it is heavily traded"),
     ("breather", "Breather", "A manager has 4% or more in it, it had been beating its category for 5 days, then it had a down day"),
+    ("tug_of_war", "Tug of war", "2 managers added 10% or more, another one cut it, and an index fund added it, all within a month"),
 ]
 
 
@@ -88,6 +95,39 @@ def ready_day(px, days):
     return next((d for d in reversed(days) if len(px.get(d, {})) >= NEARLY_ALL * usual), None)
 
 
+def tug_of_war(builds, d, home):
+    """[(rule, theme, companies, detail, stock ID)]: managers disagree about a stock an index just added."""
+    add, cut, index, news = defaultdict(set), defaultdict(set), defaultdict(set), set()
+    for f in builds.managers:
+        ds = [x for x in builds.dates[f] if x <= d][-MONTH:]
+        for x in ds:
+            r = builds.window(f, x, 1)
+            for side, moves in (("bought", add), ("sold", cut)):
+                for k, b in (r[side] if r else {}).items():
+                    if (b["new"] or b["times"] >= ADDED) if side == "bought" else b["left"] <= CUT:
+                        moves[k].add(f)
+                        if x in ds[-FILES:]:
+                            news.add(k)
+    managers = set(builds.managers)
+    for f, days in builds.every_stock.items():
+        if f in managers:
+            continue
+        ds = [x for x in sorted(days) if x <= d][-MONTH - 1:]
+        for a, b in zip(ds, ds[1:]):
+            for k in days[b] - days[a]:
+                index[k].add(f)
+                if b in ds[-FILES:]:
+                    news.add(k)
+    out = []
+    for k in sorted(news):
+        buyers, sellers = add[k] - cut[k], cut[k] - add[k]
+        if k in home and len(buyers) >= 2 and sellers and index[k]:
+            who = {builds.funds[f]["company"] for f in buyers}
+            out.append(("tug_of_war", builds.area_of.get(k) or "Other", who,
+                        f"{', '.join(sorted(buyers))} added; {', '.join(sorted(sellers))} cut; index funds adding it: {', '.join(sorted(index[k]))}", k))
+    return out
+
+
 def fires(px, traded, builds, d, days):
     """[(rule, theme, companies, detail, stock ID)] for day d. `days` are the trading days with prices."""
     i = days.index(d)
@@ -121,4 +161,4 @@ def fires(px, traded, builds, d, days):
         if k in big and week.get(k, beat - 1) >= beat:
             f = max(big[k], key=big[k].get)
             out.append(("breather", t, who(big[k]), f"{big[k][f]:.1f}% of {f}; {week[k] * 100:+.1f} points over 5 days, then " + note(k), k))
-    return out
+    return out + tug_of_war(builds, d, today)

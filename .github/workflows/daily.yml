@@ -79,7 +79,7 @@ jobs:
 
       - name: Market prices and volume (funds, gauges, and a share of the stocks each run)
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 15
         run: python -m collector.market
 
       - name: Build website data

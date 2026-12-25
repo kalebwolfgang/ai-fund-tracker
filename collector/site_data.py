@@ -37,7 +37,7 @@ import statistics
 from collections import defaultdict
 
 from collector import paper
-from collector import buildup, combos, common, health, insights, labels
+from collector import baskets, buildup, combos, dips, market, prices, common, health, insights, labels
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -730,7 +730,11 @@ def build():
         for d in fund_dates[fund]:
             with open(os.path.join(common.DATA, "holdings", fund, d + ".csv"), encoding="utf-8") as f:
                 known[(fund, d)] = (next(csv.DictReader(f), None) or {}).get("collected_at") or ""
-    write("combos.json", combos.build(all_dates, builds, funds, stats, known, slim))
+    symbol = market.symbols_by_id()
+    px, traded = dips.load_prices(slim, prices.exchanges(), symbol)
+    write("combos.json", combos.build(all_dates, builds, funds, stats, known, slim, px, traded))
+    # Baskets: rules that pick a group of stocks or funds every day (collector/baskets.py).
+    write("baskets.json", baskets.build(px, traded, builds, funds, stats, symbol))
     labels.log(builds.area_of)
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:

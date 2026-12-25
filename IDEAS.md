@@ -6,16 +6,22 @@ Trading ideas found in the data, written down exactly so the rules can't drift. 
 
 | Idea | Status | Since |
 |---|---|---|
-| 1. Snap-back | Pinned, not in paper trading | Dec 24, 2026 |
-| 2. Dip Buyer | Paper trading (Combos page) | Holdings of Dec 24, 2026 |
-| 3. Breather | Paper trading (Combos page) | Holdings of Dec 24, 2026 |
-| 4. Quiet Laggard | Found, not in paper trading | Dec 24, 2026 |
-| 5. Small-Fund Favorites | Found, not in paper trading | Dec 24, 2026 |
-| 6. Team Vote | Found, not in paper trading | Dec 24, 2026 |
-| 7. Two buy, one sells, added to an index | Too few cases to judge | Dec 24, 2026 |
+| 1. Snap-back | Paper trading (basket) | Dec 24, 2026 |
+| 2. Dip Buyer | Paper trading (single stocks) | Dec 24, 2026 |
+| 3. Breather | Paper trading (single stocks) | Dec 24, 2026 |
+| 4. Quiet Laggard | Paper trading (basket) | Dec 24, 2026 |
+| 5. Small-Fund Favorites | Paper trading (basket) | Dec 24, 2026 |
+| 6. Team Vote | Paper trading (basket) | Dec 24, 2026 |
+| 7. Tug of War | Paper trading (single stocks) | Dec 24, 2026 |
 | 8. Avoid rules: Sprinter, Lone Chaser | Parked, look again later | Dec 24, 2026 |
+| 9. Look-alikes | Paper trading (basket) | Dec 24, 2026 |
+| 10. Twin Funds | Paper trading (basket) | Dec 24, 2026 |
 
-## 1. Snap-back (pinned Dec 24, 2026)
+All results are on the Combos page. Single-stock rules are in `collector/dips.py`, baskets in `collector/baskets.py`.
+
+**Read this first (Dec 24, 2026).** Every "first look" below comes from December, and almost all of the gains came from baskets bought Dec 9 to 15, just before a rally. Baskets bought Dec 17 or later mostly trailed SPY through Dec 23. On two years of fund prices the snap-back effect is there but far smaller: about 0.4 points a week, not 3 or 4.
+
+## 1. Snap-back (paper trading)
 
 **Idea:** a stock that falls behind others in its category for 5 days tends to catch up over the next 5. One that sprints ahead tends to give some back.
 
@@ -58,33 +64,49 @@ A manager-run fund has 4%+ of itself in the stock, the stock was in the top quar
 
 First look, same replay: 28 picks, +1.3% against SPY +0.9% and QQQ +0.6%.
 
-## 4. Quiet Laggard
+## 4. Quiet Laggard (paper trading)
 
 Snap-back, but only when nothing seems to have happened: 2+ manager companies own it, it is in the lowest 20% against its category over 5 days, and no day in those 5 had 1.5 times its usual trading volume. Buy the next close, hold 5 trading days.
 
-First look, Dec 2 to 23 (11 overlapping starts, about 40 stocks each): +3.5% against SPY 0.0% and QQQ +1.3%. Beat both from 9 of 11 starts and its category from 11 of 11. Stronger outside AI and tech. Laggards WITH a volume jump made +1.8%. Based on research showing price moves without news tend to reverse. Needs fresh volume for every stock every day, which the tracker doesn't collect yet (each stock is refreshed about once a week).
+First look, Dec 2 to 23 (11 overlapping starts, about 40 stocks each): +3.5% against SPY 0.0% and QQQ +1.3%. Beat both from 9 of 11 starts and its category from 11 of 11. Stronger outside AI and tech. Laggards WITH a volume jump made +1.8%. Based on research showing price moves without news tend to reverse. Uses fresh volume for every US stock, collected daily since Dec 24, 2026.
 
-## 5. Small-Fund Favorites
+## 5. Small-Fund Favorites (paper trading)
 
 Each manager-run fund's 3 biggest bets compared with similar funds, only for funds under $250 million. From the "Best Ideas" research (Anton, Cohen, Polk). First look, same dates, 5-day hold, about 75 stocks: +2.5% against SPY 0.0% and QQQ +1.3%; beat both from 9 of 11 starts.
 
-## 6. Team Vote
+## 6. Team Vote (paper trading)
 
 Instead of one strict rule, score every stock on five weak signs (lagging its category, how many managers own it, how big a bet it is for someone, how heavily it trades, no volume jump) and buy the top 25. First look, same dates, 5-day hold: +4.7% against SPY 0.0% and QQQ +1.3%; beat both from 10 of 11. Biggest risk of fooling ourselves: the five signs were picked after seeing they worked.
 
-## 7. Two buy, one sells, added to an index
+## 7. Tug of War (paper trading)
 
-2 manager-run funds add 10%+, 1 cuts 5%+, and an index fund adds it new, all in one month. Three cases so far: SPCX +2.1%, ANT +3.0%, RKLB -6.1% (Dec 21 to 23).
+Kaleb's combo: 2 manager-run funds add 10%+, another one cuts 5%+, and an index fund adds it new, all in the last 20 files, with at least one of those in the last 3. Buy the next close, hold 5 trading days. Three cases so far: SPCX +2.1%, ANT +3.0%, RKLB -6.1% (Dec 21 to 23).
 
 ## 8. Parked: stocks to avoid
 
 - **Sprinter:** a jumpy stock (top 40% by daily swings) in the top quarter against its category that day. 503 stocks averaged -1.3% while SPY made +1.1%.
 - **Lone Chaser:** only 1 manager company owns it, and it added 10%+ with the stock at its month high. 10 stocks averaged -5.5%.
 
+## 9. Look-alikes (paper trading)
+
+The professional version is called pairs trading. For each stock owned by a manager, find the one stock that moved most like it over 15 days (0.85+ correlation), then buy the 10% that fell furthest behind their look-alike over 5 days. First look, only 7 overlapping starts, about 76 stocks: +4.3% against SPY +1.8% and QQQ +3.7%; beat both from 4 of 7. Weak evidence.
+
+## 10. Twin Funds (paper trading)
+
+Snap-back for whole funds: buy the 5 tracked funds furthest behind other funds with the same theme over 5 days, hold 5. The only idea here tested on two years (492 start days): +0.65% a week against SPY +0.24% and QQQ +0.32%, and +0.39 points against its twins. Beat both SPY and QQQ half the time. The edge was zero in calm markets and about 0.5 to 0.6 points otherwise, which is why every basket now saves the VIX (the market's fear gauge).
+
+## Worth watching
+
+- After the VIX jumps 20% above its 20-day average, QQQ made 1.0% over the next week against 0.3% usually. Only 45 days in two years, so just a few separate scares.
+
 ## Tried and didn't work
 
 - Buying a stock because the other stocks its owners hold have run up: behind its category, and beat both SPY and QQQ from only 1 of 11 starts.
 - Buying what funds were forced to sell when investors pulled out: no clear effect in one week.
+- Buying at the close and selling at the next open: over two years SPY made 23% overnight and 4% in the daytime, but trading costs of only 0.04% a day wiped out nearly all of it.
+- Buying after a day of unusually heavy trading: no edge in December.
+- Holding less QQQ when it gets jumpy: 19% instead of 32% over two years, with the same worst drop.
+- Following a manager's second buy in a row: managers are about 10 times more likely to buy again the day after a buy (13% against 1%), but the stocks didn't do better.
 - Holding the strongest theme funds: mostly just the AI boom, dropped.
 
 All first looks for ideas 4 to 6 use mid-December ownership for the whole month, which is a little hindsight, and most of the gains came in the Dec 10 to 18 rally.

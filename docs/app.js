@@ -726,6 +726,7 @@
   /* ---------- Combos: managers' moves point at a category, and its ETF is the pretend buy ---------- */
   async function combosPage() {
     const c = Object.assign({point_combos: [], short_combos: [], short_main: 5, points: [], enough: 5}, await get('combos.json'));
+    const b = await get('baskets.json').catch(() => ({rules: [], trades: [], hold: 5}));
     const dash = '<span class="muted">-</span>';
     const pts = (v) => v == null ? dash : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
     const NAME = Object.fromEntries(c.combos.concat(c.stock_combos, c.point_combos, c.short_combos).map((x) => [x.key, x.name]));
@@ -734,7 +735,8 @@
       'Every pretend buy is at the first close after the tracker actually got the data, not the date on the holdings.</p>' +
       '<h2>Buying the category</h2><p class="note">Buys the category\'s ETF. Average after about a month (21 trading days). It should beat both SPY and a category picked at random. Under 20 or so finished trades, treat it as luck.</p><div id="c-score"></div>' +
       '<h2>Buying the group\'s stock</h2><p class="note">Buys the one stock the group agrees on. It should beat both SPY and its own category\'s ETF, or owning the ETF is simpler.</p><div id="c-stocks"></div>' +
-      '<h2>Buying a down day</h2><p class="note">Short trades: buys one stock managers like after it falls against its category, and holds it for a week (5 trading days). It should beat both SPY and QQQ. Started with holdings of Dec 24, 2026.</p><div id="c-short"></div>' +
+      '<h2>One stock for a week</h2><p class="note">Short trades: buys one stock and holds it for a week (5 trading days). It should beat both SPY and QQQ. Started with holdings of Dec 24, 2026.</p><div id="c-short"></div>' +
+      '<h2>Baskets</h2><p class="note">Every trading day, each rule buys equal amounts of a whole group at the next close and holds it for a week (5 trading days). Days in a row overlap, so "Separate weeks" is the honest number of tests: under 10 or so, treat it as luck. Nervous days are when the VIX, the market\'s fear gauge, is above its 20-day average.</p><div id="c-baskets"></div><details><summary>Every basket</summary><div id="c-basket-log"></div></details>' +
       '<h2>Topic funds against general funds</h2><p class="note">A topic fund (optics, space) can only own its topic, so buying a stock there is 1 point. A general fund could have bought anything, so it is 2. Sellers take the same points away, and each company counts once per kind. The three groups show which kind of buying is worth following.</p><div id="c-points"></div>' +
       '<h2>Stocks with the most points</h2><p class="note">Managers\' moves over the last 20 trading days, two companies or more. ' + c.enough + ' points with both kinds buying starts a pretend trade.</p><div id="c-top"></div>' +
       '<h2>Where each category stands</h2><p class="note">Buying and selling by general funds over the last 20 trading days (topic funds can only own their topic, so they have no say here). ' + (c.through ? 'Holdings through ' + shortDay(c.through) + '.' : '') + '</p><div id="c-board"></div>' +
@@ -756,6 +758,29 @@
     const isShort = new Set(c.short_combos.map((x) => x.key));
     const end = (t) => t.results[isShort.has(t.combo) ? String(c.short_main) : m];
     score('#c-short', c.short_combos, 'Against QQQ', String(c.short_main));
+    if (!b.rules.length) main.querySelector('#c-baskets').innerHTML = '<p class="empty-sm">No baskets yet.</p>';
+    else mount('#c-baskets', table([
+      {key: 'name', label: 'Basket', render: (x) => '<b>' + esc(x.name) + '</b><span class="sub" style="white-space:normal;max-width:340px">' + esc(x.help) + '</span>'},
+      {key: 'days', label: 'Bought', num: true},
+      {key: 'weeks', label: 'Separate weeks', num: true},
+      {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
+      {key: 'spy', label: 'Against SPY', num: true, render: (x) => pts(x.spy)},
+      {key: 'qqq', label: 'Against QQQ', num: true, render: (x) => pts(x.qqq)},
+      {key: 'beat', label: 'Beat both', num: true, render: (x) => x.beat == null ? dash : x.beat + '%'},
+      {key: 'nervous', label: 'Nervous days, vs SPY', num: true, cls: 'hide-sm', render: (x) => pts(x.nervous)},
+      {key: 'calm', label: 'Calm days, vs SPY', num: true, cls: 'hide-sm', render: (x) => pts(x.calm)},
+    ], b.rules, {}));
+    const BNAME = Object.fromEntries(b.rules.map((x) => [x.key, x.name]));
+    if (!b.trades.length) main.querySelector('#c-basket-log').innerHTML = '<p class="empty-sm">Nothing bought yet.</p>';
+    else mount('#c-basket-log', table([
+      {key: 'date', label: 'Prices of', render: (t) => shortDay(t.date)},
+      {key: 'rule', label: 'Basket', render: (t) => esc(BNAME[t.rule] || t.rule)},
+      {key: 'symbols', label: 'What it buys', sortValue: (t) => t.symbols.length, render: (t) => '<b>' + t.symbols.length + '</b><span class="sub" style="white-space:normal;display:block;max-width:420px">' + esc(t.symbols.join(', ')) + '</span>'},
+      {key: 'status', label: 'Status', render: (t) => ({waiting: 'Waiting to buy', holding: 'Holding', done: 'Done', 'prices coming': 'Prices coming'}[t.status] || esc(t.status)) + (t.buy ? '<span class="sub">bought ' + shortDay(t.buy) + '</span>' : '')},
+      {key: 'ret', label: 'Made', num: true, render: (t) => pts(t.ret)},
+      {key: 'spy', label: 'Against SPY', num: true, render: (t) => pts(t.spy)},
+      {key: 'qqq', label: 'Against QQQ', num: true, render: (t) => pts(t.qqq)},
+    ], b.trades, {page: 24}));
     if (!c.points.length) main.querySelector('#c-top').innerHTML = '<p class="empty-sm">No stock has been bought by two companies yet.</p>';
     else mount('#c-top', table([
       {key: 'name', label: 'Stock', render: (x) => '<a href="' + stockHref(x.id) + '"><span class="tk">' + esc(tkOrName(x)) + '</span></a><span class="sub">' + esc(x.name) + '</span>'},

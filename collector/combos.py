@@ -37,8 +37,8 @@ niche company that goes first can be a topic fund).
 "Buying" means shares bought by choice (collector/buildup.py): price gains and evenly spread new
 cash don't count, and only manager-run funds count.
 
-Two short ones buy ONE STOCK on a down day and hold it 5 trading days, compared with SPY and QQQ
-(added Dec 24, 2026; rules in collector/dips.py): dip_buyer and breather.
+Three short ones buy ONE STOCK and hold it 5 trading days, compared with SPY and QQQ (added
+Dec 24, 2026; rules in collector/dips.py): dip_buyer, breather and tug_of_war.
 
 THE PRETEND TRADE. One ETF per category, fixed ahead of time in category_etfs.csv. Bought at the
 first close after the tracker GOT the data (known_at), never by the date on the holdings: some
@@ -107,7 +107,7 @@ def main_check(combo):
 
 
 def cooldown(combo):
-    return SHORT_MAIN if combo in SHORT else COOLDOWN
+    return dips.AGAIN.get(combo, SHORT_MAIN) if combo in SHORT else COOLDOWN
 
 
 def category_etfs():
@@ -316,7 +316,7 @@ def _known(known, builds, d, companies):
     return max(ts, default="")
 
 
-def build(all_dates, builds, funds, stats, known, slim=None):
+def build(all_dates, builds, funds, stats, known, slim=None, px=None, traded=None):
     etfs = category_etfs()
     tr = market.total_returns(set(etfs.values()) | {"SPY", "QQQ"})
     days = sorted(tr.get("SPY", {}))
@@ -327,7 +327,8 @@ def build(all_dates, builds, funds, stats, known, slim=None):
     pos = {d: i for i, d in enumerate(all_dates)}
     first_buy, sellers, added, now = {}, {}, [], None
     symbol, listed = market.symbols_by_id(), prices.exchanges()
-    px, traded = dips.load_prices(slim or {}, listed, symbol)
+    if px is None:
+        px, traded = dips.load_prices(slim or {}, listed, symbol)
     short_days = [d for d in sorted(px) if common.is_trading_day(dt.date.fromisoformat(d))]
     ready = dips.ready_day(px, short_days)
     for i, d in enumerate(all_dates):
