@@ -3,20 +3,36 @@ name: SEC fund history
 # Manual only: seven years of US fund holdings, for testing ideas (see collector/sec_funds.py).
 on:
   workflow_dispatch:
+    inputs:
+      save:
+        description: 'Save the small files to the repo (leave off for a trial)'
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  look:
+  history:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: collector
+          sparse-checkout: |
+            collector
+            data/sec_funds
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q huggingface_hub pandas pyarrow
-      - run: python collector/sec_funds.py
+      - run: pip install -q huggingface_hub duckdb pandas
+      - run: df -h / && free -g && python -m collector.sec_funds ${{ inputs.save && 'save' || '' }}
+      - name: Save result
+        if: ${{ inputs.save }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add --sparse data/sec_funds
+          git commit -m "SEC fund history: seven years of what funds bought and sold" || exit 0
+          ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi
