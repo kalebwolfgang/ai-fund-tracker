@@ -1,25 +1,16 @@
 name: SEC fund history
 
-# Manual only: seven years of US fund holdings from the SEC, for testing ideas (see collector/sec_funds.py).
+# Manual only: seven years of US fund holdings, for testing ideas (see collector/sec_funds.py).
 on:
   workflow_dispatch:
-    inputs:
-      quarters:
-        description: 'SEC quarters to read, as a list'
-        default: '["2019q4","2020q1","2020q2","2020q3","2020q4","2021q1","2021q2","2021q3","2021q4","2022q1","2022q2","2022q3","2022q4","2023q1","2023q2","2023q3","2023q4","2024q1","2024q2","2024q3","2024q4","2025q1","2025q2","2025q3","2025q4","2026q1","2026q2","2026q3"]'
 
 permissions:
   contents: read
 
 jobs:
-  pull:
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      max-parallel: 4
-      fail-fast: false
-      matrix:
-        quarter: ${{ fromJSON(inputs.quarters) }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,10 +18,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests pandas pyarrow
-      - run: python -m collector.sec_funds pull ${{ matrix.quarter }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sec-${{ matrix.quarter }}
-          path: sec_work/*.parquet
-          retention-days: 30
+      - run: pip install -q huggingface_hub pandas pyarrow
+      - run: python collector/sec_funds.py
