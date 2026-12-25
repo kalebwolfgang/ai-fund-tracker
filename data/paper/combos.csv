@@ -17,3 +17,18 @@ same_stock,category,2026-12-23,2026-12-24T13:04:40Z,live,Semiconductors and memo
 same_theme,category,2026-12-23,2026-12-24T13:04:40Z,live,AI and software,IGV,,IGV,,,Baron|Janus Henderson|Neuberger Berman|Roundhill|TCW,"5 companies buying, 1 selling"
 vs_crowd,category,2026-12-23,2026-12-24T13:04:40Z,live,Defense,PPA,,PPA,,,BlackRock|Goldman Sachs|JPMorgan,"3 companies buying, 1 selling; investors pulled 1.2% out of its funds"
 stock_same,stock,2026-12-23,2026-12-24T13:04:40Z,live,Semiconductors and memory,SMH,BBG00ZXBJ162,MRVL,"Marvell Technology, Inc.",,BlackRock|Goldman Sachs|JPMorgan|T. Rowe Price,"4 companies bought it, 0 sold"
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,Autonomous vehicles and EVs,QQQ,BBG001S5T913,MOD,Modexus Solutions Inc.,,Alger,FRTY added 39%; -1.1 points against its category that day
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,Semiconductors and memory,QQQ,BBG001S5WMZ3,TER,Teradyne Inc,,Goldman Sachs,GSGO added 50%; -1.4 points against its category that day
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,Components and optics,QQQ,BBG001S68BK8,TSEM,Tower Semiconductor Ltd,,BlackRock,TEK added 102%; -1.8 points against its category that day
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,Other,QQQ,BBG001S8L5H6,EL,Estee Lauder Cos Inc/The,,JPMorgan,JGRO added 23%; -1.6 points against its category that day
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,AI and software,QQQ,BBG001SC5SP6,FLEX,Flex Ltd,,Janus Henderson,JHAI opened it; -1.0 points against its category that day
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,"Power, nuclear and infrastructure",QQQ,BBG001T53509,BE,Bloom Energy Corp,,TCW,AIFD added 34%; -3.0 points against its category that day
+breather,stock,2026-12-24,2026-12-25T02:09:22Z,live,Space,QQQ,BBG00Q402TS1,ASTS,AST SpaceMobile Inc,,Roundhill,"6.0% of MARS; +3.8 points over 5 days, then -2.1 points against its category that day"
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,Semiconductors and memory,QQQ,BBG00TDKHWK6,ALAB,Astera Labs Inc,,BlackRock,"BAI added 38%, TEK added 21%; -1.1 points against its category that day"
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,Quantum,QQQ,BBG00XZP0LC3,IONQ,IonQ Inc,,Roundhill,QC added 12%; -1.7 points against its category that day
+dip_buyer,stock,2026-12-24,2026-12-25T02:09:22Z,live,Semiconductors and memory,QQQ,BBG00ZXBJ162,MRVL,"Marvell Technology, Inc.",,Goldman Sachs|T. Rowe Price,"GTOP added 68%, TNXT opened it; -1.2 points against its category that day"
+breather,stock,2026-12-24,2026-12-25T02:09:22Z,live,"Power, nuclear and infrastructure",QQQ,BBG0226FC5Z0,AADX,"Applied Aerospace & Defense, Inc.",,U.S. Global,"6.0% of WAR; +3.4 points over 5 days, then -1.5 points against its category that day"
+tug_of_war,stock,2026-12-24,2026-12-25T02:09:22Z,live,Components and optics,QQQ,BBG001S5S6N6,COHR,Coherent Corp,,JPMorgan|Janus Henderson,"JHAI, JTEK added; LYTE cut; index funds adding it: NXTG"
+tug_of_war,stock,2026-12-24,2026-12-25T02:09:22Z,live,Space,QQQ,BBG001SQPN65,SPCX,Space Exploration Technologies Corp,,Franklin Templeton|JPMorgan,"FFOG, JTEK added; MARS, NASA, TNXT cut; index funds adding it: FITE, KOMP, ROKT"
+tug_of_war,stock,2026-12-24,2026-12-25T02:09:22Z,live,Cybersecurity,QQQ,BBG003NJHZW5,DDOG,Datadog Inc,,Goldman Sachs,"GSGO, GTOP added; FRTY, JGRO cut; index funds adding it: AIBF"
+tug_of_war,stock,2026-12-24,2026-12-25T02:09:22Z,live,AI and software,QQQ,BBG0118LR3P8,ANT,ANTHROPIC PBC Restricted Shares,,Franklin Templeton|Goldman Sachs|JPMorgan|Neuberger Berman|TCW,"AIFD, FFOG, GSGO, GTOP, IQM, JGRO, NBDS, XDAT added; THRO, TNXT cut; index funds adding it: AIBF, ARTY, QTEC, XNTK"
