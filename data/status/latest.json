@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-25 02:38 UTC",
+  "run": "2026-12-25 03:14 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -20,18 +20,18 @@
       "ok": true,
       "source": "https://kraneshares.com/csv/MM_DD_YYYY_{ticker}_holdings.csv",
       "funds": {
-        "AGIX": "already had 74 lines for 2026-12-24 {'stock': 68, 'cash': 6}; shares out 9,350,002 as of 2026-12-23",
-        "KOID": "already had 64 lines for 2026-12-24 {'stock': 50, 'cash': 14}; shares out 9,525,002 as of 2026-12-23",
+        "AGIX": "already had 74 lines for 2026-12-24 {'stock': 68, 'cash': 6}; shares out 9,350,002 as of 2026-12-24",
+        "KOID": "already had 64 lines for 2026-12-24 {'stock': 50, 'cash': 14}; shares out 9,625,002 as of 2026-12-24",
         "LUMA": "already had 30 lines for 2026-12-24 {'stock': 27, 'cash': 3}; shares out 550,002 as of 2026-12-24",
         "KSTR": "already had 93 lines for 2026-12-24 {'stock': 91, 'cash': 2}; shares out 13,550,000 as of 2026-12-24",
         "KWEB": "already had 44 lines for 2026-12-24 {'stock': 43, 'cash': 1}; shares out 197,050,000 as of 2026-12-24",
         "KTEC": "already had 51 lines for 2026-12-24 {'stock': 49, 'cash': 2}; shares out 4,250,002 as of 2026-12-24",
         "KARS": "already had 86 lines for 2026-12-24 {'stock': 79, 'cash': 7}; shares out 2,450,002 as of 2026-12-24",
-        "KAIT": "already had 54 lines for 2026-12-24 {'stock': 50, 'cash': 4}; shares out 300,002 as of 2026-12-23",
+        "KAIT": "already had 54 lines for 2026-12-24 {'stock': 50, 'cash': 4}; shares out 300,002 as of 2026-12-24",
         "TORK": "already had 21 lines for 2026-12-24 {'stock': 19, 'cash': 2}; shares out 50,002 as of 2026-12-24",
         "KEMQ": "already had 65 lines for 2026-12-24 {'stock': 53, 'cash': 12}; shares out 700,002 as of 2026-12-24"
       },
-      "stats_rows_added": 7
+      "stats_rows_added": 3
     },
     "amplify": {
       "ok": true,
@@ -65,10 +65,10 @@
       "ok": true,
       "source": "https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings",
       "funds": {
-        "IQM": "already had 72 lines for 2026-12-23 {'stock': 68, 'money_market': 1, 'cash': 2, 'other': 1}; shares out 750,000 as of 12/23/2026",
-        "HELX": "already had 70 lines for 2026-12-23 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/23/2026",
-        "XDAT": "already had 49 lines for 2026-12-23 {'stock': 47, 'money_market': 1, 'cash': 1}; shares out 150,000 as of 12/23/2026",
-        "FFOG": "already had 42 lines for 2026-12-23 {'stock': 40, 'money_market': 1, 'cash': 1}; shares out 8,598,775 as of 12/23/2026"
+        "IQM": "saved 72 lines for 2026-12-24 {'stock': 68, 'money_market': 1, 'cash': 2, 'other': 1}; shares out 750,000 as of 12/23/2026",
+        "HELX": "saved 70 lines for 2026-12-24 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/23/2026",
+        "XDAT": "saved 49 lines for 2026-12-24 {'stock': 47, 'cash': 1, 'money_market': 1}; shares out 150,000 as of 12/23/2026",
+        "FFOG": "saved 42 lines for 2026-12-24 {'stock': 40, 'money_market': 1, 'cash': 1}; shares out 8,598,775 as of 12/23/2026"
       },
       "stats_rows_added": 0
     },
@@ -79,7 +79,7 @@
         "JHAI": "already had 50 lines for 2026-12-23 {'stock': 49, 'cash': 1}; shares out about 899,966 (+/- 180) as of 12/24/2026",
         "JXX": "already had 25 lines for 2026-12-23 {'stock': 24, 'cash': 1}; shares out about 749,909 (+/- 190) as of 12/24/2026"
       },
-      "stats_rows_added": 2
+      "stats_rows_added": 0
     },
     "tcw": {
       "ok": true,
@@ -127,8 +127,8 @@
       "ok": true,
       "source": "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip={cusip}&country=us&role=adv&language=en",
       "funds": {
-        "JTEK": "already had 70 lines for 2026-12-23 {'stock': 68, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 48,275,000 as of 2026-12-23",
-        "JGRO": "already had 138 lines for 2026-12-23 {'stock': 136, 'money_market': 1, 'cash': 1}, weights 99.97%; shares out 108,575,000 as of 2026-12-23",
+        "JTEK": "already had 70 lines for 2026-12-23 {'stock': 68, 'money_market': 1, 'cash': 1}, weights 100.01%; shares out 48,325,000 as of 2026-12-24",
+        "JGRO": "already had 138 lines for 2026-12-23 {'stock': 136, 'money_market': 1, 'cash': 1}, weights 99.97%; shares out 107,150,000 as of 2026-12-24",
         "JDOC": "already had 60 lines for 2026-12-23 {'stock': 53, 'cash': 6, 'money_market': 1}, weights 99.96%; shares out 150,000 as of 2026-12-24",
         "JCHI": "already had 59 lines for 2026-12-23 {'stock': 55, 'money_market': 1, 'cash': 3}, weights 99.81%; shares out 300,000 as of 2026-12-24"
       },
@@ -266,8 +266,8 @@
     "_stock_ids": {
       "ok": true,
       "looked_up": 0,
-      "matched": 0,
-      "made_up_ids": 0,
+      "matched": 224,
+      "made_up_ids": 9,
       "linked": 227,
       "still_waiting": 0
     }
