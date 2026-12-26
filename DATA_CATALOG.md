@@ -47,6 +47,9 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 |---|---|
 | Paper trades, single stocks and areas. Some signals from before Dec 25, 2026 are in here two or three times (a late file changed their wording): count only the first per signal and stock or area in 20 days | `data/paper/signals.csv` |
 | Paper trades, baskets (since Dec 24, 2026): one row per rule and day with what it bought, when the data was in, and the VIX. A count of 0 means nothing fit that day | `data/paper/baskets.csv` |
+| Every stock the funds own right now, by trend (130 trends and Other) | `data/labels/trend_stocks.csv` |
+| Every stock added, sold out or moved between trends, from Dec 26, 2026 | `data/labels/trend_log.csv` |
+| Where each stock belongs, kept by hand, and how it was checked | `data/labels/trend_homes.csv`, `data/labels/trends.csv` |
 | The 100 topics and their stocks | `data/labels/topics.csv` |
 | Every topic's trend score, every trading day from Dec 24, 2026 | `data/trends/scores/{month}.csv` |
 | Pretend account that owns the 12 best topics, every order | `data/paper/trends.csv` |

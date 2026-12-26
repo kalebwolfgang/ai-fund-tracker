@@ -836,8 +836,10 @@
       '<h2>What it sold</h2><div id="t-closed"></div>' +
       '<h2>All 100 topics</h2><p class="note">The score is the share of 32 simple trend rules that say yes. ' + t.buy_at + '% or more, with the price trend up, can be bought. Under ' + t.sell_under + '% is sold. "On, but slipping" has a high score but fell under one of its averages, so it can\'t be bought. Prices through ' + shortDay(t.through) + '.</p>' +
       '<div class="controls"><select id="t-area" aria-label="Area"><option value="">All areas</option></select></div><div id="t-board"></div>' +
-      '<h2>The rules</h2><p class="note">Each spot gets equal money. A spot with nothing in it sits in SPY. At most ' + t.per_area + ' topics from one area. A topic is sold when its score drops under ' + t.sell_under + '% or it is up ' + t.take + '%, and can\'t be bought back for 5 trading days. Buying and selling cost ' + t.cost + '% each. ' +
+      '<div id="t-list"></div>' +
+      '<h2>The account\'s rules</h2><p class="note">Each spot gets equal money. A spot with nothing in it sits in SPY. At most ' + t.per_area + ' topics from one area. A topic is sold when its score drops under ' + t.sell_under + '% or it is up ' + t.take + '%, and can\'t be bought back for 5 trading days. Buying and selling cost ' + t.cost + '% each. ' +
       'The rules were tested on old prices, where the topics were picked knowing what had already gone up, so only what happens from here on counts.</p>');
+    trendList(main.querySelector('#t-list'));
     const line = main.querySelector('#t-line');
     if (t.start && t.lines.account.length > 1) lineChart(line, [{name: 'Pretend account', short: 'Account', color: FUND_COLORS[0], points: t.lines.account},
       {name: 'Average topic', short: 'Topics', color: FUND_COLORS[1], points: t.lines.topics},
@@ -877,6 +879,47 @@
       {key: 'stocks', label: 'Stocks that count', cls: 'hide-sm', sortValue: (x) => x.stocks.length, render: (x) => names(x.stocks)},
     ], t.board.filter((x) => !pick.value || x.area === pick.value), {sort: 'score', page: 30}));
     pick.onchange = () => { setParams({area: pick.value}); draw(); };
+    draw();
+  }
+
+  /* Every owned stock under its trend, with what was added and sold out (collector/trend_list.py). */
+  async function trendList(box) {
+    let l;
+    try { l = await get('trend_list.json'); } catch (e) { box.innerHTML = ''; return; }
+    if (!box.isConnected) return;
+    const rows = l.trends.flatMap((t) => t.stocks.map((x) => ({id: x[0], ticker: x[1], name: x[2], funds: x[3], since: x[4], trend: t.trend, area: t.area})));
+    const link = (x) => '<a href="' + stockHref(x.id) + '"><b>' + esc(tk(x.ticker) || x.name) + '</b></a>' + (x.ticker ? '<span class="sub">' + esc(x.name) + '</span>' : '');
+    const verb = {added: 'Added', 'sold out': 'Sold out', moved: 'Moved', renamed: 'Renamed'};
+    box.innerHTML = '<h2>Every stock the funds own, by trend</h2><p class="note">' + int(l.stocks) + ' stocks, each in one trend, checked every day. A stock is added the day a fund first owns it and taken out when the last fund sells all of it. ' +
+      'This is the full list of what funds own. The pretend account above keeps using its own 100 topics.</p>' +
+      (l.waiting.length ? '<h3>Needs a trend</h3><div id="l-wait"></div>' : '') +
+      '<h3>Latest changes</h3><div id="l-log"></div>' +
+      '<div class="controls"><select id="l-pick" aria-label="Trend"><option value="">All trends</option></select><input id="l-find" type="search" placeholder="Find a stock" aria-label="Find a stock"></div><div id="l-all"></div>';
+    const put = (sel, el) => { const b = box.querySelector(sel); b.innerHTML = ''; b.appendChild(el); };
+    if (l.waiting.length) put('#l-wait', table([
+      {key: 'name', label: 'Stock', render: link}, {key: 'since', label: 'Since', render: (x) => shortDay(x.since)},
+      {key: 'maybe', label: 'Could be', sortValue: (x) => x.maybe[0] || '', render: (x) => esc(x.maybe.join(', ') || '-')}], l.waiting, {page: 20}));
+    if (l.log.length) put('#l-log', table([
+      {key: 'date', label: 'Date', render: (x) => shortDay(x.date)},
+      {key: 'action', label: 'What', render: (x) => '<span class="' + (x.action === 'added' ? 'up' : x.action === 'sold out' ? 'down' : '') + '">' + (verb[x.action] || esc(x.action)) + '</span>'},
+      {key: 'name', label: 'Stock', render: (x) => '<b>' + esc(tk(x.ticker) || x.name) + '</b><span class="sub">' + esc(x.name) + '</span>'},
+      {key: 'trend', label: 'Trend'}, {key: 'note', label: 'Note', cls: 'hide-sm'}], l.log, {page: 15}));
+    else box.querySelector('#l-log').innerHTML = '<p class="empty-sm">No changes yet. The list started ' + day(l.start) + '.</p>';
+    const pick = box.querySelector('#l-pick'), find = box.querySelector('#l-find');
+    [...new Set(l.trends.map((t) => t.area || 'Other'))].forEach((a) => {
+      const g = document.createElement('optgroup'); g.label = a;
+      l.trends.filter((t) => (t.area || 'Other') === a).forEach((t) => { const o = document.createElement('option'); o.value = t.trend; o.textContent = t.trend + ' (' + t.stocks.length + ')'; g.appendChild(o); });
+      pick.appendChild(g);
+    });
+    const draw = () => {
+      const q = find.value.trim().toLowerCase();
+      put('#l-all', table([
+        {key: 'name', label: 'Stock', render: link},
+        {key: 'trend', label: 'Trend', render: (x) => esc(x.trend) + '<span class="sub">' + esc(x.area) + '</span>'},
+        {key: 'funds', label: 'Funds', num: true}, {key: 'since', label: 'On the list since', cls: 'hide-sm', render: (x) => shortDay(x.since)}],
+        rows.filter((x) => (!pick.value || x.trend === pick.value) && (!q || (x.ticker + ' ' + x.name).toLowerCase().includes(q))), {sort: 'funds', page: 30}));
+    };
+    pick.onchange = draw; find.oninput = draw;
     draw();
   }
 
