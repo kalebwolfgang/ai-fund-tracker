@@ -172,6 +172,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-09,Morningstar,gdelt,Regional banks,0,1,0,0
 2026-12-09,Morningstar,gdelt,Regular utilities,0,0,1,0
 2026-12-09,Morningstar,gdelt,Rockets,0,1,0,0
+2026-12-09,New York Times,feed,,0,0,0,4
+2026-12-09,New York Times,feed,Homebuilders and building supplies,1,0,0,0
 2026-12-09,Nikkei Asia,gdelt,,0,0,0,30
 2026-12-09,Nikkei Asia,gdelt,AI cloud renters,1,0,0,0
 2026-12-09,Nikkei Asia,gdelt,AI model makers,1,0,0,0
@@ -204,6 +206,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-09,TechCrunch,gdelt,Ride share and delivery,0,1,0,0
 2026-12-09,TechCrunch,gdelt,Rockets,0,0,1,0
 2026-12-09,TechCrunch,gdelt,Small reactors,1,0,0,0
+2026-12-09,The Economist,feed,,0,0,0,5
+2026-12-09,The Economist,feed,Chemicals and packaging,1,0,0,0
+2026-12-09,The Economist,feed,Crypto and trading apps,1,0,0,0
 2026-12-09,The Guardian,gdelt,,0,0,0,161
 2026-12-09,The Guardian,gdelt,AI processors,0,2,3,0
 2026-12-09,The Guardian,gdelt,Big defense,0,0,2,0

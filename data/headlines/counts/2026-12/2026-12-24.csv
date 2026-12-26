@@ -7,6 +7,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-24,BBC,gdelt,"Household, beauty and toy brands",1,0,0,0
 2026-12-24,BBC,gdelt,Moon and space stations,1,0,0,0
 2026-12-24,BBC,gdelt,"Railroads, trucking and shipping",0,0,1,0
+2026-12-24,Bloomberg,feed,,0,0,0,1
+2026-12-24,Bloomberg,feed,Vaccines,1,0,0,0
 2026-12-24,Business Insider,gdelt,,0,0,0,32
 2026-12-24,Business Insider,gdelt,AI agents and automation,3,0,0,0
 2026-12-24,Business Insider,gdelt,AI model makers,4,0,0,0
@@ -43,6 +45,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-24,CNBC,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-12-24,CNBC,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
 2026-12-24,CNBC,gdelt,Stores,0,1,1,0
+2026-12-24,Financial Times,feed,,0,0,0,14
+2026-12-24,Financial Times,feed,Aircraft parts,1,0,0,0
+2026-12-24,Financial Times,feed,Big banks,1,0,0,0
+2026-12-24,Financial Times,feed,Crypto and trading apps,1,0,0,0
+2026-12-24,Financial Times,feed,Giant cloud companies,1,0,0,0
+2026-12-24,Financial Times,feed,Investment firms,1,0,0,0
+2026-12-24,Financial Times,feed,Rockets,0,1,0,0
 2026-12-24,Fortune,gdelt,,0,0,0,26
 2026-12-24,Fortune,gdelt,AI processors,2,0,0,0
 2026-12-24,Fortune,gdelt,Aircraft parts,0,0,1,0
@@ -96,6 +105,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-24,Morningstar,gdelt,On-device AI chips,0,0,1,0
 2026-12-24,Morningstar,gdelt,Regular utilities,0,0,1,0
 2026-12-24,Morningstar,gdelt,"Steel, copper, aluminum and coal",2,0,0,0
+2026-12-24,New York Times,feed,,0,0,0,8
+2026-12-24,New York Times,feed,Rockets,0,1,0,0
+2026-12-24,New York Times,feed,Satellite phone service,1,0,0,0
 2026-12-24,Nikkei Asia,gdelt,,0,0,0,24
 2026-12-24,Nikkei Asia,gdelt,AI processors,1,1,1,0
 2026-12-24,Nikkei Asia,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
@@ -138,3 +150,4 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-24,The Verge,gdelt,Giant cloud companies,0,1,0,0
 2026-12-24,The Verge,gdelt,Rockets,0,0,1,0
 2026-12-24,The Verge,gdelt,Screens and displays,1,0,0,0
+2026-12-24,Washington Post,feed,,0,0,0,1
