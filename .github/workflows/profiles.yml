@@ -2,18 +2,19 @@ name: Company profiles (one time)
 on:
   push:
     branches: [company-profiles]
+    paths: [profiles/more.py]
+permissions: {contents: write, actions: read}
 jobs:
-  get:
+  more:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix: {part: [0,1,2,3,4,5]}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q yfinance
-      - run: python profiles/get.py ${{ matrix.part }} 6
-      - uses: actions/upload-artifact@v4
-        with: {name: "p${{ matrix.part }}", path: "profiles/out*.json"}
+      - uses: actions/download-artifact@v4
+        with: {path: dl, run-id: 51968447801, github-token: "${{ github.token }}"}
+      - run: pip install -q yfinance && python profiles/more.py
+      - run: |
+          git config user.name "kalebwolfgang"; git config user.email "kalebwolfgang@users.noreply.github.com"
+          git add profiles/all.json; git commit -qm "Company descriptions"; git push origin HEAD:company-profiles
