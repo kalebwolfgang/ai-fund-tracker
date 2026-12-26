@@ -277,6 +277,17 @@ def feed_rows(text):
     return out
 
 
+def feed_text(raw):
+    """Feeds are UTF-8 unless they say otherwise; the web server's own label is often wrong or missing."""
+    said = re.search(rb'<\?xml[^>]*encoding=["\']([\w-]+)', raw[:200])
+    for code in (said[1].decode() if said else "utf-8", "utf-8"):
+        try:
+            return raw.decode(code)
+        except (UnicodeDecodeError, LookupError):
+            pass
+    return raw.decode("latin-1")
+
+
 def allowed(url, seen={}):
     """Does the site's robots.txt allow this? No file (404) means yes; anything unclear means no."""
     p = urllib.parse.urlsplit(url)
@@ -297,7 +308,7 @@ def read_feed(url):
         return None, "not allowed"
     try:
         r = requests.get(url, headers={"User-Agent": UA}, timeout=40)
-        return (feed_rows(r.text), "") if r.status_code == 200 else (None, str(r.status_code))
+        return (feed_rows(feed_text(r.content)), "") if r.status_code == 200 else (None, str(r.status_code))
     except requests.RequestException as e:
         return None, type(e).__name__
 

@@ -56,11 +56,13 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | Paper trades, combos | `data/paper/combos.csv` |
 | Combo trades set aside because of a tracker mistake, with the reason (they stay in `combos.csv` but aren't scored) | `data/paper/voided.csv` |
 | Companies bought with stock, found from the holdings: old stock, new stock, new shares per old share | `data/status/mergers.csv` |
+| Headlines from the main publications that fit a trend, one file a day, all of 2026 on: outlet, headline, link, trends, companies | `data/headlines/stories/{month}/{day}.csv` |
+| Headline counts per outlet and trend, split into trend headlines, company headlines and name drops, with each outlet's total for the day | `data/headlines/counts/{month}/{day}.csv` |
 | Everything the website shows | `docs/data/` |
 
 ## Not collected
 
 - Prices during the day, options, and short interest. Short interest can be downloaded later from FINRA.
 - Analyst estimates and price targets. No free source keeps their history, so these can't be recovered later.
-- News and social media. Story counts back to 2018 were tested once, on Dec 26, 2026, and did not help the buys or the sells. `collector/news_history.py` can pull them again (run by hand: News history).
+- Social media, and the text of news articles. Headlines are collected (see above). Story counts back to 2018 were tested once, on Dec 26, 2026, and did not help the buys or the sells; `collector/news_history.py` can pull them again (run by hand: News history).
 - Funds from companies that aren't on the list in `funds.csv`.

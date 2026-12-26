@@ -60,6 +60,9 @@ def words(folder):
     feed = H.feed_rows("<rss><item><title><![CDATA[Micron&#8217;s big day &amp; more]]></title><link>https://www.ft.com/content/abc?x=1</link><pubDate>Sat, 26 Dec 2026 05:00:20 GMT</pubDate></item>"
                        "<item><title>No date here</title><link>https://www.ft.com/content/def</link></item><item><title>Bad date</title><link>https://a.b/c</link><pubDate>yesterday</pubDate></item></rss>")
     check(len(feed) == 3 and feed[0][1] == "Micron\u2019s big day & more" and feed[0][2] == "https://www.ft.com/content/abc" and feed[1][0] is None and feed[2][0] is None, "a feed is read, odd dates and all")
+    t = "<item><title>America\u2019s chips \u2014 and caf\u00e9s</title>"
+    check(H.feed_text(("<?xml version='1.0' encoding='UTF-8'?>" + t).encode())[-len(t):] == t and H.feed_text(t.encode()) == t
+          and H.feed_text(('<?xml version="1.0" encoding="iso-8859-1"?><title>caf\u00e9</title>').encode("latin-1")).endswith("caf\u00e9</title>"), "apostrophes, dashes and accents in feeds")
     check(H.feed_rows("<html>Access denied</html>") == [], "a feed that turns into a web page gives nothing")
 
 

@@ -1,7 +1,6 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-12-25,BBC,gdelt,,0,0,0,55
 2026-12-25,BBC,gdelt,Homebuilders and building supplies,1,0,0,0
-2026-12-25,Bloomberg,feed,,0,0,0,3
 2026-12-25,Business Insider,gdelt,,0,0,0,26
 2026-12-25,Business Insider,gdelt,AI model makers,2,0,0,0
 2026-12-25,Business Insider,gdelt,AI processors,0,0,1,0
@@ -11,15 +10,6 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-25,Business Insider,gdelt,"Railroads, trucking and shipping",0,1,0,0
 2026-12-25,Business Insider,gdelt,Self-driving,1,0,0,0
 2026-12-25,CNBC,gdelt,,0,0,0,3
-2026-12-25,Financial Times,feed,,0,0,0,12
-2026-12-25,Financial Times,feed,3D printing,1,0,0,0
-2026-12-25,Financial Times,feed,Ads and social media,1,0,0,0
-2026-12-25,Financial Times,feed,"Airlines, hotels, travel and casinos",1,0,0,0
-2026-12-25,Financial Times,feed,Big banks,1,0,0,0
-2026-12-25,Financial Times,feed,Giant cloud companies,0,1,0,0
-2026-12-25,Financial Times,feed,"Gold, silver and platinum",1,0,0,0
-2026-12-25,Financial Times,feed,Online shopping,1,0,0,0
-2026-12-25,Financial Times,feed,"Railroads, trucking and shipping",1,0,0,0
 2026-12-25,Fortune,gdelt,,0,0,0,13
 2026-12-25,Fortune,gdelt,AI processors,0,0,1,0
 2026-12-25,Fortune,gdelt,Big banks,0,0,1,0
@@ -33,7 +23,6 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-25,Los Angeles Times,gdelt,,0,0,0,25
 2026-12-25,Los Angeles Times,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
 2026-12-25,Los Angeles Times,gdelt,"Food, drinks and tobacco",0,0,1,0
-2026-12-25,New York Times,feed,,0,0,0,5
 2026-12-25,Nikkei Asia,gdelt,,0,0,0,17
 2026-12-25,Nikkei Asia,gdelt,AI processors,1,0,1,0
 2026-12-25,Nikkei Asia,gdelt,Custom AI chips,0,0,1,0
