@@ -50,6 +50,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-23,CNBC,gdelt,Rockets,0,2,3,0
 2026-12-23,CNBC,gdelt,Satellite phone service,1,0,0,0
 2026-12-23,CNBC,gdelt,Stores,0,0,1,0
+2026-12-23,Financial Times,feed,,0,0,0,15
+2026-12-23,Financial Times,feed,AI model makers,1,0,0,0
+2026-12-23,Financial Times,feed,AI processors,0,1,0,0
+2026-12-23,Financial Times,feed,Big banks,1,0,0,0
+2026-12-23,Financial Times,feed,Crypto and trading apps,1,0,0,0
+2026-12-23,Financial Times,feed,Device protection,1,0,0,0
+2026-12-23,Financial Times,feed,Firewalls,1,0,0,0
+2026-12-23,Financial Times,feed,Oil producers and refiners,1,0,0,0
+2026-12-23,Financial Times,feed,Rockets,0,1,0,0
 2026-12-23,Forbes,gdelt,,0,0,0,59
 2026-12-23,Forbes,gdelt,AI agents and automation,2,0,0,0
 2026-12-23,Forbes,gdelt,AI and online health,1,0,0,0
@@ -141,6 +150,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-23,Morningstar,gdelt,Medical devices,0,0,1,0
 2026-12-23,Morningstar,gdelt,Oil producers and refiners,1,0,1,0
 2026-12-23,Morningstar,gdelt,Rockets,0,0,1,0
+2026-12-23,New York Times,feed,,0,0,0,12
+2026-12-23,New York Times,feed,AI model makers,1,0,0,0
+2026-12-23,New York Times,feed,Crypto and trading apps,1,0,0,0
+2026-12-23,New York Times,feed,Oil producers and refiners,1,0,0,0
+2026-12-23,New York Times,feed,Rare earths,1,0,0,0
 2026-12-23,Nikkei Asia,gdelt,,0,0,0,27
 2026-12-23,Nikkei Asia,gdelt,Device protection,2,0,0,0
 2026-12-23,Nikkei Asia,gdelt,Electric cars,2,0,1,0
@@ -156,6 +170,7 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-23,TechCrunch,gdelt,Firewalls,1,1,0,0
 2026-12-23,TechCrunch,gdelt,Self-driving,2,0,0,0
 2026-12-23,TechCrunch,gdelt,Web traffic and edge,0,1,0,0
+2026-12-23,The Economist,feed,,0,0,0,1
 2026-12-23,The Guardian,gdelt,,0,0,0,119
 2026-12-23,The Guardian,gdelt,AI processors,2,0,2,0
 2026-12-23,The Guardian,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
