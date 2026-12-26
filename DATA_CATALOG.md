@@ -62,5 +62,5 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 
 - Prices during the day, options, and short interest. Short interest can be downloaded later from FINRA.
 - Analyst estimates and price targets. No free source keeps their history, so these can't be recovered later.
-- News and social media.
+- News and social media. Story counts back to 2018 were tested once, on Dec 26, 2026, and did not help the buys or the sells. `collector/news_history.py` can pull them again (run by hand: News history).
 - Funds from companies that aren't on the list in `funds.csv`.

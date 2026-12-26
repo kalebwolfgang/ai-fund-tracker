@@ -11,7 +11,11 @@ from pathlib import Path
 
 import requests
 
-from collector.news_probe import PAPERS
+PAPERS = ['bloomberg.com', 'ft.com', 'nytimes.com', 'wsj.com', 'reuters.com', 'cnbc.com', 'economist.com', 'barrons.com',
+          'marketwatch.com', 'forbes.com', 'fortune.com', 'businessinsider.com', 'washingtonpost.com', 'theguardian.com',
+          'bbc.com', 'bbc.co.uk', 'apnews.com', 'axios.com', 'finance.yahoo.com', 'fool.com', 'seekingalpha.com', 'investors.com',
+          'techcrunch.com', 'theverge.com', 'wired.com', 'cnn.com', 'asia.nikkei.com', 'benzinga.com', 'thestreet.com', 'investopedia.com',
+          'usatoday.com', 'latimes.com', 'qz.com', 'zacks.com', 'nasdaq.com', 'kiplinger.com', 'morningstar.com']
 
 SKIP = {'kiplinger.com', 'usatoday.com', 'wired.com'}
 KEEP = {p for p in PAPERS if p not in SKIP}
