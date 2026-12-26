@@ -1,7 +1,8 @@
 name: News history
 
-# Manual only: past story counts from GDELT, a free public news index, for testing whether
-# headlines help the trend scores (see collector/news_probe.py). Not part of the daily run.
+# Manual only: past stories from big news outlets, from GDELT (a free public news index), for
+# testing whether headlines help the trend scores (see collector/news_history.py). The files go in
+# a private draft release, never in the repo itself. Not part of the daily run.
 on:
   workflow_dispatch:
 
@@ -9,29 +10,43 @@ permissions:
   contents: write
 
 jobs:
-  news:
+  spans:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      list: ${{ steps.s.outputs.list }}
+    steps:
+      - id: s
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import datetime as dt, json
+          a, end, out = dt.date(2018, 1, 1), dt.date.today() - dt.timedelta(1), []
+          while a <= end:
+              b = min(a + dt.timedelta(272), end)
+              out.append(f"{a} {b}")
+              a = b + dt.timedelta(1)
+          print("list=" + json.dumps(out))
+          P
+      - run: gh release view news-history -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create news-history -R "$GITHUB_REPOSITORY" --draft --title "News history (test data)" --notes "Story links from GDELT (gdeltproject.org), for one test. Safe to delete."
+        env:
+          GH_TOKEN: ${{ github.token }}
+  news:
+    needs: spans
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
-        what: [files, search]
+        span: ${{ fromJSON(needs.spans.outputs.list) }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            collector
-            data/news
+          sparse-checkout: collector
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - run: python -m collector.news_probe ${{ matrix.what }}
-      - name: Save result
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/news
-          git commit -m "News coverage check" || exit 0
-          ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
-          if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi
+      - run: python -m collector.news_history ${{ matrix.span }} out
+      - run: gh release upload news-history out/* --clobber -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
