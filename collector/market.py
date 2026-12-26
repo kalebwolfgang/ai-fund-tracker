@@ -226,6 +226,17 @@ def picks():
             if r.get("kind") == "stock" and r["symbol"] and (dt.date.today() - dt.date.fromisoformat(r["date"])).days < 60}
 
 
+def keep_topics(ids, saved):
+    """Adds the stocks of the 100 topics (collector/trends.py) that no fund holds anymore but that had
+    prices until lately, so a topic's score and a pretend trade don't lose a stock halfway.
+    saved: symbol -> stock ID, from the saved prices."""
+    want = {s for r in _read(os.path.join(common.DATA, "labels", "topics.csv")) for s in r["main"].split()}
+    want |= {s for r in _read(os.path.join(common.DATA, "paper", "trends.csv")) for s in r["stocks"].split()}
+    for s in want & set(saved) - set(ids):
+        ids[s] = (saved[s], {})
+    return ids
+
+
 def right_company(rows, currency, known):
     """A bare ticker can belong to a different company on a US exchange. If the fetched price is
     far from the one in the funds' own files on the same day, it's the wrong company."""
@@ -241,11 +252,13 @@ def stocks(notes, seconds=STOCK_SECONDS):
     first = picks()
     now = dt.datetime.now(ET)
     newest = (today if common.is_trading_day(today) and now.hour >= 18 else common.previous_trading_day(today)).isoformat()
-    have, latest = {}, {}
+    have, latest, saved = {}, {}, {}
     for p in sorted(glob.glob(os.path.join(ROOT, "stocks", "*.csv")))[-3:]:
         for r in _read(p):
             have[(r["symbol"], r["date"])] = float(r["close"])
             latest[r["symbol"]] = max(r["date"], latest.get(r["symbol"], ""))
+            saved[r["symbol"]] = r["id"]
+    ids = keep_topics(ids, saved)
     home = lambda s: "." not in s and state.get(s, {}).get("status") == "ok"
     # One that can't be found is tried again after a month, or every day while it had a price lately
     # (the source sometimes loses a stock for a day).
@@ -344,9 +357,16 @@ def old_scales():
             if old:
                 out[r["symbol"]].append(("", max(old), k))
     for s, changes in steps.items():
-        for d, x, seen in changes:
-            if not any(d < when <= seen and abs(x / k - 1) < 0.02 for when, k in splits[s]):
-                out[s].append((d, d, x))
+        left = [c for c in changes if not any(c[0] < when <= c[2] and abs(c[1] / k - 1) < 0.02 for when, k in splits[s])]
+        for seen in sorted({c[2] for c in left}):
+            now = [c for c in left if c[2] == seen]
+            times = sorted(c[1] for c in now)[len(now) // 2]
+            if len(now) >= 3 and abs(times - 1) > 0.15 and all(abs(c[1] / times - 1) < 0.02 for c in now):
+                # Many days changed by the same amount at once: a split whose notice isn't in yet. It
+                # counts for every earlier day too, or the first changed day would look like a huge jump.
+                out[s].append(("", max(c[0] for c in now), times))
+            else:
+                out[s] += [(d, d, x) for d, x, _ in now]
     return out
 
 

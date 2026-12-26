@@ -40,7 +40,7 @@ import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels
+from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, trends
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -809,6 +809,8 @@ def build():
     paper_page("combos.json", lambda: combos.build(all_dates, builds, funds, stats, known, slim, px, traded))
     # Baskets: rules that pick a group of stocks or funds every day (collector/baskets.py).
     paper_page("baskets.json", lambda: baskets.build(px, traded, builds, funds, stats, symbol))
+    # Trends: a score for each of the 100 topics and one account that trades them (collector/trends.py).
+    paper_page("trends.json", lambda: trends.build(funds, fund_dates))
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")

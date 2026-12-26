@@ -36,10 +36,10 @@ def check(ok, what):
 class World:
     """True daily prices. Days are real New York trading days."""
 
-    def __init__(self, seed, stocks=1300):
+    def __init__(self, seed, stocks=1300, first=dt.date(2026, 11, 16), last=dt.date(2027, 3, 12), push=lambda s, i: 0):
         self.rnd = rnd = random.Random(seed)
-        d, self.days = dt.date(2026, 11, 16), []
-        while d <= dt.date(2027, 3, 12):
+        d, self.days = first, []
+        while d <= last:
             if common.is_trading_day(d):
                 self.days.append(d.isoformat())
             d += dt.timedelta(1)
@@ -51,10 +51,10 @@ class World:
         self.bars = {}
         for s in ["SPY", "QQQ", "^VIX"] + self.etfs + self.stocks:
             p, by = rnd.uniform(15, 400), {}
-            for x in self.days:
+            for i, x in enumerate(self.days):
                 wide = 0.012 if s in ("SPY", "QQQ") else 0.028
                 o = p * (1 + rnd.gauss(0, wide * 0.8))                # it opens away from the last close
-                p = o * (1 + rnd.gauss(0.0005, wide * 0.6))
+                p = o * (1 + rnd.gauss(0.0005, wide * 0.6) + push(s, i))
                 by[x] = {"open": o, "high": max(o, p) * (1 + abs(rnd.gauss(0, 0.008))), "low": min(o, p) * (1 - abs(rnd.gauss(0, 0.008))),
                          "close": p, "volume": rnd.randint(10 ** 5, 10 ** 7)}
             self.bars[s] = by
@@ -278,7 +278,7 @@ def verify(w, b, page, rows, live, skipped):
     same = [len(true_picks(w, b, d) & set(r["symbols"].split("|"))) / max(len(true_picks(w, b, d)), int(r["count"])) for d, r in qb.items()]
     check(min(same) >= 0.75 and statistics.mean(same) >= 0.93, f"picks differ from the true ones: lowest {min(same):.2f}, average {statistics.mean(same):.2f}")
     alarms = papercheck.problems(live[-2], page)
-    check(not [a for a in alarms if "PRICES" not in a], f"false alarm: {alarms[:3]}")
+    check(not [a for a in alarms if "PRICES" not in a and "TRENDS" not in a], f"false alarm: {alarms[:3]}")
     scored = 0
     for t in page["trades"]:
         r, buy = trades[(t["rule"], t["date"])]
