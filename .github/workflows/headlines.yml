@@ -1,0 +1,52 @@
+name: Headlines
+
+# Headlines from the main publications, matched to the 130 trends (see collector/headlines.py).
+# On its own, away from the daily run, so a news problem can never cost a day of fund data.
+# A late or skipped run loses nothing: the next one goes on from where the last one stopped.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: headlines
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            collector
+            data/labels
+            data/headlines
+            data/status
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Collect
+        id: collect
+        continue-on-error: true
+        run: python -m collector.headlines
+      - name: Save new headlines to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          find data -name '*.tmp' -delete
+          git add data/headlines data/status/headlines.json
+          git commit -m "Headlines $(date -u +'%Y-%m-%d %H:%M UTC')" || exit 0
+          ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          if [ -z "$ok" ]; then echo "::error::The new headlines could not be saved to GitHub"; exit 1; fi
+      # Last, so whatever was collected is saved first.
+      - name: Alarm if something broke
+        if: steps.collect.outcome == 'failure'
+        run: exit 1

@@ -1,6 +1,6 @@
-name: Headline source check
+name: Headline backfill
 
-# Temporary, run by hand (see collector/news_probe.py).
+# Temporary, run by hand: 2026 headlines from GDELT, before the collector started.
 on:
   workflow_dispatch:
 
@@ -14,16 +14,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        span: ["2026-01-01 2026-02-28", "2026-03-01 2026-04-30", "2026-05-01 2026-06-30", "2026-07-01 2026-08-31", "2026-09-01 2026-10-31", "2026-11-01 2026-12-26"]
+        span: ["2026-01-01 2026-02-28", "2026-03-01 2026-04-30", "2026-05-01 2026-06-30", "2026-07-01 2026-08-31", "2026-09-01 2026-10-31", "2026-11-01 2026-12-25"]
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: collector
+          sparse-checkout: |
+            collector
+            data/labels
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - run: python -m collector.news_probe ${{ matrix.span }} out
-      - run: gh release upload news-history out/* --clobber -R "$GITHUB_REPOSITORY"
+      - run: python -m collector.headlines ${{ matrix.span }} out
+      - run: tar cJf "back_${{ strategy.job-index }}.tar.xz" -C out . && gh release upload news-history "back_${{ strategy.job-index }}.tar.xz" --clobber -R "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
