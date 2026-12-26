@@ -30,24 +30,21 @@ Cybersecurity,Firewalls,RDWR,Radware Ltd,2026-12-26,Web traffic and edge,BBG001S
 Cybersecurity,Firewalls,,Sangfor Technologies (A) (SC SZ),2026-12-26,,PRIVATE:SANGFOR_TECHNOLOGIES_A_SC_SZ
 Cybersecurity,Firewalls,300454 C2,Sangfor Technologies Inc,2026-12-26,,BBG00HD91J96
 Cybersecurity,Firewalls,YSN GR,Secunet Security Networks AG,2026-12-26,,BBG001SB5756
-Cybersecurity,Finding weak spots,CGNT,Cognyte Software Ltd,2026-12-26,Government cyber contractors,BBG00R0ZFHW3
 Cybersecurity,Finding weak spots,NCC LN,NCC GROUP PLC,2026-12-26,,BBG001SBV9R9
 Cybersecurity,Finding weak spots,QLYS,Qualys Inc,2026-12-26,Device protection; Cloud and remote access security,BBG001SYH860
 Cybersecurity,Finding weak spots,RPD,Rapid7 Inc,2026-12-26,Device protection; System monitoring,BBG009DFHWH5
 Cybersecurity,Finding weak spots,TENB,Tenable Holdings Inc,2026-12-26,Logins and identity; Device protection; Cloud and remote access security,BBG00LBLCDR3
 Cybersecurity,Data protection and backup,AVPT,AvePoint Inc,2026-12-26,,BBG00Q73LFK9
 Cybersecurity,Data protection and backup,CVLT,CommVault Systems Inc,2026-12-26,Data storage systems,BBG001S7R751
-Cybersecurity,Data protection and backup,OTEX,Open Text Corporation,2026-12-26,Data platforms,BBG001SBS5H2
 Cybersecurity,Data protection and backup,RBRK,Rubrik Inc,2026-12-26,Logins and identity; Data storage systems,BBG008D32614
 Cybersecurity,Data protection and backup,VRNS,Varonis Systems Inc,2026-12-26,,BBG001Y04TP4
 Cybersecurity,Government cyber contractors,AMTM,Amentum Holdings Inc,2026-12-26,IT services; Small reactors,BBG01NY7B770
-Cybersecurity,Government cyber contractors,ATO FP,Atos Group,2026-12-26,IT services,BBG001S7KG67
 Cybersecurity,Government cyber contractors,BAH,Booz Allen Hamilton Holding Corporation,2026-12-26,IT services,BBG001T91S76
 Cybersecurity,Government cyber contractors,CACI,CACI International Inc,2026-12-26,IT services; Big defense,BBG001SF9NK1
 Cybersecurity,Government cyber contractors,CLBT,Cellebrite Di Ltd,2026-12-26,AI decision software; Defense electronics,BBG001SCL2J2
+Cybersecurity,Government cyber contractors,CGNT,Cognyte Software Ltd,2026-12-26,,BBG00R0ZFHW3
 Cybersecurity,Government cyber contractors,KBR,"KBR, Inc.",2026-12-26,,BBG001SP11V3
 Cybersecurity,Government cyber contractors,LDOS,Leidos Holdings Inc,2026-12-26,IT services; Big defense; Moon and space stations,BBG001SKW6M9
-Cybersecurity,Government cyber contractors,NETC DC,NETCOMPANY GROUP,2026-12-26,IT services,BBG00KW6K3W2
 Cybersecurity,Government cyber contractors,PSN,Parsons Corporation,2026-12-26,Defense electronics,BBG001SDWJQ3
 Cybersecurity,Government cyber contractors,QQ/ LN,QinetiQ Group Plc,2026-12-26,Defense electronics,BBG001SHP0T0
 Cybersecurity,Government cyber contractors,SAIC,Science Applications International Corporation,2026-12-26,IT services; Big defense,BBG003BW05L5
@@ -64,7 +61,6 @@ Chips,AI processors,NVDA,NVIDIA Corporation,2026-12-26,Data-moving chips; On-dev
 Chips,AI processors,6082 HK,Shanghai Biren Technology Co Ltd,2026-12-26,,BBG01Z7D43Y7
 Chips,AI processors,9903 HK,Shanghai Iluvatar CoreX Semiconductor Co Ltd,2026-12-26,,BBG015VP94B7
 Chips,Custom AI chips,3661 TT,Alchip Technologies Ltd,2026-12-26,,BBG001TB7W12
-Chips,Custom AI chips,AIP,ARTERIS INC,2026-12-26,Chip design software; Data-moving chips,BBG001T7VHG1
 Chips,Custom AI chips,AVGO,Broadcom Inc,2026-12-26,AI processors; Data-moving chips; Optical transceivers; Light-based chips; Network switches,BBG00KHY5SY8
 Chips,Custom AI chips,3443 TT,Global Unichip Corp,2026-12-26,,BBG001SGWL36
 Chips,Custom AI chips,MRVL,"Marvell Technology, Inc.",2026-12-26,AI processors; Data-moving chips; Optical transceivers; Light-based chips; Network switches,BBG00ZXBJ162
@@ -84,6 +80,7 @@ Chips,Memory chips,MU,Micron Technology Inc,2026-12-26,Flash and hard drives,BBG
 Chips,Memory chips,688008 C1,Montage Technology Co Ltd,2026-12-26,Data-moving chips,BBG00NS2KPS6
 Chips,Memory chips,2408 TT,Nanya Technology Corp,2026-12-26,,BBG001SFSQX9
 Chips,Memory chips,688766 CH,Puya Semiconductor (Shanghai) Co Ltd Shs A,2026-12-26,,BBG00WGX40V0
+Chips,Memory chips,RMBS,Rambus Inc,2026-12-26,Flash and hard drives; Data-moving chips; Quantum-safe security,BBG001S7RF80
 Chips,Memory chips,005935 KS,SAMSUNG ELECTRONICS 1 PFD,2026-12-26,,BBG001S717L1
 Chips,Memory chips,005930 KS,Samsung Electronics Co Ltd,2026-12-26,Flash and hard drives; Chip factories,BBG001S6K037
 Chips,Memory chips,300475 C2,Shannon Semiconductor Technology Co Ltd,2026-12-26,,BBG006D4X453
@@ -106,7 +103,6 @@ Chips,Flash and hard drives,WDC,Western Digital Corp,2026-12-26,Memory chips; Da
 Chips,Chip-making machines,ACMR,"ACM Research, Inc. (Class A)",2026-12-26,,BBG00HPSG942
 Chips,Chip-making machines,AEIS,"Advanced Energy Industries, Inc.",2026-12-26,Power chips; Grid equipment,BBG001S8L5Z6
 Chips,Chip-making machines,688012 C1,Advanced Micro-Fabrication Equipment Inc China,2026-12-26,,BBG001T7RLD0
-Chips,Chip-making machines,6857 JP,Advantest Corp,2026-12-26,Chip testing and packaging,BBG001S6BG41
 Chips,Chip-making machines,AIXA,AIXTRON SE,2026-12-26,,BBG001S71FB4
 Chips,Chip-making machines,AMAT,Applied Materials Inc,2026-12-26,Memory chips; Chip testing and packaging,BBG001S5NMM7
 Chips,Chip-making machines,ASM,ASM International N.V.,2026-12-26,,BBG001S9HL57
@@ -145,6 +141,7 @@ Chips,Chip-making machines,6728 JP,Ulvac Inc,2026-12-26,,BBG001SFHH43
 Chips,Chip-making machines,VECO,Veeco Instruments Inc,2026-12-26,,BBG001S5X6T4
 Chips,Chip-making machines,240810 KS,"WONIK IPS CO., LTD.",2026-12-26,,BBG00BDPQ9P0
 Chips,Chip-making machines,300316 CH,Zhejiang Jingsheng Mechanical & Electrical Co Ltd,2026-12-26,Solar,BBG002N7TRL0
+Chips,Chip testing and packaging,6857 JP,Advantest Corp,2026-12-26,,BBG001S6BG41
 Chips,Chip testing and packaging,AEHR,Aehr Test Systems,2026-12-26,Light-based chips; Network testing gear,BBG001SB1CS4
 Chips,Chip testing and packaging,AWX SP,AEM Holdings Ltd,2026-12-26,,BBG001SGJ8Q5
 Chips,Chip testing and packaging,6187 TT (Taipei Stock Exchange),"ALL RING TECH CO., LTD.",2026-12-26,,BBG001SKG4L3
@@ -206,6 +203,7 @@ Chips,Everyday chips,688396 CH,China Resources Microelectronics Ltd,2026-12-26,,
 Chips,Everyday chips,CRUS,Cirrus Logic Inc,2026-12-26,Data-moving chips; On-device AI chips,BBG001S67J86
 Chips,Everyday chips,DIOD,Diodes Inc,2026-12-26,Power chips,BBG001SCJ937
 Chips,Everyday chips,ELG,ELMOS SEMICONDUCTOR AG,2026-12-26,,BBG001S5T6T9
+Chips,Everyday chips,PI,Impinj Inc,2026-12-26,,BBG001T313Q3
 Chips,Everyday chips,IFX GY,Infineon Technologies AG,2026-12-26,Power chips,BBG001S72847
 Chips,Everyday chips,,JoulWatt Technology Co Ltd Class A Shares,2026-12-26,,BBG016FRNG17
 Chips,Everyday chips,300782 CH,Maxscend Microelectronics Co Ltd,2026-12-26,,BBG00KG012K9
@@ -220,6 +218,7 @@ Chips,Everyday chips,600703 CH,SANAN OPTOELEC A (HK-C),2026-12-26,,BBG001S90YG5
 Chips,Everyday chips,300661 C2,Sg Micro Corp,2026-12-26,,BBG00GSCQM28
 Chips,Everyday chips,688798 CH,Shanghai Awinic Technology Co Ltd,2026-12-26,,BBG00CFXHHS8
 Chips,Everyday chips,688368 CH,Shanghai Bright Power Semiconductor Co Ltd shs A,2026-12-26,,BBG00HZD8XL1
+Chips,Everyday chips,1385 HK,Shanghai Fudan Microelectronics Group Co Ltd,2026-12-26,,BBG001SFR5G5
 Chips,Everyday chips,SLAB,Silicon Laboratories Inc,2026-12-26,On-device AI chips,BBG001S5W492
 Chips,Everyday chips,SITM,SiTime Corp,2026-12-26,Data-moving chips; On-device AI chips; Sensors and lidar,BBG00QNSY276
 Chips,Everyday chips,SWKS,Skyworks Solutions Inc,2026-12-26,On-device AI chips,BBG001SCYWS2
@@ -227,41 +226,33 @@ Chips,Everyday chips,STM,Stmicroelectronics Nv,2026-12-26,Power chips; Sensors a
 Chips,Everyday chips,688052 CH,Suzhou Novosense Microelectronics Co Ltd,2026-12-26,,BBG0118SB9M0
 Chips,Everyday chips,TXN,Texas Instruments Inc,2026-12-26,Power chips; Data-moving chips,BBG001S5WYZ7
 Chips,Everyday chips,002049 CH,Unigroup Guoxin Microelectronics Co Ltd,2026-12-26,,BBG001SN4CW0
-Chips,Everyday chips,OLED,Universal Display Corp,2026-12-26,,BBG001S5V9H3
 Chips,Everyday chips,688153 CH,Vanchip Tianjin Technology Co Ltd,2026-12-26,,BBG011K9F4P2
 Chips,Power chips,AOSL,Alpha & Omega Semiconductor Ltd,2026-12-26,Everyday chips,BBG001T7V023
-Chips,Power chips,6504 JP,"Fuji Electric Co., Ltd.",2026-12-26,,BBG001S6FMK6
-Chips,Power chips,,HANGZHOU LION A (HK-C),2026-12-26,,BBG001V3HGL9
 Chips,Power chips,600460 C1,HANGZHOU SILAN MICROELECTR-A,2026-12-26,,BBG001SFFCH2
 Chips,Power chips,2577 HK,InnoScience Suzhou Technology Holding Co Ltd,2026-12-26,,BBG01R9XXXQ0
 Chips,Power chips,MPWR,Monolithic Power Systems Inc,2026-12-26,Everyday chips,BBG001SDRGP6
 Chips,Power chips,NVTS,NAVITAS SEMICONDUCTOR CORP,2026-12-26,Sensors and lidar,BBG00YQ6KTM3
 Chips,Power chips,ON,ON Semiconductor Corp,2026-12-26,Everyday chips; Sensors and lidar; Electric cars,BBG001SF7RS6
 Chips,Power chips,POWI,Power Integrations Inc,2026-12-26,Everyday chips; Grid equipment,BBG001S73RW3
-Chips,Power chips,1385 HK,Shanghai Fudan Microelectronics Group Co Ltd,2026-12-26,,BBG001SFR5G5
-Chips,Power chips,688234 CH,SICC Co Ltd,2026-12-26,Chip materials,BBG0118X2B08
 Chips,Power chips,6415 TT (Taiwan Stock Exchange),Silergy Corp,2026-12-26,,BBG004YSZ0V9
 Chips,Power chips,603290 CH,StarPower Semiconductor Ltd,2026-12-26,,BBG002YSH249
 Chips,Power chips,VICR,VICOR CORP COMMON STOCK USD.01,2026-12-26,Connectors and small parts,BBG001S6JQ96
 Chips,Power chips,WOLF,WOLFSPEED INC/DE,2026-12-26,Chip factories,BBG01XLDHDR8
 Chips,Power chips,605111 C1,Wuxi NCE Power Co Ltd Class A,2026-12-26,,BBG00MXHSTL0
 Chips,Power chips,300373 C2,Yangzhou Yangjie Electronic Technology,2026-12-26,,BBG0024TYRC7
-Chips,Power chips,688187 CH,ZHUZHOU CRRC TIMES ELECTRI-A,2026-12-26,,BBG002FVD666
 Chips,Chip design software,ARM,ARM Holdings PLC,2026-12-26,AI processors; Custom AI chips; On-device AI chips,BBG01J1GY084
+Chips,Chip design software,AIP,ARTERIS INC,2026-12-26,Data-moving chips,BBG001T7VHG1
 Chips,Chip design software,CDNS,Cadence Design Systems Inc,2026-12-26,Custom AI chips,BBG001S65YK1
 Chips,Chip design software,CEVA,CEVA Inc,2026-12-26,On-device AI chips,BBG001S9R702
 Chips,Chip design software,3529 TT (Taipei Stock Exchange),"EMEMORY TECHNOLOGY, INC.",2026-12-26,Memory chips,BBG001SLWWK2
 Chips,Chip design software,301269 CH,Empyrean Technology Co Ltd,2026-12-26,,BBG011K9J3L4
 Chips,Chip design software,PDFS,PDF Solutions Inc,2026-12-26,Chip-making machines; Chip testing and packaging,BBG001SFSR85
-Chips,Chip design software,RMBS,Rambus Inc,2026-12-26,Memory chips; Flash and hard drives; Data-moving chips; Quantum-safe security,BBG001S7RF80
-Chips,Chip design software,SIE GR,Siemens AG,2026-12-26,Grid equipment; Factory automation,BBG001S69GV4
 Chips,Chip design software,SNPS,Synopsys Inc,2026-12-26,Custom AI chips,BBG001S5VTR8
 Chips,Data-moving chips,5269 TT,ASMedia Technology Inc,2026-12-26,,BBG002D1M931
 Chips,Data-moving chips,ALAB,Astera Labs Inc,2026-12-26,Custom AI chips; Chip design software; Network switches,BBG00TDKHWK6
 Chips,Data-moving chips,CRDO,Credo Technology Group Holding Ltd,2026-12-26,Custom AI chips; Optical transceivers; Network switches,BBG00T68J2H9
 Chips,Data-moving chips,MTSI,MACOM Technology Solutions Holdings Inc,2026-12-26,Everyday chips; Optical transceivers; Light-based chips,BBG001T4BB37
 Chips,Data-moving chips,MXL,MaxLinear Inc,2026-12-26,Everyday chips; On-device AI chips; Optical transceivers,BBG001S6MZV7
-Chips,Data-moving chips,SOI FP,S.O.I.T.E.C.,2026-12-26,Chip materials; Light-based chips,BBG001S71B96
 Chips,Data-moving chips,SMTC,Semtech Corp,2026-12-26,Everyday chips; Optical transceivers; Light-based chips,BBG001S7TWW4
 Chips,Data-moving chips,688702 C1,Suzhou Centec Communications Co Ltd,2026-12-26,Network switches,BBG00DVQVFJ1
 Chips,On-device AI chips,300458 C2,All Winner Technology Co Ltd,2026-12-26,,BBG006R63LD9
@@ -288,17 +279,18 @@ Chips,Chip materials,VNP CN,5N PLUS INC,2026-12-26,,BBG001T0QWG9
 Chips,Chip materials,,Anji Microelectronics Technology (Shanghai) Co Ltd Ordinary Shares Class A,2026-12-26,,BBG001SP46Y6
 Chips,Chip materials,ATOM,Atomera Inc,2026-12-26,,BBG00D88BWQ4
 Chips,Chip materials,AXTI,AXT Inc,2026-12-26,Light-based chips,BBG001S7SPZ7
-Chips,Chip materials,CBT,CABOT CORP,2026-12-26,,BBG001S5PK58
+Chips,Chip materials,BW,Brush Engineered Materials Inc,2026-12-26,,BBG001S5PFQ6
 Chips,Chip materials,CPSH,CPS TECHNOLOGIES CORP,2026-12-26,,BBG001S5Q3F4
-Chips,Chip materials,DD,DUPONT DE NEMOURS INC,2026-12-26,,BBG00BN961H3
 Chips,Chip materials,ESI,ELEMENT SOLUTIONS INC COMMON STOCK USD.01,2026-12-26,,BBG004KDL523
 Chips,Chip materials,ENTG,Entegris Inc,2026-12-26,Chip-making machines,BBG001SF9YL6
 Chips,Chip materials,4368 JP,FUSO CHEMICAL CO LTD,2026-12-26,,BBG001SD43S7
 Chips,Chip materials,6488 TT,Globalwafers Co Ltd,2026-12-26,,BBG007D2WSH0
 Chips,Chip materials,,GRINM Semiconductor Materials Co Ltd Class A,2026-12-26,,BBG001S9T6L9
 Chips,Chip materials,3680 TT (Taipei Stock Exchange),GUDENG PRECISION INDUSTRIAL,2026-12-26,,BBG001T5R1P5
+Chips,Chip materials,,HANGZHOU LION A (HK-C),2026-12-26,,BBG001V3HGL9
 Chips,Chip materials,7741 JP,Hoya Corp,2026-12-26,,BBG001S6BJJ9
 Chips,Chip materials,300054 C2,Hubei Dinglong Co Ltd,2026-12-26,,BBG001T6CRH1
+Chips,Chip materials,300395 C2,Hubei Feilihua Quartz Glass Co Ltd,2026-12-26,,BBG001TXWC47
 Chips,Chip materials,300346 C2,Jiangsu Nata Opto-Electronic Material C,2026-12-26,,BBG002QXJWM9
 Chips,Chip materials,,JIANGSU PACIFIC A (HK-C),2026-12-26,,PRIVATE:JIANGSU_PACIFIC_A_HK_C
 Chips,Chip materials,5016 JP,JX ADVANCED METALS CORP,2026-12-26,,BBG01S9NYGR5
@@ -312,8 +304,10 @@ Chips,Chip materials,Q,Qnity Electronics Inc,2026-12-26,,BBG01TRL7564
 Chips,Chip materials,9607 HK,"RED AVENUE NEW MATERIALS GROUP CO., LTD. H SHARES",2026-12-26,,BBG020CGYVX6
 Chips,Chip materials,4004 JP,RESONAC HOLDINGS,2026-12-26,,BBG001S6B894
 Chips,Chip materials,101490 KS,S&S TECH CORP,2026-12-26,,BBG001SVB4B5
+Chips,Chip materials,SOI FP,S.O.I.T.E.C.,2026-12-26,Light-based chips,BBG001S71B96
 Chips,Chip materials,,SHANGHAI SINYANG SEMICONDUCTOR MATERIALS (A) (SC SZ),2026-12-26,,BBG001V13B48
 Chips,Chip materials,4063 JP,SHIN-ETSU CHEMICAL CO LTD,2026-12-26,,BBG001S6B8K1
+Chips,Chip materials,688234 CH,SICC Co Ltd,2026-12-26,,BBG0118X2B08
 Chips,Chip materials,SOLS,Solstice Advanced Materials Inc,2026-12-26,,BBG01X5744Z4
 Chips,Chip materials,357780 KS,"SOULBRAIN CO., LTD.",2026-12-26,,BBG00RHPDHV0
 Chips,Chip materials,301611 C2,Suzhou Kematek Inc,2026-12-26,,BBG018LPT8N8
@@ -330,26 +324,18 @@ Optics and parts,Optical transceivers,FN,Fabrinet,2026-12-26,Circuit boards and 
 Optics and parts,Optical transceivers,,Huagong Tech (A) (SC SZ),2026-12-26,,PRIVATE:HUAGONG_TECH_A_SC_SZ
 Optics and parts,Optical transceivers,3081 TT (Taipei Stock Exchange),LandMark Optoelectronics Corp,2026-12-26,,BBG001SGH9Y6
 Optics and parts,Optical transceivers,9856 HK,Ligent Technologies Inc,2026-12-26,,BBG0216P03K4
-Optics and parts,Optical transceivers,LPTH,Lightpath Technologies Inc-A,2026-12-26,Light-based chips; Drones; Defense electronics; Sensors and lidar,BBG001SD9WB6
 Optics and parts,Optical transceivers,301205 CH,Linktel Technologies Co Ltd,2026-12-26,,BBG011JYGK72
 Optics and parts,Optical transceivers,LITE,Lumentum Holdings Inc,2026-12-26,Fiber and cable; Light-based chips; Sensors and lidar,BBG0073F9RS8
+Optics and parts,Optical transceivers,300394 C2,Suzhou Tfc Optical Communication Co Ltd,2026-12-26,,BBG006R0DD49
 Optics and parts,Optical transceivers,300570 C2,T&S Communications Co Ltd,2026-12-26,,BBG002YYB7N0
 Optics and parts,Optical transceivers,688498 C1,Yuanjie Semiconductor Technology Co Ltd Class A Shares,2026-12-26,Light-based chips,BBG00RYHPK03
 Optics and parts,Optical transceivers,300308 C2,Zhongji Innolight Co Ltd,2026-12-26,,BBG001V3B4V1
-Optics and parts,Fiber and cable,BDC,Belden Inc.,2026-12-26,Connectors and small parts; Grid equipment,BBG001SM6Z59
 Optics and parts,Fiber and cable,CLFD,CLEARFIELD INC,2026-12-26,,BBG001S5NS35
-Optics and parts,Fiber and cable,CCOI,Cogent Communications Holdings Inc,2026-12-26,Data center landlords; Web traffic and edge,BBG001SC5GP2
 Optics and parts,Fiber and cable,GLW,Corning Inc,2026-12-26,Chip materials; Optical transceivers,BBG001S5RLH1
 Optics and parts,Fiber and cable,5803 JP,Fujikura Ltd,2026-12-26,Optical transceivers,BBG001S5RSN9
 Optics and parts,Fiber and cable,5801 JP,"Furukawa Electric Co., Ltd.",2026-12-26,Grid equipment,BBG001S5R121
-Optics and parts,Fiber and cable,300395 C2,Hubei Feilihua Quartz Glass Co Ltd,2026-12-26,,BBG001TXWC47
 Optics and parts,Fiber and cable,HUBN SW,Huber & Suhner AG,2026-12-26,,BBG001S8JB68
-Optics and parts,Fiber and cable,LUMN,Lumen Technologies Inc,2026-12-26,Web traffic and edge,BBG001S5Q8G2
-Optics and parts,Fiber and cable,PRY IM,Prysmian SpA,2026-12-26,Grid equipment,BBG001SSZZ36
 Optics and parts,Fiber and cable,5802 JP,"Sumitomo Electric Industries, Ltd.",2026-12-26,Grid equipment,BBG001S6FG47
-Optics and parts,Fiber and cable,300394 C2,Suzhou Tfc Optical Communication Co Ltd,2026-12-26,,BBG006R0DD49
-Optics and parts,Fiber and cable,UNIT,UNITI GROUP INC,2026-12-26,Data center landlords,BBG002B67HC1
-Optics and parts,Fiber and cable,VISN,Vistance Networks Inc,2026-12-26,,BBG004LTL7M1
 Optics and parts,Fiber and cable,6869 HK,YANGTZE OPTICAL FIBRE AND-H,2026-12-26,,BBG007JS4427
 Optics and parts,Light-based chips,,AYAR LABS INC,2026-12-26,,PRIVATE:AYAR_LABS_INC
 Optics and parts,Light-based chips,,Castech Inc.,2026-12-26,,PRIVATE:CASTECH_INC
@@ -358,13 +344,11 @@ Optics and parts,Light-based chips,688167 CH,Focuslight Technologies Inc Class A
 Optics and parts,Light-based chips,6965 JT,Hamamatsu Photonics KK,2026-12-26,Sensors and lidar,BBG001S6J7W2
 Optics and parts,Light-based chips,688313 CH,Henan Shijia Photons Technology Co Ltd Class A,2026-12-26,,BBG00ST2FK29
 Optics and parts,Light-based chips,LWLG,LIGHTWAVE LOGIC INC,2026-12-26,,BBG001SBG0P7
-Optics and parts,Light-based chips,LASR,nLight Inc,2026-12-26,Sensors and lidar,BBG0020BCPY4
 Optics and parts,Light-based chips,POET,POET TECHNOLOGIES INC,2026-12-26,Optical transceivers,BBG001STSZP8
 Optics and parts,Light-based chips,300757 C2,Robotechnik Intelligent Technology Co L,2026-12-26,,BBG00H2QSC41
 Optics and parts,Light-based chips,1879 HK,Shanghai Xizhi Technology Co Ltd,2026-12-26,,BBG021CTDW67
 Optics and parts,Light-based chips,OPTX,SYNTEC OPTICS HOLDINGS INC,2026-12-26,,BBG01386KB12
 Optics and parts,Network testing gear,6754 JP,ANRITSU CORP.,2026-12-26,,BBG001S6FP01
-Optics and parts,Network testing gear,FTV,Fortive Corp,2026-12-26,Factory automation,BBG00BLVZ237
 Optics and parts,Network testing gear,KEYS,Keysight Technologies Inc,2026-12-26,Chip testing and packaging; Chip design software; Quantum computers; Quantum-safe security,BBG0059FN820
 Optics and parts,Network testing gear,VIAV,Viavi Solutions Inc,2026-12-26,Optical transceivers,BBG001S92GV5
 Optics and parts,Connectors and small parts,A2XN GR,AAC TECHNOLOGIES HOLDINGS IN,2026-12-26,,BBG001SKMWN2
@@ -374,6 +358,7 @@ Optics and parts,Connectors and small parts,ARW,ARROW ELECTRONICS INC,2026-12-26
 Optics and parts,Connectors and small parts,AVT,"Avnet, Inc.",2026-12-26,,BBG001S5NZJ2
 Optics and parts,Connectors and small parts,BELFB,BEL FUSE INC CL B COMMON STOCK USD.1,2026-12-26,,BBG001S93K81
 Optics and parts,Connectors and small parts,BELFA,BEL FUSE INC VTG CL A,2026-12-26,,BBG001S6BRZ3
+Optics and parts,Connectors and small parts,BDC,Belden Inc.,2026-12-26,Grid equipment,BBG001SM6Z59
 Optics and parts,Connectors and small parts,3665 TT (Taiwan Stock Exchange),BIZLINK HOLDING INC.,2026-12-26,,BBG001V10X34
 Optics and parts,Connectors and small parts,300408 CH,Chaozhou Three-Circle Group Co Ltd,2026-12-26,,BBG002NCMBB2
 Optics and parts,Connectors and small parts,CTS,CTS Corp,2026-12-26,Circuit boards and assembly,BBG001S5Q8Y2
@@ -512,6 +497,7 @@ Data centers,Network switches,SILC,Silicom Ltd,2026-12-26,,BBG001S7Q253
 Data centers,Network switches,ERIC,Telefonaktiebolaget LM Ericsson,2026-12-26,Fiber and cable,BBG001S5QXT3
 Data centers,Network switches,UI,Ubiquiti Inc.,2026-12-26,,BBG001T1WDF3
 Data centers,Network switches,000938 CH,Unisplendour Corp Ltd,2026-12-26,,BBG001SJWQN7
+Data centers,Network switches,VISN,Vistance Networks Inc,2026-12-26,,BBG004LTL7M1
 Data centers,Network switches,763 HK,ZTE Corporation (Class H),2026-12-26,,BBG001SG2NJ8
 Data centers,AI cloud renters,CRWV,CoreWeave Inc,2026-12-26,Giant cloud companies,BBG011ZTRJ49
 Data centers,AI cloud renters,DOCN,Digitalocean Holdings Inc,2026-12-26,Giant cloud companies; Web traffic and edge; Coding tools,BBG00ZGF6TM7
@@ -539,9 +525,7 @@ Data centers,Cooling,3017 TT (Taiwan Stock Exchange),ASIA VITAL COMPONENTS,2026-
 Data centers,Cooling,3324 TT (Taipei Stock Exchange),AURAS TECHNOLOGY CO LTD,2026-12-26,,BBG001SLY9V9
 Data centers,Cooling,BEAN SE,Belimo Holding AG,2026-12-26,,BBG001S67C27
 Data centers,Cooling,CARR,CARRIER GLOBAL CORP,2026-12-26,,BBG00RP5HZM1
-Data centers,Cooling,CSW,"CSW Industrials, Inc.",2026-12-26,,BBG007NLG4M2
 Data centers,Cooling,2308 TT,Delta Electronics Inc,2026-12-26,,BBG001S6KD57
-Data centers,Cooling,DCI,DONALDSON INC,2026-12-26,,BBG001S5QDV4
 Data centers,Cooling,3653 TT (Taiwan Stock Exchange),Jentech Precision Industrial Co Ltd,2026-12-26,Circuit boards and assembly,BBG001T402N7
 Data centers,Cooling,JCI,Johnson Controls International Plc,2026-12-26,,BBG001S5WZ84
 Data centers,Cooling,8996 TT (Taiwan Stock Exchange),"KAORI HEAT TREATMENT CO., LTD.",2026-12-26,,BBG001SL46Z4
@@ -551,10 +535,8 @@ Data centers,Cooling,SPXC,SPX Technologies,2026-12-26,,BBG001S5W9N5
 Data centers,Cooling,301626 CH,Suzhou Tianmai Thermal Technology Co Ltd,2026-12-26,,BBG017282858
 Data centers,Cooling,TT,TRANE TECHNOLOGIES PLC,2026-12-26,,BBG001S5SBV6
 Data centers,Cooling,VRT,Vertiv Holdings Co,2026-12-26,Grid equipment; On-site power,BBG00L2B8LM7
-Data centers,Cooling,WSO,WATSCO INC COMMON STOCK,2026-12-26,,BBG001S82CQ2
 Data centers,Cooling,002050 CH,Zhejiang Sanhua Intelligent Controls Co Ltd,2026-12-26,,BBG001SK7WT3
 Data centers,Data center builders,603163 CH,"ACTER TECHNOLOGY INTEGRATION GROUP CO., LTD. A SHARES",2026-12-26,,BBG011PKP7J1
-Data centers,Data center builders,ACM,AECOM,2026-12-26,Grid builders; Clean water,BBG001SKTTF1
 Data centers,Data center builders,ARE CN,Aecon Group Inc.,2026-12-26,,BBG001S5XTF9
 Data centers,Data center builders,APG,API GROUP CORP COMMON STOCK USD.0001,2026-12-26,,BBG00HVV7984
 Data centers,Data center builders,AGX,"Argan, Inc.",2026-12-26,Grid builders,BBG001SJP7D8
@@ -564,7 +546,6 @@ Data centers,Data center builders,DY,"Dycom Industries, Inc.",2026-12-26,Fiber a
 Data centers,Data center builders,EME,EMCOR Group Inc,2026-12-26,Grid builders,BBG001S5QVG1
 Data centers,Data center builders,GVA,Granite Construction Incorporated,2026-12-26,Grid builders,BBG001S8WD96
 Data centers,Data center builders,IESC,"IES Holdings, Inc.",2026-12-26,Grid builders,BBG001SR2L71
-Data centers,Data center builders,J,Jacobs Solutions Inc.,2026-12-26,Grid builders; Moon and space stations,BBG019C1BQS3
 Data centers,Data center builders,LGN,Legence Corp. Class A,2026-12-26,,BBG01WRYRR87
 Data centers,Data center builders,028050 KS,"SAMSUNG E&A CO., LTD.",2026-12-26,,BBG001S9DWT1
 Data centers,Data center builders,SPIE FP,SPIE S.A.,2026-12-26,Grid builders,BBG006S9TZ98
@@ -586,8 +567,6 @@ Data centers,Data center landlords,1686 HK,SUNEVISION HOLDINGS,2026-12-26,,BBG00
 Data centers,Data center landlords,VNET,VNET Group Incorporation,2026-12-26,China internet,BBG001V0ZQH8
 Data centers,Data storage systems,VASTDAT,2026 VDC LP,2026-12-26,,UNMATCHED:2026_VDC_LP
 Data centers,Data storage systems,BLZE,BACKBLAZE INC A,2026-12-26,Data protection and backup,BBG0037X6J05
-Data centers,Data storage systems,BOX,"Box, Inc. (Class A)",2026-12-26,Data protection and backup; Business apps,BBG001T5R852
-Data centers,Data storage systems,DBX,"Dropbox, Inc. (Class A)",2026-12-26,Data protection and backup; Business apps,BBG001TFLWN3
 Data centers,Data storage systems,P,Everpure Inc,2026-12-26,Data protection and backup; Flash and hard drives,BBG00212PW10
 Data centers,Data storage systems,NTAP,NetApp Inc,2026-12-26,Data protection and backup; Flash and hard drives; AI servers,BBG001S8LYX5
 Data centers,Data storage systems,NTNX,Nutanix Inc - A,2026-12-26,Data platforms,BBG001V13SG8
@@ -598,12 +577,9 @@ Data centers,Giant cloud companies,AMZN,Amazon.com Inc,2026-12-26,Custom AI chip
 Data centers,Giant cloud companies,MSFT,Microsoft Corp,2026-12-26,Logins and identity; Device protection; Cloud and remote access security; Custom AI chips; AI model makers; Data platforms; Coding tools; Business apps; AI agents and automation; Quantum computers; Games and streaming,BBG001S5TD05
 Data centers,Giant cloud companies,ORCL,Oracle Corporation,2026-12-26,AI cloud renters; AI model makers; Data platforms; Business apps,BBG001S5SJG6
 Data centers,Web traffic and edge,AKAM,"Akamai Technologies, Inc.",2026-12-26,Cloud and remote access security; AI cloud renters; Quantum-safe security,BBG001S7YHX0
-Data centers,Web traffic and edge,BAND,Bandwidth Inc,2026-12-26,Voice and customer service AI,BBG001TFDMP2
 Data centers,Web traffic and edge,NET,Cloudflare Inc,2026-12-26,Cloud and remote access security; Logins and identity; Firewalls; Quantum-safe security,BBG001WMKHJ3
 Data centers,Web traffic and edge,FFIV,F5 Inc,2026-12-26,Cloud and remote access security; Firewalls; Network switches,BBG001SCP8D1
 Data centers,Web traffic and edge,FSLY,Fastly Inc - Class A,2026-12-26,,BBG004NLQHM9
-Data centers,Web traffic and edge,GDDY,GoDaddy Inc,2026-12-26,Online shopping,BBG006MDLXZ9
-Data centers,Web traffic and edge,IOS,IONOS Group SE,2026-12-26,,BBG009L329Q0
 Data centers,Web traffic and edge,VRSN,VeriSign Inc,2026-12-26,,BBG001S7BCF6
 Data centers,Web traffic and edge,300017 C2,Wangsu Science & Technology Co Ltd,2026-12-26,,BBG001T5MYW0
 Software and AI,AI model makers,ANT,ANTHROPIC PBC Restricted Shares,2026-12-26,Coding tools,BBG0118LR3P8
@@ -612,6 +588,7 @@ Software and AI,AI model makers,002230 CH,Iflytek Co Ltd,2026-12-26,Voice and cu
 Software and AI,AI model makers,300418 CH,Kunlun Tech Co Ltd,2026-12-26,,BBG006FTJ9R7
 Software and AI,AI model makers,100 HK,Minimax Group Inc,2026-12-26,,BBG01ZBQSMV8
 Software and AI,AI model makers,OPENAI1,OpenAI (private),2026-12-26,,PRIVATE:OPENAI
+Software and AI,AI model makers,9A9OA92,PFD SB TECHNOLOGY INC SERIES E PFD,2026-12-26,,UNMATCHED:PFD_SB_TECHNOLOGY_INC_SERIES_E_PFD
 Software and AI,AI model makers,20,SenseTime Group Inc,2026-12-26,,BBG013XR8S51
 Software and AI,AI model makers,9984 JP,Softbank Corp,2026-12-26,Giant cloud companies,BBG001S82FT2
 Software and AI,AI model makers,2513 HK,"Z AI Co., Ltd. (Class H)",2026-12-26,,BBG01ZBD6BV5
@@ -619,7 +596,6 @@ Software and AI,AI decision software,2706 HK,BEIJING HAIZHI TECHNOLOGY -H,2026-1
 Software and AI,AI decision software,BBAI,"BigBear.ai Holdings, Inc.",2026-12-26,Government cyber contractors; AI model makers,BBG00Z4HKRY1
 Software and AI,AI decision software,AI,"C3.ai, Inc. (Class A)",2026-12-26,AI agents and automation,BBG00Y6G6Y84
 Software and AI,AI decision software,2718 HK,MININGLAMP TECHNOLOG-CLASS A,2026-12-26,,BBG01251FMS1
-Software and AI,AI decision software,NIQ,NIQ Global Intelligence Plc,2026-12-26,,BBG01VV3KVW3
 Software and AI,AI decision software,PLTR,Palantir Technologies Inc. (Class A),2026-12-26,Government cyber contractors; Data platforms; Big defense; Drones; Satellite images,BBG001T53796
 Software and AI,AI decision software,PRESIGHT UH,PRESIGHT AI HOLDING PLC,2026-12-26,,BBG01FS27JB9
 Software and AI,AI decision software,6636 HK,Shandong Extreme Vision Technology Co L,2026-12-26,,BBG020Q5NPC3
@@ -645,19 +621,23 @@ Software and AI,Business apps,ASAN,Asana Inc - Cl A,2026-12-26,AI agents and aut
 Software and AI,Business apps,688111 CH,Beijing Kingsoft Office Software Inc,2026-12-26,Data platforms,BBG00F468Y96
 Software and AI,Business apps,BILL,Bill Holdings Inc,2026-12-26,Payment apps,BBG00QVJV7L3
 Software and AI,Business apps,BL,"BlackLine, Inc.",2026-12-26,,BBG0029KJVD8
+Software and AI,Business apps,BOX,"Box, Inc. (Class A)",2026-12-26,Data protection and backup,BBG001T5R852
 Software and AI,Business apps,BRZE,Braze Inc-A,2026-12-26,,BBG00294NX54
 Software and AI,Business apps,CCSI,CONSENSUS CLOUD SOLUTION,2026-12-26,Data protection and backup,BBG0105XBRJ8
 Software and AI,Business apps,DOCU,Docusign Inc,2026-12-26,,BBG001T535D5
+Software and AI,Business apps,DBX,"Dropbox, Inc. (Class A)",2026-12-26,Data protection and backup,BBG001TFLWN3
 Software and AI,Business apps,EXFY,Expensify Inc,2026-12-26,,BBG009PWV0M3
 Software and AI,Business apps,FRSH,Freshworks Inc,2026-12-26,System monitoring; AI agents and automation,BBG0029KYGM4
+Software and AI,Business apps,GDDY,GoDaddy Inc,2026-12-26,Online shopping,BBG006MDLXZ9
 Software and AI,Business apps,HUBS,HubSpot Inc,2026-12-26,AI agents and automation,BBG001T53670
 Software and AI,Business apps,INTU,Intuit Inc.,2026-12-26,Payment apps,BBG001S6TWR2
+Software and AI,Business apps,IOS,IONOS Group SE,2026-12-26,,BBG009L329Q0
 Software and AI,Business apps,268 HK,Kingdee International Software Group Co Ltd,2026-12-26,,BBG001SGY138
 Software and AI,Business apps,3K1 GR,Kingsoft Corp Ltd,2026-12-26,,BBG001ST00L9
 Software and AI,Business apps,KVYO,Klaviyo Inc-A,2026-12-26,AI agents and automation,BBG009WR3FM4
 Software and AI,Business apps,MNDY,monday.com Ltd,2026-12-26,AI agents and automation,BBG00GF8K4X3
 Software and AI,Business apps,NAVN,NAVAN INC CL A COMMON STOCK USD.0000063,2026-12-26,,BBG00FVNPLY0
-Software and AI,Business apps,OCTV,OCTAVE INTELLIGENCE PLC CLASS B,2026-12-26,,BBG0219GQC69
+Software and AI,Business apps,OTEX,Open Text Corporation,2026-12-26,Data platforms,BBG001SBS5H2
 Software and AI,Business apps,4716 JP,ORACLE CORP JAPAN,2026-12-26,,BBG001S7RTG1
 Software and AI,Business apps,PAYX,PAYCHEX,2026-12-26,,BBG001S5V135
 Software and AI,Business apps,PAYC,Paycom Software Inc,2026-12-26,,BBG0064N1009
@@ -666,11 +646,12 @@ Software and AI,Business apps,CRM,Salesforce Inc,2026-12-26,AI agents and automa
 Software and AI,Business apps,SAP,SAP SE SPONSORED ADR ADR,2026-12-26,,BBG001S6RD41
 Software and AI,Business apps,NOW,ServiceNow Inc,2026-12-26,AI decision software; System monitoring; AI agents and automation,BBG001T4JFC0
 Software and AI,Business apps,CXM,Sprinklr Inc-A,2026-12-26,Voice and customer service AI,BBG0043NCD14
+Software and AI,Business apps,SPT,"Sprout Social, Inc. (Class A)",2026-12-26,Voice and customer service AI,BBG001V0K3F7
 Software and AI,Business apps,SPSC,SPS Commerce Inc,2026-12-26,Industry software; Warehouse robots,BBG001T65R07
 Software and AI,Business apps,TMV GR,TEAMVIEWER,2026-12-26,,BBG00Q79Q239
-Software and AI,Business apps,TEMN SW,TEMENOS AG - REG,2026-12-26,,BBG001SFLL12
 Software and AI,Business apps,SGE,THE SAGE GROUP PLC,2026-12-26,,BBG001S6G327
 Software and AI,Business apps,TOTS3 BZ,TOTVS SA,2026-12-26,,BBG001SPXBG3
+Software and AI,Business apps,WIX,Wix.Com Ltd,2026-12-26,Web traffic and edge; Online shopping,BBG004336Q89
 Software and AI,Business apps,WDAY,"Workday, Inc. (Class A)",2026-12-26,AI agents and automation,BBG001T21KQ7
 Software and AI,Business apps,WK,Workiva Inc,2026-12-26,,BBG007BVZ8J7
 Software and AI,Business apps,XRO AU,Xero Ltd,2026-12-26,,BBG001STJD04
@@ -678,6 +659,7 @@ Software and AI,Business apps,600588 CH,Yonyou Network Technology Co Ltd,2026-12
 Software and AI,Business apps,ZM,"Zoom Communications, Inc. (Class A)",2026-12-26,Voice and customer service AI,BBG0042V6JN7
 Software and AI,Industry software,ACIW,ACI Worldwide Inc,2026-12-26,Card payments,BBG001S9KLL5
 Software and AI,Industry software,AGYS,Agilysys Inc,2026-12-26,,BBG001S5V6V3
+Software and AI,Industry software,ALRM,Alarm.com Holdings Inc,2026-12-26,,BBG007GNPYZ6
 Software and AI,Industry software,ALKT,Alkami Technology Inc,2026-12-26,,BBG005HTCT63
 Software and AI,Industry software,APPF,Appfolio Inc,2026-12-26,,BBG008GC8CS3
 Software and AI,Industry software,7595 JP,Argo Graphics Inc,2026-12-26,,BBG001SBKRV6
@@ -696,7 +678,6 @@ Software and AI,Industry software,DSY FP,Dassault Systemes SE,2026-12-26,,BBG001
 Software and AI,Industry software,DSGX,DESCARTES SYSTEMS GRP/THE,2026-12-26,,BBG001SBJY34
 Software and AI,Industry software,DMRC,Digimarc Corp,2026-12-26,,BBG022G67QM3
 Software and AI,Industry software,GWRE,Guidewire Software Inc,2026-12-26,,BBG001TWHGX5
-Software and AI,Industry software,HEXAB SS,Hexagon AB,2026-12-26,Sensors and lidar,BBG001S6L3H5
 Software and AI,Industry software,,"Hunan Talkweb Information System Co.,Ltd. TWXX",2026-12-26,,PRIVATE:HUNAN_TALKWEB_INFORMATION_SYSTEM_CO_LTD_TWXX
 Software and AI,Industry software,600570 CH,Hundsun Technologies Inc,2026-12-26,,BBG001SLBYH5
 Software and AI,Industry software,IIIV,I3 VERTICALS INC CLASS A,2026-12-26,Payment apps,BBG00L32N3P6
@@ -710,20 +691,24 @@ Software and AI,Industry software,MANH,Manhattan Associates Inc,2026-12-26,Wareh
 Software and AI,Industry software,MBGL,MOBILITY GLOBAL INC,2026-12-26,,BBG022G54385
 Software and AI,Industry software,NCNO,NCINO INC,2026-12-26,,BBG014GJ8XJ0
 Software and AI,Industry software,NEM GR,Nemetschek SE,2026-12-26,,BBG001SCL658
+Software and AI,Industry software,OCTV,OCTAVE INTELLIGENCE PLC CLASS B,2026-12-26,,BBG0219GQC69
 Software and AI,Industry software,PAR,PAR TECHNOLOGY CORP/DEL,2026-12-26,Payment apps,BBG001S5VG69
 Software and AI,Industry software,AIOT,POWERFLEET INC,2026-12-26,,BBG00PG3JNM5
 Software and AI,Industry software,PCOR,Procore Technologies Inc,2026-12-26,,BBG0026ZJ313
 Software and AI,Industry software,PTC,PTC Inc.,2026-12-26,Creative software; Factory automation; 3D printing,BBG001S6DNK6
 Software and AI,Industry software,QTWO,Q2 Holdings Inc,2026-12-26,,BBG005ZVK9Q1
 Software and AI,Industry software,ROP,"Roper Technologies, Inc.",2026-12-26,Clean water,BBG001S9B362
+Software and AI,Industry software,IOT,Samsara Inc-Cl A,2026-12-26,,BBG0099PW5Q0
 Software and AI,Industry software,TTAN,Servicetitan Inc-A,2026-12-26,,BBG009DVYCV9
 Software and AI,Industry software,600845 CH,SHANGHAI BAOSIG A (HK-C),2026-12-26,,BBG001S7YVP8
 Software and AI,Industry software,900926,Shanghai Baosight Software Co Ltd,2026-12-26,,UNMATCHED:SHANGHAI_BAOSIGHT_SOFTWARE_CO_LTD
 Software and AI,Industry software,,SHENZHEN INFOGEM TECHNOLOGIES (A) (SC SZ),2026-12-26,,BBG001T8JDJ9
 Software and AI,Industry software,,Shenzhen Kingdom Sci-Tech (A) (SC SH),2026-12-26,,BBG001SGDDM4
+Software and AI,Industry software,SMRT,SMARTRENT INC,2026-12-26,,BBG00Z0H9PZ1
 Software and AI,Industry software,SSNC,SS&C Technologies Holdings Inc,2026-12-26,Stock exchanges and data,BBG001STPPK8
-Software and AI,Industry software,688777 CH,SUPCON TECHNOLOGY CO-A,2026-12-26,Factory automation,BBG001TY6JB1
+Software and AI,Industry software,TEMN SW,TEMENOS AG - REG,2026-12-26,,BBG001SFLL12
 Software and AI,Industry software,696 HK,TravelSky Technology Ltd,2026-12-26,,BBG001SGSZK1
+Software and AI,Industry software,TRMB,Trimble Inc.,2026-12-26,Satellite images; Factory automation; Sensors and lidar,BBG001S5SZP0
 Software and AI,Industry software,TYL,Tyler Technologies Inc,2026-12-26,,BBG001S5WZB0
 Software and AI,Industry software,VEEV,Veeva Systems Inc-Class A,2026-12-26,AI and online health,BBG001TX0CB4
 Software and AI,Industry software,VERX,VERTEX CLASS A,2026-12-26,,BBG00VVT2FV3
@@ -734,6 +719,7 @@ Software and AI,AI agents and automation,APPN,Appian Corporation,2026-12-26,Codi
 Software and AI,AI agents and automation,PEGA,Pegasystems Inc.,2026-12-26,AI decision software; Coding tools,BBG001S93CK5
 Software and AI,AI agents and automation,PATH,"UiPath, Inc. (Class A)",2026-12-26,AI decision software; Coding tools; Factory automation,BBG00GKS1G12
 Software and AI,Voice and customer service AI,EGHT,8x8 Inc,2026-12-26,,BBG001S6JC97
+Software and AI,Voice and customer service AI,BAND,Bandwidth Inc,2026-12-26,,BBG001TFDMP2
 Software and AI,Voice and customer service AI,CRNC,Cerence Inc,2026-12-26,Self-driving,BBG00MMDJG93
 Software and AI,Voice and customer service AI,FIVN,Five9 Inc,2026-12-26,AI agents and automation,BBG001V0P7K7
 Software and AI,Voice and customer service AI,NICE,Nice Ltd,2026-12-26,AI agents and automation,BBG001S8Q457
@@ -747,6 +733,7 @@ Software and AI,Voice and customer service AI,9678 HK,UNISOUND AI TECHNOLOGY CO 
 Software and AI,Voice and customer service AI,300628 C2,Yealink Network Technology Corp Ltd,2026-12-26,,BBG002Z0PRJ9
 Software and AI,IT services,ACN,Accenture plc,2026-12-26,Government cyber contractors,BBG001SCXK90
 Software and AI,IT services,DOX,Amdocs Ltd,2026-12-26,,BBG001SBX7P3
+Software and AI,IT services,ATO FP,Atos Group,2026-12-26,,BBG001S7KG67
 Software and AI,IT services,CDW,CDW Corporation,2026-12-26,,BBG001V18TB6
 Software and AI,IT services,,CHINA NATIONAL SOFTWARE & SERVICE (A) (SC SH),2026-12-26,,BBG001SD4V87
 Software and AI,IT services,COFORGE,COFORGE LIMITED,2026-12-26,,BBG001SM44P8
@@ -780,6 +767,7 @@ Software and AI,IT services,064400 KS,LG CNS CO LTD,2026-12-26,,BBG001T2BS25
 Software and AI,IT services,MTRX IT,Matrix IT Ltd,2026-12-26,,BBG001SK5248
 Software and AI,IT services,,MIA TEKNOLOJI,2026-12-26,,PRIVATE:MIA_TEKNOLOJI
 Software and AI,IT services,6701 JP,NEC Corp,2026-12-26,AI servers; Quantum computers,BBG001S5WQW7
+Software and AI,IT services,NETC DC,NETCOMPANY GROUP,2026-12-26,,BBG00KW6K3W2
 Software and AI,IT services,600718 CH,Neusoft Corp,2026-12-26,,BBG001S91YH3
 Software and AI,IT services,ONE IT,One Software Technologies Ltd,2026-12-26,,BBG001SDX5H2
 Software and AI,IT services,CNXN,PC Connection Inc,2026-12-26,,BBG001S96MG5
@@ -802,14 +790,12 @@ Software and AI,Creative software,DLB,Dolby Laboratories Inc,2026-12-26,,BBG001S
 Software and AI,Creative software,FIG,Figma Inc-Cl A,2026-12-26,Coding tools,BBG00BLZ2CF9
 Software and AI,Creative software,1357 HK,Meitu Inc,2026-12-26,,BBG006RC9W73
 Software and AI,Creative software,U,Unity Software Inc,2026-12-26,Games and streaming,BBG0056JW5H5
-Software and AI,Creative software,WIX,Wix.Com Ltd,2026-12-26,Web traffic and edge; Online shopping,BBG004336Q89
 Software and AI,Ads and social media,APP,Applovin Corp. (Class A),2026-12-26,Creative software,BBG006HFPX86
 Software and AI,Ads and social media,300058 C2,Bluefocus Intelligent Communications Gr,2026-12-26,,BBG001T6DLM7
 Software and AI,Ads and social media,BMBL,BUMBLE INC A,2026-12-26,,BBG00Z6RF535
 Software and AI,Ads and social media,APPS,DIGITAL TURBINE INC,2026-12-26,,BBG001SPBG12
 Software and AI,Ads and social media,GRND,GRINDR INC,2026-12-26,,BBG00YV3H7V6
 Software and AI,Ads and social media,035720 KS,Kakao Corp.,2026-12-26,,BBG001SDGVB0
-Software and AI,Ads and social media,1024 HK,Kuaishou Technology,2026-12-26,China internet,BBG00YYT9BF4
 Software and AI,Ads and social media,LAMR,LAMAR ADVERTISING CO A REIT USD.001,2026-12-26,,BBG001S8KJC2
 Software and AI,Ads and social media,LFTO,"LIFTOFF MOBILE, INC.",2026-12-26,,BBG0082WD3N3
 Software and AI,Ads and social media,MGNI,MAGNITE INC,2026-12-26,,BBG001T5LB97
@@ -824,7 +810,6 @@ Software and AI,Ads and social media,RUM,RUM Group Inc,2026-12-26,,BBG00Z61CSD4
 Software and AI,Ads and social media,002195 CH,SHANGHAI 2345 A (HK-C),2026-12-26,,BBG001T0H4N3
 Software and AI,Ads and social media,SMWB,SimilarWeb Ltd,2026-12-26,,BBG010425W76
 Software and AI,Ads and social media,SNAP,Snap Inc,2026-12-26,,BBG00441QMK5
-Software and AI,Ads and social media,SPT,"Sprout Social, Inc. (Class A)",2026-12-26,Voice and customer service AI,BBG001V0K3F7
 Software and AI,Ads and social media,TBLA,Taboola.com Ltd,2026-12-26,,BBG011MN6XF6
 Software and AI,Ads and social media,TTD,"The Trade Desk, Inc. (Class A)",2026-12-26,,BBG00629NGW8
 Software and AI,Ads and social media,DJT,TRUMP MEDIA + TECHNOLOGY GRO,2026-12-26,,BBG011744HJ8
@@ -895,7 +880,6 @@ Power,Grid equipment,ALFEN NA,Alfen Beheer BV,2026-12-26,,BBG00K6TB529
 Power,Grid equipment,1514 TT,"Allis Electric Co., Ltd.",2026-12-26,,BBG001S82532
 Power,Grid equipment,AMSC,American Superconductor Corporation,2026-12-26,,BBG001S70C31
 Power,Grid equipment,ASTOR,Astor Enerji A.S.,2026-12-26,,BBG001TNH8R0
-Power,Grid equipment,AZZ,AZZ Inc.,2026-12-26,,BBG001S9QNK6
 Power,Grid equipment,CENER GA,Cenergy Holdings SA,2026-12-26,,BBG00FFJZQ48
 Power,Grid equipment,,CHINA XD ELEC A (HK-C),2026-12-26,,BBG001T6K3D9
 Power,Grid equipment,1513 TT,Chung-Hsin Electric and Machinery Manufacturing Corp.,2026-12-26,,BBG001S7VJJ5
@@ -907,6 +891,7 @@ Power,Grid equipment,ESE,ESCO Technologies Inc.,2026-12-26,Aircraft parts,BBG001
 Power,Grid equipment,EUPWR TI,Europower Enerji ve Otomasyon Teknolojileri Sanayi ve Ticaret AS,2026-12-26,,BBG005D5RQG8
 Power,Grid equipment,FPS,"Forgent Power Solutions, Inc. (Class A)",2026-12-26,,BBG01ZJ9DSC2
 Power,Grid equipment,1519 TT,"Fortune Electric Co., Ltd.",2026-12-26,,BBG001S9TGG3
+Power,Grid equipment,6504 JP,"Fuji Electric Co., Ltd.",2026-12-26,,BBG001S6FMK6
 Power,Grid equipment,GEV,GE Vernova Inc.,2026-12-26,Small reactors; On-site power; Batteries and storage,BBG013G17W77
 Power,Grid equipment,GVTD,"GE VERNOVA T&D INDIA, LTD.",2026-12-26,,BBG001S7LD45
 Power,Grid equipment,HPS/A CT,Hammond Power Solutions Inc.,2026-12-26,,BBG001SBH511
@@ -929,6 +914,7 @@ Power,Grid equipment,6644 JP,"Osaki Electric Co., Ltd.",2026-12-26,,BBG001S6BDZ4
 Power,Grid equipment,PFS0 GY,PFISTERER Holding SE,2026-12-26,,BBG001TPW1S2
 Power,Grid equipment,POWL,"Powell Industries, Inc.",2026-12-26,,BBG001S5VBT5
 Power,Grid equipment,PLPC,Preformed Line Products Company,2026-12-26,Grid builders,BBG001SFKCZ6
+Power,Grid equipment,PRY IM,Prysmian SpA,2026-12-26,,BBG001SSZZ36
 Power,Grid equipment,RSGN SE,R&S Group Holding AG,2026-12-26,,BBG013XXYN50
 Power,Grid equipment,062040 KS,"Sanil Electric Co., Ltd.",2026-12-26,,BBG001WT5DJ4
 Power,Grid equipment,SU FP,Schneider Electric SE,2026-12-26,Cooling,BBG001S67MN2
@@ -947,20 +933,14 @@ Power,Grid equipment,WCC,"WESCO International, Inc.",2026-12-26,Grid builders,BB
 Power,Grid builders,AMRC,AMERESCO INC CL A,2026-12-26,On-site power; Solar,BBG001S6P9W1
 Power,Grid builders,CTRI,CENTURI HOLDINGS INC,2026-12-26,,BBG01M4ZP9S1
 Power,Grid builders,CTOS,CUSTOM TRUCK ONE SOURCE INC,2026-12-26,,BBG00HLCWDG1
-Power,Grid builders,ELI BB,Elia Group SA/NV,2026-12-26,,BBG001SJQ7M7
 Power,Grid builders,ECG,"Everus Construction Group, Inc.",2026-12-26,,BBG01M600Y08
-Power,Grid builders,ROCK,GIBRALTAR INDUSTRIES INC,2026-12-26,,BBG001S7GCL4
-Power,Grid builders,H CT,Hydro One Limited,2026-12-26,Regular utilities,BBG00B0VKL25
 Power,Grid builders,MTZ,"MasTec, Inc.",2026-12-26,Data center builders,BBG001S95HF8
 Power,Grid builders,MYRG,MYR Group Inc.,2026-12-26,Data center builders,BBG001S8GYM3
 Power,Grid builders,PRIM,Primoris Services Corporation,2026-12-26,Data center builders,BBG001S64801
 Power,Grid builders,PWR,"Quanta Services, Inc.",2026-12-26,Data center builders; Grid equipment,BBG001S5VH85
-Power,Grid builders,RED SM,Red Electrica Corporacion S.A.,2026-12-26,,BBG001S9S3N5
 Power,Grid builders,SJ CT,Stella-Jones Inc.,2026-12-26,,BBG001S7QT18
-Power,Grid builders,TRN IM,TERNA - Rete Elettrica Nazionale SpA,2026-12-26,,BBG001S61HJ4
 Power,On-site power,BLDP,BALLARD POWER SYSTEMS INC,2026-12-26,,BBG001S5Y1D1
 Power,On-site power,BE,Bloom Energy Corp,2026-12-26,Batteries and storage,BBG001T53509
-Power,On-site power,BW,Brush Engineered Materials Inc,2026-12-26,,BBG001S5PFQ6
 Power,On-site power,CMI,Cummins Inc,2026-12-26,Smart farm and heavy machines,BBG001S5Q9M3
 Power,On-site power,336260 KS,DOOSAN FUEL CELL CO LTD,2026-12-26,,BBG00NWP2TB0
 Power,On-site power,EROC,EROCK INC A,2026-12-26,,BBG022FRS4J8
@@ -1022,6 +1002,7 @@ Power,Batteries and storage,300037 C2,Shenzhen Capchem Technology Co Ltd,2026-12
 Power,Batteries and storage,002850 CH,SHENZHEN KEDALI INDUSTRY C-A,2026-12-26,,BBG001V37X33
 Power,Batteries and storage,300568 CH,SHENZHEN SENIOR TECHNOLOGY-A,2026-12-26,,BBG008884X36
 Power,Batteries and storage,6656 HK,"Sigenergy Technology Co., Ltd. (Class H)",2026-12-26,,BBG020Q5QLN7
+Power,Batteries and storage,011790 KS,SKC CO LTD,2026-12-26,,BBG001S8ND96
 Power,Batteries and storage,SQM/B,SQM/B,2026-12-26,,BBG001SGB552
 Power,Batteries and storage,300207 C2,Sunwoda Electronic Co Ltd,2026-12-26,,BBG001V0R789
 Power,Batteries and storage,819 HK,TIANNENG POWER INTERNATIONAL,2026-12-26,,BBG001SPL5W1
@@ -1033,9 +1014,7 @@ Power,Batteries and storage,002812 CH,YUNNAN ENERGY NEW MATERIAL-A,2026-12-26,,B
 Power,Batteries and storage,603799 CH,ZHEJIANG HUAYOU COBALT CO -A,2026-12-26,,BBG001V6GZ22
 Power,Next-generation batteries,AMPX,Amprius Technologies Inc,2026-12-26,Drones,BBG019MBDD16
 Power,Next-generation batteries,ENVX,Enovix Corp,2026-12-26,Batteries and storage,BBG00YC538B7
-Power,Next-generation batteries,NANO,NANOBIOTIX COMMON STOCK EUR.03,2026-12-26,Chip-making machines; 3D printing,BBG001V0G683
 Power,Next-generation batteries,QS,QUANTUMSCAPE CORP,2026-12-26,,BBG00VJ17DT1
-Power,Next-generation batteries,011790 KS,SKC CO LTD,2026-12-26,,BBG001S8ND96
 Power,Next-generation batteries,SLDP,SOLID POWER INC,2026-12-26,Batteries and storage,BBG0112HCTV5
 Power,Solar,ACMESOL,ACME SOLAR HOLDINGS LTD,2026-12-26,,BBG00NJ1J559
 Power,Solar,ARRY,Array Technologies Inc,2026-12-26,Grid equipment,BBG002MX7TQ9
@@ -1131,6 +1110,7 @@ Power,Regular utilities,DUK,Duke Energy Corporation,2026-12-26,Nuclear plant own
 Power,Regular utilities,EOAN,E.ON SE,2026-12-26,,BBG001S69RM0
 Power,Regular utilities,EIX,EDISON INTERNATIONAL,2026-12-26,,BBG001S7MY75
 Power,Regular utilities,EDP,"EDP - Energias de Portugal, S.A.",2026-12-26,,BBG001S6CXQ9
+Power,Regular utilities,ELI BB,Elia Group SA/NV,2026-12-26,,BBG001SJQ7M7
 Power,Regular utilities,EMA,EMERA INC,2026-12-26,,BBG001S8TF95
 Power,Regular utilities,ENIC,ENEL CHILE SA ADR,2026-12-26,,BBG00CMP50J7
 Power,Regular utilities,ENEL IM,Enel SpA,2026-12-26,,BBG001S96WQ2
@@ -1146,6 +1126,7 @@ Power,Regular utilities,FTS CN,Fortis Inc.,2026-12-26,,BBG001S5YVM5
 Power,Regular utilities,GNE,GENIE ENERGY LTD B,2026-12-26,,BBG0021PGB79
 Power,Regular utilities,HE,HAWAIIAN ELECTRIC INDS,2026-12-26,,BBG001S5RV43
 Power,Regular utilities,902 HK,"Huaneng Power International, Inc. (Class H)",2026-12-26,,BBG001SBJQM0
+Power,Regular utilities,H CT,Hydro One Limited,2026-12-26,,BBG00B0VKL25
 Power,Regular utilities,IBE SM,Iberdrola S.A.,2026-12-26,,BBG001ST8K37
 Power,Regular utilities,IDA,"IDACORP, Inc.",2026-12-26,,BBG001S5S4M2
 Power,Regular utilities,ISAE4 BZ,Isa Energia Brasil SA (Preference),2026-12-26,,BBG001SCZ1T8
@@ -1165,10 +1146,12 @@ Power,Regular utilities,PNW,PINNACLE WEST CAPITAL,2026-12-26,Nuclear plant owner
 Power,Regular utilities,POR,PORTLAND GENERAL ELECTRIC CO,2026-12-26,,BBG001S5V4Y5
 Power,Regular utilities,PPL,PPL Corporation,2026-12-26,,BBG001S5VC31
 Power,Regular utilities,PEG,Public Service Enterprise Group Inc,2026-12-26,Nuclear plant owners,BBG001S5V3C1
+Power,Regular utilities,RED SM,Red Electrica Corporacion S.A.,2026-12-26,,BBG001S9S3N5
 Power,Regular utilities,RENE PL,"REN - Redes Energeticas Nacionais, SGPS, S.A.",2026-12-26,,BBG001SFZ184
 Power,Regular utilities,SRE,Sempra,2026-12-26,,BBG001SBVZ73
 Power,Regular utilities,SWX,"Southwest Gas Holdings, Inc.",2026-12-26,,BBG00FWP4JX3
 Power,Regular utilities,SSE LN,SSE Plc,2026-12-26,,BBG001S6ZZK5
+Power,Regular utilities,TRN IM,TERNA - Rete Elettrica Nazionale SpA,2026-12-26,,BBG001S61HJ4
 Power,Regular utilities,SO,The Southern Company,2026-12-26,Nuclear plant owners,BBG001S5W777
 Power,Regular utilities,TAC,TRANSALTA CORP,2026-12-26,,BBG001S5WJZ0
 Power,Regular utilities,TAEE11 BZ,Transmissora Alianca de Energia Electrica S.A. (Unit),2026-12-26,,BBG001SR0JK3
@@ -1242,6 +1225,7 @@ Defense and space,Defense electronics,688375 CH,Guobo Electronics Co Ltd,2026-12
 Defense and space,Defense electronics,HAG GR,HENSOLDT AG,2026-12-26,,BBG00GQ6M677
 Defense and space,Defense electronics,IDR SM,Indra Sistemas SA,2026-12-26,,BBG001S8FQ87
 Defense and space,Defense electronics,DRS,"Leonardo DRS, Inc.",2026-12-26,Drones,BBG00ZSB4TT8
+Defense and space,Defense electronics,LPTH,Lightpath Technologies Inc-A,2026-12-26,Light-based chips; Drones; Sensors and lidar,BBG001SD9WB6
 Defense and space,Defense electronics,LYNX,Lyntris Inc,2026-12-26,Moon and space stations,BBG0231SX4Y6
 Defense and space,Defense electronics,MRCY,"Mercury Systems, Inc.",2026-12-26,,BBG001SBFLT8
 Defense and space,Defense electronics,MILDEF SS,Mildef Group AB,2026-12-26,,BBG0110J7925
@@ -1250,6 +1234,7 @@ Defense and space,Defense electronics,NPK,"National Presto Industries, Inc.",202
 Defense and space,Defense electronics,EVLV,NEWHOLD INVESTMENT CORP,2026-12-26,Drones,BBG00W1PPKY3
 Defense and space,Defense electronics,NN,Nextnav Inc,2026-12-26,Connectors and small parts,BBG017XG00Z2
 Defense and space,Defense electronics,6946 JP,NIPPON AVIONICS LTD,2026-12-26,,BBG001S6GRF0
+Defense and space,Defense electronics,LASR,nLight Inc,2026-12-26,Sensors and lidar,BBG0020BCPY4
 Defense and space,Defense electronics,OSIS,OSI Systems Inc,2026-12-26,Circuit boards and assembly,BBG001SB1J54
 Defense and space,Defense electronics,688002 CH,Raytron Technology Co Ltd,2026-12-26,,BBG00NQ2S4D3
 Defense and space,Defense electronics,003570 KS,SNT DYNAMICS LTD,2026-12-26,,BBG001S6K0H2
@@ -1299,7 +1284,6 @@ Defense and space,Aircraft parts,688122 CH,WESTERN SUPERCONDUCTING TE-A,2026-12-
 Defense and space,Aircraft parts,WWD,Woodward Inc,2026-12-26,On-site power,BBG001S6YZC5
 Defense and space,Rockets,AVIO IM,Avio SpA,2026-12-26,Moon and space stations,BBG009LR05R6
 Defense and space,Rockets,FLY,Firefly Aerospace Inc,2026-12-26,Moon and space stations,BBG00NGNL3Y4
-Defense and space,Rockets,OHB GR,Ohb Se,2026-12-26,,BBG001SBS8V0
 Defense and space,Rockets,RKLB,Rocket Lab Corp,2026-12-26,Satellite phone service; Moon and space stations,BBG01V7JN489
 Defense and space,Rockets,SPCX,Space Exploration Technologies Corp,2026-12-26,AI cloud renters; AI model makers; Satellite images; Satellite phone service; Moon and space stations,BBG001SQPN65
 Defense and space,Rockets,347700 KS,SPHERE CORP,2026-12-26,,BBG00L57C106
@@ -1312,7 +1296,6 @@ Defense and space,Satellite images,SATL,SATELLOGIC INC A,2026-12-26,,BBG0135WF1J
 Defense and space,Satellite images,099320 KS,Satrec Initiative Co Ltd,2026-12-26,,BBG001SRK0Z6
 Defense and space,Satellite images,SPIR,SPIRE GLOBAL INC,2026-12-26,,BBG00WCNHBY5
 Defense and space,Satellite images,290A JP,Synspective Inc,2026-12-26,,BBG00PVB95G7
-Defense and space,Satellite images,YSS,York Space Systems Inc.,2026-12-26,Satellite phone service; Moon and space stations,BBG01YLLYTF7
 Defense and space,Satellite phone service,ADDV SP,ADDVALUE TECHNOLOGIES LTD,2026-12-26,,BBG001SFBR01
 Defense and space,Satellite phone service,ASTS,AST SpaceMobile Inc,2026-12-26,,BBG00Q402TS1
 Defense and space,Satellite phone service,ECHO,EchoStar Corporation (Class A),2026-12-26,,BBG001T048Z5
@@ -1322,7 +1305,6 @@ Defense and space,Satellite phone service,GILT,Gilat Satellite Networks Ltd,2026
 Defense and space,Satellite phone service,GSAT,Globalstar Inc,2026-12-26,,BBG001SPN4X1
 Defense and space,Satellite phone service,GOGO,Gogo Inc,2026-12-26,,BBG002CN8YD4
 Defense and space,Satellite phone service,189300 KS,Intellian Technologies Inc,2026-12-26,,BBG0032LY694
-Defense and space,Satellite phone service,IDCC,InterDigital Inc,2026-12-26,,BBG001S8DV79
 Defense and space,Satellite phone service,MDA,MDA Space Ltd,2026-12-26,Satellite images; Moon and space stations,BBG00ZS4RR31
 Defense and space,Satellite phone service,OVZON SS,OVZON AB,2026-12-26,,BBG00KTLWMN8
 Defense and space,Satellite phone service,SESG FP,Ses,2026-12-26,,BBG001SBG665
@@ -1335,9 +1317,11 @@ Defense and space,Moon and space stations,186A JP,Astroscale Holdings Inc,2026-1
 Defense and space,Moon and space stations,CRI PW,CREOTECH INSTRUMENTS SA,2026-12-26,,BBG0131NMYX5
 Defense and space,Moon and space stations,LUNR,Intuitive Machines Inc,2026-12-26,,BBG00ZMYYP19
 Defense and space,Moon and space stations,9348 JP,Ispace Inc/Japan,2026-12-26,,BBG00JH6D4F7
+Defense and space,Moon and space stations,OHB GR,Ohb Se,2026-12-26,,BBG001SBS8V0
 Defense and space,Moon and space stations,RDW,Redwire Corp,2026-12-26,Drones; Rockets; Satellite images,BBG00YGLXFH3
 Defense and space,Moon and space stations,SPCE,VIRGIN GALACTIC HOLDINGS INC,2026-12-26,,BBG00HTN2DF3
 Defense and space,Moon and space stations,VOYG,Voyager Technologies Inc,2026-12-26,Rockets,BBG01V317GP4
+Defense and space,Moon and space stations,YSS,York Space Systems Inc.,2026-12-26,Satellite phone service,BBG01YLLYTF7
 Robots and transport,Factory automation,2395 TT,"Advantech Co., Ltd.",2026-12-26,,BBG001SDL709
 Robots and transport,Factory automation,1590 TT (Taiwan Stock Exchange),Airtac International Group,2026-12-26,,BBG001TB8G25
 Robots and transport,Factory automation,ALNT,Allient Inc,2026-12-26,Connectors and small parts,BBG001S5RST3
@@ -1366,9 +1350,9 @@ Robots and transport,Factory automation,2049 TT,Hiwin Technologies Corp,2026-12-
 Robots and transport,Factory automation,HMS SS,HMS NETWORKS AB,2026-12-26,,BBG001SF1SL7
 Robots and transport,Factory automation,HON,Honeywell International Inc.,2026-12-26,Small reactors; Big defense; Aircraft parts; Moon and space stations; Warehouse robots; Flying taxis; Quantum computers; Quantum-safe security,BBG001S5X1N1
 Robots and transport,Factory automation,6652 JP,IDEC CORP,2026-12-26,,BBG001S6GPP3
-Robots and transport,Factory automation,ITW,ILLINOIS TOOL INC,2026-12-26,,BBG001S5SDX0
 Robots and transport,Factory automation,IMI LN,Imi Plc,2026-12-26,Network testing gear,BBG001S62CS4
 Robots and transport,Factory automation,IR,INGERSOLL RAND,2026-12-26,,BBG002R1CW36
+Robots and transport,Factory automation,IPGP,IPG Photonics Corp,2026-12-26,Chip materials; 3D printing,BBG001SG95B8
 Robots and transport,Factory automation,KAI,Kadant Inc,2026-12-26,,BBG001S8PRM8
 Robots and transport,Factory automation,6861 JP,Keyence Corp,2026-12-26,,BBG001S6JLS6
 Robots and transport,Factory automation,688160 C1,KINCO AUTOMATION SHANGHAI-A,2026-12-26,,BBG0032F49T2
@@ -1395,9 +1379,7 @@ Robots and transport,Factory automation,RSW,Renishaw Plc,2026-12-26,,BBG001S634S
 Robots and transport,Factory automation,090360 KS,ROBOSTAR CO LTD,2026-12-26,,BBG0021JDR80
 Robots and transport,Factory automation,108490 KS,Robotis Co Ltd,2026-12-26,,BBG00JR8F3P1
 Robots and transport,Factory automation,ROK,Rockwell Automation Inc/DE,2026-12-26,Warehouse robots,BBG001S5VRF5
-Robots and transport,Factory automation,IOT,Samsara Inc-Cl A,2026-12-26,,BBG0099PW5Q0
 Robots and transport,Factory automation,SAND.SS,SANDVIK AB /SEK/,2026-12-26,,BBG001S77WN8
-Robots and transport,Factory automation,SHA0 GR,Schaeffler AG,2026-12-26,,BBG00B8G2KV0
 Robots and transport,Factory automation,688188 CH,Shanghai BOCHU Electronic Technology Corp Ltd,2026-12-26,,BBG00NVCWM68
 Robots and transport,Factory automation,603728 CH,SHANGHAI MOONS' ELECTRIC C-A,2026-12-26,,BBG001TXY0T4
 Robots and transport,Factory automation,2432 HK,Shenzhen Dobot Corp Ltd,2026-12-26,,BBG01R8FYKV1
@@ -1405,10 +1387,12 @@ Robots and transport,Factory automation,300124 C2,Shenzhen Inovance Technology C
 Robots and transport,Factory automation,688025 CH,Shenzhen JPT Opto-Electronics Co Ltd,2026-12-26,,BBG00H2RFTV6
 Robots and transport,Factory automation,2692 HK,Shenzhen Zhaowei Machinery & Electronic Co Ltd,2026-12-26,,BBG00P7BHVP8
 Robots and transport,Factory automation,300024 C2,Siasun Robot & Automation Co Ltd,2026-12-26,,BBG001T5MZB0
+Robots and transport,Factory automation,SIE GR,Siemens AG,2026-12-26,Grid equipment,BBG001S69GV4
 Robots and transport,Factory automation,6273 JP,SMC CORP,2026-12-26,,BBG001S6FJ87
 Robots and transport,Factory automation,058610 KS,SPG CO LTD,2026-12-26,,BBG001SKP843
 Robots and transport,Factory automation,,STANDARD BOTS CO.,2026-12-26,,PRIVATE:STANDARD_BOTS_CO
 Robots and transport,Factory automation,6302 JT,Sumitomo Heavy Industries Ltd,2026-12-26,,BBG001S6FJB3
+Robots and transport,Factory automation,688777 CH,SUPCON TECHNOLOGY CO-A,2026-12-26,,BBG001TY6JB1
 Robots and transport,Factory automation,4585 TT,TECHMAN ROBOT INC,2026-12-26,,BBG00QGLT612
 Robots and transport,Factory automation,6481 JP,THK Co Ltd,2026-12-26,,BBG001S6J6T8
 Robots and transport,Factory automation,TKR,TIMKEN CO COMMON STOCK,2026-12-26,,BBG001S5WQK0
@@ -1417,8 +1401,6 @@ Robots and transport,Factory automation,603666 C1,YIJIAHE TECHNOLOGY CO LTD-A,20
 Robots and transport,Factory automation,6841 JP,Yokogawa Electric Corporation,2026-12-26,,BBG001S6FQT8
 Robots and transport,Factory automation,388720 KS,YUIL ROBOTICS CO LTD,2026-12-26,,BBG011WLG6M9
 Robots and transport,Factory automation,ZBRA,Zebra Technologies Corporation,2026-12-26,Warehouse robots,BBG001S6SX73
-Robots and transport,Factory automation,002472 CH,Zhejiang Shuanghuan Driveline Co Ltd,2026-12-26,,BBG001T95ZW8
-Robots and transport,Factory automation,301550 C2,Zhejiang Sling Intelligent Drive Group,2026-12-26,,BBG00CF68K64
 Robots and transport,Warehouse robots,AGLT,Agility Robotics Inc,2026-12-26,,BBG01Z2SGVT0
 Robots and transport,Warehouse robots,APPTROA,Apptronik (private),2026-12-26,,PRIVATE:APPTRONIK
 Robots and transport,Warehouse robots,AUTO NO,AutoStore Holdings Ltd,2026-12-26,,BBG0130YK0F8
@@ -1426,12 +1408,8 @@ Robots and transport,Warehouse robots,2590 HK,BEIJING GEEKPLUS TECHNOLOG-H,2026-
 Robots and transport,Warehouse robots,CMCO,Columbus McKinnon Corp/NY,2026-12-26,,BBG001S5VFS7
 Robots and transport,Warehouse robots,6383 JP,Daifuku Co Ltd,2026-12-26,,BBG001S6FL73
 Robots and transport,Warehouse robots,FIGURAI,FIGURE AI,2026-12-26,,UNMATCHED:FIGURE_AI
-Robots and transport,Warehouse robots,GXO,"GXO Logistics, Inc.",2026-12-26,,BBG00YDGX9Z1
-Robots and transport,Warehouse robots,HY,HYSTER YALE INC,2026-12-26,Smart farm and heavy machines,BBG001S5YDZ1
-Robots and transport,Warehouse robots,PI,Impinj Inc,2026-12-26,,BBG001T313Q3
 Robots and transport,Warehouse robots,INRN SW,Interroll Holding Ag,2026-12-26,,BBG001SB0JM6
 Robots and transport,Warehouse robots,KARN,Kardex Holding Ag,2026-12-26,,BBG001S68S03
-Robots and transport,Warehouse robots,KCR FH,Konecranes Oyj,2026-12-26,Smart farm and heavy machines,BBG001S8V380
 Robots and transport,Warehouse robots,OCDO LN,Ocado Group Plc,2026-12-26,Ride share and delivery,BBG001S890P2
 Robots and transport,Warehouse robots,277810 KS,Rainbow Robotics,2026-12-26,,BBG00CGP9WD6
 Robots and transport,Warehouse robots,RR,RICHTECH ROBOTICS INC-CL B,2026-12-26,,BBG01HRPF7T3
@@ -1441,10 +1419,8 @@ Robots and transport,Warehouse robots,9880 HK,UBTech Robotics Corp Ltd,2026-12-2
 Robots and transport,Warehouse robots,688836 CH,UNITREE ROBOTICS (YUSHU TECHNOLOGY CO LTD-A),2026-12-26,,BBG016XZ8379
 Robots and transport,Warehouse robots,2729 HK,ZHEJIANG GALAXIS TECHNOLO-H,2026-12-26,,BBG020NL8PX5
 Robots and transport,Surgical robots,455900 KS,ANGEL ROBOTICS CO LTD,2026-12-26,,BBG01HWL3292
-Robots and transport,Surgical robots,CARL,Carlsmed Inc,2026-12-26,,BBG00PQMDFR0
 Robots and transport,Surgical robots,CLPT,ClearPoint Neuro Inc,2026-12-26,,BBG001T6D542
 Robots and transport,Surgical robots,7779 JP,CYBERDYNE INC,2026-12-26,,BBG0060K92K5
-Robots and transport,Surgical robots,GMED,GLOBUS MEDICAL INC   A COMMON STOCK USD.001,2026-12-26,Medical devices,BBG002V87T57
 Robots and transport,Surgical robots,ISRG,Intuitive Surgical Inc,2026-12-26,Medical devices,BBG001S7XR78
 Robots and transport,Surgical robots,PRCT,Procept Biorobotics Corp,2026-12-26,Medical devices,BBG009KD84J2
 Robots and transport,Surgical robots,2252 HK,SHANGHAI MICROPORT MEDBOT-H,2026-12-26,,BBG011DL0RF9
@@ -1453,11 +1429,8 @@ Robots and transport,Surgical robots,688277 C1,TINAVI MEDICAL TECHNOLOGIE-A,2026
 Robots and transport,Self-driving,AUR,Aurora Innovation Inc,2026-12-26,,BBG00Z92Y6Y0
 Robots and transport,Self-driving,2533 HK,BLACK SESAME INTERNATIONAL H,2026-12-26,,BBG01P1C6RR0
 Robots and transport,Self-driving,3881 HK,CIDI INC-H,2026-12-26,,BBG01YZPF334
-Robots and transport,Self-driving,6902 JP,DENSO Corporation,2026-12-26,,BBG001S6BG50
-Robots and transport,Self-driving,204320 KS,HL Mando Corporation,2026-12-26,,BBG0069GM6Q5
 Robots and transport,Self-driving,9660 HK,Horizon Robotics,2026-12-26,,BBG01Q9Y1CB7
 Robots and transport,Self-driving,002920 CH,HUIZHOU DESAY SV AUTOMOTIV-A,2026-12-26,,BBG001TZMW12
-Robots and transport,Self-driving,012330 KS,Hyundai Mobis,2026-12-26,,BBG001S7CQQ2
 Robots and transport,Self-driving,KDK,KODIAK AI INC,2026-12-26,,BBG01GWQM3D5
 Robots and transport,Self-driving,KPITTEC,"KPIT TECHNOLOGIES, LTD.",2026-12-26,,BBG00JX9H6Y3
 Robots and transport,Self-driving,2431 HK,MINIEYE TECHNOLOGY CO LTD-H,2026-12-26,,BBG01R9L51G8
@@ -1469,17 +1442,15 @@ Robots and transport,Self-driving,2889 HK,PATEO CONNECT TECHNOLOGY S-H,2026-12-2
 Robots and transport,Self-driving,PONY,PONY AI INC,2026-12-26,,BBG01QDDKKH3
 Robots and transport,Self-driving,300496 CH,Thunder Software Technology Co Ltd,2026-12-26,,BBG006G2PV62
 Robots and transport,Self-driving,593A JP,TIER IV INC,2026-12-26,,BBG00HMKKYB4
-Robots and transport,Self-driving,FR FP,Valeo S.A.,2026-12-26,,BBG001S69SH4
 Robots and transport,Self-driving,WRD,WERIDE INC-ADR,2026-12-26,,BBG01P0V71V0
 Robots and transport,Sensors and lidar,AEVA,Aeva Technologies Inc,2026-12-26,Self-driving,BBG00RK5L2P1
 Robots and transport,Sensors and lidar,BSL GR,Basler Ag,2026-12-26,,BBG001SCFGQ0
 Robots and transport,Sensors and lidar,688728 CH,GALAXYCORE INC-A,2026-12-26,,BBG00VYY5WX7
 Robots and transport,Sensors and lidar,HLMA LN,Halma PLC,2026-12-26,,BBG001S628F7
 Robots and transport,Sensors and lidar,HSAI,Hesai Group,2026-12-26,Self-driving,BBG01CCYDDZ3
+Robots and transport,Sensors and lidar,HEXAB SS,Hexagon AB,2026-12-26,,BBG001S6L3H5
 Robots and transport,Sensors and lidar,INVZ,Innoviz Technologies Ltd,2026-12-26,Self-driving,BBG00DKCC5Y0
-Robots and transport,Sensors and lidar,IPGP,IPG Photonics Corp,2026-12-26,Chip materials; 3D printing,BBG001SG95B8
 Robots and transport,Sensors and lidar,603662 CH,KELI SENSING TECHNOLOGY NI-A,2026-12-26,,BBG00H5KNX04
-Robots and transport,Sensors and lidar,KOPN,Kopin Corp,2026-12-26,,BBG001S6DD46
 Robots and transport,Sensors and lidar,3008 TT,Largan Precision Co Ltd,2026-12-26,,BBG001SHR8K0
 Robots and transport,Sensors and lidar,6914 JP,Optex Group Co Ltd,2026-12-26,,BBG001S6S3Z8
 Robots and transport,Sensors and lidar,688322 C1,Orbbec Inc,2026-12-26,,BBG011N2L039
@@ -1525,7 +1496,6 @@ Robots and transport,Electric cars,RIVN,Rivian Automotive Inc,2026-12-26,,BBG007
 Robots and transport,Electric cars,600104 CH,SAIC MOTOR CORP LTD-A,2026-12-26,,BBG001S7VM71
 Robots and transport,Electric cars,9927 HK,SERES GROUP CO LTD-H,2026-12-26,,BBG01Y5LR5J1
 Robots and transport,Electric cars,STLA,STELLANTIS NV,2026-12-26,Flying taxis,BBG0078ZLDH8
-Robots and transport,Electric cars,301656 C2,Suzhou Inovance Automotive Co Ltd,2026-12-26,,BBG01RL17NH7
 Robots and transport,Electric cars,TSLA,"Tesla, Inc.",2026-12-26,Self-driving; Batteries and storage; Ride share and delivery,BBG001SQKGD7
 Robots and transport,Electric cars,TM,TOYOTA MOTOR CORP  SPON ADR,2026-12-26,Self-driving; Flying taxis,BBG001SDB327
 Robots and transport,Electric cars,VFS,VINFAST AUTO LTD,2026-12-26,,BBG01BWSH9H1
@@ -1554,9 +1524,11 @@ Robots and transport,Smart farm and heavy machines,DE,Deere & Co,2026-12-26,,BBG
 Robots and transport,Smart farm and heavy machines,EPIA,EPIROC AB CL A,2026-12-26,,BBG00JWT5W76
 Robots and transport,Smart farm and heavy machines,FSS,Federal Signal Corporation,2026-12-26,,BBG001S5RD98
 Robots and transport,Smart farm and heavy machines,HRI,"Herc Holdings, Inc.",2026-12-26,,BBG001SNNBX0
+Robots and transport,Smart farm and heavy machines,HY,HYSTER YALE INC,2026-12-26,,BBG001S5YDZ1
 Robots and transport,Smart farm and heavy machines,267270 KS,"HYUNDAI CONSTRUCTION EQUIPMENT CO., LTD.",2026-12-26,,BBG00FB27KR8
 Robots and transport,Smart farm and heavy machines,601100 CH,Jiangsu Hengli Hydraulic Co Ltd,2026-12-26,,BBG001V371X0
 Robots and transport,Smart farm and heavy machines,6301 JP,KOMATSU LTD COMMON STOCK,2026-12-26,,BBG001S6BDL9
+Robots and transport,Smart farm and heavy machines,KCR FH,Konecranes Oyj,2026-12-26,,BBG001S8V380
 Robots and transport,Smart farm and heavy machines,6326 JT,Kubota Corp,2026-12-26,,BBG001S6BDS2
 Robots and transport,Smart farm and heavy machines,LNN,LINDSAY CORP,2026-12-26,Clean water,BBG001SB90F6
 Robots and transport,Smart farm and heavy machines,OSK,Oshkosh Corporation,2026-12-26,Big defense,BBG001S6SX46
@@ -1566,7 +1538,6 @@ Robots and transport,Smart farm and heavy machines,600031 C1,SANY HEAVY INDUSTRY
 Robots and transport,Smart farm and heavy machines,TEX,TEREX CORP,2026-12-26,,BBG001S6PZQ0
 Robots and transport,Smart farm and heavy machines,TITN,TITAN MACHINERY INC,2026-12-26,,BBG001STZCF2
 Robots and transport,Smart farm and heavy machines,TTC,TORO CO COMMON STOCK USD1.0,2026-12-26,Clean water,BBG001S5WX98
-Robots and transport,Smart farm and heavy machines,TRMB,Trimble Inc.,2026-12-26,Industry software; Satellite images; Factory automation; Sensors and lidar,BBG001S5SZP0
 Robots and transport,Smart farm and heavy machines,URI,UNITED RENTALS INC,2026-12-26,,BBG001SBGZ25
 Robots and transport,Smart farm and heavy machines,WNC,WABASH NATIONAL CORP,2026-12-26,,BBG001S6W2K1
 Robots and transport,Smart farm and heavy machines,2338 HK,WEICHAI POWER CO LTD,2026-12-26,,BBG001SJXR72
@@ -1575,11 +1546,9 @@ Robots and transport,3D printing,DDD,3D Systems Corp,2026-12-26,,BBG001S7FHX1
 Robots and transport,3D printing,MTLS,Materialise NV,2026-12-26,,BBG0068T25B8
 Robots and transport,3D printing,NNDM,Nano Dimension Ltd,2026-12-26,,BBG009DFFWM1
 Robots and transport,3D printing,PRLB,"Proto Labs, Inc.",2026-12-26,,BBG001SRZTG8
-Robots and transport,3D printing,6724 JP,Seiko Epson Corp,2026-12-26,,BBG001SLFYY2
 Robots and transport,3D printing,SSYS,Stratasys Ltd,2026-12-26,,BBG002S5ZS58
 Robots and transport,3D printing,VELO,Velo3D Inc,2026-12-26,,BBG00YZ5PM72
 Robots and transport,3D printing,XMTR,"Xometry, Inc. (Class A)",2026-12-26,,BBG00BDCCVB0
-Robots and transport,Ride share and delivery,CAR,AVIS BUDGET GROUP INC,2026-12-26,,BBG001S8S6R6
 Robots and transport,Ride share and delivery,DASH,"DoorDash, Inc. Class A",2026-12-26,Online shopping,BBG005D7QCK1
 Robots and transport,Ride share and delivery,ETERNAL,ETERNAL LIMITED,2026-12-26,,BBG003DKJ5D8
 Robots and transport,Ride share and delivery,GOTO IJ,GoTo Gojek Tokopedia Tbk PT,2026-12-26,,BBG0166VCJ69
@@ -1587,7 +1556,6 @@ Robots and transport,Ride share and delivery,GRAB,GRAB HOLDINGS LTD   CL A,2026-
 Robots and transport,Ride share and delivery,LYFT,Lyft Inc,2026-12-26,Self-driving,BBG004M9ZHY4
 Robots and transport,Ride share and delivery,3690 HK,Meituan,2026-12-26,Online shopping; China internet,BBG00LLV9WX5
 Robots and transport,Ride share and delivery,LIME,NEUTRON HOLDINGS INC,2026-12-26,,BBG00G720BZ9
-Robots and transport,Ride share and delivery,SHADOWF,"SHADOWFAX TECHNOLOGIES, LTD.",2026-12-26,,BBG009SZVSJ6
 Robots and transport,Ride share and delivery,SWIGGY,"SWIGGY, LTD.",2026-12-26,,BBG008G5QN22
 Robots and transport,Ride share and delivery,TALABAT,TALABAT HOLDING PLC,2026-12-26,,BBG01QRBT3T8
 Robots and transport,Ride share and delivery,UBER,Uber Technologies Inc,2026-12-26,Self-driving,BBG002B04MW4
@@ -1599,12 +1567,12 @@ Quantum,Quantum computers,IQMX,IQM Quantum Computers Oyj,2026-12-26,,BBG00PNT0ND
 Quantum,Quantum computers,PSQL,Pasqal Holding SA,2026-12-26,,BBG024R3XWJ6
 Quantum,Quantum computers,QNT,Quantinuum Inc-A,2026-12-26,,BBG0226GKB86
 Quantum,Quantum computers,QUBT,Quantum Computing Inc,2026-12-26,Light-based chips; Quantum-safe security,BBG001SLKPP5
-Quantum,Quantum computers,688027 CH,QUANTUMCTEK CO LTD-A,2026-12-26,Quantum-safe security,BBG00NQLPY48
 Quantum,Quantum computers,RGTI,Rigetti Computing Inc,2026-12-26,,BBG00Z911SZ9
 Quantum,Quantum computers,XNDU,Xanadu Quantum Technologies Ltd,2026-12-26,,BBG00KWYHNC3
 Quantum,Quantum-safe security,ARQQ,Arqit Quantum Inc,2026-12-26,Quantum computers,BBG0110RF7D0
 Quantum,Quantum-safe security,BTQ,BTQ Technologies Corp,2026-12-26,Quantum computers,BBG001SCZZS4
 Quantum,Quantum-safe security,QNC,Quantum Emotion Corp,2026-12-26,,BBG001T2ND52
+Quantum,Quantum-safe security,688027 CH,QUANTUMCTEK CO LTD-A,2026-12-26,,BBG00NQLPY48
 Quantum,Quantum-safe security,LAES,SEALSQ Corp,2026-12-26,Quantum computers,BBG01FKLWM75
 Health,Weight loss drugs,LLY,Eli Lilly and Company,2026-12-26,AI drug discovery; Gene editing; RNA drugs; Brain drugs; Big drug makers,BBG001S5STL8
 Health,Weight loss drugs,MNKD,MannKind Corp,2026-12-26,,BBG001SLLLY3
@@ -1618,7 +1586,6 @@ Health,AI drug discovery,GENB,GENERATE BIOMEDICINES INC COMMON STOCK,2026-12-26,
 Health,AI drug discovery,DNA,GINKGO BIOWORKS HOLDINGS INC,2026-12-26,,BBG00YPS1LT7
 Health,AI drug discovery,3696 HK,INSILICO MEDICINE CAYMAN TOPCO,2026-12-26,,BBG01Z36GZM5
 Health,AI drug discovery,RXRX,"Recursion Pharmaceuticals, Inc. (Class A)",2026-12-26,,BBG00PQ4XJ54
-Health,AI drug discovery,RLAY,RELAY THERAPEUTICS INC COMMON STOCK USD.001,2026-12-26,,BBG00DSS08L8
 Health,Gene editing,FDMT,4D Molecular Therapeutics In,2026-12-26,,BBG00QG40S04
 Health,Gene editing,BEAM,Beam Therapeutics Inc,2026-12-26,,BBG00KXC8655
 Health,Gene editing,CRSP,Crispr Therapeutics Ag,2026-12-26,RNA drugs,BBG00DBBGRY0
@@ -1656,11 +1623,8 @@ Health,Cancer blood tests,CAI,Caris Life Sciences Inc,2026-12-26,,BBG00255V2P2
 Health,Cancer blood tests,FRNM,FREENOME INC COMMON STOCK USD.0001,2026-12-26,,BBG01N0FG7G4
 Health,Cancer blood tests,GRAL,Grail Inc,2026-12-26,Gene reading machines,BBG01N6CGX05
 Health,Cancer blood tests,GH,Guardant Health Inc,2026-12-26,,BBG006D97VZ8
-Health,Cancer blood tests,LH,LABCORP HOLDINGS,2026-12-26,Lab tools,BBG01MMT6PQ2
 Health,Cancer blood tests,MYGN,Myriad Genetics Inc,2026-12-26,,BBG001S86FS9
 Health,Cancer blood tests,NTRA,Natera Inc,2026-12-26,,BBG001V0FSF8
-Health,Cancer blood tests,OSUR,OraSure Technologies Inc,2026-12-26,,BBG001SD3BW5
-Health,Cancer blood tests,DGX,QUEST DIAGNOSTICS INC,2026-12-26,,BBG001S9GX43
 Health,Cancer blood tests,VCYT US,Veracyte Inc,2026-12-26,,BBG001TSQWW0
 Health,RNA drugs,ADRX,ADARX PHARMACEUTICALS INC COMMON STOCK USD.0001,2026-12-26,,BBG00WHNQV49
 Health,RNA drugs,ALNY,Alnylam Pharmaceuticals Inc,2026-12-26,Gene editing,BBG001S7FTC8
@@ -1679,7 +1643,6 @@ Health,Brain drugs,ALKS,Alkermes Plc,2026-12-26,,BBG001S6RXM7
 Health,Brain drugs,ANRO,ALTO NEUROSCIENCE INC COMMON STOCK USD.0001,2026-12-26,,BBG00WYFS6S4
 Health,Brain drugs,AMLX,AMYLYX PHARMACEUTICALS INC COMMON STOCK USD.0001,2026-12-26,,BBG00DP10YW1
 Health,Brain drugs,AXSM,AXSOME THERAPEUTICS INC,2026-12-26,,BBG00B6G7GM6
-Health,Brain drugs,BIIB,Biogen Inc,2026-12-26,RNA drugs; Big drug makers,BBG001S67826
 Health,Brain drugs,BHVN US,Biohaven Ltd,2026-12-26,,BBG017BXV3R8
 Health,Brain drugs,BWAY,Brainsway Ltd,2026-12-26,,BBG00N2K3YB2
 Health,Brain drugs,CMPS,COMPASS PATHWAYS PLC ADR USD.008,2026-12-26,,BBG00X0VY3F8
@@ -1697,12 +1660,14 @@ Health,Brain drugs,PTCT,PTC THERAPEUTICS INC,2026-12-26,,BBG001SNNC86
 Health,Brain drugs,RAPP,RAPPORT THERAPEUTICS INC COMMON STOCK USD.001,2026-12-26,,BBG01FRNQ4V4
 Health,Brain drugs,SRRK,SCHOLAR ROCK HOLDING CORP COMMON STOCK USD.001,2026-12-26,,BBG00KT2RSD4
 Health,Brain drugs,SPTX,SEAPORT THERAPEUTICS INC COMMON STOCK USD.0001,2026-12-26,,BBG01MBY86L8
+Health,Brain drugs,SPRB,Spruce Biosciences Inc,2026-12-26,,BBG00HYZ1559
 Health,Brain drugs,UCB BB,UCB SA,2026-12-26,,BBG001S6LBX9
 Health,Brain drugs,VNDA,Vanda Pharmaceuticals Inc,2026-12-26,,BBG001SP95N5
 Health,Brain drugs,XENE,XENON PHARMACEUTICALS INC COMMON STOCK,2026-12-26,,BBG002VBMLS5
+Health,Vaccines,AVIR,Atea Pharmaceuticals Inc,2026-12-26,,BBG00TZNCJ84
 Health,Vaccines,BNTX,Biontech Se-ADR,2026-12-26,RNA drugs,BBG00Q70B4L0
-Health,Vaccines,068270 KS,Celltrion Inc,2026-12-26,,BBG001SNFZR3
 Health,Vaccines,300122 C2,Chongqing Zhifei Biological Products Co,2026-12-26,,BBG001T9HP20
+Health,Vaccines,ENTA,Enanta Pharmaceuticals Inc,2026-12-26,,BBG001V9NSC3
 Health,Vaccines,INO,Inovio Pharmaceuticals Inc,2026-12-26,,BBG001S5RHZ0
 Health,Vaccines,MRNA,Moderna Inc,2026-12-26,RNA drugs,BBG003PHHZV8
 Health,Vaccines,NVAX,NOVAVAX INC,2026-12-26,,BBG001SGL8G3
@@ -1730,6 +1695,7 @@ Health,Lab tools,MEDP,Medpace Holdings Inc,2026-12-26,,BBG0065B7K40
 Health,Lab tools,MTD,Mettler-Toledo International Inc,2026-12-26,,BBG001SB87G1
 Health,Lab tools,NEOG,Neogen Corp,2026-12-26,,BBG001S67B47
 Health,Lab tools,OABI,OMNIAB INC,2026-12-26,Gene reading machines,BBG011J3QM48
+Health,Lab tools,OSUR,OraSure Technologies Inc,2026-12-26,,BBG001SD3BW5
 Health,Lab tools,OXIG LN,Oxford Instruments PLC,2026-12-26,Network testing gear; Quantum computers,BBG001S62WW5
 Health,Lab tools,300759 C2,Pharmaron Beijing Co Ltd,2026-12-26,,BBG001TR5JB7
 Health,Lab tools,QGEN,QIAGEN N.V.,2026-12-26,Gene reading machines; Cancer blood tests,BBG001S91B01
@@ -1742,7 +1708,6 @@ Health,Lab tools,300832 C2,Shenzhen New Industries Biomedical Engi,2026-12-26,,B
 Health,Lab tools,STVN,STEVANATO GROUP SPA,2026-12-26,,BBG001V2NPF1
 Health,Lab tools,TECN SW,Tecan Group AG (Registered),2026-12-26,Surgical robots,BBG001S9RMP2
 Health,Lab tools,TMO,Thermo Fisher Scientific Inc,2026-12-26,Weight loss drugs; Gene reading machines,BBG001S5WS08
-Health,Lab tools,VREX,Varex Imaging Corp,2026-12-26,,BBG00CZNLR38
 Health,Lab tools,WAT,WATERS CORPORATION,2026-12-26,Clean water,BBG001S8MDG9
 Health,Lab tools,WST,WEST PHARMACEUTICAL SVCS I USD 0.25,2026-12-26,Weight loss drugs,BBG001S5XK22
 Health,Lab tools,2359 HK,WuXi AppTec Co Ltd,2026-12-26,AI drug discovery,BBG00MP10HC0
@@ -1754,11 +1719,14 @@ Health,Big drug makers,AMGN,Amgen Inc,2026-12-26,Weight loss drugs,BBG001S5NNL6
 Health,Big drug makers,4503 JP,Astellas Pharma Inc,2026-12-26,,BBG001S6B9T0
 Health,Big drug makers,AZN,Astrazeneca Plc,2026-12-26,Weight loss drugs; Gene editing; Vaccines,BBG001SCNW31
 Health,Big drug makers,BAYN GY,Bayer AG,2026-12-26,,BBG001S67NP8
+Health,Big drug makers,BIIB,Biogen Inc,2026-12-26,RNA drugs,BBG001S67826
 Health,Big drug makers,BMRN,BioMarin Pharmaceutical Inc,2026-12-26,Gene editing,BBG001S76R05
 Health,Big drug makers,BMY,Bristol-Myers Squibb Co,2026-12-26,,BBG001S8N8J6
+Health,Big drug makers,068270 KS,Celltrion Inc,2026-12-26,,BBG001SNFZR3
 Health,Big drug makers,4519 JP,Chugai Pharmaceutical Co Ltd,2026-12-26,,BBG001S6CF60
 Health,Big drug makers,300765 C2,Cspc Innovation Pharmaceutical Co Ltd,2026-12-26,,BBG002NBJDK4
 Health,Big drug makers,ELAN,Elanco Animal Health Inc,2026-12-26,,BBG00LJYS1R6
+Health,Big drug makers,GALD,GALDERMA GROUP AG,2026-12-26,,BBG01LYFLBY6
 Health,Big drug makers,GILD,Gilead Sciences Inc,2026-12-26,,BBG001S6Y1X7
 Health,Big drug makers,GRFS,GRIFOLS SA ADR,2026-12-26,Lab tools,BBG001V1HXJ9
 Health,Big drug makers,3692 HK,Hansoh Pharmaceutical Group Co Ltd,2026-12-26,,BBG00P78Y7P9
@@ -1774,7 +1742,7 @@ Health,Big drug makers,PFE,Pfizer Inc,2026-12-26,Weight loss drugs; Vaccines,BBG
 Health,Big drug makers,KLBF,PT KALBE FARMA TBK,2026-12-26,,BBG001S6WQH2
 Health,Big drug makers,REGN,Regeneron Pharmaceuticals Inc,2026-12-26,Weight loss drugs,BBG001S6PX49
 Health,Big drug makers,RICHT HB,Richter Gedeon Nyrt,2026-12-26,,BBG001S7GV05
-Health,Big drug makers,ROP,ROCHE HOLDING AG COMMON,2026-12-26,Industry software; Clean water,BBG020ZHBNT7
+Health,Big drug makers,ROP,ROCHE HOLDING AG COMMON,2026-12-26,,BBG020ZHBNT7
 Health,Big drug makers,RPRX,Royalty Pharma PLC,2026-12-26,,BBG00V1L5ZR1
 Health,Big drug makers,0126Z0,SAMSUNG EPISHOLDINGS CO L,2026-12-26,,BBG01V5FHRT2
 Health,Big drug makers,SDZ,SANDOZ GROUP AG COMMON,2026-12-26,,BBG01J3DD420
@@ -1800,6 +1768,7 @@ Health,Medical devices,BBNX,BETA BIONICS INC COMMON STOCK USD.0001,2026-12-26,,B
 Health,Medical devices,BSX,BOSTON SCIENTIFIC CORP,2026-12-26,,BBG001S63L94
 Health,Medical devices,BFLY,BUTTERFLY NETWORK INC,2026-12-26,AI and online health,BBG00TN65984
 Health,Medical devices,CV,CapsoVision Inc,2026-12-26,,BBG00KHZ9QK0
+Health,Medical devices,CARL,Carlsmed Inc,2026-12-26,,BBG00PQMDFR0
 Health,Medical devices,COH,COCHLEAR LTD COMMON STOCK,2026-12-26,,BBG001S8MY64
 Health,Medical devices,CNMD,CONMED CORP,2026-12-26,,BBG001S5PZH2
 Health,Medical devices,CTEC,CONVATEC GROUP PLC COMMON,2026-12-26,,BBG001SZV8X1
@@ -1813,6 +1782,7 @@ Health,Medical devices,ESTA,ESTABLISHMENT LABS HOLDINGS COMMON STOCK USD1.0,2026
 Health,Medical devices,FPH NZ,Fisher & Paykel Healthcare Corp Ltd,2026-12-26,,BBG001SHM1Z4
 Health,Medical devices,GEHC,GE HEALTHCARE TECHNOLOGY,2026-12-26,,BBG01BFR8YW0
 Health,Medical devices,GKOS,GLAUKOS CORP,2026-12-26,Surgical robots,BBG001T91NX8
+Health,Medical devices,GMED,GLOBUS MEDICAL INC   A COMMON STOCK USD.001,2026-12-26,,BBG002V87T57
 Health,Medical devices,HTFL,HeartFlow Inc,2026-12-26,AI and online health,BBG0026ZJ2N1
 Health,Medical devices,ICUI,ICU Medical Inc,2026-12-26,,BBG001S712B3
 Health,Medical devices,INMD,Inmode Ltd,2026-12-26,,BBG00PPS74F3
@@ -1848,6 +1818,7 @@ Health,Medical devices,SYK,Stryker Corporation,2026-12-26,Surgical robots,BBG001
 Health,Medical devices,TNDM,Tandem Diabetes Care Inc,2026-12-26,,BBG001TG5QC4
 Health,Medical devices,TMCI,Treace Medical Concepts Inc,2026-12-26,Surgical robots,BBG00GQKR6N3
 Health,Medical devices,UFPT,UFP TECHNOLOGIES INC COMMON STOCK USD.01,2026-12-26,,BBG001S79DN8
+Health,Medical devices,VREX,Varex Imaging Corp,2026-12-26,,BBG00CZNLR38
 Health,Medical devices,ZBH,ZIMMER BIOMET HOLDINGS,2026-12-26,Surgical robots,BBG001S7DQJ9
 Health,AI and online health,241 HK,ALIBABA HEALTH INFORMATION T,2026-12-26,,BBG001S6J841
 Health,AI and online health,DOCS,DOXIMITY INC CLASS A,2026-12-26,Industry software,BBG0026ZJQY6
@@ -1855,11 +1826,9 @@ Health,AI and online health,HQY,HEALTHEQUITY INC,2026-12-26,,BBG001T8JKN8
 Health,AI and online health,HIMS,HIMS & HERS HEALTH INC,2026-12-26,Weight loss drugs,BBG00Q5LQWK9
 Health,AI and online health,HNGE,HINGE HEALTH INC-A,2026-12-26,,BBG00H8V6LJ2
 Health,AI and online health,6618 HK,JD HEALTH INTERNATIONAL INC,2026-12-26,,BBG00XNNHT18
-Health,AI and online health,LFST,LIFESTANCE HEALTH GROUP INC COMMON STOCK USD.01,2026-12-26,,BBG01138DHT2
 Health,AI and online health,OMCL,"Omnicell, Inc.",2026-12-26,,BBG001SF6Z45
 Health,AI and online health,1833 HK,PING AN HEALTHCARE AND TECHN,2026-12-26,,BBG00JX67HX7
 Health,AI and online health,PME AU,Pro Medicus Ltd,2026-12-26,,BBG001SFYWL2
-Health,AI and online health,RDNT,RadNet Inc,2026-12-26,,BBG001S75DK5
 Health,AI and online health,TDOC,TELADOC HEALTH INC,2026-12-26,,BBG001TG5PC6
 Health,AI and online health,TEM,Tempus Ai Inc,2026-12-26,AI drug discovery; Cancer blood tests,BBG01MZQYK84
 Health,AI and online health,WAY US,Waystar Holding Corp,2026-12-26,,BBG01JRQSF60
@@ -1951,6 +1920,7 @@ Money,Stock exchanges and data,MORN,MORNINGSTAR INC,2026-12-26,,BBG001SC6FV6
 Money,Stock exchanges and data,MSCI,MSCI INC USD 0.01,2026-12-26,,BBG001SV8B05
 Money,Stock exchanges and data,MCX,Multi Commodity Exchange of India Ltd,2026-12-26,,BBG001SM5FF3
 Money,Stock exchanges and data,NDAQ,NASDAQ INC,2026-12-26,Crypto and trading apps,BBG001SKTBJ6
+Money,Stock exchanges and data,NIQ,NIQ Global Intelligence Plc,2026-12-26,,BBG01VV3KVW3
 Money,Stock exchanges and data,REL,RELX PLC COMMON STOCK GBP.00144397,2026-12-26,,BBG001S6ZD33
 Money,Stock exchanges and data,SPGI,S+P GLOBAL INC USD 1.0,2026-12-26,,BBG001S5T5M8
 Money,Stock exchanges and data,TADAWUL,SAUDI TADAWUL GROUP HOLDING CO.,2026-12-26,,BBG013PM4JF4
@@ -2008,7 +1978,6 @@ Consumer and global,Games and streaming,SKYD,SKYDANCE SHS CLASS B,2026-12-26,,BB
 Consumer and global,Games and streaming,6758 JP,Sony Group Corp.,2026-12-26,,BBG001S629P4
 Consumer and global,Games and streaming,SPOT,Spotify Technology SA,2026-12-26,,BBG003T4VFD1
 Consumer and global,Games and streaming,TTWO,TAKE-TWO INTERACTIVE,2026-12-26,,BBG001S9TN41
-Consumer and global,Games and streaming,TME,TENCENT MUSIC ENTERTAINM-ADR,2026-12-26,China internet,BBG00M5B6BG3
 Consumer and global,Games and streaming,DIS,The Walt Disney Company,2026-12-26,,BBG001S5QHF3
 Consumer and global,Games and streaming,TBCH,Turtle Beach Corp,2026-12-26,,BBG001SPDGN6
 Consumer and global,Games and streaming,WMG,Warner Music Group Corp. (Class A),2026-12-26,,BBG00RP2T9V3
@@ -2023,9 +1992,11 @@ Consumer and global,China internet,IQ,iQIYI Inc,2026-12-26,Games and streaming,B
 Consumer and global,China internet,9618 HK,JD.COM INC-CLASS A,2026-12-26,Online shopping,BBG006GX5509
 Consumer and global,China internet,JOYY,JOYY Inc,2026-12-26,,BBG003H0XVS9
 Consumer and global,China internet,BZ,KANZHUN LTD - ADR,2026-12-26,,BBG01163M6H7
+Consumer and global,China internet,1024 HK,Kuaishou Technology,2026-12-26,,BBG00YYT9BF4
 Consumer and global,China internet,PDD,PDD Holdings Inc. (ADR),2026-12-26,Online shopping,BBG00LBLDFH8
 Consumer and global,China internet,TAL,TAL EDUCATION GROUP- ADR,2026-12-26,,BBG001TCN2J9
 Consumer and global,China internet,700 HK,Tencent Holdings Ltd,2026-12-26,Giant cloud companies; AI model makers; Ads and social media; Games and streaming,BBG001S8C4T6
+Consumer and global,China internet,TME,TENCENT MUSIC ENTERTAINM-ADR,2026-12-26,,BBG00M5B6BG3
 Consumer and global,China internet,1698 HK,Tencent Music Entertainment Group,2026-12-26,,BBG00DBBT1G3
 Consumer and global,China internet,780 HK,TONGCHENG TRAVEL HOLDINGS LTD,2026-12-26,,BBG00MF1HH24
 Consumer and global,China internet,VIPS,VIPSHOP HOLDINGS LTD - ADR,2026-12-26,Online shopping,BBG002NLDML7
@@ -2039,7 +2010,6 @@ Consumer and global,Clean water,ERII,Energy Recovery Inc,2026-12-26,,BBG001T28M8
 Consumer and global,Clean water,FERG,FERGUSON ENTERPRISES INC,2026-12-26,,BBG01NMRD786
 Consumer and global,Clean water,GRC,GORMAN-RUPP CO,2026-12-26,,BBG001S5RP00
 Consumer and global,Clean water,HWKN,HAWKINS INC,2026-12-26,,BBG001S5S282
-Consumer and global,Clean water,IEX,IDEX CORP,2026-12-26,,BBG001S67N14
 Consumer and global,Clean water,MWA,"Mueller Water Products, Inc.",2026-12-26,,BBG001SNQZ91
 Consumer and global,Clean water,NWPX,NWPX INFRASTRUCTURE INC,2026-12-26,,BBG001S8LFT1
 Consumer and global,Clean water,PNR,PENTAIR PLC,2026-12-26,,BBG001S69VB3
@@ -2085,16 +2055,18 @@ Health,Cancer drugs,IOVA US,Iovance Biotherapeutics Inc,2026-12-26,,BBG001T2PM32
 Health,Cancer drugs,LEGN,LEGEND BIOTECH CORP. ADR,2026-12-26,,BBG00TTGH6N2
 Health,Cancer drugs,MGNX,MacroGenics Inc,2026-12-26,,BBG001S9C8R7
 Health,Cancer drugs,GLUE,MONTE ROSA THERAPEUTICS INC COMMON STOCK USD.0001,2026-12-26,,BBG00X2VGZR2
+Health,Cancer drugs,NANO,NANOBIOTIX COMMON STOCK EUR.03,2026-12-26,,BBG001V0G683
 Health,Cancer drugs,NRIX,Nurix Therapeutics Inc,2026-12-26,,BBG00SDJ8M87
 Health,Cancer drugs,OBX,OBSIDIAN THERAPEUTICS INC COMMON STOCK USD.001,2026-12-26,,BBG02451DM26
 Health,Cancer drugs,ORIC,ORIC PHARMACEUTICALS INC COMMON STOCK USD.0001,2026-12-26,,BBG00BL5SMR2
 Health,Cancer drugs,PBLS,PARABILIS MEDICINES INC COMMON STOCK USD.0001,2026-12-26,,BBG00KXR8FT6
+Health,Cancer drugs,6446 TT,PharmaEssentia Corp,2026-12-26,,BBG0063GF1X2
 Health,Cancer drugs,PYXS,Pyxis Oncology Inc,2026-12-26,,BBG00PQFFCW4
+Health,Cancer drugs,RLAY,RELAY THERAPEUTICS INC COMMON STOCK USD.001,2026-12-26,,BBG00DSS08L8
 Health,Cancer drugs,REPL,REPLIMUNE GROUP INC COMMON STOCK USD.001,2026-12-26,,BBG00L8Z22S0
 Health,Cancer drugs,RVMD,Revolution Medicines Inc,2026-12-26,,BBG00829F4Q7
 Health,Cancer drugs,688578 CH,SHANGHAI ALLIST PHARMACEUT-A,2026-12-26,,BBG007J38S98
 Health,Cancer drugs,2696 HK,Shanghai Henlius Biotech Inc,2026-12-26,,BBG00PNKW4M6
-Health,Cancer drugs,STTK,SHATTUCK LABS INC COMMON STOCK USD.0001,2026-12-26,,BBG00V776CR6
 Health,Cancer drugs,688506 CH,SICHUAN BIOKIN PHARMACEUTI-A,2026-12-26,,BBG006R0DCZ7
 Health,Cancer drugs,6990 HK,"SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD. H SHARES",2026-12-26,,BBG01H7W3K78
 Health,Cancer drugs,SMMT,Summit Therapeutics Inc,2026-12-26,,BBG00X3GQL94
@@ -2125,11 +2097,13 @@ Health,Immune system drugs,LYCA,LYCIA THERAPEUTICS INC COMMON STOCK USD.0001,202
 Health,Immune system drugs,NKTR,Nektar Therapeutics,2026-12-26,,BBG001S7RDK1
 Health,Immune system drugs,OMER,Omeros Corp,2026-12-26,,BBG001SPJH21
 Health,Immune system drugs,ORKA,Oruka Therapeutics Inc,2026-12-26,,BBG001SB1GL2
+Health,Immune system drugs,PVLA,PALVELLA THERAPEUTICS INC COMMON STOCK USD.001,2026-12-26,,BBG0055C3N66
 Health,Immune system drugs,PHVS,PHARVARIS NV COMMON STOCK EUR.12,2026-12-26,,BBG00YYCW2H3
 Health,Immune system drugs,PTGX,Protagonist Therapeutics Inc,2026-12-26,Weight loss drugs,BBG002B63KP4
 Health,Immune system drugs,QTTB,Q32 BIO INC COMMON STOCK USD.0001,2026-12-26,,BBG00CTTJWS7
 Health,Immune system drugs,RIGL,Rigel Pharmaceuticals Inc,2026-12-26,,BBG001SD33Z0
 Health,Immune system drugs,ROIV,Roivant Sciences Ltd,2026-12-26,,BBG007STW2C7
+Health,Immune system drugs,STTK,SHATTUCK LABS INC COMMON STOCK USD.0001,2026-12-26,,BBG00V776CR6
 Health,Immune system drugs,SYRE,SPYRE THERAPEUTICS INC COMMON STOCK USD.0001,2026-12-26,,BBG0067L94C1
 Health,Immune system drugs,TGTX,TG THERAPEUTICS INC,2026-12-26,,BBG001S8NH06
 Health,Immune system drugs,UPB,Upstream Bio Inc,2026-12-26,,BBG017Y2X950
@@ -2140,6 +2114,7 @@ Health,"Heart, kidney and liver drugs",AKBA,Akebia Therapeutics Inc,2026-12-26,,
 Health,"Heart, kidney and liver drugs",ARDX,Ardelyx Inc,2026-12-26,,BBG001WH4F33
 Health,"Heart, kidney and liver drugs",ASND,Ascendis Pharma A/S,2026-12-26,,BBG007R7VP72
 Health,"Heart, kidney and liver drugs",AVLN,AVALYN PHARMA INC COMMON STOCK USD.001,2026-12-26,,BBG003M9S400
+Health,"Heart, kidney and liver drugs",BBIO,Bridgebio Pharma Inc,2026-12-26,,BBG00P9KDZL5
 Health,"Heart, kidney and liver drugs",CYTK,CYTOKINETICS INC COMMON STOCK USD.001,2026-12-26,,BBG001SGMVF2
 Health,"Heart, kidney and liver drugs",IRON,DISC MEDICINE INC COMMON STOCK USD.0001,2026-12-26,,BBG00W9MJL04
 Health,"Heart, kidney and liver drugs",EWTX,"EDGEWISE THERAPEUTICS, INC.",2026-12-26,,BBG00K4Y2H33
@@ -2153,7 +2128,6 @@ Health,"Heart, kidney and liver drugs",MDGL,"Madrigal Pharmaceuticals, Inc.",202
 Health,"Heart, kidney and liver drugs",MLYS,MINERALYS THERAPEUTICS IN,2026-12-26,,BBG00ZXN1GR9
 Health,"Heart, kidney and liver drugs",MIRM,"Mirum Pharmaceuticals, Inc.",2026-12-26,,BBG00MH7T2N6
 Health,"Heart, kidney and liver drugs",NAMS,NEWAMSTERDAM PHARMA CO NV COMMON STOCK,2026-12-26,,BBG01BNNTQP2
-Health,"Heart, kidney and liver drugs",PVLA,PALVELLA THERAPEUTICS INC COMMON STOCK USD.001,2026-12-26,,BBG0055C3N66
 Health,"Heart, kidney and liver drugs",PROK,ProKidney Corp,2026-12-26,,BBG0119BQ3S7
 Health,"Heart, kidney and liver drugs",TVTX,TRAVERE THERAPEUTICS INC,2026-12-26,,BBG001SL72C5
 Health,Hospitals and health insurers,300015 C2,Aier Eye Hospital Group Co Ltd,2026-12-26,,BBG001T5C6T6
@@ -2170,10 +2144,14 @@ Health,Hospitals and health insurers,EHC,ENCOMPASS HEALTH CORP COMMON STOCK USD.
 Health,Hospitals and health insurers,FRE,FRESENIUS SE & CO KGAA,2026-12-26,,BBG001S9NDP6
 Health,Hospitals and health insurers,HCA,HCA HEALTHCARE INC COMMON,2026-12-26,,BBG001T8NTY2
 Health,Hospitals and health insurers,HUM,HUMANA INC COMMON STOCK USD.1666666,2026-12-26,,BBG001S5S1X6
+Health,Hospitals and health insurers,LH,LABCORP HOLDINGS,2026-12-26,Lab tools,BBG01MMT6PQ2
+Health,Hospitals and health insurers,LFST,LIFESTANCE HEALTH GROUP INC COMMON STOCK USD.01,2026-12-26,,BBG01138DHT2
 Health,Hospitals and health insurers,MCK,McKesson Corp,2026-12-26,,BBG001S8F8P8
 Health,Hospitals and health insurers,OSCR,OSCAR HEALTH INC USD 0.00001,2026-12-26,AI and online health,BBG00YMWFVT4
 Health,Hospitals and health insurers,MD,PEDIATRIX MEDICAL GROUP INC,2026-12-26,,BBG001S96T25
 Health,Hospitals and health insurers,PRVA,PRIVIA HEALTH GROUP INC,2026-12-26,AI and online health,BBG00ZXYXWJ4
+Health,Hospitals and health insurers,DGX,QUEST DIAGNOSTICS INC,2026-12-26,,BBG001S9GX43
+Health,Hospitals and health insurers,RDNT,RadNet Inc,2026-12-26,,BBG001S75DK5
 Health,Hospitals and health insurers,RAINBOW,"RAINBOW CHILDREN'S MEDICARE, LTD.",2026-12-26,,BBG00LBY50K8
 Health,Hospitals and health insurers,THC,TENET HEALTHCARE CORP COMMON STOCK USD.05,2026-12-26,,BBG001S70FY0
 Health,Hospitals and health insurers,CI,THE CIGNA GROUP,2026-12-26,,BBG00KXRCDQ9
@@ -2383,10 +2361,12 @@ Energy and materials,Chemicals and packaging,ARQ,Arq Inc,2026-12-26,,BBG001S7XN5
 Energy and materials,Chemicals and packaging,AVY,AVERY DENNISON CORP COMMON STOCK USD1.0,2026-12-26,,BBG001S5NZM8
 Energy and materials,Chemicals and packaging,AVNT,AVIENT CORP COMMON STOCK USD.01,2026-12-26,,BBG001S6RCD3
 Energy and materials,Chemicals and packaging,BAS,BASF SE COMMON STOCK,2026-12-26,,BBG001S5SYB8
+Energy and materials,Chemicals and packaging,CBT,CABOT CORP,2026-12-26,,BBG001S5PK58
 Energy and materials,Chemicals and packaging,CF,CF Industries Holdings Inc,2026-12-26,,BBG001SJ8KV8
 Energy and materials,Chemicals and packaging,CTVA,Corteva Inc,2026-12-26,Smart farm and heavy machines,BBG00BN969D0
 Energy and materials,Chemicals and packaging,DOW,DOW,2026-12-26,,BBG00BN96931
 Energy and materials,Chemicals and packaging,SMDS,DS Smith Plc,2026-12-26,,BBG027343168
+Energy and materials,Chemicals and packaging,DD,DUPONT DE NEMOURS INC,2026-12-26,,BBG00BN961H3
 Energy and materials,Chemicals and packaging,FMC,FMC CORP,2026-12-26,,BBG001S5R880
 Energy and materials,Chemicals and packaging,FUL,H.B. FULLER CO. COMMON STOCK USD1.0,2026-12-26,,BBG001S5RDZ9
 Energy and materials,Chemicals and packaging,HUN,HUNTSMAN CORP,2026-12-26,,BBG001SKWX22
@@ -2405,7 +2385,6 @@ Energy and materials,Chemicals and packaging,NTR,Nutrien Ltd,2026-12-26,,BBG00JM
 Energy and materials,Chemicals and packaging,PKG,PACKAGING CORP OF AMERICA COMMON STOCK USD.01,2026-12-26,,BBG001S5V741
 Energy and materials,Chemicals and packaging,PHOR RM,Phosagro Pjsc,2026-12-26,,BBG001TCJSK5
 Energy and materials,Chemicals and packaging,PPG,PPG Industries Inc,2026-12-26,,BBG001S5VC13
-Energy and materials,Chemicals and packaging,.PHOR1 RU,Private,2026-12-26,,UNMATCHED:PRIVATE
 Energy and materials,Chemicals and packaging,300487 C2,Sunresin New Materials Co Ltd,2026-12-26,,BBG006R0D8Q6
 Energy and materials,Chemicals and packaging,SYENS BB,Syensqo Sa,2026-12-26,,BBG01KBN5R60
 Energy and materials,Chemicals and packaging,1722 TT,Taiwan Fertilizer Co Ltd,2026-12-26,,BBG001S69FB8
@@ -2499,6 +2478,7 @@ Everyday economy,Stores,AN,AUTONATION,2026-12-26,,BBG001S5NQB0
 Everyday economy,Stores,AZO,AUTOZONE INC COMMON STOCK,2026-12-26,,BBG001S6Q5D9
 Everyday economy,Stores,TBBB,BBB FOODS INC CLASS A COMMON STOCK,2026-12-26,,BBG01L3GNG39
 Everyday economy,Stores,282330 KS,"BGF RETAIL CO., LTD.",2026-12-26,,BBG00GW74892
+Everyday economy,Stores,BURL,BURLINGTON STORES INC COMMON STOCK USD.0001,2026-12-26,,BBG004S641P3
 Everyday economy,Stores,KMX,CARMAX INC,2026-12-26,,BBG001SD9561
 Everyday economy,Stores,CASY,Casey's General Stores Inc,2026-12-26,,BBG001S5PHZ2
 Everyday economy,Stores,COST,Costco Wholesale Corp,2026-12-26,Online shopping,BBG001S9KRQ7
@@ -2525,12 +2505,12 @@ Everyday economy,Stores,WMT,WALMART,2026-12-26,Online shopping; Warehouse robots
 Everyday economy,Clothes and shoes,2020 HK,ANTA Sports Products Ltd,2026-12-26,,BBG001SSSBF4
 Everyday economy,Clothes and shoes,7936 JP,Asics Corp,2026-12-26,,BBG001S6BJR0
 Everyday economy,Clothes and shoes,BIRK,BIRKENSTOCK HOLDING PLC,2026-12-26,,BBG01J9M43R9
-Everyday economy,Clothes and shoes,BURL,BURLINGTON STORES INC COMMON STOCK USD.0001,2026-12-26,,BBG004S641P3
 Everyday economy,Clothes and shoes,CROX,CROCS INC COMMON STOCK USD.001,2026-12-26,,BBG001SDGFR8
 Everyday economy,Clothes and shoes,DECK,DECKERS OUTDOOR,2026-12-26,,BBG001S7GXB9
 Everyday economy,Clothes and shoes,FIGS,FIGS INC CLASS A,2026-12-26,Online shopping,BBG004SK5VM8
 Everyday economy,Clothes and shoes,GAP,GAP,2026-12-26,,BBG001S5RNN0
 Everyday economy,Clothes and shoes,300979 C2,Huali Industrial Group Co Ltd,2026-12-26,"Household, beauty and toy brands",BBG00W043VF2
+Everyday economy,Clothes and shoes,BRXDR36,"LENSKART SOLUTIONS, LTD.",2026-12-26,,BBG0027FK5Y3
 Everyday economy,Clothes and shoes,2331 HK,"LI NING CO., LTD.",2026-12-26,,BBG001SLSN72
 Everyday economy,Clothes and shoes,NKE,NIKE INC CLASS B,2026-12-26,,BBG001S6NTK2
 Everyday economy,Clothes and shoes,ONON,ON HOLDING AG CLASS A COMMON STOCK CHF.1,2026-12-26,,BBG00LQK89G5
@@ -2539,11 +2519,15 @@ Everyday economy,Clothes and shoes,TPR,Tapestry Inc,2026-12-26,,BBG001SFH7D5
 Everyday economy,Clothes and shoes,URBN,URBAN OUTFITTERS INC COMMON STOCK USD.0001,2026-12-26,,BBG001S7H9K1
 Everyday economy,Clothes and shoes,WRBY,WARBY PARKER INC-CLASS A,2026-12-26,,BBG005DWN8L7
 Everyday economy,"Household, beauty and toy brands",278470 KS,APR Corp/Korea,2026-12-26,,BBG00LPLPXG2
+Everyday economy,"Household, beauty and toy brands",688169 C1,BEIJING ROBOROCK TECHNOLOG-A,2026-12-26,,BBG00NV8CCJ7
 Everyday economy,"Household, beauty and toy brands",CHD,CHURCH AND DWIGHT,2026-12-26,,BBG001S5PR99
 Everyday economy,"Household, beauty and toy brands",CL,COLGATE PALMOLIVE CO COMMON STOCK USD1.0,2026-12-26,,BBG001S5PVM5
 Everyday economy,"Household, beauty and toy brands",192820 KS,"COSMAX, INC.",2026-12-26,,BBG005GXTB93
 Everyday economy,"Household, beauty and toy brands",241710 KS,"COSMECCA KOREA CO., LTD.",2026-12-26,,BBG002PC15W3
+Everyday economy,"Household, beauty and toy brands",CROMPTO,"CROMPTON GREAVES CONSUMER ELECTRICALS, LTD.",2026-12-26,,BBG007FHMKB9
+Everyday economy,"Household, beauty and toy brands",603486 C1,ECOVACS ROBOTICS CO LTD-A,2026-12-26,,BBG00FZFHJT3
 Everyday economy,"Household, beauty and toy brands",EL,Estee Lauder Cos Inc/The,2026-12-26,,BBG001S8L5H6
+Everyday economy,"Household, beauty and toy brands",6690 HK,HAIER SMART HOME CO LTD-H,2026-12-26,,BBG00Y6QRDN8
 Everyday economy,"Household, beauty and toy brands",HAS,Hasbro Inc,2026-12-26,,BBG001S5RSQ6
 Everyday economy,"Household, beauty and toy brands",HELE,Helen of Troy Ltd,2026-12-26,,BBG001S5RVH9
 Everyday economy,"Household, beauty and toy brands",HONASA,"HONASA CONSUMER, LTD.",2026-12-26,,BBG00LY95FT6
@@ -2551,10 +2535,11 @@ Everyday economy,"Household, beauty and toy brands",145020 KS,"HUGEL, INC.",2026
 Everyday economy,"Household, beauty and toy brands",300896 C2,Imeik Technology Development Co Ltd,2026-12-26,,BBG00H40V3S6
 Everyday economy,"Household, beauty and toy brands",KMB,KIMBERLY CLARK,2026-12-26,,BBG001S5SLZ0
 Everyday economy,"Household, beauty and toy brands",OR,L'Oreal SA,2026-12-26,,BBG001S694D1
-Everyday economy,"Household, beauty and toy brands",BRXDR36,"LENSKART SOLUTIONS, LTD.",2026-12-26,,BBG0027FK5Y3
+Everyday economy,"Household, beauty and toy brands",066570 KS,LG Electronics Inc.,2026-12-26,,BBG001SKG0B2
 Everyday economy,"Household, beauty and toy brands",LCUT,Lifetime Brands Inc,2026-12-26,,BBG001S6PWM1
 Everyday economy,"Household, beauty and toy brands",LOVE,Lovesac Co/The,2026-12-26,,BBG001T8S8C7
 Everyday economy,"Household, beauty and toy brands",MAT,MATTEL,2026-12-26,,BBG001S5SZF1
+Everyday economy,"Household, beauty and toy brands",000333 C2,"MIDEA GROUP CO., LTD. A SHARES",2026-12-26,,BBG001SN4SP3
 Everyday economy,"Household, beauty and toy brands",MLKN,MillerKnoll Inc,2026-12-26,,BBG001S5T771
 Everyday economy,"Household, beauty and toy brands",NWL,Newell Brands Inc,2026-12-26,,BBG001S5TSW7
 Everyday economy,"Household, beauty and toy brands",NAGE,Niagen Bioscience Inc,2026-12-26,,BBG001S9LSR3
@@ -2568,6 +2553,7 @@ Everyday economy,"Household, beauty and toy brands",SGI,SOMNIGROUP INTERNATIONAL
 Everyday economy,"Airlines, hotels, travel and casinos",ABNB,"Airbnb, Inc. (Class A)",2026-12-26,Online shopping,BBG001Y2XS16
 Everyday economy,"Airlines, hotels, travel and casinos",ALWN,ALLWYN AG,2026-12-26,,BBG001S6VW99
 Everyday economy,"Airlines, hotels, travel and casinos",ATAT,"ATOUR LIFESTYLE HOLDINGS, LTD. ADR",2026-12-26,China internet,BBG011C6KK93
+Everyday economy,"Airlines, hotels, travel and casinos",CAR,AVIS BUDGET GROUP INC,2026-12-26,,BBG001S8S6R6
 Everyday economy,"Airlines, hotels, travel and casinos",BKNG,BOOKING HOLDINGS,2026-12-26,Online shopping,BBG001S89N72
 Everyday economy,"Airlines, hotels, travel and casinos",BYD,BOYD GAMING,2026-12-26,,BBG001S7DMW3
 Everyday economy,"Airlines, hotels, travel and casinos",CHH,CHOICE HOTELS INTL INC,2026-12-26,,BBG001S997X6
@@ -2598,6 +2584,7 @@ Everyday economy,Homebuilders and building supplies,SKY,CHAMPION HOMES INC,2026-
 Everyday economy,Homebuilders and building supplies,CRH,CRH PLC,2026-12-26,Data center builders,BBG001S61NK9
 Everyday economy,Homebuilders and building supplies,047040 KS,DAEWOO ENGINEERING & CONSTR,2026-12-26,,BBG001SG55Q6
 Everyday economy,Homebuilders and building supplies,EXP,EAGLE MATERIALS INC,2026-12-26,,BBG001S7VG92
+Everyday economy,Homebuilders and building supplies,ROCK,GIBRALTAR INDUSTRIES INC,2026-12-26,,BBG001S7GCL4
 Everyday economy,Homebuilders and building supplies,006360 KS,GS ENGINEERING & CONSTRUCT,2026-12-26,,BBG001S6K108
 Everyday economy,Homebuilders and building supplies,IIIN,INSTEEL INDUSTRIES INC,2026-12-26,,BBG001SK9GV3
 Everyday economy,Homebuilders and building supplies,KNF,KNIFE RIVER CORP,2026-12-26,,BBG002N3N2W8
@@ -2615,6 +2602,7 @@ Everyday economy,Homebuilders and building supplies,TOL,TOLL BROTHERS INC COMMON
 Everyday economy,Homebuilders and building supplies,USLM,UNITED STATES LIME & MINERAL,2026-12-26,,BBG001S7MWH8
 Everyday economy,Homebuilders and building supplies,DG,VINCI SA,2026-12-26,,BBG001S6HY00
 Everyday economy,Homebuilders and building supplies,VMC,VULCAN MATERIALS CO,2026-12-26,Data center builders,BBG001S5X8R2
+Everyday economy,Homebuilders and building supplies,WSO,WATSCO INC COMMON STOCK,2026-12-26,,BBG001S82CQ2
 Everyday economy,Real estate,AHR,AMER HELTH COM USD0.01,2026-12-26,,BBG01L820DT9
 Everyday economy,Real estate,BXP,BXP Inc,2026-12-26,,BBG001S9TWV1
 Everyday economy,Real estate,CBRE,CBRE GROUP INC COMMON,2026-12-26,,BBG001SC2D27
@@ -2649,6 +2637,7 @@ Everyday economy,"Railroads, trucking and shipping",CSX,CSX Corp,2026-12-26,,BBG
 Everyday economy,"Railroads, trucking and shipping",EXPD,EXPEDITORS INTERNATIONAL OF WASHIN,2026-12-26,,BBG001S5QZZ1
 Everyday economy,"Railroads, trucking and shipping",FDX,FEDEX CORP,2026-12-26,Ride share and delivery; Warehouse robots,BBG001S5R3M5
 Everyday economy,"Railroads, trucking and shipping",GBX,GREENBRIER COMPANIES INC,2026-12-26,,BBG001S80QK9
+Everyday economy,"Railroads, trucking and shipping",GXO,"GXO Logistics, Inc.",2026-12-26,,BBG00YDGX9Z1
 Everyday economy,"Railroads, trucking and shipping",JBHT,JB Hunt Transport Services Inc,2026-12-26,,BBG001S5SFY4
 Everyday economy,"Railroads, trucking and shipping",KEX,Kirby Corporation,2026-12-26,,BBG001S5SKT9
 Everyday economy,"Railroads, trucking and shipping",LSTR,"Landstar System, Inc.",2026-12-26,,BBG001S5RWM1
@@ -2657,6 +2646,7 @@ Everyday economy,"Railroads, trucking and shipping",ODFL,Old Dominion Freight Li
 Everyday economy,"Railroads, trucking and shipping",RAIL3 BZ,Rumo Sa,2026-12-26,,BBG00G6D37S0
 Everyday economy,"Railroads, trucking and shipping",R,"Ryder System, Inc.",2026-12-26,,BBG001S5VK15
 Everyday economy,"Railroads, trucking and shipping",SAIA,"Saia, Inc.",2026-12-26,,BBG001SL4QM4
+Everyday economy,"Railroads, trucking and shipping",SHADOWF,"SHADOWFAX TECHNOLOGIES, LTD.",2026-12-26,,BBG009SZVSJ6
 Everyday economy,"Railroads, trucking and shipping",1308 HK,"SITC INTERNATIONAL HOLDINGS CO., LTD.",2026-12-26,,BBG001TBCSZ8
 Everyday economy,"Railroads, trucking and shipping",TRN,TRINITY INDUSTRIES INC,2026-12-26,,BBG001S5WVT0
 Everyday economy,"Railroads, trucking and shipping",UNP,Union Pacific Corp,2026-12-26,,BBG001S5X2M0
@@ -2665,6 +2655,7 @@ Everyday economy,"Railroads, trucking and shipping",VAMO3,VAMOS LOCACAO DE CAMIN
 Everyday economy,"Railroads, trucking and shipping",WAB,WABTEC CORP,2026-12-26,Smart farm and heavy machines,BBG001S5XBT3
 Everyday economy,"Railroads, trucking and shipping",WERN,"Werner Enterprises, Inc.",2026-12-26,,BBG001S5XDR1
 Everyday economy,"Railroads, trucking and shipping",XPO,XPO INC USD 0.001,2026-12-26,,BBG001SJW3C0
+Everyday economy,"Railroads, trucking and shipping",688187 CH,ZHUZHOU CRRC TIMES ELECTRI-A,2026-12-26,,BBG002FVD666
 Everyday economy,Phone and cable companies,ADVANC TB,Advanced Info Service Pcl,2026-12-26,,BBG001SCGK08
 Everyday economy,Phone and cable companies,AAF LN,Airtel Africa Plc,2026-12-26,,BBG00MCFH5Y7
 Everyday economy,Phone and cable companies,AMXB MM,"America Movil, S.A.B. de C.V. (Class B)",2026-12-26,,BBG001SF8L44
@@ -2680,6 +2671,7 @@ Everyday economy,Phone and cable companies,CLNX,"Cellnex Telecom, S.A.",2026-12-
 Everyday economy,Phone and cable companies,CHTR,Charter Communications Inc,2026-12-26,,BBG001T3TDG2
 Everyday economy,Phone and cable companies,788 HK,China Tower Corporation Limited (Class H),2026-12-26,,BBG00D0FQPG6
 Everyday economy,Phone and cable companies,2412 TT,"Chunghwa Telecom Co., Ltd.",2026-12-26,,BBG001SG27P6
+Everyday economy,Phone and cable companies,CCOI,Cogent Communications Holdings Inc,2026-12-26,Data center landlords; Web traffic and edge,BBG001SC5GP2
 Everyday economy,Phone and cable companies,CMCSA,Comcast Corp,2026-12-26,Games and streaming,BBG001S5PXL2
 Everyday economy,Phone and cable companies,CCI,Crown Castle Corp,2026-12-26,Data center landlords,BBG001S7W5T3
 Everyday economy,Phone and cable companies,DTE GY,Deutsche Telekom AG,2026-12-26,,BBG001S5T4S5
@@ -2693,11 +2685,12 @@ Everyday economy,Phone and cable companies,KYIV,KYIVSTAR GROUP LTD,2026-12-26,,B
 Everyday economy,Phone and cable companies,GLIBK,LIBERTY CAPITAL CORP CL C,2026-12-26,,BBG01VV3SMJ0
 Everyday economy,Phone and cable companies,LBTYA,LIBERTY GLOBAL LTD A,2026-12-26,,BBG01K9HZHB9
 Everyday economy,Phone and cable companies,LILAK,LIBERTY LATIN AMERIC CL C,2026-12-26,,BBG00JKWJ004
+Everyday economy,Phone and cable companies,LUMN,Lumen Technologies Inc,2026-12-26,Web traffic and edge,BBG001S5Q8G2
 Everyday economy,Phone and cable companies,TIGO,MILLICOM INTL CELLULAR S.A. COMMON STOCK USD1.5,2026-12-26,,BBG001S8W0H5
 Everyday economy,Phone and cable companies,MTN SJ,MTN Group Limited,2026-12-26,,BBG001S7YWZ5
 Everyday economy,Phone and cable companies,9432 JP,Nippon Telegraph & Telephone Corp,2026-12-26,Quantum computers,BBG001S6C2L2
 Everyday economy,Phone and cable companies,ORDS QD,Ooredoo Q.P.S.C.,2026-12-26,,BBG001SGFG63
-Everyday economy,Phone and cable companies,ORA,Orange,2026-12-26,Solar,BBG001S8C6V8
+Everyday economy,Phone and cable companies,ORA,Orange,2026-12-26,,BBG001S8C6V8
 Everyday economy,Phone and cable companies,TLKM IJ,PT Telekomunikasi Indonesia (Persero) Tbk,2026-12-26,,BBG001S70GF9
 Everyday economy,Phone and cable companies,QBR/B,QUEBECOR INC CL B SUB VTG,2026-12-26,,BBG001S603S6
 Everyday economy,Phone and cable companies,RCI/B CN,Rogers Communications Inc. (Class B),2026-12-26,,BBG001S604S4
@@ -2718,6 +2711,7 @@ Everyday economy,Phone and cable companies,TELIA SS,Telia Company AB,2026-12-26,
 Everyday economy,Phone and cable companies,TLS AU,Telstra Group Ltd,2026-12-26,,BBG019C5W277
 Everyday economy,Phone and cable companies,T CN,TELUS Corporation,2026-12-26,,BBG001S60K53
 Everyday economy,Phone and cable companies,TKC,TURKCELL ILETISIM HIZMET ADR,2026-12-26,,BBG001SFMFS5
+Everyday economy,Phone and cable companies,UNIT,UNITI GROUP INC,2026-12-26,Data center landlords,BBG002B67HC1
 Everyday economy,Phone and cable companies,VZ,Verizon Communications Inc.,2026-12-26,Satellite phone service,BBG001S67QY1
 Everyday economy,Phone and cable companies,VOD SJ,Vodacom Group Limited,2026-12-26,,BBG001S7RQS4
 Everyday economy,Phone and cable companies,VOD LN,Vodafone Group Plc,2026-12-26,Satellite phone service,BBG001S6PJ31
@@ -2731,6 +2725,8 @@ Everyday economy,News and TV,NXST,NEXSTAR MEDIA GROUP INC COMMON STOCK USD.01,20
 Everyday economy,News and TV,603000 CH,People.cn Co Ltd,2026-12-26,,BBG002D8H8K5
 Everyday economy,News and TV,SBGI,Sinclair Inc,2026-12-26,,BBG01GJ3NYB4
 Everyday economy,News and TV,ZD,"Ziff Davis, Inc.",2026-12-26,,BBG001SD21P6
+Everyday economy,Business services,ADT,ADT INC,2026-12-26,,BBG001S6VGG6
+Everyday economy,Business services,ACM,AECOM,2026-12-26,Grid builders; Clean water,BBG001SKTTF1
 Everyday economy,Business services,BVI,BUREAU VERITAS SA COMMON STOCK EUR.12,2026-12-26,,BBG001SK0SG3
 Everyday economy,Business services,300012 C2,Centre Testing International Group Co L,2026-12-26,,BBG001T5MN45
 Everyday economy,Business services,CTAS,Cintas Corp,2026-12-26,,BBG001S7CRG1
@@ -2742,6 +2738,7 @@ Everyday economy,Business services,FTDR,FRONTDOOR INC COMMON STOCK USD.01,2026-1
 Everyday economy,Business services,FCN,FTI CONSULTING INC COMMON STOCK USD.01,2026-12-26,,BBG001SCJVR2
 Everyday economy,Business services,GFL,GFL ENVIRONMENTAL INC NPV,2026-12-26,,BBG003FD9W80
 Everyday economy,Business services,8001 JP,ITOCHU CORP,2026-12-26,,BBG001S5NB14
+Everyday economy,Business services,J,Jacobs Solutions Inc.,2026-12-26,Grid builders; Moon and space stations,BBG019C1BQS3
 Everyday economy,Business services,ORVR3,ORIZON VALORIZACAO DE RESIDUOS SA,2026-12-26,,BBG00YLW5FW7
 Everyday economy,Business services,RBA,RB GLOBAL INC COMMON STOCK,2026-12-26,,BBG001SBQWW8
 Everyday economy,Business services,6098 JP,RECRUIT HOLDINGS CO LTD,2026-12-26,,BBG001SK9WZ4
@@ -2752,20 +2749,25 @@ Everyday economy,Industrial supplies,ALLE,ALLEGION PLC,2026-12-26,,BBG003PS7JW0
 Everyday economy,Industrial supplies,ANDR AV,Andritz Ag,2026-12-26,,BBG001SJ16T9
 Everyday economy,Industrial supplies,AIT,"Applied Industrial Technologies, Inc.",2026-12-26,,BBG001S5NK14
 Everyday economy,Industrial supplies,ATMU,ATMUS FILTRATION TECHNOLOGIE COMMON STOCK,2026-12-26,,BBG01B079Z92
+Everyday economy,Industrial supplies,AZZ,AZZ Inc.,2026-12-26,,BBG001S9QNK6
 Everyday economy,Industrial supplies,BRC,BRADY CORPORATION   CL A COMMON STOCK USD.01,2026-12-26,,BBG001S5PCB9
 Everyday economy,Industrial supplies,CR,Crane Company,2026-12-26,,BBG016G0L0V9
 Everyday economy,Industrial supplies,CXT,CRANE NXT CO,2026-12-26,,BBG017BXPZ94
-Everyday economy,Industrial supplies,CROMPTO,"CROMPTON GREAVES CONSUMER ELECTRICALS, LTD.",2026-12-26,,BBG007FHMKB9
+Everyday economy,Industrial supplies,CSW,"CSW Industrials, Inc.",2026-12-26,,BBG007NLG4M2
 Everyday economy,Industrial supplies,BOOM,DMC Global Inc,2026-12-26,,BBG001S5PBG6
+Everyday economy,Industrial supplies,DCI,DONALDSON INC,2026-12-26,,BBG001S5QDV4
 Everyday economy,Industrial supplies,000150 KS,DOOSAN CO LTD,2026-12-26,,BBG001S6JX91
 Everyday economy,Industrial supplies,DOV,DOVER CORP,2026-12-26,Cooling; Factory automation,BBG001S5QL46
 Everyday economy,Industrial supplies,DXPE,"DXP Enterprises, Inc.",2026-12-26,,BBG001S9F0F4
 Everyday economy,Industrial supplies,ESAB,ESAB CORP COMMON STOCK USD.001,2026-12-26,,BBG0028ZMP54
 Everyday economy,Industrial supplies,FAST,FASTENAL CO,2026-12-26,,BBG001S5R1F7
 Everyday economy,Industrial supplies,FLS,FLOWSERVE CORP,2026-12-26,Cooling,BBG001SB3F87
+Everyday economy,Industrial supplies,FTV,Fortive Corp,2026-12-26,Factory automation,BBG00BLVZ237
 Everyday economy,Industrial supplies,G1A GR,GEA GROUP AG,2026-12-26,,BBG001SB9X73
 Everyday economy,Industrial supplies,GPGI,GPGI INC,2026-12-26,Card payments,BBG00XTTT2B4
 Everyday economy,Industrial supplies,267250 KS,"HD HYUNDAI CO., LTD.",2026-12-26,,BBG00FB27NS1
+Everyday economy,Industrial supplies,IEX,IDEX CORP,2026-12-26,,BBG001S67N14
+Everyday economy,Industrial supplies,ITW,ILLINOIS TOOL INC,2026-12-26,,BBG001S5SDX0
 Everyday economy,Industrial supplies,ITT,ITT INC,2026-12-26,Cooling,BBG00CVQZQB3
 Everyday economy,Industrial supplies,JBTM,JBT MAREL CORP COMMON STOCK USD.01,2026-12-26,,BBG001SQLKR2
 Everyday economy,Industrial supplies,KMAR NO,KONGSBERG MARITIME,2026-12-26,,BBG001SLSLC0
@@ -2777,8 +2779,10 @@ Everyday economy,Industrial supplies,MIDD,MIDDLEBY CORP COMMON STOCK USD.01,2026
 Everyday economy,Industrial supplies,MFP,MIDERA FOOD PROCESSI INC COMMON STOCK,2026-12-26,"Food, drinks and tobacco",BBG01Y76YV43
 Everyday economy,Industrial supplies,MSA,MSA SAFETY INC,2026-12-26,,BBG001S5TCN2
 Everyday economy,Industrial supplies,MSM,"MSC Industrial Direct Co., Inc. (Class A)",2026-12-26,,BBG001S5TD87
+Everyday economy,Industrial supplies,NSSC,Napco Security Technologies Inc,2026-12-26,,BBG001S5TR13
 Everyday economy,Industrial supplies,603699 C1,"NEWAY VALVE SUZHOU CO., LTD. A SHARES",2026-12-26,,BBG001TWVSD5
 Everyday economy,Industrial supplies,OTIS,OTIS WORLDWIDE,2026-12-26,,BBG00RP60LN7
+Everyday economy,Industrial supplies,REZI,RESIDEO TECHNOLOGIES INC,2026-12-26,,BBG00HY28L05
 Everyday economy,Industrial supplies,028260 KS,SAMSUNG C&T CORP,2026-12-26,,BBG001SD2CM5
 Everyday economy,Industrial supplies,034730 KS,"SK, INC.",2026-12-26,,BBG001SCK8M6
 Everyday economy,Industrial supplies,SNA,Snap-on Inc,2026-12-26,,BBG001S5W688
@@ -2799,6 +2803,7 @@ Robots and transport,Car parts and tires,601799 C1,CHANGZHOU XINGYU,2026-12-26,,
 Robots and transport,Car parts and tires,CPS,COOPER STANDARD HOLDINGS,2026-12-26,,BBG001SRCY63
 Robots and transport,Car parts and tires,DAN,DANA INC,2026-12-26,,BBG001SRW699
 Robots and transport,Car parts and tires,DCH,DAUCH CORPORATION,2026-12-26,,BBG001S9DR67
+Robots and transport,Car parts and tires,6902 JP,DENSO Corporation,2026-12-26,,BBG001S6BG50
 Robots and transport,Car parts and tires,FRVIA FP,FORVIA,2026-12-26,,BBG001S68852
 Robots and transport,Car parts and tires,FOXF,Fox Factory Holding Corp,2026-12-26,,BBG004T7VS71
 Robots and transport,Car parts and tires,3606 HK,Fuyao Glass Industry Group Co Ltd,2026-12-26,,BBG0089TNQZ8
@@ -2807,6 +2812,8 @@ Robots and transport,Car parts and tires,GNTX,Gentex Corp,2026-12-26,Self-drivin
 Robots and transport,Car parts and tires,THRM,GENTHERM INC,2026-12-26,,BBG001SF8XY5
 Robots and transport,Car parts and tires,GT,Goodyear Tire & Rubber Co/The,2026-12-26,,BBG001S5RQ62
 Robots and transport,Car parts and tires,161390 KS,"HANKOOK TIRE & TECHNOLOGY CO., LTD.",2026-12-26,,BBG002Y0WN47
+Robots and transport,Car parts and tires,204320 KS,HL Mando Corporation,2026-12-26,,BBG0069GM6Q5
+Robots and transport,Car parts and tires,012330 KS,Hyundai Mobis,2026-12-26,,BBG001S7CQQ2
 Robots and transport,Car parts and tires,LEA,LEAR CORP,2026-12-26,Electric cars,BBG001T60092
 Robots and transport,Car parts and tires,603766 C1,LONCIN MOTOR CO LTD,2026-12-26,,BBG001TYKQR2
 Robots and transport,Car parts and tires,MGA,Magna International Inc.,2026-12-26,Self-driving; Electric cars,BBG001S5SY91
@@ -2816,13 +2823,18 @@ Robots and transport,Car parts and tires,601689 C1,Ningbo Tuopu Group Co Ltd,202
 Robots and transport,Car parts and tires,7287 JP,NIPPON SEIKI LTD,2026-12-26,,BBG001S6GSV0
 Robots and transport,Car parts and tires,PHIN,PHINIA INC COMMON STOCK USD.01,2026-12-26,Electric cars,BBG01F6N6NP4
 Robots and transport,Car parts and tires,437730 KS,SAMHYUN CO LTD,2026-12-26,,BBG002MX08W5
+Robots and transport,Car parts and tires,SHA0 GR,Schaeffler AG,2026-12-26,,BBG00B8G2KV0
 Robots and transport,Car parts and tires,300100 CH,SHUANGLIN CO LTD-A,2026-12-26,,BBG001T8R865
 Robots and transport,Car parts and tires,STRT,STRATTEC SECURITY CORP,2026-12-26,,BBG001S7L604
+Robots and transport,Car parts and tires,301656 C2,Suzhou Inovance Automotive Co Ltd,2026-12-26,,BBG01RL17NH7
 Robots and transport,Car parts and tires,6995 JP,TOKAI RIKA,2026-12-26,,BBG001S6FRY0
 Robots and transport,Car parts and tires,1319 TT,TONG YANG INDUSTRY LTD,2026-12-26,,BBG001S8FL60
 Robots and transport,Car parts and tires,7313 JP,TS TECH LTD,2026-12-26,,BBG001SF4VS0
 Robots and transport,Car parts and tires,UNOMIND,"UNO MINDA, LTD.",2026-12-26,,BBG001SBYP36
+Robots and transport,Car parts and tires,FR FP,Valeo S.A.,2026-12-26,,BBG001S69SH4
 Robots and transport,Car parts and tires,VC,VISTEON CORP,2026-12-26,Self-driving,BBG001TCM086
+Robots and transport,Car parts and tires,002472 CH,Zhejiang Shuanghuan Driveline Co Ltd,2026-12-26,,BBG001T95ZW8
+Robots and transport,Car parts and tires,301550 C2,Zhejiang Sling Intelligent Drive Group,2026-12-26,,BBG00CF68K64
 Robots and transport,Car parts and tires,002249 CH,ZHONGSHAN BROAD OCEAN MOTO-A,2026-12-26,,BBG001SV6MJ3
 Optics and parts,Screens and displays,000725 C2,BOE Technology Group Co Ltd,2026-12-26,,BBG001SJW7T3
 Optics and parts,Screens and displays,DAKT,Daktronics Inc,2026-12-26,,BBG001S7N3Z1
@@ -2830,72 +2842,56 @@ Optics and parts,Screens and displays,688538 CH,Everdisplay Optronics Shanghai C
 Optics and parts,Screens and displays,002841 CH,Guangzhou Shiyuan Electronic Technology Co Ltd,2026-12-26,,BBG001TZH1S7
 Optics and parts,Screens and displays,001399 CH,HKC Corp Ltd,2026-12-26,,BBG001TQYQH5
 Optics and parts,Screens and displays,600707 CH,IRICO Display Devices Co Ltd,2026-12-26,,BBG001S90MB6
+Optics and parts,Screens and displays,KOPN,Kopin Corp,2026-12-26,,BBG001S6DD46
 Optics and parts,Screens and displays,,LEYARD OPTOELECTRONIC (A) (SC SZ),2026-12-26,,BBG002B7Q8B9
 Optics and parts,Screens and displays,000100 C2,TCL Technology Group Corp,2026-12-26,,BBG001SL0ST7
 Optics and parts,Screens and displays,000050 CH,Tianma Microelectronics Co Ltd,2026-12-26,,BBG001SJWLG6
+Optics and parts,Screens and displays,OLED,Universal Display Corp,2026-12-26,,BBG001S5V9H3
 Other,Other,ADEA,Adeia Inc,2026-12-26,Games and streaming,BBG00RBFBL78
 Other,Other,ADIG,ADI Global Distribution Inc,2026-12-26,,BBG01WF7KCM3
-Other,Other,ADT,ADT INC,2026-12-26,,BBG001S6VGG6
 Other,Other,AGIO UQ,Agios Pharmaceuticals Inc,2026-12-26,,BBG001T8R687
-Other,Other,ALRM,Alarm.com Holdings Inc,2026-12-26,,BBG007GNPYZ6
 Other,Other,668 HK,ANKER INNOVATIONS,2026-12-26,,BBG020Q2S897
 Other,Other,AQST,Aquestive Therapeutics Inc,2026-12-26,,BBG00L9HP1R7
 Other,Other,688775 CH,ARASHI VISION INC-A,2026-12-26,Creative software,BBG00DP86X70
 Other,Other,ARLO,Arlo Technologies Inc,2026-12-26,,BBG00K88DTJ1
-Other,Other,AVIR,Atea Pharmaceuticals Inc,2026-12-26,,BBG00TZNCJ84
-Other,Other,688169 C1,BEIJING ROBOROCK TECHNOLOG-A,2026-12-26,,BBG00NV8CCJ7
 Other,Other,BLTE,BELITE BIO INC   ADR ADR USD.0001,2026-12-26,,BBG016LJYTW4
-Other,Other,BBIO,Bridgebio Pharma Inc,2026-12-26,,BBG00P9KDZL5
 Other,Other,DTSFPV2,Disruptive Technology Solutions (private),2026-12-26,,PRIVATE:DISRUPTIVE_TECHNOLOGY_SOLUTIONS
 Other,Other,DUOL,DUOLINGO INC USD 0.0001,2026-12-26,Creative software,BBG003D4V960
 Other,Other,KODK,EASTMAN KODAK CO,2026-12-26,,BBG0057GTGB6
-Other,Other,603486 C1,ECOVACS ROBOTICS CO LTD-A,2026-12-26,,BBG00FZFHJT3
-Other,Other,ENTA,Enanta Pharmaceuticals Inc,2026-12-26,,BBG001V9NSC3
 Other,Other,ETON,ETON PHARMACEUTICALS INC,2026-12-26,,BBG00H0KCMW0
 Other,Other,,FAR EAST INDUSTRIAL STOCK (A) (SC SZ),2026-12-26,,PRIVATE:FAR_EAST_INDUSTRIAL_STOCK_A_SC_SZ
-Other,Other,GALD,GALDERMA GROUP AG,2026-12-26,,BBG01LYFLBY6
 Other,Other,GRMN,Garmin Ltd,2026-12-26,,BBG001SG0H12
 Other,Other,GEVO,Gevo Inc,2026-12-26,,BBG001T5KFK6
 Other,Other,GPRO,GoPro Inc,2026-12-26,,BBG001V0YJ76
 Other,Other,GPRE UQ,Green Plains Inc,2026-12-26,,BBG001SPVM17
-Other,Other,6690 HK,HAIER SMART HOME CO LTD-H,2026-12-26,,BBG00Y6QRDN8
 Other,Other,HALO,Halozyme Therapeutics Inc,2026-12-26,,BBG001SGX585
 Other,Other,300255 C2,Hebei Changshan Biochemical Pharmaceuti,2026-12-26,,BBG001TY1VC8
 Other,Other,HPQ,HP Inc,2026-12-26,AI servers; 3D printing,BBG001S6W7N7
 Other,Other,HUMA,Humacyte Inc,2026-12-26,,BBG00XPPT7T6
 Other,Other,IMMR,Immersion Corp,2026-12-26,,BBG001SD4N12
 Other,Other,INVA,Innoviva Inc,2026-12-26,,BBG001SF23V0
+Other,Other,IDCC,InterDigital Inc,2026-12-26,,BBG001S8DV79
 Other,Other,IRWD,Ironwood Pharmaceuticals Inc,2026-12-26,,BBG001SNZLM7
 Other,Other,KOD,KODIAK SCIENCES INC COMMON STOCK USD.0001,2026-12-26,,BBG00BVR0D11
 Other,Other,LAUR,LAUREATE EDUCATION INC COMMON STOCK USD.001,2026-12-26,,BBG00B4Z2YY9
 Other,Other,LENZ,LENZ Therapeutics Inc,2026-12-26,,BBG00XDH4P05
-Other,Other,066570 KS,LG Electronics Inc.,2026-12-26,,BBG001SKG0B2
 Other,Other,LIF,Life360 Inc,2026-12-26,AI and online health,BBG00256NGD1
 Other,Other,LGND,LIGAND PHARMACEUTICALS,2026-12-26,,BBG001S8CH99
 Other,Other,MAAS,MAASE INC-A,2026-12-26,,BBG00MNFN6H5
 Other,Other,MCFT,MasterCraft Boat Holdings Inc,2026-12-26,,BBG002ZYLPP6
 Other,Other,MDWD,MediWound Ltd,2026-12-26,,BBG005ZPKSG3
-Other,Other,000333 C2,"MIDEA GROUP CO., LTD. A SHARES",2026-12-26,,BBG001SN4SP3
-Other,Other,NSSC,Napco Security Technologies Inc,2026-12-26,,BBG001S5TR13
 Other,Other,9901 HK,NEW ORIENTAL EDUCATION & TEC,2026-12-26,,BBG001SJC9C9
-Other,Other,2200963,OMNIAB INC - 12.5 EARNOUT,2026-12-26,,UNMATCHED:OMNIAB_INC_12_5_EARNOUT
-Other,Other,2200964,OMNIAB INC - 15.00 EARNOU,2026-12-26,,UNMATCHED:OMNIAB_INC_15_00_EARNOU
 Other,Other,OPK,OPKO Health Inc,2026-12-26,,BBG001SD4254
 Other,Other,OWLT,OWLET INC,2026-12-26,,BBG00XM9SMK2
 Other,Other,002180 CH,Pantum Technology Co Ltd,2026-12-26,,BBG001T00914
-Other,Other,9A9OA92,PFD SB TECHNOLOGY INC SERIES E PFD,2026-12-26,,UNMATCHED:PFD_SB_TECHNOLOGY_INC_SERIES_E_PFD
-Other,Other,6446 TT,PharmaEssentia Corp,2026-12-26,,BBG0063GF1X2
 Other,Other,PLEJD SS,PLEJD AB,2026-12-26,,BBG006XY6PH5
-Other,Other,REZI,RESIDEO TECHNOLOGIES INC,2026-12-26,,BBG00HY28L05
+Other,Other,6724 JP,Seiko Epson Corp,2026-12-26,,BBG001SLFYY2
 Other,Other,688036 CH,SHENZHEN TRANSSION HOLDING-A,2026-12-26,,BBG00HMKCR28
 Other,Other,BX9K0K1,SMARTFIT ESCOLA,2026-12-26,,BBG0272S5FD5
 Other,Other,SMFT3,SMARTFIT ESCOLA DE GINASTICA E DANCA SA,2026-12-26,,BBG00CLG6X41
-Other,Other,SMRT,SMARTRENT INC,2026-12-26,,BBG00Z0H9PZ1
 Other,Other,SWBI,Smith & Wesson Brands Inc,2026-12-26,,BBG001S6MNG1
 Other,Other,SONO,Sonos Inc,2026-12-26,,BBG001SRR9R9
-Other,Other,SPRB,Spruce Biosciences Inc,2026-12-26,,BBG00HYZ1559
 Other,Other,SGP,SPYGLASS PHARMA INC COMMON STOCK USD.00001,2026-12-26,,BBG01HDDMDT4
-Other,Other,SUGI IJ,SUGIH ENERGY,2026-12-26,,BBG001SK0H13
 Other,Other,,SUZHOU A (HK-C),2026-12-26,,PRIVATE:SUZHOU_A_HK_C
 Other,Other,TARS,TARSUS PHARMACEUTICALS IN,2026-12-26,,BBG00RB9BNR6
 Other,Other,TRVI,TREVI THERAPEUTICS INC COMMON STOCK,2026-12-26,,BBG003QGQRC8
