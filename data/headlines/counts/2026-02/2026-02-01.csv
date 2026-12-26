@@ -1,0 +1,160 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-02-01,BBC,gdelt,,0,0,0,94
+2026-02-01,BBC,gdelt,Wind and geothermal,1,0,0,0
+2026-02-01,Business Insider,gdelt,,0,0,0,35
+2026-02-01,Business Insider,gdelt,AI agents and automation,1,0,0,0
+2026-02-01,Business Insider,gdelt,Aircraft parts,0,0,1,0
+2026-02-01,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-02-01,Business Insider,gdelt,Big banks,0,1,0,0
+2026-02-01,Business Insider,gdelt,Big drug makers,0,0,1,0
+2026-02-01,Business Insider,gdelt,Card payments,0,0,1,0
+2026-02-01,Business Insider,gdelt,Crypto and trading apps,1,1,0,0
+2026-02-01,Business Insider,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-02-01,Business Insider,gdelt,Phone and cable companies,0,0,1,0
+2026-02-01,Business Insider,gdelt,Restaurants,1,1,0,0
+2026-02-01,Business Insider,gdelt,Rockets,0,0,1,0
+2026-02-01,Business Insider,gdelt,Self-driving,1,0,0,0
+2026-02-01,CNBC,gdelt,,0,0,0,30
+2026-02-01,CNBC,gdelt,AI and online health,0,0,1,0
+2026-02-01,CNBC,gdelt,AI decision software,0,0,1,0
+2026-02-01,CNBC,gdelt,AI model makers,1,0,0,0
+2026-02-01,CNBC,gdelt,AI processors,0,0,3,0
+2026-02-01,CNBC,gdelt,Aircraft parts,0,0,1,0
+2026-02-01,CNBC,gdelt,Batteries and storage,0,0,1,0
+2026-02-01,CNBC,gdelt,Big banks,0,0,1,0
+2026-02-01,CNBC,gdelt,Big defense,0,0,1,0
+2026-02-01,CNBC,gdelt,Big drug makers,0,1,1,0
+2026-02-01,CNBC,gdelt,Chemicals and packaging,0,0,1,0
+2026-02-01,CNBC,gdelt,Chip design software,0,0,1,0
+2026-02-01,CNBC,gdelt,Chip factories,0,0,1,0
+2026-02-01,CNBC,gdelt,Chip testing and packaging,0,0,1,0
+2026-02-01,CNBC,gdelt,Coding tools,0,0,1,0
+2026-02-01,CNBC,gdelt,Connectors and small parts,0,0,1,0
+2026-02-01,CNBC,gdelt,Cooling,0,0,1,0
+2026-02-01,CNBC,gdelt,Crypto and trading apps,2,0,1,0
+2026-02-01,CNBC,gdelt,Custom AI chips,0,0,1,0
+2026-02-01,CNBC,gdelt,Data center landlords,0,0,1,0
+2026-02-01,CNBC,gdelt,Device protection,0,0,1,0
+2026-02-01,CNBC,gdelt,Electric cars,1,0,1,0
+2026-02-01,CNBC,gdelt,Everyday chips,0,0,1,0
+2026-02-01,CNBC,gdelt,Factory automation,1,0,1,0
+2026-02-01,CNBC,gdelt,"Food, drinks and tobacco",0,0,2,0
+2026-02-01,CNBC,gdelt,Games and streaming,0,0,1,0
+2026-02-01,CNBC,gdelt,Gene reading machines,0,0,1,0
+2026-02-01,CNBC,gdelt,Giant cloud companies,1,1,0,0
+2026-02-01,CNBC,gdelt,"Gold, silver and platinum",3,0,0,0
+2026-02-01,CNBC,gdelt,Grid equipment,0,0,1,0
+2026-02-01,CNBC,gdelt,Hospitals and health insurers,0,0,1,0
+2026-02-01,CNBC,gdelt,IT services,0,0,1,0
+2026-02-01,CNBC,gdelt,Immune system drugs,0,0,1,0
+2026-02-01,CNBC,gdelt,Industrial supplies,1,0,1,0
+2026-02-01,CNBC,gdelt,Insurance,0,0,1,0
+2026-02-01,CNBC,gdelt,Investment firms,0,0,2,0
+2026-02-01,CNBC,gdelt,Lab tools,0,0,1,0
+2026-02-01,CNBC,gdelt,Medical devices,0,0,1,0
+2026-02-01,CNBC,gdelt,Oil producers and refiners,1,0,2,0
+2026-02-01,CNBC,gdelt,On-device AI chips,0,0,1,0
+2026-02-01,CNBC,gdelt,On-site power,0,0,1,0
+2026-02-01,CNBC,gdelt,Optical transceivers,0,0,1,0
+2026-02-01,CNBC,gdelt,Payment apps,0,0,1,0
+2026-02-01,CNBC,gdelt,RNA drugs,0,0,1,0
+2026-02-01,CNBC,gdelt,Regular utilities,0,0,1,0
+2026-02-01,CNBC,gdelt,Restaurants,0,0,2,0
+2026-02-01,CNBC,gdelt,Ride share and delivery,0,0,1,0
+2026-02-01,CNBC,gdelt,Solar,0,0,1,0
+2026-02-01,CNBC,gdelt,Stock exchanges and data,1,0,1,0
+2026-02-01,CNBC,gdelt,Stores,0,0,2,0
+2026-02-01,CNBC,gdelt,Warehouse robots,0,0,1,0
+2026-02-01,CNBC,gdelt,Weight loss drugs,0,0,2,0
+2026-02-01,CNN,gdelt,,0,0,0,30
+2026-02-01,CNN,gdelt,Giant cloud companies,0,1,0,0
+2026-02-01,CNN,gdelt,News and TV,1,0,0,0
+2026-02-01,CNN,gdelt,Rockets,0,0,1,0
+2026-02-01,Forbes,gdelt,,0,0,0,154
+2026-02-01,Forbes,gdelt,AI agents and automation,2,0,0,0
+2026-02-01,Forbes,gdelt,AI model makers,2,0,0,0
+2026-02-01,Forbes,gdelt,AI processors,0,0,4,0
+2026-02-01,Forbes,gdelt,Big defense,0,0,2,0
+2026-02-01,Forbes,gdelt,Big drug makers,1,0,0,0
+2026-02-01,Forbes,gdelt,Card payments,1,0,1,0
+2026-02-01,Forbes,gdelt,Chip factories,0,0,1,0
+2026-02-01,Forbes,gdelt,Cloud and remote access security,1,0,0,0
+2026-02-01,Forbes,gdelt,Crypto and trading apps,2,2,0,0
+2026-02-01,Forbes,gdelt,Data protection and backup,1,0,0,0
+2026-02-01,Forbes,gdelt,Device protection,1,0,0,0
+2026-02-01,Forbes,gdelt,Drones,1,0,0,0
+2026-02-01,Forbes,gdelt,Electric cars,1,0,0,0
+2026-02-01,Forbes,gdelt,Finding weak spots,1,0,0,0
+2026-02-01,Forbes,gdelt,Firewalls,1,0,0,0
+2026-02-01,Forbes,gdelt,Flash and hard drives,1,0,0,0
+2026-02-01,Forbes,gdelt,Giant cloud companies,0,1,2,0
+2026-02-01,Forbes,gdelt,"Household, beauty and toy brands",0,1,0,0
+2026-02-01,Forbes,gdelt,IT services,0,0,2,0
+2026-02-01,Forbes,gdelt,Insurance,0,0,1,0
+2026-02-01,Forbes,gdelt,Investment firms,0,0,2,0
+2026-02-01,Forbes,gdelt,News and TV,2,0,0,0
+2026-02-01,Forbes,gdelt,Oil producers and refiners,0,0,1,0
+2026-02-01,Forbes,gdelt,Payment apps,1,0,1,0
+2026-02-01,Forbes,gdelt,Regular utilities,1,0,0,0
+2026-02-01,Forbes,gdelt,Stores,0,0,1,0
+2026-02-01,Forbes,gdelt,Uranium,0,0,1,0
+2026-02-01,Fortune,gdelt,,0,0,0,26
+2026-02-01,Fortune,gdelt,AI model makers,1,0,0,0
+2026-02-01,Fortune,gdelt,AI processors,0,0,1,0
+2026-02-01,Fortune,gdelt,"Airlines, hotels, travel and casinos",0,1,0,0
+2026-02-01,Fortune,gdelt,Big banks,0,0,1,0
+2026-02-01,Fortune,gdelt,Data center builders,1,0,0,0
+2026-02-01,Fortune,gdelt,Data center landlords,1,0,0,0
+2026-02-01,Fortune,gdelt,Electric cars,0,0,2,0
+2026-02-01,Fortune,gdelt,Factory automation,0,0,1,0
+2026-02-01,Fortune,gdelt,Giant cloud companies,0,2,2,0
+2026-02-01,Fortune,gdelt,Investment firms,0,0,2,0
+2026-02-01,Fortune,gdelt,Medical devices,0,0,1,0
+2026-02-01,Fortune,gdelt,Oil producers and refiners,1,0,0,0
+2026-02-01,Fortune,gdelt,"Railroads, trucking and shipping",0,1,0,0
+2026-02-01,Fortune,gdelt,Ride share and delivery,0,0,1,0
+2026-02-01,Fortune,gdelt,Rockets,0,1,1,0
+2026-02-01,Fortune,gdelt,Stores,0,1,2,0
+2026-02-01,Los Angeles Times,gdelt,,0,0,0,41
+2026-02-01,Los Angeles Times,gdelt,Data center landlords,1,0,0,0
+2026-02-01,Los Angeles Times,gdelt,Grid equipment,0,0,2,0
+2026-02-01,Los Angeles Times,gdelt,Regular utilities,0,0,1,0
+2026-02-01,Morningstar,gdelt,,0,0,0,13
+2026-02-01,Morningstar,gdelt,AI decision software,0,0,1,0
+2026-02-01,Morningstar,gdelt,AI processors,0,0,1,0
+2026-02-01,Morningstar,gdelt,Aircraft parts,0,1,0,0
+2026-02-01,Morningstar,gdelt,Clothes and shoes,0,0,1,0
+2026-02-01,Morningstar,gdelt,Crypto and trading apps,1,0,0,0
+2026-02-01,Morningstar,gdelt,Custom AI chips,0,0,1,0
+2026-02-01,Morningstar,gdelt,"Food, drinks and tobacco",0,0,1,0
+2026-02-01,Morningstar,gdelt,Giant cloud companies,0,2,0,0
+2026-02-01,Morningstar,gdelt,"Gold, silver and platinum",2,0,0,0
+2026-02-01,Morningstar,gdelt,Online shopping,1,0,0,0
+2026-02-01,Morningstar,gdelt,"Railroads, trucking and shipping",0,0,1,0
+2026-02-01,Morningstar,gdelt,Restaurants,0,0,1,0
+2026-02-01,Morningstar,gdelt,Ride share and delivery,1,0,1,0
+2026-02-01,Morningstar,gdelt,Stores,0,0,1,0
+2026-02-01,New York Times,gdelt,,0,0,0,1
+2026-02-01,Nikkei Asia,gdelt,,0,0,0,15
+2026-02-01,Nikkei Asia,gdelt,3D printing,1,0,0,0
+2026-02-01,TechCrunch,gdelt,,0,0,0,8
+2026-02-01,TechCrunch,gdelt,AI model makers,1,0,0,0
+2026-02-01,TechCrunch,gdelt,AI processors,0,0,1,0
+2026-02-01,TechCrunch,gdelt,Data center landlords,0,0,1,0
+2026-02-01,TechCrunch,gdelt,Giant cloud companies,0,0,1,0
+2026-02-01,TechCrunch,gdelt,Investment firms,0,0,2,0
+2026-02-01,TechCrunch,gdelt,Rockets,0,0,3,0
+2026-02-01,The Guardian,gdelt,,0,0,0,98
+2026-02-01,The Guardian,gdelt,Cancer drugs,1,0,0,0
+2026-02-01,The Guardian,gdelt,Giant cloud companies,0,0,2,0
+2026-02-01,The Guardian,gdelt,Grid builders,1,0,0,0
+2026-02-01,The Guardian,gdelt,Grid equipment,1,0,1,0
+2026-02-01,The Guardian,gdelt,Hospitals and health insurers,1,0,0,0
+2026-02-01,The Guardian,gdelt,Oil producers and refiners,0,0,1,0
+2026-02-01,The Guardian,gdelt,Rare earths,1,0,0,0
+2026-02-01,The Guardian,gdelt,Real estate,2,0,0,0
+2026-02-01,The Guardian,gdelt,Stores,0,0,1,0
+2026-02-01,The Guardian,gdelt,Vaccines,2,0,0,0
+2026-02-01,The Verge,gdelt,,0,0,0,8
+2026-02-01,The Verge,gdelt,AI model makers,1,0,0,0
+2026-02-01,The Verge,gdelt,Restaurants,0,0,1,0

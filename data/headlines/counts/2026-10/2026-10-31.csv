@@ -1,0 +1,88 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-10-31,BBC,gdelt,,0,0,0,91
+2026-10-31,BBC,gdelt,AI cloud renters,1,0,0,0
+2026-10-31,BBC,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-31,BBC,gdelt,Crypto and trading apps,1,0,0,0
+2026-10-31,BBC,gdelt,Grid equipment,0,0,1,0
+2026-10-31,BBC,gdelt,Industrial supplies,1,0,0,0
+2026-10-31,Business Insider,gdelt,,0,0,0,34
+2026-10-31,Business Insider,gdelt,AI agents and automation,1,0,0,0
+2026-10-31,Business Insider,gdelt,AI model makers,1,0,0,0
+2026-10-31,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-31,Business Insider,gdelt,Big drug makers,0,0,2,0
+2026-10-31,Business Insider,gdelt,Business apps,0,1,0,0
+2026-10-31,Business Insider,gdelt,Cancer drugs,1,0,0,0
+2026-10-31,Business Insider,gdelt,Card payments,0,0,1,0
+2026-10-31,Business Insider,gdelt,Crypto and trading apps,1,0,0,0
+2026-10-31,Business Insider,gdelt,Electric cars,0,1,0,0
+2026-10-31,Business Insider,gdelt,Flying taxis,1,0,0,0
+2026-10-31,Business Insider,gdelt,Investment firms,0,0,1,0
+2026-10-31,Business Insider,gdelt,Rockets,0,1,2,0
+2026-10-31,Business Insider,gdelt,Weight loss drugs,0,0,1,0
+2026-10-31,CNBC,gdelt,,0,0,0,30
+2026-10-31,CNBC,gdelt,3D printing,1,0,0,0
+2026-10-31,CNBC,gdelt,AI agents and automation,1,0,0,0
+2026-10-31,CNBC,gdelt,AI model makers,2,0,0,0
+2026-10-31,CNBC,gdelt,AI processors,0,0,2,0
+2026-10-31,CNBC,gdelt,Aircraft parts,0,0,1,0
+2026-10-31,CNBC,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-31,CNBC,gdelt,Chip factories,0,1,2,0
+2026-10-31,CNBC,gdelt,Crypto and trading apps,3,0,0,0
+2026-10-31,CNBC,gdelt,Data center landlords,1,0,0,0
+2026-10-31,CNBC,gdelt,Electric cars,0,1,0,0
+2026-10-31,CNBC,gdelt,Giant cloud companies,0,0,2,0
+2026-10-31,CNBC,gdelt,Insurance,0,0,1,0
+2026-10-31,CNBC,gdelt,Investment firms,0,0,1,0
+2026-10-31,CNBC,gdelt,Memory chips,0,0,1,0
+2026-10-31,CNBC,gdelt,Oil producers and refiners,1,0,0,0
+2026-10-31,CNBC,gdelt,Phone and cable companies,1,0,0,0
+2026-10-31,CNBC,gdelt,"Railroads, trucking and shipping",0,0,1,0
+2026-10-31,CNBC,gdelt,Restaurants,0,0,2,0
+2026-10-31,CNBC,gdelt,Rockets,0,1,0,0
+2026-10-31,CNBC,gdelt,Weight loss drugs,0,0,1,0
+2026-10-31,Fortune,gdelt,,0,0,0,21
+2026-10-31,Fortune,gdelt,AI agents and automation,2,0,0,0
+2026-10-31,Fortune,gdelt,AI model makers,1,0,0,0
+2026-10-31,Fortune,gdelt,AI servers,0,0,1,0
+2026-10-31,Fortune,gdelt,Big defense,0,0,1,0
+2026-10-31,Fortune,gdelt,Card payments,0,0,1,0
+2026-10-31,Fortune,gdelt,Chip factories,0,0,1,0
+2026-10-31,Fortune,gdelt,Chip-making machines,0,1,0,0
+2026-10-31,Fortune,gdelt,"Food, drinks and tobacco",0,1,0,0
+2026-10-31,Fortune,gdelt,Giant cloud companies,1,0,2,0
+2026-10-31,Fortune,gdelt,IT services,0,0,1,0
+2026-10-31,Fortune,gdelt,Investment firms,0,0,1,0
+2026-10-31,Fortune,gdelt,Oil producers and refiners,0,1,1,0
+2026-10-31,Fortune,gdelt,Rockets,0,0,4,0
+2026-10-31,Fortune,gdelt,Stores,0,0,1,0
+2026-10-31,Fortune,gdelt,Weight loss drugs,0,0,1,0
+2026-10-31,Investor's Business Daily,gdelt,,0,0,0,1
+2026-10-31,Investor's Business Daily,gdelt,AI model makers,1,0,0,0
+2026-10-31,Investor's Business Daily,gdelt,Giant cloud companies,0,1,0,0
+2026-10-31,Los Angeles Times,gdelt,,0,0,0,37
+2026-10-31,Los Angeles Times,gdelt,Grid equipment,0,0,1,0
+2026-10-31,Morningstar,gdelt,,0,0,0,12
+2026-10-31,Morningstar,gdelt,AI model makers,1,0,0,0
+2026-10-31,Morningstar,gdelt,AI processors,0,1,0,0
+2026-10-31,New York Times,gdelt,,0,0,0,4
+2026-10-31,Nikkei Asia,gdelt,,0,0,0,15
+2026-10-31,Nikkei Asia,gdelt,Industrial supplies,1,0,0,0
+2026-10-31,Nikkei Asia,gdelt,Memory chips,0,0,1,0
+2026-10-31,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-10-31,TechCrunch,gdelt,,0,0,0,8
+2026-10-31,TechCrunch,gdelt,AI model makers,1,0,0,0
+2026-10-31,TechCrunch,gdelt,AI processors,0,1,0,0
+2026-10-31,TechCrunch,gdelt,Data center landlords,2,0,0,0
+2026-10-31,TechCrunch,gdelt,Giant cloud companies,0,0,2,0
+2026-10-31,TechCrunch,gdelt,On-device AI chips,0,1,0,0
+2026-10-31,TechCrunch,gdelt,Rockets,0,0,2,0
+2026-10-31,The Guardian,gdelt,,0,0,0,82
+2026-10-31,The Guardian,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-31,The Guardian,gdelt,Chemicals and packaging,1,0,0,0
+2026-10-31,The Guardian,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-10-31,The Guardian,gdelt,Nuclear plant owners,0,0,1,0
+2026-10-31,The Guardian,gdelt,Phone and cable companies,0,0,1,0
+2026-10-31,The Guardian,gdelt,Rockets,0,0,2,0
+2026-10-31,The Guardian,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
+2026-10-31,The Guardian,gdelt,Wind and geothermal,1,0,0,0
+2026-10-31,The Verge,gdelt,,0,0,0,10

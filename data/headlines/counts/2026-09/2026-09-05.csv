@@ -1,0 +1,81 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-09-05,BBC,gdelt,,0,0,0,87
+2026-09-05,BBC,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-09-05,BBC,gdelt,Investment firms,0,0,1,0
+2026-09-05,BBC,gdelt,"Railroads, trucking and shipping",2,0,0,0
+2026-09-05,Business Insider,gdelt,,0,0,0,29
+2026-09-05,Business Insider,gdelt,AI agents and automation,1,0,0,0
+2026-09-05,Business Insider,gdelt,AI model makers,2,0,0,0
+2026-09-05,Business Insider,gdelt,Business apps,1,0,0,0
+2026-09-05,Business Insider,gdelt,Cancer drugs,1,0,0,0
+2026-09-05,Business Insider,gdelt,Chip-making machines,0,0,1,0
+2026-09-05,Business Insider,gdelt,Flying taxis,1,0,0,0
+2026-09-05,Business Insider,gdelt,Giant cloud companies,0,0,1,0
+2026-09-05,Business Insider,gdelt,Investment firms,1,0,1,0
+2026-09-05,Business Insider,gdelt,Ride share and delivery,1,0,0,0
+2026-09-05,Business Insider,gdelt,Stores,0,0,1,0
+2026-09-05,CNBC,gdelt,,0,0,0,24
+2026-09-05,CNBC,gdelt,AI model makers,1,0,0,0
+2026-09-05,CNBC,gdelt,AI processors,0,0,1,0
+2026-09-05,CNBC,gdelt,China internet,0,0,1,0
+2026-09-05,CNBC,gdelt,Cloud and remote access security,1,0,0,0
+2026-09-05,CNBC,gdelt,Crypto and trading apps,0,1,0,0
+2026-09-05,CNBC,gdelt,Custom AI chips,0,0,1,0
+2026-09-05,CNBC,gdelt,Data center builders,1,0,0,0
+2026-09-05,CNBC,gdelt,Data center landlords,2,0,0,0
+2026-09-05,CNBC,gdelt,Data protection and backup,1,0,0,0
+2026-09-05,CNBC,gdelt,Device protection,1,0,0,0
+2026-09-05,CNBC,gdelt,Finding weak spots,1,0,0,0
+2026-09-05,CNBC,gdelt,Firewalls,1,0,1,0
+2026-09-05,CNBC,gdelt,Giant cloud companies,0,0,1,0
+2026-09-05,CNBC,gdelt,Insurance,0,0,1,0
+2026-09-05,CNBC,gdelt,Investment firms,0,0,1,0
+2026-09-05,CNBC,gdelt,Oil producers and refiners,2,0,0,0
+2026-09-05,CNBC,gdelt,"Railroads, trucking and shipping",3,0,0,0
+2026-09-05,CNBC,gdelt,Ride share and delivery,0,1,0,0
+2026-09-05,CNBC,gdelt,Rockets,0,0,1,0
+2026-09-05,CNBC,gdelt,Stores,0,0,1,0
+2026-09-05,CNBC,gdelt,Wind and geothermal,1,0,0,0
+2026-09-05,CNN,gdelt,,0,0,0,19
+2026-09-05,CNN,gdelt,"Railroads, trucking and shipping",2,0,0,0
+2026-09-05,CNN,gdelt,Rockets,0,0,1,0
+2026-09-05,Fortune,gdelt,,0,0,0,18
+2026-09-05,Fortune,gdelt,AI model makers,1,0,0,0
+2026-09-05,Fortune,gdelt,AI processors,0,0,1,0
+2026-09-05,Fortune,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-09-05,Fortune,gdelt,Wind and geothermal,1,0,0,0
+2026-09-05,Investor's Business Daily,gdelt,,0,0,0,1
+2026-09-05,Investor's Business Daily,gdelt,Business apps,0,1,0,0
+2026-09-05,Investor's Business Daily,gdelt,Investment firms,0,0,1,0
+2026-09-05,Los Angeles Times,gdelt,,0,0,0,30
+2026-09-05,Los Angeles Times,gdelt,Oil producers and refiners,0,0,1,0
+2026-09-05,Los Angeles Times,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-09-05,Los Angeles Times,gdelt,Self-driving,1,0,0,0
+2026-09-05,Morningstar,gdelt,,0,0,0,13
+2026-09-05,Morningstar,gdelt,AI model makers,1,0,0,0
+2026-09-05,Morningstar,gdelt,AI processors,0,0,1,0
+2026-09-05,Morningstar,gdelt,Chip materials,0,1,0,0
+2026-09-05,Morningstar,gdelt,Cloud and remote access security,0,1,0,0
+2026-09-05,Morningstar,gdelt,Data center landlords,1,0,0,0
+2026-09-05,Morningstar,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-09-05,Morningstar,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-09-05,New York Times,gdelt,,0,0,0,1
+2026-09-05,Nikkei Asia,gdelt,,0,0,0,13
+2026-09-05,Nikkei Asia,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-09-05,Nikkei Asia,gdelt,Memory chips,0,0,1,0
+2026-09-05,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
+2026-09-05,Nikkei Asia,gdelt,Quantum computers,1,0,0,0
+2026-09-05,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-09-05,TechCrunch,gdelt,,0,0,0,5
+2026-09-05,TechCrunch,gdelt,AI model makers,3,0,0,0
+2026-09-05,TechCrunch,gdelt,Giant cloud companies,0,0,1,0
+2026-09-05,TechCrunch,gdelt,On-device AI chips,0,0,1,0
+2026-09-05,The Guardian,gdelt,,0,0,0,81
+2026-09-05,The Guardian,gdelt,Brain drugs,1,0,0,0
+2026-09-05,The Guardian,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-09-05,The Guardian,gdelt,Grid equipment,0,0,1,0
+2026-09-05,The Guardian,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-09-05,The Guardian,gdelt,Ride share and delivery,1,0,0,0
+2026-09-05,The Guardian,gdelt,Rockets,0,0,1,0
+2026-09-05,The Guardian,gdelt,Warehouse robots,0,0,1,0
+2026-09-05,The Verge,gdelt,,0,0,0,6

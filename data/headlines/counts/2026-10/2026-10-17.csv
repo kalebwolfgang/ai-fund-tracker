@@ -1,0 +1,79 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-10-17,BBC,gdelt,,0,0,0,88
+2026-10-17,BBC,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-10-17,BBC,gdelt,Self-driving,1,0,0,0
+2026-10-17,Business Insider,gdelt,,0,0,0,37
+2026-10-17,Business Insider,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
+2026-10-17,Business Insider,gdelt,Big drug makers,0,0,1,0
+2026-10-17,Business Insider,gdelt,Defense electronics,0,0,1,0
+2026-10-17,Business Insider,gdelt,Investment firms,1,0,0,0
+2026-10-17,Business Insider,gdelt,Real estate,1,0,0,0
+2026-10-17,Business Insider,gdelt,Rockets,0,0,2,0
+2026-10-17,Business Insider,gdelt,Stores,0,1,1,0
+2026-10-17,Business Insider,gdelt,Weight loss drugs,0,0,1,0
+2026-10-17,CNBC,gdelt,,0,0,0,17
+2026-10-17,CNBC,gdelt,AI model makers,1,0,0,0
+2026-10-17,CNBC,gdelt,AI processors,0,0,1,0
+2026-10-17,CNBC,gdelt,Big banks,0,0,1,0
+2026-10-17,CNBC,gdelt,Chip-making machines,0,0,1,0
+2026-10-17,CNBC,gdelt,Firewalls,0,0,1,0
+2026-10-17,CNBC,gdelt,Flash and hard drives,0,0,1,0
+2026-10-17,CNBC,gdelt,Games and streaming,0,0,1,0
+2026-10-17,CNBC,gdelt,Giant cloud companies,0,0,2,0
+2026-10-17,CNBC,gdelt,Hospitals and health insurers,0,0,1,0
+2026-10-17,CNBC,gdelt,Insurance,0,0,1,0
+2026-10-17,CNBC,gdelt,Investment firms,1,0,1,0
+2026-10-17,CNBC,gdelt,Web traffic and edge,0,0,1,0
+2026-10-17,CNBC,gdelt,Weight loss drugs,0,0,1,0
+2026-10-17,Fortune,gdelt,,0,0,0,22
+2026-10-17,Fortune,gdelt,AI model makers,2,0,0,0
+2026-10-17,Fortune,gdelt,AI processors,0,0,1,0
+2026-10-17,Fortune,gdelt,AI servers,0,1,0,0
+2026-10-17,Fortune,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
+2026-10-17,Fortune,gdelt,Giant cloud companies,0,0,2,0
+2026-10-17,Fortune,gdelt,IT services,0,0,1,0
+2026-10-17,Fortune,gdelt,Investment firms,0,0,1,0
+2026-10-17,Fortune,gdelt,Oil producers and refiners,1,0,0,0
+2026-10-17,Fortune,gdelt,"Railroads, trucking and shipping",0,0,1,0
+2026-10-17,Fortune,gdelt,Rockets,0,1,3,0
+2026-10-17,Investor's Business Daily,gdelt,,0,0,0,1
+2026-10-17,Investor's Business Daily,gdelt,Business apps,0,1,0,0
+2026-10-17,Investor's Business Daily,gdelt,On-device AI chips,0,1,0,0
+2026-10-17,Los Angeles Times,gdelt,,0,0,0,29
+2026-10-17,Los Angeles Times,gdelt,AI model makers,1,0,0,0
+2026-10-17,Los Angeles Times,gdelt,Electric cars,0,0,1,0
+2026-10-17,Los Angeles Times,gdelt,Flying taxis,1,0,0,0
+2026-10-17,Los Angeles Times,gdelt,Giant cloud companies,0,0,1,0
+2026-10-17,Los Angeles Times,gdelt,Grid equipment,0,0,2,0
+2026-10-17,Los Angeles Times,gdelt,Restaurants,0,0,1,0
+2026-10-17,Los Angeles Times,gdelt,Rockets,0,0,1,0
+2026-10-17,Los Angeles Times,gdelt,Web traffic and edge,0,0,1,0
+2026-10-17,Morningstar,gdelt,,0,0,0,8
+2026-10-17,Morningstar,gdelt,Factory automation,1,0,0,0
+2026-10-17,Morningstar,gdelt,Giant cloud companies,0,1,0,0
+2026-10-17,Morningstar,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-10-17,Morningstar,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-10-17,Morningstar,gdelt,Online shopping,0,1,0,0
+2026-10-17,Morningstar,gdelt,Phone and cable companies,0,0,1,0
+2026-10-17,Morningstar,gdelt,Regular utilities,0,0,1,0
+2026-10-17,Nikkei Asia,gdelt,,0,0,0,11
+2026-10-17,Nikkei Asia,gdelt,China internet,1,0,0,0
+2026-10-17,Nikkei Asia,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-10-17,TechCrunch,gdelt,,0,0,0,5
+2026-10-17,TechCrunch,gdelt,AI model makers,2,0,0,0
+2026-10-17,The Guardian,gdelt,,0,0,0,86
+2026-10-17,The Guardian,gdelt,AI decision software,0,1,0,0
+2026-10-17,The Guardian,gdelt,Aircraft parts,0,1,1,0
+2026-10-17,The Guardian,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
+2026-10-17,The Guardian,gdelt,Card payments,1,0,0,0
+2026-10-17,The Guardian,gdelt,China internet,1,0,0,0
+2026-10-17,The Guardian,gdelt,Clean water,1,0,0,0
+2026-10-17,The Guardian,gdelt,Data center landlords,1,0,0,0
+2026-10-17,The Guardian,gdelt,Electric cars,0,0,1,0
+2026-10-17,The Guardian,gdelt,Hospitals and health insurers,1,0,0,0
+2026-10-17,The Guardian,gdelt,Rockets,0,0,1,0
+2026-10-17,The Verge,gdelt,,0,0,0,11
+2026-10-17,The Verge,gdelt,AI agents and automation,1,0,0,0
+2026-10-17,The Verge,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
+2026-10-17,The Verge,gdelt,Investment firms,0,0,1,0
+2026-10-17,The Verge,gdelt,Stores,0,0,2,0

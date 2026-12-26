@@ -1,0 +1,84 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-12-06,BBC,gdelt,,0,0,0,89
+2026-12-06,BBC,gdelt,Aircraft parts,0,0,1,0
+2026-12-06,BBC,gdelt,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-12-06,BBC,gdelt,Big defense,1,0,0,0
+2026-12-06,BBC,gdelt,Data center landlords,1,0,0,0
+2026-12-06,Business Insider,gdelt,,0,0,0,25
+2026-12-06,Business Insider,gdelt,AI model makers,1,0,0,0
+2026-12-06,Business Insider,gdelt,AI processors,0,1,2,0
+2026-12-06,Business Insider,gdelt,AI servers,0,0,1,0
+2026-12-06,Business Insider,gdelt,Coding tools,1,0,0,0
+2026-12-06,Business Insider,gdelt,Creative software,0,1,0,0
+2026-12-06,Business Insider,gdelt,Finding weak spots,1,0,0,0
+2026-12-06,Business Insider,gdelt,Insurance,0,0,2,0
+2026-12-06,Business Insider,gdelt,Investment firms,0,0,1,0
+2026-12-06,Business Insider,gdelt,Rockets,0,1,0,0
+2026-12-06,Business Insider,gdelt,Stock exchanges and data,1,0,0,0
+2026-12-06,Business Insider,gdelt,Stores,0,0,2,0
+2026-12-06,CNBC,gdelt,,0,0,0,24
+2026-12-06,CNBC,gdelt,AI model makers,2,0,0,0
+2026-12-06,CNBC,gdelt,AI processors,0,2,2,0
+2026-12-06,CNBC,gdelt,Big banks,0,0,1,0
+2026-12-06,CNBC,gdelt,Big drug makers,0,0,1,0
+2026-12-06,CNBC,gdelt,Business apps,1,0,0,0
+2026-12-06,CNBC,gdelt,Chip factories,0,0,1,0
+2026-12-06,CNBC,gdelt,Crypto and trading apps,1,0,0,0
+2026-12-06,CNBC,gdelt,Custom AI chips,0,0,1,0
+2026-12-06,CNBC,gdelt,Device protection,1,0,0,0
+2026-12-06,CNBC,gdelt,Firewalls,1,0,1,0
+2026-12-06,CNBC,gdelt,Giant cloud companies,0,0,2,0
+2026-12-06,CNBC,gdelt,Hospitals and health insurers,0,0,1,0
+2026-12-06,CNBC,gdelt,Investment firms,0,0,1,0
+2026-12-06,CNBC,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-12-06,CNBC,gdelt,Rockets,1,0,1,0
+2026-12-06,CNBC,gdelt,Smart farm and heavy machines,0,0,1,0
+2026-12-06,CNBC,gdelt,Stock exchanges and data,1,0,0,0
+2026-12-06,CNBC,gdelt,Weight loss drugs,0,0,1,0
+2026-12-06,Fortune,gdelt,,0,0,0,23
+2026-12-06,Fortune,gdelt,AI processors,0,0,1,0
+2026-12-06,Fortune,gdelt,Big banks,0,0,1,0
+2026-12-06,Fortune,gdelt,Business apps,1,0,0,0
+2026-12-06,Fortune,gdelt,Clothes and shoes,0,1,0,0
+2026-12-06,Fortune,gdelt,Data center landlords,1,0,0,0
+2026-12-06,Fortune,gdelt,Games and streaming,0,0,1,0
+2026-12-06,Fortune,gdelt,Giant cloud companies,0,0,3,0
+2026-12-06,Fortune,gdelt,Insurance,0,0,3,0
+2026-12-06,Fortune,gdelt,Investment firms,0,0,1,0
+2026-12-06,Fortune,gdelt,Weight loss drugs,1,0,0,0
+2026-12-06,Los Angeles Times,gdelt,,0,0,0,20
+2026-12-06,Los Angeles Times,gdelt,AI processors,0,0,1,0
+2026-12-06,Morningstar,gdelt,,0,0,0,7
+2026-12-06,Morningstar,gdelt,AI processors,0,0,2,0
+2026-12-06,Morningstar,gdelt,Custom AI chips,0,0,1,0
+2026-12-06,Morningstar,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-12-06,Morningstar,gdelt,Regional banks,0,0,1,0
+2026-12-06,Nikkei Asia,gdelt,,0,0,0,16
+2026-12-06,Nikkei Asia,gdelt,AI model makers,1,0,0,0
+2026-12-06,Nikkei Asia,gdelt,AI processors,0,0,1,0
+2026-12-06,Nikkei Asia,gdelt,Batteries and storage,1,0,0,0
+2026-12-06,Nikkei Asia,gdelt,Chip-making machines,1,0,0,0
+2026-12-06,Nikkei Asia,gdelt,Device protection,1,0,0,0
+2026-12-06,Nikkei Asia,gdelt,Firewalls,1,0,0,0
+2026-12-06,Nikkei Asia,gdelt,Insurance,1,0,0,0
+2026-12-06,Nikkei Asia,gdelt,Solar,0,1,0,0
+2026-12-06,TechCrunch,gdelt,,0,0,0,6
+2026-12-06,TechCrunch,gdelt,AI processors,0,1,0,0
+2026-12-06,TechCrunch,gdelt,Coding tools,1,0,0,0
+2026-12-06,TechCrunch,gdelt,Industry software,0,1,0,0
+2026-12-06,TechCrunch,gdelt,Rockets,0,0,1,0
+2026-12-06,TechCrunch,gdelt,Self-driving,1,0,0,0
+2026-12-06,The Guardian,gdelt,,0,0,0,92
+2026-12-06,The Guardian,gdelt,Ads and social media,1,0,0,0
+2026-12-06,The Guardian,gdelt,Big defense,1,0,1,0
+2026-12-06,The Guardian,gdelt,Data center builders,1,0,0,0
+2026-12-06,The Guardian,gdelt,Data center landlords,2,0,0,0
+2026-12-06,The Guardian,gdelt,Electric cars,0,0,1,0
+2026-12-06,The Guardian,gdelt,Grid equipment,1,0,0,0
+2026-12-06,The Guardian,gdelt,Insurance,1,0,0,0
+2026-12-06,The Guardian,gdelt,Restaurants,0,0,2,0
+2026-12-06,The Guardian,gdelt,Vaccines,1,0,0,0
+2026-12-06,The Verge,gdelt,,0,0,0,10
+2026-12-06,The Verge,gdelt,AI agents and automation,1,0,0,0
+2026-12-06,The Verge,gdelt,Chip factories,0,0,1,0
+2026-12-06,The Verge,gdelt,Giant cloud companies,0,0,1,0

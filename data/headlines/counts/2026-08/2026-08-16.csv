@@ -1,0 +1,86 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-08-16,BBC,gdelt,,0,0,0,65
+2026-08-16,BBC,gdelt,Clean water,1,0,0,0
+2026-08-16,BBC,gdelt,Electric cars,1,0,0,0
+2026-08-16,BBC,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-08-16,BBC,gdelt,Payment apps,1,0,0,0
+2026-08-16,Business Insider,gdelt,,0,0,0,27
+2026-08-16,Business Insider,gdelt,AI processors,0,0,1,0
+2026-08-16,Business Insider,gdelt,Business apps,0,1,0,0
+2026-08-16,Business Insider,gdelt,Electric cars,0,1,0,0
+2026-08-16,Business Insider,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-08-16,Business Insider,gdelt,Giant cloud companies,0,0,1,0
+2026-08-16,Business Insider,gdelt,IT services,1,0,0,0
+2026-08-16,Business Insider,gdelt,Rockets,0,1,0,0
+2026-08-16,CNBC,gdelt,,0,0,0,19
+2026-08-16,CNBC,gdelt,AI model makers,1,0,0,0
+2026-08-16,CNBC,gdelt,Big banks,0,1,0,0
+2026-08-16,CNBC,gdelt,Flash and hard drives,0,0,1,0
+2026-08-16,CNBC,gdelt,Insurance,0,0,1,0
+2026-08-16,CNBC,gdelt,Investment firms,0,0,2,0
+2026-08-16,CNBC,gdelt,Oil producers and refiners,0,0,1,0
+2026-08-16,CNBC,gdelt,Smart farm and heavy machines,0,0,1,0
+2026-08-16,CNN,gdelt,,0,0,0,23
+2026-08-16,CNN,gdelt,Big defense,1,0,0,0
+2026-08-16,CNN,gdelt,Vaccines,2,0,0,0
+2026-08-16,Forbes,gdelt,,0,0,0,87
+2026-08-16,Forbes,gdelt,AI model makers,3,0,1,0
+2026-08-16,Forbes,gdelt,AI processors,0,0,1,0
+2026-08-16,Forbes,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-16,Forbes,gdelt,Batteries and storage,1,0,0,0
+2026-08-16,Forbes,gdelt,Big banks,0,0,1,0
+2026-08-16,Forbes,gdelt,Crypto and trading apps,1,0,0,0
+2026-08-16,Forbes,gdelt,Electric cars,1,0,1,0
+2026-08-16,Forbes,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-08-16,Forbes,gdelt,Giant cloud companies,1,1,2,0
+2026-08-16,Forbes,gdelt,Investment firms,0,0,2,0
+2026-08-16,Forbes,gdelt,News and TV,1,0,0,0
+2026-08-16,Forbes,gdelt,On-device AI chips,0,0,1,0
+2026-08-16,Forbes,gdelt,Phone and cable companies,0,0,1,0
+2026-08-16,Forbes,gdelt,Restaurants,0,0,1,0
+2026-08-16,Forbes,gdelt,Rockets,0,0,1,0
+2026-08-16,Forbes,gdelt,Satellite phone service,1,0,0,0
+2026-08-16,Forbes,gdelt,Weight loss drugs,0,0,1,0
+2026-08-16,Fortune,gdelt,,0,0,0,25
+2026-08-16,Fortune,gdelt,Data center landlords,0,0,1,0
+2026-08-16,Fortune,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-08-16,Fortune,gdelt,Giant cloud companies,0,0,3,0
+2026-08-16,Fortune,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-08-16,Fortune,gdelt,Insurance,0,0,1,0
+2026-08-16,Fortune,gdelt,Rockets,0,0,1,0
+2026-08-16,Fortune,gdelt,Stock exchanges and data,0,2,0,0
+2026-08-16,Fortune,gdelt,Stores,1,0,0,0
+2026-08-16,Fortune,gdelt,Weight loss drugs,1,0,0,0
+2026-08-16,Los Angeles Times,gdelt,,0,0,0,36
+2026-08-16,Los Angeles Times,gdelt,AI agents and automation,1,0,0,0
+2026-08-16,Los Angeles Times,gdelt,Business services,1,0,0,0
+2026-08-16,Los Angeles Times,gdelt,Giant cloud companies,0,0,1,0
+2026-08-16,Los Angeles Times,gdelt,Logins and identity,1,0,0,0
+2026-08-16,Los Angeles Times,gdelt,Rockets,0,0,2,0
+2026-08-16,Los Angeles Times,gdelt,Stores,0,1,0,0
+2026-08-16,Morningstar,gdelt,,0,0,0,6
+2026-08-16,Morningstar,gdelt,Investment firms,0,0,1,0
+2026-08-16,Morningstar,gdelt,Oil producers and refiners,1,0,0,0
+2026-08-16,Morningstar,gdelt,Stores,0,0,1,0
+2026-08-16,Nikkei Asia,gdelt,,0,0,0,13
+2026-08-16,Nikkei Asia,gdelt,Big banks,1,0,0,0
+2026-08-16,Nikkei Asia,gdelt,Factory automation,1,0,0,0
+2026-08-16,TechCrunch,gdelt,,0,0,0,4
+2026-08-16,TechCrunch,gdelt,AI model makers,1,0,0,0
+2026-08-16,TechCrunch,gdelt,Aircraft parts,0,0,1,0
+2026-08-16,TechCrunch,gdelt,Flying taxis,1,0,0,0
+2026-08-16,The Guardian,gdelt,,0,0,0,90
+2026-08-16,The Guardian,gdelt,AI model makers,1,0,0,0
+2026-08-16,The Guardian,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-16,The Guardian,gdelt,Clean water,1,0,0,0
+2026-08-16,The Guardian,gdelt,Grid equipment,0,0,1,0
+2026-08-16,The Guardian,gdelt,"Household, beauty and toy brands",1,0,0,0
+2026-08-16,The Guardian,gdelt,Oil producers and refiners,0,0,1,0
+2026-08-16,The Guardian,gdelt,Regular utilities,1,0,0,0
+2026-08-16,The Guardian,gdelt,Restaurants,0,0,1,0
+2026-08-16,The Guardian,gdelt,Ride share and delivery,1,0,0,0
+2026-08-16,The Guardian,gdelt,Stores,0,0,1,0
+2026-08-16,The Guardian,gdelt,Vaccines,2,0,0,0
+2026-08-16,The Verge,gdelt,,0,0,0,7
+2026-08-16,The Verge,gdelt,AI model makers,2,0,0,0
+2026-08-16,The Verge,gdelt,Giant cloud companies,0,0,1,0

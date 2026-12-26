@@ -1,0 +1,104 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-12-12,BBC,gdelt,,0,0,0,73
+2026-12-12,BBC,gdelt,Aircraft parts,0,0,1,0
+2026-12-12,BBC,gdelt,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-12-12,BBC,gdelt,Business services,1,0,0,0
+2026-12-12,BBC,gdelt,Car parts and tires,1,0,0,0
+2026-12-12,BBC,gdelt,Data protection and backup,1,0,0,0
+2026-12-12,Business Insider,gdelt,,0,0,0,23
+2026-12-12,Business Insider,gdelt,AI agents and automation,1,0,0,0
+2026-12-12,Business Insider,gdelt,AI model makers,3,0,0,0
+2026-12-12,Business Insider,gdelt,AI processors,0,1,1,0
+2026-12-12,Business Insider,gdelt,Big defense,0,1,0,0
+2026-12-12,Business Insider,gdelt,Chip factories,0,0,1,0
+2026-12-12,Business Insider,gdelt,Coding tools,1,0,0,0
+2026-12-12,Business Insider,gdelt,Electric cars,0,1,0,0
+2026-12-12,Business Insider,gdelt,Finding weak spots,1,0,0,0
+2026-12-12,Business Insider,gdelt,"Food, drinks and tobacco",0,0,1,0
+2026-12-12,Business Insider,gdelt,Giant cloud companies,0,0,2,0
+2026-12-12,Business Insider,gdelt,Hospitals and health insurers,0,0,1,0
+2026-12-12,Business Insider,gdelt,Restaurants,1,0,1,0
+2026-12-12,Business Insider,gdelt,Stores,2,0,0,0
+2026-12-12,Business Insider,gdelt,Weight loss drugs,1,0,0,0
+2026-12-12,CNBC,gdelt,,0,0,0,25
+2026-12-12,CNBC,gdelt,AI processors,0,0,3,0
+2026-12-12,CNBC,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-12-12,CNBC,gdelt,Big banks,0,0,2,0
+2026-12-12,CNBC,gdelt,Data protection and backup,1,0,0,0
+2026-12-12,CNBC,gdelt,Device protection,1,0,0,0
+2026-12-12,CNBC,gdelt,Firewalls,1,0,1,0
+2026-12-12,CNBC,gdelt,"Food, drinks and tobacco",0,1,0,0
+2026-12-12,CNBC,gdelt,Giant cloud companies,0,0,3,0
+2026-12-12,CNBC,gdelt,Insurance,0,0,1,0
+2026-12-12,CNBC,gdelt,Oil producers and refiners,0,0,1,0
+2026-12-12,CNBC,gdelt,Online shopping,0,1,1,0
+2026-12-12,CNBC,gdelt,Rockets,0,0,1,0
+2026-12-12,CNBC,gdelt,Stores,0,0,1,0
+2026-12-12,Fortune,gdelt,,0,0,0,28
+2026-12-12,Fortune,gdelt,AI model makers,2,0,0,0
+2026-12-12,Fortune,gdelt,AI processors,0,2,4,0
+2026-12-12,Fortune,gdelt,Big banks,0,0,1,0
+2026-12-12,Fortune,gdelt,Chip factories,0,0,1,0
+2026-12-12,Fortune,gdelt,Coding tools,1,0,0,0
+2026-12-12,Fortune,gdelt,Crypto and trading apps,1,0,0,0
+2026-12-12,Fortune,gdelt,Data center landlords,1,0,0,0
+2026-12-12,Fortune,gdelt,Electric cars,1,0,0,0
+2026-12-12,Fortune,gdelt,Giant cloud companies,0,0,3,0
+2026-12-12,Fortune,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-12-12,Fortune,gdelt,IT services,0,0,1,0
+2026-12-12,Fortune,gdelt,Insurance,0,0,2,0
+2026-12-12,Fortune,gdelt,Investment firms,0,0,1,0
+2026-12-12,Fortune,gdelt,Natural gas,1,0,0,0
+2026-12-12,Fortune,gdelt,Quantum computers,1,0,0,0
+2026-12-12,Fortune,gdelt,Regular utilities,0,0,1,0
+2026-12-12,Fortune,gdelt,Rockets,0,0,2,0
+2026-12-12,Fortune,gdelt,Self-driving,1,0,0,0
+2026-12-12,Investor's Business Daily,gdelt,,0,0,0,3
+2026-12-12,Investor's Business Daily,gdelt,Cancer drugs,0,1,0,0
+2026-12-12,Investor's Business Daily,gdelt,Crypto and trading apps,1,0,0,0
+2026-12-12,Los Angeles Times,gdelt,,0,0,0,39
+2026-12-12,Los Angeles Times,gdelt,Clean water,1,0,0,0
+2026-12-12,Los Angeles Times,gdelt,Grid equipment,0,0,2,0
+2026-12-12,Los Angeles Times,gdelt,Insurance,1,0,0,0
+2026-12-12,Los Angeles Times,gdelt,Investment firms,0,0,1,0
+2026-12-12,Los Angeles Times,gdelt,Ride share and delivery,0,1,0,0
+2026-12-12,Los Angeles Times,gdelt,Rockets,0,0,1,0
+2026-12-12,Morningstar,gdelt,,0,0,0,12
+2026-12-12,Morningstar,gdelt,AI processors,0,0,1,0
+2026-12-12,Morningstar,gdelt,Hospitals and health insurers,1,0,0,0
+2026-12-12,Morningstar,gdelt,Insurance,1,0,0,0
+2026-12-12,Morningstar,gdelt,Stock exchanges and data,0,0,1,0
+2026-12-12,Nikkei Asia,gdelt,,0,0,0,12
+2026-12-12,Nikkei Asia,gdelt,AI processors,1,0,0,0
+2026-12-12,Nikkei Asia,gdelt,China internet,1,0,0,0
+2026-12-12,Nikkei Asia,gdelt,Crypto and trading apps,1,0,0,0
+2026-12-12,Nikkei Asia,gdelt,Electric cars,1,0,0,0
+2026-12-12,Nikkei Asia,gdelt,Factory automation,0,1,0,0
+2026-12-12,Nikkei Asia,gdelt,Investment firms,1,0,0,0
+2026-12-12,TechCrunch,gdelt,,0,0,0,7
+2026-12-12,TechCrunch,gdelt,AI decision software,0,1,0,0
+2026-12-12,TechCrunch,gdelt,AI model makers,2,0,0,0
+2026-12-12,TechCrunch,gdelt,Electric cars,0,1,0,0
+2026-12-12,TechCrunch,gdelt,Giant cloud companies,0,1,0,0
+2026-12-12,TechCrunch,gdelt,Self-driving,1,0,0,0
+2026-12-12,The Guardian,gdelt,,0,0,0,80
+2026-12-12,The Guardian,gdelt,AI processors,0,0,3,0
+2026-12-12,The Guardian,gdelt,Business services,2,0,0,0
+2026-12-12,The Guardian,gdelt,Chemicals and packaging,1,0,0,0
+2026-12-12,The Guardian,gdelt,Clean water,1,0,0,0
+2026-12-12,The Guardian,gdelt,Cloud and remote access security,1,0,0,0
+2026-12-12,The Guardian,gdelt,Data protection and backup,1,0,0,0
+2026-12-12,The Guardian,gdelt,Device protection,4,0,0,0
+2026-12-12,The Guardian,gdelt,Finding weak spots,1,0,0,0
+2026-12-12,The Guardian,gdelt,Firewalls,4,0,0,0
+2026-12-12,The Guardian,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-12-12,The Guardian,gdelt,Giant cloud companies,0,0,2,0
+2026-12-12,The Guardian,gdelt,Natural gas,0,1,0,0
+2026-12-12,The Guardian,gdelt,Oil producers and refiners,0,0,1,0
+2026-12-12,The Guardian,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-12-12,The Guardian,gdelt,Real estate,1,0,0,0
+2026-12-12,The Guardian,gdelt,Stores,0,0,1,0
+2026-12-12,The Guardian,gdelt,Weight loss drugs,1,0,0,0
+2026-12-12,The Verge,gdelt,,0,0,0,8
+2026-12-12,The Verge,gdelt,AI model makers,2,0,0,0
+2026-12-12,The Verge,gdelt,Network switches,0,0,1,0

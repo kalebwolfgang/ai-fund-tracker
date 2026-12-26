@@ -1,0 +1,97 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-01-04,BBC,gdelt,,0,0,0,94
+2026-01-04,BBC,gdelt,Big defense,0,0,1,0
+2026-01-04,BBC,gdelt,Clean water,1,0,0,0
+2026-01-04,BBC,gdelt,Defense electronics,0,0,1,0
+2026-01-04,BBC,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-01-04,BBC,gdelt,Oil producers and refiners,0,0,1,0
+2026-01-04,BBC,gdelt,Regular utilities,1,0,0,0
+2026-01-04,Bloomberg,gdelt,,0,0,0,33
+2026-01-04,Bloomberg,gdelt,AI model makers,1,0,0,0
+2026-01-04,Bloomberg,gdelt,China internet,0,1,0,0
+2026-01-04,Bloomberg,gdelt,Clothes and shoes,0,1,0,0
+2026-01-04,Bloomberg,gdelt,Electric cars,1,0,0,0
+2026-01-04,Bloomberg,gdelt,Oil producers and refiners,3,0,0,0
+2026-01-04,Bloomberg,gdelt,Ride share and delivery,0,1,0,0
+2026-01-04,Bloomberg,gdelt,Self-driving,1,0,0,0
+2026-01-04,Business Insider,gdelt,,0,0,0,25
+2026-01-04,Business Insider,gdelt,Card payments,0,0,1,0
+2026-01-04,Business Insider,gdelt,Coding tools,1,0,0,0
+2026-01-04,Business Insider,gdelt,Giant cloud companies,1,0,0,0
+2026-01-04,Business Insider,gdelt,IT services,1,0,1,0
+2026-01-04,Business Insider,gdelt,Investment firms,0,0,1,0
+2026-01-04,Business Insider,gdelt,Oil producers and refiners,2,0,1,0
+2026-01-04,Business Insider,gdelt,Stores,0,0,1,0
+2026-01-04,CNBC,gdelt,,0,0,0,19
+2026-01-04,CNBC,gdelt,AI model makers,0,0,1,0
+2026-01-04,CNBC,gdelt,AI processors,0,0,1,0
+2026-01-04,CNBC,gdelt,Aircraft parts,0,0,1,0
+2026-01-04,CNBC,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-01-04,CNBC,gdelt,Big banks,0,0,2,0
+2026-01-04,CNBC,gdelt,Chip factories,0,0,1,0
+2026-01-04,CNBC,gdelt,Clothes and shoes,0,0,1,0
+2026-01-04,CNBC,gdelt,Custom AI chips,0,0,1,0
+2026-01-04,CNBC,gdelt,Factory automation,0,0,1,0
+2026-01-04,CNBC,gdelt,Giant cloud companies,0,0,2,0
+2026-01-04,CNBC,gdelt,Grid equipment,0,0,1,0
+2026-01-04,CNBC,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-01-04,CNBC,gdelt,Investment firms,0,0,3,0
+2026-01-04,CNBC,gdelt,Memory chips,0,0,2,0
+2026-01-04,CNBC,gdelt,Oil producers and refiners,3,0,1,0
+2026-01-04,CNBC,gdelt,Phone and cable companies,0,0,1,0
+2026-01-04,CNBC,gdelt,Restaurants,0,0,1,0
+2026-01-04,CNN,gdelt,,0,0,0,20
+2026-01-04,CNN,gdelt,Aircraft parts,0,0,2,0
+2026-01-04,CNN,gdelt,Big defense,0,0,1,0
+2026-01-04,CNN,gdelt,Oil producers and refiners,1,0,0,0
+2026-01-04,Forbes,gdelt,,0,0,0,83
+2026-01-04,Forbes,gdelt,AI model makers,1,0,0,0
+2026-01-04,Forbes,gdelt,Big banks,0,0,1,0
+2026-01-04,Forbes,gdelt,Big drug makers,1,0,0,0
+2026-01-04,Forbes,gdelt,Crypto and trading apps,2,0,0,0
+2026-01-04,Forbes,gdelt,Drones,1,0,0,0
+2026-01-04,Forbes,gdelt,Finding weak spots,1,0,0,0
+2026-01-04,Forbes,gdelt,Flash and hard drives,0,0,1,0
+2026-01-04,Forbes,gdelt,Insurance,0,0,1,0
+2026-01-04,Forbes,gdelt,Natural gas,1,0,0,0
+2026-01-04,Forbes,gdelt,News and TV,3,0,0,0
+2026-01-04,Forbes,gdelt,Oil field services,0,0,1,0
+2026-01-04,Forbes,gdelt,Oil producers and refiners,4,1,0,0
+2026-01-04,Forbes,gdelt,On-device AI chips,0,1,1,0
+2026-01-04,Forbes,gdelt,Weight loss drugs,1,0,0,0
+2026-01-04,Forbes,gdelt,Wind and geothermal,1,0,0,0
+2026-01-04,Fortune,gdelt,,0,0,0,15
+2026-01-04,Fortune,gdelt,AI processors,0,0,1,0
+2026-01-04,Fortune,gdelt,Custom AI chips,0,0,1,0
+2026-01-04,Fortune,gdelt,Giant cloud companies,0,0,1,0
+2026-01-04,Fortune,gdelt,IT services,0,0,1,0
+2026-01-04,Fortune,gdelt,Investment firms,0,0,1,0
+2026-01-04,Fortune,gdelt,Network switches,0,0,1,0
+2026-01-04,Fortune,gdelt,Oil producers and refiners,2,0,1,0
+2026-01-04,Los Angeles Times,gdelt,,0,0,0,28
+2026-01-04,Los Angeles Times,gdelt,Grid equipment,0,0,2,0
+2026-01-04,Los Angeles Times,gdelt,Oil producers and refiners,0,0,1,0
+2026-01-04,Morningstar,gdelt,,0,0,0,10
+2026-01-04,Morningstar,gdelt,Insurance,0,1,0,0
+2026-01-04,Morningstar,gdelt,Oil producers and refiners,1,0,0,0
+2026-01-04,New York Times,gdelt,,0,0,0,3
+2026-01-04,Nikkei Asia,gdelt,,0,0,0,14
+2026-01-04,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
+2026-01-04,TechCrunch,gdelt,,0,0,0,5
+2026-01-04,TechCrunch,gdelt,AI model makers,1,0,0,0
+2026-01-04,TechCrunch,gdelt,On-device AI chips,0,0,1,0
+2026-01-04,TechCrunch,gdelt,Ride share and delivery,0,1,0,0
+2026-01-04,The Guardian,gdelt,,0,0,0,82
+2026-01-04,The Guardian,gdelt,AI processors,0,0,1,0
+2026-01-04,The Guardian,gdelt,Electric cars,2,0,0,0
+2026-01-04,The Guardian,gdelt,Grid builders,1,0,0,0
+2026-01-04,The Guardian,gdelt,Grid equipment,1,0,0,0
+2026-01-04,The Guardian,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-01-04,The Guardian,gdelt,Investment firms,0,0,1,0
+2026-01-04,The Guardian,gdelt,News and TV,0,1,0,0
+2026-01-04,The Guardian,gdelt,Oil producers and refiners,1,0,2,0
+2026-01-04,The Guardian,gdelt,Payment apps,1,0,0,0
+2026-01-04,The Guardian,gdelt,Stores,0,0,1,0
+2026-01-04,The Verge,gdelt,,0,0,0,32
+2026-01-04,The Verge,gdelt,Screens and displays,2,0,0,0
+2026-01-04,The Verge,gdelt,Sensors and lidar,1,0,0,0

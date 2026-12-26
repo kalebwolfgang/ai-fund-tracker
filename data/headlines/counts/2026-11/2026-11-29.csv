@@ -1,0 +1,103 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-11-29,BBC,gdelt,,0,0,0,90
+2026-11-29,BBC,gdelt,Clean water,1,0,0,0
+2026-11-29,BBC,gdelt,Device protection,1,0,0,0
+2026-11-29,BBC,gdelt,Firewalls,1,0,0,0
+2026-11-29,BBC,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-11-29,BBC,gdelt,Real estate,1,0,0,0
+2026-11-29,Business Insider,gdelt,,0,0,0,37
+2026-11-29,Business Insider,gdelt,AI model makers,2,0,0,0
+2026-11-29,Business Insider,gdelt,Batteries and storage,0,0,1,0
+2026-11-29,Business Insider,gdelt,Big banks,0,0,1,0
+2026-11-29,Business Insider,gdelt,Chip factories,0,0,1,0
+2026-11-29,Business Insider,gdelt,Creative software,0,1,0,0
+2026-11-29,Business Insider,gdelt,Drones,1,0,0,0
+2026-11-29,Business Insider,gdelt,Electric cars,0,0,1,0
+2026-11-29,Business Insider,gdelt,Giant cloud companies,0,0,1,0
+2026-11-29,Business Insider,gdelt,Insurance,0,0,1,0
+2026-11-29,Business Insider,gdelt,Restaurants,0,0,1,0
+2026-11-29,Business Insider,gdelt,Rockets,0,0,1,0
+2026-11-29,Business Insider,gdelt,Stores,0,1,0,0
+2026-11-29,CNBC,gdelt,,0,0,0,19
+2026-11-29,CNBC,gdelt,AI model makers,1,0,1,0
+2026-11-29,CNBC,gdelt,AI processors,0,1,2,0
+2026-11-29,CNBC,gdelt,Big defense,0,0,1,0
+2026-11-29,CNBC,gdelt,China internet,1,0,0,0
+2026-11-29,CNBC,gdelt,Custom AI chips,0,0,2,0
+2026-11-29,CNBC,gdelt,Industrial supplies,1,0,0,0
+2026-11-29,CNBC,gdelt,Insurance,0,0,1,0
+2026-11-29,CNBC,gdelt,Investment firms,0,0,4,0
+2026-11-29,CNBC,gdelt,News and TV,1,0,0,0
+2026-11-29,CNBC,gdelt,Oil producers and refiners,1,0,0,0
+2026-11-29,CNBC,gdelt,Phone and cable companies,0,0,1,0
+2026-11-29,CNBC,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-11-29,CNBC,gdelt,Rockets,0,1,0,0
+2026-11-29,CNBC,gdelt,Satellite phone service,1,0,0,0
+2026-11-29,CNBC,gdelt,Stores,0,0,1,0
+2026-11-29,Fortune,gdelt,,0,0,0,25
+2026-11-29,Fortune,gdelt,Data center landlords,1,0,0,0
+2026-11-29,Fortune,gdelt,Electric cars,0,1,0,0
+2026-11-29,Fortune,gdelt,Giant cloud companies,0,0,1,0
+2026-11-29,Fortune,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-11-29,Fortune,gdelt,Insurance,1,0,0,0
+2026-11-29,Fortune,gdelt,Investment firms,0,0,2,0
+2026-11-29,Fortune,gdelt,Rockets,0,2,0,0
+2026-11-29,Fortune,gdelt,Stock exchanges and data,1,0,0,0
+2026-11-29,Investor's Business Daily,gdelt,,0,0,0,1
+2026-11-29,Investor's Business Daily,gdelt,AI cloud renters,1,0,0,0
+2026-11-29,Investor's Business Daily,gdelt,AI model makers,1,0,0,0
+2026-11-29,Investor's Business Daily,gdelt,AI processors,0,1,0,0
+2026-11-29,Los Angeles Times,gdelt,,0,0,0,31
+2026-11-29,Los Angeles Times,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
+2026-11-29,Los Angeles Times,gdelt,Grid equipment,0,0,1,0
+2026-11-29,Los Angeles Times,gdelt,Natural gas,1,0,0,0
+2026-11-29,Los Angeles Times,gdelt,Oil producers and refiners,1,0,0,0
+2026-11-29,Los Angeles Times,gdelt,Restaurants,0,0,1,0
+2026-11-29,Morningstar,gdelt,,0,0,0,10
+2026-11-29,Morningstar,gdelt,AI processors,0,0,1,0
+2026-11-29,Morningstar,gdelt,Big banks,0,0,1,0
+2026-11-29,Morningstar,gdelt,Business apps,1,0,0,0
+2026-11-29,Morningstar,gdelt,Giant cloud companies,0,0,1,0
+2026-11-29,Morningstar,gdelt,Industry software,1,0,0,0
+2026-11-29,Morningstar,gdelt,Investment firms,0,0,1,0
+2026-11-29,Morningstar,gdelt,Oil producers and refiners,0,0,1,0
+2026-11-29,Morningstar,gdelt,Online shopping,1,0,0,0
+2026-11-29,Nikkei Asia,gdelt,,0,0,0,8
+2026-11-29,Nikkei Asia,gdelt,AI processors,0,0,1,0
+2026-11-29,Nikkei Asia,gdelt,Electric cars,1,0,0,0
+2026-11-29,TechCrunch,gdelt,,0,0,0,11
+2026-11-29,TechCrunch,gdelt,Crypto and trading apps,1,0,0,0
+2026-11-29,TechCrunch,gdelt,Electric cars,0,0,1,0
+2026-11-29,TechCrunch,gdelt,Giant cloud companies,0,0,1,0
+2026-11-29,TechCrunch,gdelt,Rockets,1,1,0,0
+2026-11-29,TechCrunch,gdelt,Satellite phone service,1,0,0,0
+2026-11-29,TechCrunch,gdelt,Self-driving,0,1,0,0
+2026-11-29,The Guardian,gdelt,,0,0,0,94
+2026-11-29,The Guardian,gdelt,AI agents and automation,1,0,0,0
+2026-11-29,The Guardian,gdelt,AI processors,0,1,4,0
+2026-11-29,The Guardian,gdelt,Ads and social media,1,0,0,0
+2026-11-29,The Guardian,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
+2026-11-29,The Guardian,gdelt,Chip factories,0,0,1,0
+2026-11-29,The Guardian,gdelt,Clean water,1,0,0,0
+2026-11-29,The Guardian,gdelt,Data center landlords,2,0,0,0
+2026-11-29,The Guardian,gdelt,Device protection,1,0,0,0
+2026-11-29,The Guardian,gdelt,Firewalls,1,0,0,0
+2026-11-29,The Guardian,gdelt,"Food, drinks and tobacco",0,0,1,0
+2026-11-29,The Guardian,gdelt,"Heart, kidney and liver drugs",1,0,0,0
+2026-11-29,The Guardian,gdelt,IT services,0,0,1,0
+2026-11-29,The Guardian,gdelt,Investment firms,0,0,1,0
+2026-11-29,The Guardian,gdelt,Oil producers and refiners,1,0,0,0
+2026-11-29,The Guardian,gdelt,Regional banks,1,0,0,0
+2026-11-29,The Guardian,gdelt,Regular utilities,1,0,0,0
+2026-11-29,The Guardian,gdelt,Rockets,0,0,1,0
+2026-11-29,The Guardian,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
+2026-11-29,The Guardian,gdelt,Stores,2,0,1,0
+2026-11-29,The Guardian,gdelt,Warehouse robots,0,0,1,0
+2026-11-29,The Verge,gdelt,,0,0,0,10
+2026-11-29,The Verge,gdelt,AI processors,1,0,0,0
+2026-11-29,The Verge,gdelt,Factory automation,1,0,0,0
+2026-11-29,The Verge,gdelt,Games and streaming,1,0,0,0
+2026-11-29,The Verge,gdelt,Online shopping,3,0,0,0
+2026-11-29,The Verge,gdelt,Rockets,0,0,1,0
+2026-11-29,The Verge,gdelt,Satellite phone service,1,0,0,0
+2026-11-29,The Verge,gdelt,Stores,1,0,0,0

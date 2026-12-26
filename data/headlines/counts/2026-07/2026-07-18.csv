@@ -1,0 +1,113 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-07-18,BBC,gdelt,,0,0,0,81
+2026-07-18,BBC,gdelt,Clean water,1,0,0,0
+2026-07-18,BBC,gdelt,Online shopping,1,0,0,0
+2026-07-18,BBC,gdelt,Restaurants,0,1,0,0
+2026-07-18,Business Insider,gdelt,,0,0,0,34
+2026-07-18,Business Insider,gdelt,AI model makers,2,0,0,0
+2026-07-18,Business Insider,gdelt,AI servers,0,0,1,0
+2026-07-18,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-07-18,Business Insider,gdelt,Card payments,0,0,1,0
+2026-07-18,Business Insider,gdelt,Data center landlords,2,0,0,0
+2026-07-18,Business Insider,gdelt,Giant cloud companies,1,0,2,0
+2026-07-18,Business Insider,gdelt,IT services,1,0,0,0
+2026-07-18,Business Insider,gdelt,Insurance,0,0,1,0
+2026-07-18,Business Insider,gdelt,Investment firms,0,0,1,0
+2026-07-18,CNBC,gdelt,,0,0,0,23
+2026-07-18,CNBC,gdelt,AI processors,0,0,1,0
+2026-07-18,CNBC,gdelt,AI servers,0,0,1,0
+2026-07-18,CNBC,gdelt,Big banks,0,0,1,0
+2026-07-18,CNBC,gdelt,Chip factories,0,0,2,0
+2026-07-18,CNBC,gdelt,Cloud and remote access security,1,0,0,0
+2026-07-18,CNBC,gdelt,Data protection and backup,1,0,0,0
+2026-07-18,CNBC,gdelt,Device protection,1,0,0,0
+2026-07-18,CNBC,gdelt,Finding weak spots,1,0,0,0
+2026-07-18,CNBC,gdelt,Firewalls,1,0,1,0
+2026-07-18,CNBC,gdelt,Flash and hard drives,0,0,1,0
+2026-07-18,CNBC,gdelt,Giant cloud companies,0,0,3,0
+2026-07-18,CNBC,gdelt,IT services,0,0,1,0
+2026-07-18,CNBC,gdelt,Insurance,0,0,2,0
+2026-07-18,CNBC,gdelt,Investment firms,0,0,3,0
+2026-07-18,CNBC,gdelt,Phone and cable companies,1,0,0,0
+2026-07-18,CNBC,gdelt,Restaurants,0,0,1,0
+2026-07-18,CNBC,gdelt,Stock exchanges and data,1,0,0,0
+2026-07-18,CNBC,gdelt,Stores,0,0,2,0
+2026-07-18,CNBC,gdelt,Weight loss drugs,1,0,0,0
+2026-07-18,CNN,gdelt,,0,0,0,31
+2026-07-18,CNN,gdelt,Big banks,0,0,1,0
+2026-07-18,CNN,gdelt,Restaurants,0,0,2,0
+2026-07-18,Forbes,gdelt,,0,0,0,92
+2026-07-18,Forbes,gdelt,AI cloud renters,0,1,0,0
+2026-07-18,Forbes,gdelt,AI model makers,1,0,0,0
+2026-07-18,Forbes,gdelt,AI processors,0,0,4,0
+2026-07-18,Forbes,gdelt,Big banks,0,0,1,0
+2026-07-18,Forbes,gdelt,Big drug makers,0,0,1,0
+2026-07-18,Forbes,gdelt,Chip factories,0,0,2,0
+2026-07-18,Forbes,gdelt,Custom AI chips,0,0,1,0
+2026-07-18,Forbes,gdelt,Data storage systems,0,1,0,0
+2026-07-18,Forbes,gdelt,Device protection,1,0,0,0
+2026-07-18,Forbes,gdelt,Electric cars,1,0,1,0
+2026-07-18,Forbes,gdelt,Everyday chips,0,0,1,0
+2026-07-18,Forbes,gdelt,Factory automation,1,0,0,0
+2026-07-18,Forbes,gdelt,Flash and hard drives,0,0,1,0
+2026-07-18,Forbes,gdelt,Flying taxis,1,0,0,0
+2026-07-18,Forbes,gdelt,Games and streaming,0,1,0,0
+2026-07-18,Forbes,gdelt,Memory chips,0,0,2,0
+2026-07-18,Forbes,gdelt,Optical transceivers,0,0,1,0
+2026-07-18,Forbes,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-07-18,Forbes,gdelt,Restaurants,0,1,1,0
+2026-07-18,Forbes,gdelt,Ride share and delivery,0,1,0,0
+2026-07-18,Forbes,gdelt,Rockets,1,0,0,0
+2026-07-18,Forbes,gdelt,Screens and displays,1,0,0,0
+2026-07-18,Forbes,gdelt,Stores,0,1,0,0
+2026-07-18,Forbes,gdelt,Vaccines,1,0,0,0
+2026-07-18,Fortune,gdelt,,0,0,0,22
+2026-07-18,Fortune,gdelt,AI model makers,1,0,0,0
+2026-07-18,Fortune,gdelt,AI processors,0,0,3,0
+2026-07-18,Fortune,gdelt,Ads and social media,1,0,0,0
+2026-07-18,Fortune,gdelt,Big banks,0,0,1,0
+2026-07-18,Fortune,gdelt,Business services,1,0,0,0
+2026-07-18,Fortune,gdelt,Clean water,1,0,0,0
+2026-07-18,Fortune,gdelt,Games and streaming,1,0,0,0
+2026-07-18,Fortune,gdelt,Giant cloud companies,0,0,1,0
+2026-07-18,Fortune,gdelt,Insurance,0,0,2,0
+2026-07-18,Fortune,gdelt,Investment firms,0,0,3,0
+2026-07-18,Fortune,gdelt,Restaurants,0,0,1,0
+2026-07-18,Fortune,gdelt,Rockets,1,0,1,0
+2026-07-18,Fortune,gdelt,Stores,0,0,1,0
+2026-07-18,Los Angeles Times,gdelt,,0,0,0,31
+2026-07-18,Los Angeles Times,gdelt,AI and online health,1,0,0,0
+2026-07-18,Los Angeles Times,gdelt,AI model makers,1,0,0,0
+2026-07-18,Los Angeles Times,gdelt,Giant cloud companies,0,1,1,0
+2026-07-18,Los Angeles Times,gdelt,Grid equipment,0,0,1,0
+2026-07-18,Los Angeles Times,gdelt,Smart farm and heavy machines,1,0,0,0
+2026-07-18,Morningstar,gdelt,,0,0,0,10
+2026-07-18,Morningstar,gdelt,Crypto and trading apps,0,1,0,0
+2026-07-18,Morningstar,gdelt,Electric cars,0,1,0,0
+2026-07-18,Morningstar,gdelt,Giant cloud companies,0,1,0,0
+2026-07-18,Morningstar,gdelt,Rockets,0,1,0,0
+2026-07-18,New York Times,gdelt,,0,0,0,2
+2026-07-18,Nikkei Asia,gdelt,,0,0,0,9
+2026-07-18,Nikkei Asia,gdelt,Chip factories,0,0,1,0
+2026-07-18,Nikkei Asia,gdelt,Online lending,1,0,0,0
+2026-07-18,Nikkei Asia,gdelt,Wind and geothermal,1,0,0,0
+2026-07-18,TechCrunch,gdelt,,0,0,0,6
+2026-07-18,TechCrunch,gdelt,AI processors,0,0,1,0
+2026-07-18,TechCrunch,gdelt,Electric cars,2,0,0,0
+2026-07-18,TechCrunch,gdelt,Giant cloud companies,0,0,1,0
+2026-07-18,The Guardian,gdelt,,0,0,0,75
+2026-07-18,The Guardian,gdelt,Card payments,0,0,1,0
+2026-07-18,The Guardian,gdelt,Clean water,1,0,0,0
+2026-07-18,The Guardian,gdelt,Clothes and shoes,0,0,1,0
+2026-07-18,The Guardian,gdelt,Crypto and trading apps,1,0,0,0
+2026-07-18,The Guardian,gdelt,Data center landlords,1,0,0,0
+2026-07-18,The Guardian,gdelt,Investment firms,0,0,1,0
+2026-07-18,The Guardian,gdelt,Regular utilities,1,0,0,0
+2026-07-18,The Guardian,gdelt,Restaurants,0,0,2,0
+2026-07-18,The Guardian,gdelt,Stores,0,0,2,0
+2026-07-18,The Guardian,gdelt,Vaccines,1,0,0,0
+2026-07-18,The Guardian,gdelt,Warehouse robots,0,0,1,0
+2026-07-18,The Verge,gdelt,,0,0,0,16
+2026-07-18,The Verge,gdelt,AI model makers,1,0,0,0
+2026-07-18,The Verge,gdelt,IT services,0,0,1,0
+2026-07-18,The Verge,gdelt,Phone and cable companies,0,0,1,0

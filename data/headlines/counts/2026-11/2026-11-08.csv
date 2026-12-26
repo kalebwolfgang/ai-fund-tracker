@@ -1,0 +1,94 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-11-08,BBC,gdelt,,0,0,0,78
+2026-11-08,BBC,gdelt,AI processors,0,1,0,0
+2026-11-08,BBC,gdelt,Cancer drugs,1,0,0,0
+2026-11-08,BBC,gdelt,Electric cars,1,0,0,0
+2026-11-08,BBC,gdelt,News and TV,2,0,0,0
+2026-11-08,BBC,gdelt,Oil producers and refiners,1,0,0,0
+2026-11-08,Business Insider,gdelt,,0,0,0,35
+2026-11-08,Business Insider,gdelt,AI processors,0,4,1,0
+2026-11-08,Business Insider,gdelt,Ads and social media,1,0,0,0
+2026-11-08,Business Insider,gdelt,Aircraft parts,0,0,1,0
+2026-11-08,Business Insider,gdelt,Finding weak spots,1,0,0,0
+2026-11-08,Business Insider,gdelt,Games and streaming,0,0,1,0
+2026-11-08,Business Insider,gdelt,Giant cloud companies,0,0,1,0
+2026-11-08,Business Insider,gdelt,Investment firms,0,0,1,0
+2026-11-08,Business Insider,gdelt,On-device AI chips,0,0,1,0
+2026-11-08,Business Insider,gdelt,Rockets,0,0,1,0
+2026-11-08,CNBC,gdelt,,0,0,0,24
+2026-11-08,CNBC,gdelt,AI agents and automation,1,0,0,0
+2026-11-08,CNBC,gdelt,AI cloud renters,0,0,1,0
+2026-11-08,CNBC,gdelt,AI model makers,1,0,0,0
+2026-11-08,CNBC,gdelt,AI processors,0,4,2,0
+2026-11-08,CNBC,gdelt,AI servers,0,0,1,0
+2026-11-08,CNBC,gdelt,Aircraft parts,0,0,1,0
+2026-11-08,CNBC,gdelt,Chip-making machines,0,0,1,0
+2026-11-08,CNBC,gdelt,Circuit boards and assembly,0,0,1,0
+2026-11-08,CNBC,gdelt,Clean water,0,0,1,0
+2026-11-08,CNBC,gdelt,Crypto and trading apps,0,0,1,0
+2026-11-08,CNBC,gdelt,Custom AI chips,0,0,1,0
+2026-11-08,CNBC,gdelt,Data center builders,0,0,1,0
+2026-11-08,CNBC,gdelt,Data center landlords,1,0,0,0
+2026-11-08,CNBC,gdelt,"Food, drinks and tobacco",0,0,2,0
+2026-11-08,CNBC,gdelt,Games and streaming,0,0,1,0
+2026-11-08,CNBC,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-11-08,CNBC,gdelt,Natural gas,0,0,1,0
+2026-11-08,CNBC,gdelt,Network switches,0,0,1,0
+2026-11-08,CNBC,gdelt,Nuclear plant owners,0,0,1,0
+2026-11-08,CNBC,gdelt,Oil producers and refiners,0,0,2,0
+2026-11-08,Fortune,gdelt,,0,0,0,21
+2026-11-08,Fortune,gdelt,AI processors,0,0,1,0
+2026-11-08,Fortune,gdelt,Data center landlords,1,0,0,0
+2026-11-08,Fortune,gdelt,Insurance,0,0,1,0
+2026-11-08,Fortune,gdelt,Rare earths,1,0,0,0
+2026-11-08,Fortune,gdelt,Restaurants,0,0,1,0
+2026-11-08,Fortune,gdelt,Stores,1,0,0,0
+2026-11-08,Investor's Business Daily,gdelt,,0,0,0,2
+2026-11-08,Investor's Business Daily,gdelt,AI processors,0,2,0,0
+2026-11-08,Los Angeles Times,gdelt,,0,0,0,27
+2026-11-08,Los Angeles Times,gdelt,AI processors,0,1,0,0
+2026-11-08,Los Angeles Times,gdelt,Chemicals and packaging,1,0,0,0
+2026-11-08,Los Angeles Times,gdelt,Giant cloud companies,0,0,1,0
+2026-11-08,Los Angeles Times,gdelt,Insurance,1,0,0,0
+2026-11-08,Los Angeles Times,gdelt,Rockets,0,0,1,0
+2026-11-08,Morningstar,gdelt,,0,0,0,8
+2026-11-08,Morningstar,gdelt,AI processors,0,0,1,0
+2026-11-08,Morningstar,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
+2026-11-08,Morningstar,gdelt,Data center landlords,0,1,0,0
+2026-11-08,Morningstar,gdelt,Insurance,0,1,0,0
+2026-11-08,New York Times,gdelt,,0,0,0,2
+2026-11-08,Nikkei Asia,gdelt,,0,0,0,13
+2026-11-08,Nikkei Asia,gdelt,AI model makers,0,0,1,0
+2026-11-08,Nikkei Asia,gdelt,AI processors,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,Car parts and tires,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,Crypto and trading apps,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,Flash and hard drives,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,Memory chips,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,Natural gas,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,Nuclear plant owners,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,On-site power,1,0,0,0
+2026-11-08,Nikkei Asia,gdelt,Phone and cable companies,0,0,1,0
+2026-11-08,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-11-08,TechCrunch,gdelt,,0,0,0,8
+2026-11-08,TechCrunch,gdelt,AI processors,0,1,0,0
+2026-11-08,TechCrunch,gdelt,Cloud and remote access security,1,0,0,0
+2026-11-08,TechCrunch,gdelt,Data protection and backup,1,0,0,0
+2026-11-08,TechCrunch,gdelt,Device protection,1,0,0,0
+2026-11-08,TechCrunch,gdelt,Finding weak spots,1,0,0,0
+2026-11-08,TechCrunch,gdelt,Firewalls,1,0,0,0
+2026-11-08,TechCrunch,gdelt,Rockets,0,1,1,0
+2026-11-08,TechCrunch,gdelt,Stores,0,0,1,0
+2026-11-08,The Guardian,gdelt,,0,0,0,91
+2026-11-08,The Guardian,gdelt,AI model makers,1,0,0,0
+2026-11-08,The Guardian,gdelt,AI processors,0,1,0,0
+2026-11-08,The Guardian,gdelt,Data center landlords,2,0,0,0
+2026-11-08,The Guardian,gdelt,Electric cars,1,0,0,0
+2026-11-08,The Guardian,gdelt,Investment firms,0,0,1,0
+2026-11-08,The Guardian,gdelt,Oil producers and refiners,0,0,1,0
+2026-11-08,The Guardian,gdelt,Online shopping,0,0,1,0
+2026-11-08,The Guardian,gdelt,Rockets,0,0,2,0
+2026-11-08,The Verge,gdelt,,0,0,0,9
+2026-11-08,The Verge,gdelt,AI agents and automation,1,0,0,0
+2026-11-08,The Verge,gdelt,AI model makers,1,0,0,0
+2026-11-08,The Verge,gdelt,AI processors,0,2,0,0
+2026-11-08,The Verge,gdelt,On-device AI chips,0,1,0,0

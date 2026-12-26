@@ -1,0 +1,115 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-08-29,BBC,gdelt,,0,0,0,68
+2026-08-29,BBC,gdelt,Business services,1,0,0,0
+2026-08-29,BBC,gdelt,Data protection and backup,1,0,0,0
+2026-08-29,BBC,gdelt,Device protection,1,0,0,0
+2026-08-29,BBC,gdelt,Firewalls,1,0,0,0
+2026-08-29,BBC,gdelt,Restaurants,0,0,1,0
+2026-08-29,Business Insider,gdelt,,0,0,0,33
+2026-08-29,Business Insider,gdelt,AI model makers,4,0,0,0
+2026-08-29,Business Insider,gdelt,AI processors,0,0,1,0
+2026-08-29,Business Insider,gdelt,Coding tools,1,0,0,0
+2026-08-29,Business Insider,gdelt,Data center landlords,1,0,0,0
+2026-08-29,Business Insider,gdelt,Factory automation,0,1,0,0
+2026-08-29,Business Insider,gdelt,Giant cloud companies,0,0,2,0
+2026-08-29,Business Insider,gdelt,"Household, beauty and toy brands",1,0,0,0
+2026-08-29,Business Insider,gdelt,Investment firms,1,0,1,0
+2026-08-29,Business Insider,gdelt,Restaurants,0,0,1,0
+2026-08-29,Business Insider,gdelt,Rockets,0,0,3,0
+2026-08-29,Business Insider,gdelt,Stores,0,0,2,0
+2026-08-29,CNBC,gdelt,,0,0,0,21
+2026-08-29,CNBC,gdelt,AI model makers,1,0,0,0
+2026-08-29,CNBC,gdelt,AI processors,0,0,2,0
+2026-08-29,CNBC,gdelt,Big banks,0,0,1,0
+2026-08-29,CNBC,gdelt,Business apps,0,1,0,0
+2026-08-29,CNBC,gdelt,Car parts and tires,0,0,1,0
+2026-08-29,CNBC,gdelt,Coding tools,1,0,0,0
+2026-08-29,CNBC,gdelt,Firewalls,0,0,1,0
+2026-08-29,CNBC,gdelt,Giant cloud companies,0,1,1,0
+2026-08-29,CNBC,gdelt,Insurance,0,0,1,0
+2026-08-29,CNBC,gdelt,Rockets,0,1,0,0
+2026-08-29,CNN,gdelt,,0,0,0,22
+2026-08-29,CNN,gdelt,AI model makers,1,0,0,0
+2026-08-29,CNN,gdelt,Oil producers and refiners,0,0,1,0
+2026-08-29,CNN,gdelt,Rockets,0,0,1,0
+2026-08-29,Forbes,gdelt,,0,0,0,55
+2026-08-29,Forbes,gdelt,AI processors,0,0,1,0
+2026-08-29,Forbes,gdelt,AI servers,0,0,1,0
+2026-08-29,Forbes,gdelt,Car parts and tires,1,0,0,0
+2026-08-29,Forbes,gdelt,Crypto and trading apps,1,0,0,0
+2026-08-29,Forbes,gdelt,Data center landlords,1,0,0,0
+2026-08-29,Forbes,gdelt,Factory automation,1,0,0,0
+2026-08-29,Forbes,gdelt,"Food, drinks and tobacco",0,0,1,0
+2026-08-29,Forbes,gdelt,Giant cloud companies,0,0,4,0
+2026-08-29,Forbes,gdelt,"Household, beauty and toy brands",0,1,0,0
+2026-08-29,Forbes,gdelt,Oil producers and refiners,1,0,0,0
+2026-08-29,Forbes,gdelt,Payment apps,1,0,0,0
+2026-08-29,Forbes,gdelt,Rockets,0,0,1,0
+2026-08-29,Forbes,gdelt,Stores,0,0,1,0
+2026-08-29,Fortune,gdelt,,0,0,0,25
+2026-08-29,Fortune,gdelt,AI model makers,1,0,0,0
+2026-08-29,Fortune,gdelt,AI processors,0,0,2,0
+2026-08-29,Fortune,gdelt,Big banks,0,1,0,0
+2026-08-29,Fortune,gdelt,Chip factories,0,0,2,0
+2026-08-29,Fortune,gdelt,Giant cloud companies,1,0,0,0
+2026-08-29,Fortune,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-08-29,Fortune,gdelt,IT services,0,1,1,0
+2026-08-29,Fortune,gdelt,Oil field services,0,0,1,0
+2026-08-29,Fortune,gdelt,Oil producers and refiners,1,0,1,0
+2026-08-29,Fortune,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-08-29,Fortune,gdelt,Rare earths,0,0,1,0
+2026-08-29,Fortune,gdelt,Stores,0,0,1,0
+2026-08-29,Investor's Business Daily,gdelt,,0,0,0,3
+2026-08-29,Investor's Business Daily,gdelt,AI decision software,0,1,0,0
+2026-08-29,Investor's Business Daily,gdelt,Aircraft parts,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Big defense,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Cloud and remote access security,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Data protection and backup,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Defense electronics,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Device protection,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Finding weak spots,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Firewalls,1,0,0,0
+2026-08-29,Investor's Business Daily,gdelt,Giant cloud companies,0,1,0,0
+2026-08-29,Los Angeles Times,gdelt,,0,0,0,31
+2026-08-29,Los Angeles Times,gdelt,Ads and social media,1,0,0,0
+2026-08-29,Los Angeles Times,gdelt,Chip testing and packaging,0,1,0,0
+2026-08-29,Los Angeles Times,gdelt,Data center landlords,1,0,0,0
+2026-08-29,Los Angeles Times,gdelt,Drones,1,0,0,0
+2026-08-29,Los Angeles Times,gdelt,Giant cloud companies,0,0,1,0
+2026-08-29,Los Angeles Times,gdelt,Grid equipment,0,0,2,0
+2026-08-29,Los Angeles Times,gdelt,Oil producers and refiners,1,0,0,0
+2026-08-29,Los Angeles Times,gdelt,Regular utilities,0,0,1,0
+2026-08-29,Los Angeles Times,gdelt,Restaurants,0,0,1,0
+2026-08-29,Los Angeles Times,gdelt,Self-driving,1,0,0,0
+2026-08-29,Morningstar,gdelt,,0,0,0,7
+2026-08-29,Morningstar,gdelt,AI processors,0,0,2,0
+2026-08-29,Morningstar,gdelt,Crypto and trading apps,1,0,0,0
+2026-08-29,Morningstar,gdelt,Investment firms,0,0,1,0
+2026-08-29,New York Times,gdelt,,0,0,0,2
+2026-08-29,Nikkei Asia,gdelt,,0,0,0,10
+2026-08-29,Nikkei Asia,gdelt,AI processors,1,0,0,0
+2026-08-29,Nikkei Asia,gdelt,Memory chips,0,1,0,0
+2026-08-29,Nikkei Asia,gdelt,Nuclear plant owners,1,0,0,0
+2026-08-29,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
+2026-08-29,TechCrunch,gdelt,,0,0,0,5
+2026-08-29,TechCrunch,gdelt,AI model makers,1,0,0,0
+2026-08-29,TechCrunch,gdelt,AI processors,1,0,1,0
+2026-08-29,TechCrunch,gdelt,Rockets,0,0,1,0
+2026-08-29,The Guardian,gdelt,,0,0,0,64
+2026-08-29,The Guardian,gdelt,Aircraft parts,0,0,1,0
+2026-08-29,The Guardian,gdelt,Defense electronics,1,0,0,0
+2026-08-29,The Guardian,gdelt,Electric cars,1,0,0,0
+2026-08-29,The Guardian,gdelt,Factory automation,1,0,0,0
+2026-08-29,The Guardian,gdelt,"Heart, kidney and liver drugs",1,0,0,0
+2026-08-29,The Guardian,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-08-29,The Guardian,gdelt,Investment firms,0,0,1,0
+2026-08-29,The Guardian,gdelt,Moon and space stations,1,0,0,0
+2026-08-29,The Guardian,gdelt,Nuclear plant owners,1,0,0,0
+2026-08-29,The Guardian,gdelt,Oil producers and refiners,0,0,1,0
+2026-08-29,The Guardian,gdelt,Phone and cable companies,1,0,0,0
+2026-08-29,The Guardian,gdelt,Rockets,0,0,1,0
+2026-08-29,The Guardian,gdelt,Solar,1,0,0,0
+2026-08-29,The Guardian,gdelt,Stores,0,0,1,0
+2026-08-29,The Guardian,gdelt,Weight loss drugs,1,0,0,0
+2026-08-29,The Verge,gdelt,,0,0,0,9
+2026-08-29,The Verge,gdelt,AI model makers,1,0,0,0

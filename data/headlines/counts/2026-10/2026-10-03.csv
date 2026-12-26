@@ -1,0 +1,76 @@
+date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
+2026-10-03,BBC,gdelt,,0,0,0,76
+2026-10-03,BBC,gdelt,AI model makers,1,0,0,0
+2026-10-03,BBC,gdelt,Car parts and tires,1,0,0,0
+2026-10-03,BBC,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-10-03,BBC,gdelt,Oil producers and refiners,0,0,1,0
+2026-10-03,BBC,gdelt,Regular utilities,1,0,0,0
+2026-10-03,Business Insider,gdelt,,0,0,0,31
+2026-10-03,Business Insider,gdelt,AI model makers,1,0,0,0
+2026-10-03,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-03,Business Insider,gdelt,Big banks,0,1,0,0
+2026-10-03,Business Insider,gdelt,Big defense,1,0,1,0
+2026-10-03,Business Insider,gdelt,Business apps,0,1,0,0
+2026-10-03,Business Insider,gdelt,Cooling,0,0,1,0
+2026-10-03,Business Insider,gdelt,Giant cloud companies,0,0,1,0
+2026-10-03,Business Insider,gdelt,Grid builders,1,0,0,0
+2026-10-03,Business Insider,gdelt,Grid equipment,1,0,0,0
+2026-10-03,Business Insider,gdelt,IT services,1,0,0,0
+2026-10-03,Business Insider,gdelt,Natural gas,0,0,1,0
+2026-10-03,Business Insider,gdelt,Oil producers and refiners,0,0,1,0
+2026-10-03,Business Insider,gdelt,Phone and cable companies,0,0,1,0
+2026-10-03,Business Insider,gdelt,Self-driving,1,0,0,0
+2026-10-03,Business Insider,gdelt,Stock exchanges and data,1,0,0,0
+2026-10-03,CNBC,gdelt,,0,0,0,17
+2026-10-03,CNBC,gdelt,AI processors,0,1,0,0
+2026-10-03,CNBC,gdelt,Firewalls,0,0,1,0
+2026-10-03,CNBC,gdelt,Games and streaming,0,1,0,0
+2026-10-03,CNBC,gdelt,Homebuilders and building supplies,0,1,0,0
+2026-10-03,CNBC,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-10-03,CNBC,gdelt,Insurance,0,0,1,0
+2026-10-03,CNBC,gdelt,Investment firms,0,0,2,0
+2026-10-03,CNBC,gdelt,Memory chips,0,1,0,0
+2026-10-03,CNBC,gdelt,Nuclear plant owners,1,0,0,0
+2026-10-03,CNBC,gdelt,Oil field services,0,0,1,0
+2026-10-03,CNBC,gdelt,Oil producers and refiners,1,0,0,0
+2026-10-03,CNBC,gdelt,Self-driving,1,0,0,0
+2026-10-03,Forbes,gdelt,,0,0,0,1
+2026-10-03,Fortune,gdelt,,0,0,0,25
+2026-10-03,Fortune,gdelt,AI processors,0,0,1,0
+2026-10-03,Fortune,gdelt,Fiber and cable,1,0,0,0
+2026-10-03,Fortune,gdelt,Giant cloud companies,0,0,2,0
+2026-10-03,Investor's Business Daily,gdelt,,0,0,0,2
+2026-10-03,Investor's Business Daily,gdelt,Connectors and small parts,0,0,1,0
+2026-10-03,Investor's Business Daily,gdelt,Data platforms,0,1,0,0
+2026-10-03,Investor's Business Daily,gdelt,Memory chips,0,1,0,0
+2026-10-03,Los Angeles Times,gdelt,,0,0,0,24
+2026-10-03,Los Angeles Times,gdelt,Games and streaming,0,1,0,0
+2026-10-03,Los Angeles Times,gdelt,Giant cloud companies,0,1,0,0
+2026-10-03,Los Angeles Times,gdelt,Grid equipment,0,0,2,0
+2026-10-03,Los Angeles Times,gdelt,Oil producers and refiners,1,0,0,0
+2026-10-03,Morningstar,gdelt,,0,0,0,8
+2026-10-03,New York Times,gdelt,,0,0,0,2
+2026-10-03,Nikkei Asia,gdelt,,0,0,0,9
+2026-10-03,Nikkei Asia,gdelt,AI agents and automation,1,0,0,0
+2026-10-03,Nikkei Asia,gdelt,Big defense,0,1,0,0
+2026-10-03,Nikkei Asia,gdelt,Factory automation,1,0,0,0
+2026-10-03,TechCrunch,gdelt,,0,0,0,7
+2026-10-03,TechCrunch,gdelt,AI agents and automation,1,0,0,0
+2026-10-03,TechCrunch,gdelt,AI model makers,1,0,0,0
+2026-10-03,TechCrunch,gdelt,AI processors,0,0,1,0
+2026-10-03,TechCrunch,gdelt,Data center landlords,1,0,0,0
+2026-10-03,The Guardian,gdelt,,0,0,0,83
+2026-10-03,The Guardian,gdelt,AI model makers,2,0,0,0
+2026-10-03,The Guardian,gdelt,Aircraft parts,0,0,1,0
+2026-10-03,The Guardian,gdelt,Crypto and trading apps,0,1,0,0
+2026-10-03,The Guardian,gdelt,Giant cloud companies,0,0,1,0
+2026-10-03,The Guardian,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-10-03,The Guardian,gdelt,Oil producers and refiners,1,0,1,0
+2026-10-03,The Guardian,gdelt,Phone and cable companies,1,0,0,0
+2026-10-03,The Guardian,gdelt,Restaurants,0,0,1,0
+2026-10-03,The Guardian,gdelt,Stores,0,0,1,0
+2026-10-03,The Verge,gdelt,,0,0,0,9
+2026-10-03,The Verge,gdelt,AI model makers,1,0,0,0
+2026-10-03,The Verge,gdelt,On-device AI chips,0,0,1,0
+2026-10-03,The Verge,gdelt,Self-driving,1,0,0,0
+2026-10-03,The Verge,gdelt,Sensors and lidar,1,0,0,0
