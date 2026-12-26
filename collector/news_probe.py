@@ -1,6 +1,6 @@
 """One-time check, run by hand: how well does GDELT (a free public news index) cover each big paper?
 
-Asks two GDELT sources and saves what came back to data/news/probe.json:
+Asks two GDELT sources and saves what came back to data/news/probe_files.json and probe_search.json:
   1. its search service: stories per year from each paper
   2. its daily files: a few sample days, with how many stories each paper has in them
 Reads story counts, links and company names only, never the articles."""
@@ -20,11 +20,11 @@ DAYS = ['20150105', '20170118', '20180516', '20190911', '20200610', '20210714', 
 csv.field_size_limit(10**9)
 
 
-def get(url, tries=4, wait=20, **kw):
+def get(url, tries=3, wait=8, **kw):
     err = ''
     for n in range(tries):
         try:
-            r = requests.get(url, timeout=180, **kw)
+            r = requests.get(url, timeout=60, **kw)
             if r.status_code == 200 and not r.text[:200].lower().startswith('please limit') if 'api/v2' in url else r.status_code == 200:
                 return r, n
             err = f'{r.status_code} {r.text[:120] if len(r.content) < 5000 else ""}'
@@ -36,7 +36,7 @@ def get(url, tries=4, wait=20, **kw):
 
 def search():
     out = {}
-    for p in PAPERS[:10]:
+    for p in PAPERS[:6]:
         q = urllib.parse.urlencode({'query': f'domainis:{p} (stocks OR shares OR company)', 'mode': 'timelinevolraw', 'format': 'json', 'startdatetime': '20170101000000', 'enddatetime': '20261225000000'})
         r, n = get('https://api.gdeltproject.org/api/v2/doc/doc?' + q)
         if isinstance(r, str):
@@ -85,7 +85,5 @@ def files():
 
 if __name__ == '__main__':
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    res = {'files': files()}
-    OUT.write_text(json.dumps(res, indent=1))
-    res['search'] = search()
-    OUT.write_text(json.dumps(res, indent=1))
+    what = sys.argv[1]
+    (OUT.parent / f'probe_{what}.json').write_text(json.dumps({'files': files, 'search': search}[what](), indent=1))

@@ -11,7 +11,11 @@ permissions:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [files, search]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - run: python -m collector.news_probe
+      - run: python -m collector.news_probe ${{ matrix.what }}
       - name: Save result
         run: |
           git config user.name "github-actions[bot]"
