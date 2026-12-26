@@ -9,9 +9,13 @@ THE RULE: only stocks a tracked fund owns right now are in a trend. "Owns" means
 at least one fund. Every run compares that with the log:
   added     a fund owns a stock that wasn't on the list. Its home comes from trend_homes.csv, else from the main stocks
             in topics.csv. A stock in neither waits under "Needs a trend" with a few suggestions, because guessing from
-            who owns it was right only about 1 time in 4 (tested Dec 26, 2026). It is never dropped into a trend by a guess
+            who owns it was right only about 1 time in 4 (tested Dec 26, 2026). It is never dropped into a trend by a guess.
+            A shared ticker alone proves nothing: "BW" was Materion in one fund's file and is Babcock & Wilcox in the US.
+            The official listing (data/securities.csv) or the name has to match too, and the price tracker must not have
+            found a different company under that ticker (data/market/stocks_state.csv)
   sold out  the last fund that owned it sold all of it
   moved     its home in trend_homes.csv changed
+  taken off its home was set to "Not a stock" (a leftover payout right, cash and the like)
   renamed   the same stock under a new ID (same ticker, or a buyout or name change), so it isn't a sale and a purchase
 A stock is not called sold out while the file of a fund that owned it looks broken (it lost half its lines), and
 if more than 5% of the list vanishes at once, nothing is taken out for 3 days. The account in collector/trends.py
@@ -24,7 +28,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from collector import common
+from collector import common, prices
 
 FOLDER = os.path.join(common.DATA, "labels")
 LOG = "trend_log.csv"
@@ -47,11 +51,47 @@ def _plain(ticker):
     return re.sub(r" (US|UQ|UN|UW|UR|UA)$", "", t)
 
 
+COUNTRY = {"C1": "CH", "C2": "CH", "JT": "JP", "UN": "US", "UW": "US", "UQ": "US", "UR": "US", "UA": "US"}
+FILLER = {"the", "inc", "corp", "group", "holding", "holdings", "company", "international", "technologies", "technology",
+          "china", "shanghai", "shenzhen", "beijing", "american", "first", "united", "national", "new", "global"}
+
+
+def _listings():
+    """stock ID -> its official (ticker, country) pairs."""
+    out = defaultdict(set)
+    path = os.path.join(common.DATA, "securities.csv")
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                code = (r["exch_code"] or "").split(" ")[0]
+                if r["ticker"] and code:
+                    out[r["security_id"]].add((r["ticker"], COUNTRY.get(code, code)))
+    return out
+
+
+def _wrong_prices():
+    """Price symbols where the price tracker found a different company than the one the funds own."""
+    path = os.path.join(common.DATA, "market", "stocks_state.csv")
+    if not os.path.exists(path):
+        return set()
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["symbol"] for r in csv.DictReader(f) if r["status"] == "different company"}
+
+
+def _words(name):
+    return [w for w in re.findall(r"[a-z0-9]+", (name or "").lower()) if w not in FILLER]
+
+
+def _alike(a, b):
+    a, b = _words(a), _words(b)
+    return bool(a and b) and (a == b or a[0] == b[0] and len(a[0]) > 3)
+
+
 def current(log):
     """id -> its last row in the log, for stocks that are on the list."""
     now = {}
     for r in log:
-        if r["action"] in ("sold out", "renamed from"):
+        if r["action"] in ("sold out", "renamed from", "taken off"):
             now.pop(r["id"], None)
         else:
             now[r["id"]] = r
@@ -64,9 +104,12 @@ class Homes:
         rows = [r for r in _read("trend_homes.csv") if r["trend"] in self.trends or r["trend"] == SKIP]
         self.by_id = {r["id"]: r["trend"] for r in rows}
         self.also = {r["id"]: [x for x in r["also"].split("; ") if x] for r in rows}
+        self.listing, self.wrong = _listings(), _wrong_prices()
+        self.rows = defaultdict(list)
         self.by_ticker, twice = {}, set()
         for r in rows:
             t = _plain(r["ticker"])
+            self.rows[t].append(r)
             if t and self.by_ticker.setdefault(t, r["trend"]) != r["trend"]:
                 twice.add(t)                             # two companies share it (ORA is Orange and Ormat), so it proves nothing
         self.by_ticker = {t: x for t, x in self.by_ticker.items() if t not in twice}
@@ -76,16 +119,30 @@ class Homes:
             for s in t["main"].split() + [x.strip() for x in t["foreign"].split("|") if x.strip()]:
                 self.listed.setdefault(s, t["topic"])
 
+    def same(self, a, b):
+        """Are these two rows with the same ticker the same company? By official listing first, then by name."""
+        x, y = self.listing.get(a["id"]), self.listing.get(b["id"])
+        return bool(x and y and x & y) or _alike(a["name"], b["name"])
+
+    def trusted(self, s):
+        """False when the price tracker found another company under this stock's ticker."""
+        return prices.yahoo_symbol(s["ticker"] or "") not in self.wrong
+
     def of(self, s):
         """(trend, how it was found)"""
         if s["id"] in self.by_id:
             return self.by_id[s["id"]], "by hand"
         t = _plain(s["ticker"])
-        if t and t in self.by_ticker and self.by_ticker[t] != SKIP:
-            return self.by_ticker[t], "same ticker as before"
-        if t in self.listed:
-            return self.listed[t], "on the first list of 100"
-        return WAITING, ""
+        known, listed = self.by_ticker.get(t, SKIP) != SKIP, t in self.listed
+        if not t or not (known or listed):
+            return WAITING, ""
+        if self.trusted(s):
+            if known and any(self.same(s, r) for r in self.rows[t]):
+                return self.by_ticker[t], "same company as before"
+            mine = tuple(t.rsplit(" ", 1)) if " " in t else (t, "US")
+            if listed and (mine[0], COUNTRY.get(mine[1], mine[1])) in self.listing.get(s["id"], ()):
+                return self.listed[t], "on the first list of 100"
+        return WAITING, "Has the same ticker as another company, so check which one it is"
 
 
 def suggestions(s, stock_list, place):
@@ -130,13 +187,17 @@ def audit(stock_list, before, funds, fund_dates, page=None):
     def note(action, i, ticker, name, trend, n, text=""):
         new.append({"date": today, "known_at": common.COLLECTED_AT, "action": action, "id": i, "ticker": ticker,
                     "name": name, "trend": trend, "funds": n, "note": text})
+    for i in [i for i in now if homes.by_id.get(i) == SKIP]:
+        note("taken off", i, now[i]["ticker"], now[i]["name"], now[i]["trend"], 0, "Not a stock")
+        del now[i]
     gone = [i for i in now if i not in owned]
     fresh = [i for i in owned if i not in now]
     by_ticker = {_plain(now[i]["ticker"]): i for i in gone if _plain(now[i]["ticker"])}
     same = {}                                            # new ID -> the old one it replaces
     for i in fresh:
         j = by_ticker.get(_plain(owned[i]["ticker"]))
-        if j and j not in same.values():
+        if j and j not in same.values() and homes.trusted(owned[i]) and not (
+                homes.listing.get(i) and homes.listing.get(j) and not homes.same(owned[i], now[j])):
             same[i] = j
     left = [i for i in gone if i not in same.values()]
     owners = {i: [h["fund"] for h in old[i]["holders"]] if i in old else was_held.get(i, [[]])[0] for i in left}
@@ -166,7 +227,7 @@ def audit(stock_list, before, funds, fund_dates, page=None):
             note("start", i, s["ticker"], s["name"], trend, n, how)
         else:
             who = ", ".join(sorted({h["company"] for h in s["holders"]})[:5])
-            note("added", i, s["ticker"], s["name"], trend, n, f"Bought by {who}")
+            note("added", i, s["ticker"], s["name"], trend, n, f"Bought by {who}" + (f". {how}" if trend == WAITING and how else ""))
     for i, r in now.items():
         if i in owned:
             trend, _ = homes.of(owned[i])

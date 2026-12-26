@@ -27,6 +27,50 @@ def write(name, head, rows):
         csv.writer(f).writerows([head] + rows)
 
 
+def twins():
+    """Two companies with one ticker, and leftovers that aren't stocks."""
+    tmp = tempfile.mkdtemp()
+    keep = (tl.FOLDER, common.DATA, common.COLLECTED_AT)
+    tl.FOLDER, common.DATA, common.COLLECTED_AT = os.path.join(tmp, "labels"), tmp, "2027-01-04T12:00:00Z"
+    os.makedirs(tl.FOLDER)
+    os.makedirs(os.path.join(tmp, "market"))
+    try:
+        write("trends.csv", ["trend", "area", "description", "added"], [["Power", "A", "", ""], ["Drugs", "A", "", ""]])
+        write("topics.csv", ["area", "topic", "description", "main", "related", "foreign"], [["A", "Power", "", "BW GEV NANO", "", "6501 JP"]])
+        homes = [["OLD", "AAA", "Alpha Motors Inc", "Drugs", "", "d"], ["LEFT", "RTS", "Alpha Payout Right", "Drugs", "", "d"]]
+        head = ["id", "ticker", "name", "trend", "also", "date"]
+        write("trend_homes.csv", head, homes)
+        write(os.path.join("..", "securities.csv"), ["lookup", "security_id", "name", "ticker", "exch_code"], [
+            ["", "MTRN", "MATERION CORP", "MTRN", "US"], ["", "GEV", "GE VERNOVA INC", "GEV", "UN"], ["", "NBTX", "NANOBIOTIX", "NANO", "FP"],
+            ["", "HIT", "HITACHI LTD", "6501", "JT"], ["", "OLD", "ALPHA MOTORS INC", "AAA", "US"], ["", "TWIN", "ZETA FOODS PLC", "AAA", "LN"],
+            ["", "SAME", "ALPHA MOTORS-CL B", "AAA", "GR"], ["", "WRONG", "GE VERNOVA INC", "WRG", "US"]])
+        write(os.path.join("..", "market", "stocks_state.csv"), ["symbol", "last", "status"], [["WRG", "", "different company"], ["GEV", "", "ok"]])
+        own = lambda *x: [{"id": i, "ticker": t, "name": n, "holders": [{"fund": "F", "company": "F Inc"}]} for i, t, n in x]
+        start = own(("OLD", "AAA", "Alpha Motors Inc"), ("LEFT", "RTS", "Alpha Payout Right"))
+        page = tl.audit(start, [], {"F": 1}, {})
+        lst = start + own(("MTRN", "BW", "Brush Engineered Materials"), ("GEV", "GEV", "GE Vernova"), ("NBTX", "NANO", "Nanobiotix"),
+                          ("HIT", "6501 JP", "Hitachi"), ("TWIN", "AAA", "Zeta Foods"), ("SAME", "AAA GR", "Alpha Motors Class B"))
+        write("trend_homes.csv", head, [homes[0], homes[1][:3] + [tl.SKIP] + homes[1][4:]])
+        page = tl.audit(lst, start, {"F": 1}, {}, page)
+        now = {i: r["trend"] for i, r in tl.current(tl._read(tl.LOG)).items()}
+        want = {"OLD": "Drugs", "MTRN": tl.WAITING, "GEV": "Power", "NBTX": tl.WAITING, "HIT": "Power", "TWIN": tl.WAITING, "SAME": tl.WAITING}
+        check(now == want, f"twins: {[(i, now.get(i), want.get(i)) for i in set(now) | set(want) if now.get(i) != want.get(i)]}")
+        check([r["id"] for r in tl._read(tl.LOG) if r["action"] == "taken off"] == ["LEFT"], "a leftover wasn't taken off")
+        lst = [x for x in lst if x["id"] != "OLD"]           # the last fund sells one company while its twin stays: a sale, not a new name
+        size = len(tl._read(tl.LOG))
+        page = tl.audit(lst, lst + start, {"F": 1}, {}, page)
+        check([(r["action"], r["id"]) for r in tl._read(tl.LOG)[size:]] == [("sold out", "OLD")], "a sale next to a twin went wrong")
+        lst = [x for x in lst if x["id"] != "TWIN"] + own(("OLD2", "AAA", "Kappa Metals"))
+        write(os.path.join("..", "securities.csv"), ["lookup", "security_id", "name", "ticker", "exch_code"],
+              [["", "TWIN", "ZETA FOODS PLC", "AAA", "LN"], ["", "OLD2", "KAPPA METALS", "AAA", "US"]])
+        size = len(tl._read(tl.LOG))
+        tl.audit(lst, lst, {"F": 1}, {}, page)
+        check(sorted((r["action"], r["id"]) for r in tl._read(tl.LOG)[size:]) == [("added", "OLD2"), ("sold out", "TWIN")], "two companies with one ticker were called one that got a new ID")
+    finally:
+        tl.FOLDER, common.DATA, common.COLLECTED_AT = keep
+        shutil.rmtree(tmp)
+
+
 def simulate(seed):
     rnd = random.Random(seed)
     tmp = tempfile.mkdtemp()
@@ -41,6 +85,8 @@ def simulate(seed):
     write("topics.csv", ["area", "topic", "description", "main", "related", "foreign"], [["A", "T1", "", "S390 S391", "S392", ""]])
     homes = lambda: write("trend_homes.csv", ["id", "ticker", "name", "trend", "also", "date"], [[i, stocks[i][0], stocks[i][1], t, "", "d"] for i, t in home.items()] + [["CASH", "ILS", "Shekel", tl.SKIP, "", "d"]])
     homes()
+    with open(os.path.join(tmp, "securities.csv"), "w") as f:
+        f.write("lookup,security_id,name,ticker,exch_code\n,ID390,COMPANY 390,S390,US\n,ID391,COMPANY 391,S391,UQ\n")
     own = {f: set(rnd.sample(sorted(stocks), 60)) | {"CASH"} for f in funds}
     stocks["CASH"] = ("ILS", "Shekel")
     before, page, days, dates = [], None, 80, {f: [] for f in funds}
@@ -134,7 +180,11 @@ def simulate(seed):
 if __name__ == "__main__":
     import contextlib
     import io
-    wrong = 0
+    twins()
+    wrong = len(BAD)
+    for x in BAD:
+        print("  PROBLEM", x)
+    BAD.clear()
     for seed in [int(x) for x in sys.argv[1:]] or [1, 2, 3]:
         with contextlib.redirect_stdout(io.StringIO()):
             c = simulate(seed)

@@ -889,7 +889,7 @@
     if (!box.isConnected) return;
     const rows = l.trends.flatMap((t) => t.stocks.map((x) => ({id: x[0], ticker: x[1], name: x[2], funds: x[3], since: x[4], trend: t.trend, area: t.area})));
     const link = (x) => '<a href="' + stockHref(x.id) + '"><b>' + esc(tk(x.ticker) || x.name) + '</b></a>' + (x.ticker ? '<span class="sub">' + esc(x.name) + '</span>' : '');
-    const verb = {added: 'Added', 'sold out': 'Sold out', moved: 'Moved', renamed: 'Renamed'};
+    const verb = {added: 'Added', 'sold out': 'Sold out', moved: 'Moved', renamed: 'Renamed', 'taken off': 'Taken off'};
     box.innerHTML = '<h2>Every stock the funds own, by trend</h2><p class="note">' + int(l.stocks) + ' stocks, each in one trend, checked every day. A stock is added the day a fund first owns it and taken out when the last fund sells all of it. ' +
       'This is the full list of what funds own. The pretend account above keeps using its own 100 topics.</p>' +
       (l.waiting.length ? '<h3>Needs a trend</h3><div id="l-wait"></div>' : '') +
