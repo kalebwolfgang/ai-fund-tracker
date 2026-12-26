@@ -8,25 +8,22 @@ permissions:
   contents: write
 
 jobs:
-  probe:
+  pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        span: ["2026-01-01 2026-02-28", "2026-03-01 2026-04-30", "2026-05-01 2026-06-30", "2026-07-01 2026-08-31", "2026-09-01 2026-10-31", "2026-11-01 2026-12-26"]
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            collector
-            data/news
+          sparse-checkout: collector
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - run: python -m collector.news_probe
-      - name: Save result
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/news
-          git commit -m "Headline source check" || exit 0
-          ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
-          if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi
+      - run: python -m collector.news_probe ${{ matrix.span }} out
+      - run: gh release upload news-history out/* --clobber -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
