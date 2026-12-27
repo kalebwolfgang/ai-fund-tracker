@@ -955,6 +955,30 @@ Addresses, fields and date checks are at the top of each reader: `capitalgroup.p
 - **State Street share counts:** the prices in a file are its date's to the penny, but the number of shares already includes money that comes in or goes out the next morning (XRT on Dec 23, 2026: 6.65M fund shares' worth of stock against 8.6M reported). The daily comparison goes by what every holding did together, so this isn't mistaken for buying or selling.
 - "CONTRA ..." lines are payout rights left from buyouts, saved as "other".
 
+## 28 to 33. Virtus, Oakmark, MFS, Madison, Guinness Atkinson, Federated Hermes, and stock pickers for utilities and everyday goods (added Dec 27, 2026)
+
+Thirteen manager-run funds with short lists (19 to 90 stocks), chosen because they own utilities, everyday goods, materials and stores that no tracked manager owned. Index copies, funds with hundreds of stocks and funds that hide their daily holdings were left out. All are in the `wide` group, so the paper trades don't see them. Addresses, fields and date checks are at the top of each reader in `collector/readers/`.
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Virtus | UTES | **Label is the day the file is for, at the closing prices of the trading day before** | Exact |
+| Oakmark | OAKM | **Label is the day the file is for, at the closing prices of the trading day before** | Estimated: fund assets / NAV |
+| MFS | MFSV | Same day | Estimated: holdings total / NAV |
+| Madison | DIVL | Next day, same file format as Roundhill | Exact |
+| Guinness Atkinson | DIVS | Same day, two days on one page | Estimated: value / percent / NAV |
+| Federated Hermes | FDV | **Told by the prices, not the label** | Estimated: holdings total / NAV |
+| BlackRock | BILT | Same day | Exact |
+| First Trust | EMLP | Same day | Exact |
+| Cohen & Steers | CSIO, CSNR | Next day, like CSRE | Exact |
+| Capital Group | CGCV | Same day, posted a day late | Estimated |
+| T. Rowe Price | TCAF | Next day, like its other funds | Exact |
+| Amplify | DIVO | Next day, like its other funds | Exact |
+
+- **Federated Hermes** gave every line twice on Dec 26, once at Dec 24 prices and once at Dec 23's, in random order and both marked Dec 24. The reader pulls the two days apart by the fund total each line implies, and saves nothing unless each day adds up.
+- **DIVS** adds up to about 104% because money the fund owes isn't listed.
+- **BILT** has about 125 currency forwards, saved as "other". **DIVO** sells options on its stocks, saved as "option".
+- **Tested and left out:** Fidelity FBCV, Franklin PVAL, T. Rowe TEQI and TDVG (hide their daily holdings); GQG GQGU (top 10 only); AllianceBernstein (monthly); Vanguard VUSV and VDIG (quarterly); BlackRock BDVL and BFLX, T. Rowe TMID and TSEE (hundreds of stocks); First Eagle USFE (under $10 million).
+
 ## Notes for the rest
 
 - **History:** older holdings can be filled in from SEC Form N-PORT filings. These are quarterly and delayed, so they only work for backfill.

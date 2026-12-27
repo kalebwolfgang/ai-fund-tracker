@@ -108,3 +108,4 @@ SPACEX|SPACE EXPLORATION|SPACE EXPL,BBG001SQPN65,,SPCX,yes,"SpaceX listed on Nas
 ^G MINING VENTURE,,TICKER:GMIN:CN,GMIN,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
 ^UPM KYMMENE,,TICKER:UPM:FH,UPM,no,T. Rowe Price lists the Helsinki shares with an internal code only.,,listed
 ^NGEX MINERALS,,TICKER:NGEX:CN,NGEX,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^WAYMO\b,PRIVATE:WAYMO,,,,"Waymo is private (majority owned by Alphabet). Every series groups as one company.",Waymo (private),private

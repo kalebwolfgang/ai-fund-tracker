@@ -12,11 +12,11 @@ One fund changing its mind means little. Funds have different ideas all the time
 
 The signal is **overlap**: when about **5 different fund companies** add a theme (or meaningfully raise its weight) around the same time, something real is probably happening.
 
-That is why the list is wide (181 funds) and spread across 26 companies, instead of following one or two funds closely.
+That is why the list is wide (194 funds) and spread across 32 companies, instead of following one or two funds closely.
 
 ## The fund list
 
-The full approved list is in [`funds.csv`](funds.csv): 181 funds from 26 companies.
+The full approved list is in [`funds.csv`](funds.csv): 194 funds from 32 companies.
 
 **AI funds and the rest of the market.** The first 159 funds cover AI and tech. Since Dec 26, 2026 more funds are being added for everything else (banks, energy, homes and stores, everyday goods, real estate, utilities, transportation), so the site can show where money goes when it leaves tech. Those have `wide` in the `group` column of `funds.csv`. The website uses every fund. The paper trading (signals, combos, baskets, the trend account) uses only the funds without `wide`, so adding coverage never changes a test that is already running. Clear the column to bring a fund into the tests, best done when new tests start.
 
@@ -68,10 +68,10 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 | Step | Status |
 |---|---|
-| Build the fund list | Done (181 funds, 26 companies; more market areas to come) |
-| Test each company's daily data source | Done: all 26 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
+| Build the fund list | Done (194 funds, 32 companies; more market areas to come) |
+| Test each company's daily data source | Done: all 32 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
-| Daily collector + GitHub Action | 26 of 26 companies live (WisdomTree, Global X, Invesco and Neuberger Berman through the Chrome add-on in Kaleb's browser; Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck, U.S. Global, Tema, Capital Group, Davis and Cohen & Steers directly). WisdomTree, Global X and Neuberger Berman block scripts with bot checks, and Invesco's feed refuses GitHub; all four are collected by the Chrome add-on. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
+| Daily collector + GitHub Action | 32 of 32 companies live (WisdomTree, Global X, Invesco and Neuberger Berman through the Chrome add-on in Kaleb's browser; Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck, U.S. Global, Tema, Capital Group, Davis, Cohen & Steers, Virtus, Oakmark, MFS, Madison, Guinness Atkinson and Federated Hermes directly). WisdomTree, Global X and Neuberger Berman block scripts with bot checks, and Invesco's feed refuses GitHub; all four are collected by the Chrome add-on. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
 | Daily change reports | Done: the Buys and sells, Overlap and Changes pages |
 | Web interface | Live at https://kalebwolfgang.github.io/ai-fund-tracker/ (overlap alerts, daily changes, stock lookup, fund pages) |
 

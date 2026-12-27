@@ -22,9 +22,10 @@ from collector import common
 
 COMPANY = "Cohen & Steers"
 URL = "https://www.cohenandsteers.com/wp-admin/admin-ajax.php?action=load_fund&id={}"
-IDS = {"CSRE": 15098}
+IDS = {"CSRE": 15098, "CSIO": 19412, "CSNR": 15081}
 TYPES = {"common stock": "stock", "cash": "cash", "other assets": "cash", "currency forward": "other",
-         "preferred stock": "stock", "reit": "stock", "adr": "stock"}
+         "preferred stock": "stock", "reit": "stock", "adr": "stock", "american depository receipt": "stock",
+         "warrant": "other", "accrued income": "cash", "etf": "fund"}
 
 
 def ticker_of(t):

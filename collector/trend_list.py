@@ -172,6 +172,21 @@ def _same_company():
     return {r[0]: r[1] for r in rows if r[0] != r[1]}
 
 
+def _from_start(fund, stock, fund_dates):
+    """Did a fund that was only just added to the tracker own this stock all along? Its first file has it.
+    (A company's page can give two days at once, as Guinness Atkinson's does: day two isn't a purchase.)"""
+    days = sorted(fund_dates.get(fund, []))
+    if len(days) < 2:
+        return True
+    if len(days) > 3:
+        return False
+    path = common.holdings_path(fund, dt.date.fromisoformat(str(days[0])[:10]))
+    if not os.path.exists(path):
+        return False
+    with open(path, newline="", encoding="utf-8") as f:
+        return any(r.get("security_id") == stock for r in csv.DictReader(f))
+
+
 def _broken(fund, fund_dates):
     """True when the fund's newest file has lost half its lines since the one before."""
     n = []
@@ -243,7 +258,7 @@ def audit(stock_list, before, funds, fund_dates, page=None):
         else:
             who = ", ".join(sorted({h["company"] for h in s["holders"]})[:5])
             # A fund that was just added to the tracker owned its stocks already: that isn't a purchase.
-            how_in = "Owned by funds just added to the tracker: " if all(len(fund_dates.get(h["fund"], [])) < 2 for h in s["holders"]) else "Bought by "
+            how_in = "Owned by funds just added to the tracker: " if all(_from_start(h["fund"], i, fund_dates) for h in s["holders"]) else "Bought by "
             note("added", i, s["ticker"], s["name"], trend, n, how_in + who + (f". {how}" if trend == WAITING and how else ""))
     for i, r in now.items():
         if i in owned:

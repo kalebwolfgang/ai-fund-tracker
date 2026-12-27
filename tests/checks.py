@@ -167,5 +167,49 @@ left = [p for d, _, fs in os.walk(common.ROOT) if ".git" not in d and "node_modu
         if p.endswith((".csv", ".json", ".py", ".js", ".html", ".md")) and "/raw/" not in p and b"\n<<<<<<< " in open(p, "rb").read()]
 check(not left, f"no file has leftover merge marks {left[:3]}")
 
+# the 13 funds added Dec 27, 2026
+from collector.readers import blackrock, federated, guinness, mfs, oakmark, virtus
+import collections, csv as csv_
+rows_ = list(csv_.DictReader(open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8")))
+kinds = collections.defaultdict(set)
+for r in rows_:
+    kinds[r["company"]].add(r["bucket"])
+check(all(len(k) == 1 for k in kinds.values()), f"every company has one label in funds.csv {[c for c, k in kinds.items() if len(k) > 1]}")
+check(len({r["ticker"] for r in rows_}) == len(rows_), "no fund is listed twice")
+check([common.guess_line_type("AAPL US 01/15/27 C350", "", "AAPL  270115C00350000"), common.guess_line_type("Apple Inc", "", "AAPL")] == ["option", "stock"], "an option written as a code is not a stock")
+fx = {"Ticker": "EUR", "Name": "EUR/USD", "Asset Class": "Forwards", "Market Value": "44,376.71", "Weight (%)": "0.04", "Quantity": "-845,000.00", "Exchange": "-", "Market Currency": "USD"}
+r_ = blackrock.to_row("BILT", dt.date(2026, 12, 24), "x", fx)
+check((r_["line_type"], r_["shares"], r_["ticker"]) == ("other", None, ""), "BlackRock: a currency forward is not a stock")
+check(blackrock.bloomberg_ticker("AENA", "Bolsa De Madrid") == "AENA SM", "BlackRock: Madrid")
+check([guinness.full_ticker(*x) for x in (("NESN", "H57312649"), ("SU.FP", "F86921107"), ("AVGO", "11135F101"), ("ETN", "G29183103"), ("2020", "G04011105"), ("BKT", "G7S0C8107"), ("XYZ", "Z12345678"))]
+      == ["NESN SW", "SU FP", "AVGO", "ETN", "2020 HK", "RKT LN", ""], "Guinness Atkinson: each foreign ticker gets its home exchange")
+
+def line_(name, value, total, price, kind="Common Stock"):
+    return {"name": name, "CUSIP": name, "ticker": name, "securityType": kind, "marketValue": value, "price": price, "marketValueWeight": round(value / total * 100, 4)}
+one_, two_ = [("A", 60, 6), ("B", 39.9, 3), ("C", 0.1, 1)], [("A", 61, 6.1), ("B", 40.5, 3.04), ("C", 0.1, 1)]
+sets_ = federated.day_sets([line_(n, v * 1e6, 101.6e6, p) for n, v, p in two_[:2]] + [line_(n, v * 1e6, 100e6, p) for n, v, p in one_] + [line_(n, v * 1e6, 101.6e6, p) for n, v, p in two_[2:]])
+check([sorted((h["name"], h["price"]) for h in s) for s in sets_] == [[("A", 6), ("B", 3), ("C", 1)], [("A", 6.1), ("B", 3.04), ("C", 1)]], "Federated Hermes: two days in one answer are pulled apart")
+check(len(federated.day_sets([line_(n, v * 1e6, 100e6, p) for n, v, p in one_])) == 1, "Federated Hermes: ... and one day stays one day")
+try:
+    federated.day_sets([line_(n, v * 1e6, 100e6, p) for n, v, p in one_[:1]] + [line_(n, v * 1e6, 101.6e6, p) for n, v, p in two_])
+    check(False, "Federated Hermes: a day that doesn't add up is refused")
+except RuntimeError:
+    check(True, "Federated Hermes: a day that doesn't add up is refused")
+page = '<table><tr><th>CUSIP/SEDOL</th><th>Ticker</th><th>Securities (on 12-24-26)</th><th>Shares or Par Amount</th><th>Value</th><th>Percent of Net Assets</th><th>GICS Sectors</th><th>Country</th></tr>' + "".join(
+    f"<tr>{''.join(f'<td>{c}</td>' for c in x)}</tr>" for x in (("594918104", "MSFT US", "MICROSOFT CORP", "10.00", "$990.00", "99.00%", "IT", "US"), ("CASH", "CASH", "Cash", "-", "$10.00", "1.00%", "-", "-"), ("SWEEP", "CASH", "Cash", "-", "$10.00", "1.00%", "-", "-"))) + "</table>"
+check([(r[0]) for r in mfs.read_holdings(page)[1]] == ["594918104", "SWEEP"], "MFS: cash is counted once")
+r_ = oakmark.to_row("OAKM", dt.date(2026, 12, 23), "x", {"issue_name": "ACCENTURE PLC CL A COMMON STOCK USD.0000225", "ticker": "ACN", "isin": "IE00B4BNMY34", "cusip": "G1151C101", "sedol": "B4BNMY3", "shares_held": "120304.0", "base_market_value": "26934862.56", "weight": "2.24654753"})
+check((r_["name"], r_["line_type"], r_["price_usd"]) == ("ACCENTURE PLC CL A", "stock", 223.89), "Oakmark: a stock line")
+check(virtus.read_page("<p>NAV $ 78.7748</p> +0.68 Change (as of 12/23/2026) Shares Outstanding 13,200,004 (as of 12/23/2026) Net Assets $ 1,039,827,753 (as of 12/22/2026)") is None, "Virtus: numbers from two different days are refused")
+from collector import trend_list
+saved_ = common.holdings_path
+import tempfile
+with tempfile.TemporaryDirectory() as tmp_:
+    common.holdings_path = lambda f, d: os.path.join(tmp_, "first.csv")
+    open(os.path.join(tmp_, "first.csv"), "w").write("security_id\nOLD\n")
+    got_ = [trend_list._from_start("F", s, {"F": d}) for s, d in (("OLD", ["2026-12-23", "2026-12-24"]), ("NEW", ["2026-12-23", "2026-12-24"]), ("NEW", ["2026-12-24"]), ("OLD", ["2026-12-2%d" % i for i in range(1, 5)]))]
+common.holdings_path = saved_
+check(got_ == [True, False, True, False], "a new fund's opening list is not a purchase, even when two days come at once")
+
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

@@ -20,7 +20,7 @@ lookup, marked restricted; company_links.csv links the Anthropic ones.
 
 Line types: Equity = stock; Money Market = money_market; Cash and "Cash
 Collateral and Margins" = cash; Futures = future (market value 0, as
-given); FX (currency forwards) = other.
+given); FX and Forwards (currency forwards) = other.
 """
 
 import csv
@@ -35,6 +35,7 @@ PATHS = {
     "BAI": "339081/ishares-a-i-innovation-and-tech-active-etf",
     "TEK": "339083/ishares-technology-opportunities-active-etf",
     "RBTX": "354128/ishares-future-robotics-and-related-technologies-active-etf",
+    "BILT": "345073/ishares-infrastructure-active-etf",
     "IDEF": "343529/ishares-defense-industrials-and-tech-active-etf",
     "THRO": "325384/ishares-u-s-thematic-rotation-active-etf",
     "SOXX": "239705/ishares-semiconductor-etf",
@@ -73,6 +74,9 @@ EXCHANGES = {
     "INDONESIA STOCK EXCHANGE": "IJ",
     "ABU DHABI SECURITIES EXCHANGE": "UH",
     "STANDARD-CLASSICA-FORTS": "RM",
+    "BOLSA DE MADRID": "SM",
+    "NYSE EURONEXT - EURONEXT BRUSSELS": "BB", "NYSE EURONEXT - EURONEXT LISBON": "PL",
+    "NEW ZEALAND EXCHANGE LTD": "NZ",
 }
 NORDIC = {"SS", "DC", "FH", "NO"}
 
@@ -123,7 +127,7 @@ def to_row(fund, as_of, label, h):
     restricted = False
     line_type = {
         "EQUITY": "stock", "MONEY MARKET": "money_market", "CASH": "cash",
-        "CASH COLLATERAL AND MARGINS": "cash", "FUTURES": "future", "FX": "other",
+        "CASH COLLATERAL AND MARGINS": "cash", "FUTURES": "future", "FX": "other", "FORWARDS": "other",
     }.get(asset)
     if line_type is None:
         line_type = common.guess_line_type(name, asset, ticker)
@@ -139,7 +143,7 @@ def to_row(fund, as_of, label, h):
             ticker = bloomberg_ticker(ticker, exchange)
     else:
         ticker = "" if line_type in ("cash", "other") else ticker
-    if line_type == "cash" or asset == "FX":
+    if line_type == "cash" or asset in ("FX", "FORWARDS"):
         shares = None
         if not currency or currency == "-":
             currency = "USD"

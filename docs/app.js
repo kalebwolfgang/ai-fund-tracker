@@ -340,7 +340,7 @@
         const b = byComp[co] || {buy: 0, sell: 0}, net = b.buy - b.sell;
         return '<div class="board-cell ' + (net > 0 ? 'hot' : net < 0 ? 'cold' : '') + '" style="--c:var(--' + summary.company_bucket[co].toLowerCase() + ')" title="' + esc(co + ': ' + b.buy + ' buys, ' + b.sell + ' sells') + '">' +
           '<b>' + esc(({'Franklin Templeton': 'Franklin', 'Neuberger Berman': 'Neuberger', 'Janus Henderson': 'Janus', 'Goldman Sachs': 'Goldman', 'T. Rowe Price': 'T. Rowe',
-            'KraneShares': 'Krane', 'WisdomTree': 'Wisdom Tree', 'First Trust': 'First Trust', 'State Street': 'State Street', 'Capital Group': 'Capital', 'Cohen & Steers': 'Cohen & S.'})[co] || co) + '</b>' +
+            'KraneShares': 'Krane', 'WisdomTree': 'Wisdom Tree', 'First Trust': 'First Trust', 'State Street': 'State Street', 'Capital Group': 'Capital', 'Cohen & Steers': 'Cohen & S.', 'Federated Hermes': 'Federated', 'Guinness Atkinson': 'Guinness'})[co] || co) + '</b>' +
           '<span>' + (b.buy || b.sell ? '<span class="bu">' + b.buy + '</span> / <span class="se">' + b.sell + '</span>' : '<span class="quiet">quiet</span>') + '</span></div>';
       }).join('') + '</div><div class="board-foot">' + summary.buckets.map(bucket).join('') + '</div></div>';
     page('<div class="hero"><div><h1>What the funds did ' + (d ? 'on ' + day(d) : 'lately') + '</h1>' +

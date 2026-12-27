@@ -31,6 +31,7 @@ PAGES = {
     "TFNS": "financials-etf",
     "TMED": "health-care-etf",
     "TURF": "natural-resources-etf",
+    "TCAF": "capital-appreciation-equity-etf",
 }
 
 

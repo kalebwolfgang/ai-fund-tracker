@@ -437,7 +437,8 @@ def guess_line_type(name="", security_type="", ticker="", money_market_flag=""):
     MONTH_YEAR = r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s?\d{2}\b"
     if "FUTURE" in str(security_type).upper() or re.search(r"E-MINI|\bFUT\b|\bFUTURES?\b.*" + MONTH_YEAR, text):
         return "future"
-    if "OPTION" in str(security_type).upper() or re.search(r"\b(CALL|PUT)\b.*\d", text):
+    if ("OPTION" in str(security_type).upper() or re.search(r"\b(CALL|PUT)\b.*\d", text)
+            or re.fullmatch(r"[A-Z./]{1,6}\s*\d{6}[CP]\d{8}", str(ticker or "").strip().upper())):     # "AAPL  270115C00350000"
         return "option"
     if re.search(r"MONEY MARKET|GOVT MM|GOVERNMENT MM|TREASURY OBLIG|GOVT OBLIG|GOVERNMENT OBLIG|OBLIGATIONS FUND|TREASURY PORTFOLIO|SECURITIES LENDING CASH|CASH CENTRAL FUND|CASH MANAGEMENT|LIQUIDITY FUND|\bMMF\b|INSTITUTIONAL CLASS", text):
         return "money_market"
