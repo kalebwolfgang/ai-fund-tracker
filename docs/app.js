@@ -344,8 +344,8 @@
           '<span>' + (b.buy || b.sell ? '<span class="bu">' + b.buy + '</span> / <span class="se">' + b.sell + '</span>' : '<span class="quiet">quiet</span>') + '</span></div>';
       }).join('') + '</div><div class="board-foot">' + summary.buckets.map(bucket).join('') + '</div></div>';
     page('<div class="hero"><div><h1>What the funds did ' + (d ? 'on ' + day(d) : 'lately') + '</h1>' +
-      '<p class="lede">Every day this site reads the full holdings of ' + summary.funds + ' funds, from AI specialists to banks and real estate, from ' + summary.companies.length +
-      ' fund companies, and looks for the moment several companies move into the same idea. <a href="#/about">How it works</a></p></div>' + board + '</div>' +
+      '<p class="lede">Every day this site reads the full holdings of ' + summary.funds + ' funds at ' + summary.companies.length +
+      ' companies, from AI specialists to banks and real estate, and looks for the moment several companies move into the same idea. <a href="#/about">How it works</a></p></div>' + board + '</div>' +
       '<ul class="facts big">' +
       '<li><span class="v">' + changed + '</span><span class="k">funds made changes</span></li>' +
       '<li><span class="v">' + count('added') + '</span><span class="k">new stocks bought</span></li>' +
