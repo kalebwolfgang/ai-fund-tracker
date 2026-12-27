@@ -26,7 +26,7 @@ from collector import common
 
 COMPANY = "MFS"
 SITE = "https://www.mfs.com/en-us/individual-investor/product-strategies/exchange-traded-funds/"
-PAGES = {"MFSV": "MFSV-active-value-etf"}
+PAGES = {"MFSV": "MFSV-active-value-etf", "MMID": "MMID-active-mid-cap-etf"}
 COLUMNS = ["CUSIP/SEDOL", "Ticker", "Securities", "Shares or Par Amount", "Value", "Percent of Net Assets"]
 
 

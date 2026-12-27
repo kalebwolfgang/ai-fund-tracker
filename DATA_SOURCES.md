@@ -979,6 +979,18 @@ Thirteen manager-run funds with short lists (19 to 90 stocks), chosen because th
 - **BILT** has about 125 currency forwards, saved as "other". **DIVO** sells options on its stocks, saved as "option".
 - **Tested and left out:** Fidelity FBCV, Franklin PVAL, T. Rowe TEQI and TDVG (hide their daily holdings); GQG GQGU (top 10 only); AllianceBernstein (monthly); Vanguard VUSV and VDIG (quarterly); BlackRock BDVL and BFLX, T. Rowe TMID and TSEE (hundreds of stocks); First Eagle USFE (under $10 million).
 
+## 34 to 37. Thrivent, Touchstone, American Beacon, Harbor, and stock pickers for materials (added Dec 27, 2026)
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Thrivent | TMVE | **Label is the day the file is for, at the closing prices of the trading day before** | Estimated: holdings total / NAV |
+| Touchstone | DVND | Next day; the file has no date, the page does | Estimated: holdings total / NAV |
+| American Beacon | MGNR | Same day, posted late | Exact |
+| Harbor | GDIV | Same day, posted a day late | Exact |
+| MFS | MMID | Same day | Estimated |
+
+- **Tested and left out:** Harbor EPMV, EPSV and AEMV (under $10 million), Thrivent TSME (few large companies), Touchstone LCF (adds little), Sprott METL (mostly miners), DWS NRES (no file a script can read). Hotchkis & Wiley (HWMV) has a clean daily file, but its share count mixes the mutual fund and the ETF, so it waits.
+
 ## Incomplete files, and price symbols (added Dec 27, 2026)
 
 - **Incomplete files:** a list that is clearly only a part of a fund (or the same list twice) is refused before it is saved, for every company (`incomplete` in `collector/common.py`). The next run tries again, and the missing-day alarm goes off if a whole file never comes. All 1,263 files saved up to Dec 26 pass; cut in half, more than 99% are refused.

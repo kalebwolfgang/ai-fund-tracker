@@ -246,5 +246,29 @@ common.DATA = old_data
 check(len({r["id"] for r in sym_}) == len({r["symbol"] for r in sym_}) == len(sym_), "price symbols: one per stock, no symbol twice")
 check(mfs.to_row("MFSV", dt.date(2026, 12, 24), "x", ["594918104", "MSFT US", "MICROSOFTCORP", "10", "$10", "1%", "", ""], {"594918104": "MICROSOFT CORP"})["name"] == "MICROSOFT CORP", "MFS: run-together names are cleaned")
 
+src_ = open(os.path.join(common.ROOT, "data", "labels", "trend_log.csv"), encoding="utf-8").read().splitlines()
+rows_all = list(csv_.DictReader(open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8")))
+wide_new = {r["company"] for r in rows_all if "Dec 27, 2026" in r["notes"]} - {r["company"] for r in rows_all if "Dec 27, 2026" not in r["notes"]}
+check(not [x for x in src_ if x.startswith("2026-12-27") and "Bought by" in x and any(c in x.split("Bought by")[1] for c in wide_new)], "the log has no purchase by a fund company on the day it was added")
+
+# the five funds added after those
+from collector.readers import americanbeacon, harbor, thrivent, touchstone
+l_, r_ = thrivent.read_holdings('ETFTicker,AsOfDate,Ticker,CUSIP,ISIN,SecurityName,Quantity,PercentOfNetAssets,MarketValue,MaturityDate,CouponRate\nTMVE,12/24/2026,AYI,00508Y102,US00508Y1029,"ACUITY INC COMMON STOCK USD.01",10.0,1.3,3000.0,,0.0\n"Fine print.",,,,,,,,,,\n', "TMVE")
+x_ = thrivent.to_row("TMVE", dt.date(2026, 12, 23), l_, r_[0])
+check((l_, len(r_), x_["name"], x_["price_usd"]) == ("12/24/2026", 1, "ACUITY INC", 300.0), "Thrivent: a stock line, without the fine print")
+nav_ = [{"fundKey": "X", "marketDate": "2026-12-24", "nav": 17.442174, "navChange": 0.113406}]
+check([thrivent.nav_on(dt.date(2026, 12, d), nav_, "X") for d in (24, 23, 22)] == [17.442174, 17.328768, None], "Thrivent: the price of the holdings' own day, never a guess")
+check(touchstone.read_page('<b>Full Holdings</b> as of 12/28/2026 "netAssetValue": "39.65", "asOfDateNavString": "12/24/2026"') == ("12/28/2026", 39.65, "12/24/2026"), "Touchstone: the date and price come from the page")
+u_ = americanbeacon.read_page('href="/downloads/holdings/12222026_MGNR_Holdings.csv" href="/downloads/holdings/12232026_MGNR_Holdings.csv" Fund Details as of 12/24/2026 Ticker MGNR Shares Outstanding 25,500,001', "MGNR")
+check(u_ == ("https://americanbeaconfunds.com/downloads/holdings/12232026_MGNR_Holdings.csv", "12/24/2026", 25500001.0), "American Beacon: the newest file on the page")
+h_ = [["ELI LILLY & CO [LLY]", "EQUITY", "", "532457108", "10", "60", "600.00", "60.0"], ["BALL CORP [BALL]", "EQUITY", "", "058498106", "7", "50", "350.00", "35.0"], ["Total", "--", "--", "--", "--", "--", "950.00", "95.0"],
+      ["Cash and Other Assets Less Liabilities"] + ["--"] * 6 + ["5.0"], ["Total Net Assets"] + ["--"] * 6 + ["100.0"]]
+g_ = harbor.to_rows("GDIV", dt.date(2026, 12, 23), "12/23/2026", h_)
+check([(x["ticker"], x["market_value_usd"], round(x["weight_pct"], 2)) for x in g_] == [("LLY", 600.0, 60.0), ("BALL", 350.0, 35.0), ("", 50.0, 5.0)], "Harbor: stocks and the cash worked out from its percent")
+try:
+    harbor.to_rows("GDIV", dt.date(2026, 12, 23), "12/23/2026", h_[1:]); check(False, "Harbor: a list that doesn't add up to its own total is refused")
+except RuntimeError:
+    check(True, "Harbor: a list that doesn't add up to its own total is refused")
+
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

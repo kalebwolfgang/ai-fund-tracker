@@ -4363,3 +4363,14 @@ first_seen,url,http_status,bytes,posted_at,etag,sha256
 2026-12-27T04:15:19Z,https://oakmark.com/etfs/oakm,200,162118,,,263da1b15ebbf2e1c76ee79caa033a4c1f154f931a5489fe028ad02868adee6d
 2026-12-27T04:15:24Z,https://www.gafunds.com/divs/,200,102314,"Fri, 25 Dec 2026 00:13:39 GMT",,b87acfe53066e43f2ceaf00e86c1cbcc05c46f2a4e42bc2becbf1732400c6ca6
 2026-12-27T04:15:28Z,https://www.federatedhermes.com/external/open/corpwebsite/v1/api/ProductDetailMeasure?productId=17671,200,2586,,,66f3cfe145c223726cd075347a9a31b1a2f0fec595e22077941e5a46cf0ebe63
+2026-12-27T04:20:42Z,https://www.mfs.com/en-us/individual-investor/product-strategies/exchange-traded-funds/MFSV-active-value-etf.html,200,1188943,,,6681490d8122bee17f1f062a6198052af616de7dca47609c67182ea527d05aee
+2026-12-27T04:20:43Z,https://www.mfs.com/en-us/individual-investor/product-strategies/exchange-traded-funds/daily-holdings/MMID-active-mid-cap-etf.html,200,484293,,,6b9583908f20aff902eee84a3cef099db9c05d4f3309302e50dbbadde3795be3
+2026-12-27T04:20:46Z,https://www.mfs.com/en-us/individual-investor/product-strategies/exchange-traded-funds/MMID-active-mid-cap-etf.html,200,1016079,,,a4242fc9ade4492fa8e257f079a701f277404a3638dea27029cbbadf108b2b5a
+2026-12-27T04:20:46Z,https://www.thriventfunds.com/content/dam/thrivent/fund-data/nav.json,200,17832,"Fri, 25 Dec 2026 01:01:15 GMT","W/""0x8DF622293ACB0AE""",12faa859c1b890c66ae2634fc986e05a94ce3bea223ee3816e1a6d9d22a60820
+2026-12-27T04:20:46Z,https://fp.thriventfunds.com/content/dam/thrivent/fund-data/csv/daily-holdings-tmve.csv,200,10925,"Thu, 24 Dec 2026 12:02:53 GMT","W/""0x8DF61B5D735EFF7""",c0251c923e24ab98b32508940f817529dff074ba1279196430bf59931e2850fd
+2026-12-27T04:20:47Z,https://www.touchstoneinvestments.com/etfs/dividend-select-etf,200,700796,,,c1faf9b82c49f55b89e1266013a10f3119021195722b7c2a30722b906e6ded64
+2026-12-27T04:20:47Z,https://www.touchstoneinvestments.com/api/sitecore/TsiETFApi/GetFullHoldingsCsv?etfNumber=TUE0040,200,3912,,,dcc75cfb30fb9ce1b491b8792a9a50054478d71e1b72489271ab98b48b5b7553
+2026-12-27T04:20:48Z,https://www.touchstoneinvestments.com/etfs/dividend-select-etf,200,700796,,,16905399ae0888bac4174b14b23a09349ee57ed49d061656c440a38bfb3e0be6
+2026-12-27T04:20:49Z,https://americanbeaconfunds.com/products/etfs/american-beacon-glg-natural-resources-etf/,200,190306,,,f91324c6e416ee4b8cc3f0c8e8587e607258bfa56ca04d03fe5f0857a496a2c6
+2026-12-27T04:20:49Z,https://americanbeaconfunds.com/downloads/holdings/12232026_MGNR_Holdings.csv,200,8571,"Thu, 24 Dec 2026 13:03:53 GMT",,3e2e9a5ad535c708e0b51d860a0fed72f88a1102fead48bf65c487079573c15a
+2026-12-27T04:20:50Z,https://www.harborcapital.com/etf/gdiv/,200,315903,,"W/""47c64d0083da6a80c9c38ef270f60074-ssl""",98cb8959b48eb8987d31c5983b8c2195bbf6c104506aa347b3730ee8aa192620

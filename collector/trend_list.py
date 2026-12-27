@@ -215,10 +215,11 @@ def audit(stock_list, before, funds, fund_dates, page=None):
     for i in [i for i in now if homes.by_id.get(i) == SKIP]:
         note("taken off", i, now[i]["ticker"], now[i]["name"], now[i]["trend"], 0, "Not a stock")
         del now[i]
-    joined = _same_company()
+    joined, merged = _same_company(), {}                 # merged: a company's main ID -> the listing it was in the log as
     for i in [i for i in now if i not in owned and joined.get(i) in owned]:      # still owned, under its company's main ID
         to = owned[joined[i]]
         note("taken off", i, now[i]["ticker"], now[i]["name"], now[i]["trend"], 0, f"Another listing of {to['name']}, which is on the list")
+        merged[to["id"]] = now[i]["ticker"] or now[i]["name"]
         del now[i]
     gone = [i for i in now if i not in owned]
     fresh = [i for i in owned if i not in now]
@@ -259,6 +260,9 @@ def audit(stock_list, before, funds, fund_dates, page=None):
             who = ", ".join(sorted({h["company"] for h in s["holders"]})[:5])
             # A fund that was just added to the tracker owned its stocks already: that isn't a purchase.
             how_in = "Owned by funds just added to the tracker: " if all(_from_start(h["fund"], i, fund_dates) for h in s["holders"]) else "Bought by "
+            if i in merged:                              # already on the list as its other listing: nobody bought anything
+                note("added", i, s["ticker"], s["name"], trend, n, f"Was on the list as {merged[i]}, now under the company's main listing")
+                continue
             note("added", i, s["ticker"], s["name"], trend, n, how_in + who + (f". {how}" if trend == WAITING and how else ""))
     for i, r in now.items():
         if i in owned:

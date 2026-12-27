@@ -49,6 +49,10 @@ ACTIVE = [
     "mfs",
     "madison",
     "guinness",
+    "thrivent",
+    "touchstone",
+    "americanbeacon",
+    "harbor",
     "federated",   # after the others: it dates its file by their prices
     "inbox",       # data collected in a real browser (see collector/readers/inbox.py)
     # "invesco",    # paused: its data feed refuses requests from GitHub (HTTP 406, see DATA_SOURCES.md)
