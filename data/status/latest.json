@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-27 01:56 UTC",
+  "run": "2026-12-27 03:21 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -41,6 +41,7 @@
         "AIEQ": "already had 164 lines for 2026-12-24 (label 12/28/2026) {'stock': 162, 'money_market': 1, 'cash': 1}",
         "AIVC": "already had 50 lines for 2026-12-24 (label 12/28/2026) {'stock': 45, 'money_market': 1, 'cash': 4}",
         "CPU": "already had 23 lines for 2026-12-24 (label 12/28/2026) {'swap': 11, 'stock': 10, 'money_market': 1, 'cash': 1}",
+        "DIVO": "already had 35 lines for 2026-12-24 (label 12/28/2026) {'stock': 30, 'option': 1, 'money_market': 1, 'fund': 2, 'cash': 1}",
         "HACK": "already had 27 lines for 2026-12-24 (label 12/28/2026) {'stock': 25, 'money_market': 1, 'cash': 1}",
         "ITEQ": "already had 57 lines for 2026-12-24 (label 12/28/2026) {'money_market': 1, 'stock': 55, 'cash': 1}",
         "ROBX": "already had 26 lines for 2026-12-24 (label 12/28/2026) {'stock': 10, 'swap': 14, 'money_market': 1, 'cash': 1}",
@@ -101,7 +102,8 @@
         "TMSL": "already had 277 lines for 2026-12-23 (label 2026-12-24) {'cash': 3, 'stock': 274}; shares out 86,550,000 as of 2026-12-24",
         "TFNS": "already had 81 lines for 2026-12-23 (label 2026-12-24) {'stock': 80, 'cash': 1}; shares out 600,000 as of 2026-12-24",
         "TMED": "already had 122 lines for 2026-12-23 (label 2026-12-24) {'other': 6, 'stock': 114, 'cash': 2}; shares out 1,350,000 as of 2026-12-24",
-        "TURF": "already had 94 lines for 2026-12-23 (label 2026-12-24) {'cash': 10, 'other': 1, 'stock': 83}; shares out 10,700,000 as of 2026-12-24"
+        "TURF": "already had 94 lines for 2026-12-23 (label 2026-12-24) {'cash': 10, 'other': 1, 'stock': 83}; shares out 10,700,000 as of 2026-12-24",
+        "TCAF": "already had 92 lines for 2026-12-23 (label 2026-12-24) {'other': 1, 'stock': 90, 'cash': 1}; shares out 198,250,000 as of 2026-12-24"
       },
       "stats_rows_added": 0
     },
@@ -166,7 +168,8 @@
         "AIBF": "already had 104 lines for 2026-12-24 {'stock': 99, 'money_market': 1, 'cash': 3, 'future': 1}, weights 100.03%; shares out 10,840,000",
         "IDGT": "already had 36 lines for 2026-12-24 {'stock': 29, 'cash': 3, 'money_market': 1, 'future': 3}, weights 99.99%; shares out 2,300,000",
         "POWR": "already had 82 lines for 2026-12-24 {'stock': 67, 'money_market': 1, 'cash': 13, 'future': 1}, weights 100.00%; shares out 18,350,000",
-        "IDRV": "already had 81 lines for 2026-12-24 {'stock': 56, 'cash': 19, 'money_market': 1, 'other': 3, 'future': 2}, weights 100.00%; shares out 6,400,000"
+        "IDRV": "already had 81 lines for 2026-12-24 {'stock': 56, 'cash': 19, 'money_market': 1, 'other': 3, 'future': 2}, weights 100.00%; shares out 6,400,000",
+        "BILT": "already had 195 lines for 2026-12-24 {'stock': 58, 'money_market': 1, 'cash': 11, 'other': 125}, weights 100.07%; shares out 4,400,000"
       },
       "stats_rows_added": 0
     },
@@ -202,7 +205,8 @@
         "QTEC": "already had 47 lines for 2026-12-24 {'stock': 46, 'cash': 1}, weights 99.99%; shares out 13,050,002 as of 2026-12-24",
         "ILDR": "already had 75 lines for 2026-12-24 {'stock': 74, 'cash': 1}, weights 99.99%; shares out 9,500,002 as of 2026-12-24",
         "FPWR": "already had 66 lines for 2026-12-24 {'stock': 64, 'cash': 2}, weights 99.98%; shares out 900,002 as of 2026-12-24",
-        "XPND": "already had 51 lines for 2026-12-24 {'stock': 50, 'cash': 1}, weights 100.00%; shares out 1,000,002 as of 2026-12-24"
+        "XPND": "already had 51 lines for 2026-12-24 {'stock': 50, 'cash': 1}, weights 100.00%; shares out 1,000,002 as of 2026-12-24",
+        "EMLP": "already had 62 lines for 2026-12-24 {'stock': 60, 'cash': 2}, weights 99.96%; shares out 95,455,000 as of 2026-12-24"
       },
       "stats_rows_added": 0
     },
@@ -279,7 +283,8 @@
       "funds": {
         "CGDV": "already had 66 lines for 2026-12-23 {'stock': 60, 'cash': 5, 'money_market': 1}, weights 100.01%; estimated shares out 818,303,424 +/- 85,500",
         "CGUS": "already had 75 lines for 2026-12-23 {'stock': 69, 'money_market': 1, 'cash': 5}, weights 99.97%; estimated shares out 290,099,046 +/- 33,400",
-        "CGGR": "already had 108 lines for 2026-12-23 {'stock': 99, 'cash': 7, 'money_market': 1, 'other': 1}, weights 100.02%; estimated shares out 582,942,187 +/- 61,400"
+        "CGGR": "already had 108 lines for 2026-12-23 {'stock': 99, 'cash': 7, 'money_market': 1, 'other': 1}, weights 100.02%; estimated shares out 582,942,187 +/- 61,400",
+        "CGCV": "already had 76 lines for 2026-12-23 {'stock': 73, 'money_market': 1, 'cash': 2}, weights 99.99%; estimated shares out 79,059,526 +/- 12,000"
       },
       "stats_rows_added": 0
     },
@@ -295,7 +300,57 @@
       "ok": true,
       "source": "https://www.cohenandsteers.com/wp-admin/admin-ajax.php?action=load_fund&id={id}",
       "funds": {
-        "CSRE": "already had 50 lines for 2026-12-23 (label 2026-12-24) {'stock': 42, 'cash': 2, 'other': 6}, weights 100.00%; shares out 30,750,000 as of 2026-12-23"
+        "CSRE": "already had 50 lines for 2026-12-23 (label 2026-12-24) {'stock': 42, 'cash': 2, 'other': 6}, weights 100.00%; shares out 30,750,000 as of 2026-12-23",
+        "CSIO": "already had 30 lines for 2026-12-23 (label 2026-12-24) {'stock': 28, 'cash': 2}, weights 100.00%; shares out 1,975,000 as of 2026-12-23",
+        "CSNR": "already had 58 lines for 2026-12-23 (label 2026-12-24) {'stock': 55, 'cash': 2, 'other': 1}, weights 100.00%; shares out 3,375,000 as of 2026-12-23"
+      },
+      "stats_rows_added": 0
+    },
+    "virtus": {
+      "ok": true,
+      "source": "https://www.virtus.com/assets/files/1n6/positions_{ticker}.xls",
+      "funds": {
+        "UTES": "already had 20 lines for 2026-12-23 (label 12/24/2026), weights 100.01%; shares out 13,200,004 as of 12/23/2026"
+      },
+      "stats_rows_added": 0
+    },
+    "oakmark": {
+      "ok": true,
+      "source": "https://oakmark.com/wp-content/uploads/etf_data/{ticker}_holdings.csv",
+      "funds": {
+        "OAKM": "already had 40 lines for 2026-12-23 (label 12/24/26), weights 100.00%; estimated shares out 39,723,934 +/- 6,600 as of 12/24/2026"
+      },
+      "stats_rows_added": 0
+    },
+    "mfs": {
+      "ok": true,
+      "source": "https://www.mfs.com/en-us/individual-investor/product-strategies/exchange-traded-funds/daily-holdings/{page}.html",
+      "funds": {
+        "MFSV": "already had 67 lines for 2026-12-24, weights 100.02%; estimated shares out 26,903,963 +/- 4,700"
+      },
+      "stats_rows_added": 0
+    },
+    "madison": {
+      "ok": true,
+      "source": "https://madisonfunds.com/data/etf/MadisonAdvWeb.40M3.M3_ETF_Holdings.csv",
+      "funds": {
+        "DIVL": "already had 38 lines for 2026-12-24 (label 12/28/2026) {'money_market': 1, 'stock': 36, 'cash': 1}"
+      },
+      "stats_rows_added": 0
+    },
+    "guinness": {
+      "ok": true,
+      "source": "https://www.gafunds.com/{ticker}/",
+      "funds": {
+        "DIVS": "already had 36 lines for 2026-12-23, weights 104.15%; already had 36 lines for 2026-12-24, weights 104.12%; estimated shares out 1,049,888 +/- 500"
+      },
+      "stats_rows_added": 0
+    },
+    "federated": {
+      "ok": true,
+      "source": "https://www.federatedhermes.com/external/open/corpwebsite/v1/api/EtfDailyHoldings?productId={id}",
+      "funds": {
+        "FDV": "already had 52 lines for 2026-12-24 (label 20261224, 2 day(s) in the answer), weights 100.00%; estimated shares out 37,339,831 +/- 5,700 as of 2026-12-23"
       },
       "stats_rows_added": 0
     },
@@ -311,7 +366,7 @@
       "looked_up": 0,
       "matched": 0,
       "made_up_ids": 0,
-      "linked": 249,
+      "linked": 250,
       "still_waiting": 0
     }
   }
