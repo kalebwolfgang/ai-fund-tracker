@@ -291,5 +291,22 @@ check(c_["done"] == 2 and c_["since"] == "2026-12-22" and c_["missed"] == ["2026
 c_ = trends_.coverage({"A", "B"}, fd_, "2026-12-28")
 check(c_["done"] == 0 and c_["likely"] == "2027-05-06", "90-day clock: a day 1 still ahead shows day 0")
 
+# the 315 trends (Dec 27, 2026): the hand-kept files agree with each other, and no foreign stock can pass for a US one
+lab_ = lambda n: list(csv_.DictReader(open(os.path.join(common.ROOT, "data", "labels", n), encoding="utf-8")))
+tr_, homes_, listed_ = lab_("trends.csv"), lab_("trend_homes.csv"), lab_("trend_stocks.csv")
+known_ = {r["trend"] for r in tr_}
+check(len(known_) == len(tr_) and all(r["area"] and r["description"] for r in tr_), "every trend is there once, with an area and a description")
+bad_ = {r["trend"] for r in homes_} - known_ - {trend_list.SKIP} | {x for r in homes_ for x in r["also"].split("; ") if x} - known_
+check(not bad_, f"every home is a trend that exists {sorted(bad_)[:5]}")
+check(len({r["id"] for r in homes_}) == len(homes_) and len({r["id"] for r in listed_}) == len(listed_), "every stock has one home")
+bad_ = known_ - {"Other"} ^ {r["trend"] for r in lab_("trend_phrases.csv")}
+check(not bad_, f"every trend has its headline words {sorted(bad_)[:5]}")
+same_ = lambda a, b: a.upper().replace("/", ".").replace("-", ".") == b.upper().replace("/", ".").replace("-", ".")
+us_ = {t for r in csv_.DictReader(open(os.path.join(common.ROOT, "data", "securities.csv"), encoding="utf-8")) for t in [r["ticker"]] if r["exch_code"][:2] in ("US", "UN", "UW", "UQ", "UR", "UA")}
+bad_ = [(r["ticker"], r["name"]) for r in listed_ if r["ticker"] in us_ and not same_(r["ticker"], r["us_ticker"])]
+check(not bad_, f"no stock is shown with another company's US ticker {bad_[:5]}")
+two_ = collections.Counter(r["us_ticker"] for r in listed_ if r["us_ticker"])
+check(not [t for t, n in two_.items() if n > 1], f"no US ticker belongs to two companies on the list {[t for t, n in two_.items() if n > 1][:5]}")
+
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

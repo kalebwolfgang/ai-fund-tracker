@@ -1,4 +1,4 @@
-"""Headlines from the main publications, matched to the 130 trends (added Dec 26, 2026).
+"""Headlines from the main publications, matched to the 315 trends (added Dec 26, 2026).
 
   data/headlines/stories/{month}/{day}.csv   every headline that fits a trend: outlet, headline, link
   data/headlines/counts/{month}/{day}.csv    per outlet and trend: how many stories of each kind, plus
@@ -29,7 +29,8 @@ so never add an outlet's sources together. The links are often short ones (reut.
 they are. Barron's stopped posting in Dec 2025 and Axios posts little, so neither is read there.
 
 WHICH TREND. data/labels/trend_phrases.csv holds each trend's words and data/labels/company_words.csv
-each company's; both are kept by hand. A stock that joined after the list was made is matched by its
+each company's; both are kept by hand. On Dec 27, 2026 the trends went from 130 to 315, and all of
+2026 was read and matched again, so the whole year uses the same trends. A stock that joined after the list was made is matched by its
 name, more strictly. Which companies belong to a trend comes from data/labels/trend_stocks.csv.
 
 A missed run catches up by itself: every run goes on from where the last one stopped. Plain Python,

@@ -1,6 +1,6 @@
 name: Headlines
 
-# Headlines from the main publications, matched to the 130 trends (see collector/headlines.py).
+# Headlines from the main publications, matched to the 315 trends (see collector/headlines.py).
 # On its own, away from the daily run, so a news problem can never cost a day of fund data.
 # A late or skipped run loses nothing: the next one goes on from where the last one stopped.
 on:

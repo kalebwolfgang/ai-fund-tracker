@@ -1,9 +1,14 @@
 """Every stock the funds own, filed under a trend, and checked every day (added Dec 26, 2026).
 
-  data/labels/trends.csv        the trends: the first 100, plus 30 made on Dec 26, 2026 from the stocks that fit none of them
-  data/labels/trend_homes.csv   where each stock belongs, kept by hand. Edit `trend` to move a stock; the log notes the move
+  data/labels/trends.csv        the trends: 315 since Dec 27, 2026, when the whole market was split as finely as the AI side
+                                (before that: the first 100, plus 30 broad ones for everything else)
+  data/labels/trend_homes.csv   where each stock belongs, kept by hand. Edit `trend` to move a stock; the log notes the move.
+                                `real_name`: the company's name now, where the funds' files still have an old one
   data/labels/trend_log.csv     every stock filed, taken out or moved, with the date. Only ever added to
-  data/labels/trend_stocks.csv  what is in each trend right now, for reading. Written from the log
+  data/labels/trend_stocks.csv  what is in each trend right now, for reading. Written from the log. `us_ticker` is the stock's
+                                own ticker in the US, blank when it has none. USE THAT ONE FOR US PRICES, never `ticker`:
+                                funds write DG for Vinci in Paris, and DG in the US is Dollar General (7 such pairs, and
+                                about 20 stocks in all, on Dec 27, 2026). `ticker` has the exchange added where that happens
 
 THE RULE: only stocks a tracked fund owns right now are in a trend. "Owns" means it is in the newest file of
 at least one fund. Every run compares that with the log:
@@ -19,7 +24,8 @@ at least one fund. Every run compares that with the log:
   renamed   the same stock under a new ID (same ticker, or a buyout or name change), so it isn't a sale and a purchase
 A stock is not called sold out while the file of a fund that owned it looks broken (it lost half its lines), and
 if more than 5% of the list vanishes at once, nothing is taken out for 3 days. The account in collector/trends.py
-does not read this list: its 100 topics stay as they were when it started. Plain Python, no AI.
+does not read this list: its 100 topics stay as they were when it started, so some have the name of a trend that has
+since been split. Plain Python, no AI.
 """
 import csv
 import datetime as dt
@@ -51,7 +57,13 @@ def _plain(ticker):
     return re.sub(r" (US|UQ|UN|UW|UR|UA)$", "", t)
 
 
+def _dots(t):
+    return (t or "").upper().replace("/", ".").replace("-", ".").rstrip(".")
+
+
 COUNTRY = {"C1": "CH", "C2": "CH", "JT": "JP", "UN": "US", "UW": "US", "UQ": "US", "UR": "US", "UA": "US"}
+ABROAD = {v: COUNTRY.get(k, k) for k, v in reversed(prices.SUFFIX.items())}      # .AX -> AU
+BULK = "the whole market split, Dec 27, 2026"      # moves made all at once: in the log, but not shown as news on the page
 FILLER = {"the", "inc", "corp", "group", "holding", "holdings", "company", "international", "technologies", "technology",
           "china", "shanghai", "shenzhen", "beijing", "american", "first", "united", "national", "new", "global"}
 
@@ -104,7 +116,9 @@ class Homes:
         rows = [r for r in _read("trend_homes.csv") if r["trend"] in self.trends or r["trend"] == SKIP]
         self.by_id = {r["id"]: r["trend"] for r in rows}
         self.also = {r["id"]: [x for x in r["also"].split("; ") if x] for r in rows}
+        self.names = {r["id"]: r["real_name"] for r in rows if r.get("real_name")}
         self.listing, self.wrong = _listings(), _wrong_prices()
+        self.symbols = {r["id"]: r["symbol"] for r in _read("price_symbols.csv")}
         self.rows = defaultdict(list)
         self.by_ticker, twice = {}, set()
         for r in rows:
@@ -116,8 +130,32 @@ class Homes:
         # A company on the first list of 100 that no fund owned yet goes where that list has it.
         self.listed = {}
         for t in _read("topics.csv"):
+            if t["topic"] not in self.trends:
+                continue                                 # that topic was split into finer trends, so a person has to choose
             for s in t["main"].split() + [x.strip() for x in t["foreign"].split("|") if x.strip()]:
                 self.listed.setdefault(s, t["topic"])
+
+    def us_ticker(self, i, ticker=""):
+        """The stock's own ticker in the US, or "". The one the funds use when that is it, else one from a real
+        exchange before a five-letter over-the-counter one (NVSEF)."""
+        mine = sorted((t for t, c in self.listing.get(i, ()) if c == "US" and " " not in t),
+                      key=lambda t: (_dots(t) != _dots(_plain(ticker)), len(t) == 5 and t[-1] in "FY", t))
+        return mine[0] if mine else ""
+
+    def shown(self, i, ticker):
+        """The ticker to show. A foreign stock written without its exchange gets it added (Vinci: DG FP), so it can't be
+        taken for the US company with the same letters. A ticker that is in no official listing of the stock (BW for
+        Materion) becomes its US one, or the one its prices come under (MIN, a fund in the US, is MIN AU)."""
+        t, pairs = (ticker or "").strip(), self.listing.get(i) or ()
+        if not t or " " in t:
+            return ticker
+        here = sorted({c for x, c in pairs if _dots(x) == _dots(t)}, key=lambda c: (c not in prices.SUFFIX, c))
+        if "US" in here:
+            return t
+        if here:
+            return f"{t} {here[0]}"
+        name, _, end = self.symbols.get(i, "").rpartition(".")
+        return self.us_ticker(i) or (f"{name} {ABROAD['.' + end]}" if "." + end in ABROAD else t)
 
     def same(self, a, b):
         """Are these two rows with the same ticker the same company? By official listing first, then by name."""
@@ -294,28 +332,30 @@ def audit(stock_list, before, funds, fund_dates, page=None):
     groups = defaultdict(list)
     for i, r in now.items():
         s = owned.get(i, {})
-        groups[r["trend"]].append([i, s.get("ticker", r["ticker"]), s.get("name", r["name"]), len(s.get("holders", [])), since.get(i, today)])
+        groups[r["trend"]].append([i, homes.shown(i, s.get("ticker", r["ticker"])), homes.names.get(i) or s.get("name", r["name"]), len(s.get("holders", [])), since.get(i, today)])
     order = list(homes.trends) + [WAITING]
     return {"through": max((ds[-1] for ds in fund_dates.values() if ds), default=today), "start": log[0]["date"] if log else today, "held_back": held_back, "stocks": len(now),
             "trends": [{"trend": t, "area": homes.trends.get(t, {}).get("area", ""), "help": homes.trends.get(t, {}).get("description", ""),
                         "first": "first 100" in homes.trends.get(t, {}).get("added", ""), "stocks": sorted(groups[t], key=lambda x: (-x[3], x[2]))}
                        for t in order if groups.get(t) or t in homes.trends],
-            "waiting": [{"id": i, "ticker": owned[i]["ticker"], "name": owned[i]["name"], "funds": len(owned[i]["holders"]), "since": since.get(i, today),
+            "waiting": [{"id": i, "ticker": homes.shown(i, owned[i]["ticker"]), "name": owned[i]["name"], "funds": len(owned[i]["holders"]), "since": since.get(i, today),
                          "maybe": suggestions(owned[i], stock_list, place)} for i in waiting],
-            "log": [{k: r[k] for k in ("date", "action", "id", "ticker", "name", "trend", "note")}
-                    for r in reversed(log) if r["action"] not in ("start", "renamed from")][:300]}
+            "log": [{**{k: r[k] for k in ("date", "action", "id", "note")}, "ticker": homes.shown(r["id"], r["ticker"]), "name": homes.names.get(r["id"]) or r["name"],
+                     "trend": r["trend"] if r["trend"] in homes.trends or r["id"] not in now else now[r["id"]]["trend"]}
+                    for r in reversed(log) if r["action"] not in ("start", "renamed from") and not r["note"].endswith(BULK)][:300]}
 
 
 def _write_list(now, since, homes):
     area = {t: r["area"] for t, r in homes.trends.items()}
-    rows = [[area.get(r["trend"], ""), r["trend"], r["ticker"], r["name"], since.get(i, ""), "; ".join(homes.also.get(i, [])), i]
+    rows = [[area.get(r["trend"], ""), r["trend"], homes.shown(i, r["ticker"]), homes.names.get(i) or r["name"], since.get(i, ""),
+             "; ".join(homes.also.get(i, [])), i, homes.us_ticker(i, r["ticker"])]
             for i, r in now.items()]
     order = {t: n for n, t in enumerate(homes.trends)}
     rows.sort(key=lambda r: (order.get(r[1], 999), r[3].lower(), r[6]))
     path = os.path.join(FOLDER, "trend_stocks.csv")
     with open(path + ".new", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["area", "trend", "ticker", "name", "on_the_list_since", "also_fits", "id"])
+        w.writerow(["area", "trend", "ticker", "name", "on_the_list_since", "also_fits", "id", "us_ticker"])
         w.writerows(rows)
     os.replace(path + ".new", path)
 

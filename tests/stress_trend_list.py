@@ -71,6 +71,45 @@ def twins():
         shutil.rmtree(tmp)
 
 
+def names():
+    """What is shown for a foreign stock whose ticker is a US company's too, and stocks whose old trend was split."""
+    tmp = tempfile.mkdtemp()
+    keep = (tl.FOLDER, common.DATA, common.COLLECTED_AT)
+    tl.FOLDER, common.DATA, common.COLLECTED_AT = os.path.join(tmp, "labels"), tmp, "2027-01-04T12:00:00Z"
+    os.makedirs(tl.FOLDER)
+    try:
+        write("trends.csv", ["trend", "area", "description", "added"], [["Roads", "A", "", ""], ["Metals", "A", "", ""]])
+        write("topics.csv", ["area", "topic", "description", "main", "related", "foreign"], [["A", "Split", "", "OLDT", "", ""], ["A", "Roads", "", "ROAD", "", ""]])
+        write(os.path.join("..", "securities.csv"), ["lookup", "security_id", "name", "ticker", "exch_code"], [
+            ["", "VINCI", "VINCI SA", "DG", "FP"], ["", "DG", "DOLLAR GENERAL", "DG", "US"], ["", "MTRN", "MATERION CORP", "MTRN", "US"],
+            ["", "NOVO", "NOVARTIS", "NOVN", "SW"], ["", "NOVO", "NOVARTIS", "NVSEF", "US"], ["", "NOVO", "NOVARTIS", "NVS", "US"],
+            ["", "BRKB", "BERKSHIRE", "BRK/B", "US"], ["", "OLDT", "OLD TOPIC INC", "OLDT", "US"], ["", "ROAD", "ROAD INC", "ROAD", "US"]])
+        homes = [["VINCI", "DG", "VINCI SA", "Roads", "", "d", "", ""], ["DG", "DG", "Dollar General", "Metals", "", "d", "", ""], ["MTRN", "BW", "Brush Engineered", "Metals", "", "d", "", "Materion"],
+                 ["NOVO", "NOVN SW", "Novartis", "Metals", "", "d", "", ""], ["BRKB", "BRK.B", "Berkshire", "Metals", "", "d", "", ""], ["NONE", "ZZZ", "No Listing", "Metals", "", "d", "", ""], ["MIN", "MIN", "Mineral Resources", "Metals", "", "d", "", ""]]
+        write("price_symbols.csv", ["id", "symbol"], [["MIN", "MIN.AX"]])
+        head = ["id", "ticker", "name", "trend", "also", "date", "checked", "real_name"]
+        write("trend_homes.csv", head, homes)
+        lst = [{"id": h[0], "ticker": h[1], "name": h[2], "holders": [{"fund": "F", "company": "F Inc"}]} for h in homes]
+        lst += [{"id": i, "ticker": i, "name": n, "holders": [{"fund": "F", "company": "F Inc"}]} for i, n in (("OLDT", "Old Topic"), ("ROAD", "Road"))]
+        page = tl.audit(lst, [], {"F": 1}, {})
+        got = {r["id"]: (r["ticker"], r["us_ticker"], r["name"], r["trend"]) for r in tl._read("trend_stocks.csv")}
+        want = {"VINCI": ("DG FP", "", "VINCI SA", "Roads"), "DG": ("DG", "DG", "Dollar General", "Metals"), "MTRN": ("MTRN", "MTRN", "Materion", "Metals"),
+                "NOVO": ("NOVN SW", "NVS", "Novartis", "Metals"), "BRKB": ("BRK.B", "BRK/B", "Berkshire", "Metals"), "NONE": ("ZZZ", "", "No Listing", "Metals"), "MIN": ("MIN AU", "", "Mineral Resources", "Metals"),
+                "OLDT": ("OLDT", "OLDT", "Old Topic", tl.WAITING), "ROAD": ("ROAD", "ROAD", "Road", "Roads")}
+        check(got == want, f"names: {[(i, got.get(i), want.get(i)) for i in set(got) | set(want) if got.get(i) != want.get(i)]}")
+        check(sorted(x[1] for t in page["trends"] for x in t["stocks"]) == sorted(w[0] for w in want.values()), "the page shows other tickers than the list")
+        check([w["id"] for w in page["waiting"]] == ["OLDT"], "a stock whose old trend was split isn't waiting")
+        with open(os.path.join(tl.FOLDER, tl.LOG), "a", newline="") as f:       # many moves at once are in the log, not in the news
+            csv.writer(f).writerow(["2027-01-05", "", "moved", "DG", "DG", "Dollar General", "Roads", 1, "From Metals: " + tl.BULK])
+        homes[1][3], homes[0][3] = "Roads", "Metals"
+        write("trend_homes.csv", head, homes)
+        page = tl.audit(lst, lst, {"F": 1}, {}, page)
+        check([(r["id"], r["ticker"], r["trend"]) for r in page["log"]] == [("VINCI", "DG FP", "Metals")], f"the news of moves is wrong: {page['log']}")
+    finally:
+        tl.FOLDER, common.DATA, common.COLLECTED_AT = keep
+        shutil.rmtree(tmp)
+
+
 def simulate(seed):
     rnd = random.Random(seed)
     tmp = tempfile.mkdtemp()
@@ -181,6 +220,7 @@ if __name__ == "__main__":
     import contextlib
     import io
     twins()
+    names()
     wrong = len(BAD)
     for x in BAD:
         print("  PROBLEM", x)
