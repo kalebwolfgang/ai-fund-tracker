@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-27 04:12 UTC",
+  "run": "2026-12-27 04:27 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -326,7 +326,8 @@
       "ok": true,
       "source": "https://www.mfs.com/en-us/individual-investor/product-strategies/exchange-traded-funds/daily-holdings/{page}.html",
       "funds": {
-        "MFSV": "already had 67 lines for 2026-12-24, weights 100.02%; estimated shares out 26,903,963 +/- 4,700"
+        "MFSV": "already had 67 lines for 2026-12-24, weights 100.02%; estimated shares out 26,903,963 +/- 4,700",
+        "MMID": "already had 106 lines for 2026-12-24, weights 99.97%; estimated shares out 1,398,339 +/- 300"
       },
       "stats_rows_added": 0
     },
@@ -343,6 +344,38 @@
       "source": "https://www.gafunds.com/{ticker}/",
       "funds": {
         "DIVS": "already had 36 lines for 2026-12-23, weights 104.15%; already had 36 lines for 2026-12-24, weights 104.12%; estimated shares out 1,049,888 +/- 500"
+      },
+      "stats_rows_added": 0
+    },
+    "thrivent": {
+      "ok": true,
+      "source": "https://fp.thriventfunds.com/content/dam/thrivent/fund-data/csv/daily-holdings-{ticker}.csv",
+      "funds": {
+        "TMVE": "already had 85 lines for 2026-12-23 (label 12/24/2026), weights 100.00%; estimated shares out 14,157,184"
+      },
+      "stats_rows_added": 0
+    },
+    "touchstone": {
+      "ok": true,
+      "source": "https://www.touchstoneinvestments.com/api/sitecore/TsiETFApi/GetFullHoldingsCsv?etfNumber={number}",
+      "funds": {
+        "DVND": "already had 57 lines for 2026-12-24 (label 12/28/2026), weights 100.00%; estimated shares out 1,375,012 +/- 200"
+      },
+      "stats_rows_added": 0
+    },
+    "americanbeacon": {
+      "ok": true,
+      "source": "https://americanbeaconfunds.com/products/etfs/{slug}/",
+      "funds": {
+        "MGNR": "already had 56 lines for 2026-12-23, weights 100.00%; shares out 25,500,001 as of 12/24/2026"
+      },
+      "stats_rows_added": 0
+    },
+    "harbor": {
+      "ok": true,
+      "source": "https://www.harborcapital.com/etf/{ticker}/",
+      "funds": {
+        "GDIV": "already had 52 lines for 2026-12-23, weights 100.00%; shares out 12,752,033 as of 2026-12-24"
       },
       "stats_rows_added": 0
     },
