@@ -1,16 +1,18 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
-2026-12-27,BBC,gdelt,,0,0,0,53
+2026-12-27,BBC,gdelt,,0,0,0,57
 2026-12-27,BBC,gdelt,Real estate,1,0,0,0
-2026-12-27,Bloomberg,bluesky,,0,0,0,4
+2026-12-27,BBC,gdelt,Stores,1,0,0,0
+2026-12-27,Bloomberg,bluesky,,0,0,0,6
 2026-12-27,Bloomberg,bluesky,Data center landlords,1,0,0,0
 2026-12-27,Bloomberg,bluesky text,,0,0,0,4
 2026-12-27,Bloomberg,bluesky text,"Airlines, hotels, travel and casinos",1,0,0,0
 2026-12-27,Bloomberg,feed,,0,0,0,3
 2026-12-27,Bloomberg,feed,Memory chips,0,1,0,0
 2026-12-27,Bloomberg,feed,"Steel, copper, aluminum and coal",1,0,0,0
-2026-12-27,Business Insider,gdelt,,0,0,0,16
+2026-12-27,Business Insider,gdelt,,0,0,0,18
 2026-12-27,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-12-27,Business Insider,gdelt,IT services,0,0,1,0
+2026-12-27,Business Insider,gdelt,Insurance,0,0,1,0
 2026-12-27,Business Insider,gdelt,On-device AI chips,0,0,1,0
 2026-12-27,Business Insider,gdelt,Restaurants,0,1,0,0
 2026-12-27,Business Insider,gdelt,Rockets,0,0,1,0
@@ -23,20 +25,28 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-27,CNBC,gdelt,Hospitals and health insurers,0,0,1,0
 2026-12-27,CNBC,gdelt,Investment firms,0,0,1,0
 2026-12-27,CNBC,gdelt,"Railroads, trucking and shipping",0,0,1,0
-2026-12-27,Financial Times,bluesky,,0,0,0,14
+2026-12-27,Financial Times,bluesky,,0,0,0,16
 2026-12-27,Financial Times,bluesky,Voice and customer service AI,1,0,0,0
 2026-12-27,Financial Times,bluesky text,,0,0,0,3
 2026-12-27,Financial Times,bluesky text,Voice and customer service AI,1,0,0,0
-2026-12-27,Financial Times,feed,,0,0,0,11
+2026-12-27,Financial Times,feed,,0,0,0,12
 2026-12-27,Financial Times,feed,AI model makers,1,0,0,0
 2026-12-27,Financial Times,feed,Investment firms,1,0,0,0
-2026-12-27,Fortune,gdelt,,0,0,0,7
+2026-12-27,Fortune,gdelt,,0,0,0,17
+2026-12-27,Fortune,gdelt,AI agents and automation,1,0,0,0
 2026-12-27,Fortune,gdelt,AI processors,0,0,1,0
+2026-12-27,Fortune,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
 2026-12-27,Fortune,gdelt,Big banks,0,0,2,0
 2026-12-27,Fortune,gdelt,Electric cars,0,0,1,0
+2026-12-27,Fortune,gdelt,Giant cloud companies,0,0,1,0
 2026-12-27,Fortune,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-12-27,Fortune,gdelt,IT services,0,0,1,0
+2026-12-27,Fortune,gdelt,Investment firms,0,0,2,0
 2026-12-27,Fortune,gdelt,Next-generation batteries,0,1,0,0
-2026-12-27,Los Angeles Times,gdelt,,0,0,0,11
+2026-12-27,Fortune,gdelt,On-device AI chips,0,1,0,0
+2026-12-27,Fortune,gdelt,Regular utilities,0,0,1,0
+2026-12-27,Fortune,gdelt,Stores,0,0,1,0
+2026-12-27,Los Angeles Times,gdelt,,0,0,0,12
 2026-12-27,Los Angeles Times,gdelt,AI model makers,1,0,0,0
 2026-12-27,Los Angeles Times,gdelt,AI processors,0,0,3,0
 2026-12-27,Los Angeles Times,gdelt,Stores,1,0,0,0
@@ -46,14 +56,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-12-27,New York Times,feed,Homebuilders and building supplies,1,0,0,0
 2026-12-27,New York Times,feed,News and TV,1,0,0,0
 2026-12-27,Nikkei Asia,gdelt,,0,0,0,4
-2026-12-27,Reuters,bluesky,,0,0,0,25
+2026-12-27,Reuters,bluesky,,0,0,0,28
 2026-12-27,Reuters,bluesky,Big defense,1,0,0,0
 2026-12-27,Reuters,bluesky,Device protection,1,0,0,0
 2026-12-27,Reuters,bluesky,Firewalls,1,0,0,0
 2026-12-27,Reuters,bluesky,Payment apps,1,0,0,0
 2026-12-27,Reuters,bluesky,Phone and cable companies,0,1,0,0
 2026-12-27,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
-2026-12-27,The Guardian,gdelt,,0,0,0,38
+2026-12-27,TechCrunch,gdelt,,0,0,0,2
+2026-12-27,TechCrunch,gdelt,Big drug makers,1,0,0,0
+2026-12-27,TechCrunch,gdelt,Cancer drugs,1,0,0,0
+2026-12-27,The Economist,feed,,0,0,0,2
+2026-12-27,The Economist,feed,AI model makers,1,0,0,0
+2026-12-27,The Guardian,gdelt,,0,0,0,49
 2026-12-27,The Guardian,gdelt,Device protection,1,0,0,0
 2026-12-27,The Guardian,gdelt,Factory automation,0,0,1,0
 2026-12-27,The Guardian,gdelt,Firewalls,1,0,0,0
