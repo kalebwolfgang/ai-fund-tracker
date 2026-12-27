@@ -6,19 +6,19 @@ SS = "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data
 TR = "https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/{}.html"
 CG = "https://www.capitalgroup.com"
 U = {}
-for t in "xlf kre kie xle xop xhb xrt xlp xlre xlu xlv xtn".split():
-    U[f"ss_{t}.xlsx"] = SS + f"holdings-daily-us-en-{t}.xlsx"
-    U[f"ssnav_{t}.xlsx"] = SS + f"navhist-us-en-{t}.xlsx"
-for n in ("financials-etf", "health-care-etf", "natural-resources-etf"):
-    U[f"tr_{n}.html"] = TR.format(n)
-U["cg_CGUS.html"] = CG + "/individual/investments/exchange-traded-funds/holdings?view=ind&etf=CGUS"
-U["cg_details.html"] = CG + "/individual/investments/exchange-traded-funds/details?etf=CGUS"
-U["cg_adv.html"] = CG + "/advisor/investments/exchange-traded-funds/details/cgus"
-U["davis.html"] = "https://davisetfs.com/etfs/financial"
-U["davis_dl.bin"] = "https://davisetfs.com/etfs/financial/holdings_download"
-U["cs_csre.html"] = "https://www.cohenandsteers.com/funds/real-estate-active-etf/"
-U["cs_etfs.html"] = "https://www.cohenandsteers.com/funds/?type=etf"
-U["jpm_list.json"] = "https://am.jpmorgan.com/FundsMarketingHandler/fund-explorer?country=us&role=adv&productType=N_ETF&language=en&userLoggedIn=false"
+A = CG + "/api/investments/investment-service/v1/etfs/"
+for t in ("CGUS", "CGDV", "CGGR"):
+    U[f"cg_{t}.xlsx"] = A + f"{t.lower()}/download/daily-holdings?audience=individual&redirect=true"
+    U[f"cg2_{t}.xlsx"] = A + f"{t}/download/daily-holdings?audience=advisor&redirect=true"
+    U[f"cgd_{t}.html"] = CG + f"/individual/investments/exchange-traded-funds/details/{t.lower()}"
+W = "https://www.cohenandsteers.com/wp-content/themes/cohen-steers/js/"
+for n in ("site.js", "load.js", "scripts.js"):
+    U["cs_" + n] = W + n
+U["cs_ajax.txt"] = "https://www.cohenandsteers.com/wp-json/wp/v2/funds/15098"
+J = "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip={}&country=us&role=adv&language=en"
+for c in ("46641Q167", "46641Q126", "46641Q142", "46654Q104", "46641Q118", "46641Q134"):
+    U[f"jpm_{c}.json"] = J.format(c)
+U["jpm_java.html"] = "https://am.jpmorgan.com/us/en/asset-management/adv/products/jpmorgan-active-value-etf-etf-shares-46641q167"
 os.makedirs("tryout", exist_ok=True)
 out = {}
 for f, u in U.items():
