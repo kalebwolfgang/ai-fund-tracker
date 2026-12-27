@@ -158,6 +158,10 @@ except RuntimeError:
 check([prices.yahoo_symbol(t) for t in ("REI-U CN", "BP. LN", "LAND LN", "BRK.B", "RY CN")] == ["REI-UN.TO", "BP.L", "LAND.L", "BRK-B", "RY.TO"], "foreign tickers become the right price symbols")
 check([cohensteers.ticker_of(t) for t in ("LAND.LN", "REI-U.CN", "WELL", "BRK.B")] == ["LAND LN", "REI-U CN", "WELL", "BRK.B"], "Cohen & Steers: a dot and an exchange are split")
 
+air = {("AIR", "FP"), ("EADSF", "US")}
+check([prices.with_exchange("AIR", air), prices.with_exchange("AIR", {("AIR", "US")}), prices.with_exchange("SM", {("SM", "PM")}), prices.with_exchange("BRK.B", {("BRK/B", "US")}),
+       prices.with_exchange("NEW", None), prices.with_exchange("000660 KS", {("000660", "KS")})] == ["AIR FP", "AIR", "", "BRK.B", "NEW", "000660 KS"], "a foreign ticker without its exchange is not the US company with the same letters")
+
 # no half-merged files
 left = [p for d, _, fs in os.walk(common.ROOT) if ".git" not in d and "node_modules" not in d for p in (os.path.join(d, f) for f in fs)
         if p.endswith((".csv", ".json", ".py", ".js", ".html", ".md")) and "/raw/" not in p and b"\n<<<<<<< " in open(p, "rb").read()]

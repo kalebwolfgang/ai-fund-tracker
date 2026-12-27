@@ -73,6 +73,36 @@ def exchanges():
     return out
 
 
+def listings():
+    """stock ID -> its official (ticker, exchange) pairs, from data/securities.csv."""
+    out = {}
+    path = os.path.join(common.DATA, "securities.csv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                code = (r["exch_code"] or "").split(" ")[0]
+                if code and r["ticker"]:
+                    out.setdefault(r["security_id"], set()).add((r["ticker"].upper(), code))
+    return out
+
+
+def with_exchange(ticker, pairs):
+    """A ticker a fund gives without its exchange, with the exchange it belongs to. The same letters can be
+    another company's in the US: Capital Group writes AIR for Airbus (AIR in Paris, EADSF in the US), and AIR
+    here is AAR Corp. "" when it is a foreign ticker on an exchange without prices.
+    pairs: the stock's official (ticker, exchange) pairs."""
+    t = (ticker or "").strip().upper()
+    if not t or " " in t or not pairs:
+        return ticker
+    plain = lambda x: x.replace("/", ".").replace("-", ".").rstrip(".")
+    mine = {x for name, x in pairs if plain(name) == plain(t)}
+    if not mine:                                         # spelled another way: go by where the company trades
+        mine = {x for _, x in pairs}
+    if mine & US:
+        return ticker
+    return next((f"{t} {x}" for x in sorted(mine) if x in SUFFIX), "")
+
+
 CUTOFF = dt.timedelta(minutes=30)     # data in half an hour before the close leaves time to act: 3:30pm, 12:30pm on half days
 
 
