@@ -3,6 +3,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-17,BBC,gdelt,News and TV,1,0,0,0
 2026-08-17,BBC,gdelt,Oil producers and refiners,1,0,0,0
 2026-08-17,BBC,gdelt,Weight loss drugs,1,0,0,0
+2026-08-17,Bloomberg,bluesky,,0,0,0,37
+2026-08-17,Bloomberg,bluesky,AI model makers,3,0,0,0
+2026-08-17,Bloomberg,bluesky,AI processors,0,1,0,0
+2026-08-17,Bloomberg,bluesky,Ads and social media,1,0,0,0
+2026-08-17,Bloomberg,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-17,Bloomberg,bluesky,Investment firms,1,0,0,0
+2026-08-17,Bloomberg,bluesky,Payment apps,1,0,0,0
+2026-08-17,Bloomberg,bluesky,Rockets,0,1,0,0
+2026-08-17,Bloomberg,bluesky,Solar,1,0,0,0
+2026-08-17,Bloomberg,bluesky,Vaccines,1,0,0,0
+2026-08-17,Bloomberg,bluesky text,,0,0,0,3
 2026-08-17,Business Insider,gdelt,,0,0,0,50
 2026-08-17,Business Insider,gdelt,AI model makers,4,0,0,0
 2026-08-17,Business Insider,gdelt,AI processors,1,0,2,0
@@ -86,6 +97,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-17,CNN,gdelt,Oil producers and refiners,0,0,1,0
 2026-08-17,CNN,gdelt,Rockets,0,0,1,0
 2026-08-17,CNN,gdelt,Weight loss drugs,1,0,0,0
+2026-08-17,Financial Times,bluesky,,0,0,0,22
+2026-08-17,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-08-17,Financial Times,bluesky,AI processors,0,1,0,0
+2026-08-17,Financial Times,bluesky,Data center landlords,1,0,0,0
+2026-08-17,Financial Times,bluesky,Electric cars,1,0,0,0
+2026-08-17,Financial Times,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-08-17,Financial Times,bluesky text,,0,0,0,11
+2026-08-17,Financial Times,bluesky text,AI model makers,1,0,0,0
+2026-08-17,Financial Times,bluesky text,IT services,1,0,0,0
 2026-08-17,Forbes,gdelt,,0,0,0,220
 2026-08-17,Forbes,gdelt,3D printing,1,0,0,0
 2026-08-17,Forbes,gdelt,AI agents and automation,6,0,0,0
@@ -224,6 +244,39 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-17,Nikkei Asia,gdelt,Insurance,1,0,0,0
 2026-08-17,Nikkei Asia,gdelt,Online shopping,0,1,0,0
 2026-08-17,Nikkei Asia,gdelt,Phone and cable companies,0,0,1,0
+2026-08-17,Reuters,bluesky,,0,0,0,163
+2026-08-17,Reuters,bluesky,AI model makers,3,0,0,0
+2026-08-17,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-17,Reuters,bluesky,Big banks,1,0,0,0
+2026-08-17,Reuters,bluesky,Big defense,1,1,0,0
+2026-08-17,Reuters,bluesky,Car parts and tires,1,0,0,0
+2026-08-17,Reuters,bluesky,China internet,1,1,0,0
+2026-08-17,Reuters,bluesky,Crypto and trading apps,2,0,0,0
+2026-08-17,Reuters,bluesky,Drones,2,0,0,0
+2026-08-17,Reuters,bluesky,Electric cars,1,1,0,0
+2026-08-17,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-08-17,Reuters,bluesky,Homebuilders and building supplies,2,0,0,0
+2026-08-17,Reuters,bluesky,Hospitals and health insurers,0,1,0,0
+2026-08-17,Reuters,bluesky,Immune system drugs,0,1,0,0
+2026-08-17,Reuters,bluesky,Industrial supplies,1,0,0,0
+2026-08-17,Reuters,bluesky,Investment firms,0,1,0,0
+2026-08-17,Reuters,bluesky,Natural gas,1,0,0,0
+2026-08-17,Reuters,bluesky,Oil producers and refiners,4,1,0,0
+2026-08-17,Reuters,bluesky,On-device AI chips,0,1,0,0
+2026-08-17,Reuters,bluesky,Online shopping,0,1,0,0
+2026-08-17,Reuters,bluesky,Payment apps,1,0,0,0
+2026-08-17,Reuters,bluesky,Phone and cable companies,0,1,0,0
+2026-08-17,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-08-17,Reuters,bluesky,Ride share and delivery,0,1,0,0
+2026-08-17,Reuters,bluesky,Rockets,0,1,0,0
+2026-08-17,Reuters,bluesky,Solar,0,1,0,0
+2026-08-17,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-08-17,Reuters,bluesky,Stores,1,0,0,0
+2026-08-17,Reuters,bluesky,Uranium,0,1,0,0
+2026-08-17,Reuters,bluesky,Voice and customer service AI,1,0,0,0
+2026-08-17,Reuters,bluesky,Warehouse robots,0,1,0,0
+2026-08-17,Reuters,bluesky,Weight loss drugs,1,0,0,0
+2026-08-17,Reuters,bluesky text,,0,0,0,1
 2026-08-17,TechCrunch,gdelt,,0,0,0,15
 2026-08-17,TechCrunch,gdelt,AI cloud renters,1,0,0,0
 2026-08-17,TechCrunch,gdelt,AI model makers,2,0,0,0
@@ -254,3 +307,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-17,The Verge,gdelt,Phone and cable companies,0,0,1,0
 2026-08-17,The Verge,gdelt,Stores,0,0,1,0
 2026-08-17,The Verge,gdelt,Warehouse robots,0,1,0,0
+2026-08-17,Wall Street Journal,bluesky,,0,0,0,22
+2026-08-17,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-08-17,Wall Street Journal,bluesky,AI processors,0,1,0,0
+2026-08-17,Wall Street Journal,bluesky,Big defense,0,1,0,0
+2026-08-17,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-08-17,Wall Street Journal,bluesky text,,0,0,0,4

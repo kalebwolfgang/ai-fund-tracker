@@ -66,6 +66,53 @@ def words(folder):
     check(H.feed_rows("<html>Access denied</html>") == [], "a feed that turns into a web page gives nothing")
 
 
+def posts_checks():
+    def item(text, title="", uri="", facet="", by="reuters.com", made="2026-12-14T10:00:00.000Z", seen="2026-12-14T10:00:01.000Z", reason=None):
+        r = {"text": text, "createdAt": made, "facets": [{"features": [{"$type": "app.bsky.richtext.facet#link", "uri": facet}]}] if facet else []}
+        x = {"post": {"uri": text, "author": {"handle": by}, "record": r, "indexedAt": seen, "embed": {"external": {"title": title, "uri": uri}} if title else {"images": []}}}
+        return {**x, "reason": reason} if reason else x
+    row = lambda *a, hosts=("reut.rs", "reuters.com"), **k: (H.post_row(item(*a, **k), "reuters.com", hosts) or (None,) * 4)[1:]
+    check(row("x", "Micron&#8217;s chips sell out", "https://reut.rs/4a?accessToken=secret") == ("Micron\u2019s chips sell out", "https://reut.rs/4a", "bluesky"), "a post with a headline, and nothing private kept from its link")
+    check(row("x", "Exclusive | Micron is buying a rival", "https://www.reuters.com/a")[0] == "Micron is buying a rival", "'Exclusive |' in front of a headline")
+    check(row("x", "Watch this", "https://www.youtube.com/watch") == () or row("x", "Watch this", "https://www.youtube.com/watch")[0] is None, "a video elsewhere isn't a story")
+    check(row("x", "Fake", "https://notreut.rs/1")[0] is None and row("x", "Fake", "https://reut.rs.evil.com/1")[0] is None, "a look-alike address isn't the outlet's")
+    check(row("\U0001F4F0 Breaking news: The U.S. fined Micron $3.5 million on Monday. It plans to appeal. Read more: reut.rs/9", facet="https://reut.rs/9") == ("The U.S. fined Micron $3.5 million on Monday", "https://reut.rs/9", "bluesky text"), "a post without a headline keeps its first sentence")
+    check(row("Listen to the podcast on chips reut.rs/9", facet="https://reut.rs/9")[0] is None and row("Just a thought about chips today")[0] is None, "podcasts and posts without a link are left out")
+    check(row("x", "Micron up again today", "https://reut.rs/1", by="someone.else")[0] is None and row("x", "Micron up again today", "https://reut.rs/1", reason={"by": 1})[0] is None, "someone else's post, passed on, is left out")
+    check(H.post_row(item("x", "Micron up again", "https://reut.rs/1", made="2027-05-01T00:00:00Z"), "reuters.com", ("reut.rs",))[0] == dt.datetime(2026, 12, 14, 10, 0, 1, tzinfo=UTC), "a post can't be dated in the future")
+    check(not H.wanted("ServiceNow Inc. stock outperforms competitors on strong trading day", "https://trib.al/1") and not H.wanted("Aurora stock rises Thursday, outperforms market", "https://trib.al/1")
+          and not H.wanted("Bitcoin declines", "https://www.marketwatch.com/data-news/x") and H.wanted("Micron stock rises after earnings beat", "https://trib.al/1"), "MarketWatch's automatic stock pages are left out")
+    # Reading page by page, through trouble.
+    pages = [[item(f"p{k}{i}", f"Micron news number {k} {i}", f"https://reut.rs/{k}{i}", made=f"2026-12-{14 - k}T{20 - i}:00:00Z", seen=f"2026-12-{14 - k}T{20 - i}:00:01Z") for i in range(3)] for k in range(4)]
+    calls, fails = [], [0]
+
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self.body = code, body
+
+        def json(self):
+            return self.body
+
+    def web(url, params=None, **k):
+        calls.append(params.get("cursor"))
+        if fails[0]:
+            fails[0] -= 1
+            return R(429)
+        k = int(params.get("cursor") or 0)
+        return R(200, {"feed": pages[k], "cursor": str(k + 1) if k < 3 else None})
+    keep = H.requests.get, H.time.sleep, H.allowed
+    H.requests.get, H.time.sleep, H.allowed = web, lambda s: None, lambda u: True
+    rows, err = H.read_posts("reuters.com", dt.datetime(2026, 12, 13, tzinfo=UTC), ("reut.rs",))
+    check(err == "" and len(rows) == 6 and rows == sorted(rows) and len(calls) == 3, f"reads back just far enough ({len(rows or [])} stories, {len(calls)} pages)")
+    fails[0] = 3
+    check(len(H.read_posts("reuters.com", dt.datetime(2026, 1, 1, tzinfo=UTC), ("reut.rs",))[0]) == 12, "asks again when told to slow down")
+    fails[0] = 99
+    check(H.read_posts("reuters.com", dt.datetime(2026, 1, 1, tzinfo=UTC), ("reut.rs",)) == (None, "429"), "a page that never comes: nothing is taken, so nothing is half counted")
+    H.allowed = lambda u: False
+    check(H.read_posts("reuters.com", dt.datetime(2026, 1, 1, tzinfo=UTC), ())[0] is None, "stops if Bluesky's rules ever change")
+    H.requests.get, H.time.sleep, H.allowed = keep
+
+
 def world(seed):
     rnd = random.Random(seed)
     start = dt.datetime(2026, 10, 28, 4, 0, tzinfo=UTC) if seed % 2 else dt.datetime(2027, 3, 12, 5, 0, tzinfo=UTC)      # across a clock change
@@ -93,7 +140,23 @@ def world(seed):
         late.update({t: outage[1] for t in files if outage[0] <= t < outage[1]})
     items = {u: sorted((start + dt.timedelta(minutes=rnd.randint(20, 9 * 1440 - 60)), f"{rnd.choice(subjects)} item {k} {i}", f"https://www.ft.com/{k}/{i}") for i in range(60))
              for k, u in enumerate(u for us in H.FEEDS.values() for u in us)}
+    social = {}                                                     # handle -> [(when, headline, link, source, when it showed up)]
+    for o, (h, hosts) in H.ACCOUNTS.items():
+        L_ = social[h] = []
+        for i in range(120):
+            w = start + dt.timedelta(seconds=rnd.randint(600, 9 * 86400 - 100))
+            s = rnd.choice(subjects)
+            slow = "Rain" not in s and "Mayor" not in s and rnd.random() < .1
+            L_.append((w, f"{s} {h} {i}", f"https://{hosts[0]}/{i}", rnd.choice(["bluesky", "bluesky", "bluesky text"]), w + dt.timedelta(minutes=rnd.randint(1, 300)) if slow else w))
+            if rnd.random() < .15:                                  # posted again later, under a new short link
+                w2 = min(w + dt.timedelta(hours=rnd.randint(1, 100)), end)
+                L_.append((w2, f"{s} {h} {i}", f"https://{hosts[0]}/again{i}", "bluesky", w2))
     clock = {}
+
+    def posts(handle, since, hosts):
+        if rnd.random() < .1:
+            return None, "500"
+        return sorted(x[:4] for x in social[handle] if x[4] <= clock["now"] and x[0] >= since), ""
 
     def get(at):
         if at not in files or at in gone or late.get(at, at) > clock["now"]:
@@ -110,11 +173,11 @@ def world(seed):
         state = os.path.join(folder, "state.json")
         os.makedirs(folder)
         with open(state, "w") as f:
-            json.dump({"through": H._iso(start), "feeds": {u: {"newest": H._iso(start)} for u in items}}, f)
+            json.dump({"through": H._iso(start), "feeds": {u: {"newest": H._iso(start)} for u in items}, "accounts": {o: {"newest": H._iso(start)} for o in H.ACCOUNTS}}, f)
         told = []
         for i, now in enumerate(times):
             clock["now"] = now
-            if crash and i % 5 == 2:                                # dies halfway: files half saved, then GitHub throws the lot away
+            if crash and i % 5 == 2 and i < len(times) - 1:                                # dies halfway: files half saved, then GitHub throws the lot away
                 shutil.copytree(folder, folder + "_keep")
                 old = os.replace
                 left = [3]
@@ -126,16 +189,16 @@ def world(seed):
                     old(a, b)
                 H.os.replace = broken
                 try:
-                    H.run(now, get, feed, os.path.join(folder, "h"), state, L)
+                    H.run(now, get, feed, posts, os.path.join(folder, "h"), state, L)
                 except OSError:
                     pass
                 H.os.replace = old
                 shutil.rmtree(folder)
                 os.rename(folder + "_keep", folder)
                 continue
-            _, problem = H.run(now, get, feed, os.path.join(folder, "h"), state, L)
+            _, problem = H.run(now, get, feed, posts, os.path.join(folder, "h"), state, L)
             if problem:
-                told.append(now)
+                told.append(problem)
         return told
     done = end + dt.timedelta(days=4)
     messy, t = [], start
@@ -147,6 +210,7 @@ def world(seed):
     labels(L)
     if seed == 1:
         words(L)
+        posts_checks()
     neat = [start + dt.timedelta(hours=1) * k for k in range(1, int((done - start).total_seconds() // 3600) + 1)]
     told = play(os.path.join(tmp, "messy"), messy, crash=True)
     told_neat = play(os.path.join(tmp, "neat"), neat)
@@ -170,6 +234,24 @@ def world(seed):
     check(total == len({(o, l) for t, rows in files.items() if t not in gone for o, h, l, _ in rows}), f"world {seed}: outlet totals add up ({total})")
     fa = [r for r in a if r[8] == "feed"]
     check(len(fa) == len({(r[2], r[7]) for r in fa}) and {(r[2], r[7]) for r in fa} <= {(o, l) for o, us in H.FEEDS.items() for u in us for _, _, l in items[u]}, f"world {seed}: feed stories saved once ({len(fa)})")
+    pa, pb = [[r for r in x if r[8].startswith("bluesky")] for x in (a, b)]
+    want_posts = {(o, h) for o, (k, _) in H.ACCOUNTS.items() for _, h, *_ in social[k] if any(m.headline(h)[:2])}
+    check({(r[2], r[3]) for r in pa} == want_posts and len(pa) == len(want_posts), f"world {seed}: every Bluesky story saved once ({len(pa)} of {len(want_posts)}), reposts and late ones too")
+    check({(r[2], r[3]) for r in pb} == want_posts and len(pb) == len(want_posts), f"world {seed}: the same with hourly runs")
+    sums = [{}, {}]
+    for k, w in enumerate(("messy", "neat")):
+        for r in load("counts", w):
+            if r[2].startswith("bluesky"):
+                x = sums[k].setdefault((r[1], bool(r[3])), [0, 0])
+                x[0] += int(r[4]) + int(r[5])
+                x[1] += int(r[7])
+    check(all(sums[0][k][0] == sums[1][k][0] for k in sums[1]), f"world {seed}: trend counts match")
+    posted = {o: len(social[k]) for o, (k, _) in H.ACCOUNTS.items()}
+    off = {o: (sums[1][o, False][1], n) for o, n in posted.items() if not n - 12 <= sums[1][o, False][1] <= n}
+    check(not off, f"world {seed}: the number of posts adds up {off or ''}")
+    news, quiet = [[t for t in x if "GDELT" in t] for x in (told_neat, told)], [sum(t.split("days from ")[1].count(",") + 1 for t in x if "days from" in t) for x in (told_neat, told)]
+    check(quiet[0] == len(H.ACCOUNTS) - 1 and quiet[1] <= len(H.ACCOUNTS) - 1, f"world {seed}: an account that goes quiet is reported once {quiet}")
+    told_neat, told = news
     s = json.load(open(os.path.join(tmp, "messy", "state.json")))
     check(set(s["lost"]) | set(s["missing"]) == {H._iso(t) for t in gone} | {x for x in s["missing"] if x > H._iso(end)}, f"world {seed}: the files that never came are listed ({len(gone)})")
     silent = [t for t in neat if outage and outage[0] + H.LATE < t < outage[1]]

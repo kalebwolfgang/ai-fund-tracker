@@ -5,6 +5,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-04,BBC,gdelt,Creative software,1,0,0,0
 2026-04-04,BBC,gdelt,Nuclear plant owners,1,0,0,0
 2026-04-04,BBC,gdelt,Oil producers and refiners,1,0,0,0
+2026-04-04,Bloomberg,bluesky,,0,0,0,7
+2026-04-04,Bloomberg,bluesky,Oil producers and refiners,1,0,0,0
+2026-04-04,Bloomberg,bluesky text,,0,0,0,1
 2026-04-04,Business Insider,gdelt,,0,0,0,36
 2026-04-04,Business Insider,gdelt,AI model makers,3,0,0,0
 2026-04-04,Business Insider,gdelt,Aircraft parts,0,0,1,0
@@ -43,6 +46,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-04,CNN,gdelt,Moon and space stations,2,0,0,0
 2026-04-04,CNN,gdelt,Nuclear plant owners,1,0,0,0
 2026-04-04,CNN,gdelt,Rockets,0,0,1,0
+2026-04-04,Financial Times,bluesky,,0,0,0,16
+2026-04-04,Financial Times,bluesky,Big defense,1,0,0,0
+2026-04-04,Financial Times,bluesky text,,0,0,0,1
 2026-04-04,Forbes,gdelt,,0,0,0,80
 2026-04-04,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-04-04,Forbes,gdelt,AI model makers,2,0,1,0
@@ -80,6 +86,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-04,Nikkei Asia,gdelt,Crypto and trading apps,1,0,0,0
 2026-04-04,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
 2026-04-04,Nikkei Asia,gdelt,Stores,1,0,0,0
+2026-04-04,Reuters,bluesky,,0,0,0,75
+2026-04-04,Reuters,bluesky,Big defense,1,0,0,0
+2026-04-04,Reuters,bluesky,Drones,2,0,0,0
+2026-04-04,Reuters,bluesky,Natural gas,1,0,0,0
+2026-04-04,Reuters,bluesky,Nuclear plant owners,1,0,0,0
+2026-04-04,Reuters,bluesky,Oil producers and refiners,3,0,0,0
+2026-04-04,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-04-04,Reuters,bluesky,Regular utilities,1,0,0,0
 2026-04-04,TechCrunch,gdelt,,0,0,0,4
 2026-04-04,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-04-04,TechCrunch,gdelt,Cloud and remote access security,1,0,0,0
@@ -99,3 +113,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-04,The Verge,gdelt,,0,0,0,10
 2026-04-04,The Verge,gdelt,Giant cloud companies,0,0,1,0
 2026-04-04,The Verge,gdelt,Moon and space stations,2,0,0,0
+2026-04-04,Wall Street Journal,bluesky,,0,0,0,47
+2026-04-04,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-04-04,Wall Street Journal,bluesky,Aircraft parts,0,1,0,0
+2026-04-04,Wall Street Journal,bluesky,Car parts and tires,1,0,0,0
+2026-04-04,Wall Street Journal,bluesky,Device protection,1,0,0,0
+2026-04-04,Wall Street Journal,bluesky,Electric cars,1,0,0,0
+2026-04-04,Wall Street Journal,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-04-04,Wall Street Journal,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-04-04,Wall Street Journal,bluesky,Natural gas,1,0,0,0
+2026-04-04,Wall Street Journal,bluesky,Rockets,1,0,0,0
+2026-04-04,Wall Street Journal,bluesky text,,0,0,0,3

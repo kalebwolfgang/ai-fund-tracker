@@ -3,6 +3,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-15,BBC,gdelt,Aircraft parts,0,0,1,0
 2026-03-15,BBC,gdelt,News and TV,1,0,0,0
 2026-03-15,BBC,gdelt,Regular utilities,1,0,0,0
+2026-03-15,Bloomberg,bluesky,,0,0,0,29
+2026-03-15,Bloomberg,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-03-15,Bloomberg,bluesky,"Household, beauty and toy brands",0,1,0,0
+2026-03-15,Bloomberg,bluesky,Insurance,1,0,0,0
+2026-03-15,Bloomberg,bluesky text,,0,0,0,1
 2026-03-15,Bloomberg,gdelt,,0,0,0,71
 2026-03-15,Bloomberg,gdelt,AI model makers,1,0,0,0
 2026-03-15,Bloomberg,gdelt,Batteries and storage,1,0,0,0
@@ -55,6 +60,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-15,CNN,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
 2026-03-15,CNN,gdelt,News and TV,1,0,0,0
 2026-03-15,CNN,gdelt,Oil producers and refiners,1,0,0,0
+2026-03-15,Financial Times,bluesky,,0,0,0,24
+2026-03-15,Financial Times,bluesky,Crypto and trading apps,1,0,0,0
+2026-03-15,Financial Times,bluesky,Online shopping,1,0,0,0
+2026-03-15,Financial Times,bluesky text,,0,0,0,6
+2026-03-15,Financial Times,bluesky text,Oil producers and refiners,1,0,0,0
+2026-03-15,Financial Times,bluesky text,"Railroads, trucking and shipping",1,0,0,0
 2026-03-15,Forbes,gdelt,,0,0,0,118
 2026-03-15,Forbes,gdelt,AI model makers,2,0,0,0
 2026-03-15,Forbes,gdelt,"Airlines, hotels, travel and casinos",2,0,0,0
@@ -104,6 +115,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-15,Nikkei Asia,gdelt,AI model makers,1,0,0,0
 2026-03-15,Nikkei Asia,gdelt,Phone and cable companies,0,1,0,0
 2026-03-15,Nikkei Asia,gdelt,Rare earths,1,0,0,0
+2026-03-15,Reuters,bluesky,,0,0,0,103
+2026-03-15,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-03-15,Reuters,bluesky,Electric cars,0,1,0,0
+2026-03-15,Reuters,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-03-15,Reuters,bluesky,Industrial supplies,1,0,0,0
+2026-03-15,Reuters,bluesky,Investment firms,1,0,0,0
+2026-03-15,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-03-15,Reuters,bluesky,Rare earths,1,0,0,0
+2026-03-15,Reuters,bluesky,"Steel, copper, aluminum and coal",2,0,0,0
+2026-03-15,Reuters,bluesky,Stores,1,0,0,0
+2026-03-15,Reuters,bluesky text,,0,0,0,2
 2026-03-15,TechCrunch,gdelt,,0,0,0,5
 2026-03-15,TechCrunch,gdelt,AI model makers,0,0,2,0
 2026-03-15,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -128,3 +150,6 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-15,The Verge,gdelt,Chip factories,0,0,1,0
 2026-03-15,The Verge,gdelt,Giant cloud companies,0,0,1,0
 2026-03-15,The Verge,gdelt,Grid equipment,0,0,1,0
+2026-03-15,Wall Street Journal,bluesky,,0,0,0,10
+2026-03-15,Wall Street Journal,bluesky,Oil producers and refiners,1,0,0,0
+2026-03-15,Wall Street Journal,bluesky text,,0,0,0,1

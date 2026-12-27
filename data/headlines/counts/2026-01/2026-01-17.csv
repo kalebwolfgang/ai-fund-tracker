@@ -4,6 +4,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-17,BBC,gdelt,Card payments,0,0,1,0
 2026-01-17,BBC,gdelt,Clean water,1,0,0,0
 2026-01-17,BBC,gdelt,Moon and space stations,3,0,0,0
+2026-01-17,Bloomberg,bluesky,,0,0,0,43
+2026-01-17,Bloomberg,bluesky,Electric cars,2,0,0,0
+2026-01-17,Bloomberg,bluesky,Grid builders,1,0,0,0
+2026-01-17,Bloomberg,bluesky,Grid equipment,1,0,0,0
+2026-01-17,Bloomberg,bluesky text,,0,0,0,3
 2026-01-17,Business Insider,gdelt,,0,0,0,34
 2026-01-17,Business Insider,gdelt,AI model makers,1,0,1,0
 2026-01-17,Business Insider,gdelt,AI processors,0,0,3,0
@@ -40,6 +45,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-17,CNN,gdelt,Moon and space stations,1,0,0,0
 2026-01-17,CNN,gdelt,News and TV,1,0,0,0
 2026-01-17,CNN,gdelt,Rockets,0,0,1,0
+2026-01-17,Financial Times,bluesky,,0,0,0,22
+2026-01-17,Financial Times,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-17,Financial Times,bluesky,Investment firms,1,0,0,0
+2026-01-17,Financial Times,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-01-17,Financial Times,bluesky text,,0,0,0,4
 2026-01-17,Forbes,gdelt,,0,0,0,95
 2026-01-17,Forbes,gdelt,AI servers,0,0,1,0
 2026-01-17,Forbes,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
@@ -71,6 +81,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-17,Fortune,gdelt,Investment firms,0,0,1,0
 2026-01-17,Fortune,gdelt,Weight loss drugs,0,0,1,0
 2026-01-17,Los Angeles Times,gdelt,,0,0,0,28
+2026-01-17,MarketWatch,bluesky,,0,0,0,10
+2026-01-17,MarketWatch,bluesky,Homebuilders and building supplies,2,0,0,0
 2026-01-17,Morningstar,gdelt,,0,0,0,13
 2026-01-17,Morningstar,gdelt,AI processors,0,0,1,0
 2026-01-17,Morningstar,gdelt,Ads and social media,0,0,2,0
@@ -84,6 +96,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-17,Nikkei Asia,gdelt,,0,0,0,13
 2026-01-17,Nikkei Asia,gdelt,Electric cars,1,0,0,0
 2026-01-17,Nikkei Asia,gdelt,Nuclear plant owners,1,0,0,0
+2026-01-17,Reuters,bluesky,,0,0,0,101
+2026-01-17,Reuters,bluesky,AI model makers,1,0,0,0
+2026-01-17,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-01-17,Reuters,bluesky,Drones,1,0,0,0
+2026-01-17,Reuters,bluesky,Electric cars,1,0,0,0
+2026-01-17,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-01-17,Reuters,bluesky,Moon and space stations,2,0,0,0
+2026-01-17,Reuters,bluesky,News and TV,1,0,0,0
+2026-01-17,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
 2026-01-17,TechCrunch,gdelt,,0,0,0,5
 2026-01-17,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-01-17,TechCrunch,gdelt,Giant cloud companies,0,0,1,0
@@ -111,3 +132,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-17,The Verge,gdelt,,0,0,0,11
 2026-01-17,The Verge,gdelt,Chip factories,0,0,1,0
 2026-01-17,The Verge,gdelt,On-device AI chips,0,0,1,0
+2026-01-17,Wall Street Journal,bluesky,,0,0,0,35
+2026-01-17,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-01-17,Wall Street Journal,bluesky,Everyday chips,1,0,0,0
+2026-01-17,Wall Street Journal,bluesky,Memory chips,1,0,0,0
+2026-01-17,Wall Street Journal,bluesky,"Railroads, trucking and shipping",2,0,0,0
+2026-01-17,Wall Street Journal,bluesky,Regular utilities,1,0,0,0
+2026-01-17,Wall Street Journal,bluesky,Stores,2,0,0,0
+2026-01-17,Wall Street Journal,bluesky text,,0,0,0,8
+2026-01-17,Wall Street Journal,bluesky text,"Airlines, hotels, travel and casinos",1,0,0,0

@@ -3,6 +3,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-03,BBC,gdelt,China internet,1,0,0,0
 2026-07-03,BBC,gdelt,Clean water,1,0,0,0
 2026-07-03,BBC,gdelt,Regular utilities,1,0,0,0
+2026-07-03,Bloomberg,bluesky,,0,0,0,28
+2026-07-03,Bloomberg,bluesky,AI model makers,1,0,0,0
+2026-07-03,Bloomberg,bluesky,Grid builders,1,0,0,0
+2026-07-03,Bloomberg,bluesky,Grid equipment,1,0,0,0
+2026-07-03,Bloomberg,bluesky text,,0,0,0,5
+2026-07-03,Bloomberg,bluesky text,Ads and social media,1,0,0,0
 2026-07-03,Business Insider,gdelt,,0,0,0,52
 2026-07-03,Business Insider,gdelt,AI decision software,0,1,0,0
 2026-07-03,Business Insider,gdelt,AI model makers,1,0,0,0
@@ -58,6 +64,16 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-03,CNN,gdelt,Crypto and trading apps,2,0,0,0
 2026-07-03,CNN,gdelt,Electric cars,0,1,0,0
 2026-07-03,CNN,gdelt,Regular utilities,0,1,0,0
+2026-07-03,Financial Times,bluesky,,0,0,0,39
+2026-07-03,Financial Times,bluesky,AI decision software,0,1,0,0
+2026-07-03,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-07-03,Financial Times,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-07-03,Financial Times,bluesky,Clothes and shoes,1,0,0,0
+2026-07-03,Financial Times,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-07-03,Financial Times,bluesky,Oil producers and refiners,0,1,0,0
+2026-07-03,Financial Times,bluesky text,,0,0,0,6
+2026-07-03,Financial Times,bluesky text,Big banks,0,1,0,0
+2026-07-03,Financial Times,bluesky text,"Gold, silver and platinum",1,0,0,0
 2026-07-03,Forbes,gdelt,,0,0,0,118
 2026-07-03,Forbes,gdelt,3D printing,1,0,0,0
 2026-07-03,Forbes,gdelt,AI agents and automation,1,0,0,0
@@ -135,6 +151,30 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-03,Nikkei Asia,gdelt,"Gold, silver and platinum",2,0,0,0
 2026-07-03,Nikkei Asia,gdelt,Online lending,0,1,0,0
 2026-07-03,Nikkei Asia,gdelt,Rare earths,1,0,0,0
+2026-07-03,Reuters,bluesky,,0,0,0,98
+2026-07-03,Reuters,bluesky,AI model makers,1,0,0,0
+2026-07-03,Reuters,bluesky,Big banks,1,0,0,0
+2026-07-03,Reuters,bluesky,Big defense,1,0,0,0
+2026-07-03,Reuters,bluesky,Business apps,1,0,0,0
+2026-07-03,Reuters,bluesky,Business services,0,1,0,0
+2026-07-03,Reuters,bluesky,China internet,0,2,0,0
+2026-07-03,Reuters,bluesky,Coding tools,1,0,0,0
+2026-07-03,Reuters,bluesky,Data protection and backup,1,0,0,0
+2026-07-03,Reuters,bluesky,Device protection,1,0,0,0
+2026-07-03,Reuters,bluesky,Electric cars,0,1,0,0
+2026-07-03,Reuters,bluesky,Factory automation,1,0,0,0
+2026-07-03,Reuters,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-07-03,Reuters,bluesky,Grid builders,2,0,0,0
+2026-07-03,Reuters,bluesky,Grid equipment,3,0,0,0
+2026-07-03,Reuters,bluesky,Investment firms,0,2,0,0
+2026-07-03,Reuters,bluesky,Oil producers and refiners,3,0,0,0
+2026-07-03,Reuters,bluesky,Payment apps,0,1,0,0
+2026-07-03,Reuters,bluesky,Rockets,1,0,0,0
+2026-07-03,Reuters,bluesky,Self-driving,1,0,0,0
+2026-07-03,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-07-03,Reuters,bluesky,Vaccines,0,1,0,0
+2026-07-03,Reuters,bluesky,Warehouse robots,0,1,0,0
+2026-07-03,Reuters,bluesky text,,0,0,0,1
 2026-07-03,TechCrunch,gdelt,,0,0,0,5
 2026-07-03,TechCrunch,gdelt,Device protection,1,0,0,0
 2026-07-03,TechCrunch,gdelt,Electric cars,1,0,0,0
@@ -165,3 +205,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-03,The Verge,gdelt,On-device AI chips,0,1,0,0
 2026-07-03,The Verge,gdelt,Screens and displays,1,0,0,0
 2026-07-03,The Verge,gdelt,Weight loss drugs,0,0,1,0
+2026-07-03,Wall Street Journal,bluesky,,0,0,0,40
+2026-07-03,Wall Street Journal,bluesky,Big defense,1,0,0,0
+2026-07-03,Wall Street Journal,bluesky,Big drug makers,1,0,0,0
+2026-07-03,Wall Street Journal,bluesky,Business apps,1,0,0,0
+2026-07-03,Wall Street Journal,bluesky,Clean water,1,0,0,0
+2026-07-03,Wall Street Journal,bluesky,Data center landlords,2,0,0,0
+2026-07-03,Wall Street Journal,bluesky,Defense electronics,0,1,0,0
+2026-07-03,Wall Street Journal,bluesky,Giant cloud companies,1,0,0,0
+2026-07-03,Wall Street Journal,bluesky,Industrial supplies,1,0,0,0
+2026-07-03,Wall Street Journal,bluesky,Investment firms,1,0,0,0
+2026-07-03,Wall Street Journal,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-07-03,Wall Street Journal,bluesky text,,0,0,0,11

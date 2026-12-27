@@ -7,6 +7,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-29,BBC,gdelt,Moon and space stations,4,0,0,0
 2026-03-29,BBC,gdelt,Oil producers and refiners,3,0,0,0
 2026-03-29,BBC,gdelt,Regular utilities,2,0,0,0
+2026-03-29,Bloomberg,bluesky,,0,0,0,29
+2026-03-29,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-03-29,Bloomberg,bluesky,Investment firms,1,0,0,0
+2026-03-29,Bloomberg,bluesky,Online shopping,1,0,0,0
+2026-03-29,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-03-29,Bloomberg,bluesky text,,0,0,0,5
+2026-03-29,Bloomberg,bluesky text,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-03-29,Bloomberg,bluesky text,Stock exchanges and data,1,0,0,0
 2026-03-29,Bloomberg,gdelt,,0,0,0,45
 2026-03-29,Bloomberg,gdelt,Big banks,0,1,0,0
 2026-03-29,Bloomberg,gdelt,"Gold, silver and platinum",1,0,0,0
@@ -49,6 +57,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-29,CNN,gdelt,Big banks,0,1,0,0
 2026-03-29,CNN,gdelt,"Household, beauty and toy brands",0,0,1,0
 2026-03-29,CNN,gdelt,Oil producers and refiners,1,0,0,0
+2026-03-29,Financial Times,bluesky,,0,0,0,27
+2026-03-29,Financial Times,bluesky,AI drug discovery,1,0,0,0
+2026-03-29,Financial Times,bluesky,AI model makers,2,0,0,0
+2026-03-29,Financial Times,bluesky,Cancer drugs,1,0,0,0
+2026-03-29,Financial Times,bluesky,Car parts and tires,1,0,0,0
+2026-03-29,Financial Times,bluesky,Clothes and shoes,1,0,0,0
+2026-03-29,Financial Times,bluesky,Defense electronics,1,0,0,0
+2026-03-29,Financial Times,bluesky,Investment firms,1,0,0,0
+2026-03-29,Financial Times,bluesky,Oil producers and refiners,1,0,0,0
+2026-03-29,Financial Times,bluesky,Weight loss drugs,0,1,0,0
+2026-03-29,Financial Times,bluesky text,,0,0,0,13
+2026-03-29,Financial Times,bluesky text,AI drug discovery,1,0,0,0
+2026-03-29,Financial Times,bluesky text,Big drug makers,1,0,0,0
+2026-03-29,Financial Times,bluesky text,Weight loss drugs,0,1,0,0
 2026-03-29,Forbes,gdelt,,0,0,0,114
 2026-03-29,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-03-29,Forbes,gdelt,AI model makers,1,0,0,0
@@ -105,6 +127,22 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-29,Nikkei Asia,gdelt,Defense electronics,1,0,0,0
 2026-03-29,Nikkei Asia,gdelt,Electric cars,1,0,0,0
 2026-03-29,Nikkei Asia,gdelt,Oil producers and refiners,0,0,1,0
+2026-03-29,Reuters,bluesky,,0,0,0,93
+2026-03-29,Reuters,bluesky,AI drug discovery,2,0,0,0
+2026-03-29,Reuters,bluesky,Big banks,0,1,0,0
+2026-03-29,Reuters,bluesky,Big defense,1,0,0,0
+2026-03-29,Reuters,bluesky,Big drug makers,1,0,0,0
+2026-03-29,Reuters,bluesky,Clean water,1,0,0,0
+2026-03-29,Reuters,bluesky,Drones,1,0,0,0
+2026-03-29,Reuters,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-03-29,Reuters,bluesky,Investment firms,1,0,0,0
+2026-03-29,Reuters,bluesky,Lab tools,0,1,0,0
+2026-03-29,Reuters,bluesky,Natural gas,1,0,0,0
+2026-03-29,Reuters,bluesky,Oil producers and refiners,3,0,0,0
+2026-03-29,Reuters,bluesky,Online shopping,2,0,0,0
+2026-03-29,Reuters,bluesky,"Railroads, trucking and shipping",2,0,0,0
+2026-03-29,Reuters,bluesky,Rare earths,1,0,0,0
+2026-03-29,Reuters,bluesky,Weight loss drugs,0,2,0,0
 2026-03-29,TechCrunch,gdelt,,0,0,0,5
 2026-03-29,TechCrunch,gdelt,Giant cloud companies,0,1,0,0
 2026-03-29,TechCrunch,gdelt,News and TV,1,0,0,0
@@ -134,3 +172,16 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-29,The Verge,gdelt,,0,0,0,6
 2026-03-29,The Verge,gdelt,On-device AI chips,0,1,0,0
 2026-03-29,The Verge,gdelt,Stores,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,,0,0,0,54
+2026-03-29,Wall Street Journal,bluesky,AI agents and automation,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,AI drug discovery,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,AI processors,0,1,0,0
+2026-03-29,Wall Street Journal,bluesky,Creative software,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,Electric cars,0,1,0,0
+2026-03-29,Wall Street Journal,bluesky,Giant cloud companies,0,1,0,0
+2026-03-29,Wall Street Journal,bluesky,Investment firms,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,Nuclear plant owners,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,Stores,1,0,0,0
+2026-03-29,Wall Street Journal,bluesky,Weight loss drugs,0,1,0,0
+2026-03-29,Wall Street Journal,bluesky text,,0,0,0,5

@@ -7,6 +7,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-28,BBC,gdelt,Firewalls,2,0,0,0
 2026-11-28,BBC,gdelt,Oil field services,2,0,0,0
 2026-11-28,BBC,gdelt,On-device AI chips,0,1,0,0
+2026-11-28,Bloomberg,bluesky,,0,0,0,19
+2026-11-28,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-11-28,Bloomberg,bluesky,Rockets,0,1,0,0
+2026-11-28,Bloomberg,bluesky text,,0,0,0,3
 2026-11-28,Business Insider,gdelt,,0,0,0,32
 2026-11-28,Business Insider,gdelt,AI agents and automation,1,0,0,0
 2026-11-28,Business Insider,gdelt,AI processors,0,0,4,0
@@ -29,6 +33,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-28,CNBC,gdelt,Regional banks,1,0,0,0
 2026-11-28,CNBC,gdelt,Rockets,0,1,2,0
 2026-11-28,CNBC,gdelt,Satellite phone service,1,0,0,0
+2026-11-28,Financial Times,bluesky,,0,0,0,24
+2026-11-28,Financial Times,bluesky,AI agents and automation,1,0,0,0
+2026-11-28,Financial Times,bluesky,Oil field services,1,0,0,0
+2026-11-28,Financial Times,bluesky,Wind and geothermal,1,0,0,0
+2026-11-28,Financial Times,bluesky text,,0,0,0,4
 2026-11-28,Fortune,gdelt,,0,0,0,27
 2026-11-28,Fortune,gdelt,AI model makers,1,0,0,0
 2026-11-28,Fortune,gdelt,AI processors,0,3,3,0
@@ -66,6 +75,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-28,Nikkei Asia,gdelt,Electric cars,1,0,0,0
 2026-11-28,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-11-28,Nikkei Asia,gdelt,Rare earths,1,0,0,0
+2026-11-28,Reuters,bluesky,,0,0,0,73
+2026-11-28,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-11-28,Reuters,bluesky,Big defense,0,1,0,0
+2026-11-28,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-11-28,Reuters,bluesky,Device protection,2,0,0,0
+2026-11-28,Reuters,bluesky,Factory automation,1,0,0,0
+2026-11-28,Reuters,bluesky,Firewalls,2,0,0,0
+2026-11-28,Reuters,bluesky,Moon and space stations,1,0,0,0
+2026-11-28,Reuters,bluesky,On-device AI chips,0,1,0,0
+2026-11-28,Reuters,bluesky,Online shopping,1,0,0,0
+2026-11-28,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-11-28,Reuters,bluesky,Rare earths,1,0,0,0
+2026-11-28,Reuters,bluesky,Rockets,0,1,0,0
+2026-11-28,Reuters,bluesky,Stores,1,0,0,0
 2026-11-28,TechCrunch,gdelt,,0,0,0,4
 2026-11-28,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-11-28,TechCrunch,gdelt,Rockets,0,0,1,0
@@ -87,3 +110,6 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-28,The Verge,gdelt,,0,0,0,15
 2026-11-28,The Verge,gdelt,On-device AI chips,0,1,0,0
 2026-11-28,The Verge,gdelt,Stores,5,0,0,0
+2026-11-28,Wall Street Journal,bluesky,,0,0,0,11
+2026-11-28,Wall Street Journal,bluesky,Electric cars,2,0,0,0
+2026-11-28,Wall Street Journal,bluesky text,,0,0,0,1

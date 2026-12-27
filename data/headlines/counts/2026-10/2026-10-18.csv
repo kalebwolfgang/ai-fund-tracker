@@ -5,6 +5,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-18,BBC,gdelt,Data protection and backup,1,0,0,0
 2026-10-18,BBC,gdelt,"Food, drinks and tobacco",1,0,0,0
 2026-10-18,BBC,gdelt,Giant cloud companies,0,0,1,0
+2026-10-18,Bloomberg,bluesky,,0,0,0,25
+2026-10-18,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-10-18,Bloomberg,bluesky text,,0,0,0,1
 2026-10-18,Business Insider,gdelt,,0,0,0,40
 2026-10-18,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-10-18,Business Insider,gdelt,AI processors,0,0,1,0
@@ -35,6 +38,16 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-18,CNBC,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-10-18,CNBC,gdelt,Rockets,0,0,1,0
 2026-10-18,CNBC,gdelt,Stock exchanges and data,0,1,0,0
+2026-10-18,Financial Times,bluesky,,0,0,0,32
+2026-10-18,Financial Times,bluesky,AI agents and automation,1,0,0,0
+2026-10-18,Financial Times,bluesky,AI cloud renters,1,0,0,0
+2026-10-18,Financial Times,bluesky,AI model makers,2,0,0,0
+2026-10-18,Financial Times,bluesky,Data center landlords,2,0,0,0
+2026-10-18,Financial Times,bluesky,Giant cloud companies,0,1,0,0
+2026-10-18,Financial Times,bluesky,IT services,0,1,0,0
+2026-10-18,Financial Times,bluesky,Satellite phone service,1,0,0,0
+2026-10-18,Financial Times,bluesky,Wind and geothermal,1,0,0,0
+2026-10-18,Financial Times,bluesky text,,0,0,0,8
 2026-10-18,Fortune,gdelt,,0,0,0,18
 2026-10-18,Fortune,gdelt,AI processors,0,1,0,0
 2026-10-18,Fortune,gdelt,Giant cloud companies,0,0,1,0
@@ -69,6 +82,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-18,Nikkei Asia,gdelt,Homebuilders and building supplies,1,0,0,0
 2026-10-18,Nikkei Asia,gdelt,IT services,0,0,1,0
 2026-10-18,Nikkei Asia,gdelt,Regional banks,1,0,0,0
+2026-10-18,Reuters,bluesky,,0,0,0,50
+2026-10-18,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-18,Reuters,bluesky,Big defense,1,0,0,0
+2026-10-18,Reuters,bluesky,Natural gas,0,1,0,0
+2026-10-18,Reuters,bluesky,Solar,1,1,0,0
 2026-10-18,TechCrunch,gdelt,,0,0,0,5
 2026-10-18,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-10-18,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -103,3 +121,7 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-18,The Verge,gdelt,Restaurants,0,0,1,0
 2026-10-18,The Verge,gdelt,Stock exchanges and data,0,1,0,0
 2026-10-18,The Verge,gdelt,Warehouse robots,1,0,0,0
+2026-10-18,Wall Street Journal,bluesky,,0,0,0,27
+2026-10-18,Wall Street Journal,bluesky,Investment firms,1,0,0,0
+2026-10-18,Wall Street Journal,bluesky,News and TV,1,0,0,0
+2026-10-18,Wall Street Journal,bluesky text,,0,0,0,1

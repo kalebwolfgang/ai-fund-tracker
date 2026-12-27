@@ -1,6 +1,12 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-05-09,BBC,gdelt,,0,0,0,96
 2026-05-09,BBC,gdelt,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-05-09,Bloomberg,bluesky,,0,0,0,21
+2026-05-09,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-05-09,Bloomberg,bluesky,Electric cars,2,0,0,0
+2026-05-09,Bloomberg,bluesky,Natural gas,1,0,0,0
+2026-05-09,Bloomberg,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-05-09,Bloomberg,bluesky text,,0,0,0,2
 2026-05-09,Bloomberg,gdelt,,0,0,0,20
 2026-05-09,Bloomberg,gdelt,AI model makers,1,0,0,0
 2026-05-09,Bloomberg,gdelt,Big banks,0,0,1,0
@@ -50,6 +56,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-05-09,CNN,gdelt,Investment firms,0,0,1,0
 2026-05-09,CNN,gdelt,Oil producers and refiners,0,0,1,0
 2026-05-09,CNN,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-05-09,Financial Times,bluesky,,0,0,0,23
+2026-05-09,Financial Times,bluesky,Drones,1,0,0,0
+2026-05-09,Financial Times,bluesky,Investment firms,0,1,0,0
+2026-05-09,Financial Times,bluesky,Stock exchanges and data,1,0,0,0
+2026-05-09,Financial Times,bluesky text,,0,0,0,2
 2026-05-09,Forbes,gdelt,,0,0,0,90
 2026-05-09,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-05-09,Forbes,gdelt,AI model makers,3,0,0,0
@@ -93,6 +104,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-05-09,Morningstar,gdelt,Optical transceivers,0,1,0,0
 2026-05-09,New York Times,gdelt,,0,0,0,2
 2026-05-09,Nikkei Asia,gdelt,,0,0,0,11
+2026-05-09,Reuters,bluesky,,0,0,0,91
+2026-05-09,Reuters,bluesky,AI agents and automation,1,0,0,0
+2026-05-09,Reuters,bluesky,AI servers,1,0,0,0
+2026-05-09,Reuters,bluesky,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-05-09,Reuters,bluesky,Big drug makers,1,0,0,0
+2026-05-09,Reuters,bluesky,China internet,0,1,0,0
+2026-05-09,Reuters,bluesky,Chip materials,0,1,0,0
+2026-05-09,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-05-09,Reuters,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-05-09,Reuters,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-05-09,Reuters,bluesky,Natural gas,1,0,0,0
+2026-05-09,Reuters,bluesky,Online shopping,1,0,0,0
+2026-05-09,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
 2026-05-09,TechCrunch,gdelt,,0,0,0,6
 2026-05-09,TechCrunch,gdelt,AI processors,0,1,0,0
 2026-05-09,TechCrunch,gdelt,Electric cars,0,0,1,0
@@ -111,3 +135,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-05-09,The Guardian,gdelt,Regular utilities,1,0,0,0
 2026-05-09,The Guardian,gdelt,Wind and geothermal,1,0,0,0
 2026-05-09,The Verge,gdelt,,0,0,0,5
+2026-05-09,Wall Street Journal,bluesky,,0,0,0,23
+2026-05-09,Wall Street Journal,bluesky,AI decision software,0,1,0,0
+2026-05-09,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-05-09,Wall Street Journal,bluesky,AI processors,1,0,0,0
+2026-05-09,Wall Street Journal,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-05-09,Wall Street Journal,bluesky,Car parts and tires,1,0,0,0
+2026-05-09,Wall Street Journal,bluesky,Everyday chips,1,0,0,0
+2026-05-09,Wall Street Journal,bluesky,Investment firms,1,0,0,0
+2026-05-09,Wall Street Journal,bluesky,Oil field services,0,1,0,0
+2026-05-09,Wall Street Journal,bluesky text,,0,0,0,6

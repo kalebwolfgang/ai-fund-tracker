@@ -9,6 +9,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-16,BBC,gdelt,"Railroads, trucking and shipping",2,0,0,0
 2026-06-16,BBC,gdelt,Restaurants,0,1,0,0
 2026-06-16,BBC,gdelt,Rockets,0,1,0,0
+2026-06-16,Bloomberg,bluesky,,0,0,0,38
+2026-06-16,Bloomberg,bluesky,Big defense,1,0,0,0
+2026-06-16,Bloomberg,bluesky,Chemicals and packaging,1,0,0,0
+2026-06-16,Bloomberg,bluesky,Coding tools,1,0,0,0
+2026-06-16,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-06-16,Bloomberg,bluesky,Defense electronics,1,0,0,0
+2026-06-16,Bloomberg,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-06-16,Bloomberg,bluesky,Oil producers and refiners,1,0,0,0
+2026-06-16,Bloomberg,bluesky,Rockets,0,3,0,0
+2026-06-16,Bloomberg,bluesky text,,0,0,0,7
+2026-06-16,Bloomberg,bluesky text,Ads and social media,1,0,0,0
+2026-06-16,Bloomberg,bluesky text,Crypto and trading apps,0,1,0,0
+2026-06-16,Bloomberg,bluesky text,Rockets,0,1,0,0
+2026-06-16,Bloomberg,bluesky text,"Steel, copper, aluminum and coal",1,0,0,0
 2026-06-16,Bloomberg,gdelt,,0,0,0,18
 2026-06-16,Bloomberg,gdelt,AI model makers,1,0,0,0
 2026-06-16,Bloomberg,gdelt,Crypto and trading apps,0,0,1,0
@@ -93,6 +107,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-16,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-06-16,CNN,gdelt,Oil producers and refiners,0,0,1,0
 2026-06-16,CNN,gdelt,Rockets,0,1,0,0
+2026-06-16,Financial Times,bluesky,,0,0,0,39
+2026-06-16,Financial Times,bluesky,AI model makers,3,0,0,0
+2026-06-16,Financial Times,bluesky,Big banks,0,1,0,0
+2026-06-16,Financial Times,bluesky,Business apps,1,0,0,0
+2026-06-16,Financial Times,bluesky,IT services,0,1,0,0
+2026-06-16,Financial Times,bluesky,Investment firms,3,0,0,0
+2026-06-16,Financial Times,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-06-16,Financial Times,bluesky,Rockets,1,0,0,0
+2026-06-16,Financial Times,bluesky,Web traffic and edge,1,0,0,0
+2026-06-16,Financial Times,bluesky text,,0,0,0,16
+2026-06-16,Financial Times,bluesky text,Big banks,1,0,0,0
+2026-06-16,Financial Times,bluesky text,Industrial supplies,1,0,0,0
+2026-06-16,Financial Times,bluesky text,Rockets,0,1,0,0
 2026-06-16,Forbes,gdelt,,0,0,0,261
 2026-06-16,Forbes,gdelt,AI agents and automation,6,0,0,0
 2026-06-16,Forbes,gdelt,AI and online health,2,0,0,0
@@ -191,6 +218,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-16,Los Angeles Times,gdelt,Restaurants,1,0,1,0
 2026-06-16,Los Angeles Times,gdelt,Ride share and delivery,0,1,0,0
 2026-06-16,Los Angeles Times,gdelt,Rockets,0,2,3,0
+2026-06-16,MarketWatch,bluesky,,0,0,0,13
+2026-06-16,MarketWatch,bluesky,Restaurants,0,1,0,0
+2026-06-16,MarketWatch,bluesky,Rockets,0,1,0,0
 2026-06-16,Morningstar,gdelt,,0,0,0,42
 2026-06-16,Morningstar,gdelt,AI model makers,1,0,0,0
 2026-06-16,Morningstar,gdelt,AI processors,0,0,1,0
@@ -233,6 +263,43 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-16,Nikkei Asia,gdelt,Ride share and delivery,1,0,0,0
 2026-06-16,Nikkei Asia,gdelt,Rockets,0,1,0,0
 2026-06-16,Nikkei Asia,gdelt,Self-driving,1,0,0,0
+2026-06-16,Reuters,bluesky,,0,0,0,150
+2026-06-16,Reuters,bluesky,AI and online health,1,0,0,0
+2026-06-16,Reuters,bluesky,AI model makers,3,0,0,0
+2026-06-16,Reuters,bluesky,Ads and social media,1,0,0,0
+2026-06-16,Reuters,bluesky,Big banks,2,1,0,0
+2026-06-16,Reuters,bluesky,Big defense,2,0,0,0
+2026-06-16,Reuters,bluesky,Business apps,0,1,0,0
+2026-06-16,Reuters,bluesky,China internet,1,1,0,0
+2026-06-16,Reuters,bluesky,Chip-making machines,0,1,0,0
+2026-06-16,Reuters,bluesky,Cloud and remote access security,1,0,0,0
+2026-06-16,Reuters,bluesky,Crypto and trading apps,0,1,0,0
+2026-06-16,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-06-16,Reuters,bluesky,Data platforms,1,0,0,0
+2026-06-16,Reuters,bluesky,Data protection and backup,1,0,0,0
+2026-06-16,Reuters,bluesky,Device protection,1,0,0,0
+2026-06-16,Reuters,bluesky,Drones,1,0,0,0
+2026-06-16,Reuters,bluesky,Finding weak spots,1,0,0,0
+2026-06-16,Reuters,bluesky,Firewalls,1,0,0,0
+2026-06-16,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-06-16,Reuters,bluesky,Homebuilders and building supplies,2,0,0,0
+2026-06-16,Reuters,bluesky,IT services,0,1,0,0
+2026-06-16,Reuters,bluesky,Investment firms,3,1,0,0
+2026-06-16,Reuters,bluesky,Natural gas,1,0,0,0
+2026-06-16,Reuters,bluesky,Oil producers and refiners,2,0,0,0
+2026-06-16,Reuters,bluesky,On-device AI chips,0,1,0,0
+2026-06-16,Reuters,bluesky,Phone and cable companies,0,1,0,0
+2026-06-16,Reuters,bluesky,Quantum-safe security,1,0,0,0
+2026-06-16,Reuters,bluesky,"Railroads, trucking and shipping",2,0,0,0
+2026-06-16,Reuters,bluesky,Rare earths,2,0,0,0
+2026-06-16,Reuters,bluesky,Restaurants,0,1,0,0
+2026-06-16,Reuters,bluesky,Rockets,0,2,0,0
+2026-06-16,Reuters,bluesky,Self-driving,1,0,0,0
+2026-06-16,Reuters,bluesky,Stores,1,0,0,0
+2026-06-16,Reuters,bluesky,Vaccines,1,1,0,0
+2026-06-16,Reuters,bluesky,Weight loss drugs,2,0,0,0
+2026-06-16,Reuters,bluesky,Wind and geothermal,1,0,0,0
+2026-06-16,Reuters,bluesky text,,0,0,0,1
 2026-06-16,TechCrunch,gdelt,,0,0,0,21
 2026-06-16,TechCrunch,gdelt,AI agents and automation,1,0,0,0
 2026-06-16,TechCrunch,gdelt,AI model makers,3,0,0,0
@@ -291,3 +358,16 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-16,The Verge,gdelt,Online shopping,2,0,0,0
 2026-06-16,The Verge,gdelt,Phone and cable companies,0,2,0,0
 2026-06-16,The Verge,gdelt,Rockets,0,1,0,0
+2026-06-16,Wall Street Journal,bluesky,,0,0,0,42
+2026-06-16,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-06-16,Wall Street Journal,bluesky,AI processors,1,0,0,0
+2026-06-16,Wall Street Journal,bluesky,Big banks,0,1,0,0
+2026-06-16,Wall Street Journal,bluesky,Big defense,1,1,0,0
+2026-06-16,Wall Street Journal,bluesky,Coding tools,1,0,0,0
+2026-06-16,Wall Street Journal,bluesky,Crypto and trading apps,0,1,0,0
+2026-06-16,Wall Street Journal,bluesky,Electric cars,1,2,0,0
+2026-06-16,Wall Street Journal,bluesky,Finding weak spots,1,0,0,0
+2026-06-16,Wall Street Journal,bluesky,Rockets,1,1,0,0
+2026-06-16,Wall Street Journal,bluesky,Stores,1,0,0,0
+2026-06-16,Wall Street Journal,bluesky text,,0,0,0,10
+2026-06-16,Wall Street Journal,bluesky text,Stores,1,0,0,0

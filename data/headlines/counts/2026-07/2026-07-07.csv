@@ -8,6 +8,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-07,BBC,gdelt,"Railroads, trucking and shipping",2,0,0,0
 2026-07-07,BBC,gdelt,Restaurants,1,0,0,0
 2026-07-07,BBC,gdelt,Weight loss drugs,1,0,0,0
+2026-07-07,Bloomberg,bluesky,,0,0,0,35
+2026-07-07,Bloomberg,bluesky,AI model makers,1,0,0,0
+2026-07-07,Bloomberg,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-07-07,Bloomberg,bluesky,Big banks,0,1,0,0
+2026-07-07,Bloomberg,bluesky,Big defense,1,0,0,0
+2026-07-07,Bloomberg,bluesky,Investment firms,2,0,0,0
+2026-07-07,Bloomberg,bluesky,Rare earths,1,0,0,0
+2026-07-07,Bloomberg,bluesky,Wind and geothermal,1,0,0,0
+2026-07-07,Bloomberg,bluesky text,,0,0,0,7
+2026-07-07,Bloomberg,bluesky text,Games and streaming,1,0,0,0
+2026-07-07,Bloomberg,bluesky text,Giant cloud companies,0,1,0,0
 2026-07-07,Business Insider,gdelt,,0,0,0,48
 2026-07-07,Business Insider,gdelt,AI model makers,3,0,0,0
 2026-07-07,Business Insider,gdelt,AI processors,0,0,4,0
@@ -80,6 +91,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-07,CNN,gdelt,Rockets,0,1,1,0
 2026-07-07,CNN,gdelt,Stores,0,1,0,0
 2026-07-07,CNN,gdelt,Vaccines,1,0,0,0
+2026-07-07,Financial Times,bluesky text,,0,0,0,11
+2026-07-07,Financial Times,bluesky text,Big defense,1,0,0,0
+2026-07-07,Financial Times,bluesky text,Drones,1,0,0,0
+2026-07-07,Financial Times,bluesky text,"Railroads, trucking and shipping",1,0,0,0
 2026-07-07,Forbes,gdelt,,0,0,0,264
 2026-07-07,Forbes,gdelt,AI agents and automation,5,0,0,0
 2026-07-07,Forbes,gdelt,AI and online health,1,0,0,0
@@ -188,6 +203,38 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-07,Nikkei Asia,gdelt,Rare earths,0,1,0,0
 2026-07-07,Nikkei Asia,gdelt,Rockets,0,1,0,0
 2026-07-07,Nikkei Asia,gdelt,Self-driving,1,0,0,0
+2026-07-07,Reuters,bluesky,,0,0,0,139
+2026-07-07,Reuters,bluesky,AI model makers,3,0,0,0
+2026-07-07,Reuters,bluesky,AI processors,2,0,0,0
+2026-07-07,Reuters,bluesky,Ads and social media,0,1,0,0
+2026-07-07,Reuters,bluesky,Big defense,0,1,0,0
+2026-07-07,Reuters,bluesky,Big drug makers,0,1,0,0
+2026-07-07,Reuters,bluesky,Business apps,2,1,0,0
+2026-07-07,Reuters,bluesky,Chip design software,0,1,0,0
+2026-07-07,Reuters,bluesky,Chip factories,1,0,0,0
+2026-07-07,Reuters,bluesky,Clean water,1,0,0,0
+2026-07-07,Reuters,bluesky,Custom AI chips,1,0,0,0
+2026-07-07,Reuters,bluesky,Data center landlords,2,0,0,0
+2026-07-07,Reuters,bluesky,Data protection and backup,1,0,0,0
+2026-07-07,Reuters,bluesky,Device protection,1,0,0,0
+2026-07-07,Reuters,bluesky,"Food, drinks and tobacco",2,0,0,0
+2026-07-07,Reuters,bluesky,Giant cloud companies,2,1,0,0
+2026-07-07,Reuters,bluesky,Grid builders,0,1,0,0
+2026-07-07,Reuters,bluesky,Hospitals and health insurers,0,1,0,0
+2026-07-07,Reuters,bluesky,Insurance,1,0,0,0
+2026-07-07,Reuters,bluesky,Investment firms,1,1,0,0
+2026-07-07,Reuters,bluesky,Medical devices,0,1,0,0
+2026-07-07,Reuters,bluesky,Memory chips,1,1,0,0
+2026-07-07,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-07-07,Reuters,bluesky,Phone and cable companies,1,0,0,0
+2026-07-07,Reuters,bluesky,"Railroads, trucking and shipping",2,1,0,0
+2026-07-07,Reuters,bluesky,Regular utilities,2,0,0,0
+2026-07-07,Reuters,bluesky,Rockets,1,0,0,0
+2026-07-07,Reuters,bluesky,"Steel, copper, aluminum and coal",2,0,0,0
+2026-07-07,Reuters,bluesky,Uranium,1,0,0,0
+2026-07-07,Reuters,bluesky,Weight loss drugs,1,0,0,0
+2026-07-07,Reuters,bluesky text,,0,0,0,2
+2026-07-07,Reuters,bluesky text,Giant cloud companies,1,0,0,0
 2026-07-07,TechCrunch,gdelt,,0,0,0,14
 2026-07-07,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-07-07,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -228,3 +275,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-07,The Verge,gdelt,Giant cloud companies,0,0,1,0
 2026-07-07,The Verge,gdelt,Memory chips,1,0,0,0
 2026-07-07,The Verge,gdelt,Phone and cable companies,1,0,0,0
+2026-07-07,Wall Street Journal,bluesky,,0,0,0,45
+2026-07-07,Wall Street Journal,bluesky,Big drug makers,0,1,0,0
+2026-07-07,Wall Street Journal,bluesky,Finding weak spots,1,0,0,0
+2026-07-07,Wall Street Journal,bluesky,"Food, drinks and tobacco",2,0,0,0
+2026-07-07,Wall Street Journal,bluesky,Stores,1,0,0,0
+2026-07-07,Wall Street Journal,bluesky,Weight loss drugs,1,0,0,0
+2026-07-07,Wall Street Journal,bluesky text,,0,0,0,16

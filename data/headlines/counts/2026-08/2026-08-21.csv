@@ -9,6 +9,24 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-21,BBC,gdelt,"Railroads, trucking and shipping",2,0,0,0
 2026-08-21,BBC,gdelt,Solar,1,0,0,0
 2026-08-21,BBC,gdelt,Vaccines,1,0,0,0
+2026-08-21,Bloomberg,bluesky,,0,0,0,46
+2026-08-21,Bloomberg,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-21,Bloomberg,bluesky,Bitcoin miners turned AI,1,0,0,0
+2026-08-21,Bloomberg,bluesky,Business apps,1,0,0,0
+2026-08-21,Bloomberg,bluesky,Crypto and trading apps,2,0,0,0
+2026-08-21,Bloomberg,bluesky,Data center landlords,1,0,0,0
+2026-08-21,Bloomberg,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-08-21,Bloomberg,bluesky,Oil producers and refiners,1,1,0,0
+2026-08-21,Bloomberg,bluesky,Online shopping,1,0,0,0
+2026-08-21,Bloomberg,bluesky,Satellite phone service,1,0,0,0
+2026-08-21,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-08-21,Bloomberg,bluesky,Stores,1,0,0,0
+2026-08-21,Bloomberg,bluesky text,,0,0,0,6
+2026-08-21,Bloomberg,bluesky text,Big defense,1,0,0,0
+2026-08-21,Bloomberg,bluesky text,Clean water,1,0,0,0
+2026-08-21,Bloomberg,bluesky text,Data center landlords,1,0,0,0
+2026-08-21,Bloomberg,bluesky text,Defense electronics,1,0,0,0
+2026-08-21,Bloomberg,bluesky text,Drones,1,0,0,0
 2026-08-21,Business Insider,gdelt,,0,0,0,54
 2026-08-21,Business Insider,gdelt,AI model makers,4,0,0,0
 2026-08-21,Business Insider,gdelt,AI processors,1,0,1,0
@@ -64,6 +82,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-21,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-08-21,CNN,gdelt,Stores,0,0,1,0
 2026-08-21,CNN,gdelt,Vaccines,1,0,0,0
+2026-08-21,Financial Times,bluesky,,0,0,0,37
+2026-08-21,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-08-21,Financial Times,bluesky,Big banks,0,1,0,0
+2026-08-21,Financial Times,bluesky,Crypto and trading apps,1,0,0,0
+2026-08-21,Financial Times,bluesky,Finding weak spots,1,0,0,0
+2026-08-21,Financial Times,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-08-21,Financial Times,bluesky,Insurance,1,0,0,0
+2026-08-21,Financial Times,bluesky,Self-driving,1,0,0,0
+2026-08-21,Financial Times,bluesky text,,0,0,0,9
+2026-08-21,Financial Times,bluesky text,Big banks,1,0,0,0
+2026-08-21,Financial Times,bluesky text,Crypto and trading apps,1,0,0,0
+2026-08-21,Financial Times,bluesky text,Investment firms,1,0,0,0
+2026-08-21,Financial Times,bluesky text,Satellite phone service,1,0,0,0
 2026-08-21,Forbes,gdelt,,0,0,0,193
 2026-08-21,Forbes,gdelt,AI agents and automation,4,0,0,0
 2026-08-21,Forbes,gdelt,AI model makers,5,0,0,0
@@ -190,6 +221,24 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-21,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-08-21,Nikkei Asia,gdelt,Rare earths,1,0,0,0
 2026-08-21,Nikkei Asia,gdelt,Warehouse robots,0,1,0,0
+2026-08-21,Reuters,bluesky,,0,0,0,132
+2026-08-21,Reuters,bluesky,AI processors,0,1,0,0
+2026-08-21,Reuters,bluesky,Aircraft parts,0,1,0,0
+2026-08-21,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-21,Reuters,bluesky,Big banks,1,0,0,0
+2026-08-21,Reuters,bluesky,Big defense,0,1,0,0
+2026-08-21,Reuters,bluesky,Big drug makers,0,2,0,0
+2026-08-21,Reuters,bluesky,Brain drugs,0,1,0,0
+2026-08-21,Reuters,bluesky,Electric cars,1,2,0,0
+2026-08-21,Reuters,bluesky,Investment firms,1,0,0,0
+2026-08-21,Reuters,bluesky,Oil producers and refiners,3,0,0,0
+2026-08-21,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-08-21,Reuters,bluesky,Ride share and delivery,0,2,0,0
+2026-08-21,Reuters,bluesky,Satellite phone service,1,0,0,0
+2026-08-21,Reuters,bluesky,Stock exchanges and data,0,1,0,0
+2026-08-21,Reuters,bluesky,Stores,2,0,0,0
+2026-08-21,Reuters,bluesky,Vaccines,1,0,0,0
+2026-08-21,Reuters,bluesky text,,0,0,0,3
 2026-08-21,TechCrunch,gdelt,,0,0,0,19
 2026-08-21,TechCrunch,gdelt,AI model makers,3,0,0,0
 2026-08-21,TechCrunch,gdelt,AI processors,0,2,2,0
@@ -225,3 +274,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-21,The Verge,gdelt,AI processors,1,0,0,0
 2026-08-21,The Verge,gdelt,Payment apps,1,0,0,0
 2026-08-21,The Verge,gdelt,Stores,0,0,2,0
+2026-08-21,Wall Street Journal,bluesky,,0,0,0,35
+2026-08-21,Wall Street Journal,bluesky,AI agents and automation,2,0,0,0
+2026-08-21,Wall Street Journal,bluesky,Cancer drugs,1,0,0,0
+2026-08-21,Wall Street Journal,bluesky,Real estate,1,0,0,0
+2026-08-21,Wall Street Journal,bluesky,Vaccines,2,0,0,0
+2026-08-21,Wall Street Journal,bluesky text,,0,0,0,5
+2026-08-21,Wall Street Journal,bluesky text,"Airlines, hotels, travel and casinos",1,0,0,0

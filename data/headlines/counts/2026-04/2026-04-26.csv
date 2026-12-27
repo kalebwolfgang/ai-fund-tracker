@@ -1,5 +1,9 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-04-26,BBC,gdelt,,0,0,0,65
+2026-04-26,Bloomberg,bluesky,,0,0,0,20
+2026-04-26,Bloomberg,bluesky text,,0,0,0,4
+2026-04-26,Bloomberg,bluesky text,Business apps,1,0,0,0
+2026-04-26,Bloomberg,bluesky text,IT services,0,1,0,0
 2026-04-26,Bloomberg,gdelt,,0,0,0,118
 2026-04-26,Bloomberg,gdelt,AI decision software,0,0,1,0
 2026-04-26,Bloomberg,gdelt,AI model makers,6,0,0,0
@@ -57,6 +61,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-26,CNN,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
 2026-04-26,CNN,gdelt,Oil producers and refiners,1,0,0,0
 2026-04-26,CNN,gdelt,Stock exchanges and data,1,0,0,0
+2026-04-26,Financial Times,bluesky,,0,0,0,30
+2026-04-26,Financial Times,bluesky,Big banks,1,0,0,0
+2026-04-26,Financial Times,bluesky,Chip-making machines,0,1,0,0
+2026-04-26,Financial Times,bluesky,Electric cars,1,0,0,0
+2026-04-26,Financial Times,bluesky,Oil producers and refiners,1,0,0,0
+2026-04-26,Financial Times,bluesky text,,0,0,0,11
+2026-04-26,Financial Times,bluesky text,"Railroads, trucking and shipping",1,0,0,0
 2026-04-26,Forbes,gdelt,,0,0,0,110
 2026-04-26,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-04-26,Forbes,gdelt,AI model makers,2,0,1,0
@@ -121,6 +132,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-26,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
 2026-04-26,Nikkei Asia,gdelt,Restaurants,0,0,1,0
 2026-04-26,Nikkei Asia,gdelt,Self-driving,1,0,0,0
+2026-04-26,Reuters,bluesky,,0,0,0,102
+2026-04-26,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-04-26,Reuters,bluesky,Big defense,1,0,0,0
+2026-04-26,Reuters,bluesky,Big drug makers,1,1,0,0
+2026-04-26,Reuters,bluesky,Chemicals and packaging,3,0,0,0
+2026-04-26,Reuters,bluesky,Chip factories,0,1,0,0
+2026-04-26,Reuters,bluesky,Chip-making machines,0,1,0,0
+2026-04-26,Reuters,bluesky,Electric cars,0,1,0,0
+2026-04-26,Reuters,bluesky,Finding weak spots,1,0,0,0
+2026-04-26,Reuters,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-04-26,Reuters,bluesky,Oil producers and refiners,3,0,0,0
+2026-04-26,Reuters,bluesky,On-site power,0,1,0,0
+2026-04-26,Reuters,bluesky text,,0,0,0,1
+2026-04-26,Reuters,bluesky text,Business apps,0,1,0,0
 2026-04-26,TechCrunch,gdelt,,0,0,0,6
 2026-04-26,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-04-26,The Economist,feed,,0,0,0,2
@@ -139,3 +164,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-26,The Guardian,gdelt,Wind and geothermal,2,0,0,0
 2026-04-26,The Verge,gdelt,,0,0,0,8
 2026-04-26,The Verge,gdelt,Giant cloud companies,0,0,2,0
+2026-04-26,Wall Street Journal,bluesky,,0,0,0,46
+2026-04-26,Wall Street Journal,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-04-26,Wall Street Journal,bluesky,Business apps,1,0,0,0
+2026-04-26,Wall Street Journal,bluesky,China internet,1,0,0,0
+2026-04-26,Wall Street Journal,bluesky,Finding weak spots,1,0,0,0
+2026-04-26,Wall Street Journal,bluesky text,,0,0,0,1

@@ -1,6 +1,9 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-07-04,BBC,gdelt,,0,0,0,77
 2026-07-04,BBC,gdelt,Big defense,1,0,0,0
+2026-07-04,Bloomberg,bluesky,,0,0,0,11
+2026-07-04,Bloomberg,bluesky text,,0,0,0,5
+2026-07-04,Bloomberg,bluesky text,"Airlines, hotels, travel and casinos",1,0,0,0
 2026-07-04,Business Insider,gdelt,,0,0,0,27
 2026-07-04,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-07-04,Business Insider,gdelt,Big defense,1,0,0,0
@@ -14,6 +17,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-04,CNBC,gdelt,Firewalls,0,0,1,0
 2026-07-04,CNBC,gdelt,Stock exchanges and data,1,0,0,0
 2026-07-04,CNN,gdelt,,0,0,0,16
+2026-07-04,Financial Times,bluesky,,0,0,0,21
+2026-07-04,Financial Times,bluesky,Games and streaming,0,1,0,0
+2026-07-04,Financial Times,bluesky text,,0,0,0,5
 2026-07-04,Forbes,gdelt,,0,0,0,71
 2026-07-04,Forbes,gdelt,AI model makers,2,0,0,0
 2026-07-04,Forbes,gdelt,AI processors,0,0,1,0
@@ -47,6 +53,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-04,Nikkei Asia,gdelt,Big defense,1,0,0,0
 2026-07-04,Nikkei Asia,gdelt,Data center landlords,1,0,0,0
 2026-07-04,Nikkei Asia,gdelt,Drones,1,0,0,0
+2026-07-04,Reuters,bluesky,,0,0,0,23
+2026-07-04,Reuters,bluesky,Memory chips,0,1,0,0
 2026-07-04,TechCrunch,gdelt,,0,0,0,4
 2026-07-04,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-07-04,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -69,3 +77,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-04,The Verge,gdelt,,0,0,0,9
 2026-07-04,The Verge,gdelt,Network switches,0,0,1,0
 2026-07-04,The Verge,gdelt,"Railroads, trucking and shipping",0,0,1,0
+2026-07-04,Wall Street Journal,bluesky,,0,0,0,16
+2026-07-04,Wall Street Journal,bluesky,Electric cars,1,0,0,0
+2026-07-04,Wall Street Journal,bluesky,Factory automation,1,0,0,0
+2026-07-04,Wall Street Journal,bluesky,Real estate,1,0,0,0
+2026-07-04,Wall Street Journal,bluesky text,,0,0,0,2

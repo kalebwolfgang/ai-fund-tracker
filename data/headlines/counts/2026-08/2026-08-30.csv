@@ -2,6 +2,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-30,BBC,gdelt,,0,0,0,86
 2026-08-30,BBC,gdelt,Oil producers and refiners,1,0,0,0
 2026-08-30,BBC,gdelt,Rockets,0,0,1,0
+2026-08-30,Bloomberg,bluesky,,0,0,0,18
+2026-08-30,Bloomberg,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-30,Bloomberg,bluesky,On-device AI chips,0,1,0,0
+2026-08-30,Bloomberg,bluesky text,,0,0,0,4
+2026-08-30,Bloomberg,bluesky text,"Gold, silver and platinum",1,0,0,0
 2026-08-30,Business Insider,gdelt,,0,0,0,28
 2026-08-30,Business Insider,gdelt,AI agents and automation,1,0,0,0
 2026-08-30,Business Insider,gdelt,AI model makers,1,0,0,0
@@ -29,6 +34,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-30,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-08-30,CNN,gdelt,Stock exchanges and data,1,0,0,0
 2026-08-30,CNN,gdelt,Weight loss drugs,1,0,0,0
+2026-08-30,Financial Times,bluesky,,0,0,0,24
+2026-08-30,Financial Times,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-30,Financial Times,bluesky,Giant cloud companies,1,0,0,0
+2026-08-30,Financial Times,bluesky,Oil producers and refiners,1,0,0,0
+2026-08-30,Financial Times,bluesky text,,0,0,0,9
+2026-08-30,Financial Times,bluesky text,Defense electronics,1,0,0,0
 2026-08-30,Forbes,gdelt,,0,0,0,60
 2026-08-30,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-08-30,Forbes,gdelt,Crypto and trading apps,0,1,0,0
@@ -64,6 +75,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-30,Nikkei Asia,gdelt,Circuit boards and assembly,0,1,0,0
 2026-08-30,Nikkei Asia,gdelt,Giant cloud companies,0,0,1,0
 2026-08-30,Nikkei Asia,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-08-30,Reuters,bluesky,,0,0,0,54
+2026-08-30,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-30,Reuters,bluesky,Defense electronics,1,0,0,0
+2026-08-30,Reuters,bluesky,Electric cars,0,1,0,0
+2026-08-30,Reuters,bluesky,Natural gas,0,1,0,0
+2026-08-30,Reuters,bluesky,Oil producers and refiners,0,1,0,0
+2026-08-30,Reuters,bluesky text,,0,0,0,1
 2026-08-30,TechCrunch,gdelt,,0,0,0,4
 2026-08-30,TechCrunch,gdelt,AI processors,0,0,1,0
 2026-08-30,TechCrunch,gdelt,Clothes and shoes,0,0,1,0
@@ -87,3 +105,7 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-30,The Guardian,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-08-30,The Guardian,gdelt,Rare earths,1,0,0,0
 2026-08-30,The Verge,gdelt,,0,0,0,7
+2026-08-30,Wall Street Journal,bluesky,,0,0,0,20
+2026-08-30,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-08-30,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-08-30,Wall Street Journal,bluesky,Phone and cable companies,0,1,0,0

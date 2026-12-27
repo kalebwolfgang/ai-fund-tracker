@@ -9,6 +9,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-17,BBC,gdelt,Rockets,1,0,0,0
 2026-06-17,BBC,gdelt,Vaccines,1,0,0,0
 2026-06-17,BBC,gdelt,Warehouse robots,1,0,0,0
+2026-06-17,Bloomberg,bluesky,,0,0,0,48
+2026-06-17,Bloomberg,bluesky,AI model makers,2,0,0,0
+2026-06-17,Bloomberg,bluesky,Crypto and trading apps,0,1,0,0
+2026-06-17,Bloomberg,bluesky,Data center landlords,1,0,0,0
+2026-06-17,Bloomberg,bluesky,Electric cars,1,0,0,0
+2026-06-17,Bloomberg,bluesky,Gene editing,1,0,0,0
+2026-06-17,Bloomberg,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-06-17,Bloomberg,bluesky,Oil producers and refiners,2,0,0,0
+2026-06-17,Bloomberg,bluesky,Regular utilities,1,0,0,0
+2026-06-17,Bloomberg,bluesky,Wind and geothermal,2,0,0,0
+2026-06-17,Bloomberg,bluesky text,,0,0,0,5
 2026-06-17,Business Insider,gdelt,,0,0,0,72
 2026-06-17,Business Insider,gdelt,AI cloud renters,1,0,0,0
 2026-06-17,Business Insider,gdelt,AI model makers,6,0,0,0
@@ -76,6 +87,18 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-17,CNN,gdelt,"Food, drinks and tobacco",1,0,0,0
 2026-06-17,CNN,gdelt,Oil producers and refiners,1,0,0,0
 2026-06-17,CNN,gdelt,Rockets,0,0,1,0
+2026-06-17,Financial Times,bluesky,,0,0,0,49
+2026-06-17,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-06-17,Financial Times,bluesky,Coding tools,1,0,0,0
+2026-06-17,Financial Times,bluesky,Fiber and cable,1,0,0,0
+2026-06-17,Financial Times,bluesky,Giant cloud companies,1,0,0,0
+2026-06-17,Financial Times,bluesky,Investment firms,1,0,0,0
+2026-06-17,Financial Times,bluesky,Oil producers and refiners,2,1,0,0
+2026-06-17,Financial Times,bluesky,Rockets,0,1,0,0
+2026-06-17,Financial Times,bluesky,Stock exchanges and data,1,0,0,0
+2026-06-17,Financial Times,bluesky,Wind and geothermal,1,0,0,0
+2026-06-17,Financial Times,bluesky text,,0,0,0,14
+2026-06-17,Financial Times,bluesky text,Oil producers and refiners,2,0,0,0
 2026-06-17,Forbes,gdelt,,0,0,0,267
 2026-06-17,Forbes,gdelt,AI agents and automation,4,0,0,0
 2026-06-17,Forbes,gdelt,AI and online health,2,0,0,0
@@ -160,6 +183,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-17,Los Angeles Times,gdelt,Rockets,1,0,1,0
 2026-06-17,Los Angeles Times,gdelt,Stores,1,0,0,0
 2026-06-17,Los Angeles Times,gdelt,Wind and geothermal,1,0,0,0
+2026-06-17,MarketWatch,bluesky,,0,0,0,4
+2026-06-17,MarketWatch,bluesky,Insurance,1,0,0,0
 2026-06-17,Morningstar,gdelt,,0,0,0,38
 2026-06-17,Morningstar,gdelt,Cancer drugs,0,1,0,0
 2026-06-17,Morningstar,gdelt,Connectors and small parts,0,1,0,0
@@ -193,6 +218,46 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-17,Nikkei Asia,gdelt,Restaurants,0,1,0,0
 2026-06-17,Nikkei Asia,gdelt,Smart farm and heavy machines,0,1,0,0
 2026-06-17,Nikkei Asia,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
+2026-06-17,Reuters,bluesky,,0,0,0,173
+2026-06-17,Reuters,bluesky,AI model makers,5,0,0,0
+2026-06-17,Reuters,bluesky,AI processors,0,2,0,0
+2026-06-17,Reuters,bluesky,Aircraft parts,0,1,0,0
+2026-06-17,Reuters,bluesky,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-06-17,Reuters,bluesky,Big drug makers,2,2,0,0
+2026-06-17,Reuters,bluesky,Car parts and tires,1,0,0,0
+2026-06-17,Reuters,bluesky,Chemicals and packaging,1,0,0,0
+2026-06-17,Reuters,bluesky,Cloud and remote access security,2,0,0,0
+2026-06-17,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-06-17,Reuters,bluesky,Data protection and backup,2,0,0,0
+2026-06-17,Reuters,bluesky,Device protection,3,0,0,0
+2026-06-17,Reuters,bluesky,Electric cars,0,3,0,0
+2026-06-17,Reuters,bluesky,Everyday chips,1,0,0,0
+2026-06-17,Reuters,bluesky,Finding weak spots,2,0,0,0
+2026-06-17,Reuters,bluesky,Firewalls,4,0,0,0
+2026-06-17,Reuters,bluesky,Games and streaming,0,1,0,0
+2026-06-17,Reuters,bluesky,Gene editing,1,0,0,0
+2026-06-17,Reuters,bluesky,Giant cloud companies,1,1,0,0
+2026-06-17,Reuters,bluesky,Grid equipment,0,1,0,0
+2026-06-17,Reuters,bluesky,"Heart, kidney and liver drugs",1,0,0,0
+2026-06-17,Reuters,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-06-17,Reuters,bluesky,IT services,0,1,0,0
+2026-06-17,Reuters,bluesky,Industry software,1,0,0,0
+2026-06-17,Reuters,bluesky,Investment firms,2,0,0,0
+2026-06-17,Reuters,bluesky,Memory chips,1,1,0,0
+2026-06-17,Reuters,bluesky,Natural gas,1,0,0,0
+2026-06-17,Reuters,bluesky,News and TV,1,0,0,0
+2026-06-17,Reuters,bluesky,Oil producers and refiners,6,1,0,0
+2026-06-17,Reuters,bluesky,On-device AI chips,0,1,0,0
+2026-06-17,Reuters,bluesky,Payment apps,1,0,0,0
+2026-06-17,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-06-17,Reuters,bluesky,Rare earths,3,0,0,0
+2026-06-17,Reuters,bluesky,Rockets,1,0,0,0
+2026-06-17,Reuters,bluesky,Solar,1,0,0,0
+2026-06-17,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-06-17,Reuters,bluesky,Stock exchanges and data,1,0,0,0
+2026-06-17,Reuters,bluesky,Stores,1,0,0,0
+2026-06-17,Reuters,bluesky,Wind and geothermal,1,0,0,0
+2026-06-17,Reuters,bluesky text,,0,0,0,2
 2026-06-17,TechCrunch,gdelt,,0,0,0,23
 2026-06-17,TechCrunch,gdelt,AI and online health,1,0,0,0
 2026-06-17,TechCrunch,gdelt,AI model makers,3,0,0,0
@@ -242,3 +307,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-17,The Verge,gdelt,Flash and hard drives,1,0,0,0
 2026-06-17,The Verge,gdelt,Giant cloud companies,1,0,0,0
 2026-06-17,The Verge,gdelt,Online shopping,1,0,0,0
+2026-06-17,Wall Street Journal,bluesky,,0,0,0,41
+2026-06-17,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-06-17,Wall Street Journal,bluesky,Finding weak spots,1,0,0,0
+2026-06-17,Wall Street Journal,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-06-17,Wall Street Journal,bluesky,Insurance,1,0,0,0
+2026-06-17,Wall Street Journal,bluesky,Memory chips,1,0,0,0
+2026-06-17,Wall Street Journal,bluesky,Oil producers and refiners,1,0,0,0
+2026-06-17,Wall Street Journal,bluesky,On-device AI chips,0,1,0,0
+2026-06-17,Wall Street Journal,bluesky,Rockets,0,1,0,0
+2026-06-17,Wall Street Journal,bluesky text,,0,0,0,5

@@ -6,6 +6,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-08,BBC,gdelt,Oil producers and refiners,2,0,0,0
 2026-04-08,BBC,gdelt,Solar,1,0,0,0
 2026-04-08,BBC,gdelt,Weight loss drugs,1,0,0,0
+2026-04-08,Bloomberg,bluesky,,0,0,0,31
+2026-04-08,Bloomberg,bluesky,Crypto and trading apps,0,1,0,0
+2026-04-08,Bloomberg,bluesky,Electric cars,3,0,0,0
+2026-04-08,Bloomberg,bluesky,Moon and space stations,1,0,0,0
+2026-04-08,Bloomberg,bluesky,Natural gas,2,0,0,0
+2026-04-08,Bloomberg,bluesky,Oil producers and refiners,2,0,0,0
+2026-04-08,Bloomberg,bluesky,Rockets,2,0,0,0
+2026-04-08,Bloomberg,bluesky text,,0,0,0,6
 2026-04-08,Business Insider,gdelt,,0,0,0,57
 2026-04-08,Business Insider,gdelt,AI decision software,0,1,0,0
 2026-04-08,Business Insider,gdelt,AI model makers,3,0,0,0
@@ -73,6 +81,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-08,CNN,gdelt,Finding weak spots,1,0,0,0
 2026-04-08,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-04-08,CNN,gdelt,Moon and space stations,2,0,0,0
+2026-04-08,Financial Times,bluesky,,0,0,0,43
+2026-04-08,Financial Times,bluesky,AI agents and automation,1,0,0,0
+2026-04-08,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-04-08,Financial Times,bluesky,Big banks,0,1,0,0
+2026-04-08,Financial Times,bluesky,Business apps,1,0,0,0
+2026-04-08,Financial Times,bluesky,Investment firms,3,0,0,0
+2026-04-08,Financial Times,bluesky,Oil field services,1,0,0,0
+2026-04-08,Financial Times,bluesky,Oil producers and refiners,2,0,0,0
+2026-04-08,Financial Times,bluesky,Phone and cable companies,1,0,0,0
+2026-04-08,Financial Times,bluesky text,,0,0,0,11
+2026-04-08,Financial Times,bluesky text,Crypto and trading apps,1,0,0,0
+2026-04-08,Financial Times,bluesky text,Oil producers and refiners,3,0,0,0
+2026-04-08,Financial Times,bluesky text,"Railroads, trucking and shipping",2,0,0,0
+2026-04-08,Financial Times,bluesky text,Regional banks,0,1,0,0
 2026-04-08,Forbes,gdelt,,0,0,0,249
 2026-04-08,Forbes,gdelt,AI agents and automation,3,0,0,0
 2026-04-08,Forbes,gdelt,AI model makers,6,0,1,0
@@ -156,6 +178,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-08,Los Angeles Times,gdelt,Oil producers and refiners,1,0,2,0
 2026-04-08,Los Angeles Times,gdelt,Regular utilities,0,1,0,0
 2026-04-08,Los Angeles Times,gdelt,Rockets,0,0,1,0
+2026-04-08,MarketWatch,bluesky,,0,0,0,7
+2026-04-08,MarketWatch,bluesky,Homebuilders and building supplies,1,0,0,0
 2026-04-08,MarketWatch,gdelt,,0,0,0,17
 2026-04-08,MarketWatch,gdelt,AI processors,0,0,1,0
 2026-04-08,MarketWatch,gdelt,Big banks,0,0,1,0
@@ -188,6 +212,36 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-08,Nikkei Asia,gdelt,Natural gas,1,0,0,0
 2026-04-08,Nikkei Asia,gdelt,Oil producers and refiners,2,0,0,0
 2026-04-08,Nikkei Asia,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
+2026-04-08,Reuters,bluesky,,0,0,0,216
+2026-04-08,Reuters,bluesky,AI model makers,4,0,0,0
+2026-04-08,Reuters,bluesky,Aircraft parts,1,0,0,0
+2026-04-08,Reuters,bluesky,"Airlines, hotels, travel and casinos",3,1,0,0
+2026-04-08,Reuters,bluesky,Batteries and storage,0,1,0,0
+2026-04-08,Reuters,bluesky,Big banks,1,0,0,0
+2026-04-08,Reuters,bluesky,Big defense,1,0,0,0
+2026-04-08,Reuters,bluesky,Big drug makers,0,1,0,0
+2026-04-08,Reuters,bluesky,Car parts and tires,1,0,0,0
+2026-04-08,Reuters,bluesky,Chemicals and packaging,1,0,0,0
+2026-04-08,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-04-08,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-04-08,Reuters,bluesky,Defense electronics,1,0,0,0
+2026-04-08,Reuters,bluesky,Device protection,1,0,0,0
+2026-04-08,Reuters,bluesky,Drones,2,1,0,0
+2026-04-08,Reuters,bluesky,Electric cars,3,1,0,0
+2026-04-08,Reuters,bluesky,Finding weak spots,1,0,0,0
+2026-04-08,Reuters,bluesky,Firewalls,1,0,0,0
+2026-04-08,Reuters,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-04-08,Reuters,bluesky,Industrial supplies,1,0,0,0
+2026-04-08,Reuters,bluesky,Investment firms,1,0,0,0
+2026-04-08,Reuters,bluesky,Memory chips,0,1,0,0
+2026-04-08,Reuters,bluesky,Moon and space stations,1,0,0,0
+2026-04-08,Reuters,bluesky,Nuclear plant owners,2,0,0,0
+2026-04-08,Reuters,bluesky,Oil producers and refiners,14,1,0,0
+2026-04-08,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-04-08,Reuters,bluesky,Rockets,0,1,0,0
+2026-04-08,Reuters,bluesky,"Steel, copper, aluminum and coal",3,1,0,0
+2026-04-08,Reuters,bluesky,Stock exchanges and data,0,1,0,0
+2026-04-08,Reuters,bluesky text,,0,0,0,1
 2026-04-08,TechCrunch,gdelt,,0,0,0,22
 2026-04-08,TechCrunch,gdelt,AI agents and automation,2,0,0,0
 2026-04-08,TechCrunch,gdelt,AI model makers,4,0,0,0
@@ -234,3 +288,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-08,The Verge,gdelt,On-device AI chips,0,1,0,0
 2026-04-08,The Verge,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-04-08,The Verge,gdelt,Screens and displays,1,0,0,0
+2026-04-08,Wall Street Journal,bluesky,,0,0,0,40
+2026-04-08,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-04-08,Wall Street Journal,bluesky,"Airlines, hotels, travel and casinos",0,1,0,0
+2026-04-08,Wall Street Journal,bluesky,Electric cars,0,1,0,0
+2026-04-08,Wall Street Journal,bluesky,Insurance,1,0,0,0
+2026-04-08,Wall Street Journal,bluesky,Investment firms,1,0,0,0
+2026-04-08,Wall Street Journal,bluesky,Restaurants,0,1,0,0
+2026-04-08,Wall Street Journal,bluesky,Rockets,0,1,0,0
+2026-04-08,Wall Street Journal,bluesky,Weight loss drugs,1,0,0,0
+2026-04-08,Wall Street Journal,bluesky text,,0,0,0,14
+2026-04-08,Wall Street Journal,bluesky text,Restaurants,0,1,0,0
+2026-04-08,Wall Street Journal,bluesky text,Weight loss drugs,1,0,0,0

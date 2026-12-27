@@ -5,6 +5,18 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-12,BBC,gdelt,Crypto and trading apps,2,0,0,0
 2026-09-12,BBC,gdelt,Homebuilders and building supplies,1,0,0,0
 2026-09-12,BBC,gdelt,Investment firms,0,0,2,0
+2026-09-12,Bloomberg,bluesky,,0,0,0,31
+2026-09-12,Bloomberg,bluesky,China internet,1,0,0,0
+2026-09-12,Bloomberg,bluesky,Clean water,1,0,0,0
+2026-09-12,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-09-12,Bloomberg,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-09-12,Bloomberg,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-09-12,Bloomberg,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-09-12,Bloomberg,bluesky,Rare earths,1,0,0,0
+2026-09-12,Bloomberg,bluesky,Rockets,0,1,0,0
+2026-09-12,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-09-12,Bloomberg,bluesky text,,0,0,0,4
+2026-09-12,Bloomberg,bluesky text,AI model makers,1,0,0,0
 2026-09-12,Business Insider,gdelt,,0,0,0,30
 2026-09-12,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-09-12,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
@@ -27,6 +39,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-12,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-09-12,CNN,gdelt,Oil producers and refiners,1,0,0,0
 2026-09-12,CNN,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-09-12,Financial Times,bluesky,,0,0,0,23
+2026-09-12,Financial Times,bluesky,Data center landlords,1,0,0,0
+2026-09-12,Financial Times,bluesky,Giant cloud companies,0,1,0,0
+2026-09-12,Financial Times,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-09-12,Financial Times,bluesky,Real estate,1,0,0,0
+2026-09-12,Financial Times,bluesky,Stock exchanges and data,1,0,0,0
+2026-09-12,Financial Times,bluesky text,,0,0,0,1
+2026-09-12,Financial Times,bluesky text,Data center landlords,1,0,0,0
 2026-09-12,Fortune,gdelt,,0,0,0,31
 2026-09-12,Fortune,gdelt,AI model makers,3,0,0,0
 2026-09-12,Fortune,gdelt,Chip factories,0,0,1,0
@@ -57,6 +77,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-12,Nikkei Asia,gdelt,Factory automation,0,1,0,0
 2026-09-12,Nikkei Asia,gdelt,IT services,0,1,0,0
 2026-09-12,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-09-12,Reuters,bluesky,,0,0,0,52
+2026-09-12,Reuters,bluesky,AI model makers,2,0,0,0
+2026-09-12,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-09-12,Reuters,bluesky,Data protection and backup,1,0,0,0
+2026-09-12,Reuters,bluesky,Electric cars,0,1,0,0
+2026-09-12,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-09-12,Reuters,bluesky,Oil producers and refiners,2,0,0,0
+2026-09-12,Reuters,bluesky,Stores,1,0,0,0
 2026-09-12,TechCrunch,gdelt,,0,0,0,5
 2026-09-12,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-09-12,TechCrunch,gdelt,Data protection and backup,1,0,0,0
@@ -73,3 +101,5 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-12,The Verge,gdelt,,0,0,0,12
 2026-09-12,The Verge,gdelt,AI model makers,4,0,0,0
 2026-09-12,The Verge,gdelt,Data center landlords,1,0,0,0
+2026-09-12,Wall Street Journal,bluesky,,0,0,0,6
+2026-09-12,Wall Street Journal,bluesky text,,0,0,0,7

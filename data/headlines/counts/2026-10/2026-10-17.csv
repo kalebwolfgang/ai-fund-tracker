@@ -2,6 +2,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-17,BBC,gdelt,,0,0,0,88
 2026-10-17,BBC,gdelt,"Food, drinks and tobacco",1,0,0,0
 2026-10-17,BBC,gdelt,Self-driving,1,0,0,0
+2026-10-17,Bloomberg,bluesky,,0,0,0,40
+2026-10-17,Bloomberg,bluesky,AI model makers,2,0,0,0
+2026-10-17,Bloomberg,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-17,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-10-17,Bloomberg,bluesky,Grid builders,1,0,0,0
+2026-10-17,Bloomberg,bluesky,Grid equipment,1,0,0,0
+2026-10-17,Bloomberg,bluesky,Natural gas,1,0,0,0
+2026-10-17,Bloomberg,bluesky,Oil producers and refiners,1,0,0,0
+2026-10-17,Bloomberg,bluesky,Rockets,0,1,0,0
+2026-10-17,Bloomberg,bluesky,Satellite phone service,2,0,0,0
+2026-10-17,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-10-17,Bloomberg,bluesky,Stock exchanges and data,1,0,0,0
+2026-10-17,Bloomberg,bluesky text,,0,0,0,2
 2026-10-17,Business Insider,gdelt,,0,0,0,37
 2026-10-17,Business Insider,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
 2026-10-17,Business Insider,gdelt,Big drug makers,0,0,1,0
@@ -25,6 +38,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-17,CNBC,gdelt,Investment firms,1,0,1,0
 2026-10-17,CNBC,gdelt,Web traffic and edge,0,0,1,0
 2026-10-17,CNBC,gdelt,Weight loss drugs,0,0,1,0
+2026-10-17,Financial Times,bluesky,,0,0,0,21
+2026-10-17,Financial Times,bluesky,AI processors,1,0,0,0
+2026-10-17,Financial Times,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-17,Financial Times,bluesky,Everyday chips,1,0,0,0
+2026-10-17,Financial Times,bluesky,Satellite phone service,1,0,0,0
+2026-10-17,Financial Times,bluesky text,,0,0,0,3
 2026-10-17,Fortune,gdelt,,0,0,0,22
 2026-10-17,Fortune,gdelt,AI model makers,2,0,0,0
 2026-10-17,Fortune,gdelt,AI processors,0,0,1,0
@@ -59,6 +78,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-17,Nikkei Asia,gdelt,,0,0,0,11
 2026-10-17,Nikkei Asia,gdelt,China internet,1,0,0,0
 2026-10-17,Nikkei Asia,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-10-17,Reuters,bluesky,,0,0,0,39
+2026-10-17,Reuters,bluesky,AI model makers,1,0,0,0
+2026-10-17,Reuters,bluesky,China internet,1,0,0,0
+2026-10-17,Reuters,bluesky,"Railroads, trucking and shipping",3,0,0,0
+2026-10-17,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
 2026-10-17,TechCrunch,gdelt,,0,0,0,5
 2026-10-17,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-10-17,The Guardian,gdelt,,0,0,0,86
@@ -77,3 +101,5 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-17,The Verge,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
 2026-10-17,The Verge,gdelt,Investment firms,0,0,1,0
 2026-10-17,The Verge,gdelt,Stores,0,0,2,0
+2026-10-17,Wall Street Journal,bluesky,,0,0,0,17
+2026-10-17,Wall Street Journal,bluesky text,,0,0,0,8

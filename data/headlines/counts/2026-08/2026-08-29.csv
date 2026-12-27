@@ -5,6 +5,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-29,BBC,gdelt,Device protection,1,0,0,0
 2026-08-29,BBC,gdelt,Firewalls,1,0,0,0
 2026-08-29,BBC,gdelt,Restaurants,0,0,1,0
+2026-08-29,Bloomberg,bluesky,,0,0,0,20
+2026-08-29,Bloomberg,bluesky,Data center landlords,1,0,0,0
+2026-08-29,Bloomberg,bluesky text,,0,0,0,5
+2026-08-29,Bloomberg,bluesky text,Big drug makers,1,0,0,0
 2026-08-29,Business Insider,gdelt,,0,0,0,33
 2026-08-29,Business Insider,gdelt,AI model makers,4,0,0,0
 2026-08-29,Business Insider,gdelt,AI processors,0,0,1,0
@@ -32,6 +36,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-29,CNN,gdelt,AI model makers,1,0,0,0
 2026-08-29,CNN,gdelt,Oil producers and refiners,0,0,1,0
 2026-08-29,CNN,gdelt,Rockets,0,0,1,0
+2026-08-29,Financial Times,bluesky,,0,0,0,21
+2026-08-29,Financial Times,bluesky,Investment firms,1,0,0,0
+2026-08-29,Financial Times,bluesky,Stores,1,0,0,0
+2026-08-29,Financial Times,bluesky text,,0,0,0,4
 2026-08-29,Forbes,gdelt,,0,0,0,55
 2026-08-29,Forbes,gdelt,AI processors,0,0,1,0
 2026-08-29,Forbes,gdelt,AI servers,0,0,1,0
@@ -91,6 +99,16 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-29,Nikkei Asia,gdelt,Memory chips,0,1,0,0
 2026-08-29,Nikkei Asia,gdelt,Nuclear plant owners,1,0,0,0
 2026-08-29,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
+2026-08-29,Reuters,bluesky,,0,0,0,40
+2026-08-29,Reuters,bluesky,AI model makers,1,0,0,0
+2026-08-29,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-29,Reuters,bluesky,Coding tools,1,0,0,0
+2026-08-29,Reuters,bluesky,Electric cars,0,2,0,0
+2026-08-29,Reuters,bluesky,Insurance,1,0,0,0
+2026-08-29,Reuters,bluesky,Memory chips,1,0,0,0
+2026-08-29,Reuters,bluesky,News and TV,1,0,0,0
+2026-08-29,Reuters,bluesky,Rockets,0,1,0,0
+2026-08-29,Reuters,bluesky,Weight loss drugs,1,0,0,0
 2026-08-29,TechCrunch,gdelt,,0,0,0,5
 2026-08-29,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-08-29,TechCrunch,gdelt,AI processors,1,0,1,0
@@ -113,3 +131,6 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-29,The Guardian,gdelt,Weight loss drugs,1,0,0,0
 2026-08-29,The Verge,gdelt,,0,0,0,9
 2026-08-29,The Verge,gdelt,AI model makers,1,0,0,0
+2026-08-29,Wall Street Journal,bluesky,,0,0,0,18
+2026-08-29,Wall Street Journal,bluesky,AI processors,0,1,0,0
+2026-08-29,Wall Street Journal,bluesky text,,0,0,0,2

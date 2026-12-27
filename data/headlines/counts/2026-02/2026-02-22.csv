@@ -2,6 +2,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-22,BBC,gdelt,,0,0,0,79
 2026-02-22,BBC,gdelt,Business apps,0,1,0,0
 2026-02-22,BBC,gdelt,Clothes and shoes,1,0,0,0
+2026-02-22,Bloomberg,bluesky,,0,0,0,37
+2026-02-22,Bloomberg,bluesky,AI processors,0,1,0,0
+2026-02-22,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-02-22,Bloomberg,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-02-22,Bloomberg,bluesky,"Household, beauty and toy brands",1,0,0,0
+2026-02-22,Bloomberg,bluesky text,,0,0,0,3
 2026-02-22,Bloomberg,gdelt,,0,0,0,52
 2026-02-22,Bloomberg,gdelt,Crypto and trading apps,1,0,0,0
 2026-02-22,Bloomberg,gdelt,Device protection,1,0,0,0
@@ -43,6 +49,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-22,CNBC,gdelt,Small reactors,1,0,0,0
 2026-02-22,CNN,gdelt,,0,0,0,28
 2026-02-22,CNN,gdelt,Chip factories,0,0,2,0
+2026-02-22,Financial Times,bluesky,,0,0,0,19
+2026-02-22,Financial Times,bluesky,Big defense,1,0,0,0
+2026-02-22,Financial Times,bluesky text,,0,0,0,12
+2026-02-22,Financial Times,bluesky text,Big defense,1,0,0,0
+2026-02-22,Financial Times,bluesky text,"Railroads, trucking and shipping",1,0,0,0
 2026-02-22,Forbes,gdelt,,0,0,0,106
 2026-02-22,Forbes,gdelt,AI agents and automation,3,0,0,0
 2026-02-22,Forbes,gdelt,AI model makers,1,0,0,0
@@ -85,6 +96,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-22,Los Angeles Times,gdelt,IT services,0,0,1,0
 2026-02-22,Los Angeles Times,gdelt,Oil field services,0,0,1,0
 2026-02-22,Los Angeles Times,gdelt,Rockets,0,0,1,0
+2026-02-22,MarketWatch,bluesky,,0,0,0,3
+2026-02-22,MarketWatch,bluesky,Big banks,0,1,0,0
 2026-02-22,Morningstar,gdelt,,0,0,0,13
 2026-02-22,Morningstar,gdelt,Crypto and trading apps,1,0,0,0
 2026-02-22,Morningstar,gdelt,Factory automation,0,0,1,0
@@ -98,6 +111,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-22,Nikkei Asia,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
 2026-02-22,Nikkei Asia,gdelt,Factory automation,0,1,0,0
 2026-02-22,Nikkei Asia,gdelt,Grid equipment,0,1,0,0
+2026-02-22,Reuters,bluesky,,0,0,0,125
+2026-02-22,Reuters,bluesky,Aircraft parts,0,1,0,0
+2026-02-22,Reuters,bluesky,"Gold, silver and platinum",2,0,0,0
+2026-02-22,Reuters,bluesky,Homebuilders and building supplies,0,1,0,0
+2026-02-22,Reuters,bluesky,Natural gas,1,0,0,0
+2026-02-22,Reuters,bluesky,News and TV,1,0,0,0
+2026-02-22,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-02-22,Reuters,bluesky,Regular utilities,0,1,0,0
 2026-02-22,TechCrunch,gdelt,,0,0,0,10
 2026-02-22,TechCrunch,gdelt,AI processors,0,0,1,0
 2026-02-22,TechCrunch,gdelt,Giant cloud companies,0,0,1,0
@@ -118,3 +139,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-22,The Verge,gdelt,,0,0,0,7
 2026-02-22,The Verge,gdelt,Games and streaming,0,1,0,0
 2026-02-22,The Verge,gdelt,News and TV,1,0,0,0
+2026-02-22,Wall Street Journal,bluesky,,0,0,0,40
+2026-02-22,Wall Street Journal,bluesky,AI processors,0,1,0,0
+2026-02-22,Wall Street Journal,bluesky,Chemicals and packaging,0,1,0,0
+2026-02-22,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-02-22,Wall Street Journal,bluesky,Giant cloud companies,1,0,0,0
+2026-02-22,Wall Street Journal,bluesky,Insurance,1,0,0,0
+2026-02-22,Wall Street Journal,bluesky,Investment firms,0,1,0,0
+2026-02-22,Wall Street Journal,bluesky,Stock exchanges and data,1,0,0,0
+2026-02-22,Wall Street Journal,bluesky text,,0,0,0,8

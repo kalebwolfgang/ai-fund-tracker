@@ -2,6 +2,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-18,BBC,gdelt,,0,0,0,76
 2026-04-18,BBC,gdelt,AI model makers,1,0,0,0
 2026-04-18,BBC,gdelt,Moon and space stations,1,0,0,0
+2026-04-18,Bloomberg,bluesky,,0,0,0,18
+2026-04-18,Bloomberg,bluesky,Brain drugs,1,0,0,0
+2026-04-18,Bloomberg,bluesky,Oil producers and refiners,2,0,0,0
+2026-04-18,Bloomberg,bluesky text,,0,0,0,3
+2026-04-18,Bloomberg,bluesky text,Aircraft parts,0,1,0,0
 2026-04-18,Business Insider,gdelt,,0,0,0,42
 2026-04-18,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-04-18,Business Insider,gdelt,AI processors,0,0,1,0
@@ -39,6 +44,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-18,CNN,gdelt,News and TV,0,1,0,0
 2026-04-18,CNN,gdelt,Oil producers and refiners,2,0,0,0
 2026-04-18,CNN,gdelt,Restaurants,0,0,1,0
+2026-04-18,Financial Times,bluesky,,0,0,0,20
+2026-04-18,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-04-18,Financial Times,bluesky text,,0,0,0,3
 2026-04-18,Forbes,gdelt,,0,0,0,103
 2026-04-18,Forbes,gdelt,AI model makers,1,0,0,0
 2026-04-18,Forbes,gdelt,AI processors,0,0,2,0
@@ -84,6 +92,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-18,Nikkei Asia,gdelt,,0,0,0,11
 2026-04-18,Nikkei Asia,gdelt,Big defense,1,0,1,0
 2026-04-18,Nikkei Asia,gdelt,Investment firms,0,1,0,0
+2026-04-18,Reuters,bluesky,,0,0,0,126
+2026-04-18,Reuters,bluesky,Aircraft parts,1,0,0,0
+2026-04-18,Reuters,bluesky,Big banks,1,0,0,0
+2026-04-18,Reuters,bluesky,Big defense,1,0,0,0
+2026-04-18,Reuters,bluesky,Brain drugs,1,0,0,0
+2026-04-18,Reuters,bluesky,Factory automation,2,0,0,0
+2026-04-18,Reuters,bluesky,Natural gas,2,0,0,0
+2026-04-18,Reuters,bluesky,News and TV,0,1,0,0
+2026-04-18,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-04-18,Reuters,bluesky,"Railroads, trucking and shipping",3,0,0,0
+2026-04-18,Reuters,bluesky,Self-driving,1,0,0,0
 2026-04-18,TechCrunch,gdelt,,0,0,0,6
 2026-04-18,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-04-18,TechCrunch,gdelt,AI processors,1,0,0,0
@@ -98,3 +117,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-18,The Guardian,gdelt,Vaccines,1,0,0,0
 2026-04-18,The Verge,gdelt,,0,0,0,7
 2026-04-18,The Verge,gdelt,Memory chips,1,0,0,0
+2026-04-18,Wall Street Journal,bluesky,,0,0,0,24
+2026-04-18,Wall Street Journal,bluesky,Brain drugs,1,0,0,0
+2026-04-18,Wall Street Journal,bluesky,Clothes and shoes,1,0,0,0
+2026-04-18,Wall Street Journal,bluesky,Hospitals and health insurers,2,0,0,0
+2026-04-18,Wall Street Journal,bluesky,Industrial supplies,1,0,0,0
+2026-04-18,Wall Street Journal,bluesky text,,0,0,0,1

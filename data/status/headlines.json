@@ -67,5 +67,32 @@
    "problem": "",
    "worked": "2026-12-27T10:24:44Z"
   }
+ },
+ "accounts": {
+  "Reuters": {
+   "newest": "2026-12-27T16:25:06.000000Z",
+   "problem": "",
+   "told": false
+  },
+  "Wall Street Journal": {
+   "newest": "2026-12-27T15:55:02.665523Z",
+   "problem": "",
+   "told": false
+  },
+  "MarketWatch": {
+   "newest": "2026-12-27T15:54:03.261000Z",
+   "problem": "",
+   "told": false
+  },
+  "Bloomberg": {
+   "newest": "2026-12-27T14:45:13.000000Z",
+   "problem": "",
+   "told": false
+  },
+  "Financial Times": {
+   "newest": "2026-12-27T15:32:25.565000Z",
+   "problem": "",
+   "told": false
+  }
  }
 }

@@ -5,6 +5,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-05-30,BBC,gdelt,Drones,2,0,0,0
 2026-05-30,BBC,gdelt,Electric cars,1,0,0,0
 2026-05-30,BBC,gdelt,Restaurants,0,1,0,0
+2026-05-30,Bloomberg,bluesky,,0,0,0,18
+2026-05-30,Bloomberg,bluesky,Oil producers and refiners,1,0,0,0
+2026-05-30,Bloomberg,bluesky text,,0,0,0,1
 2026-05-30,Business Insider,gdelt,,0,0,0,28
 2026-05-30,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-05-30,Business Insider,gdelt,AI processors,0,0,1,0
@@ -44,6 +47,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-05-30,CNN,gdelt,"Airlines, hotels, travel and casinos",2,0,1,0
 2026-05-30,CNN,gdelt,Oil producers and refiners,0,0,1,0
 2026-05-30,CNN,gdelt,Vaccines,1,0,0,0
+2026-05-30,Financial Times,bluesky,,0,0,0,27
+2026-05-30,Financial Times,bluesky,AI model makers,0,1,0,0
+2026-05-30,Financial Times,bluesky,Big banks,0,1,0,0
+2026-05-30,Financial Times,bluesky,Electric cars,1,0,0,0
+2026-05-30,Financial Times,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-05-30,Financial Times,bluesky,Phone and cable companies,0,1,0,0
+2026-05-30,Financial Times,bluesky text,,0,0,0,5
 2026-05-30,Forbes,gdelt,,0,0,0,96
 2026-05-30,Forbes,gdelt,AI processors,0,0,1,0
 2026-05-30,Forbes,gdelt,Aircraft parts,0,0,1,0
@@ -95,6 +105,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-05-30,Nikkei Asia,gdelt,AI model makers,0,1,0,0
 2026-05-30,Nikkei Asia,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
 2026-05-30,Nikkei Asia,gdelt,Phone and cable companies,0,1,0,0
+2026-05-30,Reuters,bluesky,,0,0,0,99
+2026-05-30,Reuters,bluesky,AI and online health,1,0,0,0
+2026-05-30,Reuters,bluesky,AI model makers,0,1,0,0
+2026-05-30,Reuters,bluesky,AI processors,0,1,0,0
+2026-05-30,Reuters,bluesky,Big drug makers,0,1,0,0
+2026-05-30,Reuters,bluesky,Cancer drugs,1,0,0,0
+2026-05-30,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-05-30,Reuters,bluesky,"Heart, kidney and liver drugs",1,0,0,0
+2026-05-30,Reuters,bluesky,Industrial supplies,2,0,0,0
+2026-05-30,Reuters,bluesky,Nuclear plant owners,1,0,0,0
+2026-05-30,Reuters,bluesky,Phone and cable companies,0,1,0,0
+2026-05-30,Reuters,bluesky,Rockets,2,0,0,0
+2026-05-30,Reuters,bluesky,Vaccines,1,0,0,0
+2026-05-30,Reuters,bluesky text,,0,0,0,1
 2026-05-30,TechCrunch,gdelt,,0,0,0,10
 2026-05-30,TechCrunch,gdelt,AI agents and automation,1,0,0,0
 2026-05-30,TechCrunch,gdelt,AI model makers,1,1,0,0
@@ -121,3 +145,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-05-30,The Verge,gdelt,Giant cloud companies,0,0,1,0
 2026-05-30,The Verge,gdelt,Investment firms,0,0,1,0
 2026-05-30,The Verge,gdelt,Rockets,1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,,0,0,0,31
+2026-05-30,Wall Street Journal,bluesky,AI cloud renters,1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,AI model makers,0,1,0,0
+2026-05-30,Wall Street Journal,bluesky,Ads and social media,1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,Big defense,1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,Industrial supplies,1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,Insurance,2,0,0,0
+2026-05-30,Wall Street Journal,bluesky,Natural gas,1,0,0,0
+2026-05-30,Wall Street Journal,bluesky,Phone and cable companies,0,1,0,0
+2026-05-30,Wall Street Journal,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-05-30,Wall Street Journal,bluesky text,,0,0,0,7
+2026-05-30,Wall Street Journal,bluesky text,Electric cars,0,1,0,0
+2026-05-30,Wall Street Journal,bluesky text,"Household, beauty and toy brands",1,0,0,0
+2026-05-30,Wall Street Journal,bluesky text,Stores,1,0,0,0

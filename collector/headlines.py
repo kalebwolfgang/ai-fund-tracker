@@ -16,7 +16,17 @@ each story's headline, link and the companies named in it. Outlets it covers poo
 their own public feeds, only where the site's robots.txt allows it. The articles are never opened.
 Only headlines, links and outlet names are kept. FT, Bloomberg, NYT, Washington Post and Economist
 come from feeds, so they have no "drop" counts. WSJ, Reuters, Barron's, MarketWatch and Axios don't
-allow it; only the few stories GDELT has are kept.
+allow it.
+
+BLUESKY. Reuters, WSJ, MarketWatch, Bloomberg and FT also post their stories on their own verified
+Bluesky accounts, an open network whose rules allow reading by program (added Dec 27, 2026). It is
+what each outlet chose to post, not everything it published. Two sources, counted apart:
+  bluesky       the post carries the story's own headline
+  bluesky text  the post has only a sentence and a link; the first sentence is kept as the headline
+Their all_stories number counts posts, so a story posted twice counts twice there, but it is saved
+and counted for its trends once in 30 days. The same story can be in all_stories under two sources,
+so never add an outlet's sources together. The links are often short ones (reut.rs) and are kept as
+they are. Barron's stopped posting in Dec 2025 and Axios posts little, so neither is read there.
 
 WHICH TREND. data/labels/trend_phrases.csv holds each trend's words and data/labels/company_words.csv
 each company's; both are kept by hand. A stock that joined after the list was made is matched by its
@@ -79,13 +89,30 @@ FEEDS = {
     "The Economist": ["https://www.economist.com/finance-and-economics/rss.xml", "https://www.economist.com/business/rss.xml"],
     "Washington Post": ["https://feeds.washingtonpost.com/rss/business"],
 }
+# The outlets' own accounts on Bluesky, and the addresses their story links go to.
+BSKY = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"
+ACCOUNTS = {
+    "Reuters": ("reuters.com", ("reut.rs", "reuters.com")),
+    "Wall Street Journal": ("wsj.com", ("on.wsj.com", "wsj.com")),
+    "MarketWatch": ("marketwatch.com", ("marketwatch.com", "trib.al")),
+    "Bloomberg": ("bloomberg.com", ("bloom.bg", "bloomberg.com")),
+    "Financial Times": ("financialtimes.com", ("ft.trib.al", "ft.com", "mrf.lu")),
+}
+POSTS_FROM = "2026-01-01T05:00:00Z"  # how far back an account is read the first time
+MAY_BE_QUIET = {"MarketWatch"}       # posted nothing for weeks at a time before Dec 11, 2026, so silence is no alarm
+OVERLAP = dt.timedelta(hours=6)      # read again each run, for posts that showed up late
+AGAIN = 30                           # days in which the same headline is the same story, not a new one
 # Parts of a site that are never about a stock trend: sport, recipes, TV, shopping guides, live blogs' tickers.
 SKIP = re.compile(r"/(?:sports?|football|soccer|nfl|nba|mlb|athletic|music|movies|film|tv-and-radio|television|stage|books|artanddesign|games|crosswords|puzzles|"
                   r"food|recipes|style|fashion|lifestyle|lifeandstyle|travel|weather|obituaries|horoscopes?|theater|arts|iplayer|sounds|programmes|bitesize|newsround|"
-                  r"forbes-personal-shopper|cnn-underscored|underscored|buy-?side|coupons?|deals|video|videos|pictures|picture|gallery|podcasts?|audio|quote|quotes)(?:/|$)", re.I)
+                  r"forbes-personal-shopper|data-news|cnn-underscored|underscored|buy-?side|coupons?|deals|video|videos|pictures|picture|gallery|podcasts?|audio|quote|quotes)(?:/|$)", re.I)
 SKIP_TITLE = re.compile(r"\b(?:crossword|wordle|quordle|connections hint|strands hint|hints? and answers?|recipe|horoscope|promo codes?|coupon|review:|best .{0,40} deals?|on sale (?:now|for)|% off)\b"
                         # Morningstar's automatic pages: price settlements, hourly digests, bare company pages
-                        r"|data talk$|^dow jones top|^[A-Z0-9.]{1,9} - .* analysis$|^current price of|rates? today", re.I)
+                        r"|data talk$|^dow jones top|^[A-Z0-9.]{1,9} - .* analysis$|^current price of|rates? today"
+                        # Reuters' sports wire
+                        r"|\b(?:nhl|nba|nfl|mlb|wnba|mls|nwsl|ncaa|pga) roundup\b|^reports?:"
+                        # MarketWatch's automatic page for every stock, every day
+                        r"|\bstock (?:\w+ ){0,3}(?:out|under)performs\b|\bstock (?:rises|falls|slips|sinks|climbs|gains|drops|slides) \w+day\b", re.I)
 BUSINESS = set("stock stocks share shares investor investors investing earnings revenue revenues profit profits sales ceo ceos cfo quarter quarterly q1 q2 q3 q4 forecast outlook ipo "
                "analyst analysts deal deals acquire acquires acquired acquisition merger merge buyout takeover stake billion bn trillion market markets price prices pricing demand supply "
                "industry sector maker makers company companies firm firms business businesses startup startups funding valuation tariff tariffs export exports import imports "
@@ -313,6 +340,57 @@ def read_feed(url):
         return None, type(e).__name__
 
 
+def post_row(item, handle, hosts):
+    """(time, headline, link, source) of one Bluesky post, or None when it isn't one of the outlet's stories."""
+    p, r = item["post"], item["post"]["record"]
+    if item.get("reason") or p["author"]["handle"] != handle:        # someone else's post, passed on
+        return None
+    when = min(_time(r["createdAt"]), _time(p["indexedAt"])).astimezone(UTC)
+    own = lambda u: any(h == x or h.endswith("." + x) for h in [urllib.parse.urlsplit(u).netloc.lower()] for x in hosts)
+    e = p.get("embed") or {}
+    card = e.get("external") or (e.get("media") or {}).get("external") or {}
+    if card.get("title") and own(card.get("uri", "")):
+        title = re.sub(r"^\s*\w+(?: \w+)?\s*\|\s*(?=.{20})", "", html.unescape(card["title"]))
+        return when, clean_title(title), clean_link(card["uri"]), "bluesky"
+    links = [x["uri"] for f in r.get("facets") or () for x in f.get("features", ()) if own(x.get("uri", ""))]
+    text = r.get("text", "").strip()
+    if card or not links or re.search(r"\bpodcast|\blisten\b|newsletter|^\W*good (?:morning|evening)", text, re.I):
+        return None
+    text = re.split(r"\n|https?://|\b(?:" + "|".join(re.escape(h) for h in hosts) + r")/", text)[0]
+    text = re.sub(r"\s*\b(?:read more|read our \w+ story|tap here[^:]*|full story)[^.]*:?\s*$", "", text, flags=re.I)
+    text = re.sub(r"^\W*(?:ft exclusive|breaking news|breaking|just in|exclusive|opinion|from the archive)\s*:\s*", "", re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", "", text).strip(), flags=re.I)
+    first = re.match(r".{25,}?(?<!\b[A-Z])(?<!\b(?:Mr|Ms|Dr|St|vs|Co))(?<!\b(?:Mrs|Inc|Gen|Sen|Rep|Gov))[.?!](?=\s+[\"\u201c\u2018A-Z]|$)", text, re.S)
+    return when, clean_title(first[0] if first else text).rstrip(" .:"), clean_link(links[0]), "bluesky text"
+
+
+def read_posts(handle, since, hosts=()):
+    """Every story an outlet posted on Bluesky since then, oldest first: (rows, what went wrong).
+    All or nothing: if one page can't be had, the next run starts from the same place."""
+    if not allowed(BSKY):
+        return None, "not allowed"
+    out, cursor = [], None
+    while True:
+        r, err = None, ""
+        for n in range(5):
+            try:
+                r = requests.get(BSKY, params={"actor": handle, "limit": 100, "filter": "posts_no_replies", **({"cursor": cursor} if cursor else {})}, headers={"User-Agent": UA}, timeout=40)
+                if r.status_code == 200:
+                    page = r.json()
+                    break
+                err = str(r.status_code)
+            except (requests.RequestException, ValueError) as e:
+                err = type(e).__name__
+            r = None
+            time.sleep(5 * (n + 1))
+        if r is None:
+            return None, err
+        times = [min(_time(x["post"]["record"]["createdAt"]), _time(x["post"]["indexedAt"])) for x in page.get("feed", ()) if not x.get("reason")]
+        out += [y for y in (post_row(x, handle, hosts) for x in page.get("feed", ())) if y and y[0] >= since]
+        old, cursor = cursor, page.get("cursor")
+        if not cursor or cursor == old or times and max(times) < since:
+            return sorted(set(out)), ""
+
+
 # ---------------------------------------------------------------- saving
 class Book:
     """The day files. A story is saved once per outlet, by link or by headline."""
@@ -321,29 +399,40 @@ class Book:
         self.folder, self.at = folder, at
         self.new, self.count, self.total = defaultdict(list), defaultdict(Counter), defaultdict(Counter)
         self.seen, self.loaded = set(), set()
+        self.days = defaultdict(set)             # link or headline -> the days it was saved
 
     def path(self, kind, day):
         return os.path.join(self.folder, kind, day[:7], day + ".csv")
 
-    def _load(self, day):
+    def _load(self, day, back=3):
         d = dt.date.fromisoformat(day)
-        for n in range(-3, 4):
+        for n in range(-back, 4):
             x = (d + dt.timedelta(n)).isoformat()
             if x not in self.loaded:
                 self.loaded.add(x)
                 for r in _read(self.path("stories", x)):
-                    self.seen |= {(r["outlet"], r["link"]), (r["outlet"], plain(r["headline"]))}
+                    for k in ((r["outlet"], r["link"]), (r["outlet"], plain(r["headline"]))):
+                        self.seen.add(k)
+                        self.days[k].add(x)
 
     def add(self, match, when, o, title, link, orgs, source, late=False):
         day = when.astimezone(ET).date().isoformat()
         if not wanted(title, link):
             return
-        self._load(day)
+        post = source.startswith("bluesky")
+        self._load(day, AGAIN if post else 3)
         keys = {(o, link), (o, plain(title))}
-        if keys & self.seen:
+        if not post and keys & self.seen:
             return
-        self.seen |= keys
         words, company, names = match.headline(title)
+        if post:
+            d = dt.date.fromisoformat(day)
+            old = any(abs((d - dt.date.fromisoformat(x)).days) <= AGAIN for k in keys for x in self.days.get(k, ()))
+            if old or not (words or company):
+                self.total[day][o, source] += not late
+                return
+            late = False
+        self.seen |= keys
         if late and not (words or company):
             return                               # can't tell if it was in the total already
         drops = match.named(orgs) - words - company
@@ -355,6 +444,8 @@ class Book:
         for t in drops:
             self.count[day][o, source, t, 2] += 1
         if words or company:
+            for k in keys:
+                self.days[k].add(day)
             self.new[day].append([day, f"{when.astimezone(UTC):%Y-%m-%dT%H:%M:%SZ}", o, title, "; ".join(sorted(words)), "; ".join(sorted(company - words)),
                                   "; ".join(names), link, source, self.at])
 
@@ -394,7 +485,7 @@ def _time(s):
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def run(now=None, get=gdelt_file, feed=read_feed, folder=FOLDER, state_path=STATE, labels=LABELS, pool=None):
+def run(now=None, get=gdelt_file, feed=read_feed, posts=read_posts, folder=FOLDER, state_path=STATE, labels=LABELS, pool=None):
     """Everything since the last run. Returns (stories saved, problem to raise or None)."""
     now = (now or dt.datetime.now(UTC)).replace(microsecond=0)
     state = {}
@@ -441,6 +532,19 @@ def run(now=None, get=gdelt_file, feed=read_feed, folder=FOLDER, state_path=STAT
                 book.add(match, w, o, h, l, [], "feed", late=newest is not None and w <= newest)
             top = max([w for w, _, _ in fresh] + ([newest] if newest else []), default=None)
             feeds[u] = {"newest": _iso(top) if top else None, "problem": err or ("" if rows else "empty"), "worked": _iso(now) if rows else mark.get("worked")}
+    accounts, quiet = {}, []
+    for o, (handle, hosts) in ACCOUNTS.items():
+        mark = state.get("accounts", {}).get(o, {})
+        newest = _time(mark["newest"]) if mark.get("newest") else None
+        rows, err = posts(handle, newest - OVERLAP if newest else _time(POSTS_FROM), hosts)
+        fresh = [r for r in rows or () if r[0] <= now + STEP]
+        for w, h, l, source in fresh:
+            book.add(match, w, o, h, l, [], source, late=newest is not None and w <= newest)
+        top = max([r[0] for r in fresh] + ([newest] if newest else []), default=None)
+        silent = top is not None and now - top > LATE and o not in MAY_BE_QUIET
+        if silent and not mark.get("told"):
+            quiet.append(o)
+        accounts[o] = {"newest": f"{top.astimezone(UTC):%Y-%m-%dT%H:%M:%S.%fZ}" if top else None, "problem": err, "told": silent}
     saved = book.save()
     # The newest file that really came. `through` moves on past files that never do.
     news = max([at for at, (rows, _) in got.items() if rows is not None] + [_time(state["news"]) if state.get("news") else last])
@@ -449,7 +553,9 @@ def run(now=None, get=gdelt_file, feed=read_feed, folder=FOLDER, state_path=STAT
     if behind > LATE:
         if not state.get("told"):
             problem = f"No new headline files from GDELT since {_iso(news)}"
-    out = {"through": _iso(through), "news": _iso(news), "ran": _iso(now), "saved": saved, "missing": [_iso(h) for h in sorted(missing)], "lost": lost, "told": behind > LATE, "feeds": feeds}
+    if quiet:
+        problem = "; ".join(([problem] if problem else []) + [f"Nothing new on Bluesky for 3 days from {', '.join(quiet)}"])
+    out = {"through": _iso(through), "news": _iso(news), "ran": _iso(now), "saved": saved, "missing": [_iso(h) for h in sorted(missing)], "lost": lost, "told": behind > LATE, "feeds": feeds, "accounts": accounts}
     os.makedirs(os.path.dirname(state_path), exist_ok=True)
     with open(state_path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)

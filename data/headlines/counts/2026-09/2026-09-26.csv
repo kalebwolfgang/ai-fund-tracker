@@ -3,6 +3,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-26,BBC,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
 2026-09-26,BBC,gdelt,Batteries and storage,1,0,0,0
 2026-09-26,BBC,gdelt,"Food, drinks and tobacco",1,0,0,0
+2026-09-26,Bloomberg,bluesky,,0,0,0,41
+2026-09-26,Bloomberg,bluesky,Data center landlords,1,0,0,0
+2026-09-26,Bloomberg,bluesky,Grid equipment,1,0,0,0
+2026-09-26,Bloomberg,bluesky,Wind and geothermal,1,0,0,0
+2026-09-26,Bloomberg,bluesky text,,0,0,0,2
 2026-09-26,Business Insider,gdelt,,0,0,0,32
 2026-09-26,Business Insider,gdelt,AI agents and automation,2,0,0,0
 2026-09-26,Business Insider,gdelt,AI model makers,4,0,0,0
@@ -26,6 +31,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-26,CNBC,gdelt,Oil producers and refiners,0,0,1,0
 2026-09-26,CNBC,gdelt,On-device AI chips,0,1,0,0
 2026-09-26,CNBC,gdelt,Stores,0,0,1,0
+2026-09-26,Financial Times,bluesky,,0,0,0,28
+2026-09-26,Financial Times,bluesky,Cloud and remote access security,1,0,0,0
+2026-09-26,Financial Times,bluesky,Data protection and backup,1,0,0,0
+2026-09-26,Financial Times,bluesky,Device protection,1,0,0,0
+2026-09-26,Financial Times,bluesky,Finding weak spots,2,0,0,0
+2026-09-26,Financial Times,bluesky,Firewalls,1,0,0,0
+2026-09-26,Financial Times,bluesky text,,0,0,0,3
 2026-09-26,Fortune,gdelt,,0,0,0,24
 2026-09-26,Fortune,gdelt,AI agents and automation,2,0,0,0
 2026-09-26,Fortune,gdelt,AI model makers,1,0,0,0
@@ -60,6 +72,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-26,Nikkei Asia,gdelt,Electric cars,1,0,0,0
 2026-09-26,Nikkei Asia,gdelt,Ride share and delivery,1,0,0,0
 2026-09-26,Nikkei Asia,gdelt,Self-driving,1,0,0,0
+2026-09-26,Reuters,bluesky,,0,0,0,33
+2026-09-26,Reuters,bluesky,AI model makers,1,0,0,0
+2026-09-26,Reuters,bluesky,Data center builders,1,0,0,0
+2026-09-26,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-09-26,Reuters,bluesky,Electric cars,1,0,0,0
+2026-09-26,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-09-26,Reuters,bluesky,On-device AI chips,0,1,0,0
 2026-09-26,TechCrunch,gdelt,,0,0,0,7
 2026-09-26,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-09-26,TechCrunch,gdelt,Insurance,1,0,0,0
@@ -78,3 +97,7 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-26,The Verge,gdelt,Giant cloud companies,1,0,0,0
 2026-09-26,The Verge,gdelt,On-device AI chips,0,1,0,0
 2026-09-26,The Verge,gdelt,Web traffic and edge,1,0,0,0
+2026-09-26,Wall Street Journal,bluesky,,0,0,0,29
+2026-09-26,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-09-26,Wall Street Journal,bluesky,Solar,1,0,0,0
+2026-09-26,Wall Street Journal,bluesky text,,0,0,0,5

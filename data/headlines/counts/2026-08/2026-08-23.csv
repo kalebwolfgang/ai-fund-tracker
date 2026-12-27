@@ -6,6 +6,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-23,BBC,gdelt,Finding weak spots,1,0,0,0
 2026-08-23,BBC,gdelt,Firewalls,2,0,0,0
 2026-08-23,BBC,gdelt,Investment firms,0,0,1,0
+2026-08-23,Bloomberg,bluesky,,0,0,0,33
+2026-08-23,Bloomberg,bluesky,Ads and social media,1,0,0,0
+2026-08-23,Bloomberg,bluesky,Big drug makers,1,0,0,0
+2026-08-23,Bloomberg,bluesky,China internet,1,1,0,0
+2026-08-23,Bloomberg,bluesky,News and TV,1,0,0,0
 2026-08-23,Business Insider,gdelt,,0,0,0,24
 2026-08-23,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-08-23,Business Insider,gdelt,AI processors,0,0,1,0
@@ -40,6 +45,18 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-23,CNN,gdelt,Restaurants,0,0,1,0
 2026-08-23,CNN,gdelt,Rockets,0,0,1,0
 2026-08-23,CNN,gdelt,Vaccines,1,0,0,0
+2026-08-23,Financial Times,bluesky,,0,0,0,26
+2026-08-23,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-08-23,Financial Times,bluesky,China internet,1,1,0,0
+2026-08-23,Financial Times,bluesky,Finding weak spots,1,0,0,0
+2026-08-23,Financial Times,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-08-23,Financial Times,bluesky,Investment firms,1,0,0,0
+2026-08-23,Financial Times,bluesky,Oil producers and refiners,0,1,0,0
+2026-08-23,Financial Times,bluesky text,,0,0,0,10
+2026-08-23,Financial Times,bluesky text,Clean water,1,0,0,0
+2026-08-23,Financial Times,bluesky text,Device protection,1,0,0,0
+2026-08-23,Financial Times,bluesky text,Finding weak spots,1,0,0,0
+2026-08-23,Financial Times,bluesky text,Firewalls,1,0,0,0
 2026-08-23,Forbes,gdelt,,0,0,0,84
 2026-08-23,Forbes,gdelt,AI decision software,0,1,0,0
 2026-08-23,Forbes,gdelt,AI model makers,3,0,0,0
@@ -82,6 +99,16 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-23,Nikkei Asia,gdelt,Grid builders,1,0,0,0
 2026-08-23,Nikkei Asia,gdelt,Grid equipment,1,0,0,0
 2026-08-23,Nikkei Asia,gdelt,Oil producers and refiners,1,0,1,0
+2026-08-23,Reuters,bluesky,,0,0,0,36
+2026-08-23,Reuters,bluesky,AI processors,0,1,0,0
+2026-08-23,Reuters,bluesky,Big defense,1,0,0,0
+2026-08-23,Reuters,bluesky,China internet,2,1,0,0
+2026-08-23,Reuters,bluesky,Clothes and shoes,1,0,0,0
+2026-08-23,Reuters,bluesky,Nuclear plant owners,1,0,0,0
+2026-08-23,Reuters,bluesky,Online shopping,1,0,0,0
+2026-08-23,Reuters,bluesky,Real estate,1,0,0,0
+2026-08-23,Reuters,bluesky,Stores,1,0,0,0
+2026-08-23,Reuters,bluesky,Weight loss drugs,1,0,0,0
 2026-08-23,TechCrunch,gdelt,,0,0,0,6
 2026-08-23,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-08-23,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -110,3 +137,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-23,The Guardian,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
 2026-08-23,The Verge,gdelt,,0,0,0,8
 2026-08-23,The Verge,gdelt,Data center landlords,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,,0,0,0,35
+2026-08-23,Wall Street Journal,bluesky,AI processors,0,1,0,0
+2026-08-23,Wall Street Journal,bluesky,Cancer drugs,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,China internet,1,1,0,0
+2026-08-23,Wall Street Journal,bluesky,Clothes and shoes,2,0,0,0
+2026-08-23,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,Games and streaming,0,2,0,0
+2026-08-23,Wall Street Journal,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,Memory chips,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,News and TV,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,Self-driving,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,Smart farm and heavy machines,0,1,0,0
+2026-08-23,Wall Street Journal,bluesky,Stores,1,0,0,0
+2026-08-23,Wall Street Journal,bluesky,Vaccines,1,0,0,0

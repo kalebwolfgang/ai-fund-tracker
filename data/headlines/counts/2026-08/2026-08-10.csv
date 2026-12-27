@@ -11,6 +11,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-10,BBC,gdelt,Stores,0,0,1,0
 2026-08-10,BBC,gdelt,Vaccines,1,0,0,0
 2026-08-10,BBC,gdelt,Weight loss drugs,1,0,0,0
+2026-08-10,Bloomberg,bluesky,,0,0,0,37
+2026-08-10,Bloomberg,bluesky,AI model makers,1,0,0,0
+2026-08-10,Bloomberg,bluesky,AI processors,0,1,0,0
+2026-08-10,Bloomberg,bluesky,Ads and social media,1,0,0,0
+2026-08-10,Bloomberg,bluesky,Aircraft parts,0,1,0,0
+2026-08-10,Bloomberg,bluesky,Chip factories,0,2,0,0
+2026-08-10,Bloomberg,bluesky,Data center landlords,1,0,0,0
+2026-08-10,Bloomberg,bluesky,Flying taxis,1,0,0,0
+2026-08-10,Bloomberg,bluesky,Giant cloud companies,1,0,0,0
+2026-08-10,Bloomberg,bluesky,Industrial supplies,1,0,0,0
+2026-08-10,Bloomberg,bluesky,Weight loss drugs,1,0,0,0
+2026-08-10,Bloomberg,bluesky text,,0,0,0,5
+2026-08-10,Bloomberg,bluesky text,On-device AI chips,0,1,0,0
 2026-08-10,Business Insider,gdelt,,0,0,0,55
 2026-08-10,Business Insider,gdelt,AI processors,0,0,2,0
 2026-08-10,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,1,0
@@ -77,6 +90,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-10,CNN,gdelt,Grid equipment,0,0,1,0
 2026-08-10,CNN,gdelt,Stores,0,0,1,0
 2026-08-10,CNN,gdelt,Vaccines,2,0,0,0
+2026-08-10,Financial Times,bluesky,,0,0,0,38
+2026-08-10,Financial Times,bluesky,AI decision software,0,1,0,0
+2026-08-10,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-08-10,Financial Times,bluesky,AI processors,0,1,0,0
+2026-08-10,Financial Times,bluesky,China internet,1,0,0,0
+2026-08-10,Financial Times,bluesky,Data platforms,1,0,0,0
+2026-08-10,Financial Times,bluesky,Games and streaming,0,1,0,0
+2026-08-10,Financial Times,bluesky text,,0,0,0,15
+2026-08-10,Financial Times,bluesky text,AI model makers,1,0,0,0
+2026-08-10,Financial Times,bluesky text,AI processors,0,1,0,0
+2026-08-10,Financial Times,bluesky text,Clothes and shoes,0,1,0,0
+2026-08-10,Financial Times,bluesky text,Giant cloud companies,1,0,0,0
+2026-08-10,Financial Times,bluesky text,Investment firms,0,1,0,0
+2026-08-10,Financial Times,bluesky text,Solar,0,1,0,0
 2026-08-10,Forbes,gdelt,,0,0,0,257
 2026-08-10,Forbes,gdelt,AI agents and automation,4,0,0,0
 2026-08-10,Forbes,gdelt,AI model makers,2,0,0,0
@@ -175,6 +202,7 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-10,Los Angeles Times,gdelt,Insurance,0,0,1,0
 2026-08-10,Los Angeles Times,gdelt,Investment firms,0,0,1,0
 2026-08-10,Los Angeles Times,gdelt,Oil producers and refiners,1,0,0,0
+2026-08-10,MarketWatch,bluesky,,0,0,0,1
 2026-08-10,Morningstar,gdelt,,0,0,0,45
 2026-08-10,Morningstar,gdelt,AI cloud renters,1,0,0,0
 2026-08-10,Morningstar,gdelt,AI decision software,0,1,0,0
@@ -213,6 +241,36 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-10,Nikkei Asia,gdelt,Games and streaming,0,0,1,0
 2026-08-10,Nikkei Asia,gdelt,Giant cloud companies,1,0,0,0
 2026-08-10,Nikkei Asia,gdelt,Insurance,1,0,0,0
+2026-08-10,Reuters,bluesky,,0,0,0,113
+2026-08-10,Reuters,bluesky,AI agents and automation,1,0,0,0
+2026-08-10,Reuters,bluesky,AI model makers,3,0,0,0
+2026-08-10,Reuters,bluesky,AI processors,1,0,0,0
+2026-08-10,Reuters,bluesky,Ads and social media,1,0,0,0
+2026-08-10,Reuters,bluesky,Aircraft parts,0,1,0,0
+2026-08-10,Reuters,bluesky,Big banks,0,1,0,0
+2026-08-10,Reuters,bluesky,Big defense,1,0,0,0
+2026-08-10,Reuters,bluesky,Big drug makers,1,1,0,0
+2026-08-10,Reuters,bluesky,Brain drugs,1,0,0,0
+2026-08-10,Reuters,bluesky,Chip factories,0,1,0,0
+2026-08-10,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-08-10,Reuters,bluesky,Data center landlords,3,0,0,0
+2026-08-10,Reuters,bluesky,Everyday chips,0,1,0,0
+2026-08-10,Reuters,bluesky,Factory automation,1,0,0,0
+2026-08-10,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-08-10,Reuters,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-08-10,Reuters,bluesky,Industry software,0,1,0,0
+2026-08-10,Reuters,bluesky,Insurance,1,0,0,0
+2026-08-10,Reuters,bluesky,Investment firms,0,3,0,0
+2026-08-10,Reuters,bluesky,Lab tools,0,1,0,0
+2026-08-10,Reuters,bluesky,News and TV,1,0,0,0
+2026-08-10,Reuters,bluesky,Oil producers and refiners,1,1,0,0
+2026-08-10,Reuters,bluesky,Online shopping,0,1,0,0
+2026-08-10,Reuters,bluesky,Power chips,0,1,0,0
+2026-08-10,Reuters,bluesky,"Railroads, trucking and shipping",2,0,0,0
+2026-08-10,Reuters,bluesky,Rockets,1,1,0,0
+2026-08-10,Reuters,bluesky,Vaccines,2,0,0,0
+2026-08-10,Reuters,bluesky,Weight loss drugs,1,0,0,0
+2026-08-10,Reuters,bluesky text,,0,0,0,4
 2026-08-10,TechCrunch,gdelt,,0,0,0,15
 2026-08-10,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-08-10,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -254,3 +312,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-10,The Verge,gdelt,Rockets,0,0,1,0
 2026-08-10,The Verge,gdelt,Stores,0,0,1,0
 2026-08-10,The Verge,gdelt,Vaccines,1,0,0,0
+2026-08-10,Wall Street Journal,bluesky,,0,0,0,31
+2026-08-10,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-08-10,Wall Street Journal,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-08-10,Wall Street Journal,bluesky,Online shopping,1,0,0,0
+2026-08-10,Wall Street Journal,bluesky,Stores,1,0,0,0
+2026-08-10,Wall Street Journal,bluesky,Vaccines,2,0,0,0
+2026-08-10,Wall Street Journal,bluesky text,,0,0,0,9

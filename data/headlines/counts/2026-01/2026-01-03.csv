@@ -4,6 +4,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-03,BBC,gdelt,"Household, beauty and toy brands",1,0,0,0
 2026-01-03,BBC,gdelt,Oil producers and refiners,0,0,1,0
 2026-01-03,Barron's,gdelt,,0,0,0,1
+2026-01-03,Bloomberg,bluesky,,0,0,0,36
+2026-01-03,Bloomberg,bluesky,Cancer drugs,1,0,0,0
+2026-01-03,Bloomberg,bluesky,China internet,1,0,0,0
+2026-01-03,Bloomberg,bluesky,Electric cars,0,1,0,0
+2026-01-03,Bloomberg,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-03,Bloomberg,bluesky,Oil producers and refiners,1,0,0,0
+2026-01-03,Bloomberg,bluesky text,,0,0,0,3
+2026-01-03,Bloomberg,bluesky text,Aircraft parts,0,1,0,0
+2026-01-03,Bloomberg,bluesky text,Electric cars,1,0,0,0
 2026-01-03,Bloomberg,gdelt,,0,0,0,47
 2026-01-03,Bloomberg,gdelt,AI model makers,3,0,0,0
 2026-01-03,Bloomberg,gdelt,AI processors,0,0,2,0
@@ -43,6 +52,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-03,CNN,gdelt,Investment firms,0,0,1,0
 2026-01-03,CNN,gdelt,Natural gas,1,0,0,0
 2026-01-03,CNN,gdelt,Oil producers and refiners,1,0,0,0
+2026-01-03,Financial Times,bluesky,,0,0,0,23
+2026-01-03,Financial Times,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-03,Financial Times,bluesky text,,0,0,0,6
 2026-01-03,Forbes,gdelt,,0,0,0,66
 2026-01-03,Forbes,gdelt,Big banks,0,1,0,0
 2026-01-03,Forbes,gdelt,Chip factories,0,0,1,0
@@ -87,6 +99,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-03,Nikkei Asia,gdelt,,0,0,0,10
 2026-01-03,Nikkei Asia,gdelt,Electric cars,1,0,0,0
 2026-01-03,Nikkei Asia,gdelt,Quantum computers,1,0,0,0
+2026-01-03,Reuters,bluesky,,0,0,0,95
+2026-01-03,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-01-03,Reuters,bluesky,Oil producers and refiners,4,0,0,0
+2026-01-03,Reuters,bluesky,Stock exchanges and data,1,0,0,0
+2026-01-03,Reuters,bluesky text,,0,0,0,1
 2026-01-03,TechCrunch,gdelt,,0,0,0,3
 2026-01-03,TechCrunch,gdelt,Finding weak spots,1,0,0,0
 2026-01-03,TechCrunch,gdelt,Firewalls,0,0,1,0
@@ -104,3 +121,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-03,The Verge,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
 2026-01-03,The Verge,gdelt,Crypto and trading apps,0,1,0,0
 2026-01-03,The Verge,gdelt,Satellite phone service,1,0,0,0
+2026-01-03,Wall Street Journal,bluesky,,0,0,0,29
+2026-01-03,Wall Street Journal,bluesky,Oil producers and refiners,2,0,0,0
+2026-01-03,Wall Street Journal,bluesky text,,0,0,0,8
+2026-01-03,Wall Street Journal,bluesky text,Clothes and shoes,1,0,0,0
+2026-01-03,Wall Street Journal,bluesky text,"Food, drinks and tobacco",1,0,0,0

@@ -8,6 +8,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-06,BBC,gdelt,News and TV,1,0,0,0
 2026-11-06,BBC,gdelt,Rockets,0,0,1,0
 2026-11-06,BBC,gdelt,Satellite images,0,1,0,0
+2026-11-06,Bloomberg,bluesky,,0,0,0,55
+2026-11-06,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-11-06,Bloomberg,bluesky,Data center landlords,2,0,0,0
+2026-11-06,Bloomberg,bluesky,Investment firms,1,0,0,0
+2026-11-06,Bloomberg,bluesky,Rockets,0,2,0,0
+2026-11-06,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-11-06,Bloomberg,bluesky,Vaccines,1,0,0,0
+2026-11-06,Bloomberg,bluesky,Weight loss drugs,1,0,0,0
+2026-11-06,Bloomberg,bluesky text,,0,0,0,11
+2026-11-06,Bloomberg,bluesky text,Electric cars,0,1,0,0
+2026-11-06,Bloomberg,bluesky text,Self-driving,1,0,0,0
 2026-11-06,Business Insider,gdelt,,0,0,0,50
 2026-11-06,Business Insider,gdelt,AI agents and automation,1,0,0,0
 2026-11-06,Business Insider,gdelt,AI cloud renters,1,0,0,0
@@ -73,6 +84,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-06,CNBC,gdelt,Web traffic and edge,0,1,0,0
 2026-11-06,CNBC,gdelt,Weight loss drugs,0,0,3,0
 2026-11-06,CNBC,gdelt,Wind and geothermal,0,0,1,0
+2026-11-06,Financial Times,bluesky,,0,0,0,39
+2026-11-06,Financial Times,bluesky,AI model makers,3,0,0,0
+2026-11-06,Financial Times,bluesky,AI processors,0,1,0,0
+2026-11-06,Financial Times,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-11-06,Financial Times,bluesky,Oil producers and refiners,1,0,0,0
+2026-11-06,Financial Times,bluesky text,,0,0,0,12
+2026-11-06,Financial Times,bluesky text,AI model makers,1,0,0,0
+2026-11-06,Financial Times,bluesky text,Rare earths,1,0,0,0
+2026-11-06,Financial Times,bluesky text,Rockets,0,1,0,0
 2026-11-06,Forbes,gdelt,,0,0,0,70
 2026-11-06,Forbes,gdelt,AI agents and automation,6,0,0,0
 2026-11-06,Forbes,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
@@ -131,6 +151,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-06,Los Angeles Times,gdelt,News and TV,2,0,1,0
 2026-11-06,Los Angeles Times,gdelt,Rockets,0,0,1,0
 2026-11-06,Los Angeles Times,gdelt,Stores,0,0,1,0
+2026-11-06,MarketWatch,bluesky,,0,0,0,2
+2026-11-06,MarketWatch,bluesky,Giant cloud companies,1,0,0,0
 2026-11-06,Morningstar,gdelt,,0,0,0,31
 2026-11-06,Morningstar,gdelt,AI processors,0,0,1,0
 2026-11-06,Morningstar,gdelt,Business apps,1,0,0,0
@@ -163,6 +185,35 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-06,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
 2026-11-06,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-11-06,Nikkei Asia,gdelt,Rare earths,1,0,0,0
+2026-11-06,Reuters,bluesky,,0,0,0,145
+2026-11-06,Reuters,bluesky,AI cloud renters,2,0,0,0
+2026-11-06,Reuters,bluesky,AI model makers,1,0,0,0
+2026-11-06,Reuters,bluesky,AI processors,0,1,0,0
+2026-11-06,Reuters,bluesky,Aircraft parts,1,0,0,0
+2026-11-06,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-11-06,Reuters,bluesky,Big drug makers,1,1,0,0
+2026-11-06,Reuters,bluesky,Chip testing and packaging,1,0,0,0
+2026-11-06,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-11-06,Reuters,bluesky,Data center landlords,4,0,0,0
+2026-11-06,Reuters,bluesky,Electric cars,0,2,0,0
+2026-11-06,Reuters,bluesky,Finding weak spots,1,0,0,0
+2026-11-06,Reuters,bluesky,Giant cloud companies,1,2,0,0
+2026-11-06,Reuters,bluesky,IT services,1,0,0,0
+2026-11-06,Reuters,bluesky,Insurance,1,0,0,0
+2026-11-06,Reuters,bluesky,Investment firms,2,1,0,0
+2026-11-06,Reuters,bluesky,Moon and space stations,1,0,0,0
+2026-11-06,Reuters,bluesky,Natural gas,1,0,0,0
+2026-11-06,Reuters,bluesky,Network switches,0,1,0,0
+2026-11-06,Reuters,bluesky,News and TV,1,0,0,0
+2026-11-06,Reuters,bluesky,Nuclear plant owners,0,1,0,0
+2026-11-06,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-11-06,Reuters,bluesky,Real estate,1,0,0,0
+2026-11-06,Reuters,bluesky,Regular utilities,0,1,0,0
+2026-11-06,Reuters,bluesky,Rockets,0,1,0,0
+2026-11-06,Reuters,bluesky,Satellite phone service,1,1,0,0
+2026-11-06,Reuters,bluesky,"Steel, copper, aluminum and coal",2,0,0,0
+2026-11-06,Reuters,bluesky,Vaccines,1,1,0,0
+2026-11-06,Reuters,bluesky text,,0,0,0,3
 2026-11-06,TechCrunch,gdelt,,0,0,0,13
 2026-11-06,TechCrunch,gdelt,AI agents and automation,1,0,0,0
 2026-11-06,TechCrunch,gdelt,AI model makers,2,0,0,0
@@ -196,3 +247,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-11-06,The Verge,gdelt,Giant cloud companies,0,1,1,0
 2026-11-06,The Verge,gdelt,IT services,0,1,0,0
 2026-11-06,The Verge,gdelt,Memory chips,1,0,0,0
+2026-11-06,Wall Street Journal,bluesky,,0,0,0,38
+2026-11-06,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-11-06,Wall Street Journal,bluesky,Electric cars,0,2,0,0
+2026-11-06,Wall Street Journal,bluesky,Insurance,0,1,0,0
+2026-11-06,Wall Street Journal,bluesky,Quantum computers,1,0,0,0
+2026-11-06,Wall Street Journal,bluesky,Regular utilities,1,0,0,0
+2026-11-06,Wall Street Journal,bluesky,Rockets,0,1,0,0
+2026-11-06,Wall Street Journal,bluesky,Stores,0,1,0,0
+2026-11-06,Wall Street Journal,bluesky,Vaccines,0,1,0,0
+2026-11-06,Wall Street Journal,bluesky text,,0,0,0,19
+2026-11-06,Wall Street Journal,bluesky text,Electric cars,0,1,0,0

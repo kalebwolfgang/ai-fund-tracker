@@ -9,6 +9,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-19,BBC,gdelt,"Gold, silver and platinum",1,0,0,0
 2026-01-19,BBC,gdelt,Oil producers and refiners,1,0,0,0
 2026-01-19,BBC,gdelt,Stock exchanges and data,0,0,1,0
+2026-01-19,Bloomberg,bluesky,,0,0,0,44
+2026-01-19,Bloomberg,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-19,Bloomberg,bluesky,Investment firms,1,0,0,0
+2026-01-19,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-01-19,Bloomberg,bluesky,Stock exchanges and data,1,0,0,0
+2026-01-19,Bloomberg,bluesky text,,0,0,0,6
 2026-01-19,Bloomberg,gdelt,,0,0,0,77
 2026-01-19,Bloomberg,gdelt,AI model makers,1,0,0,0
 2026-01-19,Bloomberg,gdelt,AI processors,0,1,1,0
@@ -76,6 +82,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-19,CNN,gdelt,Clothes and shoes,0,0,1,0
 2026-01-19,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-01-19,CNN,gdelt,Moon and space stations,1,0,0,0
+2026-01-19,Financial Times,bluesky,,0,0,0,38
+2026-01-19,Financial Times,bluesky,Giant cloud companies,0,1,0,0
+2026-01-19,Financial Times,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-19,Financial Times,bluesky,Insurance,2,0,0,0
+2026-01-19,Financial Times,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-01-19,Financial Times,bluesky,Stores,1,0,0,0
+2026-01-19,Financial Times,bluesky text,,0,0,0,7
+2026-01-19,Financial Times,bluesky text,"Gold, silver and platinum",1,0,0,0
 2026-01-19,Forbes,gdelt,,0,0,0,175
 2026-01-19,Forbes,gdelt,AI and online health,1,0,0,0
 2026-01-19,Forbes,gdelt,AI cloud renters,0,1,0,0
@@ -160,6 +174,36 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-19,Nikkei Asia,gdelt,Circuit boards and assembly,1,0,0,0
 2026-01-19,Nikkei Asia,gdelt,Memory chips,0,1,0,0
 2026-01-19,Nikkei Asia,gdelt,Rare earths,1,0,0,0
+2026-01-19,Reuters,bluesky,,0,0,0,210
+2026-01-19,Reuters,bluesky,AI model makers,1,1,0,0
+2026-01-19,Reuters,bluesky,AI processors,1,0,0,0
+2026-01-19,Reuters,bluesky,Big defense,0,1,0,0
+2026-01-19,Reuters,bluesky,Big drug makers,1,0,0,0
+2026-01-19,Reuters,bluesky,Car parts and tires,1,0,0,0
+2026-01-19,Reuters,bluesky,Chip factories,0,1,0,0
+2026-01-19,Reuters,bluesky,Circuit boards and assembly,1,0,0,0
+2026-01-19,Reuters,bluesky,Clean water,1,0,0,0
+2026-01-19,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-01-19,Reuters,bluesky,Electric cars,2,0,0,0
+2026-01-19,Reuters,bluesky,Games and streaming,0,1,0,0
+2026-01-19,Reuters,bluesky,Giant cloud companies,1,1,0,0
+2026-01-19,Reuters,bluesky,"Gold, silver and platinum",1,1,0,0
+2026-01-19,Reuters,bluesky,Grid builders,1,0,0,0
+2026-01-19,Reuters,bluesky,Grid equipment,1,0,0,0
+2026-01-19,Reuters,bluesky,IT services,0,1,0,0
+2026-01-19,Reuters,bluesky,Memory chips,0,1,0,0
+2026-01-19,Reuters,bluesky,Natural gas,1,0,0,0
+2026-01-19,Reuters,bluesky,News and TV,0,1,0,0
+2026-01-19,Reuters,bluesky,Nuclear plant owners,1,0,0,0
+2026-01-19,Reuters,bluesky,Oil producers and refiners,3,0,0,0
+2026-01-19,Reuters,bluesky,Phone and cable companies,0,1,0,0
+2026-01-19,Reuters,bluesky,Regular utilities,0,1,0,0
+2026-01-19,Reuters,bluesky,Restaurants,1,0,0,0
+2026-01-19,Reuters,bluesky,"Steel, copper, aluminum and coal",3,0,0,0
+2026-01-19,Reuters,bluesky,Stock exchanges and data,2,0,0,0
+2026-01-19,Reuters,bluesky,Stores,3,0,0,0
+2026-01-19,Reuters,bluesky,Wind and geothermal,2,0,0,0
+2026-01-19,Reuters,bluesky text,,0,0,0,2
 2026-01-19,TechCrunch,gdelt,,0,0,0,5
 2026-01-19,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-01-19,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -189,3 +233,18 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-19,The Verge,gdelt,Giant cloud companies,0,0,2,0
 2026-01-19,The Verge,gdelt,Phone and cable companies,0,0,1,0
 2026-01-19,The Verge,gdelt,Restaurants,0,0,1,0
+2026-01-19,Wall Street Journal,bluesky,,0,0,0,44
+2026-01-19,Wall Street Journal,bluesky,Big banks,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Big drug makers,0,1,0,0
+2026-01-19,Wall Street Journal,bluesky,Chemicals and packaging,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Clothes and shoes,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Giant cloud companies,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Memory chips,0,1,0,0
+2026-01-19,Wall Street Journal,bluesky,Natural gas,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Oil producers and refiners,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Rare earths,2,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Stock exchanges and data,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky,Vaccines,1,0,0,0
+2026-01-19,Wall Street Journal,bluesky text,,0,0,0,2

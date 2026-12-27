@@ -1,5 +1,10 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-04-25,BBC,gdelt,,0,0,0,86
+2026-04-25,Bloomberg,bluesky,,0,0,0,23
+2026-04-25,Bloomberg,bluesky,Solar,1,0,0,0
+2026-04-25,Bloomberg,bluesky text,,0,0,0,6
+2026-04-25,Bloomberg,bluesky text,Crypto and trading apps,1,0,0,0
+2026-04-25,Bloomberg,bluesky text,Oil producers and refiners,1,0,0,0
 2026-04-25,Business Insider,gdelt,,0,0,0,33
 2026-04-25,Business Insider,gdelt,AI model makers,2,0,1,0
 2026-04-25,Business Insider,gdelt,AI processors,0,0,2,0
@@ -39,6 +44,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-25,CNBC,gdelt,Web traffic and edge,0,0,1,0
 2026-04-25,CNN,gdelt,,0,0,0,26
 2026-04-25,CNN,gdelt,Government cyber contractors,0,0,1,0
+2026-04-25,Financial Times,bluesky,,0,0,0,20
+2026-04-25,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-04-25,Financial Times,bluesky,Big defense,1,0,0,0
+2026-04-25,Financial Times,bluesky,Defense electronics,1,0,0,0
+2026-04-25,Financial Times,bluesky text,,0,0,0,4
 2026-04-25,Forbes,gdelt,,0,0,0,114
 2026-04-25,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-04-25,Forbes,gdelt,AI model makers,2,0,0,0
@@ -102,6 +112,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-25,Nikkei Asia,gdelt,Fiber and cable,1,0,0,0
 2026-04-25,Nikkei Asia,gdelt,Hospitals and health insurers,1,0,0,0
 2026-04-25,Nikkei Asia,gdelt,Self-driving,1,0,0,0
+2026-04-25,Reuters,bluesky,,0,0,0,89
+2026-04-25,Reuters,bluesky,AI model makers,1,0,0,0
+2026-04-25,Reuters,bluesky,Car parts and tires,1,0,0,0
+2026-04-25,Reuters,bluesky,Card payments,0,1,0,0
+2026-04-25,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-04-25,Reuters,bluesky,Natural gas,1,0,0,0
+2026-04-25,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-04-25,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
 2026-04-25,TechCrunch,gdelt,,0,0,0,9
 2026-04-25,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-04-25,TechCrunch,gdelt,Data center landlords,1,0,0,0
@@ -120,3 +138,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-04-25,The Verge,gdelt,,0,0,0,11
 2026-04-25,The Verge,gdelt,AI model makers,1,0,0,0
 2026-04-25,The Verge,gdelt,Electric cars,1,0,0,0
+2026-04-25,Wall Street Journal,bluesky,,0,0,0,31
+2026-04-25,Wall Street Journal,bluesky,AI cloud renters,1,0,0,0
+2026-04-25,Wall Street Journal,bluesky,Crypto and trading apps,1,0,0,0
+2026-04-25,Wall Street Journal,bluesky,Data center landlords,2,0,0,0
+2026-04-25,Wall Street Journal,bluesky,Medical devices,2,0,0,0
+2026-04-25,Wall Street Journal,bluesky,Weight loss drugs,1,0,0,0
+2026-04-25,Wall Street Journal,bluesky text,,0,0,0,7
+2026-04-25,Wall Street Journal,bluesky text,Crypto and trading apps,0,1,0,0
+2026-04-25,Wall Street Journal,bluesky text,Stock exchanges and data,1,0,0,0

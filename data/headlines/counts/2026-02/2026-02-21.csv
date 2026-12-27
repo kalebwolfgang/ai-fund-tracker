@@ -6,6 +6,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-21,BBC,gdelt,Homebuilders and building supplies,1,0,0,0
 2026-02-21,BBC,gdelt,Moon and space stations,1,0,0,0
 2026-02-21,BBC,gdelt,Vaccines,1,0,0,0
+2026-02-21,Bloomberg,bluesky,,0,0,0,37
+2026-02-21,Bloomberg,bluesky,"Household, beauty and toy brands",1,0,0,0
+2026-02-21,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-02-21,Bloomberg,bluesky text,,0,0,0,2
 2026-02-21,Business Insider,gdelt,,0,0,0,39
 2026-02-21,Business Insider,gdelt,Aircraft parts,0,0,1,0
 2026-02-21,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
@@ -33,6 +37,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-21,CNN,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
 2026-02-21,CNN,gdelt,Investment firms,0,0,1,0
 2026-02-21,CNN,gdelt,Moon and space stations,1,0,0,0
+2026-02-21,Financial Times,bluesky,,0,0,0,21
+2026-02-21,Financial Times,bluesky,Giant cloud companies,1,0,0,0
+2026-02-21,Financial Times,bluesky text,,0,0,0,4
 2026-02-21,Forbes,gdelt,,0,0,0,86
 2026-02-21,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-02-21,Forbes,gdelt,AI model makers,1,0,0,0
@@ -85,12 +92,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-21,Los Angeles Times,gdelt,Online shopping,0,0,1,0
 2026-02-21,Los Angeles Times,gdelt,Stores,0,0,1,0
 2026-02-21,Los Angeles Times,gdelt,Web traffic and edge,0,0,1,0
+2026-02-21,MarketWatch,bluesky,,0,0,0,7
 2026-02-21,Morningstar,gdelt,,0,0,0,11
 2026-02-21,Morningstar,gdelt,Investment firms,1,0,0,0
 2026-02-21,Morningstar,gdelt,Weight loss drugs,1,0,0,0
 2026-02-21,Nikkei Asia,gdelt,,0,0,0,12
 2026-02-21,Nikkei Asia,gdelt,"Airlines, hotels, travel and casinos",2,0,0,0
 2026-02-21,Nikkei Asia,gdelt,"Gold, silver and platinum",1,0,0,0
+2026-02-21,Reuters,bluesky,,0,0,0,131
+2026-02-21,Reuters,bluesky,Device protection,1,0,0,0
+2026-02-21,Reuters,bluesky,Firewalls,1,0,0,0
+2026-02-21,Reuters,bluesky,Moon and space stations,1,0,0,0
 2026-02-21,TechCrunch,gdelt,,0,0,0,6
 2026-02-21,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-02-21,TechCrunch,gdelt,Giant cloud companies,0,2,0,0
@@ -106,3 +118,6 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-21,The Verge,gdelt,,0,0,0,7
 2026-02-21,The Verge,gdelt,AI model makers,1,0,0,0
 2026-02-21,The Verge,gdelt,Giant cloud companies,0,0,1,0
+2026-02-21,Wall Street Journal,bluesky,,0,0,0,15
+2026-02-21,Wall Street Journal,bluesky,China internet,1,0,0,0
+2026-02-21,Wall Street Journal,bluesky text,,0,0,0,1

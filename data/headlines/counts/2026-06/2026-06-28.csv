@@ -1,5 +1,10 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-06-28,BBC,gdelt,,0,0,0,82
+2026-06-28,Bloomberg,bluesky,,0,0,0,11
+2026-06-28,Bloomberg,bluesky,Memory chips,0,1,0,0
+2026-06-28,Bloomberg,bluesky,Stock exchanges and data,1,0,0,0
+2026-06-28,Bloomberg,bluesky,Wind and geothermal,1,0,0,0
+2026-06-28,Bloomberg,bluesky text,,0,0,0,2
 2026-06-28,Business Insider,gdelt,,0,0,0,31
 2026-06-28,Business Insider,gdelt,AI processors,0,0,1,0
 2026-06-28,Business Insider,gdelt,Chip factories,0,0,1,0
@@ -34,6 +39,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-28,CNBC,gdelt,Stock exchanges and data,0,0,1,0
 2026-06-28,CNBC,gdelt,Weight loss drugs,1,0,1,0
 2026-06-28,CNN,gdelt,,0,0,0,26
+2026-06-28,Financial Times,bluesky,,0,0,0,28
+2026-06-28,Financial Times,bluesky,AI model makers,2,0,0,0
+2026-06-28,Financial Times,bluesky,Aircraft parts,0,1,0,0
+2026-06-28,Financial Times,bluesky,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-06-28,Financial Times,bluesky,Drones,1,0,0,0
+2026-06-28,Financial Times,bluesky,Giant cloud companies,0,1,0,0
+2026-06-28,Financial Times,bluesky,Oil producers and refiners,2,0,0,0
+2026-06-28,Financial Times,bluesky,Restaurants,0,1,0,0
+2026-06-28,Financial Times,bluesky text,,0,0,0,8
+2026-06-28,Financial Times,bluesky text,AI model makers,1,0,0,0
+2026-06-28,Financial Times,bluesky text,Ads and social media,1,0,0,0
+2026-06-28,Financial Times,bluesky text,Big defense,1,0,0,0
+2026-06-28,Financial Times,bluesky text,News and TV,1,0,0,0
 2026-06-28,Forbes,gdelt,,0,0,0,90
 2026-06-28,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-06-28,Forbes,gdelt,AI model makers,2,0,0,0
@@ -85,6 +103,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-28,New York Times,gdelt,,0,0,0,2
 2026-06-28,Nikkei Asia,gdelt,,0,0,0,12
 2026-06-28,Nikkei Asia,gdelt,Business services,0,0,1,0
+2026-06-28,Reuters,bluesky,,0,0,0,42
+2026-06-28,Reuters,bluesky,AI model makers,1,0,0,0
+2026-06-28,Reuters,bluesky,AI processors,0,1,0,0
+2026-06-28,Reuters,bluesky,Industrial supplies,1,0,0,0
+2026-06-28,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-06-28,Reuters,bluesky,Regular utilities,1,0,0,0
+2026-06-28,Reuters,bluesky,Self-driving,1,0,0,0
+2026-06-28,Reuters,bluesky text,,0,0,0,1
 2026-06-28,Reuters,gdelt,,0,0,0,1
 2026-06-28,TechCrunch,gdelt,,0,0,0,7
 2026-06-28,TechCrunch,gdelt,AI processors,0,1,0,0
@@ -114,3 +140,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-28,The Verge,gdelt,Device protection,1,0,0,0
 2026-06-28,The Verge,gdelt,Finding weak spots,1,0,0,0
 2026-06-28,The Verge,gdelt,Firewalls,1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,,0,0,0,37
+2026-06-28,Wall Street Journal,bluesky,AI model makers,4,0,0,0
+2026-06-28,Wall Street Journal,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,Clean water,1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,Cloud and remote access security,1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,Data protection and backup,1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,Device protection,1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,Electric cars,0,1,0,0
+2026-06-28,Wall Street Journal,bluesky,Finding weak spots,1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,Firewalls,1,0,0,0
+2026-06-28,Wall Street Journal,bluesky,Medical devices,0,1,0,0
+2026-06-28,Wall Street Journal,bluesky,Self-driving,1,0,0,0

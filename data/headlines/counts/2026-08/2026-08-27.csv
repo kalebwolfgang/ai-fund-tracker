@@ -8,6 +8,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-27,BBC,gdelt,Finding weak spots,1,0,0,0
 2026-08-27,BBC,gdelt,Giant cloud companies,0,1,0,0
 2026-08-27,BBC,gdelt,Nuclear plant owners,1,0,0,0
+2026-08-27,Bloomberg,bluesky,,0,0,0,39
+2026-08-27,Bloomberg,bluesky,AI model makers,1,0,0,0
+2026-08-27,Bloomberg,bluesky,Ads and social media,1,0,0,0
+2026-08-27,Bloomberg,bluesky,Natural gas,1,0,0,0
+2026-08-27,Bloomberg,bluesky,Nuclear plant owners,1,0,0,0
+2026-08-27,Bloomberg,bluesky,Oil producers and refiners,1,0,0,0
+2026-08-27,Bloomberg,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-08-27,Bloomberg,bluesky,Rockets,0,1,0,0
+2026-08-27,Bloomberg,bluesky,Solar,1,0,0,0
+2026-08-27,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-08-27,Bloomberg,bluesky,Wind and geothermal,1,0,0,0
+2026-08-27,Bloomberg,bluesky text,,0,0,0,7
+2026-08-27,Bloomberg,bluesky text,AI processors,0,1,0,0
 2026-08-27,Business Insider,gdelt,,0,0,0,57
 2026-08-27,Business Insider,gdelt,AI agents and automation,1,0,0,0
 2026-08-27,Business Insider,gdelt,AI model makers,3,0,0,0
@@ -78,6 +91,19 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-27,CNN,gdelt,Rockets,0,0,2,0
 2026-08-27,CNN,gdelt,Vaccines,2,0,0,0
 2026-08-27,CNN,gdelt,Weight loss drugs,0,0,2,0
+2026-08-27,Financial Times,bluesky,,0,0,0,43
+2026-08-27,Financial Times,bluesky,3D printing,1,0,0,0
+2026-08-27,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-08-27,Financial Times,bluesky,Big banks,1,0,0,0
+2026-08-27,Financial Times,bluesky,Clean water,1,0,0,0
+2026-08-27,Financial Times,bluesky,Crypto and trading apps,2,0,0,0
+2026-08-27,Financial Times,bluesky,Drones,1,0,0,0
+2026-08-27,Financial Times,bluesky,Factory automation,1,0,0,0
+2026-08-27,Financial Times,bluesky,Investment firms,1,0,0,0
+2026-08-27,Financial Times,bluesky text,,0,0,0,12
+2026-08-27,Financial Times,bluesky text,AI model makers,1,0,0,0
+2026-08-27,Financial Times,bluesky text,Investment firms,1,0,0,0
+2026-08-27,Financial Times,bluesky text,"Railroads, trucking and shipping",1,0,0,0
 2026-08-27,Forbes,gdelt,,0,0,0,191
 2026-08-27,Forbes,gdelt,AI agents and automation,3,0,0,0
 2026-08-27,Forbes,gdelt,AI and online health,1,0,0,0
@@ -216,6 +242,45 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-27,Nikkei Asia,gdelt,IT services,0,1,0,0
 2026-08-27,Nikkei Asia,gdelt,Memory chips,2,0,0,0
 2026-08-27,Nikkei Asia,gdelt,Self-driving,1,0,0,0
+2026-08-27,Reuters,bluesky,,0,0,0,168
+2026-08-27,Reuters,bluesky,AI agents and automation,2,0,0,0
+2026-08-27,Reuters,bluesky,AI model makers,6,0,0,0
+2026-08-27,Reuters,bluesky,AI processors,1,6,0,0
+2026-08-27,Reuters,bluesky,Big banks,1,1,0,0
+2026-08-27,Reuters,bluesky,Big defense,0,1,0,0
+2026-08-27,Reuters,bluesky,Big drug makers,4,0,0,0
+2026-08-27,Reuters,bluesky,Brain drugs,1,0,0,0
+2026-08-27,Reuters,bluesky,Business apps,0,1,0,0
+2026-08-27,Reuters,bluesky,Card payments,1,0,0,0
+2026-08-27,Reuters,bluesky,Coding tools,1,0,0,0
+2026-08-27,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-08-27,Reuters,bluesky,Data protection and backup,1,0,0,0
+2026-08-27,Reuters,bluesky,Device protection,1,0,0,0
+2026-08-27,Reuters,bluesky,Drones,2,0,0,0
+2026-08-27,Reuters,bluesky,Electric cars,0,1,0,0
+2026-08-27,Reuters,bluesky,Factory automation,1,0,0,0
+2026-08-27,Reuters,bluesky,Flash and hard drives,1,0,0,0
+2026-08-27,Reuters,bluesky,"Food, drinks and tobacco",0,1,0,0
+2026-08-27,Reuters,bluesky,Games and streaming,0,1,0,0
+2026-08-27,Reuters,bluesky,Giant cloud companies,0,2,0,0
+2026-08-27,Reuters,bluesky,Grid equipment,0,1,0,0
+2026-08-27,Reuters,bluesky,Immune system drugs,0,1,0,0
+2026-08-27,Reuters,bluesky,Insurance,1,0,0,0
+2026-08-27,Reuters,bluesky,Memory chips,1,0,0,0
+2026-08-27,Reuters,bluesky,Natural gas,1,0,0,0
+2026-08-27,Reuters,bluesky,News and TV,0,1,0,0
+2026-08-27,Reuters,bluesky,Nuclear plant owners,1,0,0,0
+2026-08-27,Reuters,bluesky,Oil producers and refiners,6,0,0,0
+2026-08-27,Reuters,bluesky,Online shopping,0,1,0,0
+2026-08-27,Reuters,bluesky,"Railroads, trucking and shipping",2,0,0,0
+2026-08-27,Reuters,bluesky,Ride share and delivery,0,1,0,0
+2026-08-27,Reuters,bluesky,Rockets,0,1,0,0
+2026-08-27,Reuters,bluesky,Stock exchanges and data,1,0,0,0
+2026-08-27,Reuters,bluesky,Stores,1,0,0,0
+2026-08-27,Reuters,bluesky,Vaccines,1,0,0,0
+2026-08-27,Reuters,bluesky,Weight loss drugs,1,0,0,0
+2026-08-27,Reuters,bluesky text,,0,0,0,9
+2026-08-27,Reuters,bluesky text,Factory automation,1,0,0,0
 2026-08-27,TechCrunch,gdelt,,0,0,0,22
 2026-08-27,TechCrunch,gdelt,AI agents and automation,1,0,0,0
 2026-08-27,TechCrunch,gdelt,AI model makers,5,0,0,0
@@ -259,3 +324,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-27,The Verge,gdelt,Giant cloud companies,0,1,1,0
 2026-08-27,The Verge,gdelt,Nuclear plant owners,1,0,0,0
 2026-08-27,The Verge,gdelt,Screens and displays,2,0,0,0
+2026-08-27,Wall Street Journal,bluesky,,0,0,0,42
+2026-08-27,Wall Street Journal,bluesky,AI processors,1,1,0,0
+2026-08-27,Wall Street Journal,bluesky,Big drug makers,1,0,0,0
+2026-08-27,Wall Street Journal,bluesky,Cancer drugs,1,0,0,0
+2026-08-27,Wall Street Journal,bluesky,Crypto and trading apps,1,0,0,0
+2026-08-27,Wall Street Journal,bluesky,Stock exchanges and data,1,0,0,0
+2026-08-27,Wall Street Journal,bluesky,Weight loss drugs,0,1,0,0
+2026-08-27,Wall Street Journal,bluesky text,,0,0,0,2
+2026-08-27,Wall Street Journal,bluesky text,Clean water,1,0,0,0

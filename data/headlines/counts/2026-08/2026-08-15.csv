@@ -3,6 +3,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-15,BBC,gdelt,Big defense,1,0,0,0
 2026-08-15,BBC,gdelt,Data protection and backup,1,0,0,0
 2026-08-15,BBC,gdelt,Restaurants,0,1,0,0
+2026-08-15,Bloomberg,bluesky,,0,0,0,43
+2026-08-15,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-08-15,Bloomberg,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-08-15,Bloomberg,bluesky,Nuclear plant owners,1,0,0,0
+2026-08-15,Bloomberg,bluesky,Rockets,0,1,0,0
+2026-08-15,Bloomberg,bluesky,Stock exchanges and data,1,0,0,0
 2026-08-15,Business Insider,gdelt,,0,0,0,33
 2026-08-15,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-08-15,Business Insider,gdelt,AI processors,0,0,2,0
@@ -31,6 +37,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-15,CNN,gdelt,AI model makers,1,0,0,0
 2026-08-15,CNN,gdelt,"Railroads, trucking and shipping",0,0,2,0
 2026-08-15,CNN,gdelt,Stores,0,0,1,0
+2026-08-15,Financial Times,bluesky,,0,0,0,21
+2026-08-15,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-08-15,Financial Times,bluesky text,,0,0,0,4
+2026-08-15,Financial Times,bluesky text,Data center landlords,1,0,0,0
 2026-08-15,Forbes,gdelt,,0,0,0,81
 2026-08-15,Forbes,gdelt,AI decision software,0,1,0,0
 2026-08-15,Forbes,gdelt,AI processors,0,0,1,0
@@ -87,6 +97,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-15,New York Times,gdelt,,0,0,0,13
 2026-08-15,Nikkei Asia,gdelt,,0,0,0,15
 2026-08-15,Nikkei Asia,gdelt,"Household, beauty and toy brands",0,0,1,0
+2026-08-15,Reuters,bluesky,,0,0,0,25
+2026-08-15,Reuters,bluesky,Natural gas,1,0,0,0
+2026-08-15,Reuters,bluesky,Nuclear plant owners,1,0,0,0
+2026-08-15,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-08-15,Reuters,bluesky,Stock exchanges and data,1,0,0,0
 2026-08-15,TechCrunch,gdelt,,0,0,0,6
 2026-08-15,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-08-15,TechCrunch,gdelt,Business apps,0,1,0,0
@@ -109,3 +124,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-15,The Guardian,gdelt,Weight loss drugs,1,0,0,0
 2026-08-15,The Verge,gdelt,,0,0,0,14
 2026-08-15,The Verge,gdelt,AI model makers,1,0,0,0
+2026-08-15,Wall Street Journal,bluesky,,0,0,0,18
+2026-08-15,Wall Street Journal,bluesky,3D printing,1,0,0,0
+2026-08-15,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-08-15,Wall Street Journal,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-08-15,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-08-15,Wall Street Journal,bluesky,Industrial supplies,1,0,0,0
+2026-08-15,Wall Street Journal,bluesky,On-site power,0,1,0,0
+2026-08-15,Wall Street Journal,bluesky,Smart farm and heavy machines,0,1,0,0
+2026-08-15,Wall Street Journal,bluesky text,,0,0,0,1

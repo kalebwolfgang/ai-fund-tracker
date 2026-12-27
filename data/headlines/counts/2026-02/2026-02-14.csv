@@ -4,6 +4,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-14,BBC,gdelt,"Food, drinks and tobacco",1,0,0,0
 2026-02-14,BBC,gdelt,Oil producers and refiners,1,0,0,0
 2026-02-14,BBC,gdelt,Vaccines,1,0,0,0
+2026-02-14,Bloomberg,bluesky,,0,0,0,28
+2026-02-14,Bloomberg,bluesky,Electric cars,1,0,0,0
+2026-02-14,Bloomberg,bluesky,IT services,0,1,0,0
+2026-02-14,Bloomberg,bluesky,Rockets,0,1,0,0
+2026-02-14,Bloomberg,bluesky text,,0,0,0,3
 2026-02-14,Business Insider,gdelt,,0,0,0,35
 2026-02-14,Business Insider,gdelt,AI processors,0,0,1,0
 2026-02-14,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
@@ -38,6 +43,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-14,CNN,gdelt,Big defense,0,0,1,0
 2026-02-14,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-02-14,CNN,gdelt,Stores,0,0,1,0
+2026-02-14,Financial Times,bluesky,,0,0,0,19
+2026-02-14,Financial Times,bluesky,Big banks,1,0,0,0
+2026-02-14,Financial Times,bluesky,Chip factories,0,1,0,0
+2026-02-14,Financial Times,bluesky,Giant cloud companies,1,0,0,0
+2026-02-14,Financial Times,bluesky text,,0,0,0,4
 2026-02-14,Forbes,gdelt,,0,0,0,95
 2026-02-14,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-02-14,Forbes,gdelt,AI model makers,3,0,0,0
@@ -90,6 +100,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-14,Nikkei Asia,gdelt,,0,0,0,13
 2026-02-14,Nikkei Asia,gdelt,Big defense,1,0,0,0
 2026-02-14,Nikkei Asia,gdelt,Rare earths,1,0,0,0
+2026-02-14,Reuters,bluesky,,0,0,0,143
+2026-02-14,Reuters,bluesky,AI model makers,3,0,0,0
+2026-02-14,Reuters,bluesky,AI processors,0,1,0,0
+2026-02-14,Reuters,bluesky,China internet,1,0,0,0
+2026-02-14,Reuters,bluesky,Rockets,0,1,0,0
+2026-02-14,Reuters,bluesky,Satellite phone service,1,0,0,0
+2026-02-14,Reuters,bluesky text,,0,0,0,2
 2026-02-14,TechCrunch,gdelt,,0,0,0,7
 2026-02-14,TechCrunch,gdelt,AI model makers,0,0,1,0
 2026-02-14,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -108,3 +125,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-02-14,The Verge,gdelt,Games and streaming,0,1,0,0
 2026-02-14,The Verge,gdelt,Giant cloud companies,1,0,0,0
 2026-02-14,The Verge,gdelt,Oil producers and refiners,0,0,1,0
+2026-02-14,Wall Street Journal,bluesky,,0,0,0,32
+2026-02-14,Wall Street Journal,bluesky,AI model makers,2,0,0,0
+2026-02-14,Wall Street Journal,bluesky,Big drug makers,1,0,0,0
+2026-02-14,Wall Street Journal,bluesky,Electric cars,1,0,0,0
+2026-02-14,Wall Street Journal,bluesky,Investment firms,0,1,0,0
+2026-02-14,Wall Street Journal,bluesky,Weight loss drugs,1,0,0,0
+2026-02-14,Wall Street Journal,bluesky text,,0,0,0,7

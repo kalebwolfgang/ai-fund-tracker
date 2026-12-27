@@ -5,6 +5,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-11,BBC,gdelt,Data center landlords,2,0,0,0
 2026-10-11,BBC,gdelt,Giant cloud companies,0,0,1,0
 2026-10-11,BBC,gdelt,Homebuilders and building supplies,1,0,0,0
+2026-10-11,Bloomberg,bluesky,,0,0,0,33
+2026-10-11,Bloomberg,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-11,Bloomberg,bluesky,Data center landlords,1,0,0,0
+2026-10-11,Bloomberg,bluesky,Electric cars,1,1,0,0
+2026-10-11,Bloomberg,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-10-11,Bloomberg,bluesky,Regular utilities,0,1,0,0
+2026-10-11,Bloomberg,bluesky,Stock exchanges and data,1,0,0,0
 2026-10-11,Business Insider,gdelt,,0,0,0,33
 2026-10-11,Business Insider,gdelt,AI agents and automation,2,0,0,0
 2026-10-11,Business Insider,gdelt,AI model makers,1,0,0,0
@@ -32,6 +39,7 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-11,CNBC,gdelt,Oil producers and refiners,1,0,0,0
 2026-10-11,CNBC,gdelt,Stock exchanges and data,1,0,0,0
 2026-10-11,CNBC,gdelt,Stores,0,0,1,0
+2026-10-11,Financial Times,bluesky text,,0,0,0,10
 2026-10-11,Forbes,gdelt,,0,0,0,1
 2026-10-11,Fortune,gdelt,,0,0,0,23
 2026-10-11,Fortune,gdelt,AI processors,0,0,1,0
@@ -55,6 +63,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-11,Nikkei Asia,gdelt,Next-generation batteries,1,0,0,0
 2026-10-11,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
 2026-10-11,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-10-11,Reuters,bluesky,,0,0,0,62
+2026-10-11,Reuters,bluesky,AI model makers,3,0,0,0
+2026-10-11,Reuters,bluesky,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-10-11,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-10-11,Reuters,bluesky,Electric cars,1,1,0,0
+2026-10-11,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-10-11,Reuters,bluesky,"Railroads, trucking and shipping",2,0,0,0
+2026-10-11,Reuters,bluesky,Satellite phone service,1,0,0,0
 2026-10-11,TechCrunch,gdelt,,0,0,0,11
 2026-10-11,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-10-11,TechCrunch,gdelt,AI processors,0,0,2,0
@@ -77,3 +93,5 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-11,The Guardian,gdelt,Vaccines,1,0,0,0
 2026-10-11,The Verge,gdelt,,0,0,0,12
 2026-10-11,The Verge,gdelt,Giant cloud companies,0,0,1,0
+2026-10-11,Wall Street Journal,bluesky,,0,0,0,22
+2026-10-11,Wall Street Journal,bluesky text,,0,0,0,3

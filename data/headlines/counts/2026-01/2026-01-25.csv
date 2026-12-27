@@ -4,6 +4,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-25,BBC,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-01-25,BBC,gdelt,Wind and geothermal,1,0,0,0
 2026-01-25,Barron's,gdelt,,0,0,0,1
+2026-01-25,Bloomberg,bluesky,,0,0,0,29
+2026-01-25,Bloomberg,bluesky,Cancer drugs,1,0,0,0
+2026-01-25,Bloomberg,bluesky,Natural gas,1,0,0,0
+2026-01-25,Bloomberg,bluesky text,,0,0,0,1
+2026-01-25,Bloomberg,bluesky text,"Gold, silver and platinum",1,0,0,0
 2026-01-25,Bloomberg,gdelt,,0,0,0,53
 2026-01-25,Bloomberg,gdelt,AI processors,0,1,1,0
 2026-01-25,Bloomberg,gdelt,Card payments,1,0,0,0
@@ -81,6 +86,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-25,CNN,gdelt,,0,0,0,27
 2026-01-25,CNN,gdelt,"Gold, silver and platinum",1,0,0,0
 2026-01-25,CNN,gdelt,Regular utilities,1,0,0,0
+2026-01-25,Financial Times,bluesky,,0,0,0,23
+2026-01-25,Financial Times,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-25,Financial Times,bluesky,Memory chips,1,0,0,0
+2026-01-25,Financial Times,bluesky text,,0,0,0,6
+2026-01-25,Financial Times,bluesky text,"Gold, silver and platinum",1,0,0,0
 2026-01-25,Forbes,gdelt,,0,0,0,110
 2026-01-25,Forbes,gdelt,AI model makers,4,0,0,0
 2026-01-25,Forbes,gdelt,AI processors,0,0,2,0
@@ -132,6 +142,22 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-25,Nikkei Asia,gdelt,Crypto and trading apps,1,0,0,0
 2026-01-25,Nikkei Asia,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
 2026-01-25,Nikkei Asia,gdelt,Weight loss drugs,1,0,0,0
+2026-01-25,Reuters,bluesky,,0,0,0,100
+2026-01-25,Reuters,bluesky,AI processors,0,1,0,0
+2026-01-25,Reuters,bluesky,Aircraft parts,0,1,0,0
+2026-01-25,Reuters,bluesky,Big banks,0,1,0,0
+2026-01-25,Reuters,bluesky,Cancer drugs,0,1,0,0
+2026-01-25,Reuters,bluesky,Chip materials,0,1,0,0
+2026-01-25,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-01-25,Reuters,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-01-25,Reuters,bluesky,Grid builders,1,0,0,0
+2026-01-25,Reuters,bluesky,Memory chips,1,0,0,0
+2026-01-25,Reuters,bluesky,Oil field services,1,0,0,0
+2026-01-25,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-01-25,Reuters,bluesky,"Railroads, trucking and shipping",2,0,0,0
+2026-01-25,Reuters,bluesky,Regular utilities,1,0,0,0
+2026-01-25,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-01-25,Reuters,bluesky,Wind and geothermal,1,0,0,0
 2026-01-25,Reuters,gdelt,,0,0,0,1
 2026-01-25,TechCrunch,gdelt,,0,0,0,7
 2026-01-25,TechCrunch,gdelt,AI model makers,2,0,0,0
@@ -153,3 +179,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-01-25,The Guardian,gdelt,Wind and geothermal,1,0,0,0
 2026-01-25,The Verge,gdelt,,0,0,0,7
 2026-01-25,The Verge,gdelt,AI processors,0,1,0,0
+2026-01-25,Wall Street Journal,bluesky,,0,0,0,39
+2026-01-25,Wall Street Journal,bluesky,Big defense,1,0,0,0
+2026-01-25,Wall Street Journal,bluesky,Big drug makers,1,0,0,0
+2026-01-25,Wall Street Journal,bluesky,Business apps,1,0,0,0
+2026-01-25,Wall Street Journal,bluesky,Cancer drugs,0,1,0,0
+2026-01-25,Wall Street Journal,bluesky,Industry software,1,0,0,0
+2026-01-25,Wall Street Journal,bluesky,News and TV,1,0,0,0
+2026-01-25,Wall Street Journal,bluesky text,,0,0,0,4

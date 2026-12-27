@@ -12,6 +12,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-07,BBC,gdelt,Phone and cable companies,0,0,1,0
 2026-09-07,BBC,gdelt,Voice and customer service AI,1,0,0,0
 2026-09-07,BBC,gdelt,Wind and geothermal,1,0,0,0
+2026-09-07,Bloomberg,bluesky,,0,0,0,34
+2026-09-07,Bloomberg,bluesky,AI model makers,2,0,0,0
+2026-09-07,Bloomberg,bluesky,Aircraft parts,0,1,0,0
+2026-09-07,Bloomberg,bluesky,Grid builders,1,0,0,0
+2026-09-07,Bloomberg,bluesky,Grid equipment,1,0,0,0
+2026-09-07,Bloomberg,bluesky,Investment firms,1,0,0,0
+2026-09-07,Bloomberg,bluesky,Oil producers and refiners,3,0,0,0
+2026-09-07,Bloomberg,bluesky,"Steel, copper, aluminum and coal",2,0,0,0
+2026-09-07,Bloomberg,bluesky text,,0,0,0,3
+2026-09-07,Bloomberg,bluesky text,AI drug discovery,0,1,0,0
+2026-09-07,Bloomberg,bluesky text,Investment firms,1,0,0,0
 2026-09-07,Business Insider,gdelt,,0,0,0,38
 2026-09-07,Business Insider,gdelt,AI model makers,2,0,0,0
 2026-09-07,Business Insider,gdelt,AI processors,0,1,0,0
@@ -48,6 +59,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-07,CNN,gdelt,Natural gas,1,0,0,0
 2026-09-07,CNN,gdelt,Oil producers and refiners,1,0,1,0
 2026-09-07,CNN,gdelt,Stores,0,0,1,0
+2026-09-07,Financial Times,bluesky,,0,0,0,33
+2026-09-07,Financial Times,bluesky,Aircraft parts,0,1,0,0
+2026-09-07,Financial Times,bluesky,Oil producers and refiners,1,0,0,0
+2026-09-07,Financial Times,bluesky text,,0,0,0,9
+2026-09-07,Financial Times,bluesky text,"Gold, silver and platinum",1,0,0,0
+2026-09-07,Financial Times,bluesky text,Oil field services,1,0,0,0
 2026-09-07,Fortune,gdelt,,0,0,0,20
 2026-09-07,Fortune,gdelt,AI agents and automation,1,0,0,0
 2026-09-07,Fortune,gdelt,AI model makers,1,0,0,0
@@ -80,6 +97,28 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-07,Nikkei Asia,gdelt,Big defense,1,0,1,0
 2026-09-07,Nikkei Asia,gdelt,Drones,1,0,0,0
 2026-09-07,Nikkei Asia,gdelt,Insurance,1,0,0,0
+2026-09-07,Reuters,bluesky,,0,0,0,125
+2026-09-07,Reuters,bluesky,AI model makers,1,0,0,0
+2026-09-07,Reuters,bluesky,Aircraft parts,0,1,0,0
+2026-09-07,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-09-07,Reuters,bluesky,Batteries and storage,1,0,0,0
+2026-09-07,Reuters,bluesky,Big defense,0,1,0,0
+2026-09-07,Reuters,bluesky,Big drug makers,0,2,0,0
+2026-09-07,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-09-07,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-09-07,Reuters,bluesky,Electric cars,1,1,0,0
+2026-09-07,Reuters,bluesky,Factory automation,1,0,0,0
+2026-09-07,Reuters,bluesky,Grid builders,1,0,0,0
+2026-09-07,Reuters,bluesky,Grid equipment,1,0,0,0
+2026-09-07,Reuters,bluesky,"Heart, kidney and liver drugs",2,0,0,0
+2026-09-07,Reuters,bluesky,Insurance,1,0,0,0
+2026-09-07,Reuters,bluesky,Nuclear plant owners,2,0,0,0
+2026-09-07,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-09-07,Reuters,bluesky,Phone and cable companies,1,0,0,0
+2026-09-07,Reuters,bluesky,Rockets,1,0,0,0
+2026-09-07,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-09-07,Reuters,bluesky,Stores,2,0,0,0
+2026-09-07,Reuters,bluesky text,,0,0,0,1
 2026-09-07,TechCrunch,gdelt,,0,0,0,4
 2026-09-07,TechCrunch,gdelt,Giant cloud companies,0,0,1,0
 2026-09-07,The Economist,feed,,0,0,0,1
@@ -103,3 +142,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-07,The Verge,gdelt,Crypto and trading apps,1,0,0,0
 2026-09-07,The Verge,gdelt,Electric cars,0,1,0,0
 2026-09-07,The Verge,gdelt,Giant cloud companies,0,0,1,0
+2026-09-07,Wall Street Journal,bluesky,,0,0,0,36
+2026-09-07,Wall Street Journal,bluesky,AI drug discovery,0,1,0,0
+2026-09-07,Wall Street Journal,bluesky,Big drug makers,0,1,0,0
+2026-09-07,Wall Street Journal,bluesky,Crypto and trading apps,1,0,0,0
+2026-09-07,Wall Street Journal,bluesky,Electric cars,2,0,0,0
+2026-09-07,Wall Street Journal,bluesky,"Heart, kidney and liver drugs",1,0,0,0
+2026-09-07,Wall Street Journal,bluesky,Industrial supplies,1,0,0,0
+2026-09-07,Wall Street Journal,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-09-07,Wall Street Journal,bluesky,Weight loss drugs,1,0,0,0

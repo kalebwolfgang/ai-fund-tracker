@@ -4,6 +4,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-17,BBC,gdelt,Cancer drugs,1,0,0,0
 2026-07-17,BBC,gdelt,Creative software,1,0,0,0
 2026-07-17,BBC,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-07-17,Bloomberg,bluesky,,0,0,0,40
+2026-07-17,Bloomberg,bluesky,On-device AI chips,0,1,0,0
+2026-07-17,Bloomberg,bluesky text,,0,0,0,10
+2026-07-17,Bloomberg,bluesky text,Electric cars,1,0,0,0
+2026-07-17,Bloomberg,bluesky text,Online shopping,1,0,0,0
 2026-07-17,Business Insider,gdelt,,0,0,0,56
 2026-07-17,Business Insider,gdelt,AI agents and automation,1,0,0,0
 2026-07-17,Business Insider,gdelt,AI model makers,4,0,0,0
@@ -91,6 +96,21 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-17,CNN,gdelt,Restaurants,0,1,0,0
 2026-07-17,CNN,gdelt,Rockets,0,0,1,0
 2026-07-17,CNN,gdelt,Stock exchanges and data,2,0,0,0
+2026-07-17,Financial Times,bluesky,,0,0,0,39
+2026-07-17,Financial Times,bluesky,AI model makers,3,0,0,0
+2026-07-17,Financial Times,bluesky,AI processors,0,1,0,0
+2026-07-17,Financial Times,bluesky,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-07-17,Financial Times,bluesky,China internet,1,0,0,0
+2026-07-17,Financial Times,bluesky,Data center landlords,1,0,0,0
+2026-07-17,Financial Times,bluesky,Oil producers and refiners,1,0,0,0
+2026-07-17,Financial Times,bluesky,On-device AI chips,0,1,0,0
+2026-07-17,Financial Times,bluesky,Quantum computers,1,0,0,0
+2026-07-17,Financial Times,bluesky,Rockets,0,1,0,0
+2026-07-17,Financial Times,bluesky text,,0,0,0,8
+2026-07-17,Financial Times,bluesky text,AI model makers,1,0,0,0
+2026-07-17,Financial Times,bluesky text,Ads and social media,1,0,0,0
+2026-07-17,Financial Times,bluesky text,News and TV,1,0,0,0
+2026-07-17,Financial Times,bluesky text,On-device AI chips,0,1,0,0
 2026-07-17,Forbes,gdelt,,0,0,0,234
 2026-07-17,Forbes,gdelt,AI agents and automation,4,0,0,0
 2026-07-17,Forbes,gdelt,AI model makers,3,0,0,0
@@ -207,6 +227,43 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-17,Nikkei Asia,gdelt,Oil producers and refiners,2,0,0,0
 2026-07-17,Nikkei Asia,gdelt,"Railroads, trucking and shipping",1,0,0,0
 2026-07-17,Nikkei Asia,gdelt,Restaurants,0,1,0,0
+2026-07-17,Reuters,bluesky,,0,0,0,177
+2026-07-17,Reuters,bluesky,AI model makers,1,0,0,0
+2026-07-17,Reuters,bluesky,AI processors,1,1,0,0
+2026-07-17,Reuters,bluesky,Aircraft parts,0,1,0,0
+2026-07-17,Reuters,bluesky,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-07-17,Reuters,bluesky,Big banks,1,1,0,0
+2026-07-17,Reuters,bluesky,Big defense,0,1,0,0
+2026-07-17,Reuters,bluesky,Business apps,1,0,0,0
+2026-07-17,Reuters,bluesky,China internet,1,0,0,0
+2026-07-17,Reuters,bluesky,Crypto and trading apps,0,1,0,0
+2026-07-17,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-07-17,Reuters,bluesky,Device protection,1,0,0,0
+2026-07-17,Reuters,bluesky,Electric cars,1,0,0,0
+2026-07-17,Reuters,bluesky,Firewalls,1,0,0,0
+2026-07-17,Reuters,bluesky,Flying taxis,1,0,0,0
+2026-07-17,Reuters,bluesky,Games and streaming,0,2,0,0
+2026-07-17,Reuters,bluesky,Giant cloud companies,1,0,0,0
+2026-07-17,Reuters,bluesky,Grid equipment,0,1,0,0
+2026-07-17,Reuters,bluesky,"Heart, kidney and liver drugs",1,0,0,0
+2026-07-17,Reuters,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-07-17,Reuters,bluesky,Hospitals and health insurers,1,0,0,0
+2026-07-17,Reuters,bluesky,IT services,0,1,0,0
+2026-07-17,Reuters,bluesky,Investment firms,2,0,0,0
+2026-07-17,Reuters,bluesky,Medical devices,1,0,0,0
+2026-07-17,Reuters,bluesky,Oil producers and refiners,3,2,0,0
+2026-07-17,Reuters,bluesky,On-device AI chips,0,2,0,0
+2026-07-17,Reuters,bluesky,Payment apps,1,0,0,0
+2026-07-17,Reuters,bluesky,Phone and cable companies,0,1,0,0
+2026-07-17,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-07-17,Reuters,bluesky,Regional banks,1,1,0,0
+2026-07-17,Reuters,bluesky,Restaurants,1,0,0,0
+2026-07-17,Reuters,bluesky,Ride share and delivery,1,0,0,0
+2026-07-17,Reuters,bluesky,Rockets,2,1,0,0
+2026-07-17,Reuters,bluesky,Self-driving,1,0,0,0
+2026-07-17,Reuters,bluesky,Surgical robots,0,1,0,0
+2026-07-17,Reuters,bluesky,Weight loss drugs,2,0,0,0
+2026-07-17,Reuters,bluesky text,,0,0,0,4
 2026-07-17,TechCrunch,gdelt,,0,0,0,16
 2026-07-17,TechCrunch,gdelt,AI agents and automation,1,0,0,0
 2026-07-17,TechCrunch,gdelt,AI processors,1,0,1,0
@@ -243,3 +300,8 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-07-17,The Verge,gdelt,On-device AI chips,0,3,0,0
 2026-07-17,The Verge,gdelt,Rockets,0,2,1,0
 2026-07-17,The Verge,gdelt,Screens and displays,1,0,0,0
+2026-07-17,Wall Street Journal,bluesky,,0,0,0,13
+2026-07-17,Wall Street Journal,bluesky,Investment firms,1,0,0,0
+2026-07-17,Wall Street Journal,bluesky,Natural gas,1,0,0,0
+2026-07-17,Wall Street Journal,bluesky,Oil producers and refiners,1,0,0,0
+2026-07-17,Wall Street Journal,bluesky,Rare earths,1,0,0,0

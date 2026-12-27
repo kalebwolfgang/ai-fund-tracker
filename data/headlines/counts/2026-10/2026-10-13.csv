@@ -5,6 +5,22 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-13,BBC,gdelt,Device protection,1,0,0,0
 2026-10-13,BBC,gdelt,Firewalls,1,0,0,0
 2026-10-13,BBC,gdelt,Vaccines,1,0,0,0
+2026-10-13,Bloomberg,bluesky,,0,0,0,53
+2026-10-13,Bloomberg,bluesky,AI model makers,1,0,0,0
+2026-10-13,Bloomberg,bluesky,Ads and social media,0,1,0,0
+2026-10-13,Bloomberg,bluesky,Big banks,0,1,0,0
+2026-10-13,Bloomberg,bluesky,Big drug makers,1,0,0,0
+2026-10-13,Bloomberg,bluesky,Crypto and trading apps,1,0,0,0
+2026-10-13,Bloomberg,bluesky,Investment firms,0,1,0,0
+2026-10-13,Bloomberg,bluesky,Natural gas,1,0,0,0
+2026-10-13,Bloomberg,bluesky,Phone and cable companies,0,1,0,0
+2026-10-13,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-10-13,Bloomberg,bluesky,Weight loss drugs,1,0,0,0
+2026-10-13,Bloomberg,bluesky,Wind and geothermal,1,0,0,0
+2026-10-13,Bloomberg,bluesky text,,0,0,0,8
+2026-10-13,Bloomberg,bluesky text,Big banks,1,0,0,0
+2026-10-13,Bloomberg,bluesky text,Giant cloud companies,0,1,0,0
+2026-10-13,Bloomberg,bluesky text,On-device AI chips,0,1,0,0
 2026-10-13,Business Insider,gdelt,,0,0,0,58
 2026-10-13,Business Insider,gdelt,AI agents and automation,2,0,0,0
 2026-10-13,Business Insider,gdelt,AI model makers,3,0,0,0
@@ -71,6 +87,20 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-13,CNBC,gdelt,Stores,0,0,2,0
 2026-10-13,CNBC,gdelt,Weight loss drugs,1,0,0,0
 2026-10-13,CNN,gdelt,,0,0,0,1
+2026-10-13,Financial Times,bluesky,,0,0,0,38
+2026-10-13,Financial Times,bluesky,AI agents and automation,1,0,0,0
+2026-10-13,Financial Times,bluesky,AI model makers,2,0,0,0
+2026-10-13,Financial Times,bluesky,Big banks,1,2,0,0
+2026-10-13,Financial Times,bluesky,Cloud and remote access security,1,0,0,0
+2026-10-13,Financial Times,bluesky,Crypto and trading apps,1,0,0,0
+2026-10-13,Financial Times,bluesky,Data protection and backup,1,0,0,0
+2026-10-13,Financial Times,bluesky,Device protection,2,0,0,0
+2026-10-13,Financial Times,bluesky,Finding weak spots,1,0,0,0
+2026-10-13,Financial Times,bluesky,Firewalls,2,0,0,0
+2026-10-13,Financial Times,bluesky,Investment firms,0,1,0,0
+2026-10-13,Financial Times,bluesky text,,0,0,0,13
+2026-10-13,Financial Times,bluesky text,AI model makers,1,0,0,0
+2026-10-13,Financial Times,bluesky text,Big banks,1,2,0,0
 2026-10-13,Forbes,gdelt,,0,0,0,65
 2026-10-13,Forbes,gdelt,AI agents and automation,3,0,0,0
 2026-10-13,Forbes,gdelt,Big banks,0,0,1,0
@@ -155,6 +185,7 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-13,Los Angeles Times,gdelt,Self-driving,1,0,0,0
 2026-10-13,Los Angeles Times,gdelt,Stores,2,0,0,0
 2026-10-13,Los Angeles Times,gdelt,Warehouse robots,0,0,1,0
+2026-10-13,MarketWatch,bluesky text,,0,0,0,1
 2026-10-13,Morningstar,gdelt,,0,0,0,23
 2026-10-13,Morningstar,gdelt,AI processors,2,0,1,0
 2026-10-13,Morningstar,gdelt,Big defense,0,1,0,0
@@ -191,6 +222,46 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-13,Nikkei Asia,gdelt,Phone and cable companies,0,1,0,0
 2026-10-13,Nikkei Asia,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
 2026-10-13,Nikkei Asia,gdelt,Wind and geothermal,1,0,0,0
+2026-10-13,Reuters,bluesky,,0,0,0,202
+2026-10-13,Reuters,bluesky,AI model makers,6,1,0,0
+2026-10-13,Reuters,bluesky,AI processors,1,0,0,0
+2026-10-13,Reuters,bluesky,AI servers,0,1,0,0
+2026-10-13,Reuters,bluesky,Ads and social media,0,1,0,0
+2026-10-13,Reuters,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-10-13,Reuters,bluesky,Big banks,4,1,0,0
+2026-10-13,Reuters,bluesky,Big drug makers,2,2,0,0
+2026-10-13,Reuters,bluesky,China internet,0,1,0,0
+2026-10-13,Reuters,bluesky,Cloud and remote access security,2,0,0,0
+2026-10-13,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-10-13,Reuters,bluesky,Data protection and backup,2,0,0,0
+2026-10-13,Reuters,bluesky,Device protection,2,0,0,0
+2026-10-13,Reuters,bluesky,Electric cars,3,3,0,0
+2026-10-13,Reuters,bluesky,Everyday chips,1,1,0,0
+2026-10-13,Reuters,bluesky,Fiber and cable,2,0,0,0
+2026-10-13,Reuters,bluesky,Finding weak spots,4,0,0,0
+2026-10-13,Reuters,bluesky,Firewalls,2,0,0,0
+2026-10-13,Reuters,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-10-13,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-10-13,Reuters,bluesky,Grid builders,1,0,0,0
+2026-10-13,Reuters,bluesky,IT services,1,0,0,0
+2026-10-13,Reuters,bluesky,Insurance,1,0,0,0
+2026-10-13,Reuters,bluesky,Investment firms,2,0,0,0
+2026-10-13,Reuters,bluesky,Natural gas,1,0,0,0
+2026-10-13,Reuters,bluesky,News and TV,1,0,0,0
+2026-10-13,Reuters,bluesky,Oil producers and refiners,6,1,0,0
+2026-10-13,Reuters,bluesky,Online shopping,1,0,0,0
+2026-10-13,Reuters,bluesky,Payment apps,1,0,0,0
+2026-10-13,Reuters,bluesky,Phone and cable companies,0,3,0,0
+2026-10-13,Reuters,bluesky,"Railroads, trucking and shipping",4,0,0,0
+2026-10-13,Reuters,bluesky,Regular utilities,0,1,0,0
+2026-10-13,Reuters,bluesky,Satellite phone service,1,1,0,0
+2026-10-13,Reuters,bluesky,Smart farm and heavy machines,1,0,0,0
+2026-10-13,Reuters,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-10-13,Reuters,bluesky,Stock exchanges and data,0,1,0,0
+2026-10-13,Reuters,bluesky,Stores,0,1,0,0
+2026-10-13,Reuters,bluesky,Vaccines,1,0,0,0
+2026-10-13,Reuters,bluesky,Weight loss drugs,2,0,0,0
+2026-10-13,Reuters,bluesky text,,0,0,0,6
 2026-10-13,TechCrunch,gdelt,,0,0,0,30
 2026-10-13,TechCrunch,gdelt,AI agents and automation,2,0,0,0
 2026-10-13,TechCrunch,gdelt,AI model makers,4,0,0,0
@@ -245,3 +316,13 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-10-13,The Verge,gdelt,"Household, beauty and toy brands",0,0,4,0
 2026-10-13,The Verge,gdelt,On-device AI chips,0,1,0,0
 2026-10-13,The Verge,gdelt,Online shopping,0,1,0,0
+2026-10-13,Wall Street Journal,bluesky,,0,0,0,50
+2026-10-13,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-10-13,Wall Street Journal,bluesky,Big banks,0,1,0,0
+2026-10-13,Wall Street Journal,bluesky,Big drug makers,1,0,0,0
+2026-10-13,Wall Street Journal,bluesky,Defense electronics,1,0,0,0
+2026-10-13,Wall Street Journal,bluesky,Electric cars,1,0,0,0
+2026-10-13,Wall Street Journal,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-10-13,Wall Street Journal,bluesky,Hospitals and health insurers,0,2,0,0
+2026-10-13,Wall Street Journal,bluesky text,,0,0,0,17
+2026-10-13,Wall Street Journal,bluesky text,"Food, drinks and tobacco",1,0,0,0

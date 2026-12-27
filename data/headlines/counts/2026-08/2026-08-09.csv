@@ -2,6 +2,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-09,BBC,gdelt,,0,0,0,69
 2026-08-09,BBC,gdelt,Big defense,1,0,0,0
 2026-08-09,BBC,gdelt,Regular utilities,2,0,0,0
+2026-08-09,Bloomberg,bluesky,,0,0,0,9
+2026-08-09,Bloomberg,bluesky,Oil producers and refiners,1,0,0,0
+2026-08-09,Bloomberg,bluesky,Solar,1,0,0,0
 2026-08-09,Business Insider,gdelt,,0,0,0,32
 2026-08-09,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-08-09,Business Insider,gdelt,AI processors,0,0,1,0
@@ -37,6 +40,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-09,CNN,gdelt,Firewalls,1,0,0,0
 2026-08-09,CNN,gdelt,Giant cloud companies,0,0,1,0
 2026-08-09,CNN,gdelt,Vaccines,1,0,0,0
+2026-08-09,Financial Times,bluesky,,0,0,0,19
+2026-08-09,Financial Times,bluesky text,,0,0,0,7
+2026-08-09,Financial Times,bluesky text,Insurance,0,1,0,0
 2026-08-09,Forbes,gdelt,,0,0,0,93
 2026-08-09,Forbes,gdelt,AI agents and automation,3,0,0,0
 2026-08-09,Forbes,gdelt,AI cloud renters,1,0,0,0
@@ -97,6 +103,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-09,Nikkei Asia,gdelt,Finding weak spots,1,0,0,0
 2026-08-09,Nikkei Asia,gdelt,Firewalls,1,0,0,0
 2026-08-09,Nikkei Asia,gdelt,"Household, beauty and toy brands",0,1,0,0
+2026-08-09,Reuters,bluesky,,0,0,0,37
+2026-08-09,Reuters,bluesky,Ads and social media,1,0,0,0
+2026-08-09,Reuters,bluesky,Big defense,1,0,0,0
+2026-08-09,Reuters,bluesky,China internet,1,0,0,0
+2026-08-09,Reuters,bluesky,Device protection,1,0,0,0
+2026-08-09,Reuters,bluesky,Factory automation,1,0,0,0
+2026-08-09,Reuters,bluesky,Firewalls,1,0,0,0
+2026-08-09,Reuters,bluesky,Memory chips,1,0,0,0
+2026-08-09,Reuters,bluesky,News and TV,1,0,0,0
+2026-08-09,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-08-09,Reuters,bluesky,Warehouse robots,0,1,0,0
 2026-08-09,TechCrunch,gdelt,,0,0,0,7
 2026-08-09,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-08-09,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -116,3 +133,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-08-09,The Verge,gdelt,,0,0,0,7
 2026-08-09,The Verge,gdelt,Business apps,0,1,0,0
 2026-08-09,The Verge,gdelt,Card payments,0,0,1,0
+2026-08-09,Wall Street Journal,bluesky,,0,0,0,21
+2026-08-09,Wall Street Journal,bluesky,AI and online health,1,0,0,0
+2026-08-09,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-08-09,Wall Street Journal,bluesky,Chip materials,0,1,0,0
+2026-08-09,Wall Street Journal,bluesky,Data center builders,1,0,0,0
+2026-08-09,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-08-09,Wall Street Journal,bluesky,"Food, drinks and tobacco",0,1,0,0
+2026-08-09,Wall Street Journal,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-08-09,Wall Street Journal,bluesky,"Household, beauty and toy brands",1,0,0,0
+2026-08-09,Wall Street Journal,bluesky,Memory chips,1,0,0,0
+2026-08-09,Wall Street Journal,bluesky,Oil producers and refiners,1,0,0,0

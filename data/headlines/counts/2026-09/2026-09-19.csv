@@ -4,6 +4,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-19,BBC,gdelt,Firewalls,1,0,0,0
 2026-09-19,BBC,gdelt,Giant cloud companies,0,1,0,0
 2026-09-19,BBC,gdelt,Stores,1,0,0,0
+2026-09-19,Bloomberg,bluesky,,0,0,0,30
+2026-09-19,Bloomberg,bluesky,Data center landlords,1,0,0,0
+2026-09-19,Bloomberg,bluesky,Giant cloud companies,1,0,0,0
+2026-09-19,Bloomberg,bluesky,Investment firms,0,1,0,0
+2026-09-19,Bloomberg,bluesky text,,0,0,0,1
+2026-09-19,Bloomberg,bluesky text,Investment firms,1,0,0,0
 2026-09-19,Business Insider,gdelt,,0,0,0,31
 2026-09-19,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-09-19,Business Insider,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
@@ -33,6 +39,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-19,CNN,gdelt,Giant cloud companies,0,2,0,0
 2026-09-19,CNN,gdelt,Insurance,0,0,1,0
 2026-09-19,CNN,gdelt,Nuclear plant owners,1,0,0,0
+2026-09-19,Financial Times,bluesky,,0,0,0,18
+2026-09-19,Financial Times,bluesky,AI model makers,2,0,0,0
+2026-09-19,Financial Times,bluesky,Homebuilders and building supplies,1,0,0,0
+2026-09-19,Financial Times,bluesky text,,0,0,0,5
 2026-09-19,Fortune,gdelt,,0,0,0,27
 2026-09-19,Fortune,gdelt,AI agents and automation,1,0,0,0
 2026-09-19,Fortune,gdelt,AI model makers,2,0,0,0
@@ -68,6 +78,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-19,Nikkei Asia,gdelt,,0,0,0,10
 2026-09-19,Nikkei Asia,gdelt,Data center landlords,1,0,0,0
 2026-09-19,Nikkei Asia,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
+2026-09-19,Reuters,bluesky,,0,0,0,33
+2026-09-19,Reuters,bluesky,Big banks,0,1,0,0
+2026-09-19,Reuters,bluesky,Big defense,1,0,0,0
+2026-09-19,Reuters,bluesky,China internet,1,1,0,0
+2026-09-19,Reuters,bluesky,Data center landlords,1,0,0,0
+2026-09-19,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-09-19,Reuters,bluesky,Oil producers and refiners,1,0,0,0
+2026-09-19,Reuters,bluesky,Ride share and delivery,0,1,0,0
 2026-09-19,TechCrunch,gdelt,,0,0,0,8
 2026-09-19,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-09-19,TechCrunch,gdelt,Giant cloud companies,0,1,1,0
@@ -86,3 +104,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-19,The Verge,gdelt,Giant cloud companies,0,1,0,0
 2026-09-19,The Verge,gdelt,Rockets,0,0,1,0
 2026-09-19,The Verge,gdelt,Stores,0,0,1,0
+2026-09-19,Wall Street Journal,bluesky,,0,0,0,23
+2026-09-19,Wall Street Journal,bluesky,AI model makers,2,0,0,0
+2026-09-19,Wall Street Journal,bluesky,AI processors,0,1,0,0
+2026-09-19,Wall Street Journal,bluesky,Crypto and trading apps,0,1,0,0
+2026-09-19,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-09-19,Wall Street Journal,bluesky,Self-driving,1,0,0,0
+2026-09-19,Wall Street Journal,bluesky text,,0,0,0,8

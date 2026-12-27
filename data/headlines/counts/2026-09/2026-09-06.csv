@@ -2,6 +2,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-06,BBC,gdelt,,0,0,0,83
 2026-09-06,BBC,gdelt,Aircraft parts,0,0,1,0
 2026-09-06,BBC,gdelt,Insurance,1,0,0,0
+2026-09-06,Bloomberg,bluesky,,0,0,0,24
+2026-09-06,Bloomberg,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-09-06,Bloomberg,bluesky,Wind and geothermal,1,0,0,0
+2026-09-06,Bloomberg,bluesky text,,0,0,0,3
 2026-09-06,Business Insider,gdelt,,0,0,0,27
 2026-09-06,Business Insider,gdelt,AI agents and automation,1,0,0,0
 2026-09-06,Business Insider,gdelt,AI decision software,0,1,0,0
@@ -31,6 +35,10 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-06,CNN,gdelt,On-device AI chips,0,1,0,0
 2026-09-06,CNN,gdelt,Restaurants,0,0,1,0
 2026-09-06,CNN,gdelt,Stores,0,0,1,0
+2026-09-06,Financial Times,bluesky,,0,0,0,29
+2026-09-06,Financial Times,bluesky,AI decision software,0,1,0,0
+2026-09-06,Financial Times,bluesky,Insurance,1,0,0,0
+2026-09-06,Financial Times,bluesky text,,0,0,0,11
 2026-09-06,Fortune,gdelt,,0,0,0,15
 2026-09-06,Fortune,gdelt,Big defense,0,0,1,0
 2026-09-06,Fortune,gdelt,Phone and cable companies,0,1,0,0
@@ -48,6 +56,16 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-06,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
 2026-09-06,Nikkei Asia,gdelt,Regular utilities,1,0,0,0
 2026-09-06,Nikkei Asia,gdelt,"Steel, copper, aluminum and coal",0,0,1,0
+2026-09-06,Reuters,bluesky,,0,0,0,48
+2026-09-06,Reuters,bluesky,AI processors,0,1,0,0
+2026-09-06,Reuters,bluesky,China internet,1,0,0,0
+2026-09-06,Reuters,bluesky,Giant cloud companies,0,1,0,0
+2026-09-06,Reuters,bluesky,Insurance,1,0,0,0
+2026-09-06,Reuters,bluesky,Investment firms,1,0,0,0
+2026-09-06,Reuters,bluesky,Oil producers and refiners,3,0,0,0
+2026-09-06,Reuters,bluesky,Rare earths,1,0,0,0
+2026-09-06,Reuters,bluesky,Rockets,1,0,0,0
+2026-09-06,Reuters,bluesky text,,0,0,0,1
 2026-09-06,TechCrunch,gdelt,,0,0,0,5
 2026-09-06,TechCrunch,gdelt,AI model makers,1,0,0,0
 2026-09-06,TechCrunch,gdelt,Car parts and tires,0,0,1,0
@@ -69,3 +87,9 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-09-06,The Verge,gdelt,Aircraft parts,0,0,1,0
 2026-09-06,The Verge,gdelt,Giant cloud companies,0,0,1,0
 2026-09-06,The Verge,gdelt,News and TV,0,0,1,0
+2026-09-06,Wall Street Journal,bluesky,,0,0,0,22
+2026-09-06,Wall Street Journal,bluesky,Cancer drugs,1,0,0,0
+2026-09-06,Wall Street Journal,bluesky,Data center landlords,2,0,0,0
+2026-09-06,Wall Street Journal,bluesky,Electric cars,1,0,0,0
+2026-09-06,Wall Street Journal,bluesky,Stores,1,0,0,0
+2026-09-06,Wall Street Journal,bluesky text,,0,0,0,3

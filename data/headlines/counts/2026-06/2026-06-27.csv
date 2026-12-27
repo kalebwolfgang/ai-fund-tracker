@@ -1,6 +1,10 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-06-27,BBC,gdelt,,0,0,0,102
 2026-06-27,BBC,gdelt,Games and streaming,1,0,0,0
+2026-06-27,Bloomberg,bluesky,,0,0,0,7
+2026-06-27,Bloomberg,bluesky text,,0,0,0,4
+2026-06-27,Bloomberg,bluesky text,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-06-27,Bloomberg,bluesky text,Oil producers and refiners,1,0,0,0
 2026-06-27,Business Insider,gdelt,,0,0,0,38
 2026-06-27,Business Insider,gdelt,AI model makers,2,0,0,0
 2026-06-27,Business Insider,gdelt,AI processors,0,0,1,0
@@ -53,6 +57,12 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-27,CNN,gdelt,Investment firms,0,1,0,0
 2026-06-27,CNN,gdelt,"Railroads, trucking and shipping",0,0,1,0
 2026-06-27,CNN,gdelt,Stores,0,0,1,0
+2026-06-27,Financial Times,bluesky,,0,0,0,25
+2026-06-27,Financial Times,bluesky,AI processors,1,0,0,0
+2026-06-27,Financial Times,bluesky,China internet,1,0,0,0
+2026-06-27,Financial Times,bluesky,Regular utilities,1,0,0,0
+2026-06-27,Financial Times,bluesky,Self-driving,1,0,0,0
+2026-06-27,Financial Times,bluesky text,,0,0,0,1
 2026-06-27,Forbes,gdelt,,0,0,0,85
 2026-06-27,Forbes,gdelt,AI model makers,1,0,0,0
 2026-06-27,Forbes,gdelt,AI processors,0,0,4,0
@@ -104,6 +114,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-27,Nikkei Asia,gdelt,Ads and social media,1,0,0,0
 2026-06-27,Nikkei Asia,gdelt,Big defense,0,1,0,0
 2026-06-27,Nikkei Asia,gdelt,On-site power,1,0,0,0
+2026-06-27,Reuters,bluesky,,0,0,0,33
+2026-06-27,Reuters,bluesky,AI model makers,1,0,0,0
+2026-06-27,Reuters,bluesky,Big banks,1,0,0,0
+2026-06-27,Reuters,bluesky,Electric cars,1,0,0,0
+2026-06-27,Reuters,bluesky,Oil field services,1,0,0,0
+2026-06-27,Reuters,bluesky,Online shopping,1,0,0,0
+2026-06-27,Reuters,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-06-27,Reuters,bluesky text,,0,0,0,1
 2026-06-27,TechCrunch,gdelt,,0,0,0,5
 2026-06-27,TechCrunch,gdelt,AI model makers,2,1,0,0
 2026-06-27,TechCrunch,gdelt,AI processors,0,0,1,0
@@ -117,3 +135,15 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-06-27,The Guardian,gdelt,Giant cloud companies,2,0,1,0
 2026-06-27,The Guardian,gdelt,Rockets,0,0,1,0
 2026-06-27,The Verge,gdelt,,0,0,0,10
+2026-06-27,Wall Street Journal,bluesky,,0,0,0,25
+2026-06-27,Wall Street Journal,bluesky,AI model makers,2,1,0,0
+2026-06-27,Wall Street Journal,bluesky,China internet,1,0,0,0
+2026-06-27,Wall Street Journal,bluesky,Cloud and remote access security,1,0,0,0
+2026-06-27,Wall Street Journal,bluesky,Data center landlords,1,0,0,0
+2026-06-27,Wall Street Journal,bluesky,Data protection and backup,1,0,0,0
+2026-06-27,Wall Street Journal,bluesky,Device protection,1,0,0,0
+2026-06-27,Wall Street Journal,bluesky,Finding weak spots,1,0,0,0
+2026-06-27,Wall Street Journal,bluesky,Firewalls,1,0,0,0
+2026-06-27,Wall Street Journal,bluesky,Phone and cable companies,0,1,0,0
+2026-06-27,Wall Street Journal,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-06-27,Wall Street Journal,bluesky text,,0,0,0,4

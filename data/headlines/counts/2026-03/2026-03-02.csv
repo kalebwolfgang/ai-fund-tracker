@@ -3,6 +3,14 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-02,BBC,gdelt,Nuclear plant owners,1,0,0,0
 2026-03-02,BBC,gdelt,Vaccines,1,0,0,0
 2026-03-02,BBC,gdelt,Weight loss drugs,1,0,0,0
+2026-03-02,Bloomberg,bluesky,,0,0,0,39
+2026-03-02,Bloomberg,bluesky,Chemicals and packaging,1,0,0,0
+2026-03-02,Bloomberg,bluesky,Games and streaming,0,1,0,0
+2026-03-02,Bloomberg,bluesky,News and TV,2,0,0,0
+2026-03-02,Bloomberg,bluesky,Nuclear plant owners,1,0,0,0
+2026-03-02,Bloomberg,bluesky,Oil producers and refiners,2,0,0,0
+2026-03-02,Bloomberg,bluesky,Wind and geothermal,1,0,0,0
+2026-03-02,Bloomberg,bluesky text,,0,0,0,2
 2026-03-02,Bloomberg,gdelt,,0,0,0,84
 2026-03-02,Bloomberg,gdelt,AI decision software,0,0,1,0
 2026-03-02,Bloomberg,gdelt,AI model makers,3,0,1,0
@@ -87,6 +95,17 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-02,CNN,gdelt,Natural gas,1,0,0,0
 2026-03-02,CNN,gdelt,Oil producers and refiners,1,0,0,0
 2026-03-02,CNN,gdelt,On-device AI chips,0,1,1,0
+2026-03-02,Financial Times,bluesky,,0,0,0,35
+2026-03-02,Financial Times,bluesky,AI model makers,1,0,0,0
+2026-03-02,Financial Times,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-03-02,Financial Times,bluesky,"Gold, silver and platinum",1,0,0,0
+2026-03-02,Financial Times,bluesky,Investment firms,3,0,0,0
+2026-03-02,Financial Times,bluesky,Natural gas,1,0,0,0
+2026-03-02,Financial Times,bluesky,Oil producers and refiners,2,0,0,0
+2026-03-02,Financial Times,bluesky text,,0,0,0,9
+2026-03-02,Financial Times,bluesky text,Natural gas,1,0,0,0
+2026-03-02,Financial Times,bluesky text,Network switches,0,1,0,0
+2026-03-02,Financial Times,bluesky text,Oil producers and refiners,1,0,0,0
 2026-03-02,Forbes,gdelt,,0,0,0,281
 2026-03-02,Forbes,gdelt,AI agents and automation,1,0,0,0
 2026-03-02,Forbes,gdelt,AI cloud renters,0,1,0,0
@@ -223,6 +242,42 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-02,Nikkei Asia,gdelt,Oil producers and refiners,1,0,1,0
 2026-03-02,Nikkei Asia,gdelt,Payment apps,0,1,0,0
 2026-03-02,Nikkei Asia,gdelt,Uranium,1,0,0,0
+2026-03-02,Reuters,bluesky,,0,0,0,199
+2026-03-02,Reuters,bluesky,AI model makers,1,1,0,0
+2026-03-02,Reuters,bluesky,AI processors,0,1,0,0
+2026-03-02,Reuters,bluesky,AI servers,0,1,0,0
+2026-03-02,Reuters,bluesky,Aircraft parts,1,1,0,0
+2026-03-02,Reuters,bluesky,"Airlines, hotels, travel and casinos",2,0,0,0
+2026-03-02,Reuters,bluesky,Chip materials,0,1,0,0
+2026-03-02,Reuters,bluesky,Chip-making machines,1,0,0,0
+2026-03-02,Reuters,bluesky,Crypto and trading apps,1,0,0,0
+2026-03-02,Reuters,bluesky,Data center landlords,2,0,0,0
+2026-03-02,Reuters,bluesky,Data storage systems,1,0,0,0
+2026-03-02,Reuters,bluesky,Electric cars,0,2,0,0
+2026-03-02,Reuters,bluesky,"Food, drinks and tobacco",1,0,0,0
+2026-03-02,Reuters,bluesky,Giant cloud companies,1,1,0,0
+2026-03-02,Reuters,bluesky,Hospitals and health insurers,0,1,0,0
+2026-03-02,Reuters,bluesky,Industrial supplies,4,0,0,0
+2026-03-02,Reuters,bluesky,Insurance,1,1,0,0
+2026-03-02,Reuters,bluesky,Investment firms,1,1,0,0
+2026-03-02,Reuters,bluesky,Medical devices,0,1,0,0
+2026-03-02,Reuters,bluesky,Natural gas,10,0,0,0
+2026-03-02,Reuters,bluesky,Oil producers and refiners,6,0,0,0
+2026-03-02,Reuters,bluesky,On-device AI chips,0,1,0,0
+2026-03-02,Reuters,bluesky,On-site power,2,0,0,0
+2026-03-02,Reuters,bluesky,Optical transceivers,0,1,0,0
+2026-03-02,Reuters,bluesky,Payment apps,1,2,0,0
+2026-03-02,Reuters,bluesky,Phone and cable companies,1,2,0,0
+2026-03-02,Reuters,bluesky,"Railroads, trucking and shipping",5,0,0,0
+2026-03-02,Reuters,bluesky,Rare earths,3,0,0,0
+2026-03-02,Reuters,bluesky,Regular utilities,0,2,0,0
+2026-03-02,Reuters,bluesky,Satellite phone service,1,0,0,0
+2026-03-02,Reuters,bluesky,"Steel, copper, aluminum and coal",0,1,0,0
+2026-03-02,Reuters,bluesky,Stock exchanges and data,1,1,0,0
+2026-03-02,Reuters,bluesky,Stores,1,0,0,0
+2026-03-02,Reuters,bluesky,Weight loss drugs,0,1,0,0
+2026-03-02,Reuters,bluesky text,,0,0,0,1
+2026-03-02,Reuters,bluesky text,"Gold, silver and platinum",1,0,0,0
 2026-03-02,Reuters,gdelt,,0,0,0,1
 2026-03-02,TechCrunch,gdelt,,0,0,0,20
 2026-03-02,TechCrunch,gdelt,AI model makers,4,1,0,0
@@ -271,3 +326,11 @@ date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_storie
 2026-03-02,The Verge,gdelt,Optical transceivers,1,0,0,0
 2026-03-02,The Verge,gdelt,Phone and cable companies,1,0,1,0
 2026-03-02,The Verge,gdelt,Satellite phone service,0,0,1,0
+2026-03-02,Wall Street Journal,bluesky,,0,0,0,65
+2026-03-02,Wall Street Journal,bluesky,AI model makers,1,0,0,0
+2026-03-02,Wall Street Journal,bluesky,AI processors,1,0,0,0
+2026-03-02,Wall Street Journal,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
+2026-03-02,Wall Street Journal,bluesky,Cancer blood tests,1,0,0,0
+2026-03-02,Wall Street Journal,bluesky,Games and streaming,0,1,0,0
+2026-03-02,Wall Street Journal,bluesky,Oil producers and refiners,3,0,0,0
+2026-03-02,Wall Street Journal,bluesky text,,0,0,0,12
