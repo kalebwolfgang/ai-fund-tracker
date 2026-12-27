@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-27 04:27 UTC",
+  "run": "2026-12-27 05:12 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -292,7 +292,8 @@
       "ok": true,
       "source": "https://www.davisetfs.com/etfs/{slug}/holdings_download",
       "funds": {
-        "DFNL": "already had 31 lines for 2026-12-24, weights 100.00%; shares out 9,825,000 as of 12/24/26"
+        "DFNL": "already had 31 lines for 2026-12-24, weights 100.00%; shares out 9,825,000 as of 12/24/26",
+        "DWLD": "already had 37 lines for 2026-12-24, weights 100.00%; shares out 12,800,000 as of 12/24/26"
       },
       "stats_rows_added": 0
     },
@@ -359,7 +360,8 @@
       "ok": true,
       "source": "https://www.touchstoneinvestments.com/api/sitecore/TsiETFApi/GetFullHoldingsCsv?etfNumber={number}",
       "funds": {
-        "DVND": "already had 57 lines for 2026-12-24 (label 12/28/2026), weights 100.00%; estimated shares out 1,375,012 +/- 200"
+        "DVND": "already had 57 lines for 2026-12-24 (label 12/28/2026), weights 100.00%; estimated shares out 1,375,012 +/- 200",
+        "LCF": "already had 47 lines for 2026-12-24 (label 12/28/2026), weights 99.98%; estimated shares out 1,524,947 +/- 200"
       },
       "stats_rows_added": 0
     },
@@ -376,6 +378,30 @@
       "source": "https://www.harborcapital.com/etf/{ticker}/",
       "funds": {
         "GDIV": "already had 52 lines for 2026-12-23, weights 100.00%; shares out 12,752,033 as of 2026-12-24"
+      },
+      "stats_rows_added": 0
+    },
+    "hotchkis": {
+      "ok": true,
+      "source": "https://hwetfs.filepoint.live/assets/data/FilepointHotchkis.40H6.HW_Total_ETF_Holdings.csv",
+      "funds": {
+        "HWMV": "already had 67 lines for 2026-12-24 (label 12/28/2026) {'stock': 65, 'money_market': 1, 'cash': 1}; shares outstanding already saved for this day"
+      },
+      "stats_rows_added": 0
+    },
+    "soundincome": {
+      "ok": true,
+      "source": "https://www.soundetfs.com/wp-content/uploads/data/TidalFG_Holdings_DIVY.csv",
+      "funds": {
+        "DIVY": "already had 37 lines for 2026-12-24 (label 12/28/2026) {'stock': 35, 'money_market': 1, 'cash': 1}"
+      },
+      "stats_rows_added": 0
+    },
+    "dana": {
+      "ok": true,
+      "source": "https://danaetfs.com/wp-content/uploads/data/TidalFG_Holdings_DIVE.csv",
+      "funds": {
+        "DIVE": "already had 35 lines for 2026-12-24 (label 12/28/2026) {'stock': 33, 'money_market': 1, 'cash': 1}"
       },
       "stats_rows_added": 0
     },
