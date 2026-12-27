@@ -1,0 +1,122 @@
+{
+ "cg_CGUS.xlsx": [
+  200,
+  "application/octet-stream",
+  14622,
+  "https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/cgus/download/daily-holdings?audience=individual&redirect=true"
+ ],
+ "cg2_CGUS.xlsx": [
+  200,
+  "application/octet-stream",
+  14549,
+  "https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/CGUS/download/daily-holdings?audience=advisor&redirect=true"
+ ],
+ "cgd_CGUS.html": [
+  200,
+  "text/html; charset=utf-8",
+  594907,
+  "https://www.capitalgroup.com/individual/investments/exchange-traded-funds/details/cgus"
+ ],
+ "cg_CGDV.xlsx": [
+  200,
+  "application/octet-stream",
+  13664,
+  "https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/cgdv/download/daily-holdings?audience=individual&redirect=true"
+ ],
+ "cg2_CGDV.xlsx": [
+  200,
+  "application/octet-stream",
+  13592,
+  "https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/CGDV/download/daily-holdings?audience=advisor&redirect=true"
+ ],
+ "cgd_CGDV.html": [
+  200,
+  "text/html; charset=utf-8",
+  592445,
+  "https://www.capitalgroup.com/individual/investments/exchange-traded-funds/details/cgdv"
+ ],
+ "cg_CGGR.xlsx": [
+  200,
+  "application/octet-stream",
+  18184,
+  "https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/cggr/download/daily-holdings?audience=individual&redirect=true"
+ ],
+ "cg2_CGGR.xlsx": [
+  200,
+  "application/octet-stream",
+  18112,
+  "https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/CGGR/download/daily-holdings?audience=advisor&redirect=true"
+ ],
+ "cgd_CGGR.html": [
+  200,
+  "text/html; charset=utf-8",
+  598270,
+  "https://www.capitalgroup.com/individual/investments/exchange-traded-funds/details/cggr"
+ ],
+ "cs_site.js": [
+  200,
+  "text/javascript",
+  732151,
+  "https://www.cohenandsteers.com/wp-content/themes/cohen-steers/js/site.js"
+ ],
+ "cs_load.js": [
+  200,
+  "text/javascript",
+  3094,
+  "https://www.cohenandsteers.com/wp-content/themes/cohen-steers/js/load.js"
+ ],
+ "cs_scripts.js": [
+  200,
+  "text/javascript",
+  160748,
+  "https://www.cohenandsteers.com/wp-content/themes/cohen-steers/js/scripts.js"
+ ],
+ "cs_ajax.txt": [
+  200,
+  "application/json; charset=UTF-8",
+  18324,
+  "https://www.cohenandsteers.com/wp-json/wp/v2/funds/15098"
+ ],
+ "jpm_46641Q167.json": [
+  200,
+  "application/json;charset=UTF-8",
+  229412,
+  "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q167&country=us&role=adv&language=en"
+ ],
+ "jpm_46641Q126.json": [
+  200,
+  "application/json;charset=UTF-8",
+  93653,
+  "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q126&country=us&role=adv&language=en"
+ ],
+ "jpm_46641Q142.json": [
+  200,
+  "application/json;charset=UTF-8",
+  6744,
+  "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q142&country=us&role=adv&language=en"
+ ],
+ "jpm_46654Q104.json": [
+  200,
+  "application/json;charset=UTF-8",
+  881147,
+  "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46654Q104&country=us&role=adv&language=en"
+ ],
+ "jpm_46641Q118.json": [
+  200,
+  "application/json;charset=UTF-8",
+  782871,
+  "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q118&country=us&role=adv&language=en"
+ ],
+ "jpm_46641Q134.json": [
+  200,
+  "application/json;charset=UTF-8",
+  301092,
+  "https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q134&country=us&role=adv&language=en"
+ ],
+ "jpm_java.html": [
+  200,
+  "text/html;charset=utf-8",
+  237935,
+  "https://am.jpmorgan.com/us/en/asset-management/adv/products/jpmorgan-active-value-etf-etf-shares-46641q167"
+ ]
+}
