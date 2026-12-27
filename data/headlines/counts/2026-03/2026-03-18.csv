@@ -1,318 +1,444 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
 2026-03-18,BBC,gdelt,,0,0,0,168
-2026-03-18,BBC,gdelt,Big drug makers,0,1,0,0
-2026-03-18,BBC,gdelt,"Household, beauty and toy brands",0,1,0,0
-2026-03-18,BBC,gdelt,Natural gas,1,0,0,0
-2026-03-18,BBC,gdelt,Oil producers and refiners,3,0,0,0
-2026-03-18,BBC,gdelt,Real estate,1,0,0,0
+2026-03-18,BBC,gdelt,"Apartments, rental homes and home parks",1,0,0,0
+2026-03-18,BBC,gdelt,Autoimmune disease drugs,1,0,0,0
+2026-03-18,BBC,gdelt,Cancer treatment devices,1,0,0,0
+2026-03-18,BBC,gdelt,Drug giants,0,1,0,0
+2026-03-18,BBC,gdelt,"Furniture, mattresses and home goods",1,0,0,0
+2026-03-18,BBC,gdelt,Grocery and convenience stores,1,0,0,0
+2026-03-18,BBC,gdelt,"Meat, eggs and poultry",1,0,0,0
+2026-03-18,BBC,gdelt,Natural gas producers and exporters,1,0,0,0
+2026-03-18,BBC,gdelt,Oil producers,2,0,0,0
+2026-03-18,BBC,gdelt,Packaged foods and snacks,1,0,0,0
+2026-03-18,BBC,gdelt,"Power lines, cables and smart meters",1,0,0,0
+2026-03-18,BBC,gdelt,Printers and PCs,1,0,0,0
+2026-03-18,BBC,gdelt,Railroads,1,0,0,0
+2026-03-18,BBC,gdelt,Refineries and fuel sellers,1,0,0,0
+2026-03-18,BBC,gdelt,"Solar panels, materials and machines",1,0,0,0
+2026-03-18,BBC,gdelt,Steel makers and metal suppliers,1,0,0,0
+2026-03-18,BBC,gdelt,"Toys, gyms and leisure goods",1,0,0,0
 2026-03-18,BBC,gdelt,Vaccines,2,0,0,0
 2026-03-18,Bloomberg,bluesky,,0,0,0,45
 2026-03-18,Bloomberg,bluesky,AI model makers,2,0,0,0
-2026-03-18,Bloomberg,bluesky,Electric cars,1,0,0,0
-2026-03-18,Bloomberg,bluesky,Insurance,1,0,0,0
+2026-03-18,Bloomberg,bluesky,Car and home insurance,1,0,0,0
+2026-03-18,Bloomberg,bluesky,Electric car and scooter makers,1,0,0,0
+2026-03-18,Bloomberg,bluesky,Home title and mortgage insurance,1,0,0,0
 2026-03-18,Bloomberg,bluesky,Memory chips,1,0,0,0
-2026-03-18,Bloomberg,bluesky,Oil producers and refiners,2,0,0,0
+2026-03-18,Bloomberg,bluesky,Mortgage investors,1,0,0,0
+2026-03-18,Bloomberg,bluesky,Oil giants,1,0,0,0
+2026-03-18,Bloomberg,bluesky,Oil producers,1,0,0,0
 2026-03-18,Bloomberg,bluesky,Rare earths,1,0,0,0
-2026-03-18,Bloomberg,bluesky,"Steel, copper, aluminum and coal",1,0,0,0
+2026-03-18,Bloomberg,bluesky,"Solar panels, materials and machines",1,0,0,0
+2026-03-18,Bloomberg,bluesky,Sports teams and live events,1,0,0,0
+2026-03-18,Bloomberg,bluesky,Steel makers and metal suppliers,1,0,0,0
 2026-03-18,Bloomberg,bluesky text,,0,0,0,4
 2026-03-18,Bloomberg,gdelt,,0,0,0,65
 2026-03-18,Bloomberg,gdelt,AI model makers,3,0,0,0
-2026-03-18,Bloomberg,gdelt,Big defense,1,0,0,0
-2026-03-18,Bloomberg,gdelt,Clothes and shoes,0,0,1,0
+2026-03-18,Bloomberg,gdelt,Battery makers,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Big medical device makers,0,1,0,0
+2026-03-18,Bloomberg,gdelt,Car and home insurance,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Chinese car makers,1,0,0,0
 2026-03-18,Bloomberg,gdelt,Coding tools,1,0,0,0
-2026-03-18,Bloomberg,gdelt,Crypto and trading apps,3,0,0,0
+2026-03-18,Bloomberg,gdelt,Crypto exchanges and coin holders,3,0,0,0
+2026-03-18,Bloomberg,gdelt,Department stores,1,0,0,0
 2026-03-18,Bloomberg,gdelt,Device protection,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Dollar and bargain stores,0,1,0,0
 2026-03-18,Bloomberg,gdelt,Drones,1,0,0,0
-2026-03-18,Bloomberg,gdelt,Electric cars,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Electric car and scooter makers,1,0,0,0
 2026-03-18,Bloomberg,gdelt,Firewalls,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Fund managers,0,1,0,0
 2026-03-18,Bloomberg,gdelt,Giant cloud companies,0,0,1,0
-2026-03-18,Bloomberg,gdelt,Homebuilders and building supplies,1,0,0,0
-2026-03-18,Bloomberg,gdelt,Hospitals and health insurers,0,1,0,0
-2026-03-18,Bloomberg,gdelt,Insurance,1,0,0,0
-2026-03-18,Bloomberg,gdelt,Investment firms,3,0,0,0
-2026-03-18,Bloomberg,gdelt,Medical devices,0,1,0,0
-2026-03-18,Bloomberg,gdelt,Natural gas,3,0,0,0
-2026-03-18,Bloomberg,gdelt,Oil producers and refiners,4,0,0,0
+2026-03-18,Bloomberg,gdelt,Health insurers,0,1,0,0
+2026-03-18,Bloomberg,gdelt,Homebuilders,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Natural gas producers and exporters,2,0,0,0
+2026-03-18,Bloomberg,gdelt,Ocean shipping and ports,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Offices,0,0,1,0
+2026-03-18,Bloomberg,gdelt,Oil producers,3,0,0,0
+2026-03-18,Bloomberg,gdelt,Pipelines,0,1,0,0
+2026-03-18,Bloomberg,gdelt,Private equity and private credit,3,0,0,0
 2026-03-18,Bloomberg,gdelt,Rare earths,1,0,0,0
-2026-03-18,Bloomberg,gdelt,Real estate,0,0,1,0
+2026-03-18,Bloomberg,gdelt,Refineries and fuel sellers,2,0,0,0
 2026-03-18,Bloomberg,gdelt,Rockets,0,1,0,0
-2026-03-18,Bloomberg,gdelt,Stores,1,0,0,0
+2026-03-18,Bloomberg,gdelt,Shoes and sportswear,0,0,1,0
+2026-03-18,Bloomberg,gdelt,Sports teams and live events,1,0,0,0
+2026-03-18,Bloomberg,gdelt,US defense giants,1,0,0,0
+2026-03-18,Bloomberg,gdelt,US gas and water utilities,1,0,0,0
 2026-03-18,Business Insider,gdelt,,0,0,0,70
 2026-03-18,Business Insider,gdelt,AI model makers,1,0,0,0
 2026-03-18,Business Insider,gdelt,AI processors,0,2,3,0
-2026-03-18,Business Insider,gdelt,Ads and social media,0,2,0,0
-2026-03-18,Business Insider,gdelt,Big banks,0,1,0,0
-2026-03-18,Business Insider,gdelt,Big defense,1,0,0,0
-2026-03-18,Business Insider,gdelt,Business apps,2,1,0,0
+2026-03-18,Business Insider,gdelt,Ad technology,1,1,0,0
+2026-03-18,Business Insider,gdelt,Big box stores and warehouse clubs,0,0,2,0
+2026-03-18,Business Insider,gdelt,Big company-wide software,0,1,0,0
+2026-03-18,Business Insider,gdelt,Biggest US banks,0,1,0,0
+2026-03-18,Business Insider,gdelt,Business insurance and reinsurance,0,0,1,0
 2026-03-18,Business Insider,gdelt,Card payments,0,0,1,0
 2026-03-18,Business Insider,gdelt,Coding tools,4,0,0,0
+2026-03-18,Business Insider,gdelt,Credit card and consumer lenders,1,0,0,0
 2026-03-18,Business Insider,gdelt,Custom AI chips,0,0,1,0
+2026-03-18,Business Insider,gdelt,"Furniture, mattresses and home goods",1,0,0,0
+2026-03-18,Business Insider,gdelt,"Gadgets, cameras and gaming gear",1,0,0,0
 2026-03-18,Business Insider,gdelt,Giant cloud companies,0,3,2,0
-2026-03-18,Business Insider,gdelt,IT services,1,0,0,0
-2026-03-18,Business Insider,gdelt,Insurance,0,0,1,0
-2026-03-18,Business Insider,gdelt,Investment firms,0,0,1,0
-2026-03-18,Business Insider,gdelt,Oil producers and refiners,3,0,0,0
-2026-03-18,Business Insider,gdelt,"Railroads, trucking and shipping",0,0,1,0
-2026-03-18,Business Insider,gdelt,Ride share and delivery,0,1,0,0
+2026-03-18,Business Insider,gdelt,"Home improvement, pools and lawns",1,0,0,0
+2026-03-18,Business Insider,gdelt,IT consultants in the US and Europe,2,0,0,0
+2026-03-18,Business Insider,gdelt,Ocean shipping and ports,1,0,0,0
+2026-03-18,Business Insider,gdelt,Oil producers,3,0,0,0
+2026-03-18,Business Insider,gdelt,Package delivery and freight brokers,0,0,1,0
+2026-03-18,Business Insider,gdelt,Ride share and scooters,0,1,0,0
+2026-03-18,Business Insider,gdelt,Robotaxis and driverless trucks,1,0,0,0
 2026-03-18,Business Insider,gdelt,Rockets,0,0,1,0
-2026-03-18,Business Insider,gdelt,Self-driving,1,0,0,0
-2026-03-18,Business Insider,gdelt,Stores,0,0,2,0
-2026-03-18,CNBC,gdelt,,0,0,0,85
+2026-03-18,Business Insider,gdelt,Self-driving chips and software,1,0,0,0
+2026-03-18,Business Insider,gdelt,Social media and search,1,0,0,0
+2026-03-18,Business Insider,gdelt,US defense giants,1,0,0,0
+2026-03-18,CNBC,gdelt,,0,0,0,83
 2026-03-18,CNBC,gdelt,AI agents and automation,1,0,0,0
 2026-03-18,CNBC,gdelt,AI model makers,0,1,0,0
-2026-03-18,CNBC,gdelt,AI processors,0,2,7,0
-2026-03-18,CNBC,gdelt,"Airlines, hotels, travel and casinos",0,0,1,0
-2026-03-18,CNBC,gdelt,Big banks,0,1,3,0
-2026-03-18,CNBC,gdelt,Big drug makers,0,1,0,0
-2026-03-18,CNBC,gdelt,Card payments,0,0,1,0
-2026-03-18,CNBC,gdelt,Chemicals and packaging,0,0,1,0
-2026-03-18,CNBC,gdelt,China internet,1,0,0,0
-2026-03-18,CNBC,gdelt,Crypto and trading apps,2,0,0,0
+2026-03-18,CNBC,gdelt,AI processors,0,2,6,0
+2026-03-18,CNBC,gdelt,Aluminum,1,0,0,0
+2026-03-18,CNBC,gdelt,Biggest US banks,0,1,7,0
+2026-03-18,CNBC,gdelt,Card payments,0,0,2,0
+2026-03-18,CNBC,gdelt,Credit card and consumer lenders,2,0,0,0
+2026-03-18,CNBC,gdelt,Crypto exchanges and coin holders,2,0,0,0
+2026-03-18,CNBC,gdelt,Data center and office switches,0,0,1,0
 2026-03-18,CNBC,gdelt,Data center builders,1,0,0,0
 2026-03-18,CNBC,gdelt,Data center landlords,2,0,0,0
+2026-03-18,CNBC,gdelt,Department stores,1,0,0,0
+2026-03-18,CNBC,gdelt,Drug distributors and pharmacies,0,0,1,0
+2026-03-18,CNBC,gdelt,Drug giants,0,1,0,0
+2026-03-18,CNBC,gdelt,Fast casual and sit-down restaurants,0,0,1,0
+2026-03-18,CNBC,gdelt,"Fast food, pizza and coffee",2,0,0,0
+2026-03-18,CNBC,gdelt,Fertilizer,0,0,1,0
 2026-03-18,CNBC,gdelt,Flash and hard drives,1,0,0,0
-2026-03-18,CNBC,gdelt,Games and streaming,0,1,1,0
+2026-03-18,CNBC,gdelt,Full-truck trucking,1,0,0,0
+2026-03-18,CNBC,gdelt,Fund managers,0,0,3,0
 2026-03-18,CNBC,gdelt,Giant cloud companies,0,0,1,0
-2026-03-18,CNBC,gdelt,Hospitals and health insurers,0,0,1,0
-2026-03-18,CNBC,gdelt,"Household, beauty and toy brands",0,1,0,0
-2026-03-18,CNBC,gdelt,IT services,0,0,1,0
-2026-03-18,CNBC,gdelt,Immune system drugs,1,0,0,0
-2026-03-18,CNBC,gdelt,Investment firms,2,0,7,0
+2026-03-18,CNBC,gdelt,IT consultants in the US and Europe,0,0,1,0
+2026-03-18,CNBC,gdelt,Life insurance and retirement,1,0,0,0
 2026-03-18,CNBC,gdelt,Memory chips,1,2,3,0
-2026-03-18,CNBC,gdelt,Network switches,0,0,1,0
-2026-03-18,CNBC,gdelt,Oil producers and refiners,5,0,0,0
-2026-03-18,CNBC,gdelt,"Railroads, trucking and shipping",1,0,0,0
-2026-03-18,CNBC,gdelt,Restaurants,0,1,2,0
-2026-03-18,CNBC,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
+2026-03-18,CNBC,gdelt,"Movies, TV and streaming",0,1,0,0
+2026-03-18,CNBC,gdelt,Offices,0,0,2,0
+2026-03-18,CNBC,gdelt,Oil producers,4,0,0,0
+2026-03-18,CNBC,gdelt,Online travel booking,0,0,1,0
+2026-03-18,CNBC,gdelt,Refineries and fuel sellers,2,0,0,0
+2026-03-18,CNBC,gdelt,Shared-load trucking,1,0,0,0
+2026-03-18,CNBC,gdelt,Shoes and sportswear,0,0,1,0
+2026-03-18,CNBC,gdelt,Skin and bowel inflammation drugs,1,0,0,0
+2026-03-18,CNBC,gdelt,Social media and search,1,0,0,0
+2026-03-18,CNBC,gdelt,"Toys, gyms and leisure goods",1,0,0,0
+2026-03-18,CNBC,gdelt,Wealth managers and custody banks,1,0,0,0
 2026-03-18,CNBC,gdelt,Weight loss drugs,1,0,0,0
 2026-03-18,CNN,gdelt,,0,0,0,46
 2026-03-18,CNN,gdelt,Card payments,0,0,1,0
 2026-03-18,CNN,gdelt,Chip factories,0,0,1,0
-2026-03-18,CNN,gdelt,Natural gas,2,0,0,0
-2026-03-18,CNN,gdelt,Oil producers and refiners,4,0,0,0
-2026-03-18,CNN,gdelt,"Railroads, trucking and shipping",0,0,1,0
-2026-03-18,CNN,gdelt,Real estate,0,1,0,0
+2026-03-18,CNN,gdelt,Hotels and timeshares,1,0,0,0
+2026-03-18,CNN,gdelt,Ocean shipping and ports,1,0,0,0
+2026-03-18,CNN,gdelt,Oil producers,2,0,0,0
+2026-03-18,CNN,gdelt,Package delivery and freight brokers,0,0,1,0
+2026-03-18,CNN,gdelt,Real estate brokers and listings,1,0,0,0
+2026-03-18,CNN,gdelt,Refineries and fuel sellers,2,0,0,0
 2026-03-18,CNN,gdelt,Weight loss drugs,1,0,0,0
 2026-03-18,Financial Times,bluesky,,0,0,0,44
 2026-03-18,Financial Times,bluesky,AI model makers,1,1,0,0
-2026-03-18,Financial Times,bluesky,"Airlines, hotels, travel and casinos",1,0,0,0
-2026-03-18,Financial Times,bluesky,"Food, drinks and tobacco",0,1,0,0
+2026-03-18,Financial Times,bluesky,Airlines,1,0,0,0
+2026-03-18,Financial Times,bluesky,Big box stores and warehouse clubs,1,0,0,0
+2026-03-18,Financial Times,bluesky,Credit card and consumer lenders,1,0,0,0
 2026-03-18,Financial Times,bluesky,Giant cloud companies,0,1,0,0
-2026-03-18,Financial Times,bluesky,"Gold, silver and platinum",1,0,0,0
-2026-03-18,Financial Times,bluesky,Investment firms,3,0,0,0
-2026-03-18,Financial Times,bluesky,Oil producers and refiners,2,0,0,0
+2026-03-18,Financial Times,bluesky,Oil producers,1,0,0,0
 2026-03-18,Financial Times,bluesky,Online lending,1,0,0,0
-2026-03-18,Financial Times,bluesky,Phone and cable companies,0,1,0,0
-2026-03-18,Financial Times,bluesky,Stores,0,1,0,0
+2026-03-18,Financial Times,bluesky,Packaged foods and snacks,0,1,0,0
+2026-03-18,Financial Times,bluesky,Patent licensing,1,0,0,0
+2026-03-18,Financial Times,bluesky,"Phone companies in Europe, Canada and rich Asia",0,1,0,0
+2026-03-18,Financial Times,bluesky,Private equity and private credit,3,0,0,0
+2026-03-18,Financial Times,bluesky,Refineries and fuel sellers,1,0,0,0
+2026-03-18,Financial Times,bluesky,Silver and platinum miners,1,0,0,0
+2026-03-18,Financial Times,bluesky,Video game makers,1,0,0,0
 2026-03-18,Financial Times,bluesky text,,0,0,0,10
 2026-03-18,Financial Times,bluesky text,AI model makers,1,0,0,0
-2026-03-18,Financial Times,bluesky text,Investment firms,1,0,0,0
-2026-03-18,Financial Times,bluesky text,Natural gas,1,0,0,0
-2026-03-18,Financial Times,bluesky text,Oil producers and refiners,2,0,0,0
-2026-03-18,Financial Times,bluesky text,"Railroads, trucking and shipping",1,0,0,0
-2026-03-18,Forbes,gdelt,,0,0,0,236
+2026-03-18,Financial Times,bluesky text,Natural gas producers and exporters,1,0,0,0
+2026-03-18,Financial Times,bluesky text,Ocean shipping and ports,1,0,0,0
+2026-03-18,Financial Times,bluesky text,Oil producers,1,0,0,0
+2026-03-18,Financial Times,bluesky text,Private equity and private credit,1,0,0,0
+2026-03-18,Financial Times,bluesky text,Refineries and fuel sellers,1,0,0,0
+2026-03-18,Forbes,gdelt,,0,0,0,235
 2026-03-18,Forbes,gdelt,AI agents and automation,5,0,0,0
 2026-03-18,Forbes,gdelt,AI and online health,1,0,0,0
 2026-03-18,Forbes,gdelt,AI model makers,5,0,0,0
 2026-03-18,Forbes,gdelt,AI processors,0,3,6,0
-2026-03-18,Forbes,gdelt,Ads and social media,1,0,0,0
-2026-03-18,Forbes,gdelt,"Airlines, hotels, travel and casinos",2,0,1,0
-2026-03-18,Forbes,gdelt,Big defense,1,0,1,0
+2026-03-18,Forbes,gdelt,Ad technology,1,0,0,0
+2026-03-18,Forbes,gdelt,Airlines,1,0,0,0
+2026-03-18,Forbes,gdelt,"Airports, toll roads and builders abroad",1,0,0,0
+2026-03-18,Forbes,gdelt,"Beer, wine and spirits",1,0,0,0
+2026-03-18,Forbes,gdelt,Big box stores and warehouse clubs,1,0,1,0
+2026-03-18,Forbes,gdelt,Biggest US banks,1,0,1,0
+2026-03-18,Forbes,gdelt,"Botox, fillers and cosmetic treatments",1,0,0,0
+2026-03-18,Forbes,gdelt,Car dealers and used cars,1,0,0,0
 2026-03-18,Forbes,gdelt,Card payments,0,0,1,0
+2026-03-18,Forbes,gdelt,Casinos and betting,1,0,0,0
 2026-03-18,Forbes,gdelt,Cloud and remote access security,2,0,0,0
 2026-03-18,Forbes,gdelt,Coding tools,3,0,0,0
 2026-03-18,Forbes,gdelt,Cooling,0,0,1,0
-2026-03-18,Forbes,gdelt,Crypto and trading apps,2,0,0,0
+2026-03-18,Forbes,gdelt,Credit card and consumer lenders,1,0,0,0
+2026-03-18,Forbes,gdelt,Cruise lines,2,0,0,0
+2026-03-18,Forbes,gdelt,Crypto exchanges and coin holders,3,0,0,0
 2026-03-18,Forbes,gdelt,Custom AI chips,0,0,1,0
 2026-03-18,Forbes,gdelt,Data center landlords,2,0,0,0
 2026-03-18,Forbes,gdelt,Data protection and backup,2,0,0,0
 2026-03-18,Forbes,gdelt,Data-moving chips,0,1,0,0
 2026-03-18,Forbes,gdelt,Device protection,2,0,0,0
-2026-03-18,Forbes,gdelt,Electric cars,1,0,0,0
-2026-03-18,Forbes,gdelt,Factory automation,1,0,0,0
+2026-03-18,Forbes,gdelt,Electric car and scooter makers,1,0,0,0
+2026-03-18,Forbes,gdelt,Factory controls and software,0,0,1,0
+2026-03-18,Forbes,gdelt,Factory robots,1,0,0,0
 2026-03-18,Forbes,gdelt,Finding weak spots,3,0,0,0
 2026-03-18,Forbes,gdelt,Firewalls,2,0,0,0
 2026-03-18,Forbes,gdelt,Flash and hard drives,0,0,1,0
-2026-03-18,Forbes,gdelt,Games and streaming,0,0,1,0
+2026-03-18,Forbes,gdelt,"Gadgets, cameras and gaming gear",2,0,0,0
 2026-03-18,Forbes,gdelt,Giant cloud companies,0,1,10,0
-2026-03-18,Forbes,gdelt,"Gold, silver and platinum",1,0,0,0
-2026-03-18,Forbes,gdelt,Homebuilders and building supplies,1,0,0,0
-2026-03-18,Forbes,gdelt,"Household, beauty and toy brands",0,1,0,0
-2026-03-18,Forbes,gdelt,IT services,1,0,2,0
-2026-03-18,Forbes,gdelt,Investment firms,2,0,1,0
-2026-03-18,Forbes,gdelt,Natural gas,2,0,0,0
-2026-03-18,Forbes,gdelt,Oil producers and refiners,4,0,1,0
+2026-03-18,Forbes,gdelt,Gold miners and royalty companies,1,0,0,0
+2026-03-18,Forbes,gdelt,"Heating, air conditioning and elevators",1,0,0,0
+2026-03-18,Forbes,gdelt,Homebuilders,1,0,0,0
+2026-03-18,Forbes,gdelt,Hospital supplies and wound care,0,0,1,0
+2026-03-18,Forbes,gdelt,Hotels and timeshares,1,0,0,0
+2026-03-18,Forbes,gdelt,IT consultants in the US and Europe,1,0,2,0
+2026-03-18,Forbes,gdelt,Indian IT outsourcers,1,0,0,0
+2026-03-18,Forbes,gdelt,"Movies, TV and streaming",0,0,1,0
+2026-03-18,Forbes,gdelt,Oil producers,2,0,1,0
 2026-03-18,Forbes,gdelt,On-device AI chips,0,1,0,0
-2026-03-18,Forbes,gdelt,Online shopping,0,1,0,0
-2026-03-18,Forbes,gdelt,Payment apps,1,0,0,0
-2026-03-18,Forbes,gdelt,Phone and cable companies,1,0,0,0
-2026-03-18,Forbes,gdelt,"Railroads, trucking and shipping",1,0,0,0
+2026-03-18,Forbes,gdelt,Online travel booking,0,0,1,0
+2026-03-18,Forbes,gdelt,Package delivery and freight brokers,1,0,0,0
+2026-03-18,Forbes,gdelt,Payment processors for businesses,1,0,0,0
+2026-03-18,Forbes,gdelt,"Phone banks, wallets and pay-later apps",1,0,0,0
+2026-03-18,Forbes,gdelt,Printers and PCs,1,0,0,0
+2026-03-18,Forbes,gdelt,Private equity and private credit,2,0,0,0
+2026-03-18,Forbes,gdelt,Refineries and fuel sellers,2,0,0,0
+2026-03-18,Forbes,gdelt,"Restaurant, hotel and store software",1,0,0,0
 2026-03-18,Forbes,gdelt,Rockets,0,1,1,0
-2026-03-18,Forbes,gdelt,Screens and displays,1,0,0,0
-2026-03-18,Forbes,gdelt,Stock exchanges and data,0,0,1,0
-2026-03-18,Forbes,gdelt,Stores,1,0,1,0
+2026-03-18,Forbes,gdelt,Silver and platinum miners,1,0,0,0
+2026-03-18,Forbes,gdelt,Small business software and websites,2,0,0,0
+2026-03-18,Forbes,gdelt,Social media and search,1,0,0,0
+2026-03-18,Forbes,gdelt,Stock and futures exchanges,0,0,1,0
+2026-03-18,Forbes,gdelt,"Toys, gyms and leisure goods",1,0,0,0
+2026-03-18,Forbes,gdelt,Traditional car and motorcycle makers,0,0,1,0
+2026-03-18,Forbes,gdelt,US defense giants,2,0,0,0
+2026-03-18,Forbes,gdelt,"US phone, cable and internet companies",1,0,0,0
 2026-03-18,Forbes,gdelt,Vaccines,1,0,0,0
+2026-03-18,Forbes,gdelt,Wealth managers and custody banks,1,0,0,0
 2026-03-18,Forbes,gdelt,Weight loss drugs,1,0,0,0
 2026-03-18,Fortune,gdelt,,0,0,0,62
 2026-03-18,Fortune,gdelt,AI agents and automation,2,0,0,0
 2026-03-18,Fortune,gdelt,AI model makers,1,0,0,0
 2026-03-18,Fortune,gdelt,AI processors,0,0,6,0
-2026-03-18,Fortune,gdelt,Ads and social media,1,0,0,0
-2026-03-18,Fortune,gdelt,"Airlines, hotels, travel and casinos",0,1,0,0
-2026-03-18,Fortune,gdelt,Big banks,0,0,2,0
-2026-03-18,Fortune,gdelt,Big drug makers,0,0,1,0
-2026-03-18,Fortune,gdelt,Business apps,1,0,0,0
-2026-03-18,Fortune,gdelt,Card payments,0,0,2,0
-2026-03-18,Fortune,gdelt,Chemicals and packaging,1,0,0,0
+2026-03-18,Fortune,gdelt,Airlines,0,1,0,0
+2026-03-18,Fortune,gdelt,Big company-wide software,1,0,0,0
+2026-03-18,Fortune,gdelt,Biggest US banks,0,0,4,0
+2026-03-18,Fortune,gdelt,Card payments,0,0,3,0
+2026-03-18,Fortune,gdelt,Casinos and betting,3,0,0,0
 2026-03-18,Fortune,gdelt,Cloud and remote access security,1,0,0,0
 2026-03-18,Fortune,gdelt,Coding tools,1,0,0,0
-2026-03-18,Fortune,gdelt,Connectors and small parts,0,0,1,0
-2026-03-18,Fortune,gdelt,Crypto and trading apps,4,1,0,0
+2026-03-18,Fortune,gdelt,Computer and electronics distributors,0,0,1,0
+2026-03-18,Fortune,gdelt,Credit card and consumer lenders,0,0,1,0
+2026-03-18,Fortune,gdelt,Crypto exchanges and coin holders,4,0,0,0
 2026-03-18,Fortune,gdelt,Data center landlords,1,0,0,0
 2026-03-18,Fortune,gdelt,Data protection and backup,1,0,0,0
 2026-03-18,Fortune,gdelt,Device protection,1,0,0,0
-2026-03-18,Fortune,gdelt,Electric cars,1,0,0,0
+2026-03-18,Fortune,gdelt,Drug giants,0,0,1,0
+2026-03-18,Fortune,gdelt,Electric car and scooter makers,1,0,0,0
+2026-03-18,Fortune,gdelt,Fertilizer,1,0,0,0
 2026-03-18,Fortune,gdelt,Finding weak spots,1,0,0,0
 2026-03-18,Fortune,gdelt,Firewalls,1,0,0,0
-2026-03-18,Fortune,gdelt,Games and streaming,0,0,1,0
+2026-03-18,Fortune,gdelt,Fund managers,0,0,1,0
 2026-03-18,Fortune,gdelt,Giant cloud companies,0,0,6,0
-2026-03-18,Fortune,gdelt,"Gold, silver and platinum",1,0,0,0
 2026-03-18,Fortune,gdelt,Grid builders,1,0,0,0
-2026-03-18,Fortune,gdelt,Grid equipment,1,0,0,0
-2026-03-18,Fortune,gdelt,Homebuilders and building supplies,2,0,0,0
-2026-03-18,Fortune,gdelt,Hospitals and health insurers,0,0,1,0
-2026-03-18,Fortune,gdelt,IT services,0,0,2,0
-2026-03-18,Fortune,gdelt,Investment firms,0,0,3,0
-2026-03-18,Fortune,gdelt,Natural gas,3,0,0,0
+2026-03-18,Fortune,gdelt,Health insurers,0,0,1,0
+2026-03-18,Fortune,gdelt,Homebuilders,2,0,0,0
+2026-03-18,Fortune,gdelt,IT consultants in the US and Europe,0,0,2,0
+2026-03-18,Fortune,gdelt,"Movies, TV and streaming",0,0,1,0
 2026-03-18,Fortune,gdelt,News and TV,1,0,0,0
-2026-03-18,Fortune,gdelt,Oil producers and refiners,7,0,0,0
-2026-03-18,Fortune,gdelt,Phone and cable companies,0,1,1,0
+2026-03-18,Fortune,gdelt,Ocean shipping and ports,1,0,0,0
+2026-03-18,Fortune,gdelt,Oil giants,0,0,1,0
+2026-03-18,Fortune,gdelt,Oil producers,5,0,0,0
+2026-03-18,Fortune,gdelt,Refineries and fuel sellers,3,0,0,0
+2026-03-18,Fortune,gdelt,Silver and platinum miners,1,0,0,0
+2026-03-18,Fortune,gdelt,Small business software and websites,1,0,0,0
+2026-03-18,Fortune,gdelt,Social media and search,2,0,0,0
+2026-03-18,Fortune,gdelt,Stock trading apps and brokers,1,0,0,0
+2026-03-18,Fortune,gdelt,"US phone, cable and internet companies",0,1,1,0
 2026-03-18,Los Angeles Times,gdelt,,0,0,0,63
-2026-03-18,Los Angeles Times,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
-2026-03-18,Los Angeles Times,gdelt,Defense electronics,1,0,0,0
+2026-03-18,Los Angeles Times,gdelt,Airlines,1,0,0,0
+2026-03-18,Los Angeles Times,gdelt,Big electrical companies,0,0,2,0
+2026-03-18,Los Angeles Times,gdelt,Biggest US banks,0,0,1,0
+2026-03-18,Los Angeles Times,gdelt,Business insurance and reinsurance,1,0,0,0
+2026-03-18,Los Angeles Times,gdelt,Car and home insurance,1,0,0,0
+2026-03-18,Los Angeles Times,gdelt,Diversified manufacturers and tools,1,0,0,0
 2026-03-18,Los Angeles Times,gdelt,Giant cloud companies,0,0,1,0
-2026-03-18,Los Angeles Times,gdelt,Grid equipment,0,0,2,0
-2026-03-18,Los Angeles Times,gdelt,Industrial supplies,1,0,0,0
-2026-03-18,Los Angeles Times,gdelt,Insurance,1,0,0,0
-2026-03-18,Los Angeles Times,gdelt,Investment firms,0,0,1,0
-2026-03-18,Los Angeles Times,gdelt,Oil producers and refiners,2,0,1,0
-2026-03-18,Los Angeles Times,gdelt,Regular utilities,0,0,1,0
+2026-03-18,Los Angeles Times,gdelt,Oil giants,1,0,1,0
+2026-03-18,Los Angeles Times,gdelt,Oil producers,2,0,0,0
+2026-03-18,Los Angeles Times,gdelt,Refineries and fuel sellers,2,0,0,0
 2026-03-18,Los Angeles Times,gdelt,Rockets,0,0,1,0
+2026-03-18,Los Angeles Times,gdelt,US and Canadian electric utilities,0,0,1,0
 2026-03-18,Morningstar,gdelt,,0,0,0,50
-2026-03-18,Morningstar,gdelt,"Airlines, hotels, travel and casinos",1,0,0,0
-2026-03-18,Morningstar,gdelt,Big defense,1,0,0,0
-2026-03-18,Morningstar,gdelt,Business apps,0,1,0,0
-2026-03-18,Morningstar,gdelt,China internet,0,1,0,0
+2026-03-18,Morningstar,gdelt,Banks in Europe and Canada,1,0,0,0
+2026-03-18,Morningstar,gdelt,Biggest US banks,0,0,1,0
+2026-03-18,Morningstar,gdelt,Business insurance and reinsurance,1,0,0,0
+2026-03-18,Morningstar,gdelt,Chinese car makers,0,1,0,0
+2026-03-18,Morningstar,gdelt,Chinese online stores and platforms,0,1,0,0
 2026-03-18,Morningstar,gdelt,Chip factories,0,0,1,0
 2026-03-18,Morningstar,gdelt,Data center landlords,2,0,0,0
-2026-03-18,Morningstar,gdelt,Defense electronics,1,0,0,0
+2026-03-18,Morningstar,gdelt,Department stores,1,0,0,0
 2026-03-18,Morningstar,gdelt,Drones,1,0,0,0
-2026-03-18,Morningstar,gdelt,Electric cars,0,1,0,0
-2026-03-18,Morningstar,gdelt,Games and streaming,1,0,0,0
-2026-03-18,Morningstar,gdelt,Insurance,1,0,0,0
-2026-03-18,Morningstar,gdelt,Investment firms,1,0,1,0
-2026-03-18,Morningstar,gdelt,Lab tools,0,2,0,0
+2026-03-18,Morningstar,gdelt,Drug manufacturing and supplies,1,0,0,0
+2026-03-18,Morningstar,gdelt,"Fast food, pizza and coffee",1,0,0,0
+2026-03-18,Morningstar,gdelt,Full-truck trucking,1,0,0,0
+2026-03-18,Morningstar,gdelt,Fund managers,3,0,0,0
+2026-03-18,Morningstar,gdelt,Hotels and timeshares,1,0,0,0
+2026-03-18,Morningstar,gdelt,Lab instruments,0,2,0,0
 2026-03-18,Morningstar,gdelt,Memory chips,0,0,1,0
-2026-03-18,Morningstar,gdelt,Natural gas,1,0,0,0
-2026-03-18,Morningstar,gdelt,Oil producers and refiners,2,0,0,0
-2026-03-18,Morningstar,gdelt,"Railroads, trucking and shipping",1,1,0,0
-2026-03-18,Morningstar,gdelt,Regular utilities,0,1,0,0
-2026-03-18,Morningstar,gdelt,Restaurants,0,0,1,0
+2026-03-18,Morningstar,gdelt,"Movies, TV and streaming",1,0,0,0
+2026-03-18,Morningstar,gdelt,Music,1,0,0,0
+2026-03-18,Morningstar,gdelt,Natural gas producers and exporters,1,0,0,0
+2026-03-18,Morningstar,gdelt,Ocean shipping and ports,1,0,0,0
+2026-03-18,Morningstar,gdelt,Office and teamwork software,1,0,0,0
+2026-03-18,Morningstar,gdelt,Oil producers,2,0,0,0
+2026-03-18,Morningstar,gdelt,Private equity and private credit,1,0,0,0
 2026-03-18,Morningstar,gdelt,Rockets,0,1,0,0
-2026-03-18,Morningstar,gdelt,Stores,1,0,0,0
+2026-03-18,Morningstar,gdelt,Social media and search,1,0,0,0
+2026-03-18,Morningstar,gdelt,US and Canadian electric utilities,0,1,0,0
+2026-03-18,Morningstar,gdelt,US defense giants,1,0,0,0
 2026-03-18,New York Times,gdelt,,0,0,0,4
+2026-03-18,New York Times,gdelt,Big electrical companies,0,0,1,0
 2026-03-18,New York Times,gdelt,Giant cloud companies,1,0,0,0
 2026-03-18,New York Times,gdelt,Grid builders,1,0,0,0
-2026-03-18,New York Times,gdelt,Grid equipment,1,0,0,0
-2026-03-18,New York Times,gdelt,Oil field services,0,0,1,0
+2026-03-18,New York Times,gdelt,Oil field services and drilling,0,0,1,0
 2026-03-18,Nikkei Asia,gdelt,,0,0,0,32
 2026-03-18,Nikkei Asia,gdelt,AI agents and automation,1,0,0,0
 2026-03-18,Nikkei Asia,gdelt,AI processors,1,1,0,0
-2026-03-18,Nikkei Asia,gdelt,China internet,0,2,0,0
-2026-03-18,Nikkei Asia,gdelt,Chip testing and packaging,2,0,0,0
+2026-03-18,Nikkei Asia,gdelt,Chinese car makers,0,2,0,0
+2026-03-18,Nikkei Asia,gdelt,Chinese online stores and platforms,0,2,0,0
+2026-03-18,Nikkei Asia,gdelt,Chip testing and packaging machines,2,0,0,0
 2026-03-18,Nikkei Asia,gdelt,Cloud and remote access security,1,0,0,0
+2026-03-18,Nikkei Asia,gdelt,Copper,2,0,0,0
 2026-03-18,Nikkei Asia,gdelt,Data protection and backup,1,0,0,0
 2026-03-18,Nikkei Asia,gdelt,Device protection,1,0,0,0
-2026-03-18,Nikkei Asia,gdelt,Electric cars,1,2,0,0
+2026-03-18,Nikkei Asia,gdelt,Electric car and scooter makers,1,0,0,0
 2026-03-18,Nikkei Asia,gdelt,Finding weak spots,1,0,0,0
 2026-03-18,Nikkei Asia,gdelt,Firewalls,1,0,0,0
 2026-03-18,Nikkei Asia,gdelt,Memory chips,1,0,0,0
-2026-03-18,Nikkei Asia,gdelt,Natural gas,2,0,0,0
-2026-03-18,Nikkei Asia,gdelt,Oil producers and refiners,1,0,0,0
-2026-03-18,Nikkei Asia,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
+2026-03-18,Nikkei Asia,gdelt,Natural gas producers and exporters,2,0,0,0
+2026-03-18,Nikkei Asia,gdelt,Refineries and fuel sellers,1,0,0,0
 2026-03-18,Reuters,bluesky,,0,0,0,213
 2026-03-18,Reuters,bluesky,AI processors,1,2,0,0
-2026-03-18,Reuters,bluesky,Aircraft parts,1,0,0,0
-2026-03-18,Reuters,bluesky,Big defense,1,0,0,0
-2026-03-18,Reuters,bluesky,Chemicals and packaging,3,1,0,0
-2026-03-18,Reuters,bluesky,China internet,0,1,0,0
+2026-03-18,Reuters,bluesky,Aircraft and rocket parts,1,0,0,0
+2026-03-18,Reuters,bluesky,Aluminum,1,0,0,0
+2026-03-18,Reuters,bluesky,Banks in Europe and Canada,1,0,0,0
+2026-03-18,Reuters,bluesky,Basic chemicals and plastics,0,1,0,0
+2026-03-18,Reuters,bluesky,Chinese car makers,1,0,0,0
+2026-03-18,Reuters,bluesky,Chinese online stores and platforms,0,1,0,0
+2026-03-18,Reuters,bluesky,Chip chemicals and metals,1,0,0,0
 2026-03-18,Reuters,bluesky,Chip factories,1,0,0,0
-2026-03-18,Reuters,bluesky,Chip materials,1,0,0,0
-2026-03-18,Reuters,bluesky,Chip-making machines,1,0,0,0
-2026-03-18,Reuters,bluesky,Crypto and trading apps,2,0,0,0
+2026-03-18,Reuters,bluesky,Chip-making machines and parts,1,0,0,0
+2026-03-18,Reuters,bluesky,Copper,2,0,0,0
+2026-03-18,Reuters,bluesky,Credit card and consumer lenders,1,0,0,0
+2026-03-18,Reuters,bluesky,Crypto exchanges and coin holders,2,0,0,0
 2026-03-18,Reuters,bluesky,Drones,2,0,0,0
-2026-03-18,Reuters,bluesky,Electric cars,1,1,0,0
+2026-03-18,Reuters,bluesky,Electric car and scooter makers,1,0,0,0
+2026-03-18,Reuters,bluesky,Fertilizer,3,0,0,0
 2026-03-18,Reuters,bluesky,Finding weak spots,1,0,0,0
-2026-03-18,Reuters,bluesky,"Food, drinks and tobacco",1,1,0,0
-2026-03-18,Reuters,bluesky,"Gold, silver and platinum",1,0,0,0
-2026-03-18,Reuters,bluesky,Investment firms,1,0,0,0
+2026-03-18,Reuters,bluesky,Full-truck trucking,1,0,0,0
+2026-03-18,Reuters,bluesky,Fund managers,1,0,0,0
+2026-03-18,Reuters,bluesky,Giant mixed miners and nickel,0,1,0,0
+2026-03-18,Reuters,bluesky,"Industrial gases, paints and coatings",1,0,0,0
+2026-03-18,Reuters,bluesky,Investment banks and advisers,1,0,0,0
+2026-03-18,Reuters,bluesky,"Meat, eggs and poultry",1,0,0,0
 2026-03-18,Reuters,bluesky,Memory chips,0,2,0,0
-2026-03-18,Reuters,bluesky,Natural gas,5,0,0,0
+2026-03-18,Reuters,bluesky,Natural gas producers and exporters,3,0,0,0
 2026-03-18,Reuters,bluesky,News and TV,1,0,0,0
-2026-03-18,Reuters,bluesky,Nuclear plant owners,1,0,0,0
-2026-03-18,Reuters,bluesky,Oil producers and refiners,20,0,0,0
+2026-03-18,Reuters,bluesky,Nuclear plant owners and power sellers,3,0,0,0
+2026-03-18,Reuters,bluesky,Ocean shipping and ports,2,0,0,0
+2026-03-18,Reuters,bluesky,Oil giants,3,0,0,0
+2026-03-18,Reuters,bluesky,Oil producers,14,0,0,0
 2026-03-18,Reuters,bluesky,Online lending,1,0,0,0
-2026-03-18,Reuters,bluesky,Payment apps,1,0,0,0
-2026-03-18,Reuters,bluesky,"Railroads, trucking and shipping",3,0,0,0
+2026-03-18,Reuters,bluesky,Packaged foods and snacks,1,1,0,0
+2026-03-18,Reuters,bluesky,Payment processors for businesses,1,0,0,0
+2026-03-18,Reuters,bluesky,"Phone banks, wallets and pay-later apps",1,0,0,0
+2026-03-18,Reuters,bluesky,Phone companies in developing countries,1,0,0,0
+2026-03-18,Reuters,bluesky,"Plane repair, spare parts and leasing",1,0,0,0
 2026-03-18,Reuters,bluesky,Rare earths,1,0,0,0
-2026-03-18,Reuters,bluesky,"Steel, copper, aluminum and coal",2,1,0,0
+2026-03-18,Reuters,bluesky,Refineries and fuel sellers,13,0,0,0
+2026-03-18,Reuters,bluesky,"Silicon wafers, photomasks and quartz",1,0,0,0
+2026-03-18,Reuters,bluesky,"Soda, coffee and bottled drinks",1,0,0,0
+2026-03-18,Reuters,bluesky,Steel makers and metal suppliers,1,0,0,0
+2026-03-18,Reuters,bluesky,Traditional car and motorcycle makers,1,1,0,0
+2026-03-18,Reuters,bluesky,US defense giants,1,0,0,0
+2026-03-18,Reuters,bluesky,Uranium enrichment and nuclear fuel,1,0,0,0
+2026-03-18,Reuters,bluesky,Utilities in Asia and Latin America,1,0,0,0
 2026-03-18,Reuters,bluesky,Vaccines,1,0,0,0
-2026-03-18,Reuters,bluesky,Wind and geothermal,2,0,0,0
+2026-03-18,Reuters,bluesky,Wind turbine makers,1,0,0,0
+2026-03-18,Reuters,bluesky,"Wind, solar and geothermal plants",2,0,0,0
 2026-03-18,Reuters,bluesky text,,0,0,0,1
 2026-03-18,TechCrunch,gdelt,,0,0,0,17
 2026-03-18,TechCrunch,gdelt,AI agents and automation,2,0,0,0
 2026-03-18,TechCrunch,gdelt,AI model makers,2,0,0,0
 2026-03-18,TechCrunch,gdelt,AI processors,0,1,1,0
-2026-03-18,TechCrunch,gdelt,Business apps,1,0,0,0
+2026-03-18,TechCrunch,gdelt,Big company-wide software,1,0,0,0
+2026-03-18,TechCrunch,gdelt,"Credit scores, ratings and market data",1,0,0,0
 2026-03-18,TechCrunch,gdelt,Data protection and backup,1,0,0,0
 2026-03-18,TechCrunch,gdelt,Device protection,1,0,0,0
+2026-03-18,TechCrunch,gdelt,"Gadgets, cameras and gaming gear",1,0,0,0
 2026-03-18,TechCrunch,gdelt,Giant cloud companies,0,0,3,0
+2026-03-18,TechCrunch,gdelt,Social media and search,2,0,0,0
 2026-03-18,The Economist,feed,,0,0,0,1
-2026-03-18,The Economist,feed,Oil producers and refiners,1,0,0,0
+2026-03-18,The Economist,feed,Oil producers,1,0,0,0
 2026-03-18,The Guardian,gdelt,,0,0,0,172
 2026-03-18,The Guardian,gdelt,AI decision software,1,0,0,0
 2026-03-18,The Guardian,gdelt,AI model makers,1,0,0,0
-2026-03-18,The Guardian,gdelt,Ads and social media,1,0,0,0
-2026-03-18,The Guardian,gdelt,Aircraft parts,0,1,0,0
-2026-03-18,The Guardian,gdelt,Crypto and trading apps,2,1,0,0
-2026-03-18,The Guardian,gdelt,Defense electronics,1,0,0,0
-2026-03-18,The Guardian,gdelt,Electric cars,0,0,2,0
+2026-03-18,The Guardian,gdelt,Big box stores and warehouse clubs,0,0,1,0
+2026-03-18,The Guardian,gdelt,Biggest US banks,0,0,1,0
+2026-03-18,The Guardian,gdelt,Casinos and betting,1,0,0,0
+2026-03-18,The Guardian,gdelt,Crypto exchanges and coin holders,2,0,0,0
+2026-03-18,The Guardian,gdelt,Eyewear and eye care,1,0,0,0
+2026-03-18,The Guardian,gdelt,"Fast food, pizza and coffee",0,0,2,0
+2026-03-18,The Guardian,gdelt,"Gadgets, cameras and gaming gear",1,0,0,0
 2026-03-18,The Guardian,gdelt,Giant cloud companies,0,1,0,0
-2026-03-18,The Guardian,gdelt,"Household, beauty and toy brands",0,0,1,0
-2026-03-18,The Guardian,gdelt,Investment firms,1,0,1,0
-2026-03-18,The Guardian,gdelt,Natural gas,1,0,0,0
-2026-03-18,The Guardian,gdelt,Oil producers and refiners,3,0,1,0
-2026-03-18,The Guardian,gdelt,"Railroads, trucking and shipping",2,0,0,0
-2026-03-18,The Guardian,gdelt,Regular utilities,1,0,0,0
-2026-03-18,The Guardian,gdelt,Restaurants,0,0,2,0
-2026-03-18,The Guardian,gdelt,"Steel, copper, aluminum and coal",1,0,0,0
-2026-03-18,The Guardian,gdelt,Stock exchanges and data,0,0,1,0
-2026-03-18,The Guardian,gdelt,Stores,0,0,1,0
+2026-03-18,The Guardian,gdelt,Home appliances and robot vacuums,1,0,0,0
+2026-03-18,The Guardian,gdelt,Hotels and timeshares,1,0,0,0
+2026-03-18,The Guardian,gdelt,Jet and engine makers,0,1,0,0
+2026-03-18,The Guardian,gdelt,Military electronics,1,0,0,0
+2026-03-18,The Guardian,gdelt,Natural gas producers and exporters,1,0,0,0
+2026-03-18,The Guardian,gdelt,Ocean shipping and ports,2,0,0,0
+2026-03-18,The Guardian,gdelt,Oil giants,0,0,1,0
+2026-03-18,The Guardian,gdelt,Oil producers,3,0,0,0
+2026-03-18,The Guardian,gdelt,Packaged foods and snacks,1,0,0,0
+2026-03-18,The Guardian,gdelt,Private equity and private credit,1,0,0,0
+2026-03-18,The Guardian,gdelt,Refineries and fuel sellers,2,0,0,0
+2026-03-18,The Guardian,gdelt,Social media and search,4,0,0,0
+2026-03-18,The Guardian,gdelt,Steel makers and metal suppliers,1,0,0,0
+2026-03-18,The Guardian,gdelt,Stock and futures exchanges,0,0,1,0
+2026-03-18,The Guardian,gdelt,"Toys, gyms and leisure goods",0,0,1,0
+2026-03-18,The Guardian,gdelt,Traditional car and motorcycle makers,0,0,2,0
+2026-03-18,The Guardian,gdelt,Utilities in Europe,1,0,0,0
 2026-03-18,The Guardian,gdelt,Weight loss drugs,1,0,0,0
-2026-03-18,The Guardian,gdelt,Wind and geothermal,1,0,0,0
+2026-03-18,The Guardian,gdelt,"Wind, solar and geothermal plants",1,0,0,0
 2026-03-18,The Verge,gdelt,,0,0,0,26
 2026-03-18,The Verge,gdelt,AI model makers,2,0,0,0
-2026-03-18,The Verge,gdelt,Crypto and trading apps,0,2,0,0
+2026-03-18,The Verge,gdelt,Casinos and betting,2,0,0,0
 2026-03-18,The Verge,gdelt,Finding weak spots,1,0,0,0
+2026-03-18,The Verge,gdelt,"Gadgets, cameras and gaming gear",0,0,1,0
 2026-03-18,The Verge,gdelt,Giant cloud companies,0,0,1,0
-2026-03-18,The Verge,gdelt,Phone and cable companies,0,0,1,0
-2026-03-18,The Verge,gdelt,Stock exchanges and data,1,0,0,0
+2026-03-18,The Verge,gdelt,Home appliances and robot vacuums,1,0,0,0
+2026-03-18,The Verge,gdelt,Social media and search,1,0,0,0
+2026-03-18,The Verge,gdelt,Stock and futures exchanges,1,0,0,0
+2026-03-18,The Verge,gdelt,Stock trading apps and brokers,2,0,0,0
+2026-03-18,The Verge,gdelt,"US phone, cable and internet companies",0,0,1,0
+2026-03-18,The Verge,gdelt,Video game makers,1,0,0,0
 2026-03-18,Wall Street Journal,bluesky,,0,0,0,36
 2026-03-18,Wall Street Journal,bluesky,AI model makers,1,0,0,0
 2026-03-18,Wall Street Journal,bluesky,AI processors,0,1,0,0
-2026-03-18,Wall Street Journal,bluesky,Big banks,0,1,0,0
-2026-03-18,Wall Street Journal,bluesky,Investment firms,1,0,0,0
-2026-03-18,Wall Street Journal,bluesky,Natural gas,1,0,0,0
-2026-03-18,Wall Street Journal,bluesky,"Railroads, trucking and shipping",1,0,0,0
+2026-03-18,Wall Street Journal,bluesky,Biggest US banks,0,1,0,0
+2026-03-18,Wall Street Journal,bluesky,Credit card and consumer lenders,1,0,0,0
+2026-03-18,Wall Street Journal,bluesky,"Household, personal care and vitamins",1,0,0,0
+2026-03-18,Wall Street Journal,bluesky,Natural gas producers and exporters,1,0,0,0
+2026-03-18,Wall Street Journal,bluesky,Ocean shipping and ports,1,0,0,0
+2026-03-18,Wall Street Journal,bluesky,Private equity and private credit,1,0,0,0
+2026-03-18,Wall Street Journal,bluesky,"Toys, gyms and leisure goods",1,0,0,0
+2026-03-18,Wall Street Journal,bluesky,Wealth managers and custody banks,1,0,0,0
 2026-03-18,Wall Street Journal,bluesky text,,0,0,0,11
-2026-03-18,Wall Street Journal,bluesky text,"Household, beauty and toy brands",1,0,0,0
+2026-03-18,Wall Street Journal,bluesky text,Beauty brands and stores,1,0,0,0
+2026-03-18,Wall Street Journal,bluesky text,Car dealers and used cars,1,0,0,0
