@@ -47,6 +47,9 @@ def yahoo_symbol(ticker):
         if ex in US:
             return base.replace("/", "-").replace(".", "-")
         end = SUFFIX[ex]
+        base = base.rstrip(".")                              # "BP. LN" is BP.L
+        if ex == "CN" and base.endswith("-U"):
+            base += "N"                                      # Canadian trusts: "REI-U CN" is REI-UN.TO
         if end == ".HK":
             base = base.zfill(4)                             # Hong Kong numbers have at least 4 digits
         if end in (".SS", ".SZ") and base.isdigit():

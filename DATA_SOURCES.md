@@ -952,6 +952,7 @@ Addresses, fields and date checks are at the top of each reader: `capitalgroup.p
 | JPMorgan | JAVA, JPRE | Same day | Exact |
 
 - **T. Rowe Price tickers:** shares bought abroad carry a bare ticker that can be another company's in the US (AAL is Anglo American in London). `collector/ids.py` now only accepts a US ticker match for those lines when the names agree; the rest are in `company_links.csv`. This also corrected Siemens Energy (saved as Energizer) and Oxford Nanopore (saved as Onterris) in TNXT's files since Dec 15.
+- **State Street share counts:** the prices in a file are its date's to the penny, but the number of shares already includes money that comes in or goes out the next morning (XRT on Dec 23, 2026: 6.65M fund shares' worth of stock against 8.6M reported). The daily comparison goes by what every holding did together, so this isn't mistaken for buying or selling.
 - "CONTRA ..." lines are payout rights left from buyouts, saved as "other".
 
 ## Notes for the rest

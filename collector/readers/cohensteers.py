@@ -16,6 +16,7 @@ shares bought with money that came in that day (Dec 23, 2026: $916.0M against $9
 """
 
 import json
+import re
 
 from collector import common
 
@@ -26,12 +27,17 @@ TYPES = {"common stock": "stock", "cash": "cash", "other assets": "cash", "curre
          "preferred stock": "stock", "reit": "stock", "adr": "stock"}
 
 
+def ticker_of(t):
+    """"LAND.LN" and "REI-U.CN" are a ticker and its exchange: saved as "LAND LN" and "REI-U CN", like everyone else's."""
+    return re.sub(r"^(.+)\.([A-Z]{2})$", r"\1 \2", (t or "").strip())
+
+
 def to_row(fund, as_of, label, h):
     kind = (h.get("securityType") or "").strip()
     line_type = TYPES.get(kind.lower())
     plain = line_type in ("cash", "other")
     return common.holding_row(
-        fund, as_of, label, name=(h.get("holdingName") or "").strip(), ticker="" if plain else (h.get("ticker") or "").strip(),
+        fund, as_of, label, name=(h.get("holdingName") or "").strip(), ticker="" if plain else ticker_of(h.get("ticker")),
         ids=[] if plain else [x for x in (h.get("isin"), h.get("cusip"), h.get("sedol")) if x],
         shares=None if plain else common.to_number(h.get("shares")), market_value_usd=common.to_number(h.get("marketValue")),
         weight_pct=common.weight_to_pct(h.get("accountWeight"), is_fraction=False), currency="USD" if line_type == "cash" else "",
