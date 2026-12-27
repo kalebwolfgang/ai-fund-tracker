@@ -169,7 +169,7 @@ check(not left, f"no file has leftover merge marks {left[:3]}")
 
 # the 13 funds added Dec 27, 2026
 from collector.readers import blackrock, federated, guinness, mfs, oakmark, virtus
-import collections, csv as csv_
+import collections, csv as csv_, glob
 rows_ = list(csv_.DictReader(open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8")))
 kinds = collections.defaultdict(set)
 for r in rows_:
@@ -210,6 +210,41 @@ with tempfile.TemporaryDirectory() as tmp_:
     got_ = [trend_list._from_start("F", s, {"F": d}) for s, d in (("OLD", ["2026-12-23", "2026-12-24"]), ("NEW", ["2026-12-23", "2026-12-24"]), ("NEW", ["2026-12-24"]), ("OLD", ["2026-12-2%d" % i for i in range(1, 5)]))]
 common.holdings_path = saved_
 check(got_ == [True, False, True, False], "a new fund's opening list is not a purchase, even when two days come at once")
+
+# an incomplete file is refused, a real one never is
+from collector.readers import filepoint
+def list_(k, n=40, scale=1.0):
+    """a fund of n stocks, biggest first, cut to the first k"""
+    w = [2 * (n - i) / (n * (n + 1)) * 100 for i in range(n)]
+    return [{"name": f"S{i}", "line_type": "stock", "weight_pct": w[i] * scale, "market_value_usd": w[i] * 1e4, "shares": 10} for i in range(k)]
+with tempfile.TemporaryDirectory() as tmp_:
+    old_data, common.DATA = common.DATA, tmp_
+    d1, d2 = dt.date(2026, 12, 23), dt.date(2026, 12, 24)
+    common.save_holdings("F", d1, list_(40))
+    says = [bool(common.incomplete("F", d2, x)) for x in (list_(40), list_(20), list_(30), list_(36), [], list_(40) + list_(40), list_(39))]
+    swapped = list_(40)
+    for r in swapped[:20]:
+        r["name"] = "N" + r["name"]
+    says.append(bool(common.incomplete("F", d2, swapped)))
+    says.append(bool(common.incomplete("NEWFUND", d2, list_(40))))
+    try:
+        common.save_holdings("F", d2, list_(20)); kept = True
+    except common.IncompleteFile:
+        kept = os.path.exists(common.holdings_path("F", d2))
+    head_ = "Date,Account,StockTicker,CUSIP,SecurityName,Shares,Price,MarketValue,Weightings,NetAssets,SharesOutstanding,CreationUnits,MoneyMarketFlag\n"
+    text_ = head_ + "12/28/2026,F,A,,S0,1,1,1,40%,1,1,1,\n" + "12/28/2026,G,A,,S0,1,1,1,60%,1,1,1,\n12/28/2026,G,B,,S1,1,1,1,40%,1,1,1,\n"
+    rep_ = filepoint.collect("Test", "x.csv", text_, {"F", "G"})
+    common.DATA = old_data
+old_data, common.DATA = common.DATA, os.path.join(common.ROOT, "data")     # the real files
+check(says == [False, True, True, True, True, True, False, False, False], f"incomplete lists are refused; whole ones, one sale, a big reshuffle and a new fund are not {says}")
+check(not kept, "... and nothing is saved for that day")
+check("FAILED" in rep_["funds"]["F"] and rep_["funds"]["G"].startswith("saved") and rep_["problems"] == ["F"], "one broken fund in a shared file doesn't stop the others")
+bad_ = [p for p in glob.glob(os.path.join(common.DATA, "holdings", "*", "*.csv")) if common.incomplete(p.split(os.sep)[-2], dt.date.fromisoformat(os.path.basename(p)[:10]), list(csv_.DictReader(open(p, encoding="utf-8"))))]
+check(not bad_ and len(glob.glob(os.path.join(common.DATA, "holdings", "*", "*.csv"))) > 1000, f"every file saved so far passes that test {bad_[:3]}")
+sym_ = list(csv_.DictReader(open(os.path.join(common.DATA, "labels", "price_symbols.csv"), encoding="utf-8")))
+common.DATA = old_data
+check(len({r["id"] for r in sym_}) == len({r["symbol"] for r in sym_}) == len(sym_), "price symbols: one per stock, no symbol twice")
+check(mfs.to_row("MFSV", dt.date(2026, 12, 24), "x", ["594918104", "MSFT US", "MICROSOFTCORP", "10", "$10", "1%", "", ""], {"594918104": "MICROSOFT CORP"})["name"] == "MICROSOFT CORP", "MFS: run-together names are cleaned")
 
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

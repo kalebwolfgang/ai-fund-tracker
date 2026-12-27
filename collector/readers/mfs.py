@@ -15,9 +15,11 @@ SHARES OUTSTANDING: not published (Net Assets is rounded to $1M). Estimate = the
 total / NAV of the same day. The NAV is rounded to 1 cent.
 """
 
+import csv
 import html
 import json
 import math
+import os
 import re
 
 from collector import common
@@ -54,8 +56,19 @@ def read_page(raw):
     return common.parse_date(f"{m.group(3)}-{m.group(4)}-{m.group(5)}", ["%Y-%m-%d"]), common.to_number(m.group(1)), move
 
 
-def to_row(fund, as_of, label, r):
+def official_names():
+    """CUSIP -> the stock's official name, from data/securities.csv. MFS runs words together
+    ("COCA COLAEUROPACIFIC PARTNE", "MICROSOFTCORP"), so the official name is used once it is known."""
+    path = os.path.join(common.DATA, "securities.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["lookup"].split(":")[1]: r["name"] for r in csv.DictReader(f) if r["lookup"].startswith(("ID_CUSIP:", "ID_CINS:")) and r["name"]}
+
+
+def to_row(fund, as_of, label, r, names=None):
     code, ticker, name, shares, value, weight = r[:6]
+    name = (names or {}).get(code) or name
     cash = ticker == "CASH"
     return common.holding_row(
         fund, as_of, label, name=name, ticker="" if cash else re.sub(r" US$", "", ticker), ids=[] if cash else [code],
@@ -76,7 +89,7 @@ def run():
             label, holdings = read_holdings(r.text)
             as_of = common.parse_date(label, ["%m-%d-%y"])
             common.save_raw(COMPANY, as_of, f"{fund}_holdings.json", json.dumps({"on": label, "holdings": holdings}, indent=1, ensure_ascii=False))
-            rows = [to_row(fund, as_of, label, h) for h in holdings]
+            rows = [to_row(fund, as_of, label, h, official_names()) for h in holdings]
             saved = common.save_holdings(fund, as_of, rows)
             p = common.get(f"{SITE}{PAGES[fund]}.html")
             page = read_page(p.text) if p.status_code == 200 else None

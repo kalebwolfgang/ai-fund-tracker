@@ -583,11 +583,50 @@ def holdings_path(fund, as_of):
     return os.path.join(DATA, "holdings", fund, f"{as_of.isoformat()}.csv")
 
 
+class IncompleteFile(RuntimeError):
+    """The company posted only a part of its list (or the same list twice)."""
+
+
+def incomplete(fund, as_of, rows):
+    """Why these lines can't be the fund's whole list, or "". A part of a list looks like dozens of sales,
+    and the first copy of a day is kept for good, so it has to be refused before it is saved.
+      - the percents have to add up to about 100 (97.6 to 104.2 in every file saved up to Dec 26, 2026),
+      - lists start with the biggest stocks, so a missing end can weigh little: stocks gone, with the
+        percents down by a point since the last file, means they weren't sold (the money would show elsewhere),
+      - a fifth of the stocks can't leave in one day with next to nothing coming in."""
+    given = [w for w in (to_number(r.get("weight_pct")) for r in rows) if w is not None]
+    if not rows:
+        return "no lines"
+    whole = len(given) > len(rows) / 2
+    if whole and not 90 <= sum(given) <= 115:
+        return f"its percents add up to {sum(given):.1f}"
+    folder = os.path.join(DATA, "holdings", fund)
+    before = sorted(n for n in (os.listdir(folder) if os.path.isdir(folder) else []) if n[:10] < as_of.isoformat())
+    if not before:
+        return ""
+    with open(os.path.join(folder, before[-1]), newline="", encoding="utf-8") as f:
+        old = list(csv.DictReader(f))
+    was, now = ({str(r.get("name") or "").strip().upper() for r in x if r.get("line_type") == "stock"} for x in (old, rows))
+    gone, came = len(was - now), len(now - was)
+    fewer = gone - came
+    if whole and fewer > 0:
+        fell = sum(to_number(r.get("weight_pct")) or 0 for r in old) - sum(given)
+        if fell > (1 if fewer >= max(3, 0.05 * len(was)) else 2.5):
+            return f"{fewer} fewer stocks than {before[-1][:10]}, and the percents fell by {fell:.1f}"
+    if len(was) >= 10 and fewer > 0.2 * len(was) and came < 0.1 * gone:
+        return f"{gone} of {len(was)} stocks gone since {before[-1][:10]}, {came} new"
+    return ""
+
+
 def save_holdings(fund, as_of, rows):
     """Save one fund's holdings for one date. Saves nothing if that date already exists.
     A weekend or holiday date, or a day whose trading isn't over yet, is filed under the
-    last finished trading day (see settled_day); the company's own label stays in as_of_label."""
+    last finished trading day (see settled_day); the company's own label stays in as_of_label.
+    A list that is clearly incomplete is refused (the next run tries again; see collector/alarm.py)."""
     day = settled_day(as_of)
+    why = incomplete(fund, day, rows)
+    if why:
+        raise IncompleteFile(f"incomplete file for {day}, not saved: {why}")
     if day != as_of:
         as_of = day
         for r in rows:

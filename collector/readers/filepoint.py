@@ -56,7 +56,11 @@ def collect(company, url, text, wanted):
             )
             for r in rows
         ]
-        saved = common.save_holdings(fund, as_of, holdings)
+        try:
+            saved = common.save_holdings(fund, as_of, holdings)
+        except common.IncompleteFile as e:
+            report["funds"][fund] = f"FAILED: {e}"
+            continue
         kept_lines.extend(rows)
 
         first = rows[0]
@@ -83,7 +87,7 @@ def collect(company, url, text, wanted):
         common.save_raw(company, raw_as_of, url.rsplit("/", 1)[-1], buf.getvalue())
 
     report["stats_rows_added"] = common.save_stats(stats)
-    missing = [f for f, v in report["funds"].items() if v == "missing from file"]
+    missing = [f for f, v in report["funds"].items() if v == "missing from file" or v.startswith("FAILED")]
     if missing:
         report["problems"] = missing
     return report

@@ -979,6 +979,11 @@ Thirteen manager-run funds with short lists (19 to 90 stocks), chosen because th
 - **BILT** has about 125 currency forwards, saved as "other". **DIVO** sells options on its stocks, saved as "option".
 - **Tested and left out:** Fidelity FBCV, Franklin PVAL, T. Rowe TEQI and TDVG (hide their daily holdings); GQG GQGU (top 10 only); AllianceBernstein (monthly); Vanguard VUSV and VDIG (quarterly); BlackRock BDVL and BFLX, T. Rowe TMID and TSEE (hundreds of stocks); First Eagle USFE (under $10 million).
 
+## Incomplete files, and price symbols (added Dec 27, 2026)
+
+- **Incomplete files:** a list that is clearly only a part of a fund (or the same list twice) is refused before it is saved, for every company (`incomplete` in `collector/common.py`). The next run tries again, and the missing-day alarm goes off if a whole file never comes. All 1,263 files saved up to Dec 26 pass; cut in half, more than 99% are refused.
+- **Price symbols:** `data/labels/price_symbols.csv` gives the price symbol of 242 foreign stocks whose ticker can't be turned into one (India, Shenzhen, Nordic share classes, small Canadian exchanges and others). Each was accepted because its prices match what the funds report, or by its home exchange when there were too few days to compare.
+
 ## Notes for the rest
 
 - **History:** older holdings can be filled in from SEC Form N-PORT filings. These are quarterly and delayed, so they only work for backfill.

@@ -201,6 +201,9 @@ def funds_and_gauges(notes):
 def stock_list():
     """symbol -> (stock ID, {day: price a fund's own file gave}) for every stock in any fund's last 10 files."""
     out, listed, official = {}, prices.exchanges(), prices.listings()
+    # Stocks whose price symbol can't be spelled from their ticker (data/labels/price_symbols.csv: India,
+    # Nordic share classes, Shenzhen ...). Found on Dec 27, 2026 by checking the symbol's prices against the funds' own.
+    named = {r["id"]: r["symbol"] for r in _read(os.path.join(common.DATA, "labels", "price_symbols.csv"))}
     for folder in glob.glob(os.path.join(common.DATA, "holdings", "*")):
         for p in sorted(glob.glob(os.path.join(folder, "*.csv")))[-10:]:
             for r in _read(p):
@@ -212,7 +215,7 @@ def stock_list():
                         t = num if t.endswith((" GR", " GY")) else t
                     if t and " " not in t:                          # a stock with no exchange given
                         t = prices.with_exchange(t, official.get(r["security_id"]))
-                    s = prices.yahoo_symbol(t)
+                    s = named.get(r["security_id"]) or prices.yahoo_symbol(t)
                     if s:
                         px = out.setdefault(s, (r["security_id"], {}))[1]
                         if r["price_usd"]:
