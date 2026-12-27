@@ -103,6 +103,29 @@ def sedol_from_pseudo_cusip(cusip):
     return base + str((10 - total % 10) % 10)
 
 
+def another_company(row, hit):
+    """T. Rowe Price gives shares bought on foreign exchanges a code of its own (issue number 90 to 99,
+    or "ACI...") and a ticker without the exchange. That ticker can be another company's in the US: AAL is
+    Anglo American in London and American Airlines here. So a US ticker match only counts for such a line
+    when the names start the same way."""
+    if not re.fullmatch(r"ACI.{6}|.{6}9..", row.get("cusip") or ""):
+        return False
+    plain = lambda s: re.sub(r"[^A-Z0-9]", "", (s or "").upper())[:5]
+    return bool(hit.get("name")) and plain(hit["name"]) != plain(row.get("name"))
+
+
+def mixed_up(row, cache):
+    """A saved line that got its ID from such a mistaken ticker match (Dec 26, 2026: Siemens Energy was
+    filed as Energizer, Oxford Nanopore as Onterris)."""
+    jobs = candidate_lookups(row)
+    if row.get("line_type") != "stock" or not jobs or jobs[-1][0] != "TICKER" or jobs[-1][2] != "US":
+        return False
+    hit = cache.get(lookup_key(*jobs[-1])) or {}
+    if not hit.get("security_id") or row.get("security_id") != hit["security_id"] or not another_company(row, hit):
+        return False
+    return not any((cache.get(lookup_key(*j)) or {}).get("security_id") for j in jobs[:-1])
+
+
 def lookup_key(id_type, value, exch):
     return f"{id_type}:{value}" + (f":{exch}" if exch else "")
 
@@ -241,6 +264,9 @@ def match_all():
             if better:
                 r["security_id"] = better
                 fixed += 1
+            elif mixed_up(r, cache):
+                r["security_id"] = ""
+                fixed += 1
         if linked or fixed:
             linked_total += linked
             _write(path, rows)
@@ -302,7 +328,7 @@ def match_all():
                     if hit is None:
                         still_waiting = True
                         break
-                    if hit.get("security_id"):
+                    if hit.get("security_id") and not (job[0] == "TICKER" and job[2] == "US" and another_company(r, hit)):
                         found = hit["security_id"]
                         break
             if found:

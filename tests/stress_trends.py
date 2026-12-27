@@ -30,6 +30,7 @@ from stress_paper import ET, Answer, Clock, World                      # noqa: E
 BAD = []
 TOPICS, EACH, AREAS = 60, 5, 6
 FIRST, LAST = "2026-12-24", "2027-03-30"
+trends.DAY_ONE = "2026-12-15"        # the 90-day clock, running in these made-up markets
 
 
 def check(ok, what):

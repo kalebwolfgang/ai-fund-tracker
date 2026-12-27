@@ -938,6 +938,78 @@ Addresses, columns and date checks are at the top of each reader: `collector/rea
 - **Gabelli (GCAD)** was removed on Dec 24, 2026: its site blocked about half the tries and never gave the fund size. The files as downloaded are still in `data/raw/Gabelli/`.
 - **NASA** holds SpaceX both as listed shares and through a special purpose vehicle; both count as the same stock. Tema overwrites the previous file every evening, so only the newest file matches its name (details in `tema.py`).
 
+## 25 to 27. Capital Group, Davis, Cohen & Steers, and funds for the rest of the market (added Dec 26, 2026)
+
+Addresses, fields and date checks are at the top of each reader: `capitalgroup.py`, `davis.py` and `cohensteers.py` in `collector/readers/`. First run: all 22 new funds saved, every stock line matched except two private placements.
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Capital Group | CGDV, CGUS, CGGR | Same day, posted a day late | Estimated: holdings total / NAV (+/- 0.01%) |
+| Davis | DFNL | Same day | Exact |
+| Cohen & Steers | CSRE | **Label is the next trading day** | Exact |
+| State Street | XLF, KRE, KIE, XLE, XOP, XHB, XRT, XLP, XLRE, XLU, XLV, XTN | Same day | Exact, with daily history back to 2006 for most |
+| T. Rowe Price | TFNS, TMED, TURF | Next day, like its other funds | Exact |
+| JPMorgan | JAVA, JPRE | Same day | Exact |
+
+- **T. Rowe Price tickers:** shares bought abroad carry a bare ticker that can be another company's in the US (AAL is Anglo American in London). `collector/ids.py` now only accepts a US ticker match for those lines when the names agree; the rest are in `company_links.csv`. This also corrected Siemens Energy (saved as Energizer) and Oxford Nanopore (saved as Onterris) in TNXT's files since Dec 15.
+- **State Street share counts:** the prices in a file are its date's to the penny, but the number of shares already includes money that comes in or goes out the next morning (XRT on Dec 23, 2026: 6.65M fund shares' worth of stock against 8.6M reported). The daily comparison goes by what every holding did together, so this isn't mistaken for buying or selling.
+- "CONTRA ..." lines are payout rights left from buyouts, saved as "other".
+
+## 28 to 33. Virtus, Oakmark, MFS, Madison, Guinness Atkinson, Federated Hermes, and stock pickers for utilities and everyday goods (added Dec 27, 2026)
+
+Thirteen manager-run funds with short lists (19 to 90 stocks), chosen because they own utilities, everyday goods, materials and stores that no tracked manager owned. Index copies, funds with hundreds of stocks and funds that hide their daily holdings were left out. All are in the `wide` group, so the paper trades don't see them. Addresses, fields and date checks are at the top of each reader in `collector/readers/`.
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Virtus | UTES | **Label is the day the file is for, at the closing prices of the trading day before** | Exact |
+| Oakmark | OAKM | **Label is the day the file is for, at the closing prices of the trading day before** | Estimated: fund assets / NAV |
+| MFS | MFSV | Same day | Estimated: holdings total / NAV |
+| Madison | DIVL | Next day, same file format as Roundhill | Exact |
+| Guinness Atkinson | DIVS | Same day, two days on one page | Estimated: value / percent / NAV |
+| Federated Hermes | FDV | **Told by the prices, not the label** | Estimated: holdings total / NAV |
+| BlackRock | BILT | Same day | Exact |
+| First Trust | EMLP | Same day | Exact |
+| Cohen & Steers | CSIO, CSNR | Next day, like CSRE | Exact |
+| Capital Group | CGCV | Same day, posted a day late | Estimated |
+| T. Rowe Price | TCAF | Next day, like its other funds | Exact |
+| Amplify | DIVO | Next day, like its other funds | Exact |
+
+- **Federated Hermes** gave every line twice on Dec 26, once at Dec 24 prices and once at Dec 23's, in random order and both marked Dec 24. The reader pulls the two days apart by the fund total each line implies, and saves nothing unless each day adds up.
+- **DIVS** adds up to about 104% because money the fund owes isn't listed.
+- **BILT** has about 125 currency forwards, saved as "other". **DIVO** sells options on its stocks, saved as "option".
+- **Tested and left out:** Fidelity FBCV, Franklin PVAL, T. Rowe TEQI and TDVG (hide their daily holdings); GQG GQGU (top 10 only); AllianceBernstein (monthly); Vanguard VUSV and VDIG (quarterly); BlackRock BDVL and BFLX, T. Rowe TMID and TSEE (hundreds of stocks); First Eagle USFE (under $10 million).
+
+## 34 to 37. Thrivent, Touchstone, American Beacon, Harbor, and stock pickers for materials (added Dec 27, 2026)
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Thrivent | TMVE | **Label is the day the file is for, at the closing prices of the trading day before** | Estimated: holdings total / NAV |
+| Touchstone | DVND | Next day; the file has no date, the page does | Estimated: holdings total / NAV |
+| American Beacon | MGNR | Same day, posted late | Exact |
+| Harbor | GDIV | Same day, posted a day late | Exact |
+| MFS | MMID | Same day | Estimated |
+
+- **Tested and left out:** Harbor EPMV, EPSV and AEMV (under $10 million), Thrivent TSME (few large companies), Sprott METL (mostly miners), DWS NRES (no file a script can read).
+
+## 38 to 40. Hotchkis & Wiley, Sound Income, Dana, and stock pickers for stores, travel and everyday goods (added Dec 27, 2026)
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Hotchkis & Wiley | HWMV | **Label is the next trading day** | Estimated: whole fund's assets / the ETF's NAV |
+| Sound Income | DIVY | **Label is the next trading day** | Exact |
+| Dana | DIVE | **Label is the next trading day** | Exact |
+| Davis | DWLD | Same day, like DFNL | Exact |
+| Touchstone | LCF | Next day, like DVND | Estimated: holdings total / NAV |
+
+- **HWMV** is one share class of an older mutual fund, and its holdings are the whole fund's. The file's own share count adds mutual fund shares ($68) to ETF shares ($24), so the reader counts the whole fund in ETF shares instead. Its size here is the whole fund's, much bigger than the ETF alone.
+- **How they were found:** every US stock fund's own SEC report from 2026 was searched for the large companies no tracked manager owned. Nearly every fund that holds only stores, travel or everyday goods copies an index, so there are no specialists to add.
+- **Tested and left out:** Principal Value PY and Hennessy STNC (follow rules or a computer model), Alpha Brands LOGO (its file is not updated every day: on Dec 26 it still had Dec 22 holdings), YALL (its list is a shared Google Sheet), Bahl & Gaynor BGIG and BGDV, Principal LCAP, BCHP and PGRW (clean files, but add little), BNY BKDV (its site refuses scripts), Brandes BUSA and Transamerica TALV (no daily file found).
+
+## Incomplete files, and price symbols (added Dec 27, 2026)
+
+- **Incomplete files:** a list that is clearly only a part of a fund (or the same list twice) is refused before it is saved, for every company (`incomplete` in `collector/common.py`). The next run tries again, and the missing-day alarm goes off if a whole file never comes. All 1,263 files saved up to Dec 26 pass; cut in half, more than 99% are refused.
+- **Price symbols:** `data/labels/price_symbols.csv` gives the price symbol of 242 foreign stocks whose ticker can't be turned into one (India, Shenzhen, Nordic share classes, small Canadian exchanges and others). Each was accepted because its prices match what the funds report, or by its home exchange when there were too few days to compare.
+
 ## Notes for the rest
 
 - **History:** older holdings can be filled in from SEC Form N-PORT filings. These are quarterly and delayed, so they only work for backfill.

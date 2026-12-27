@@ -55,6 +55,8 @@ READY = 0.95              # a day is judged once this share of the topics' stock
 WARM = 126                # trading days of history before the first score
 START = "2026-12-24"      # the first day scored
 GOAL = 90                 # full days of fund coverage before the big review
+DAY_ONE = None            # the day the count starts, like "2027-01-11". None = not started: Kaleb reset the
+                          # clock on Dec 27, 2026, and day 1 waits until every area of the market is covered
 
 
 # ---------------------------------------------------------------- the score
@@ -318,15 +320,15 @@ def decide(d, days, tops, sc, fits, lead, rows, px, spy):
 
 
 # ---------------------------------------------------------------- 90 full days
-def coverage(funds, fund_dates):
+def coverage(funds, fund_dates, day_one="set above"):
     """How many trading days have a file from every fund tracked by then, and when 90 is likely."""
+    day_one = DAY_ONE if day_one == "set above" else day_one
     first = {f: min(ds) for f, ds in fund_dates.items() if f in funds and ds}
     newest = max((max(ds) for ds in fund_dates.values() if ds), default=None)
-    if not newest:
-        return {"done": 0, "goal": GOAL, "since": None, "likely": None, "missed": []}
+    if not newest or not day_one:
+        return {"done": 0, "goal": GOAL, "since": day_one, "likely": None, "missed": []}
     have = {f: set(ds) for f, ds in fund_dates.items()}
-    # Counting starts on the first day when nearly every fund was being saved.
-    d = dt.date.fromisoformat(sorted(first.values())[int(len(first) * .9)])
+    d = dt.date.fromisoformat(day_one)
     since, full, short = d.isoformat(), [], []
     while d.isoformat() <= newest:
         if common.is_trading_day(d):
@@ -334,7 +336,7 @@ def coverage(funds, fund_dates):
             gone = [f for f, a in first.items() if a <= x and x not in have[f]]
             (short if gone else full).append(x)
         d += dt.timedelta(1)
-    left, day = max(0, GOAL - len(full)), dt.date.fromisoformat(full[-1] if full else since)
+    left, day = max(0, GOAL - len(full)), dt.date.fromisoformat(full[-1]) if full else common.previous_trading_day(d.fromisoformat(since))
     while left:
         day += dt.timedelta(1)
         left -= common.is_trading_day(day)

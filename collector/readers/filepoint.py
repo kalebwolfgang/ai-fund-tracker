@@ -20,8 +20,9 @@ import io
 from collector import common
 
 
-def collect(company, url, text, wanted):
-    """Turn one Filepoint file into standard holdings and stats rows."""
+def collect(company, url, text, wanted, share_counts=True):
+    """Turn one Filepoint file into standard holdings and stats rows (share_counts=False: the
+    reader works out the share count itself)."""
     by_fund = {}
     for row in csv.DictReader(io.StringIO(text.lstrip("﻿"))):
         fund = (row.get("Account") or "").strip()
@@ -56,16 +57,21 @@ def collect(company, url, text, wanted):
             )
             for r in rows
         ]
-        saved = common.save_holdings(fund, as_of, holdings)
+        try:
+            saved = common.save_holdings(fund, as_of, holdings)
+        except common.IncompleteFile as e:
+            report["funds"][fund] = f"FAILED: {e}"
+            continue
         kept_lines.extend(rows)
 
-        first = rows[0]
-        stats.append(common.stats_row(
-            fund, as_of, label,
-            shares_outstanding=common.to_number(first.get("SharesOutstanding")),
-            net_assets_usd=common.to_number(first.get("NetAssets")),
-            shares_method="reported", shares_margin="exact", source=company,
-        ))
+        if share_counts:
+            first = rows[0]
+            stats.append(common.stats_row(
+                fund, as_of, label,
+                shares_outstanding=common.to_number(first.get("SharesOutstanding")),
+                net_assets_usd=common.to_number(first.get("NetAssets")),
+                shares_method="reported", shares_margin="exact", source=company,
+            ))
         types = {}
         for h in holdings:
             types[h["line_type"]] = types.get(h["line_type"], 0) + 1
@@ -83,7 +89,7 @@ def collect(company, url, text, wanted):
         common.save_raw(company, raw_as_of, url.rsplit("/", 1)[-1], buf.getvalue())
 
     report["stats_rows_added"] = common.save_stats(stats)
-    missing = [f for f, v in report["funds"].items() if v == "missing from file"]
+    missing = [f for f, v in report["funds"].items() if v == "missing from file" or v.startswith("FAILED")]
     if missing:
         report["problems"] = missing
     return report

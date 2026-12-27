@@ -17,7 +17,7 @@ What is saved, where, since when, and how to read it. Start here when testing a 
 | When each file was posted | `data/raw/responses.csv` | Dec 21, 2026 | `posted_at` is the company's own server time, when it gives one |
 | Shares outstanding, fund size, NAV | `data/fund_stats.csv` | Mid-December 2026; State Street and VanEck back to each fund's start | Change in shares outstanding = investors' money in or out. `shares_method` says if it is reported or estimated |
 | Fund numbers a company later corrected | `data/fund_stats_changes.csv`, `data/status/restatements.csv` | December 2026 | |
-| Fund labels over time | `data/labels/funds.csv` | Dec 21, 2026 | Every fund added or removed, and every change of name, bucket, style or theme |
+| Fund labels over time | `data/labels/funds.csv` | Dec 21, 2026 | Every fund added or removed, and every change of name, bucket, style or theme. `group` in `funds.csv` marks the funds for the rest of the market (`wide`), which the paper trading leaves out |
 | Stock theme labels over time | `data/labels/stock_themes.csv` | Dec 21, 2026 | The label on a day is the last row on or before it |
 | New and closing theme ETFs | `data/status/launches.csv` | December 2026 | |
 | Every US-listed security, daily | `data/raw/Nasdaq/`, ticker and name changes in `data/status/symbol_changes.csv` | December 2026 | A full copy each month, then only each day's changes. `archive.nasdaq(day)` in `collector/archive.py` rebuilds any day exactly |
@@ -47,17 +47,22 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 |---|---|
 | Paper trades, single stocks and areas. Some signals from before Dec 25, 2026 are in here two or three times (a late file changed their wording): count only the first per signal and stock or area in 20 days | `data/paper/signals.csv` |
 | Paper trades, baskets (since Dec 24, 2026): one row per rule and day with what it bought, when the data was in, and the VIX. A count of 0 means nothing fit that day | `data/paper/baskets.csv` |
+| Every stock the funds own right now, by trend (130 trends and Other) | `data/labels/trend_stocks.csv` |
+| Every stock added, sold out or moved between trends, from Dec 26, 2026 | `data/labels/trend_log.csv` |
+| Where each stock belongs, kept by hand, and how it was checked | `data/labels/trend_homes.csv`, `data/labels/trends.csv` |
 | The 100 topics and their stocks | `data/labels/topics.csv` |
 | Every topic's trend score, every trading day from Dec 24, 2026 | `data/trends/scores/{month}.csv` |
 | Pretend account that owns the 12 best topics, every order | `data/paper/trends.csv` |
 | Paper trades, combos | `data/paper/combos.csv` |
 | Combo trades set aside because of a tracker mistake, with the reason (they stay in `combos.csv` but aren't scored) | `data/paper/voided.csv` |
 | Companies bought with stock, found from the holdings: old stock, new stock, new shares per old share | `data/status/mergers.csv` |
+| Headlines from the main publications that fit a trend, one file a day, all of 2026 on: outlet, headline, link, trends, companies | `data/headlines/stories/{month}/{day}.csv` |
+| Headline counts per outlet and trend, split into trend headlines, company headlines and name drops, with each outlet's total for the day | `data/headlines/counts/{month}/{day}.csv` |
 | Everything the website shows | `docs/data/` |
 
 ## Not collected
 
 - Prices during the day, options, and short interest. Short interest can be downloaded later from FINRA.
 - Analyst estimates and price targets. No free source keeps their history, so these can't be recovered later.
-- News and social media.
+- Social media, and the text of news articles. Headlines are collected (see above). Story counts back to 2018 were tested once, on Dec 26, 2026, and did not help the buys or the sells; `collector/news_history.py` can pull them again (run by hand: News history).
 - Funds from companies that aren't on the list in `funds.csv`.

@@ -40,7 +40,7 @@ import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, trends
+from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, trend_list, trends
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -68,8 +68,58 @@ def load_funds():
     with open(os.path.join(common.ROOT, "funds.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
             funds[r["ticker"]] = {"company": r["company"], "bucket": r["bucket"], "name": (r.get("name") or "").strip(),
-                                  "theme": (r.get("theme") or "").strip(), "style": (r.get("style") or "").strip()}
+                                  "theme": (r.get("theme") or "").strip(), "style": (r.get("style") or "").strip(),
+                                  "group": (r.get("group") or "").strip()}
     return funds
+
+
+# Funds that cover the rest of the market (banks, energy, homes and so on) are marked "wide" in
+# funds.csv. The website uses every fund. The paper trading keeps to the funds it started with,
+# so adding coverage never changes a test that is already running.
+WIDE = "wide"
+BROAD_THEMES = {"Broad tech", "Growth and innovation", "Whole market", "Other", ""}
+
+
+REAL_PART = 0.5       # a specialist theme's funds hold at least this % in a stock on average: it belongs there
+FAR_MORE = 8          # ... unless another area's funds hold this many times more (Exxon is oil, not power gear)
+
+
+def theme_of(holders, funds):
+    """The theme most of a stock's tracked dollars sit in, narrow themes first."""
+    by_theme = defaultdict(float)
+    for h in holders:
+        by_theme[funds[h["fund"]]["theme"]] += (h["value"] or 0) + 1      # +1 so funds with no values still count
+    narrow = {t: v for t, v in by_theme.items() if t not in BROAD_THEMES}
+    pool = narrow or by_theme
+    return max(pool, key=pool.get) if pool else ""
+
+
+def site_theme(holders, funds, size):
+    """The theme shown on the website. The AI and tech specialists keep a stock that is a real part of their
+    funds (a data center landlord stays with data centers). Otherwise the funds for the rest of the market
+    decide, so JPMorgan is a bank and not AI software because one AI-run fund owns a little of it.
+    size: theme -> how many tracked funds it has."""
+    first, rest = [h for h in holders if funds[h["fund"]].get("group") != WIDE], defaultdict(float)
+    old = theme_of(first, funds)
+    held = sum(h["weight"] or 0 for h in first if funds[h["fund"]]["theme"] == old) / max(1, size.get(old, 1))
+    for h in holders:
+        f = funds[h["fund"]]
+        if f.get("group") == WIDE and f["theme"] not in BROAD_THEMES:
+            rest[f["theme"]] += (h["weight"] or 0) / max(1, size.get(f["theme"], 1))
+    if old and old not in BROAD_THEMES and (not rest or held >= REAL_PART and max(rest.values()) < FAR_MORE * held):
+        return old
+    return max(rest, key=rest.get) if rest else theme_of(holders, funds)
+
+
+def only(keep, stock_list, funds):
+    """The stock list as it looks to these funds alone."""
+    out = []
+    for st in stock_list:
+        mine = [h for h in st["holders"] if h["fund"] in keep]
+        if mine:
+            out.append(dict(st, holders=mine, funds=len(mine), companies=len({h["company"] for h in mine}),
+                            theme=theme_of(mine, funds)))
+    return out
 
 
 def load_stats():
@@ -502,6 +552,8 @@ def build():
     slim = {}              # fund -> {date: {stock: few numbers}} for the Signals page
     private_lines = []     # (fund, date, stock, line name, shares, value) for private-company marks
     seen_names = {}        # stock -> (name, ticker), latest seen anywhere
+    tested = {f for f, v in funds.items() if v["group"] != WIDE}      # the funds the paper trading runs on
+    tested_names = {}      # the same names, from those funds only
     histories = {}
     swaps = defaultdict(dict)   # fund -> {date: [(line name, shares, value, code)]}, for build-ups
 
@@ -542,9 +594,14 @@ def build():
             for k, x in stocks.items():
                 if x["listing"] == k or k not in seen_names:
                     seen_names[k] = (x["name"], x["ticker"])
+                if fund in tested and (x["listing"] == k or k not in tested_names):
+                    tested_names[k] = (x["name"], x["ticker"])
             loaded[fund].append((d, lines, stocks))
             prev = stocks
-    offsets = insights.learn_offsets(funds, fund_dates, stats, medians)
+    # A company's posting habit is learned from the funds the paper trading started with, if it has any.
+    begun = {v["company"] for f, v in funds.items() if f in tested}
+    offsets = insights.learn_offsets(funds, {f: ds for f, ds in fund_dates.items() if f in tested or funds[f]["company"] not in begun},
+                                     stats, medians)
     windows = health.review_windows(all_dates)
     recent_files = {}
 
@@ -766,14 +823,11 @@ def build():
         fund_pages[f]["flow_timing"] = offsets.get(funds[f]["company"])
         fund_pages[f]["trading"] = trading.get(f, [])[-60:]
     # ---- Maps page: theme per stock, company look-alike grid, stock network ----
-    broad = {"Broad tech", "Growth and innovation", "Other", ""}
+    theme_size = defaultdict(int)
+    for v in funds.values():
+        theme_size[v["theme"]] += 1
     for st_ in stock_list:
-        by_theme = defaultdict(float)
-        for h in st_["holders"]:
-            by_theme[funds[h["fund"]]["theme"]] += (h["value"] or 0) + 1      # +1 so funds with no values still count
-        narrow = {t: v for t, v in by_theme.items() if t not in broad}
-        pool = narrow or by_theme
-        st_["theme"] = max(pool, key=pool.get) if pool else ""
+        st_["theme"] = site_theme(st_["holders"], funds, theme_size)
     write("moves.json", build_moves(move_recs, stock_list, funds))
     # Every move ever, one file per month, for any date range on a stock page.
     # Old months stop changing, so they don't churn the repo.
@@ -782,20 +836,30 @@ def build():
         by_month[c["date"][:7]].append(c)
     for mo, recs in by_month.items():
         write("moves/" + mo + ".json", build_moves(recs, stock_list, funds))
-    # Paper trading: signals logged to data/paper/signals.csv and scored (no AI, no real money).
-    area_of = {st["id"]: st.get("theme") or "" for st in stock_list}
     # Build-ups and rotation: what managers chose to buy and sell over 5 and 20 days, in shares.
-    builds = buildup.Builds(funds, fund_dates, slim, stats, all_recs, stock_list, names, swaps, load_ids(), handed)
-    write("signals/buildups.json", builds.page(all_dates, flows))
-    write("paper.json", paper.build(all_dates, all_recs, slim, seen_names, stats, funds, area_of, builds))
+    everyone = buildup.Builds(funds, fund_dates, slim, stats, all_recs, stock_list, names, swaps, load_ids(), handed)
+    write("signals/buildups.json", everyone.page(all_dates, flows))
+    # Paper trading: signals logged to data/paper/signals.csv and scored (no AI, no real money).
+    # Everything from here down to the trend list sees only the funds the tests started with.
+    t_funds, t_dates, t_slim, t_recs, t_stocks, builds = funds, fund_dates, slim, all_recs, stock_list, everyone
+    if len(tested) < len(funds):
+        t_funds = {f: v for f, v in funds.items() if f in tested}
+        t_dates, t_slim = {f: v for f, v in fund_dates.items() if f in tested}, {f: v for f, v in slim.items() if f in tested}
+        t_recs, t_stocks = [c for c in all_recs if c["fund"] in tested], only(tested, stock_list, funds)
+        builds = buildup.Builds(t_funds, t_dates, t_slim, stats, t_recs, t_stocks, {k: v for k, v in names.items() if k in tested_names},
+                                {f: v for f, v in swaps.items() if f in tested}, load_ids(), handed)
+    t_stats = {f: v for f, v in stats.items() if f in tested}
+    t_all = sorted({d for ds in t_dates.values() for d in ds})
+    area_of = {st["id"]: st.get("theme") or "" for st in t_stocks}
+    write("paper.json", paper.build(t_all, t_recs, t_slim, tested_names, t_stats, t_funds, area_of, builds))
     # Combos: managers' moves point at a category, and its ETF is the pretend buy (collector/combos.py).
     known = {}
-    for fund in funds:
-        for d in fund_dates[fund]:
+    for fund in t_funds:
+        for d in t_dates[fund]:
             with open(os.path.join(common.DATA, "holdings", fund, d + ".csv"), encoding="utf-8") as f:
                 known[(fund, d)] = (next(csv.DictReader(f), None) or {}).get("collected_at") or ""
     symbol = market.symbols_by_id()
-    px, traded = dips.load_prices(slim, prices.exchanges(), symbol)
+    px, traded = dips.load_prices(t_slim, prices.exchanges(), symbol)
     # A bug in one paper-trading page must not stop the rest of the site. Its old page stays up and
     # collector/alarm.py turns the run red until it is fixed.
     crashes = []
@@ -806,17 +870,21 @@ def build():
         except Exception as e:
             traceback.print_exc()
             crashes.append(f"{name}: {type(e).__name__}: {e}")
-    paper_page("combos.json", lambda: combos.build(all_dates, builds, funds, stats, known, slim, px, traded))
+    paper_page("combos.json", lambda: combos.build(t_all, builds, t_funds, t_stats, known, t_slim, px, traded))
     # Baskets: rules that pick a group of stocks or funds every day (collector/baskets.py).
-    paper_page("baskets.json", lambda: baskets.build(px, traded, builds, funds, stats, symbol))
+    paper_page("baskets.json", lambda: baskets.build(px, traded, builds, t_funds, t_stats, symbol))
     # Trends: a score for each of the 100 topics and one account that trades them (collector/trends.py).
-    paper_page("trends.json", lambda: trends.build(funds, fund_dates))
+    paper_page("trends.json", lambda: trends.build(t_funds, t_dates))
+    # Every owned stock under its trend, with what was added and sold out (collector/trend_list.py).
+    paper_page("trend_list.json", lambda: trend_list.audit(
+        stock_list, trend_list.previous(os.path.join(DOCS, "stocks.json")), funds, fund_dates,
+        trend_list.previous(os.path.join(DOCS, "trend_list.json"))))
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")
     elif os.path.exists(papercheck.CRASH_LOG):
         os.remove(papercheck.CRASH_LOG)
-    labels.log(builds.area_of)
+    labels.log(everyone.area_of)
     comp_w = defaultdict(lambda: defaultdict(float))
     for st_ in stock_list:
         for h in st_["holders"]:
