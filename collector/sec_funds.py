@@ -95,11 +95,21 @@ def main(save):
               from read_parquet('{WORK}/data/filings/*/*.parquet') where net_assets > 0)
             select row_number() over () rid, sid, nm, d, filed, na, acc, regexp_matches(nm, {q(INDEX)}) idx, {area} area from a where v = 1""")
     print("reports", run("select count(*), count(distinct sid), min(d), max(d), min(filed), max(filed) from f").fetchone())
+    # Many funds report a company registered abroad (Royal Caribbean, Accenture, Shopify) only by its foreign ISIN, others by
+    # its CUSIP. The reports that give both say which belong together, so every fund counts under the one CUSIP.
+    run(f"""create table both_ids as select isin, cusip from (
+              select isin, upper(cusip) cusip, count(*) n, sum(count(*)) over (partition by isin) total, row_number() over (partition by isin order by count(*) desc, upper(cusip)) best
+              from read_parquet('{WORK}/data/holdings/*/*.parquet')
+              where asset_category = 'EC' and regexp_full_match(isin, '[A-Z]{{2}}[0-9A-Z]{{10}}') and isin not like 'US%'
+                and regexp_full_match(upper(cusip), '[0-9A-Z]{{9}}') and not regexp_full_match(cusip, '0+|9+') group by isin, upper(cusip))
+            where best = 1 and n >= 5 and n >= 0.6 * total""")
+    print("foreign IDs joined to a CUSIP", run("select count(*), count(distinct cusip) from both_ids").fetchone())
     run(f"""create table h as select f.rid, k, sum(balance) b, sum(value_usd) v, sum(percent_of_net_assets) p, any_value(x.nm) nm, any_value(x.tk) tk from (
               select accession_number acc, balance, value_usd, percent_of_net_assets, issuer_name nm, ticker tk,
                      case when regexp_full_match(upper(cusip), '[0-9A-Z]{{9}}') and not regexp_full_match(cusip, '0+|9+') then upper(cusip)
-                          when regexp_full_match(isin, 'US[0-9A-Z]{{10}}') then substr(isin, 3, 9) else isin end k
-              from read_parquet('{WORK}/data/holdings/*/*.parquet')
+                          when regexp_full_match(isin, 'US[0-9A-Z]{{10}}') then substr(isin, 3, 9)
+                          else coalesce((select b.cusip from both_ids b where b.isin = y.isin), isin) end k
+              from read_parquet('{WORK}/data/holdings/*/*.parquet') y
               where asset_category = 'EC' and unit = 'NS' and payoff_profile = 'Long' and balance > 0 and value_usd > 0) x
             join f using (acc) where k is not null group by f.rid, k""")
     print("stock lines", run("select count(*), count(distinct k) from h").fetchone())
