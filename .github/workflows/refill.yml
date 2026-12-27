@@ -1,0 +1,23 @@
+name: Refill headlines (temporary)
+on:
+  push:
+    branches: [tryout-new-funds]
+    paths: [.github/workflows/refill.yml]
+permissions:
+  contents: write
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python refill.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          rm -rf data/headlines && mv refill_out data/headlines
+          git add -A data/headlines && git commit -qm "Refilled headlines" && git push
