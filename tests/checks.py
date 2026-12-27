@@ -66,6 +66,12 @@ check(market.before_splits({"X": [("2026-12-15", 3.0)]}, "X", "2026-12-14") == 3
 paper.LEDGER = os.path.join(common.DATA, "paper", "signals.csv")
 dates = health.trading_days("2026-12-14", "2027-02-26")
 sig = lambda s, d, detail: {"signal": s, "date": d, "known_at": d + "T23:00:00Z", "side": "buy", "kind": "area", "id": "Space", "ticker": "", "name": "Space", "detail": detail}
+from collector import paused
+check(paused.OFF == {"signals", "combos", "baskets", "trends", "niches"}, "everything but the 24-vote account is paused")
+check(paper._update_ledger([sig("area_turn", dates[5], "Net $1M")], dates[:6]) == [], "a paused strategy records nothing")
+if os.path.exists(paper.LEDGER):
+    os.remove(paper.LEDGER)
+paused.OFF.clear()
 paper._update_ledger([sig("area_turn", dates[5], "Net $1M"), sig("new_buy", dates[5], "AAA (One)")], dates[:6])
 paper._update_ledger([sig("area_turn", dates[5], "Net $2M"), sig("new_buy", dates[5], "AAA (One)"), sig("new_buy", dates[5], "BBB (Two)")], dates[:6])
 paper._update_ledger([sig("area_turn", dates[7], "Net $3M")], dates[:8])
@@ -307,6 +313,22 @@ bad_ = [(r["ticker"], r["name"]) for r in listed_ if r["ticker"] in us_ and not 
 check(not bad_, f"no stock is shown with another company's US ticker {bad_[:5]}")
 two_ = collections.Counter(r["us_ticker"] for r in listed_ if r["us_ticker"])
 check(not [t for t, n in two_.items() if n > 1], f"no US ticker belongs to two companies on the list {[t for t, n in two_.items() if n > 1][:5]}")
+
+# the 24-vote account (Dec 27, 2026): its hand-kept lists, and its calendar
+from collector import votes
+names_ = {r["name"]: r["tickers"] for r in lab_("company_names.csv")}
+check(all(names_.get(n) == t for n, t in {"nvidia": "NVDA", "coca cola": "KO", "medtronic": "MDT", "walt disney": "DIS", "exxon mobil": "XOM"}.items()), "company names point at the right stocks")
+check(not names_.get("new york times") and not names_.get("first bancorp"), "a name that means many things counts for nobody")
+sec_ = lab_("sec_numbers.csv")
+check(len({r["sec_number"] for r in sec_}) == len(sec_) and {"NVDA", "XYZ", "BNY", "BRK/B"} <= {r["ticker"] for r in sec_}, "every SEC stock number is one ticker")
+check(len(votes.VERSIONS) == len(votes.BY_KEY) == 24 and len({(v["every"], v["first"]) for v in votes.VERSIONS}) == 24, "24 versions, each with its own check days")
+v_ = votes.VERSIONS[0]
+days_ = health.trading_days("2026-12-24", "2027-04-30")
+done_ = [days_[0]]
+for d_ in days_[1:]:
+    if d_ != days_[v_["first"]] and votes.due(v_, done_, days_[0], d_):          # the first planned day is missed: the next run catches up
+        done_.append(d_)
+check([days_.index(d_) for d_ in done_] == [0, v_["first"] + 1] + list(range(v_["first"] + 21, len(days_), 21)), "a missed check is caught up once, and the plan stays")
 
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

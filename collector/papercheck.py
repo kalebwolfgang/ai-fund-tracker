@@ -6,6 +6,7 @@ stops recording, or a score that can't be right, turns the run red like a missin
   LEDGER    a basket was recorded twice, or before its day was over
   SCORE     a finished basket made or lost more than 40% in a week, or never got its last prices
   TRENDS    the same kinds of trouble in the 100 topic scores and the account that trades them
+  VOTES     the same kinds of trouble in the 24-vote account, the one being tested
   PRICES    SPY or QQQ is missing a day, so nothing can be compared
 Plain Python, no AI.
 """
@@ -14,7 +15,7 @@ import datetime as dt
 import json
 import os
 
-from collector import baskets, common, market, niches, trends
+from collector import baskets, common, company_news, managers, market, niches, paused, trends, votes
 from collector.health import trading_days
 
 CRASH_LOG = os.path.join(common.DATA, "status", "paper_crash.txt")
@@ -78,7 +79,43 @@ def trend_problems(due, page=None, second=None):
     return out
 
 
-def problems(due, page=None, trend_page=None, niche_page=None):
+def vote_problems(due, page=None):
+    """[text] about the 24-vote account (collector/votes.py)."""
+    out, rows, seen, by = [], _rows(votes.LEDGER), set(), {}
+    for r in rows:
+        v, picks, key = votes.BY_KEY.get(r["version"]), r["stocks"].split(), (r["version"], r["date"])
+        if key in seen:
+            out.append(f"VOTES: {r['version']} checked twice on {r['date']}")
+        seen.add(key)
+        by.setdefault(r["version"], []).append(r["date"])
+        if dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"])):
+            out.append(f"VOTES: {r['version']} for {r['date']} was recorded before that day was over")
+        if not v or len(picks) > v["stocks"] or len(set(picks)) < len(picks) or not 0 <= float(r["in_picks"]) <= 1 or not picks:
+            out.append(f"VOTES: {r['version']} for {r['date']} can't be right: {len(picks)} stocks, {r['in_picks']} of the money")
+    start = min((r["date"] for r in rows), default=votes.START)
+    for v in votes.VERSIONS:
+        done = by.get(v["key"], [])
+        since = votes.next_check(v, done, start, start) if done else start
+        late = trading_days(since, due) if due >= since else []
+        if len(late) > STALLED:
+            why = (page if page is not None else _page("votes.json") or {}).get("problem")
+            out.append(f"VOTES: STALLED, version {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
+            break
+    page = page if page is not None else _page("votes.json")
+    for name, line in ((page or {}).get("lines") or {}).items():
+        for (_, a), (d, b) in zip(line, line[1:]):
+            if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
+                out.append(f"VOTES: {name} moved from {a}% to {b}% in one day, {d}")
+    news = max(company_news.saved(), default="")
+    if rows and news and len(trading_days(news, due)) > company_news.LATE + 1:
+        out.append(f"VOTES: no company news since {news}")
+    through = managers.saved()[1]
+    if through and (int(due[:4]) - int(through[:4])) * 12 + int(due[5:7]) - int(through[5:7]) >= votes.OLD:
+        out.append(f"VOTES: the manager counts stop at {through}. Run the SEC fund history workflow again")
+    return out
+
+
+def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
     """[text]. `due` is the newest trading day whose data should be in by now."""
     out = []
     if os.path.exists(CRASH_LOG):
@@ -96,7 +133,7 @@ def problems(due, page=None, trend_page=None, niche_page=None):
     for rule, name, _ in baskets.RULES:
         newest = last.get(rule, "")
         missing = [d for d in trading_days(baskets.START, due) if d > newest] if due >= baskets.START else []
-        if len(missing) >= STALLED:
+        if len(missing) >= STALLED and not paused.off("baskets"):
             out.append(f"STALLED: {name} has recorded nothing since {newest or 'it started'}")
     page = _page("baskets.json") if page is None else page
     for t in (page or {}).get("trades", []):
@@ -109,4 +146,4 @@ def problems(due, page=None, trend_page=None, niche_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches)
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page)

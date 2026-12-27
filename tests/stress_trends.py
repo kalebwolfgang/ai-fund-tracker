@@ -28,9 +28,10 @@ from freezegun import freeze_time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from collector import common, market, niches, papercheck, prices, trends      # noqa: E402
+from collector import common, market, niches, papercheck, paused, prices, trends      # noqa: E402
 from stress_paper import ET, Answer, Clock, World                      # noqa: E402
 
+paused.OFF.clear()                  # paused for real, but both accounts must still work the day they are switched back on
 BAD = []
 SECOND = "niches" in sys.argv       # which account
 TOPICS, EACH, AREAS = 60, 5, 6

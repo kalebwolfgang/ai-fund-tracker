@@ -40,7 +40,7 @@ import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, niches, trend_list, trends
+from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, niches, paused, trend_list, trends, votes
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -881,6 +881,8 @@ def build():
         trend_list.previous(os.path.join(DOCS, "trend_list.json"))))
     # The second pretend account, on those trends (collector/niches.py). After the list, so it uses today's.
     paper_page("niches.json", lambda: trends.build(t_funds, t_dates, niches))
+    # The 24-vote account: the one being tested, everything above is paused (collector/votes.py, collector/paused.py).
+    paper_page("votes.json", lambda: votes.build(trends.coverage(t_funds, t_dates)))
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")
@@ -945,6 +947,7 @@ def build():
         # funds whose newest file is more than 2 collection days older than the newest data
         "behind": sorted(f["fund"] for f in fund_list if f["behind"] > 2),
         "stocks_held": len(stock_list),
+        "paused": {"since": paused.SINCE, "what": sorted(paused.OFF)},
     }
 
     write("summary.json", summary, ignore=("built_at",))

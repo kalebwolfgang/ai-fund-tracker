@@ -44,7 +44,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from collector import common, market, prices
+from collector import common, market, paused, prices
 from collector.health import trading_days
 
 TOPICS = os.path.join(common.DATA, "labels", "topics.csv")
@@ -393,7 +393,7 @@ def build(funds, fund_dates, second=None):
     judged = {r["date"] for r in old} | {r["date"] for r in rows}
     if newest not in judged and newest > max(judged, default=""):
         new = [{"date": newest, "known_at": common.COLLECTED_AT, "action": a, "topic": n, "reason": why, "score": round(float(s), 4),
-                "stocks": " ".join(ks)} for a, n, why, s, ks in decide(newest, days, tops, sc, fits, lead, rows, px, b["SPY"], skip)]
+                "stocks": " ".join(ks)} for a, n, why, s, ks in ([] if paused.off("niches" if second else "trends") else decide(newest, days, tops, sc, fits, lead, rows, px, b["SPY"], skip))]
         if new or not os.path.exists(ledger):
             market._append(ledger, COLUMNS, new)
         rows += new

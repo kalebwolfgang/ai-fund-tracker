@@ -83,6 +83,12 @@ jobs:
         timeout-minutes: 20
         run: python -m collector.market
 
+      # For the 24-vote account. Its own alarm only goes off after 4 days without a file; a late one waits for the next run.
+      - name: How often each company is in the news
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python -m collector.company_news
+
       # If this fails, everything collected is still saved, the website keeps its last good pages,
       # and the last step turns the run red.
       - name: Build website data

@@ -41,7 +41,7 @@ import os
 import statistics
 from collections import defaultdict
 
-from collector import common, dips, market, prices
+from collector import common, dips, market, paused, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "baskets.csv")
 COLUMNS = ["rule", "date", "known_at", "kind", "vix", "vix_usual", "count", "symbols"]
@@ -284,7 +284,7 @@ def build(px, traded, builds, funds, stats, symbol):
         return st[max(ds)]["net_assets_usd"] if ds else 0
 
     def add(rule, d, kind, symbols):
-        if (rule, d) in have or d < START:
+        if paused.off("baskets") or (rule, d) in have or d < START:
             return
         v = [vix[x] for x in sorted(vix) if x <= d][-20:]
         now = vix.get(d)

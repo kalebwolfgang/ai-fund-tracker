@@ -124,6 +124,14 @@ State Street's daily files have no dollar value per holding. The website works i
 
 Paper-trade signals from it: build-up paid by selling, build-up paid with cash (buying at least doubled the position and added 2%+ of the fund), trimmed down (sold half or more of a position, 2%+ of the fund), and theme build-up and theme sell-down (3+ companies each moved 1%+ of a fund the same way, at least twice as many as went the other way). They need a full 5 or 20 days of files.
 
+### The pretend account being tested: 24 votes (since Dec 27, 2026)
+
+`collector/votes.py` is the one strategy being tested. **Every other pretend strategy is paused** (`collector/paused.py`): the two trend accounts, combos, baskets and signals make no new pretend trades, but everything they use is still collected and scored every day, and nothing was deleted. Trades that were already open finish.
+
+It gives every US stock a tracked fund owns a score from all three kinds of data: **prices** (how far it beat SPY over a year and 6 months, and how far it is above its 200-day average), **news** (how often big outlets name it inside articles, half as much) and **funds** (only the top half by number of active managers). 24 versions with different settings run at once with $500 each, so a stock most of them pick is a bigger position. No version owns more than 3 or 4 stocks that move alike, and when its picks swing a lot, part of its money waits in SPY. After the first day the versions check on different days.
+
+Tested on Feb 2020 to Dec 2026 it made about 21.6% a year against 14.4% for SPY, with a worst drop of 35%. The rules were chosen knowing those years, so only what happens from here counts. Its news comes from `collector/company_news.py`, its manager counts from `collector/managers.py`, its alarms from `collector/papercheck.py`, and `tests/stress_votes.py` works out every pick and dollar a second time on made-up markets.
+
 ## Trends
 
 `collector/trends.py` (plain Python, no AI) scores 100 topics every trading day and runs one pretend account of $12,000 on them, started with prices of Dec 24, 2026. The topics and their stocks are in `data/labels/topics.csv`; only the `main` stocks count toward a score. **The score** is the share of 32 simple trend rules (8 ways in, 4 ways out, all on the topic against SPY) that say yes, averaged over 5 days. **The account** has 12 equal spots: it buys topics at 60% or more whose price is above its 100-day average and whose line against SPY is above its 50-day average, highest score first, at most 4 from one area, and sells under 40% or at +30%. Empty spots sit in SPY, a sold topic can't come back for 5 trading days, and buying and selling cost 0.15% each. Orders fill at the first close after the tracker had the prices.

@@ -40,7 +40,7 @@ import statistics
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from collector import buildup, common, market, prices
+from collector import buildup, common, market, paused, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "signals.csv")
 COLUMNS = ["signal", "date", "known_at", "logged", "side", "kind", "id", "ticker", "name", "detail"]
@@ -442,6 +442,8 @@ def _update_ledger(fired, dates):
     # A signal added later is backfilled over all the history once, marked "backfill".
     old_sigs = {r["signal"] for r in rows}
     new = [r for r in fired if key(r) not in have and not again(r) and (cutoff is None or r["date"] >= cutoff or r["signal"] not in old_sigs)]
+    if paused.off("signals"):
+        new = []
     if new or not os.path.exists(LEDGER):
         rows += [dict({k: r.get(k, "") for k in COLUMNS}, logged=logged if r["signal"] in old_sigs or logged == "backfill"
                   or (r["signal"] in ONE_A_DAY and cutoff and r["date"] >= cutoff) else "backfill")

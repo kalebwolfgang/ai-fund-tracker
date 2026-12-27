@@ -815,6 +815,77 @@
     ], c.trades, {page: 25}));
   }
 
+  /* ---------- Pretend account: the 24-vote account, the one being tested (collector/votes.py) ---------- */
+  async function votesPage() {
+    const v = await get('votes.json'), c = v.coverage;
+    const dash = '<span class="muted">-</span>', n = v.versions.length;
+    const pts = (x) => x == null ? dash : '<span class="' + (x > 0 ? 'up' : x < 0 ? 'down' : '') + '">' + signed(x, 1) + '</span>';
+    const end = (k) => v.lines[k] && v.lines[k].length ? v.lines[k][v.lines[k].length - 1][1] : null;
+    const box = (label, value, note) => '<li style="flex:1 1 200px"><span class="v">' + value + '</span><span class="k">' + label + '</span><span class="k">' + note + '</span></li>';
+    const stock = (x) => (x.id ? '<a href="' + stockHref(x.id) + '"><b>' + esc(x.ticker) + '</b></a>' : '<b>' + esc(x.ticker) + '</b>') + '<span class="sub">' + esc(x.name) + '</span>';
+    const list = (xs) => xs.length ? '<span style="white-space:normal;display:block;max-width:420px">' + xs.map(([s, k]) => esc(s) + (k > 1 ? ' <span class="muted">x' + k + '</span>' : '')).join(', ') + '</span>' : dash;
+    const next = v.versions.map((x) => x.next).filter(Boolean).sort()[0];
+    const ahead = v.start ? ((1 + end('account') / 100) / (1 + end('spy') / 100) - 1) * 100 : null;
+    const w = v.waiting;
+    page('<h1>Pretend account</h1><p class="lede">The strategy being tested since Dec 27, 2026. ' + n + ' versions of the same rules each pick stocks, and a stock more of them agree on is a bigger position. No real money.</p>' +
+      (v.problem ? '<p class="empty">Waiting to decide: ' + esc(v.problem) + '.</p>' : '') +
+      '<ul class="facts">' +
+      (v.start ? box('Account', signed(end('account'), 1), '$' + int(v.money) + ' is now $' + int(v.value) + ', since ' + day(v.start)) +
+        box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) + box('Ahead of SPY', signed(ahead, 1), 'The number that matters') +
+        box('Sitting in SPY', Math.round(v.in_spy) + '%', 'Goes up when the picks swing a lot')
+        : box('Account', 'Starts at the next close', '$' + int(v.money) + ', split evenly between ' + n + ' versions')) +
+      (next ? box('Next check', shortDay(next), 'Versions check on different days') : '') +
+      (c ? box('Full days of fund data', c.since ? 'Day ' + c.done + ' of ' + c.goal : 'Not started', c.since ? 'Since ' + shortDay(c.since) + '. Day ' + c.goal + ' is likely ' + day(c.likely) + '.' : 'The ' + c.goal + '-day clock starts once a full week runs with nothing to fix.') : '') + '</ul>' +
+      '<div id="v-line"></div>' +
+      (w.versions ? '<h2>Orders for the next close</h2><p class="note">' + (v.start ? plural(w.versions, 'version') + ' checked' : 'Decided') + ' with prices through ' + shortDay(w.date) + '. ' + (v.start ? 'What ' + (w.versions === 1 ? 'it' : 'they') + ' will own after the close, as a share of ' + (w.versions === 1 ? 'its' : 'their') + ' money. ' : '') + Math.round(w.in_spy) + '% sits in SPY.</p><div id="v-wait"></div>' : '') +
+      '<h2>What it owns</h2><div id="v-held"></div>' +
+      '<h2>What each check changed</h2><p class="note">x3 means 3 versions made the same trade.</p><div id="v-log"></div>' +
+      '<h2>The best stocks right now</h2><p class="note">The top 100 of ' + int(v.scored) + ' US stocks that tracked funds own, with prices through ' + shortDay(v.judged) + '. Each number is the stock\'s place among all of them, 100 is best. A high one that isn\'t owned is next in line, or its group is full.</p><div id="v-board"></div>' +
+      '<h2>The ' + n + ' versions</h2><p class="note">$' + int(v.money / n) + ' each. Nobody knows the best settings, so all of them run at once.</p><div id="v-all"></div>' +
+      '<h2>How it picks</h2><p class="note"><b>Prices:</b> how far a stock beat SPY over a year (skipping the last month) and over 6 months, and how far it is above its 200-day average. ' +
+      '<b>News:</b> how often big outlets named it inside their articles over 21 trading days, counting half as much. <b>Funds:</b> only stocks in the top half by how many active managers own them. ' +
+      'Then it buys from the top, with no more than 3 or 4 stocks that move alike. Buying and selling cost ' + v.cost + '%. News through ' + shortDay(v.news_through) + ', manager counts through ' + esc(v.managers_through) + '.</p>' +
+      '<p class="note">Tested on 2020 to 2026 it made about 21.6% a year against 14.4% for SPY, and at its worst was down 35%. The rules were picked knowing those years, so only what happens from here on counts. Not investment advice.</p>');
+    if (v.start && v.lines.account.length > 1) lineChart(main.querySelector('#v-line'), [{name: 'Pretend account', short: 'Account', color: FUND_COLORS[0], points: v.lines.account},
+      {name: BENCH.SPY.label, short: 'SPY', color: BENCH.SPY.color, dash: BENCH.SPY.dash, points: v.lines.spy},
+      {name: BENCH.QQQ.label, short: 'QQQ', color: BENCH.QQQ.color, dash: BENCH.QQQ.dash, points: v.lines.qqq}], {fmt: (x) => signed(x, 1), zero: true, label: 'Pretend account against the market'});
+    const pct = (x) => x.toFixed(1) + '%';
+    const trend = {key: 'trend', label: 'Trend', cls: 'hide-sm', render: (x) => esc(x.trend || '-')};
+    if (w.versions) mount('#v-wait', table([
+      {key: 'ticker', label: 'Stock', render: stock}, trend,
+      {key: 'votes', label: 'Versions', num: true, render: (x) => x.votes + ' of ' + w.versions},
+      {key: 'share', label: 'Share', num: true, render: (x) => pct(x.share)}], w.stocks, {sort: 'share', page: 40}));
+    if (!v.held.length) main.querySelector('#v-held').innerHTML = '<p class="empty-sm">Nothing yet. The first orders fill at the next close.</p>';
+    else mount('#v-held', table([
+      {key: 'ticker', label: 'Stock', render: stock}, trend,
+      {key: 'votes', label: 'Versions', num: true, render: (x) => x.votes + ' of ' + n},
+      {key: 'share', label: 'Share', num: true, render: (x) => pct(x.share)},
+      {key: 'since', label: 'Since', render: (x) => shortDay(x.since)},
+      {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
+      {key: 'place', label: 'Place now', num: true, render: (x) => x.place == null ? dash : x.place.toFixed(1)}], v.held, {sort: 'share', page: 60}));
+    mount('#v-log', table([
+      {key: 'date', label: 'Day', render: (x) => shortDay(x.date) + '<span class="sub">' + plural(x.versions, 'version') + '</span>'},
+      {key: 'bought', label: 'Bought', sortValue: (x) => x.bought.length, render: (x) => list(x.bought)},
+      {key: 'sold', label: 'Sold', sortValue: (x) => x.sold.length, render: (x) => list(x.sold)}], v.changes, {page: 10}));
+    mount('#v-board', table([
+      {key: 'ticker', label: 'Stock', render: (x) => stock(x) + (x.owned ? '<span class="sub">owned</span>' : '')}, trend,
+      {key: 'place', label: 'Overall', num: true, render: (x) => '<b>' + x.place.toFixed(1) + '</b>'},
+      {key: 'year', label: '1 year', num: true}, {key: 'half', label: '6 months', num: true}, {key: 'above', label: '200 days', num: true, cls: 'hide-sm'},
+      {key: 'news', label: 'News', num: true}, {key: 'managers', label: 'Managers', num: true, cls: 'hide-sm'}], v.board, {sort: 'place', page: 25}));
+    mount('#v-all', table([
+      {key: 'stocks', label: 'Stocks', num: true}, {key: 'group', label: 'Most that move alike', num: true},
+      {key: 'every', label: 'Checks every', num: true, render: (x) => x.every + ' days'},
+      {key: 'keep', label: 'Keeps while in top', num: true, render: (x) => x.keep + '%'},
+      {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
+      {key: 'next', label: 'Next check', render: (x) => x.next ? shortDay(x.next) : dash}], v.versions, {page: 24}));
+  }
+
+  /* "Paused" under a page's first lines, when its strategy is not being tested right now (collector/paused.py) */
+  async function pausedNote(what, text) {
+    const s = await get('summary.json').catch(() => ({})), lede = main.querySelector('.lede');
+    if (lede && s.paused && s.paused.what.includes(what)) lede.insertAdjacentHTML('afterend', '<p class="empty"><b>Paused since ' + day(s.paused.since) + '.</b> ' + text + ' The one being tested is the <a href="#/account">pretend account</a>.</p>');
+  }
+
   /* ---------- Trends: two pretend accounts, each with its own list. The first has 100 topics (collector/trends.py),
      the second the 315 trends of the whole market and a rule against loners (collector/niches.py). ---------- */
   async function trendsPage() {
@@ -823,7 +894,8 @@
     try { second = await get('niches.json'); } catch (e) { /* not there yet */ }
     const two = second && params().get('account') !== '1', t = two ? second : first;
     const word = two ? 'trend' : 'topic', Word = two ? 'Trend' : 'Topic', all = two ? t.board.length + t.unscored.length : 100;
-    const made = (x) => x.start ? signed(x.lines.account[x.lines.account.length - 1][1], 1) : 'starts at the next close';
+    const off = ((await get('summary.json').catch(() => ({}))).paused || {what: []}).what.includes(two ? 'niches' : 'trends');
+    const made = (x) => x.start ? signed(x.lines.account[x.lines.account.length - 1][1], 1) : off ? 'paused' : 'starts at the next close';
     const dash = '<span class="muted">-</span>', c = t.coverage;
     const pts = (v) => v == null ? dash : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
     const score = (v) => v == null ? dash : Math.round(v * 100) + '%';
@@ -836,12 +908,12 @@
         '<p class="note">Two accounts with the same score, rules and money. The first mostly holds AI topics. The second covers the whole market and skips loners: a trend that looks good while under ' + second.loner_under + '% of the other trends in its area are beating SPY.</p>' : '') +
       '<ul class="facts">' +
       box('Full days of fund data', c.since ? 'Day ' + c.done + ' of ' + c.goal : 'Not started', !c.since ? 'The ' + c.goal + '-day clock was reset. Day 1 starts once every area of the market is covered.' : c.done >= c.goal ? 'Time for the big review.' : 'Trading days with a file from every fund, since ' + shortDay(c.since) + '. Day ' + c.goal + ' is likely ' + day(c.likely) + '.' + (c.missed.length ? ' Not counted: ' + c.missed.map(shortDay).join(', ') + '.' : '')) +
-      box('Pretend account', t.start ? signed(end('account'), 1) : 'Starts at the next close', t.start ? '$' + int(t.money) + ' is now $' + int(t.value) + ', bought ' + day(t.start) : '$' + int(t.money) + ', ' + t.spots + ' equal spots') +
+      box('Pretend account', t.start ? signed(end('account'), 1) : off ? 'Paused' : 'Starts at the next close', t.start ? '$' + int(t.money) + ' is now $' + int(t.value) + ', bought ' + day(t.start) : '$' + int(t.money) + ', ' + t.spots + ' equal spots') +
       (t.start ? box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) + box('Average ' + word + ' since then', signed(end('topics'), 1), 'All of them owned equally, the fair test') : '') + '</ul>' +
       '<div id="t-line"></div>' +
       (t.waiting.length ? '<h2>Orders for the next close</h2><p class="note">Decided from prices of ' + shortDay(t.waiting[t.waiting.length - 1].date) + '. They fill at the first close after the tracker had the data.</p><div id="t-wait"></div>' : '') +
-      '<h2>What it owns</h2><div id="t-held"></div>' +
-      '<h2>What it sold</h2><div id="t-closed"></div>' +
+      (off && !t.start ? '' : '<h2>What it owns</h2><div id="t-held"></div>' +
+      '<h2>What it sold</h2><div id="t-closed"></div>') +
       '<h2>All ' + all + ' ' + word + 's</h2><p class="note">The score is the share of 32 simple trend rules that say yes. ' + t.buy_at + '% or more, with the price trend up, can be bought. Under ' + t.sell_under + '% is sold. "On, but slipping" has a high score but fell under one of its averages, so it can\'t be bought. Prices through ' + shortDay(t.through) + '.' +
         (two ? ' <b>Area rising</b> is how many of the scored trends in the same area are beating SPY over 3 months. When most are, the whole area is moving. When few are, it may be luck or one stock. ' +
           t.unscored.length + ' trends have fewer than 3 US stocks to go by, so they get no score.' : '') + '</p>' +
@@ -849,6 +921,7 @@
       '<div id="t-list"></div>' +
       '<h2>The account\'s rules</h2><p class="note">Each spot gets equal money. A spot with nothing in it sits in SPY. At most ' + t.per_area + ' ' + word + 's from one area. ' + (two ? 'A loner is not bought. ' : '') + 'A ' + word + ' is sold when its score drops under ' + t.sell_under + '% or it is up ' + t.take + '%, and can\'t be bought back for 5 trading days. Buying and selling cost ' + t.cost + '% each. ' +
       'The rules were tested on old prices, where ' + (two ? 'the stocks are the ones funds own now' : 'the topics were picked knowing what had already gone up') + ', so only what happens from here on counts.</p>');
+    await pausedNote(two ? 'niches' : 'trends', 'The trends are still scored every day, but this page\'s accounts don\'t buy.');
     const which = main.querySelector('#t-which');
     if (which) which.onclick = (e) => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') { setParams({account: b.dataset.a === '1' ? '1' : '', area: ''}); trendsPage(); } };
     trendList(main.querySelector('#t-list'));
@@ -862,7 +935,8 @@
       {key: 'topic', label: Word, render: name}, {key: 'reason', label: 'Why'},
       {key: 'stocks', label: 'Stocks', sortValue: (x) => x.stocks.length, render: (x) => x.stocks.length ? names(x.stocks) : dash},
     ], t.waiting, {}));
-    if (!t.held.length) main.querySelector('#t-held').innerHTML = '<p class="empty-sm">Nothing yet. The first orders fill at the next close.</p>';
+    if (off && !t.start) { /* nothing was ever bought */ }
+    else if (!t.held.length) main.querySelector('#t-held').innerHTML = '<p class="empty-sm">Nothing yet. The first orders fill at the next close.</p>';
     else mount('#t-held', table([
       {key: 'topic', label: Word, render: name},
       {key: 'bought', label: 'Bought', render: (x) => shortDay(x.bought) + '<span class="sub">' + plural(x.days, 'trading day') + '</span>'},
@@ -871,7 +945,8 @@
       {key: 'spy', label: 'Against SPY', num: true, render: (x) => pts(x.spy)},
       {key: 'stocks', label: 'Stocks', cls: 'hide-sm', sortValue: (x) => x.stocks.length, render: (x) => names(x.stocks)},
     ], t.held, {sort: 'ret'}));
-    if (!t.closed.length) main.querySelector('#t-closed').innerHTML = '<p class="empty-sm">Nothing sold yet.</p>';
+    if (off && !t.start) { /* nothing was ever sold */ }
+    else if (!t.closed.length) main.querySelector('#t-closed').innerHTML = '<p class="empty-sm">Nothing sold yet.</p>';
     else mount('#t-closed', table([
       {key: 'topic', label: Word, render: name},
       {key: 'sold', label: 'Sold', render: (x) => shortDay(x.sold) + '<span class="sub">bought ' + shortDay(x.bought) + '</span>'},
@@ -2064,7 +2139,7 @@
   async function route() {
     const parts = location.hash.split('?')[0].replace(/^#\/?/, '').split('/');
     const name = parts[0] || 'home', arg = decodeURIComponent(parts.slice(1).join('/'));
-    const nav = {home: 'home', rank: 'rank', paper: 'paper', build: 'build', combos: 'combos', trends: 'trends', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
+    const nav = {home: 'home', rank: 'rank', paper: 'paper', build: 'build', combos: 'combos', trends: 'trends', account: 'account', overview: 'today', today: 'today', overlap: 'overlap', changes: 'changes', signals: 'signals', maps: 'maps', stocks: 'stocks', stock: 'stocks', funds: 'funds', fund: 'funds', compare: 'compare', about: 'about'}[name] || 'home';
     document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     try {
       if (name === 'changes') await changes();
@@ -2078,9 +2153,10 @@
       else if (name === 'maps') await maps();
       else if (name === 'overlap') await overlap();
       else if (name === 'rank') await rank();
-      else if (name === 'paper') await paperPage();
+      else if (name === 'account') await votesPage();
+      else if (name === 'paper') { await paperPage(); await pausedNote('signals', 'No new signals are logged. Ones already open are still scored.'); }
       else if (name === 'build') await buildPage();
-      else if (name === 'combos') await combosPage();
+      else if (name === 'combos') { await combosPage(); await pausedNote('combos', 'No new pretend buys. Ones already open still finish and are scored.'); }
       else if (name === 'trends') await trendsPage();
       else if (name === 'overview' || name === 'today') await today();
       else await home();

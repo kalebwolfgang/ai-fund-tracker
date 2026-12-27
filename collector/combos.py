@@ -61,7 +61,7 @@ import os
 import statistics
 from collections import defaultdict
 
-from collector import common, dips, market, prices
+from collector import common, dips, market, paused, prices
 
 LEDGER = os.path.join(common.DATA, "paper", "combos.csv")
 VOIDED = os.path.join(common.DATA, "paper", "voided.csv")          # combo, date, id, reason, noted
@@ -353,6 +353,8 @@ def build(all_dates, builds, funds, stats, known, slim=None, px=None, traded=Non
             continue
         flow = investor_flow(funds, stats, all_dates[max(0, i - LOOK):i + 1])
         p["flow"] = flow
+        if paused.off("combos"):
+            continue
         found = [(*x, "") for x in fires(p, first_buy, flow, tr, etfs, builds)] + stock_fires(p, etfs, builds)
         if d == ready and d >= dips.START:
             found += dips.fires(px, traded, builds, d, short_days)

@@ -47,6 +47,11 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | What | Where |
 |---|---|
 | Paper trades, single stocks and areas. Some signals from before Dec 25, 2026 are in here two or three times (a late file changed their wording): count only the first per signal and stock or area in 20 days | `data/paper/signals.csv` |
+| **The 24-vote pretend account, the one being tested (since Dec 27, 2026)**: one row per version and check, with the stocks and how much of its money is in them | `data/paper/votes.csv` |
+| How often each company is named inside big outlets' articles, per day (from Nov 1, 2026). The row with no ticker is the day's number of stories | `data/headlines/companies/{month}.csv` |
+| Active managers that own each US stock, from SEC reports, refreshed every quarter | `data/sec_funds/managers.csv` |
+| Company names to look for in the news, and which SEC stock number is which ticker | `data/labels/company_names.csv`, `data/labels/sec_numbers.csv` |
+| First orders of the two trend accounts, which were paused before they filled | `data/paper/never_filled.csv` |
 | Paper trades, baskets (since Dec 24, 2026): one row per rule and day with what it bought, when the data was in, and the VIX. A count of 0 means nothing fit that day | `data/paper/baskets.csv` |
 | Every stock the funds own right now, by trend (315 trends and Other). For US prices use the `us_ticker` column, never `ticker` | `data/labels/trend_stocks.csv` |
 | Every stock added, sold out or moved between trends, from Dec 26, 2026 | `data/labels/trend_log.csv` |
