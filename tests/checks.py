@@ -281,5 +281,15 @@ check(hotchkis.share_count(row_, {})[1].endswith("NOT estimated"), "Hotchkis: no
 check(davis.SLUGS.keys() >= set(common.funds_for("Davis")) and touchstone.FUNDS.keys() >= set(common.funds_for("Touchstone")), "Davis and Touchstone: every fund has its address")
 check([common.funds_for(m.COMPANY) and True for m in (dana, soundincome, hotchkis)] == [True] * 3, "Dana, Sound Income and Hotchkis: the company names match funds.csv")
 
+# the 90-day clock: not started until DAY_ONE is set, then counts only full days from there
+from collector import trends as trends_
+fd_ = {"A": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"], "B": ["2026-12-21", "2026-12-22", "2026-12-24"]}
+c_ = trends_.coverage({"A", "B"}, fd_, None)
+check(c_["done"] == 0 and c_["since"] is None and c_["likely"] is None, "90-day clock: not started without a day 1")
+c_ = trends_.coverage({"A", "B"}, fd_, "2026-12-22")
+check(c_["done"] == 2 and c_["since"] == "2026-12-22" and c_["missed"] == ["2026-12-23"], "90-day clock: counts full days from day 1 and names a missed one")
+c_ = trends_.coverage({"A", "B"}, fd_, "2026-12-28")
+check(c_["done"] == 0 and c_["likely"] == "2027-05-06", "90-day clock: a day 1 still ahead shows day 0")
+
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

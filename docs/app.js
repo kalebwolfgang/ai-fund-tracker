@@ -827,7 +827,7 @@
     const box = (label, value, note) => '<li style="flex:1 1 200px"><span class="v">' + value + '</span><span class="k">' + label + '</span><span class="k">' + note + '</span></li>';
     page('<h1>Trends</h1><p class="lede">100 topics, each scored every day on how well it is beating the market, and one pretend account that owns the best ' + t.spots + '. No real money.</p>' +
       '<ul class="facts">' +
-      box('Full days of fund data', 'Day ' + c.done + ' of ' + c.goal, c.done >= c.goal ? 'Time for the big review.' : 'Trading days with a file from every fund, since ' + shortDay(c.since) + '. Day ' + c.goal + ' is likely ' + day(c.likely) + '.' + (c.missed.length ? ' Not counted: ' + c.missed.map(shortDay).join(', ') + '.' : '')) +
+      box('Full days of fund data', c.since ? 'Day ' + c.done + ' of ' + c.goal : 'Not started', !c.since ? 'The ' + c.goal + '-day clock was reset. Day 1 starts once every area of the market is covered.' : c.done >= c.goal ? 'Time for the big review.' : 'Trading days with a file from every fund, since ' + shortDay(c.since) + '. Day ' + c.goal + ' is likely ' + day(c.likely) + '.' + (c.missed.length ? ' Not counted: ' + c.missed.map(shortDay).join(', ') + '.' : '')) +
       box('Pretend account', t.start ? signed(end('account'), 1) : 'Starts at the next close', t.start ? '$' + int(t.money) + ' is now $' + int(t.value) + ', bought ' + day(t.start) : '$' + int(t.money) + ', ' + t.spots + ' equal spots') +
       (t.start ? box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) + box('Average topic since then', signed(end('topics'), 1), 'All 100 owned equally, the fair test') : '') + '</ul>' +
       '<div id="t-line"></div>' +
