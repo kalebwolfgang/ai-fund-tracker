@@ -162,6 +162,16 @@ def suggestions(s, stock_list, place):
     return [t for t, _ in score.most_common(3)]
 
 
+def _same_company():
+    """ID of a second listing -> the ID its company goes by (listing_links.csv)."""
+    path = os.path.join(common.ROOT, "listing_links.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.reader(x for x in f if not x.startswith("#")) if len(r) > 1]
+    return {r[0]: r[1] for r in rows if r[0] != r[1]}
+
+
 def _broken(fund, fund_dates):
     """True when the fund's newest file has lost half its lines since the one before."""
     n = []
@@ -189,6 +199,11 @@ def audit(stock_list, before, funds, fund_dates, page=None):
                     "name": name, "trend": trend, "funds": n, "note": text})
     for i in [i for i in now if homes.by_id.get(i) == SKIP]:
         note("taken off", i, now[i]["ticker"], now[i]["name"], now[i]["trend"], 0, "Not a stock")
+        del now[i]
+    joined = _same_company()
+    for i in [i for i in now if i not in owned and joined.get(i) in owned]:      # still owned, under its company's main ID
+        to = owned[joined[i]]
+        note("taken off", i, now[i]["ticker"], now[i]["name"], now[i]["trend"], 0, f"Another listing of {to['name']}, which is on the list")
         del now[i]
     gone = [i for i in now if i not in owned]
     fresh = [i for i in owned if i not in now]
