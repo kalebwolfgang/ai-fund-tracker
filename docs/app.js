@@ -815,9 +815,15 @@
     ], c.trades, {page: 25}));
   }
 
-  /* ---------- Trends: the 100 topics and the pretend account that trades them (collector/trends.py) ---------- */
+  /* ---------- Trends: two pretend accounts, each with its own list. The first has 100 topics (collector/trends.py),
+     the second the 315 trends of the whole market and a rule against loners (collector/niches.py). ---------- */
   async function trendsPage() {
-    const t = await get('trends.json');
+    const first = await get('trends.json');
+    let second = null;
+    try { second = await get('niches.json'); } catch (e) { /* not there yet */ }
+    const two = second && params().get('account') !== '1', t = two ? second : first;
+    const word = two ? 'trend' : 'topic', Word = two ? 'Trend' : 'Topic', all = two ? t.board.length + t.unscored.length : 100;
+    const made = (x) => x.start ? signed(x.lines.account[x.lines.account.length - 1][1], 1) : 'starts at the next close';
     const dash = '<span class="muted">-</span>', c = t.coverage;
     const pts = (v) => v == null ? dash : '<span class="' + (v > 0 ? 'up' : v < 0 ? 'down' : '') + '">' + signed(v, 1) + '</span>';
     const score = (v) => v == null ? dash : Math.round(v * 100) + '%';
@@ -825,34 +831,40 @@
     const name = (x) => '<b>' + esc(x.topic) + '</b><span class="sub">' + esc(x.area) + '</span>';
     const end = (k) => t.lines[k] && t.lines[k].length ? t.lines[k][t.lines[k].length - 1][1] : null;
     const box = (label, value, note) => '<li style="flex:1 1 200px"><span class="v">' + value + '</span><span class="k">' + label + '</span><span class="k">' + note + '</span></li>';
-    page('<h1>Trends</h1><p class="lede">100 topics, each scored every day on how well it is beating the market, and one pretend account that owns the best ' + t.spots + '. No real money.</p>' +
+    page('<h1>Trends</h1><p class="lede">' + (two ? 'The whole market in ' + all + ' trends' : '100 topics') + ', each scored every day on how well it is beating the market, and a pretend account that owns the best ' + t.spots + '. No real money.</p>' +
+      (second ? '<div class="periods" role="group" aria-label="Account" id="t-which"><button type="button" data-a="2" aria-pressed="' + two + '">Whole market, no loners (' + made(second) + ')</button><button type="button" data-a="1" aria-pressed="' + !two + '">First 100 topics (' + made(first) + ')</button></div>' +
+        '<p class="note">Two accounts with the same score, rules and money. The first mostly holds AI topics. The second covers the whole market and skips loners: a trend that looks good while under ' + second.loner_under + '% of the other trends in its area are beating SPY.</p>' : '') +
       '<ul class="facts">' +
       box('Full days of fund data', c.since ? 'Day ' + c.done + ' of ' + c.goal : 'Not started', !c.since ? 'The ' + c.goal + '-day clock was reset. Day 1 starts once every area of the market is covered.' : c.done >= c.goal ? 'Time for the big review.' : 'Trading days with a file from every fund, since ' + shortDay(c.since) + '. Day ' + c.goal + ' is likely ' + day(c.likely) + '.' + (c.missed.length ? ' Not counted: ' + c.missed.map(shortDay).join(', ') + '.' : '')) +
       box('Pretend account', t.start ? signed(end('account'), 1) : 'Starts at the next close', t.start ? '$' + int(t.money) + ' is now $' + int(t.value) + ', bought ' + day(t.start) : '$' + int(t.money) + ', ' + t.spots + ' equal spots') +
-      (t.start ? box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) + box('Average topic since then', signed(end('topics'), 1), 'All 100 owned equally, the fair test') : '') + '</ul>' +
+      (t.start ? box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) + box('Average ' + word + ' since then', signed(end('topics'), 1), 'All of them owned equally, the fair test') : '') + '</ul>' +
       '<div id="t-line"></div>' +
       (t.waiting.length ? '<h2>Orders for the next close</h2><p class="note">Decided from prices of ' + shortDay(t.waiting[t.waiting.length - 1].date) + '. They fill at the first close after the tracker had the data.</p><div id="t-wait"></div>' : '') +
       '<h2>What it owns</h2><div id="t-held"></div>' +
       '<h2>What it sold</h2><div id="t-closed"></div>' +
-      '<h2>All 100 topics</h2><p class="note">The score is the share of 32 simple trend rules that say yes. ' + t.buy_at + '% or more, with the price trend up, can be bought. Under ' + t.sell_under + '% is sold. "On, but slipping" has a high score but fell under one of its averages, so it can\'t be bought. Prices through ' + shortDay(t.through) + '.</p>' +
+      '<h2>All ' + all + ' ' + word + 's</h2><p class="note">The score is the share of 32 simple trend rules that say yes. ' + t.buy_at + '% or more, with the price trend up, can be bought. Under ' + t.sell_under + '% is sold. "On, but slipping" has a high score but fell under one of its averages, so it can\'t be bought. Prices through ' + shortDay(t.through) + '.' +
+        (two ? ' <b>Area rising</b> is how many of the scored trends in the same area are beating SPY over 3 months. When most are, the whole area is moving. When few are, it may be luck or one stock. ' +
+          t.unscored.length + ' trends have fewer than 3 US stocks to go by, so they get no score.' : '') + '</p>' +
       '<div class="controls"><select id="t-area" aria-label="Area"><option value="">All areas</option></select></div><div id="t-board"></div>' +
       '<div id="t-list"></div>' +
-      '<h2>The account\'s rules</h2><p class="note">Each spot gets equal money. A spot with nothing in it sits in SPY. At most ' + t.per_area + ' topics from one area. A topic is sold when its score drops under ' + t.sell_under + '% or it is up ' + t.take + '%, and can\'t be bought back for 5 trading days. Buying and selling cost ' + t.cost + '% each. ' +
-      'The rules were tested on old prices, where the topics were picked knowing what had already gone up, so only what happens from here on counts.</p>');
+      '<h2>The account\'s rules</h2><p class="note">Each spot gets equal money. A spot with nothing in it sits in SPY. At most ' + t.per_area + ' ' + word + 's from one area. ' + (two ? 'A loner is not bought. ' : '') + 'A ' + word + ' is sold when its score drops under ' + t.sell_under + '% or it is up ' + t.take + '%, and can\'t be bought back for 5 trading days. Buying and selling cost ' + t.cost + '% each. ' +
+      'The rules were tested on old prices, where ' + (two ? 'the stocks are the ones funds own now' : 'the topics were picked knowing what had already gone up') + ', so only what happens from here on counts.</p>');
+    const which = main.querySelector('#t-which');
+    if (which) which.onclick = (e) => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') { setParams({account: b.dataset.a === '1' ? '1' : '', area: ''}); trendsPage(); } };
     trendList(main.querySelector('#t-list'));
     const line = main.querySelector('#t-line');
     if (t.start && t.lines.account.length > 1) lineChart(line, [{name: 'Pretend account', short: 'Account', color: FUND_COLORS[0], points: t.lines.account},
-      {name: 'Average topic', short: 'Topics', color: FUND_COLORS[1], points: t.lines.topics},
+      {name: 'Average ' + word, short: Word + 's', color: FUND_COLORS[1], points: t.lines.topics},
       {name: BENCH.SPY.label, short: 'SPY', color: BENCH.SPY.color, dash: BENCH.SPY.dash, points: t.lines.spy},
       {name: BENCH.QQQ.label, short: 'QQQ', color: BENCH.QQQ.color, dash: BENCH.QQQ.dash, points: t.lines.qqq}], {fmt: (v) => signed(v, 1), zero: true, label: 'Pretend account against the market'});
     if (t.waiting.length) mount('#t-wait', table([
       {key: 'action', label: 'Order', render: (x) => '<span class="' + (x.action === 'buy' ? 'up' : 'down') + '">' + (x.action === 'buy' ? 'Buy' : 'Sell') + '</span>'},
-      {key: 'topic', label: 'Topic', render: name}, {key: 'reason', label: 'Why'},
+      {key: 'topic', label: Word, render: name}, {key: 'reason', label: 'Why'},
       {key: 'stocks', label: 'Stocks', sortValue: (x) => x.stocks.length, render: (x) => x.stocks.length ? names(x.stocks) : dash},
     ], t.waiting, {}));
     if (!t.held.length) main.querySelector('#t-held').innerHTML = '<p class="empty-sm">Nothing yet. The first orders fill at the next close.</p>';
     else mount('#t-held', table([
-      {key: 'topic', label: 'Topic', render: name},
+      {key: 'topic', label: Word, render: name},
       {key: 'bought', label: 'Bought', render: (x) => shortDay(x.bought) + '<span class="sub">' + plural(x.days, 'trading day') + '</span>'},
       {key: 'score', label: 'Score now', num: true, render: (x) => score(x.score) + (x.leaving ? '<span class="sub">selling next</span>' : '')},
       {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
@@ -861,7 +873,7 @@
     ], t.held, {sort: 'ret'}));
     if (!t.closed.length) main.querySelector('#t-closed').innerHTML = '<p class="empty-sm">Nothing sold yet.</p>';
     else mount('#t-closed', table([
-      {key: 'topic', label: 'Topic', render: name},
+      {key: 'topic', label: Word, render: name},
       {key: 'sold', label: 'Sold', render: (x) => shortDay(x.sold) + '<span class="sub">bought ' + shortDay(x.bought) + '</span>'},
       {key: 'reason', label: 'Why'},
       {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
@@ -871,14 +883,15 @@
     pick.innerHTML += [...new Set(t.board.map((x) => x.area))].sort().map((a) => '<option>' + esc(a) + '</option>').join('');
     pick.value = pr.get('area') || '';
     const draw = () => mount('#t-board', table([
-      {key: 'topic', label: 'Topic', render: (x) => '<b>' + esc(x.topic) + '</b><span class="sub" style="white-space:normal;display:block;max-width:300px">' + esc(x.help) + '</span>'},
+      {key: 'topic', label: Word, render: (x) => '<b>' + esc(x.topic) + '</b><span class="sub" style="white-space:normal;display:block;max-width:300px">' + esc(x.help) + '</span>'},
       {key: 'area', label: 'Area', cls: 'hide-sm'},
       {key: 'score', label: 'Score', num: true, render: (x) => '<b>' + score(x.score) + '</b>' + (x.was == null ? '' : '<span class="sub">' + score(x.was) + ' a week ago</span>')},
       {key: 'state', label: 'State'},
+      ...(two ? [{key: 'area_up', label: 'Area rising', sortValue: (x) => x.area_up / x.area_all, render: (x) => x.area_up + ' of ' + x.area_all + (x.loner ? '<span class="sub">loner</span>' : '')}] : []),
       {key: 'lead', label: '3 months, against SPY', num: true, render: (x) => pts(x.lead)},
       {key: 'stocks', label: 'Stocks that count', cls: 'hide-sm', sortValue: (x) => x.stocks.length, render: (x) => names(x.stocks)},
     ], t.board.filter((x) => !pick.value || x.area === pick.value), {sort: 'score', page: 30}));
-    pick.onchange = () => { setParams({area: pick.value}); draw(); };
+    pick.onchange = () => { setParams({account: second && !two ? '1' : '', area: pick.value}); draw(); };
     draw();
   }
 
@@ -891,7 +904,7 @@
     const link = (x) => '<a href="' + stockHref(x.id) + '"><b>' + esc(tk(x.ticker) || x.name) + '</b></a>' + (x.ticker ? '<span class="sub">' + esc(x.name) + '</span>' : '');
     const verb = {added: 'Added', 'sold out': 'Sold out', moved: 'Moved', renamed: 'Renamed', 'taken off': 'Taken off'};
     box.innerHTML = '<h2>Every stock the funds own, by trend</h2><p class="note">' + int(l.stocks) + ' stocks, each in one trend, checked every day. A stock is added the day a fund first owns it and taken out when the last fund sells all of it. ' +
-      'This is the full list of what funds own. The pretend account above keeps using its own 100 topics.</p>' +
+      'This is the full list of what funds own. The second pretend account above picks from it. The first one keeps its own 100 topics.</p>' +
       (l.waiting.length ? '<h3>Needs a trend</h3><div id="l-wait"></div>' : '') +
       '<h3>Latest changes</h3><div id="l-log"></div>' +
       '<div class="controls"><select id="l-pick" aria-label="Trend"><option value="">All trends</option></select><input id="l-find" type="search" placeholder="Find a stock" aria-label="Find a stock"></div><div id="l-all"></div>';

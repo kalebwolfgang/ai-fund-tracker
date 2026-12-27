@@ -31,6 +31,7 @@ What is saved, where, since when, and how to read it. Start here when testing a 
 | Open, high, low, close, volume for every tracked fund and 37 market gauges | `data/market/etf/{year}.csv` | About two years back | Gauges: SPY, QQQ, small companies, 11 sectors, momentum, growth, value, regions, bonds, gold, oil, copper, dollar, VIX, 10-year rate, Bitcoin (the list with names is in `collector/market.py`) |
 | High, low, close, volume for held stocks | `data/market/stocks/{year-month}.csv` | Late November 2026 | In the stock's own currency. US stocks are fetched every day since Dec 24, 2026; stocks abroad about once a week, a month at a time, so the newest days can be up to a week behind |
 | Two years of prices for the US stocks held in Dec 2026 | `data/market/history/us_stocks_2y.csv.xz` | Dec 2024 | One-time download (`collector/price_history.py`). Only stocks funds own now, so past winners are over-represented: compare with the average of all of them |
+| The same for 466 stocks that joined later (banks, stores, utilities and so on) | `data/market/history/us_stocks_2y_more.csv.xz` | Dec 2024 | One-time download on Dec 27, 2026 (`python -m collector.price_history more`) |
 | Seven years of what every US mutual fund and ETF bought and sold, boiled down (stocks, areas, prices that include failed companies). From SEC Form N-PORT by way of an open copy | `data/sec_funds/*.csv.xz` | Late 2019 to mid 2026 | One-time, for testing ideas; rerun by hand (Actions > SEC fund history). Columns and rules are at the top of `collector/sec_funds.py`. `month` is when a report became public, so tests stay honest |
 | Stocks the price source can't match | `data/market/stocks_state.csv` | Dec 21, 2026 | Their prices are still in the holdings files |
 | Dividends and splits | `data/market/events.csv` | Same as the prices | |
@@ -53,6 +54,8 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | The 100 topics and their stocks | `data/labels/topics.csv` |
 | Every topic's trend score, every trading day from Dec 24, 2026 | `data/trends/scores/{month}.csv` |
 | Pretend account that owns the 12 best topics, every order | `data/paper/trends.csv` |
+| Score of each of the 315 trends that has at least 3 priced US stocks, every trading day from Dec 24, 2026, and how many of the other trends in its area were ahead of SPY (`others_up` of `others`) | `data/trends/niche_scores/{month}.csv` |
+| Second pretend account: the 315 trends, no loners, every order | `data/paper/niches.csv` |
 | Paper trades, combos | `data/paper/combos.csv` |
 | Combo trades set aside because of a tracker mistake, with the reason (they stay in `combos.csv` but aren't scored) | `data/paper/voided.csv` |
 | Companies bought with stock, found from the holdings: old stock, new stock, new shares per old share | `data/status/mergers.csv` |

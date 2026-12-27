@@ -23,8 +23,8 @@ at least one fund. Every run compares that with the log:
   taken off its home was set to "Not a stock" (a leftover payout right, cash and the like)
   renamed   the same stock under a new ID (same ticker, or a buyout or name change), so it isn't a sale and a purchase
 A stock is not called sold out while the file of a fund that owned it looks broken (it lost half its lines), and
-if more than 5% of the list vanishes at once, nothing is taken out for 3 days. The account in collector/trends.py
-does not read this list: its 100 topics stay as they were when it started, so some have the name of a trend that has
+if more than 5% of the list vanishes at once, nothing is taken out for 3 days. The first account, in collector/trends.py,
+does not read this list (the second, in collector/niches.py, does): its 100 topics stay as they were when it started, so some have the name of a trend that has
 since been split. Plain Python, no AI.
 """
 import csv

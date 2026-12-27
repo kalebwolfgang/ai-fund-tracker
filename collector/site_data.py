@@ -40,7 +40,7 @@ import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, trend_list, trends
+from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, niches, trend_list, trends
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -879,6 +879,8 @@ def build():
     paper_page("trend_list.json", lambda: trend_list.audit(
         stock_list, trend_list.previous(os.path.join(DOCS, "stocks.json")), funds, fund_dates,
         trend_list.previous(os.path.join(DOCS, "trend_list.json"))))
+    # The second pretend account, on those trends (collector/niches.py). After the list, so it uses today's.
+    paper_page("niches.json", lambda: trends.build(t_funds, t_dates, niches))
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")

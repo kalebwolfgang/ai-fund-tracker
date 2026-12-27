@@ -14,7 +14,7 @@ import datetime as dt
 import json
 import os
 
-from collector import baskets, common, market, trends
+from collector import baskets, common, market, niches, trends
 from collector.health import trading_days
 
 CRASH_LOG = os.path.join(common.DATA, "status", "paper_crash.txt")
@@ -37,47 +37,48 @@ def _page(name):
         return json.load(f)
 
 
-def trend_problems(due, page=None):
-    """[text] about the 100 topics and their account (collector/trends.py)."""
-    out, scores, orders, owned = [], trends.recorded(), _rows(trends.LEDGER), {}
+def trend_problems(due, page=None, second=None):
+    """[text] about the 100 topics and their account (collector/trends.py), or the second one (collector/niches.py)."""
+    word = "TRENDS (second account)" if second else "TRENDS"
+    out, scores, orders, owned = [], trends.recorded(second and second.SCORES), _rows((second or trends).LEDGER), {}
     early = lambda r: dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"]))
     keys, days = set(), set()
     for r in scores:
         if (r["date"], r["topic"]) in keys:
-            out.append(f"TRENDS: {r['topic']} was scored twice for {r['date']}")
+            out.append(f"{word}: {r['topic']} was scored twice for {r['date']}")
         keys.add((r["date"], r["topic"]))
         days.add(r["date"])
         if not 0 <= float(r["score"]) <= 1:
-            out.append(f"TRENDS: {r['topic']} has a score of {r['score']} for {r['date']}")
+            out.append(f"{word}: {r['topic']} has a score of {r['score']} for {r['date']}")
     if any(early(r) for r in scores + orders):
-        out.append("TRENDS: something was recorded before its day was over")
+        out.append(f"{word}: something was recorded before its day was over")
     newest = max(days, default="")
     missing = [d for d in trading_days(trends.START, due) if d > newest] if due >= trends.START else []
     if len(missing) >= STALLED:
-        out.append(f"TRENDS: STALLED, no topic scores since {newest or 'the start'}")
+        out.append(f"{word}: STALLED, no topic scores since {newest or 'the start'}")
     gone = [d for d in trading_days(trends.START, newest) if d not in days] if newest >= trends.START else []
     if gone:
-        out.append(f"TRENDS: no scores saved for {', '.join(gone)}")
-    area = {t["topic"]: t["area"] for t in trends.topics()}
+        out.append(f"{word}: no scores saved for {', '.join(gone)}")
+    area = {t["topic"]: t["area"] for t in (second or trends).topics()}
     for r in orders:
         name = r["topic"]
         if (r["action"] == "buy") == (name in owned):
-            out.append(f"TRENDS: {name} was {'bought while owned' if r['action'] == 'buy' else 'sold but not owned'} on {r['date']}")
+            out.append(f"{word}: {name} was {'bought while owned' if r['action'] == 'buy' else 'sold but not owned'} on {r['date']}")
         owned.pop(name, None) if r["action"] == "sell" else owned.update({name: area.get(name, "")})
         most = max((list(owned.values()).count(a) for a in owned.values()), default=0)
         if len(owned) > trends.SPOTS or most > trends.PER_AREA:
-            out.append(f"TRENDS: {len(owned)} topics owned and {most} from one area after {r['date']}")
-    page = page if page is not None else _page("trends.json")
+            out.append(f"{word}: {len(owned)} topics owned and {most} from one area after {r['date']}")
+    page = page if page is not None else _page("niches.json" if second else "trends.json")
     for name, line in ((page or {}).get("lines") or {}).items():
         for (_, a), (d, b) in zip(line, line[1:]):
             if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
-                out.append(f"TRENDS: {name} moved from {a}% to {b}% in one day, {d}")
+                out.append(f"{word}: {name} moved from {a}% to {b}% in one day, {d}")
     if page and page["through"] < newest:
-        out.append(f"TRENDS: the page stops at {page['through']} but scores go to {newest}")
+        out.append(f"{word}: the page stops at {page['through']} but scores go to {newest}")
     return out
 
 
-def problems(due, page=None, trend_page=None):
+def problems(due, page=None, trend_page=None, niche_page=None):
     """[text]. `due` is the newest trading day whose data should be in by now."""
     out = []
     if os.path.exists(CRASH_LOG):
@@ -108,4 +109,4 @@ def problems(due, page=None, trend_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page)
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches)

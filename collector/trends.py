@@ -30,6 +30,10 @@ The rules were picked on Dec 26, 2026 because they held up in older markets (ind
 where they beat the market by about 3 points a year. On these topics they did far better from 2025 on,
 but the topics were chosen knowing what had already gone up. Nothing before the first trade counts.
 Plain Python, no AI, no real money.
+
+THE SECOND ACCOUNT (added Dec 27, 2026) is played by this same code with the same score, rules and money, but
+on the 315 trends the whole market is split into, and with one more rule: it doesn't buy a loner. See
+collector/niches.py. Nothing about the first account changed.
 """
 import csv
 import datetime as dt
@@ -133,12 +137,12 @@ def topics():
     return [dict(r, main=r["main"].split()) for r in market._read(TOPICS)]
 
 
-def _history(symbols):
+def _history(symbols, path=None):
     """symbol -> {day: value of $1 with dividends put back}, from the packed two-year file."""
-    out, prev = defaultdict(dict), {}
-    if not os.path.exists(HISTORY):
+    out, prev, path = defaultdict(dict), {}, path or HISTORY
+    if not os.path.exists(path):
         return out
-    with lzma.open(HISTORY, "rt", newline="", encoding="utf-8") as f:
+    with lzma.open(path, "rt", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):                      # one stock after another, oldest day first
             s = r["symbol"]
             if s in symbols and r["close"] and float(r["close"]) > 0:
@@ -171,17 +175,24 @@ def _join(old, new):
     return dict(old, **{d: old[at] * v / new[at] for d, v in new.items() if d > at})
 
 
-def levels(symbols):
-    """symbol -> {day: value of $1}. The two-year file first, then the prices saved every day."""
+def levels(symbols, more=None):
+    """symbol -> {day: value of $1}. The two-year file first, then the prices saved every day.
+    more: a second two-year file, for stocks that aren't in the first. With it, a company that changed its ticker also
+    keeps the prices from before under its new one (the first account's list always has the old one)."""
     symbols = set(symbols)
     other = _renamed(symbols)
     daily = market.total_returns(symbols | {x for v in other.values() for x in v}, "stocks")
-    past, out = _history(symbols), {}
+    past, out = _history(symbols | {x for v in other.values() for x in v} if more else symbols), {}
+    if more:
+        past.update(_history((symbols | {x for v in other.values() for x in v}) - set(past), more))
     for s in symbols:
         by = _join(past.get(s, {}), daily.get(s, {}))
         for x in sorted(other.get(s, ()), key=lambda x: max(daily.get(x) or [""])):
             if by and daily.get(x) and max(daily[x]) > max(by):
                 by = _join(by, daily[x])
+            before = _join(past.get(x, {}), daily.get(x, {})) if more else {}
+            if by and before and min(before) < min(by):
+                by = _join(before, by)
         if by:
             out[s] = by
     return out
@@ -278,8 +289,9 @@ def replay(rows, days, px, spy, upto=None):
     return spots, closed, path, waiting
 
 
-def decide(d, days, tops, sc, fits, lead, rows, px, spy):
-    """The orders for finished day d: [(action, topic, reason, score, stocks)]."""
+def decide(d, days, tops, sc, fits, lead, rows, px, spy, skip=None):
+    """The orders for finished day d: [(action, topic, reason, score, stocks)].
+    skip: days x topics, True where a topic can't be bought (the second account's extra rule)."""
     i = days.index(d)
     at, area = {t["topic"]: j for j, t in enumerate(tops)}, {t["topic"]: t["area"] for t in tops}
     spots, _, _, waiting = replay(rows, days, px, spy, d)
@@ -309,7 +321,7 @@ def decide(d, days, tops, sc, fits, lead, rows, px, spy):
         name = t["topic"]
         if len(have) >= SPOTS or sc[i, j] < BUY_AT - 1e-9:
             break
-        if not fits[i, j] or name in have or name in cooling or count[t["area"]] >= PER_AREA:
+        if not fits[i, j] or skip is not None and skip[i, j] or name in have or name in cooling or count[t["area"]] >= PER_AREA:
             continue
         stocks = [s for s in t["main"] if s in px and not np.isnan(px[s][max(0, i - 2):i + 1]).all()]
         if stocks:
@@ -346,17 +358,19 @@ def coverage(funds, fund_dates, day_one="set above"):
 
 
 # ---------------------------------------------------------------- every run
-def recorded():
+def recorded(folder=None):
     """Every saved score row, oldest first."""
-    return [r for p in sorted(glob.glob(os.path.join(SCORES, "*.csv"))) for r in market._read(p)]
+    return [r for p in sorted(glob.glob(os.path.join(folder or SCORES, "*.csv"))) for r in market._read(p)]
 
 
-def build(funds, fund_dates):
-    """Records the newest day's scores and orders, then plays the account. Returns docs/data/trends.json."""
-    tops = topics()
-    rows, old = market._read(LEDGER), recorded()
+def build(funds, fund_dates, second=None):
+    """Records the newest day's scores and orders, then plays the account. Returns docs/data/trends.json.
+    second: collector/niches.py, for the second account. It brings its own list, files and extra rule."""
+    ledger, folder = (second.LEDGER, second.SCORES) if second else (LEDGER, SCORES)
+    rows, old = market._read(ledger), recorded(folder)
+    tops = second.topics(rows) if second else topics()
     bench = market.total_returns({"SPY", "QQQ"})
-    lv = levels({s for t in tops for s in t["main"]} | {s for r in rows for s in r["stocks"].split()})
+    lv = levels({s for t in tops for s in t["main"]} | {s for r in rows for s in r["stocks"].split()}, second and second.HISTORY)
     first = min((min(by) for by in lv.values()), default="9")
     days = [d for d in sorted(bench.get("SPY", {})) if d >= first and common.is_trading_day(dt.date.fromisoformat(d))]
     # If SPY is missing a day, everything waits at the day before until it is filled in.
@@ -368,25 +382,31 @@ def build(funds, fund_dates):
     ready = newest_ready(main, len(days))
     if ready is None:
         raise RuntimeError("no day has prices for the topics' stocks")
+    if second:                                           # only trends with enough priced stocks can be scored
+        tops, rest = second.scored(tops, px, ready, rows)
     ret = topic_returns(tops, px, len(days))
     spy_ret = np.concatenate([[0], b["SPY"][1:] / b["SPY"][:-1] - 1])
     sc, fits, lead = score(ret[:ready + 1], spy_ret[:ready + 1])
+    family = second.family(tops, lead) if second else None
+    skip = second.skip(tops, family) if second else None
     newest = days[ready]
     judged = {r["date"] for r in old} | {r["date"] for r in rows}
     if newest not in judged and newest > max(judged, default=""):
         new = [{"date": newest, "known_at": common.COLLECTED_AT, "action": a, "topic": n, "reason": why, "score": round(float(s), 4),
-                "stocks": " ".join(ks)} for a, n, why, s, ks in decide(newest, days, tops, sc, fits, lead, rows, px, b["SPY"])]
-        if new or not os.path.exists(LEDGER):
-            market._append(LEDGER, COLUMNS, new)
+                "stocks": " ".join(ks)} for a, n, why, s, ks in decide(newest, days, tops, sc, fits, lead, rows, px, b["SPY"], skip)]
+        if new or not os.path.exists(ledger):
+            market._append(ledger, COLUMNS, new)
         rows += new
         # A day the tracker never got to in time is filled in too, marked with when it really was.
         for i in [i for i in range(ready + 1) if days[i] > max(judged, default=days[ready - 1])]:
             add = [{"date": days[i], "known_at": common.COLLECTED_AT, "topic": t["topic"], "score": round(float(sc[i, j]), 4),
                     "fits": int(fits[i, j]), "lead_3mo": round(float(lead[i, j]) * 100, 2),
-                    "stocks": sum(1 for s in t["main"] if s in px and not np.isnan(px[s][i]))} for j, t in enumerate(tops)]
-            market._append(os.path.join(SCORES, days[i][:7] + ".csv"), SCORE_COLUMNS, add)
+                    "stocks": sum(1 for s in t["main"] if s in px and not np.isnan(px[s][i])),
+                    **({"others": len(t["others"]), "others_up": int(family[i, j])} if second else {})} for j, t in enumerate(tops)]
+            market._append(os.path.join(folder, days[i][:7] + ".csv"), second.SCORE_COLUMNS if second else SCORE_COLUMNS, add)
             old += add
-    return _page(tops, days, ready, rows, old, px, b, ret, coverage(funds, fund_dates))
+    page = _page(tops, days, ready, rows, old, px, b, ret, coverage(funds, fund_dates))
+    return second.finish(page, tops, rest, old) if second else page
 
 
 def _page(tops, days, ready, rows, old, px, b, ret, cover):
