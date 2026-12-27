@@ -91,3 +91,20 @@ SPACEX|SPACE EXPLORATION|SPACE EXPL,BBG001SQPN65,,SPCX,yes,"SpaceX listed on Nas
 ^VAST DATA\b,PRIVATE:VAST_DATA,,,,VAST Data is private. Common stock and every preferred series group as one company.,VAST Data (private),private
 ^APPTRONIK\b,PRIVATE:APPTRONIK,,,,Apptronik is private. Every series groups as one company.,Apptronik (private),private
 ^DISRUPTIVE TECHNOLOGY SOLUTIONS\b,PRIVATE:DISRUPTIVE_TECHNOLOGY_SOLUTIONS,,,,Private holding company; Alger spells it two ways.,Disruptive Technology Solutions (private),private
+^ANGLO AMERICAN,,TICKER:AAL:LN,AAL,no,T. Rowe Price lists the London shares with an internal code only.,,listed
+^I 80 GOLD,,TICKER:IAU:CN,IAU,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^SIEMENS ENERGY,,TICKER:ENR:GR,ENR,no,T. Rowe Price lists the Germany shares with an internal code only.,,listed
+^OXFORD NANOPORE,,TICKER:ONT:LN,ONT,no,T. Rowe Price lists the London shares with an internal code only.,,listed
+^CAMECO,,TICKER:CCO:CN,CCO,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^FIRST QUANTUM MIN,,TICKER:FM:CN,FM,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^KINROSS GOLD,,TICKER:K:CN,K,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^TOURMALINE OIL,,TICKER:TOU:CN,TOU,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^K S AG REG,,TICKER:SDF:GR,SDF,no,T. Rowe Price lists the Germany shares with an internal code only.,,listed
+^KELT EXPLORATION,,TICKER:KEL:CN,KEL,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^ARTEMIS GOLD,,TICKER:ARTG:CN,ARTG,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^INTERFOR,,TICKER:IFP:CN,IFP,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^DPM METALS,,TICKER:DPM:CN,DPM,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^HEMLO MINING,,TICKER:HMMC:CN,HMMC,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^G MINING VENTURE,,TICKER:GMIN:CN,GMIN,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed
+^UPM KYMMENE,,TICKER:UPM:FH,UPM,no,T. Rowe Price lists the Helsinki shares with an internal code only.,,listed
+^NGEX MINERALS,,TICKER:NGEX:CN,NGEX,no,T. Rowe Price lists the Toronto shares with an internal code only.,,listed

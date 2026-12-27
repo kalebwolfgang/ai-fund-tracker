@@ -1,4 +1,6 @@
 url,sha256,day,copies
+https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q126&country=us&role=adv&language=en,93b67e60c668411d65e8041990f2d2e0678e090b1162144aea5736673e9e8ab0,2026-12-27,1
+https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q167&country=us&role=adv&language=en,173780cbab1b90b64d9807360681fe2c2fbf5c5c8f80d9a2402926418166b327,2026-12-27,1
 https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46654Q609&country=us&role=adv&language=en,d0bf58dd3e409f05c4045cde01fba033831314e03be6aec1f9fab8ef1b6a2d19,2026-12-26,1
 https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46654Q732&country=us&role=adv&language=en,29c4a718c1bb6abc826e3f351da9f6e5cb59bfaf3657b48b27f7fb1d5e0f4caf,2026-12-26,1
 https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46654Q765&country=us&role=adv&language=en,f1d050e3f7766a4208ea15d373a5c213b76446f981ab4f31b43f30d777da9321,2026-12-26,1
@@ -18,6 +20,14 @@ https://temaetfs.com/nasa,bfc3a8763d6decfb2487ec1620e609a5c69459f05939578e7930cf
 https://usglobaletfs.com/fund/war/,b3567ca0ee8f808e9d9b7c980d7f16742abe17bb7fb67d7c59d5426b8e480483,2026-12-25,2
 https://www.baroncapitalgroup.com/product-detail/baron-first-principles-etf-ronb,36bd671f7cc24e0830f751e02f795326c3132631517441f150577358126d90c7,2026-12-25,2
 https://www.baroncapitalgroup.com/product-detail/baron-technology-etf-bctk,13ba7b83c1d1c58fcc0190061e1fe28abb680977e22e7e5f4ddbdb488b935c5e,2026-12-25,2
+https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/cgdv/daily-holdings?audience=individual,7a1902de08faf4dc50640e8fc1a21a54bd1d011f41e9e6f1da28e433e43949db,2026-12-27,1
+https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/cggr/daily-holdings?audience=individual,71ae843f51f8a6b64bd84e39c337597db9392600bec440aae8605ec23bea00f4,2026-12-27,1
+https://www.capitalgroup.com/api/investments/investment-service/v1/etfs/cgus/daily-holdings?audience=individual,452c91fae22dcca7dfdf3d5faef913e429010861d4b690b6b92c88b7fcd1f320,2026-12-27,1
+https://www.capitalgroup.com/individual/investments/exchange-traded-funds/details/cgdv,874a27d802f614a1d1437f90f7697426b0992d7c4703b6df48cceeecea238d01,2026-12-27,1
+https://www.capitalgroup.com/individual/investments/exchange-traded-funds/details/cggr,7ffb023427ae566006a6676eecfb4079a3226f950f419cac2176a2fc86e342ed,2026-12-27,1
+https://www.capitalgroup.com/individual/investments/exchange-traded-funds/details/cgus,eed050b3766f828183663db320c1bac0dc8c2df50aeaeab14ed3ea80b8e01adc,2026-12-27,1
+https://www.cohenandsteers.com/wp-admin/admin-ajax.php?action=load_fund&id=15098,a98183cac7a5f7c547f6d7e523f77ab1dc66694fec71e8a7e43cf13d52ed2732,2026-12-27,1
+https://www.davisetfs.com/etfs/financial,a0921197c482397426d73395d50562f1fce669881c1ea0b4c060824864e7f1c0,2026-12-27,1
 https://www.franklintempleton.com/api/pds/price-and-performance?op=FundFact#FundFact-29097,6c97cb2e0ab810336ad24dd3df718d025991d561681485f6814170e6b73e7171,2026-12-25,1
 https://www.franklintempleton.com/api/pds/price-and-performance?op=FundFact#FundFact-29098,d1613ef458cbffae1718d477c081ab6aca04e8122f2aa4b72c4b259d54e9b9a0,2026-12-25,1
 https://www.franklintempleton.com/api/pds/price-and-performance?op=FundFact#FundFact-30780,57b9be7e7c98cc0213965fc246c04add89a3c21d482b0880eab1a8c8142039c3,2026-12-25,1
@@ -69,6 +79,9 @@ https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Hold
 https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12252026.csv,4aa81caf599a0cf2535a33a2b820b0c26b6b9d374636d5b77f15510e1d7ed37e,2026-12-25,1
 https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12262026.csv,4aa81caf599a0cf2535a33a2b820b0c26b6b9d374636d5b77f15510e1d7ed37e,2026-12-26,1
 https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/biotech-etf.html,ea4f23de96de7c69a68700a0c3b7a34cde48c3c20651bff57dc6645854bde448,2026-12-26,2
+https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/financials-etf.html,eca9b1c00bf25c469e804109992562e269352b336b1634070e1b4e63ec873c40,2026-12-27,1
+https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/health-care-etf.html,9f85e6387dbc1393f8d602e055babe9d1d1986eb31c5a47f241e8c9eb8f1519d,2026-12-27,1
 https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/innovation-leaders-etf.html,aa1e2871971a9e2a75a69b62542436132ca4cc445d056b991c759e0b093570fd,2026-12-27,1
+https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/natural-resources-etf.html,bcddb27fc73540ba8992e71b6a679aa6cf4639cdf18aa43bf46e0106739a8ac9,2026-12-27,1
 https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/small-mid-cap-etf.html,7b810a7e050ee1e6c658febbeb81c5633a7a6db8d2d2388e58f60225fce47979,2026-12-27,1
 https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/technology-etf.html,5724e55809a0975e73d78ff13234c5718a1001d9f063bdcf0e8e6690ad21fd6a,2026-12-26,2

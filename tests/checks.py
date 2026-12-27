@@ -7,7 +7,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from collector import archive, common, health, launches, market, paper, papercheck, prices, site_data      # noqa: E402
+from collector import archive, common, health, ids, launches, market, paper, papercheck, prices, site_data      # noqa: E402
+from collector.readers import capitalgroup, cohensteers, davis      # noqa: E402
 
 BAD = []
 
@@ -118,6 +119,41 @@ papercheck.CRASH_LOG = os.path.join(common.DATA, "crash.txt")
 with open(papercheck.CRASH_LOG, "w") as f:
     f.write("boom")
 check(any("CRASHED" in x for x in papercheck.problems("2026-12-22", {"trades": []})), "a crashed paper page turns the run red")
+
+# funds for the rest of the market stay out of the paper trading, and get sensible themes
+fs = {"AIQ": {"company": "A", "theme": "AI and software", "group": ""}, "DTCR": {"company": "B", "theme": "Cloud and data centers", "group": ""},
+      "XLF": {"company": "C", "theme": "Banks and insurance", "group": "wide"}, "XLRE": {"company": "C", "theme": "Real estate", "group": "wide"},
+      "JAVA": {"company": "D", "theme": "Whole market", "group": "wide"}}
+H = lambda f, w, v: {"fund": f, "company": fs[f]["company"], "weight": w, "value": v}
+bank = [H("AIQ", 0.1, 5e6), H("XLF", 10, 5e9), H("JAVA", 3, 1e8)]
+tower = [H("DTCR", 9, 1e7), H("XLRE", 8, 7e8)]
+sizes = {v["theme"]: 1 for v in fs.values()}
+check(site_data.site_theme(bank, fs, sizes) == "Banks and insurance", "a bank an AI fund owns a little of is a bank")
+check(site_data.site_theme(tower, fs, sizes) == "Cloud and data centers", "a data center landlord stays with data centers")
+kept = site_data.only({"AIQ", "DTCR"}, [{"id": "JPM", "holders": bank}, {"id": "WFC", "holders": bank[1:]}], fs)
+check([(x["id"], x["funds"], x["theme"]) for x in kept] == [("JPM", 1, "AI and software")], "the paper trading doesn't see the wide funds")
+
+# a bare foreign ticker is not the US company with the same letters
+us = {"name": "AMERICAN AIRLINES GROUP INC", "security_id": "X"}
+line = {"line_type": "stock", "ticker": "AAL", "cusip": "ACI2WVZ09", "name": "ANGLO AMERICAN PLC COMMON STOCK", "security_id": "X"}
+check(ids.another_company(line, us) and ids.mixed_up(line, {"TICKER:AAL:US": us}), "Anglo American is not American Airlines")
+check(not ids.another_company(dict(line, cusip="02376R102"), us), "a line with a real US code is left alone")
+check(not ids.another_company({"cusip": "008474959", "name": "AGNICO EAGLE MINES LTD COMMON STOCK"}, {"name": "AGNICO EAGLE MINES LTD"}), "the same company is still matched")
+
+# new readers
+page = '"CGUS daily prices as of 2026-12-24","variableMeasured":[{"@type":"PropertyValue","name":"NAV","value":43.78,"unitText":"USD"}] \\"navChangeAmount\\":\\"0.32\\"'
+check(capitalgroup.nav_on(dt.date(2026, 12, 23), capitalgroup.read_page(page)) == 43.46, "Capital Group: the holdings day's price is worked back from the next day's")
+check(capitalgroup.nav_on(dt.date(2026, 12, 22), capitalgroup.read_page(page)) is None, "... and not guessed when the page is two days on")
+r_ = capitalgroup.to_row("CGUS", dt.date(2026, 12, 23), "x", {"securityName": "MICROSOFT CORP COMMON STOCK USD.00000625", "ticker": "MSFT", "cusip": "594918104", "assetClass": "Equity", "sharesOrPrincipalAmount": "10.00", "marketValue": "4602.0", "percentageOfNetAssets": "6.31"})
+check((r_["name"], r_["line_type"], r_["price_usd"], r_["weight_pct"]) == ("MICROSOFT CORP", "stock", 460.2, 6.31), "Capital Group: a stock line")
+lab_, rows_ = davis.read_holdings('"Davis Select Financial ETF All Holdings as of 12/24/26"\nName,Ticker,"Weighting (%)",Shares,"Market Value ($)",Country,CUSIP\n"Berkshire","BRK B",6.49,"51,604","30,334,895",,084670702,2073390\n"Cash Component",,2.58,,,,,,\n')
+out_ = [davis.to_row("DFNL", dt.date(2026, 12, 24), lab_, r, 1e8) for r in rows_]
+check([(x["ticker"], x["line_type"], x["market_value_usd"]) for x in out_] == [("BRK.B", "stock", 30334895.0), ("", "cash", 2580000.0)], "Davis: a stock and the cash line")
+try:
+    cohensteers.read({"fullHoldings": [{"asOfDate": "2026-12-24T"}, {"asOfDate": "2026-12-23T"}]})
+    check(False, "Cohen & Steers: a page with two dates is refused")
+except RuntimeError:
+    check(True, "Cohen & Steers: a page with two dates is refused")
 
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

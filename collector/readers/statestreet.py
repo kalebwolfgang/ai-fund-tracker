@@ -145,7 +145,7 @@ def to_row(fund, as_of, label, h):
         shares = contracts if contracts else shares
     elif re.search(r"\bSPDR\b|\bETF\b", name.upper()) or (name.upper().startswith("STATE STREET ") and ticker != "STT"):
         line_type = "fund"        # other ETFs held inside the fund (XLSR holds sector SPDRs)
-    elif re.search(r"EARNOUT|\bCVR\b|CONTINGENT", name.upper()):
+    elif re.search(r"^CONTRA |EARNOUT|\bCVR\b(?! ENERGY| PARTNERS)|CONTINGENT", name.upper()):
         line_type = "other"       # contingent rights, e.g. "OMNIAB INC 12.5 EARNOUT"
     mv = common.to_number(h.get("Market Value"))   # TEKX only
     return common.holding_row(

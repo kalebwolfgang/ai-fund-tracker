@@ -12,11 +12,13 @@ One fund changing its mind means little. Funds have different ideas all the time
 
 The signal is **overlap**: when about **5 different fund companies** add a theme (or meaningfully raise its weight) around the same time, something real is probably happening.
 
-That is why the list is wide (159 funds) and spread across 23 companies, instead of following one or two funds closely.
+That is why the list is wide (181 funds) and spread across 26 companies, instead of following one or two funds closely.
 
 ## The fund list
 
-The full approved list is in [`funds.csv`](funds.csv): 159 funds from 23 companies.
+The full approved list is in [`funds.csv`](funds.csv): 181 funds from 26 companies.
+
+**AI funds and the rest of the market.** The first 159 funds cover AI and tech. Since Dec 26, 2026 more funds are being added for everything else (banks, energy, homes and stores, everyday goods, real estate, utilities, transportation), so the site can show where money goes when it leaves tech. Those have `wide` in the `group` column of `funds.csv`. The website uses every fund. The paper trading (signals, combos, baskets, the trend account) uses only the funds without `wide`, so adding coverage never changes a test that is already running. Clear the column to bring a fund into the tests, best done when new tests start.
 
 Selection rules:
 
@@ -66,10 +68,10 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 | Step | Status |
 |---|---|
-| Build the fund list | Done (159 funds, 23 companies) |
-| Test each company's daily data source | Done: all 23 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
+| Build the fund list | Done (181 funds, 26 companies; more market areas to come) |
+| Test each company's daily data source | Done: all 26 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
-| Daily collector + GitHub Action | 23 of 23 companies live (WisdomTree, Global X, Invesco and Neuberger Berman through the Chrome add-on in Kaleb's browser; Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck, U.S. Global and Tema directly). WisdomTree, Global X and Neuberger Berman block scripts with bot checks, and Invesco's feed refuses GitHub; all four are collected by the Chrome add-on. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
+| Daily collector + GitHub Action | 26 of 26 companies live (WisdomTree, Global X, Invesco and Neuberger Berman through the Chrome add-on in Kaleb's browser; Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck, U.S. Global, Tema, Capital Group, Davis and Cohen & Steers directly). WisdomTree, Global X and Neuberger Berman block scripts with bot checks, and Invesco's feed refuses GitHub; all four are collected by the Chrome add-on. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
 | Daily change reports | Done: the Buys and sells, Overlap and Changes pages |
 | Web interface | Live at https://kalebwolfgang.github.io/ai-fund-tracker/ (overlap alerts, daily changes, stock lookup, fund pages) |
 
@@ -94,7 +96,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 - **Stocks:** every stock held in the funds' latest files, searchable, with every fund that holds it.
 - **Funds:** size, shares out change (money in or out), holdings and history. Each fund page has a **performance chart against SPY and QQQ** (price change from the start of the chosen period; price only, no dividends) and a **holding history chart**: pick a stock (for example ANT) and see its weight, shares or value in that fund day by day (`docs/data/history/{FUND}.json`).
 - **Compare:** up to five funds on one chart against SPY and QQQ (`docs/data/perf.json`).
-- **Maps:** the same data as pictures (plain SVG drawn in the browser, no libraries): a **money map** (treemap: every stock as a tile sized by dollars held or companies holding, grouped by theme, blue where more companies bought, red where more sold), a **theme heat map** (themes or buckets by day, colored by money in or out as a share of size), **company look-alikes** (a grid of every company against every other: share of two companies' money in the same stocks), and a **stock network** (the 160 stocks held by the most Scout, Picker and Hybrid companies, linked when mostly the same companies own both; pick a theme to light it up). Stock pages also have a dot chart of when each company first held the stock, and the private company prices tab a dot chart of how far apart the companies' prices are. Each stock's theme is the theme of the funds holding most of its dollars, leaving out the broad themes when a narrower one applies.
+- **Maps:** the same data as pictures (plain SVG drawn in the browser, no libraries): a **money map** (treemap: every stock as a tile sized by dollars held or companies holding, grouped by theme, blue where more companies bought, red where more sold), a **theme heat map** (themes or buckets by day, colored by money in or out as a share of size), **company look-alikes** (a grid of every company against every other: share of two companies' money in the same stocks), and a **stock network** (the 160 stocks held by the most Scout, Picker and Hybrid companies, linked when mostly the same companies own both; pick a theme to light it up). Stock pages also have a dot chart of when each company first held the stock, and the private company prices tab a dot chart of how far apart the companies' prices are. Each stock's theme is the theme of the funds holding most of its dollars, leaving out the broad themes when a narrower one applies. The AI and tech specialists keep a stock that averages 0.5%+ of their theme's funds; otherwise the funds for the rest of the market decide (JPMorgan is a bank, a data center landlord stays with data centers).
 - **Signals:** ten more readings of the same files, built by `collector/insights.py` into `docs/data/signals/` (plain arithmetic, no AI). Each comes from published research on fund holdings:
   1. **Who got there first:** the first day each company held each stock. Lists stocks 3+ Scout and Picker companies hold that no index fund (Confirmer) holds yet, and stocks where an index fund arrived later, with the days between. Positions held when tracking began (Dec 14, 2026) are marked "from the start", not counted as moves.
   2. **Shared big bets:** each fund's weight in a stock minus the index funds' average weight. Stocks that are a top-3 bet in funds from 2+ companies. Each fund page lists its own top bets.

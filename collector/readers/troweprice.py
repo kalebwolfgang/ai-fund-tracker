@@ -28,6 +28,9 @@ PAGES = {
     "TNXT": "innovation-leaders-etf",
     "TDNA": "biotech-etf",
     "TMSL": "small-mid-cap-etf",
+    "TFNS": "financials-etf",
+    "TMED": "health-care-etf",
+    "TURF": "natural-resources-etf",
 }
 
 
@@ -73,12 +76,14 @@ def to_row(fund, as_of, label, h):
             line_type = "cash"
             currency = common.currency_from_name(name.replace(" CURRENCY", "")) or (
                 "USD" if "USD" in name.upper() or "CASH" in name.upper() else "")
+    elif re.search(r"^CONTRA |\bWTS\b", name.upper()):
+        line_type = "other"           # a leftover payout right from a buyout, or a warrant
     ids = [] if line_type else [h.get("isin"), h.get("prioritizedIdentifier")]
     return common.holding_row(
         fund, as_of, label,
         name=name,
         ticker="" if line_type else (h.get("tickerSymbol") or ""),
-        ids=ids,
+        ids=ids if line_type != "other" or not inv else [h.get("prioritizedIdentifier")],
         shares=common.to_number(h.get("shareQuantity")),
         market_value_usd=common.to_number(h.get("marketValue")),
         weight_pct=common.weight_to_pct(h.get("percentageTotalNetAssets"), is_fraction=False),

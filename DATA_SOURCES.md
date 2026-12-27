@@ -938,6 +938,22 @@ Addresses, columns and date checks are at the top of each reader: `collector/rea
 - **Gabelli (GCAD)** was removed on Dec 24, 2026: its site blocked about half the tries and never gave the fund size. The files as downloaded are still in `data/raw/Gabelli/`.
 - **NASA** holds SpaceX both as listed shares and through a special purpose vehicle; both count as the same stock. Tema overwrites the previous file every evening, so only the newest file matches its name (details in `tema.py`).
 
+## 25 to 27. Capital Group, Davis, Cohen & Steers, and funds for the rest of the market (added Dec 26, 2026)
+
+Addresses, fields and date checks are at the top of each reader: `capitalgroup.py`, `davis.py` and `cohensteers.py` in `collector/readers/`. First run: all 22 new funds saved, every stock line matched except two private placements.
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Capital Group | CGDV, CGUS, CGGR | Same day, posted a day late | Estimated: holdings total / NAV (+/- 0.01%) |
+| Davis | DFNL | Same day | Exact |
+| Cohen & Steers | CSRE | **Label is the next trading day** | Exact |
+| State Street | XLF, KRE, KIE, XLE, XOP, XHB, XRT, XLP, XLRE, XLU, XLV, XTN | Same day | Exact, with daily history back to 2006 for most |
+| T. Rowe Price | TFNS, TMED, TURF | Next day, like its other funds | Exact |
+| JPMorgan | JAVA, JPRE | Same day | Exact |
+
+- **T. Rowe Price tickers:** shares bought abroad carry a bare ticker that can be another company's in the US (AAL is Anglo American in London). `collector/ids.py` now only accepts a US ticker match for those lines when the names agree; the rest are in `company_links.csv`. This also corrected Siemens Energy (saved as Energizer) and Oxford Nanopore (saved as Onterris) in TNXT's files since Dec 15.
+- "CONTRA ..." lines are payout rights left from buyouts, saved as "other".
+
 ## Notes for the rest
 
 - **History:** older holdings can be filled in from SEC Form N-PORT filings. These are quarterly and delayed, so they only work for backfill.

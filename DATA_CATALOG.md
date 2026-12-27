@@ -17,7 +17,7 @@ What is saved, where, since when, and how to read it. Start here when testing a 
 | When each file was posted | `data/raw/responses.csv` | Dec 21, 2026 | `posted_at` is the company's own server time, when it gives one |
 | Shares outstanding, fund size, NAV | `data/fund_stats.csv` | Mid-December 2026; State Street and VanEck back to each fund's start | Change in shares outstanding = investors' money in or out. `shares_method` says if it is reported or estimated |
 | Fund numbers a company later corrected | `data/fund_stats_changes.csv`, `data/status/restatements.csv` | December 2026 | |
-| Fund labels over time | `data/labels/funds.csv` | Dec 21, 2026 | Every fund added or removed, and every change of name, bucket, style or theme |
+| Fund labels over time | `data/labels/funds.csv` | Dec 21, 2026 | Every fund added or removed, and every change of name, bucket, style or theme. `group` in `funds.csv` marks the funds for the rest of the market (`wide`), which the paper trading leaves out |
 | Stock theme labels over time | `data/labels/stock_themes.csv` | Dec 21, 2026 | The label on a day is the last row on or before it |
 | New and closing theme ETFs | `data/status/launches.csv` | December 2026 | |
 | Every US-listed security, daily | `data/raw/Nasdaq/`, ticker and name changes in `data/status/symbol_changes.csv` | December 2026 | A full copy each month, then only each day's changes. `archive.nasdaq(day)` in `collector/archive.py` rebuilds any day exactly |

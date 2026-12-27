@@ -49,7 +49,7 @@ SHOW_POINTS = 0.5          # smallest move listed on the website
 ROTATION_WEIGHT = 1.0      # how much a point paid for by selling something else counts
 CASH_WEIGHT = 0.5          # how much a point paid for with cash counts
 THEME_LEAD = 1.7           # a theme is clearly ahead when its funds hold this many times more than the next
-BROAD = {"Broad tech", "Growth and innovation", "Other", ""}
+BROAD = {"Broad tech", "Growth and innovation", "Whole market", "Other", ""}
 MIN_HOLDINGS = 5           # holdings needed to trust the median share change
 
 

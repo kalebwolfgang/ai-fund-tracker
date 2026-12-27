@@ -340,11 +340,11 @@
         const b = byComp[co] || {buy: 0, sell: 0}, net = b.buy - b.sell;
         return '<div class="board-cell ' + (net > 0 ? 'hot' : net < 0 ? 'cold' : '') + '" style="--c:var(--' + summary.company_bucket[co].toLowerCase() + ')" title="' + esc(co + ': ' + b.buy + ' buys, ' + b.sell + ' sells') + '">' +
           '<b>' + esc(({'Franklin Templeton': 'Franklin', 'Neuberger Berman': 'Neuberger', 'Janus Henderson': 'Janus', 'Goldman Sachs': 'Goldman', 'T. Rowe Price': 'T. Rowe',
-            'KraneShares': 'Krane', 'WisdomTree': 'Wisdom Tree', 'First Trust': 'First Trust', 'State Street': 'State Street'})[co] || co) + '</b>' +
+            'KraneShares': 'Krane', 'WisdomTree': 'Wisdom Tree', 'First Trust': 'First Trust', 'State Street': 'State Street', 'Capital Group': 'Capital', 'Cohen & Steers': 'Cohen & S.'})[co] || co) + '</b>' +
           '<span>' + (b.buy || b.sell ? '<span class="bu">' + b.buy + '</span> / <span class="se">' + b.sell + '</span>' : '<span class="quiet">quiet</span>') + '</span></div>';
       }).join('') + '</div><div class="board-foot">' + summary.buckets.map(bucket).join('') + '</div></div>';
-    page('<div class="hero"><div><h1>What the AI funds did ' + (d ? 'on ' + day(d) : 'lately') + '</h1>' +
-      '<p class="lede">Every day this site reads the full holdings of ' + summary.funds + ' AI and theme funds from ' + summary.companies.length +
+    page('<div class="hero"><div><h1>What the funds did ' + (d ? 'on ' + day(d) : 'lately') + '</h1>' +
+      '<p class="lede">Every day this site reads the full holdings of ' + summary.funds + ' funds, from AI specialists to banks and real estate, from ' + summary.companies.length +
       ' fund companies, and looks for the moment several companies move into the same idea. <a href="#/about">How it works</a></p></div>' + board + '</div>' +
       '<ul class="facts big">' +
       '<li><span class="v">' + changed + '</span><span class="k">funds made changes</span></li>' +

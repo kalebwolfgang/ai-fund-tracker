@@ -227,7 +227,9 @@ def audit(stock_list, before, funds, fund_dates, page=None):
             note("start", i, s["ticker"], s["name"], trend, n, how)
         else:
             who = ", ".join(sorted({h["company"] for h in s["holders"]})[:5])
-            note("added", i, s["ticker"], s["name"], trend, n, f"Bought by {who}" + (f". {how}" if trend == WAITING and how else ""))
+            # A fund that was just added to the tracker owned its stocks already: that isn't a purchase.
+            how_in = "Owned by funds just added to the tracker: " if all(len(fund_dates.get(h["fund"], [])) < 2 for h in s["holders"]) else "Bought by "
+            note("added", i, s["ticker"], s["name"], trend, n, how_in + who + (f". {how}" if trend == WAITING and how else ""))
     for i, r in now.items():
         if i in owned:
             trend, _ = homes.of(owned[i])
