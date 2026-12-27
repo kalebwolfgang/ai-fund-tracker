@@ -989,7 +989,21 @@ Thirteen manager-run funds with short lists (19 to 90 stocks), chosen because th
 | Harbor | GDIV | Same day, posted a day late | Exact |
 | MFS | MMID | Same day | Estimated |
 
-- **Tested and left out:** Harbor EPMV, EPSV and AEMV (under $10 million), Thrivent TSME (few large companies), Touchstone LCF (adds little), Sprott METL (mostly miners), DWS NRES (no file a script can read). Hotchkis & Wiley (HWMV) has a clean daily file, but its share count mixes the mutual fund and the ETF, so it waits.
+- **Tested and left out:** Harbor EPMV, EPSV and AEMV (under $10 million), Thrivent TSME (few large companies), Sprott METL (mostly miners), DWS NRES (no file a script can read).
+
+## 38 to 40. Hotchkis & Wiley, Sound Income, Dana, and stock pickers for stores, travel and everyday goods (added Dec 27, 2026)
+
+| Company | Funds | Holdings date | Shares outstanding |
+|---|---|---|---|
+| Hotchkis & Wiley | HWMV | **Label is the next trading day** | Estimated: whole fund's assets / the ETF's NAV |
+| Sound Income | DIVY | **Label is the next trading day** | Exact |
+| Dana | DIVE | **Label is the next trading day** | Exact |
+| Davis | DWLD | Same day, like DFNL | Exact |
+| Touchstone | LCF | Next day, like DVND | Estimated: holdings total / NAV |
+
+- **HWMV** is one share class of an older mutual fund, and its holdings are the whole fund's. The file's own share count adds mutual fund shares ($68) to ETF shares ($24), so the reader counts the whole fund in ETF shares instead. Its size here is the whole fund's, much bigger than the ETF alone.
+- **How they were found:** every US stock fund's own SEC report from 2026 was searched for the large companies no tracked manager owned. Nearly every fund that holds only stores, travel or everyday goods copies an index, so there are no specialists to add.
+- **Tested and left out:** Principal Value PY and Hennessy STNC (follow rules or a computer model), Alpha Brands LOGO (its file is not updated every day: on Dec 26 it still had Dec 22 holdings), YALL (its list is a shared Google Sheet), Bahl & Gaynor BGIG and BGDV, Principal LCAP, BCHP and PGRW (clean files, but add little), BNY BKDV (its site refuses scripts), Brandes BUSA and Transamerica TALV (no daily file found).
 
 ## Incomplete files, and price symbols (added Dec 27, 2026)
 

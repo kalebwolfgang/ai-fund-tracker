@@ -21,7 +21,7 @@ from collector import common
 
 COMPANY = "Davis"
 PAGE = "https://www.davisetfs.com/etfs/{}"
-SLUGS = {"DFNL": "financial"}
+SLUGS = {"DFNL": "financial", "DWLD": "worldwide"}
 
 
 def read_holdings(text):

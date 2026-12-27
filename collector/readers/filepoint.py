@@ -20,8 +20,9 @@ import io
 from collector import common
 
 
-def collect(company, url, text, wanted):
-    """Turn one Filepoint file into standard holdings and stats rows."""
+def collect(company, url, text, wanted, share_counts=True):
+    """Turn one Filepoint file into standard holdings and stats rows (share_counts=False: the
+    reader works out the share count itself)."""
     by_fund = {}
     for row in csv.DictReader(io.StringIO(text.lstrip("﻿"))):
         fund = (row.get("Account") or "").strip()
@@ -63,13 +64,14 @@ def collect(company, url, text, wanted):
             continue
         kept_lines.extend(rows)
 
-        first = rows[0]
-        stats.append(common.stats_row(
-            fund, as_of, label,
-            shares_outstanding=common.to_number(first.get("SharesOutstanding")),
-            net_assets_usd=common.to_number(first.get("NetAssets")),
-            shares_method="reported", shares_margin="exact", source=company,
-        ))
+        if share_counts:
+            first = rows[0]
+            stats.append(common.stats_row(
+                fund, as_of, label,
+                shares_outstanding=common.to_number(first.get("SharesOutstanding")),
+                net_assets_usd=common.to_number(first.get("NetAssets")),
+                shares_method="reported", shares_margin="exact", source=company,
+            ))
         types = {}
         for h in holdings:
             types[h["line_type"]] = types.get(h["line_type"], 0) + 1

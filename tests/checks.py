@@ -270,5 +270,16 @@ try:
 except RuntimeError:
     check(True, "Harbor: a list that doesn't add up to its own total is refused")
 
+# the five funds for stores, travel and everyday goods
+from collector.readers import dana, davis, hotchkis, soundincome
+hw_ = hotchkis.read_navs("Fund Name,Fund Ticker,CUSIP,Net Assets,Shares Outstanding,NAV,Rate Date\nx,HWZZ,1,472217.44,20000.000,23.61,12/24/2026\n")
+row_ = {"Account": "HWZZ", "Date": "12/28/2026", "NetAssets": "368028815.04", "SharesOutstanding": "5404268"}
+s_, n_ = hotchkis.share_count(row_, hw_)
+check(s_["shares_outstanding"] == 15587836 and s_["as_of"] == "2026-12-24", "Hotchkis: the whole fund counted in ETF shares, never the file's mix of two kinds of shares")
+check(hotchkis.share_count({**row_, "Date": "12/29/2026"}, hw_) == (None, "shares outstanding waiting: the NAV is for 2026-12-24"), "Hotchkis: waits for the price of the same day")
+check(hotchkis.share_count(row_, {})[1].endswith("NOT estimated"), "Hotchkis: no price is reported as a problem")
+check(davis.SLUGS.keys() >= set(common.funds_for("Davis")) and touchstone.FUNDS.keys() >= set(common.funds_for("Touchstone")), "Davis and Touchstone: every fund has its address")
+check([common.funds_for(m.COMPANY) and True for m in (dana, soundincome, hotchkis)] == [True] * 3, "Dana, Sound Income and Hotchkis: the company names match funds.csv")
+
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

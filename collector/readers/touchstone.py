@@ -26,7 +26,7 @@ from collector import common
 COMPANY = "Touchstone"
 SITE = "https://www.touchstoneinvestments.com"
 FILE = SITE + "/api/sitecore/TsiETFApi/GetFullHoldingsCsv?etfNumber={}"
-FUNDS = {"DVND": ("TUE0040", "dividend-select-etf")}
+FUNDS = {"DVND": ("TUE0040", "dividend-select-etf"), "LCF": ("TUE0020", "us-large-cap-focused-etf")}
 COLUMNS = ["Security Description", "CUSIP", "Ticker", "Country", "Shares Par Value", "Current Price ($)", "Market Value ($)", "% of Portfolio"]
 
 
