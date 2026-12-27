@@ -1,76 +1,76 @@
 {
- "through": "2026-12-27T10:00:00Z",
- "news": "2026-12-27T10:00:00Z",
- "ran": "2026-12-27T10:24:44Z",
- "saved": 10,
+ "through": "2026-12-27T16:15:00Z",
+ "news": "2026-12-27T16:15:00Z",
+ "ran": "2026-12-27T16:41:31Z",
+ "saved": 11,
  "missing": [],
  "lost": [],
  "told": false,
  "feeds": {
   "https://feeds.bloomberg.com/markets/news.rss": {
-   "newest": "2026-12-27T08:19:36Z",
+   "newest": "2026-12-27T14:52:45Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://feeds.bloomberg.com/technology/news.rss": {
-   "newest": "2026-12-27T03:32:46Z",
+   "newest": "2026-12-27T09:13:02Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://feeds.bloomberg.com/industries/news.rss": {
-   "newest": "2026-12-26T07:55:34Z",
-   "problem": "empty",
-   "worked": "2026-12-27T00:53:29Z"
+   "newest": "2026-12-27T15:50:55Z",
+   "problem": "",
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://www.ft.com/markets?format=rss": {
    "newest": "2026-12-27T05:00:20Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://www.ft.com/companies?format=rss": {
-   "newest": "2026-12-27T05:00:20Z",
+   "newest": "2026-12-27T11:00:00Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://www.ft.com/technology?format=rss": {
    "newest": "2026-12-27T05:00:20Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml": {
-   "newest": "2026-12-27T10:01:57Z",
+   "newest": "2026-12-27T15:19:15Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml": {
-   "newest": "2026-12-26T15:35:16Z",
+   "newest": "2026-12-27T16:40:22Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml": {
    "newest": "2026-12-24T19:32:55Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://www.economist.com/finance-and-economics/rss.xml": {
    "newest": "2026-12-21T13:45:56Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://www.economist.com/business/rss.xml": {
    "newest": "2026-12-23T15:32:48Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   },
   "https://feeds.washingtonpost.com/rss/business": {
-   "newest": "2026-12-26T19:00:00Z",
+   "newest": "2026-12-27T15:00:00Z",
    "problem": "",
-   "worked": "2026-12-27T10:24:44Z"
+   "worked": "2026-12-27T16:41:31Z"
   }
  },
  "accounts": {
   "Reuters": {
-   "newest": "2026-12-27T16:25:06.000000Z",
+   "newest": "2026-12-27T16:40:07.000000Z",
    "problem": "",
    "told": false
   },
