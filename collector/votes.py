@@ -357,6 +357,7 @@ def load(rows):
     days = [d for d in days if not hole or d < hole]
     b = {s: trends._filled(a) for s, a in trends.grid(bench, days).items()}
     held_by, through = managers.saved()
+    held_by = {s: v["managers"] for s, v in held_by.items()}
     was, drops = carried(names), {}
     for d, by in company_news.saved().items():
         drops[d] = {}

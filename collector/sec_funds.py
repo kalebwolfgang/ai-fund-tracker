@@ -104,6 +104,8 @@ def main(save):
                 and regexp_full_match(upper(cusip), '[0-9A-Z]{{9}}') and not regexp_full_match(cusip, '0+|9+') group by isin, upper(cusip))
             where best = 1 and n >= 5 and n >= 0.6 * total""")
     print("foreign IDs joined to a CUSIP", run("select count(*), count(distinct cusip) from both_ids").fetchone())
+    os.makedirs(OUT, exist_ok=True)
+    run(f"copy (select isin, cusip from both_ids order by 2, 1) to '{OUT}/joined.csv' (header)")
     run(f"""create table h as select f.rid, k, sum(balance) b, sum(value_usd) v, sum(percent_of_net_assets) p, any_value(x.nm) nm, any_value(x.tk) tk from (
               select accession_number acc, balance, value_usd, percent_of_net_assets, issuer_name nm, ticker tk,
                      case when regexp_full_match(upper(cusip), '[0-9A-Z]{{9}}') and not regexp_full_match(cusip, '0+|9+') then upper(cusip)

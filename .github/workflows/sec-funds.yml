@@ -1,11 +1,11 @@
 name: SEC fund history
 
-# Seven years of US fund holdings (see collector/sec_funds.py). Every quarter on its own, to refresh how many managers
-# own each stock (collector/managers.py, used by the 24-vote account): only that small file is saved then.
+# Seven years of US fund holdings (see collector/sec_funds.py). Every month on its own, to refresh what managers
+# do with each stock (collector/managers.py, used by the pretend account): only that small file is saved then.
 # By hand it can also save the big files, for testing ideas.
 on:
   schedule:
-    - cron: "40 7 9 1,4,7,10 *"
+    - cron: "40 7 9 * *"
   workflow_dispatch:
     inputs:
       save:
@@ -13,7 +13,11 @@ on:
         type: boolean
         default: false
       managers:
-        description: 'Save only the manager counts, like the quarterly run'
+        description: 'Save only the manager numbers, like the monthly run'
+        type: boolean
+        default: false
+      history:
+        description: 'Also save all months of the stocks with two ID numbers (for testing)'
         type: boolean
         default: false
 
@@ -37,17 +41,14 @@ jobs:
       - run: pip install -q huggingface_hub duckdb pandas requests
       - run: df -h / && free -g && python -m collector.sec_funds ${{ inputs.save && 'save' || '' }}
       - run: python -m collector.managers
-      - uses: actions/upload-artifact@v4         # the big files, to look at without putting them in the repo
-        with:
-          name: sec-funds
-          path: data/sec_funds
-          retention-days: 7
+      - if: ${{ inputs.history }}
+        run: python -m collector.managers history
       - name: Save result
         if: ${{ inputs.save || github.event_name == 'schedule' || inputs.managers }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          if [ "${{ inputs.save }}" = "true" ]; then git add --sparse data/sec_funds; else git add --sparse data/sec_funds/managers.csv && git checkout -q -- data/sec_funds; fi
-          git commit -m "How many managers own each stock, from the newest SEC reports" || exit 0
+          if [ "${{ inputs.save }}" = "true" ]; then git add --sparse data/sec_funds; else git add --sparse data/sec_funds/managers.csv; if [ "${{ inputs.history }}" = "true" ]; then git add --sparse data/sec_funds/joined_moves.csv.xz; fi; git checkout -q -- data/sec_funds; fi
+          git commit -m "What managers do with each stock, from the newest SEC reports" || exit 0
           ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
           if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi
