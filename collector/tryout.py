@@ -19,6 +19,7 @@ U["davis_dl.bin"] = "https://davisetfs.com/etfs/financial/holdings_download"
 U["cs_csre.html"] = "https://www.cohenandsteers.com/funds/real-estate-active-etf/"
 U["cs_etfs.html"] = "https://www.cohenandsteers.com/funds/?type=etf"
 U["jpm_list.json"] = "https://am.jpmorgan.com/FundsMarketingHandler/fund-explorer?country=us&role=adv&productType=N_ETF&language=en&userLoggedIn=false"
+os.makedirs("tryout", exist_ok=True)
 out = {}
 for f, u in U.items():
     try:
