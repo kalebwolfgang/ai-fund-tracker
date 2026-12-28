@@ -30,6 +30,7 @@ jobs:
             research
             data/labels
             data/outside
+            data/long
             data/sec_funds
       - uses: actions/setup-python@v5
         with:
@@ -38,10 +39,10 @@ jobs:
       - run: python -u "research/gather/$SCRIPT.py" $ARGS
       - name: Save, unless a file is too big for the project
         run: |
-          find data/outside -size +25M -print -delete
+          mkdir -p data/long; find data/outside data/long -size +25M -print -delete
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add --sparse data/outside
+          git add --sparse data/outside data/long
           git commit -m "Research data: $SCRIPT $ARGS" || exit 0
           ok=""; for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5)); done
           if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi

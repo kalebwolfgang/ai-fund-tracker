@@ -1,0 +1,180 @@
+"""Seventeen years for testing: prices, company numbers, insiders and big managers' holdings, Jan 2010 to now, with companies that are gone. One time, by hand:
+GitHub > Actions > Research data > script: long_history, args: prices, numbers, insiders or holders. Plain Python and SQL, no AI. Public domain SEC records from open copies.
+
+prices    Closes from the SEC's failed-delivery files, for every company (CUSIP) that has numbers in SEC reports: one every 2 days or so. Raw: splits not taken out, no dividends
+          SAVES data/long/prices_{year}.csv.xz: day (the trading day the price is the close of), k (CUSIP), price;  data/long/companies.csv: k, cik, symbols, name, sic, first, last
+numbers   One row per 10-Q, 10-K, 20-F, 40-F: when it was public and, from that report and earlier ones only, the last four quarters added up and the same a year before
+          SAVES data/long/numbers.csv.xz
+insiders  Officers and directors who bought or sold on the open market, per report  SAVES data/long/insiders.csv.xz
+holders   Per quarter and stock, from 13F reports: how many managers held it, first bought it, added, cut, sold out, and when the typical report was public. 2013 on
+          SAVES data/long/holders.csv.xz
+"""
+import glob
+import os
+import sys
+
+import duckdb
+import numpy as np
+import pandas as pd
+from huggingface_hub import snapshot_download
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+OUT = os.path.join(ROOT, "data", "long")
+os.makedirs(OUT, exist_ok=True)
+db = duckdb.connect("x.db")
+db.execute("set timezone='America/New_York'; set memory_limit='11GB'; set preserve_insertion_order=false")
+xz = {"method": "xz", "preset": 9}
+
+
+def save(x, name):
+    p = os.path.join(OUT, name)
+    x.to_csv(p, index=False, lineterminator="\n", float_format="%.7g", compression=xz if name.endswith("xz") else None)
+    print(name, len(x), round(os.path.getsize(p) / 1e6, 2), "MB", flush=True)
+
+
+def prices():
+    snapshot_download("XOOMAR/sec-fails-to-deliver", repo_type="dataset", local_dir="f", allow_patterns=["*.csv"])
+    snapshot_download("ZipLime/security-master", repo_type="dataset", local_dir="w2", allow_patterns=["data/issuers/*", "data/identifiers/*", "data/cusip_map/*"])
+    snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/filings/*"])
+    db.execute("""create table f as select try_cast(settlement_date as date) d, upper(cusip) k, regexp_replace(upper(symbol), '[^A-Z0-9]', '', 'g') s, description, try_cast(price as double) p
+                  from read_csv('f/sec-fails-to-deliver.csv', all_varchar=true, header=true)""")
+    db.execute("create table rep as select distinct cik from read_parquet('w1/data/filings/*/*.parquet') where form in ('10-K','10-Q','20-F','40-F')")
+    # CUSIP to company: the map first, then the ticker it used at the time
+    db.execute("""create table m1 as select upper(cusip) k, any_value(cik) cik, bool_or(coalesce(looks_like_fund, false)) fund from read_parquet('w2/data/cusip_map/*.parquet') where cik is not null and match_confidence in ('high', 'medium') group by 1""")
+    db.execute("""create table u as select k, mode(s) s, string_agg(distinct s, ' ') symbols, mode(description) as company, min(d) a, max(d) b, count(distinct d) n, median(p) p from f where p > 0 group by 1 having count(distinct d) >= 60""")
+    db.execute("""create table m2 as select k, cik from (select u.k, i.cik, row_number() over (partition by u.k order by greatest(0, date_diff('day', greatest(u.a, i.valid_from), least(u.b, i.valid_to))) desc) r
+                  from u join read_parquet('w2/data/identifiers/*.parquet') i on i.kind = 'ticker' and regexp_replace(upper(i.value), '[^A-Z0-9]', '', 'g') = u.s and i.valid_from <= u.b and i.valid_to >= u.a where i.cik in (select cik from rep)) where r = 1""")
+    db.execute("""create table c as select u.*, coalesce(m1.cik, m2.cik) cik, coalesce(m1.fund, false) fund, m1.cik is not null by_cusip from u left join m1 using (k) left join m2 using (k)
+                  where coalesce(m1.cik, m2.cik) in (select cik from rep) and not regexp_matches(upper(company), '( ETF|WARRANT| WTS|WT EXP|RIGHTS|UNIT |UNITS| PFD|PREFERRED|PREF | NOTE|DEPOSITARY SH.*PF|ISHARES|PROSHARES|SPDR|VANGUARD|DIREXION|FUND)')
+                  and length(s) <= 5""")
+    sic = db.execute("select cik, value sic from (select cik, value, row_number() over (partition by cik order by valid_to desc) r from read_parquet('w2/data/identifiers/*.parquet') where kind = 'sic') where r = 1").df().set_index("cik").sic
+    c = db.execute("select k, cik, s as symbol, symbols, company, by_cusip, a as first, b as last, n as prices, round(p, 2) as usual_price from c where not fund order by k").df()
+    c["sic"] = c.cik.map(sic)
+    save(c, "companies.csv")
+    days = sorted(pd.to_datetime(db.execute("select distinct d from f where d is not null").df().d).dt.strftime("%Y-%m-%d"))
+    before = dict(zip(days[1:], days))
+    x = db.execute("select d, k, median(p) price from f where p > 0 and k in (select k from c where not fund) group by 1, 2").df()
+    x["day"] = pd.to_datetime(x.d).dt.strftime("%Y-%m-%d").map(before)
+    x = x.dropna(subset=["day"]).sort_values(["k", "day"])
+    for y in range(2010, 2027):
+        save(x[x.day.str[:4] == str(y)][["day", "k", "price"]], f"prices_{y}.csv.xz")
+    print("companies", len(c), "CIKs", c.cik.nunique(), "matched by CUSIP", int(c.by_cusip.sum()))
+
+
+FLOWS = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "net_income", "operating_cash_flow", "capital_expenditure", "dividends_paid", "share_repurchase", "stock_issued", "research_and_development"]
+STOCKS_ = ["total_assets", "common_equity", "total_equity", "cash_and_equivalents", "long_term_debt", "total_liabilities"]
+
+
+def numbers():
+    snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/fundamentals_wide/*"])
+    c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
+    db.register("cc", c[["cik"]].drop_duplicates())
+    cols = FLOWS + STOCKS_ + ["shares_diluted_weighted", "shares_basic_weighted", "shares_outstanding"]
+    x = db.execute(f"""select cik, strftime(accepted_at, '%Y-%m-%d %H:%M') public, date_diff('day', date '2000-01-01', period_end) e, period_kind kind, form, currency, accession_number rep, {', '.join(cols)}
+                       from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true) where cik in (select cik from cc) and form in ('10-Q','10-K','20-F','40-F','10-KT','10-Q/A','10-K/A','20-F/A','40-F/A')
+                         and period_kind in ('instant', 'quarter', 'half_year', 'nine_months', 'year') order by cik, accepted_at, accession_number, period_end""").df()
+    print("rows", len(x), "companies", x.cik.nunique(), flush=True)
+    less = {"year": ("nine_months", 91), "nine_months": ("half_year", 91), "half_year": ("quarter", 91)}
+    out = []
+    for cik, g in x.groupby("cik", sort=False):
+        known = {}
+
+        def at(item, kind, e, room=12):
+            d = known.get((item, kind))
+            if not d:
+                return np.nan
+            if e in d:
+                return d[e]
+            k = min(d, key=lambda q: abs(q - e))
+            return d[k] if abs(k - e) <= room else np.nan
+
+        def quarter(item, e):
+            v = at(item, "quarter", e)
+            for kind, (sm, dd) in less.items():
+                if v == v:
+                    break
+                v = at(item, kind, e) - at(item, sm, e - dd, 15)
+            return v
+
+        def four(item, e):
+            """The last four quarters added up: the year itself, or year before + this year so far - the same part of last year, or four quarters."""
+            v = at(item, "year", e)
+            for part in ("nine_months", "half_year", "quarter"):
+                if v == v:
+                    break
+                d = {"nine_months": 273, "half_year": 182, "quarter": 91}[part]
+                v = at(item, "year", e - d, 15) + at(item, part, e) - at(item, part, e - 365)
+            return v if v == v else sum(quarter(item, e - 91 * i) for i in range(4))
+        for rep, r in g.groupby("rep", sort=False):
+            v = r[["e", "kind"] + cols].values
+            for row in v:
+                for item, z in zip(cols, row[2:]):
+                    if z == z and z is not None:
+                        known.setdefault((item, row[1]), {})[int(row[0])] = float(z)
+            ends = [int(q[0]) for q in v if q[1] != "instant" and any(z == z and z is not None for z in q[2:2 + len(FLOWS)])]
+            if not ends:
+                continue
+            e = max(ends)
+            o = dict(cik=cik, public=r.public.iloc[0], form=r.form.iloc[0], end=e, currency=r.currency.dropna().iloc[0] if r.currency.notna().any() else "")
+            for item in FLOWS:
+                o[item], o[item + "_ago"] = four(item, e), four(item, e - 365)
+            for item in ("revenue", "net_income", "operating_income"):
+                o["q_" + item], o["q_" + item + "_ago"] = quarter(item, e), quarter(item, e - 365)
+            o["q_revenue_before"], o["q_revenue_before_ago"] = quarter("revenue", e - 91), quarter("revenue", e - 91 - 365)
+            for item in STOCKS_:
+                z = [at(item, kk, e) for kk in ("instant", "quarter", "year", "nine_months", "half_year")]
+                o[item] = next((q for q in z if q == q), np.nan)
+                z = [at(item, kk, e - 365) for kk in ("instant", "year", "quarter")]
+                o[item + "_ago"] = next((q for q in z if q == q), np.nan) if item == "total_assets" else np.nan
+            sh = r.shares_outstanding.dropna()
+            o["shares_out"] = float(sh.iloc[-1]) if len(sh) else np.nan
+            for kind in ("quarter", "year", "nine_months", "half_year"):
+                for item in ("shares_diluted_weighted", "shares_basic_weighted"):
+                    if not o.get("shares", np.nan) == o.get("shares", np.nan):
+                        o["shares"], o["shares_ago"] = at(item, kind, e), at(item, kind, e - 365)
+            out.append(o)
+    out = pd.DataFrame(out)
+    out = out.drop(columns=[k for k in out if out[k].isna().all()])
+    out["y"] = out.public.str[:4].astype(int)
+    print(out.groupby("y").agg(reports=("cik", "size"), companies=("cik", "nunique"), revenue=("revenue", lambda v: v.notna().mean()), profit=("net_income", lambda v: v.notna().mean()), cash=("operating_cash_flow", lambda v: v.notna().mean()), shares=("shares", lambda v: v.notna().mean()), ago=("net_income_ago", lambda v: v.notna().mean())).round(2).to_string())
+    for a, b in ((2009, 2013), (2014, 2017), (2018, 2021), (2022, 2026)):
+        save(out[(out.y >= a) & (out.y <= b)].drop(columns="y"), f"numbers_{a}_{b}.csv.xz")
+
+
+def insiders():
+    snapshot_download("ZipLime/insider-trading", repo_type="dataset", local_dir="w4", allow_patterns=[f"data/transactions/knowledge_year={y}/*" for y in range(2009, 2027)])
+    c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
+    db.register("cc", c[["cik"]].drop_duplicates())
+    x = db.execute("""select strftime(knowledge_date, '%Y-%m-%d %H:%M') public, issuer_cik cik, insider_cik person, transaction_code code, coalesce(is_10b5_1, false)::int plan, bool_or(is_officer)::int officer, sum(transaction_value) usd
+                      from read_parquet('w4/data/transactions/*/*/*.parquet', hive_partitioning=false, union_by_name=true) where transaction_code in ('P', 'S') and not coalesce(is_derivative, false) and (is_director or is_officer)
+                        and issuer_cik in (select cik from cc) and amendment_status in ('original', 'added_by_amendment') and not array_to_string(quality_flags, ' ') similar to '.*(implausible|mismatch).*' group by 1, 2, 3, 4, 5 order by 1, 2""").df()
+    save(x, "insiders.csv.xz")
+    print(x.groupby([x.public.str[:4], "code"]).cik.agg(["size", "nunique"]).unstack().to_string())
+
+
+def holders():
+    c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
+    db.register("cc", c[["k"]].drop_duplicates())
+    db.execute("create table h (q date, m varchar, k varchar, sh double, usd double, pub timestamp)")
+    for y in range(2013, 2027):
+        snapshot_download("ZipLime/institutional-portfolio-13f", repo_type="dataset", local_dir="t", allow_patterns=[f"data/{k}/knowledge_year={y}/*" for k in ("holdings", "filings")])
+        db.execute(f"""insert into h select h.period_of_report, h.manager_cik, upper(h.cusip), sum(h.shares_or_principal), sum(h.value_usd), max(h.accepted_at::timestamp) from read_parquet('t/data/holdings/knowledge_year={y}/*.parquet', union_by_name=true) h
+                       join (select distinct accession_number from read_parquet('t/data/filings/knowledge_year={y}/*.parquet', union_by_name=true) where not coalesce(is_amendment, false)) using (accession_number)
+                       where (h.put_call is null or h.put_call = '') and upper(h.cusip) in (select k from cc) and date_diff('day', h.period_of_report, h.accepted_at::date) between 1 and 60 group by 1, 2, 3""")
+        os.system("rm -rf t")
+        print(y, db.execute("select count(*) from h").fetchone(), flush=True)
+    # managers who pick: 20 to 400 stocks. Shares compared with the quarter before; a change over 45% shared by most holders is a split, handled by the median
+    db.execute("""create table s as select q, m, k, sum(sh) sh, sum(usd) usd, max(pub) pub from h group by 1, 2, 3""")
+    db.execute("create table size as select q, m, count(*) n, sum(usd) tot from s group by 1, 2")
+    db.execute("create table a as select s.*, n, usd / nullif(tot, 0) w, last_day(q + interval 3 month) nq from s join size using (q, m) where q = last_day(q)")
+    x = db.execute("""with r as (select b.q, b.k, median(b.sh / a.sh) f from a b join a on a.m = b.m and a.k = b.k and a.nq = b.q where a.sh > 0 group by 1, 2 having count(*) >= 5),
+        j as (select coalesce(b.q, a.nq) q, coalesce(b.k, a.k) k, coalesce(b.m, a.m) m, a.sh s0, b.sh s1, a.w w0, b.w w1, coalesce(b.n, a.n) n from (select * from a where nq in (select distinct q from a)) a full join a b on a.m = b.m and a.k = b.k and a.nq = b.q),
+        e as (select distinct q, m from size), z as (select j.*, coalesce(case when abs(ln(r.f)) > .37 then r.f end, 1) f from j left join r using (q, k) join e using (q, m))
+      select q as "quarter", k, count(s1) all_holders, count(s1) filter (n between 20 and 400) pickers, count(*) filter (n between 20 and 400 and s0 is null and s1 is not null and (m, last_day(q - interval 3 month)) in (select (m, q) from e)) new,
+        count(*) filter (n between 20 and 400 and s0 is not null and s1 > s0 * f * 1.02) up, count(*) filter (n between 20 and 400 and s1 is not null and s1 < s0 * f * .98) down, count(*) filter (n between 20 and 400 and s0 is not null and s1 is null) gone,
+        sum(w1) filter (n between 20 and 400) weight, count(*) filter (n between 20 and 400 and w1 > .03) big from z group by 1, 2 having count(s1) > 0 order by 1, 2""").df()
+    save(x.assign(quarter=pd.to_datetime(x["quarter"]).dt.strftime("%Y-%m-%d")), "holders.csv.xz")
+    print(x.groupby("quarter").agg(stocks=("k", "size"), holders=("all_holders", "median"), pickers=("pickers", "median"), new=("new", "sum")).to_string())
+
+
+{"prices": prices, "numbers": numbers, "insiders": insiders, "holders": holders}[sys.argv[1]]()
