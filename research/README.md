@@ -226,3 +226,31 @@ Picked on the older half of each bucket's history only, out of 60 to 170 ways, t
 
 `trends_fresh.py`: with fresh prices the strong industry link of `market_buckets.py` falls from +0.10 to about +0.02, and "ahead of its trend last month falls back" from -0.045 to -0.008. Both were old prices.
 
+### How often is a bucket RIGHT when it is most sure? (`conviction.py`, `safe_side.py`, `other_two.py`, Dec 28, 2026)
+
+Seven yes/no questions for each stock (up, up 5%+, beats similar stocks, falls 20%+, has peaked ...). A learner per bucket, retrained every January on finished earlier years, so every answer is about a year it had not seen. Score: of one stock that did and one that didn't, how often it rates the right one higher (50 = coin flip). **Every bucket is best at the same thing: spotting stocks that will fall 20%+ in a year** (usually 26% do; 74% don't).
+
+| Bucket | Score | Surest 1% to fall 20%+: really did | Safest 1%: did not |
+|---|---|---|---|
+| Prices | 72.3 | 60% | 94% (worst year 82%) |
+| Company results | 71.5 | 58% | 91% (54%) |
+| Trends (groups from past prices and industries, not our labels) | 70.4 | 57% | 89% (65%) |
+| Managers | 65.7 | 47% | 90% (75%) |
+| Bets against | 65.2 | 49% | 90% (85%) |
+| ETF holdings (stand-in: active funds' monthly reports, 2023 on) | 63.6 | 44% | 89% (85%) |
+| Insiders | 61.2 | 43% | 90% (77%) |
+| Congress | 55.7 | 22% (usual 21%) | 89% (usual 79%) |
+| News mentions | 54.1 | 34% | 82% |
+| Fed (SPY up a year later, rule from 2001-12, scored 2013 on) | 53 | SPY up in 93% of months after 6 months of rising rates, 65% after falling, usual 81%; only 4 rising stretches since 2001 | |
+| ETF money (33 funds, beats the average fund) | 52.4 | top 5 for new money beat it 51%, usual 49% | |
+
+- All together (72.4) are no better than prices alone. For WINNERS the best score is 61 (up in a year) and 54 (beats similar stocks). PEAKS can't be called: 57 at best, right 21% of the time against 15%.
+- `conviction.py singles` was written but not run.
+
+### Real value before the price (`value_first.py`, Dec 28, 2026)
+
+- **The business is what moves a stock.** With hindsight, the profit gained in a year goes with that year's return at +0.26, the right sign in every month since 2011. Of companies whose sales rose 15%+ and profit 25%+, 61% beat similar stocks; of those whose profit fell 25%+, 31%.
+- **Take-offs can be seen coming from public numbers.** Score 82.6: the surest 1% took off 64% of the time (usual 13%). Falling profit: 78.9, right 85% (usual 26%).
+- **But the price already knows.** The surest 1% for a take-off beat similar stocks 42% of the time (usual 45%). None of 16 setups written down beforehand (speeding up, better margins, not moved yet, cheap, insiders buying ...) does clearly better than usual. NVIDIA set off most of them in 2016, 2020 and 2023, and so did more than 1,000 other companies that went nowhere.
+- So what is needed is a sign of the business BEFORE it is in a company report: traces left by the people who use the product.
+
