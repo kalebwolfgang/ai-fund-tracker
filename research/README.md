@@ -251,6 +251,6 @@ Seven yes/no questions for each stock (up, up 5%+, beats similar stocks, falls 2
 
 - **The business is what moves a stock.** With hindsight, the profit gained in a year goes with that year's return at +0.26, the right sign in every month since 2011. Of companies whose sales rose 15%+ and profit 25%+, 61% beat similar stocks; of those whose profit fell 25%+, 31%.
 - **Take-offs can be seen coming from public numbers.** Score 82.6: the surest 1% took off 64% of the time (usual 13%). Falling profit: 78.9, right 85% (usual 26%).
-- **But the price already knows.** The surest 1% for a take-off beat similar stocks 42% of the time (usual 45%). None of 16 setups written down beforehand (speeding up, better margins, not moved yet, cheap, insiders buying ...) does clearly better than usual. NVIDIA set off most of them in 2016, 2020 and 2023, and so did more than 1,000 other companies that went nowhere.
+- **But the price already knows.** The surest 1% for a take-off beat similar stocks 42% of the time (usual 45%). None of 16 setups written down beforehand (speeding up, better margins, not moved yet, cheap, insiders buying ...) does clearly better than usual. NVIDIA set off most of them in 2016, 2020 and 2023, and so did more than 1,000 other companies, whose stocks on the whole did no better than usual.
 - So what is needed is a sign of the business BEFORE it is in a company report: traces left by the people who use the product.
 
