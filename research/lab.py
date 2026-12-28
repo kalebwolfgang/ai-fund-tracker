@@ -26,8 +26,9 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LONG = os.path.join(HERE, "..", "data", "long", "")
-CACHE = os.path.join(os.environ.get("TMPDIR", "/tmp"), "lab_v1.pkl")
-COST, TOP = .0015, 1000
+WIDE = os.environ.get("LAB") == "wide"            # LAB=wide: also the smaller companies (for signal_lab.py); only the numbers it needs are kept
+CACHE = os.path.join(os.environ.get("TMPDIR", "/tmp"), "lab_wide.pkl" if WIDE else "lab_v1.pkl")
+COST, TOP, EVER, LOWEST = .0015, 4000 if WIDE else 1000, 6000 if WIDE else 1300, 2 if WIDE else 5
 E0 = pd.Timestamp("2000-01-01")
 
 
@@ -109,7 +110,7 @@ def build():
     mv = np.nan_to_num(sh * C / F)
     big = np.zeros(len(keep), bool)
     for t in range(240, n, 21):
-        big[np.argsort(-mv[t])[:1300]] = True
+        big[np.argsort(-mv[t])[:EVER]] = True
     keep, R, C, F = [k for k, b in zip(keep, big) if b], R[:, big], C[:, big], F[:, big]
     num = num[num.cik.isin({cik[k] for k in keep})].drop(columns="so").reset_index(drop=True)
     print("share classes", len(keep), "| splits taken out", len(notes), "of them confirmed by share counts", sum(z[3] for z in notes))
@@ -177,6 +178,8 @@ def _table():
     items = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "net_income", "operating_cash_flow", "capital_expenditure", "dividends_paid", "share_repurchase", "stock_issued", "research_and_development",
              "revenue_ago", "net_income_ago", "operating_income_ago", "q_revenue", "q_revenue_ago", "q_revenue_before", "q_revenue_before_ago", "q_net_income", "q_net_income_ago", "q_operating_income", "q_operating_income_ago", "total_assets", "total_assets_ago", "common_equity",
              "total_equity", "cash_and_equivalents", "long_term_debt", "shares", "shares_ago", "shares_out"]
+    if WIDE:
+        items = ["dividends_paid", "shares", "shares_ago", "shares_out"]
     v = n[items].values.astype(np.float64)
     out = np.full((len(items), N, M), np.nan, np.float32)
     dn = np.array(DATES, "datetime64[D]").astype(int)
@@ -216,7 +219,7 @@ def value():
 def universe():
     age = np.cumsum(np.isfinite(PRICE), 0)
     moved = np.maximum.accumulate(np.where(LR != 0, np.arange(N)[:, None], 0), 0)
-    ok = (np.nan_to_num(PRICE) > 5) & (age >= 245) & (np.arange(N)[:, None] - moved <= 15) & np.isfinite(value())
+    ok = (np.nan_to_num(PRICE) > LOWEST) & (age >= 245) & (np.arange(N)[:, None] - moved <= 15) & np.isfinite(value())
     mv = np.where(ok, value(), np.nan)
     out = np.zeros((N, M), bool)
     seen = np.cumsum(LR != 0, 0)
