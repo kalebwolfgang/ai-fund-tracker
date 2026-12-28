@@ -454,9 +454,9 @@ def best():
                     tr = DAYS[t] + 1 + h < DAYS[yr == Yr].min()             # the later return was fully known before the year began
                     if te.sum() < 500 or tr.sum() < 5000:
                         continue
-                    p = 0
+                    p, ok = 0, np.array([np.isfinite(G[tr, q]).any() for q in range(G.shape[1])])      # a number that didn't exist yet in the years before is left out
                     for q in range(2):
-                        p = p + HistGradientBoostingRegressor(max_iter=120, learning_rate=.05, max_leaf_nodes=12, min_samples_leaf=1500, l2_regularization=50, max_features=.5, random_state=q).fit(G[tr], y[tr]).predict(G[te])
+                        p = p + HistGradientBoostingRegressor(max_iter=120, learning_rate=.05, max_leaf_nodes=12, min_samples_leaf=1500, l2_regularization=50, max_features=.5, random_state=q).fit(G[tr][:, ok], y[tr]).predict(G[te][:, ok])
                     P[t[te], j[te]] = p
                 res[kind] = P
             r = link(res["real"], Y[i]); z = link(res["scrambled"], Y[i])
