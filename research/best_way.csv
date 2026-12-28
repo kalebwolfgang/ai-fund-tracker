@@ -1,0 +1,26 @@
+who,bucket,kind,way,span,ways,old_link,old_sure,new_link,new_sure,better_of_two,fifths_old,fifths_new,fifths_sure,years_right,years,unseen_from
+"all 4,000",prices,best single,"LOW bumps, year",1 year,160,0.1571,5.4916,0.1152,2.3402,53.6738,7.3597,-1.5478,-0.2238,5.0,7.0,2019-12
+"all 4,000",results,best single,LOW more shares than a year ago,1 year,170,0.0748,11.4594,0.1417,3.7765,54.5241,4.4938,9.6805,2.1319,7.0,7.0,2019-12
+"all 4,000",results,best mix,LOW more shares than a year ago + dividends against price + gross margin,1 year,170,0.1042,7.4667,0.1355,4.2073,54.3254,5.529,6.9516,1.6543,7.0,7.0,2019-12
+"all 4,000",managers,best single,LOW owners gone,1 year,60,0.0376,2.9538,0.038,2.5784,51.2099,1.0743,1.122,0.6072,4.0,5.0,2021-02
+"all 4,000",managers,best mix,LOW owners gone + LOW owners for its size + how many own it,1 year,60,0.069,9.5498,0.0671,5.4628,52.1384,1.444,-0.5169,-0.2263,5.0,5.0,2021-02
+"all 4,000",insiders,best single,"people selling, year",1 year,100,0.048,3.3891,0.0024,0.1208,50.0761,2.4584,-0.9353,-0.3013,6.0,7.0,2019-12
+"all 4,000",congress,best single,"big buys ($50,000+), half year",3 months,85,0.0256,4.113,0.0243,3.854,50.7737,,,,5.0,6.0,2021-12
+"all 4,000",congress,best mix,"big buys ($50,000+), half year + members selling, half year + LOW senators buying, half year",3 months,85,0.0299,6.952,0.0282,3.4267,50.8964,1.0569,-1.0266,-0.8714,5.0,6.0,2021-12
+"all 4,000",against,best single,mutual funds short it,3 months,65,0.0685,2.8683,0.0261,2.522,50.8303,,,,4.0,4.0,2023-02
+"all 4,000",against,best mix,"mutual funds short it + LOW FINRA shorts, share of the company + failed deliveries, half year",3 months,65,0.0907,9.3769,0.0444,5.1322,51.4151,3.0718,1.8325,2.8927,4.0,4.0,2023-02
+"all 4,000",news,best single,"LOW in the headline, month against its usual",1 month,75,0.0191,2.9154,0.0021,0.3126,50.0681,0.1674,0.0905,0.2517,3.0,4.0,2023-06
+"all 4,000",news,best mix,"LOW in the headline, month against its usual + LOW in the headline, month",1 month,75,0.0202,2.5631,-0.0001,-0.0117,49.9966,0.4967,0.0293,0.0691,2.0,4.0,2023-06
+800 biggest,prices,best single,"LOW big drops, 3 months",1 week,160,0.0231,2.7339,-0.0034,-0.1962,49.8925,,,,3.0,8.0,2019-12
+800 biggest,prices,best mix,"LOW big drops, 3 months + LOW its industry, month + LOW bumps, year",1 week,160,0.0325,2.1184,0.0202,1.0585,50.6427,0.1173,-0.1541,-0.703,5.0,8.0,2019-12
+800 biggest,results,best single,buybacks against price,1 year,160,0.0711,6.193,0.0888,3.1576,52.8291,3.9952,4.1811,1.46,6.0,7.0,2019-12
+800 biggest,results,best mix,buybacks against price + gross margin + LOW gross profit against price,1 year,160,0.0998,3.6038,0.0031,0.1133,50.0993,6.9585,0.7191,0.3429,4.0,7.0,2019-12
+800 biggest,managers,,none,,60,,,,,,,,,,,
+800 biggest,insiders,best single,"LOW officers buying, year",1 year,100,0.0366,2.5464,-0.0138,-0.5446,49.5615,,,,5.0,7.0,2019-12
+800 biggest,insiders,best mix,"LOW officers buying, year + LOW buyers less sellers, year",1 year,100,0.0568,2.1849,-0.0302,-0.7331,49.0386,4.1485,0.2904,0.0571,4.0,7.0,2019-12
+800 biggest,congress,best single,"members selling, month",3 months,85,0.022,2.6535,0.0283,2.282,50.9005,,,,4.0,6.0,2021-11
+800 biggest,congress,best mix,"members selling, month + LOW senators buying, half year + big buys ($50,000+), half year",3 months,85,0.0315,3.1595,0.0285,3.7912,50.908,0.8174,-0.6296,-0.9517,4.0,6.0,2021-11
+800 biggest,against,best single,LOW FINRA days to buy them back,1 year,65,0.0616,3.9255,0.0805,3.4164,52.566,5.7851,7.0041,2.7791,3.0,3.0,2023-03
+800 biggest,against,best mix,"LOW FINRA days to buy them back + FINRA shorts, change in a year",1 year,65,0.082,4.6466,0.044,4.313,51.4022,7.8852,5.8456,1.8266,3.0,3.0,2023-03
+800 biggest,news,best single,"LOW in the headline, week against its usual",1 year,75,0.0247,2.9775,,,,0.2356,-0.494,-0.2897,2.0,3.0,2023-06
+800 biggest,news,best mix,"LOW in the headline, week against its usual + named in the story, 3 months + share of stories with it in the headline",1 year,75,0.0372,1.6106,,,,6.4223,3.1754,1.4318,1.0,3.0,2023-06
