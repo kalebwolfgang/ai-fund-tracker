@@ -17,7 +17,7 @@ import sys
 
 import honest
 from honest import *
-from honest import HERE
+HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, "niches_dec28.csv")
 
 
@@ -25,7 +25,9 @@ import company_results
 import other_signals
 
 DRAWS = 3
-S = {k: pad(x) for k, x in {**company_results.signals(), **other_signals.signals()}.items()}
+_need = ("all together", "insiders net", "not bet against")
+S = {k: pad(x) for k, x in {**company_results.signals(), **other_signals.signals()}.items() if k in _need}
+company_results.signals.cache_clear(); company_results.reports.cache_clear(); other_signals.signals.cache_clear()
 pick = lambda s: rank(np.where(honest.kit.WIDE, s, -9))
 r01 = lambda x: np.nan_to_num(pd.DataFrame(np.where(BUYABLE, x, np.nan)).rank(axis=1, pct=True).values, nan=.5)
 c01 = lambda x: np.clip(x, 0, 1)
