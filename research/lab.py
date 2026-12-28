@@ -171,7 +171,7 @@ for j, c in enumerate(CIK):
 
 
 @saved
-def table():
+def _table():
     """Every number of the reports as day x stock: known from the close after it was public, for 200 days at most."""
     n = NUM
     items = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "net_income", "operating_cash_flow", "capital_expenditure", "dividends_paid", "share_repurchase", "stock_issued", "research_and_development",
@@ -193,14 +193,23 @@ def table():
             out[-1, r:stop, j] = v[i][-1] if v[i][-1] == v[i][-1] else v[i][items.index("shares")]
             out[-1, r:stop, j] *= SPLIT[r, j]           # in today's shares, so a later split doesn't matter
             out[items.index("shares"), r:stop, j] *= SPLIT[r, j]
-    return {k: out[i] for i, k in enumerate(items)}
+    np.save(CACHE.replace('.pkl', '_numbers.npy'), out)
+    return items
+
+
+@functools.lru_cache(1)
+def table():
+    """The numbers stay on the disk and are read when needed (they would fill the memory)."""
+    x = _table()
+    big = np.load(CACHE.replace(".pkl", "_numbers.npy"), mmap_mode="r")
+    return {k: big[i] for i, k in enumerate(x)}
 
 
 @functools.lru_cache(1)
 def value():
     """Market value in dollars."""
     v = table()["shares_out"] * PRICE / SPLIT
-    return np.where(v < 7e12, v, np.nan)
+    return np.where(v < 7e12, v, np.nan).astype(np.float32)
 
 
 @saved
@@ -230,7 +239,7 @@ def returns():
     """Daily returns with dividends spread over the year."""
     t = table()
     y = np.clip(np.nan_to_num(np.abs(t["dividends_paid"]) / value()), 0, .12) / 252
-    return np.expm1(LR) + np.where(np.isfinite(PRICE), y, 0)
+    return (np.expm1(LR) + np.where(np.isfinite(PRICE), y, 0)).astype(np.float32)
 
 
 def rk(x, ok=None):
@@ -239,9 +248,27 @@ def rk(x, ok=None):
 
 
 def mean_rank(xs, need=None):
-    x = np.stack([rk(z) for z in xs])
-    k = np.isfinite(x).sum(0)
-    return np.where(k >= (need or (len(xs) + 1) // 2), np.nansum(x, 0) / np.maximum(k, 1), np.nan)
+    tot, k = np.zeros((N, M), np.float32), np.zeros((N, M), np.int8)
+    for z in xs:
+        z = rk(z)
+        tot += np.nan_to_num(z)
+        k += np.isfinite(z)
+    return np.where(k >= (need or (len(xs) + 1) // 2), tot / np.maximum(k, 1), np.nan).astype(np.float32)
+
+
+class Shelf(dict):
+    """A dict of day x stock tables that lie on the disk."""
+    def __init__(self, name, items=()):
+        super().__init__()
+        self.dir = CACHE.replace(".pkl", "_" + name)
+        os.makedirs(self.dir, exist_ok=True)
+        for k, v in dict(items).items():
+            self[k] = v() if callable(v) else v
+
+    def __setitem__(self, k, v):
+        f = os.path.join(self.dir, f"{len(self)}.npy")
+        np.save(f, np.broadcast_to(np.asarray(v), (N, M)).astype(np.float32))
+        super().__setitem__(k, np.load(f, mmap_mode="r"))
 
 
 def account(score, start, n=30, keep=90, step=21, off=0, cost=COST, end=None, sector_cap=None):
@@ -292,7 +319,7 @@ def grade(p, a):
         i = np.where(yr == g)[0]
         lo = max(i[0] - 1, 0)
         y[g] = ((p[i[-1]] / p[lo]) - (s[i[-1]] / s[lo])) * 100
-    an = lambda lo, hi: ((p[hi] / p[lo]) ** (252 / (hi - lo)) - (s[hi] / s[lo]) ** (252 / (hi - lo))) * 100
+    an = lambda lo, hi: np.nan if hi <= lo else ((p[hi] / p[lo]) ** (252 / (hi - lo)) - (s[hi] / s[lo]) ** (252 / (hi - lo))) * 100
     d = np.diff(np.log(p)) - np.diff(np.log(s))
     q = np.add.reduceat(d[:len(d) // 63 * 63], np.arange(0, len(d) // 63 * 63, 63))
     m = max(day("2019-12-31") - a, 1)

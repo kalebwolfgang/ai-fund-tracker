@@ -11,7 +11,7 @@ from lab import *
 OUT = os.path.join(HERE, "long_ideas.csv")
 T, V, U = table(), value(), universe()
 P = np.cumsum(LR, 0, dtype=np.float64)
-S = np.cumsum(np.log1p(SPY))[:, None]
+S = np.cumsum(np.log1p(SPY))[:, None].astype(np.float32)
 IND2, IND3 = CO.sic.fillna(0).astype(int).values // 100, CO.sic.fillna(0).astype(int).values // 10
 
 
@@ -36,11 +36,12 @@ def industry(x, lab=IND2):
 
 
 neg = lambda x: -x
-year, half = lag(back(P - S, 231), 21), back(P - S, 126)
+P = P.astype(np.float32)
+year, half = lag(back(P - S, 231), 21).astype(np.float32), back(P - S, 126).astype(np.float32)
 above = (P - pd.DataFrame(P).rolling(200).mean().values).astype(np.float32)
-vol = pd.DataFrame(LR).rolling(252, min_periods=200).std().values
+vol = pd.DataFrame(LR).rolling(252, min_periods=200).std().values.astype(np.float32)
 strength = mean_rank([year, half, above], 3)
-high = P - pd.DataFrame(P).rolling(252, min_periods=200).max().values
+high = (P - pd.DataFrame(P).rolling(252, min_periods=200).max().values).astype(np.float32)
 steady_climb = year / vol
 bump = -vol
 A, OCF = T["total_assets"], T["operating_cash_flow"]
@@ -51,15 +52,16 @@ book = np.where(np.isfinite(T["common_equity"]), T["common_equity"], T["total_eq
 firm = V + z0(T["long_term_debt"]) - z0(T["cash_and_equivalents"])
 paid = (z0(T["dividends_paid"]) + z0(T["share_repurchase"]) - z0(T["stock_issued"])) * known / V
 one = {     # single signals, bigger = better
-    "earnings yield": T["net_income"] / V, "cash yield": OCF / V, "free cash yield": (OCF - z0(T["capital_expenditure"])) / V, "operating profit against the whole firm": np.where(firm > 0, T["operating_income"] / firm, np.nan),
-    "sales against price": T["revenue"] / V, "book against price": book / V, "money given back": paid,
-    "gross profit on assets": gross / A, "return on assets": T["net_income"] / A, "operating profit on assets": T["operating_income"] / A, "cash behind the profit": (OCF - T["net_income"]) / A,
-    "slow asset growth": neg(A / T["total_assets_ago"]), "fewer shares": neg(T["shares"] / T["shares_ago"]), "research against price": T["research_and_development"] / V,
-    "sales growth": T["revenue"] / T["revenue_ago"], "sales speeding up": T["q_revenue"] / T["q_revenue_ago"] - T["q_revenue_before"] / T["q_revenue_before_ago"],
-    "profit up, against price": (T["q_net_income"] - T["q_net_income_ago"]) / V, "operating profit up, against assets": (T["q_operating_income"] - T["q_operating_income_ago"]) / A,
-    "strength": strength, "last year without last month": year, "last half year": half, "near its one-year high": high, "climb against its bumps": steady_climb, "calm": bump, "fell last month": neg(back(P, 21)),
-    "leader of its industry": .5 * rk(against(half, IND3)) + .5 * rk(year), "strong industry": rk(industry(half)) + 1e-3 * rk(strength),
+    "earnings yield": lambda: T["net_income"] / V, "cash yield": lambda: OCF / V, "free cash yield": lambda: (OCF - z0(T["capital_expenditure"])) / V, "operating profit against the whole firm": lambda: np.where(firm > 0, T["operating_income"] / firm, np.nan),
+    "sales against price": lambda: T["revenue"] / V, "book against price": lambda: book / V, "money given back": lambda: paid,
+    "gross profit on assets": lambda: gross / A, "return on assets": lambda: T["net_income"] / A, "operating profit on assets": lambda: T["operating_income"] / A, "cash behind the profit": lambda: (OCF - T["net_income"]) / A,
+    "slow asset growth": lambda: neg(A / T["total_assets_ago"]), "fewer shares": lambda: neg(T["shares"] / T["shares_ago"]), "research against price": lambda: T["research_and_development"] / V,
+    "sales growth": lambda: T["revenue"] / T["revenue_ago"], "sales speeding up": lambda: T["q_revenue"] / T["q_revenue_ago"] - T["q_revenue_before"] / T["q_revenue_before_ago"],
+    "profit up, against price": lambda: (T["q_net_income"] - T["q_net_income_ago"]) / V, "operating profit up, against assets": lambda: (T["q_operating_income"] - T["q_operating_income_ago"]) / A,
+    "strength": lambda: strength, "last year without last month": lambda: year, "last half year": lambda: half, "near its one-year high": lambda: high, "climb against its bumps": lambda: steady_climb, "calm": lambda: bump, "fell last month": lambda: neg(back(P, 21)),
+    "leader of its industry": lambda: .5 * rk(against(half, IND3)) + .5 * rk(year), "strong industry": lambda: rk(industry(half)) + 1e-3 * rk(strength),
 }
+one = Shelf('one', {k: f for k, f in one.items()})
 ins = pd.read_csv(LONG + "insiders.csv.xz", dtype={"cik": str})
 ins = ins[ins.cik.isin(set(CIK))]
 ins["row"] = known_from(ins.public, DATES)
@@ -110,7 +112,7 @@ lead, mom = o["leader of its industry"], strength
 
 def mix(*a):
     """Ranks averaged; every part must be known."""
-    return np.mean([rk(x) for x in a], 0)
+    return sum(rk(x) for x in a) / len(a)
 
 
 def gate(score, test, floor):
@@ -121,17 +123,18 @@ def gate(score, test, floor):
 up = pd.Series(np.cumsum(np.log1p(SPY)))
 calm_market = (up >= up.rolling(200, min_periods=1).mean()).values[:, None]
 combos = {
-    "MIX cheap (5 measures)": cheap, "MIX good business (5)": good, "MIX growing (4)": grow, "MIX people (insiders + managers)": people_,
-    "MIX cheap + good": mix(cheap, good), "MIX cheap + strength": mix(cheap, mom), "MIX good + strength": mix(good, mom), "MIX growing + strength": mix(grow, mom), "MIX people + strength": mix(people_, mom),
-    "MIX cheap + good + strength": mix(cheap, good, mom), "MIX good + growing + strength": mix(good, grow, mom), "MIX cheap + growing + strength": mix(cheap, grow, mom), "MIX cheap + good + growing + strength": mix(cheap, good, grow, mom),
-    "MIX all five": mix(cheap, good, grow, mom, people_), "MIX leaders + good": mix(lead, good), "MIX leaders + growing": mix(lead, grow), "MIX leaders + good + growing": mix(lead, good, grow), "MIX leaders + good + growing + people": mix(lead, good, grow, people_),
-    "MIX good + calm": mix(good, bump), "MIX good + growing + calm": mix(good, grow, bump), "MIX calm + strength": mix(bump, mom), "MIX cheap + good + calm": mix(cheap, good, bump),
-    "STEPS strong industry, then good + growing": gate(mix(good, grow), industry(half), .7), "STEPS strong industry, then leaders + good + growing": gate(mix(lead, good, grow), industry(half), .7),
-    "STEPS strong industry, then cheap + good": gate(mix(cheap, good), industry(half), .7), "STEPS strong stocks, then good + growing": gate(mix(good, grow), mom, .7), "STEPS strong stocks, then cheap + good": gate(mix(cheap, good), mom, .7),
-    "STEPS good businesses, then strength": gate(mom, good, .7), "STEPS growing, then strength": gate(mom, grow, .7), "STEPS growing + good businesses, then strength": gate(mom, mix(good, grow), .7),
-    "SWITCH strength while SPY is above its 200 days, else good + calm": np.where(calm_market, rk(mom), mix(good, bump)), "SWITCH good + growing + strength, else good + calm": np.where(calm_market, mix(good, grow, mom), mix(good, bump)),
-    "BIG the biggest 30": V, "BIG biggest 200, then strength": gate(mom, V, .8), "BIG biggest 200, then good + growing + strength": gate(mix(good, grow, mom), V, .8), "BIG biggest 200, then leaders + good + growing": gate(mix(lead, good, grow), V, .8),
+    "MIX cheap (5 measures)": lambda: cheap, "MIX good business (5)": lambda: good, "MIX growing (4)": lambda: grow, "MIX people (insiders + managers)": lambda: people_,
+    "MIX cheap + good": lambda: mix(cheap, good), "MIX cheap + strength": lambda: mix(cheap, mom), "MIX good + strength": lambda: mix(good, mom), "MIX growing + strength": lambda: mix(grow, mom), "MIX people + strength": lambda: mix(people_, mom),
+    "MIX cheap + good + strength": lambda: mix(cheap, good, mom), "MIX good + growing + strength": lambda: mix(good, grow, mom), "MIX cheap + growing + strength": lambda: mix(cheap, grow, mom), "MIX cheap + good + growing + strength": lambda: mix(cheap, good, grow, mom),
+    "MIX all five": lambda: mix(cheap, good, grow, mom, people_), "MIX leaders + good": lambda: mix(lead, good), "MIX leaders + growing": lambda: mix(lead, grow), "MIX leaders + good + growing": lambda: mix(lead, good, grow), "MIX leaders + good + growing + people": lambda: mix(lead, good, grow, people_),
+    "MIX good + calm": lambda: mix(good, bump), "MIX good + growing + calm": lambda: mix(good, grow, bump), "MIX calm + strength": lambda: mix(bump, mom), "MIX cheap + good + calm": lambda: mix(cheap, good, bump),
+    "STEPS strong industry, then good + growing": lambda: gate(mix(good, grow), industry(half), .7), "STEPS strong industry, then leaders + good + growing": lambda: gate(mix(lead, good, grow), industry(half), .7),
+    "STEPS strong industry, then cheap + good": lambda: gate(mix(cheap, good), industry(half), .7), "STEPS strong stocks, then good + growing": lambda: gate(mix(good, grow), mom, .7), "STEPS strong stocks, then cheap + good": lambda: gate(mix(cheap, good), mom, .7),
+    "STEPS good businesses, then strength": lambda: gate(mom, good, .7), "STEPS growing, then strength": lambda: gate(mom, grow, .7), "STEPS growing + good businesses, then strength": lambda: gate(mom, mix(good, grow), .7),
+    "SWITCH strength while SPY is above its 200 days, else good + calm": lambda: np.where(calm_market, rk(mom), mix(good, bump)), "SWITCH good + growing + strength, else good + calm": lambda: np.where(calm_market, mix(good, grow, mom), mix(good, bump)),
+    "BIG the biggest 30": lambda: V, "BIG biggest 200, then strength": lambda: gate(mom, V, .8), "BIG biggest 200, then good + growing + strength": lambda: gate(mix(good, grow, mom), V, .8), "BIG biggest 200, then leaders + good + growing": lambda: gate(mix(lead, good, grow), V, .8),
 }
+combos = Shelf('combos', combos)
 IDEAS = {**one, **combos}
 START, HALF = "2012-01-03", day("2019-12-31")
 if __name__ == "__main__":
