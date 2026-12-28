@@ -1,0 +1,51 @@
+name: Outside data
+
+# Manual only: gathers Wikipedia page views and federal awards for the companies we track (see
+# collector/outside_data.py). Not part of the daily run. The files go in data/outside.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'wiki-map, wiki-views, gov-list or gov'
+        required: true
+      list:
+        description: 'For gov: a list like ["2025 contracts"]'
+        default: '[""]'
+
+permissions:
+  contents: write
+
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        what: ${{ fromJSON(inputs.list) }}
+    env:
+      JOB: ${{ inputs.job }}
+      WHAT: ${{ matrix.what }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            collector
+            data/labels
+            data/outside
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests duckdb
+      - run: python -m collector.outside_data $JOB $WHAT
+      - name: Save, unless a file is too big for the project
+        run: |
+          ls -la data/outside
+          find data/outside -size +25M -print -delete
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add --sparse data/outside
+          git commit -m "Outside data: $JOB $WHAT" || exit 0
+          ok=""; for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5)); done
+          if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi
