@@ -29,7 +29,7 @@ def good_names():
     # Changed Dec 28, 2026, 3pm, after seeing the names and before any result: "health in", "power of" and "California" had come through. Now EVERY name must be written with a capital 70% of the time; a name tech people never used is kept
     # if it has 2 or 3 words and none of them is a small word; and a shortened name (Boston for Boston Therapeutics) only if it isn't used more than 300 times as often as the whole one (Tesla for Tesla Motors passes).
     small = {"in", "of", "at", "on", "be", "is", "to", "for", "as", "by", "it", "we", "my", "no", "up", "all", "new", "t", "s"}
-    n["ok"] = np.where(n.share.isna(), (n.words >= 2) & [not (set(x.split()) & small) for x in n.name], n.share >= .7)
+    n["ok"] = np.where(n.share.isna(), (n.words >= 2).values & np.array([not (set(x.split()) & small) for x in n.name]), n.share >= .7)
     whole = n[n.how == "whole"].groupby("cik").Upper.max(); u = n.Upper.fillna(0) / (n.cik.map(whole).fillna(0) + 1)
     n["ok"] &= (n.how != "without its general word") | (u <= 300)
     return n
