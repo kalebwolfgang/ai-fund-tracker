@@ -22,7 +22,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-HERE_ = os.path.dirname(os.path.abspath(__file__)); BOX_ = "/tmp/allin/"
+HERE_ = os.path.dirname(os.path.abspath(__file__)); BOX_ = os.environ.get("ALLIN", "/tmp/allin/")
 step = sys.argv[1] if __name__ == "__main__" else ""
 
 if step == "prep":
@@ -34,7 +34,10 @@ if step == "prep":
     year = np.r_[np.full((21, M), np.nan), b(231)[:-21]]; above = P - pd.DataFrame(P).rolling(200).mean().values
     np.save(BOX_ + "strength.npy", mean_rank([year, b(126), above], 3).astype(np.float32))
     np.save(BOX_ + "research.npy", rk(np.where(T["research_and_development"] > 0, T["research_and_development"], np.nan) / V).astype(np.float32))
-    pd.to_pickle(dict(KS=list(KS), DATES=list(DATES), SPY=np.array(SPY), YEAR=np.array(YEAR), COST=COST), BOX_ + "meta.pkl"); sys.exit()
+    pd.to_pickle(dict(KS=list(KS), DATES=list(DATES), SPY=np.array(SPY), YEAR=np.array(YEAR), COST=COST, CIK=list(CIK), SIC=CO.sic.fillna(0).astype(int).values, SYM=CO.symbol.tolist()), BOX_ + "meta.pkl"); np.save(BOX_ + "value.npy", np.nan_to_num(value(), nan=-1).astype(np.float32))
+    if len(sys.argv) > 2:                      # prep next: the 1,001st to 2,000th biggest instead
+        o = np.where(universe(), value(), np.nan); q = pd.DataFrame(-o).rank(axis=1).values; np.save(BOX_ + "U.npy", (q > 1000) & (q <= 2000))
+    sys.exit()
 if step == "line_up":
     from all_buckets import BOX, DAYS, KS
     m = pd.read_pickle(BOX_ + "meta.pkl"); at_ = {k: j for j, k in enumerate(KS)}
