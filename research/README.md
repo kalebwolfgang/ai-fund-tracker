@@ -254,3 +254,12 @@ Seven yes/no questions for each stock (up, up 5%+, beats similar stocks, falls 2
 - **But the price already knows.** The surest 1% for a take-off beat similar stocks 42% of the time (usual 45%). None of 16 setups written down beforehand (speeding up, better margins, not moved yet, cheap, insiders buying ...) does clearly better than usual. NVIDIA set off most of them in 2016, 2020 and 2023, and so did more than 1,000 other companies, whose stocks on the whole did no better than usual.
 - So what is needed is a sign of the business BEFORE it is in a company report: traces left by the people who use the product.
 
+### A points card, and teams side by side (`points.py`, `points2.py`, Dec 28, 2026)
+
+- **The danger card works as a prediction.** Plain ranks (wild swings; low dividends and profit for the price; few and small owners; no insider selling; many shorts), chosen on answers finished by 2018: score 75 then, **71.5 on 2019 and later**, as good as the learner. The upside card doesn't (54.8, then 51.0).
+- **As a shield it hurts.** Leaving out the 30% most dangerous turns strength from +5.7 a year (2019-26) into -3.9, a random 30% into +2.9; the live account from +6.5 (2020-26) into +0.8, a random 30% into about +5. The big winners look dangerous too. Asking which of two equally wild stocks soars and which crashes: 56.3 to 2018, 52.5 after; no use either.
+- **Two teams side by side is the best combo so far.** Half strength (without news), half research against price, evened out each quarter: +7.4 a year in 2019-26 and +5.1 in 2012-18, ahead in 12 of 15 years, score about 2 (target 3), worst 12 months -33. Ten times with random research companies instead: +3.3 (best +4.7). With the shield on the research half only: +6.4 and +3.6, worst 12 months -21.
+  Not proof: strength and research had both been looked at on these years, and about 30 combinations were tried in these two rounds. A good part comes from 2020.
+- In the live account's lab (2020-26) nothing beat the live account (+6.5): research as a 4th team +5.0, in place of fame +5.5.
+- The live account is unchanged.
+
