@@ -263,3 +263,10 @@ Seven yes/no questions for each stock (up, up 5%+, beats similar stocks, falls 2
 - In the live account's lab (2020-26) nothing beat the live account (+6.5): research as a 4th team +5.0, in place of fame +5.5.
 - The live account is unchanged.
 
+### Company values fixed, sizes, small companies (Dec 28, 2026, afternoon)
+
+- **Company values.** Some reports count shares the company bought back (Coca-Cola: $319 billion for $196 billion). `lab.py` now uses the average number in investors' hands when the other has been 8% or more above it in most reports. 19 of 20 known values now fit (Exxon still doubles: no average in its reports). **Everything above this section was run before the fix.** The two-team combo again (`recheck.py`): +6.8 a year, 12 of 15 years, score 2.1; research alone +8.7; the best of 20 random teams next to strength +3.7. Bought only at fresh prices with other start days (`sizes.py`): +5.6 and +5.7 in the two halves, 11 of 15 years. So: about 5.5 to 7.
+- **Buying less of dangerous stocks** (`sizes.py size`): no use. Half the money for the dangerous ones and the rest in SPY: +4.6 / +4.9 for +5.6 / +5.7, the same score; simply owning less of everything does as well.
+- **Smaller companies** (`sizes.py small`): no use after costs. The two teams on the 1,001st to 2,000th biggest at 0.5% a trade: +2.7 / -4.2, falls of 60%; on the 2,001st to 4,000th at 1%: -12.9 / -10.1. At half those costs still behind in 2019-26. The links with small companies are mostly about what to avoid.
+- **The combo runs as a second pretend account** since Dec 28, 2026 (`collector/pair.py`). From June 22 to Dec 24, 2026 it would have lost 9% while SPY made 1.5%: chip stocks that had soared fell 40 to 80% (climbing team -33%), the research team made 17%. Both data sets agree on that.
+
