@@ -1,0 +1,194 @@
+bucket,number,span,link,sure,up,flat,down,months,link1,sure1,link2,sure2,counts
+fed,"SPY after change, 3 months",1 month,-0.067,-0.955,0.561,1.378,1.184,,,,,,
+fed,"SPY after change, 3 months",3 months,-0.05,-0.865,2.843,3.771,3.295,,,,,,
+fed,"SPY after change, 3 months",6 months,-0.014,-0.652,6.839,7.09,7.722,,,,,,
+fed,"SPY after change, 3 months",1 year,0.003,-0.602,16.328,13.368,22.581,,,,,,
+fed,"SPY after change, 6 months",1 month,-0.057,-0.5,0.99,1.173,1.411,,,,,,
+fed,"SPY after change, 6 months",3 months,-0.06,-0.602,3.612,3.124,4.437,,,,,,
+fed,"SPY after change, 6 months",6 months,-0.06,-0.63,7.296,6.193,9.539,,,,,,
+fed,"SPY after change, 6 months",1 year,-0.049,-0.377,16.233,11.832,24.699,,,,,,
+fed,"SPY after change, 12 months",1 month,-0.064,-0.57,1.043,1.003,1.606,,,,,,
+fed,"SPY after change, 12 months",3 months,-0.074,-0.516,3.756,2.518,4.775,,,,,,
+fed,"SPY after change, 12 months",6 months,-0.061,-0.411,7.779,4.604,10.654,,,,,,
+fed,"SPY after change, 12 months",1 year,-0.063,-0.051,16.171,9.858,24.528,,,,,,
+fed,SPY after level,1 month,0.028,0.648,1.155,,,,,,,,
+fed,SPY after level,3 months,0.056,1.083,3.491,,,,,,,,
+fed,SPY after level,6 months,0.122,1.367,7.099,,,,,,,,
+fed,SPY after level,1 year,0.218,1.427,15.055,,,,,,,,
+fed,climbing (year without last month),3 months,,,0.997,-0.151,3.689,,,,,,
+fed,climbing (half year),3 months,,,0.785,0.336,2.43,,,,,,
+fed,calm,3 months,,,-0.436,0.186,-3.845,,,,,,
+fed,wild,3 months,,,-0.763,-3.098,1.11,,,,,,
+fed,cheap on profit,3 months,,,-0.567,0.672,-2.13,,,,,,
+fed,cheap on sales,3 months,,,-0.253,1.298,1.879,,,,,,
+fed,big debt,3 months,,,-0.635,0.605,-1.12,,,,,,
+fed,research against price,3 months,,,1.934,1.705,4.501,,,,,,
+fed,sales growing,3 months,,,-1.056,-1.348,3.792,,,,,,
+fed,losing the most money,3 months,,,0.347,-2.862,3.163,,,,,,
+fed,paying dividends,3 months,,,-0.635,1.127,-1.627,,,,,,
+fed,biggest,3 months,,,-0.123,0.079,0.078,,,,,,
+etf money,"money in, last week",1 week,-0.009,-0.365,,,,106.0,-0.027,-0.696,0.01,0.413,False
+etf money,"money in, last week",1 month,0.026,1.299,,,,106.0,0.002,0.055,0.05,2.266,False
+etf money,"money in, last week",3 months,0.018,0.823,,,,104.0,0.028,0.772,0.008,0.331,False
+etf money,"money in, last week",6 months,0.021,0.83,,,,101.0,0.015,0.323,0.027,1.329,False
+etf money,"money in, last week",1 year,0.041,2.348,,,,95.0,0.044,1.356,0.039,2.541,False
+etf money,"money in, last month",1 week,0.015,0.664,,,,106.0,-0.009,-0.264,0.039,1.523,False
+etf money,"money in, last month",1 month,0.017,0.832,,,,106.0,0.038,1.197,-0.004,-0.154,False
+etf money,"money in, last month",3 months,0.031,1.264,,,,104.0,0.048,1.34,0.015,0.432,False
+etf money,"money in, last month",6 months,0.04,1.624,,,,101.0,0.035,0.976,0.044,1.297,False
+etf money,"money in, last month",1 year,0.054,3.068,,,,95.0,0.044,2.72,0.064,2.131,False
+etf money,"money in, last 3 months",1 week,0.002,0.064,,,,106.0,-0.029,-0.858,0.032,0.92,False
+etf money,"money in, last 3 months",1 month,0.015,0.6,,,,106.0,0.03,0.828,-0.001,-0.019,False
+etf money,"money in, last 3 months",3 months,0.027,0.875,,,,104.0,0.023,0.496,0.031,0.757,False
+etf money,"money in, last 3 months",6 months,0.043,1.332,,,,101.0,0.018,0.454,0.067,1.411,False
+etf money,"money in, last 3 months",1 year,0.063,2.355,,,,95.0,0.022,0.926,0.104,2.766,False
+etf money,"money in, last year",1 week,0.009,0.387,,,,106.0,0.004,0.14,0.013,0.402,False
+etf money,"money in, last year",1 month,0.006,0.234,,,,106.0,0.004,0.106,0.007,0.243,False
+etf money,"money in, last year",3 months,0.019,0.628,,,,104.0,-0.001,-0.018,0.039,1.025,False
+etf money,"money in, last year",6 months,0.04,1.141,,,,101.0,-0.03,-0.711,0.108,2.715,False
+etf money,"money in, last year",1 year,0.04,0.728,,,,95.0,-0.08,-1.127,0.158,4.423,False
+etf money,"price climb, last month",1 week,0.028,0.827,,,,106.0,0.001,0.015,0.055,1.142,False
+etf money,"price climb, last month",1 month,0.029,0.836,,,,106.0,0.031,0.625,0.028,0.568,False
+etf money,"price climb, last month",3 months,0.016,0.485,,,,104.0,0.057,1.273,-0.024,-0.524,False
+etf money,"price climb, last month",6 months,0.054,1.451,,,,101.0,0.066,1.337,0.042,0.788,False
+etf money,"price climb, last month",1 year,0.088,2.848,,,,95.0,0.077,1.577,0.098,2.253,False
+etf money,"price climb, last 3 months",1 week,0.006,0.167,,,,106.0,-0.061,-1.151,0.073,1.735,False
+etf money,"price climb, last 3 months",1 month,0.022,0.637,,,,106.0,0.06,1.18,-0.016,-0.355,False
+etf money,"price climb, last 3 months",3 months,0.047,1.171,,,,104.0,0.091,1.98,0.003,0.042,False
+etf money,"price climb, last 3 months",6 months,0.105,2.339,,,,101.0,0.083,1.502,0.126,1.874,False
+etf money,"price climb, last 3 months",1 year,0.105,2.526,,,,95.0,0.085,1.582,0.124,1.96,False
+etf money,"price climb, last year",1 week,0.075,1.956,,,,106.0,0.079,1.256,0.071,1.625,False
+etf money,"price climb, last year",1 month,0.055,1.48,,,,106.0,0.045,0.814,0.066,1.312,False
+etf money,"price climb, last year",3 months,0.046,0.901,,,,104.0,0.032,0.403,0.06,0.937,False
+etf money,"price climb, last year",6 months,0.075,1.209,,,,101.0,-0.001,-0.017,0.151,1.959,False
+etf money,"price climb, last year",1 year,0.02,0.317,,,,95.0,-0.077,-0.771,0.114,2.081,False
+etf money,"money in more than the climb explains, 3 m",1 week,0.001,0.056,,,,106.0,0.028,0.788,-0.025,-0.74,False
+etf money,"money in more than the climb explains, 3 m",1 month,-0.008,-0.298,,,,106.0,-0.034,-1.006,0.019,0.487,False
+etf money,"money in more than the climb explains, 3 m",3 months,-0.019,-0.596,,,,104.0,-0.057,-1.711,0.019,0.357,False
+etf money,"money in more than the climb explains, 3 m",6 months,-0.051,-1.839,,,,101.0,-0.038,-1.084,-0.064,-1.491,False
+etf money,"money in more than the climb explains, 3 m",1 year,-0.032,-1.257,,,,95.0,-0.038,-0.956,-0.027,-0.845,False
+etf money,"money out while the price climbs, 3 m",1 week,-0.001,-0.056,,,,106.0,-0.028,-0.788,0.025,0.74,False
+etf money,"money out while the price climbs, 3 m",1 month,0.008,0.298,,,,106.0,0.034,1.006,-0.019,-0.487,False
+etf money,"money out while the price climbs, 3 m",3 months,0.019,0.596,,,,104.0,0.057,1.711,-0.019,-0.357,False
+etf money,"money out while the price climbs, 3 m",6 months,0.051,1.839,,,,101.0,0.038,1.084,0.064,1.491,False
+etf money,"money out while the price climbs, 3 m",1 year,0.032,1.257,,,,95.0,0.038,0.956,0.027,0.845,False
+trends,"Our 315 Trends: group's climb, month",1 week,0.004,0.247,,,,190.0,0.0,0.001,0.008,0.393,False
+trends,"Our 315 Trends: group's climb, month",1 month,-0.014,-1.012,,,,189.0,-0.034,-1.684,0.004,0.219,False
+trends,"Our 315 Trends: group's climb, month",3 months,0.003,0.22,,,,187.0,0.001,0.053,0.006,0.252,False
+trends,"Our 315 Trends: group's climb, month",6 months,-0.002,-0.094,,,,184.0,-0.007,-0.261,0.003,0.17,False
+trends,"Our 315 Trends: group's climb, month",1 year,0.029,2.125,,,,178.0,0.03,1.338,0.029,1.759,False
+trends,"Our 315 Trends: group's climb, 3 months",1 week,0.024,1.589,,,,190.0,0.037,1.691,0.011,0.519,False
+trends,"Our 315 Trends: group's climb, 3 months",1 month,-0.0,-0.005,,,,189.0,-0.009,-0.409,0.008,0.404,False
+trends,"Our 315 Trends: group's climb, 3 months",3 months,-0.003,-0.123,,,,187.0,-0.015,-0.481,0.009,0.339,False
+trends,"Our 315 Trends: group's climb, 3 months",6 months,-0.001,-0.026,,,,184.0,-0.024,-0.839,0.023,0.88,False
+trends,"Our 315 Trends: group's climb, 3 months",1 year,0.024,1.259,,,,178.0,0.021,0.657,0.028,1.276,False
+trends,"Our 315 Trends: group's climb, 6 months",1 week,0.019,1.151,,,,190.0,0.009,0.363,0.029,1.321,False
+trends,"Our 315 Trends: group's climb, 6 months",1 month,-0.009,-0.633,,,,189.0,-0.022,-1.053,0.003,0.161,False
+trends,"Our 315 Trends: group's climb, 6 months",3 months,-0.016,-0.83,,,,187.0,-0.045,-1.682,0.013,0.526,False
+trends,"Our 315 Trends: group's climb, 6 months",6 months,0.002,0.08,,,,184.0,-0.035,-1.016,0.039,1.368,False
+trends,"Our 315 Trends: group's climb, 6 months",1 year,-0.002,-0.093,,,,178.0,-0.009,-0.261,0.005,0.15,False
+trends,"Our 315 Trends: group's climb, year",1 week,0.008,0.48,,,,190.0,-0.007,-0.276,0.023,0.943,False
+trends,"Our 315 Trends: group's climb, year",1 month,0.012,0.748,,,,189.0,0.012,0.494,0.012,0.573,False
+trends,"Our 315 Trends: group's climb, year",3 months,0.011,0.505,,,,187.0,0.013,0.419,0.008,0.291,False
+trends,"Our 315 Trends: group's climb, year",6 months,0.01,0.388,,,,184.0,0.011,0.261,0.01,0.296,False
+trends,"Our 315 Trends: group's climb, year",1 year,0.001,0.044,,,,178.0,0.025,0.716,-0.023,-0.474,False
+trends,Our 315 Trends: share above their 50 days,1 week,0.015,1.017,,,,190.0,0.014,0.584,0.017,0.905,False
+trends,Our 315 Trends: share above their 50 days,1 month,-0.012,-0.873,,,,189.0,-0.029,-1.53,0.006,0.316,False
+trends,Our 315 Trends: share above their 50 days,3 months,-0.005,-0.272,,,,187.0,-0.013,-0.447,0.003,0.119,False
+trends,Our 315 Trends: share above their 50 days,6 months,-0.017,-0.96,,,,184.0,-0.032,-1.093,-0.003,-0.152,False
+trends,Our 315 Trends: share above their 50 days,1 year,0.017,0.96,,,,178.0,0.014,0.508,0.019,0.938,False
+trends,"Our 315 Trends: stock ahead of its group, month",1 week,-0.042,-6.07,,,,183.0,-0.025,-2.405,-0.059,-6.957,True
+trends,"Our 315 Trends: stock ahead of its group, month",1 month,-0.045,-7.169,,,,182.0,-0.044,-4.509,-0.047,-5.791,True
+trends,"Our 315 Trends: stock ahead of its group, month",3 months,-0.031,-4.765,,,,180.0,-0.02,-2.08,-0.043,-5.124,True
+trends,"Our 315 Trends: stock ahead of its group, month",6 months,-0.029,-4.365,,,,177.0,-0.027,-2.352,-0.031,-4.507,True
+trends,"Our 315 Trends: stock ahead of its group, month",1 year,-0.019,-2.308,,,,171.0,-0.022,-1.825,-0.017,-1.513,False
+trends,"Our 315 Trends: stock ahead of its group, 6 months",1 week,-0.022,-3.039,,,,183.0,-0.016,-1.393,-0.029,-3.168,False
+trends,"Our 315 Trends: stock ahead of its group, 6 months",1 month,-0.029,-3.868,,,,182.0,-0.029,-2.593,-0.029,-2.908,True
+trends,"Our 315 Trends: stock ahead of its group, 6 months",3 months,-0.032,-3.208,,,,180.0,-0.035,-2.097,-0.028,-2.772,False
+trends,"Our 315 Trends: stock ahead of its group, 6 months",6 months,-0.029,-2.154,,,,177.0,-0.041,-2.019,-0.018,-1.079,False
+trends,"Our 315 Trends: stock ahead of its group, 6 months",1 year,-0.029,-1.394,,,,171.0,-0.045,-1.617,-0.014,-0.492,False
+trends,"Our 315 Trends: stock ahead of its group, year",1 week,-0.015,-1.941,,,,183.0,-0.016,-1.333,-0.014,-1.438,False
+trends,"Our 315 Trends: stock ahead of its group, year",1 month,-0.018,-2.023,,,,182.0,-0.021,-1.797,-0.014,-1.11,False
+trends,"Our 315 Trends: stock ahead of its group, year",3 months,-0.024,-1.829,,,,180.0,-0.03,-1.717,-0.019,-0.955,False
+trends,"Our 315 Trends: stock ahead of its group, year",6 months,-0.026,-1.383,,,,177.0,-0.037,-1.658,-0.014,-0.503,False
+trends,"Our 315 Trends: stock ahead of its group, year",1 year,-0.032,-1.332,,,,171.0,-0.038,-1.379,-0.027,-0.694,False
+trends,"Groups Found From Past Prices: group's climb, month",1 week,-0.002,-0.118,,,,182.0,-0.005,-0.225,0.001,0.049,False
+trends,"Groups Found From Past Prices: group's climb, month",1 month,-0.011,-0.791,,,,181.0,-0.031,-1.611,0.008,0.418,False
+trends,"Groups Found From Past Prices: group's climb, month",3 months,0.0,0.009,,,,179.0,0.007,0.432,-0.007,-0.302,False
+trends,"Groups Found From Past Prices: group's climb, month",6 months,0.003,0.242,,,,176.0,0.013,0.733,-0.007,-0.324,False
+trends,"Groups Found From Past Prices: group's climb, month",1 year,0.019,1.459,,,,170.0,0.005,0.295,0.033,1.774,False
+trends,"Groups Found From Past Prices: group's climb, 3 months",1 week,0.013,0.838,,,,182.0,0.018,0.834,0.008,0.366,False
+trends,"Groups Found From Past Prices: group's climb, 3 months",1 month,-0.007,-0.47,,,,181.0,-0.012,-0.595,-0.002,-0.094,False
+trends,"Groups Found From Past Prices: group's climb, 3 months",3 months,0.0,0.015,,,,179.0,0.008,0.328,-0.008,-0.232,False
+trends,"Groups Found From Past Prices: group's climb, 3 months",6 months,0.009,0.451,,,,176.0,0.007,0.277,0.011,0.365,False
+trends,"Groups Found From Past Prices: group's climb, 3 months",1 year,0.022,1.058,,,,170.0,0.011,0.445,0.032,1.018,False
+trends,"Groups Found From Past Prices: group's climb, 6 months",1 week,0.023,1.422,,,,182.0,0.017,0.731,0.03,1.271,False
+trends,"Groups Found From Past Prices: group's climb, 6 months",1 month,-0.005,-0.305,,,,181.0,-0.0,-0.001,-0.009,-0.406,False
+trends,"Groups Found From Past Prices: group's climb, 6 months",3 months,0.008,0.393,,,,179.0,0.003,0.1,0.013,0.448,False
+trends,"Groups Found From Past Prices: group's climb, 6 months",6 months,0.036,1.883,,,,176.0,0.022,0.779,0.05,2.087,False
+trends,"Groups Found From Past Prices: group's climb, 6 months",1 year,0.018,0.696,,,,170.0,0.012,0.44,0.023,0.54,False
+trends,"Groups Found From Past Prices: group's climb, year",1 week,0.011,0.662,,,,182.0,0.008,0.355,0.015,0.563,False
+trends,"Groups Found From Past Prices: group's climb, year",1 month,0.007,0.396,,,,181.0,0.006,0.272,0.008,0.288,False
+trends,"Groups Found From Past Prices: group's climb, year",3 months,0.005,0.218,,,,179.0,0.01,0.302,0.001,0.023,False
+trends,"Groups Found From Past Prices: group's climb, year",6 months,0.013,0.436,,,,176.0,0.021,0.552,0.004,0.095,False
+trends,"Groups Found From Past Prices: group's climb, year",1 year,0.012,0.313,,,,170.0,0.047,1.285,-0.022,-0.326,False
+trends,Groups Found From Past Prices: share above their 50 days,1 week,0.005,0.361,,,,182.0,0.005,0.24,0.005,0.271,False
+trends,Groups Found From Past Prices: share above their 50 days,1 month,-0.017,-1.314,,,,181.0,-0.033,-1.759,-0.002,-0.115,False
+trends,Groups Found From Past Prices: share above their 50 days,3 months,-0.002,-0.11,,,,179.0,-0.006,-0.337,0.003,0.107,False
+trends,Groups Found From Past Prices: share above their 50 days,6 months,0.009,0.594,,,,176.0,0.013,0.725,0.004,0.198,False
+trends,Groups Found From Past Prices: share above their 50 days,1 year,0.027,1.51,,,,170.0,0.005,0.248,0.049,1.822,False
+trends,"Groups Found From Past Prices: stock ahead of its group, month",1 week,-0.033,-5.685,,,,182.0,-0.028,-3.427,-0.039,-4.649,True
+trends,"Groups Found From Past Prices: stock ahead of its group, month",1 month,-0.025,-4.487,,,,181.0,-0.02,-2.361,-0.031,-4.095,True
+trends,"Groups Found From Past Prices: stock ahead of its group, month",3 months,-0.01,-1.539,,,,179.0,-0.002,-0.213,-0.018,-2.166,False
+trends,"Groups Found From Past Prices: stock ahead of its group, month",6 months,-0.0,-0.034,,,,176.0,0.006,0.72,-0.007,-0.972,False
+trends,"Groups Found From Past Prices: stock ahead of its group, month",1 year,0.007,0.98,,,,170.0,0.008,0.901,0.005,0.507,False
+trends,"Groups Found From Past Prices: stock ahead of its group, 6 months",1 week,-0.005,-0.699,,,,182.0,-0.001,-0.075,-0.009,-1.054,False
+trends,"Groups Found From Past Prices: stock ahead of its group, 6 months",1 month,-0.001,-0.092,,,,181.0,0.004,0.454,-0.006,-0.51,False
+trends,"Groups Found From Past Prices: stock ahead of its group, 6 months",3 months,0.01,1.186,,,,179.0,0.01,0.773,0.01,0.897,False
+trends,"Groups Found From Past Prices: stock ahead of its group, 6 months",6 months,0.022,2.343,,,,176.0,0.019,1.42,0.025,1.926,False
+trends,"Groups Found From Past Prices: stock ahead of its group, 6 months",1 year,0.019,1.354,,,,170.0,0.015,0.997,0.022,0.972,False
+trends,"Groups Found From Past Prices: stock ahead of its group, year",1 week,-0.001,-0.118,,,,182.0,0.001,0.132,-0.003,-0.329,False
+trends,"Groups Found From Past Prices: stock ahead of its group, year",1 month,0.007,0.858,,,,181.0,0.011,1.16,0.002,0.194,False
+trends,"Groups Found From Past Prices: stock ahead of its group, year",3 months,0.014,1.413,,,,179.0,0.016,1.213,0.012,0.815,False
+trends,"Groups Found From Past Prices: stock ahead of its group, year",6 months,0.02,1.57,,,,176.0,0.02,1.277,0.02,0.988,False
+trends,"Groups Found From Past Prices: stock ahead of its group, year",1 year,0.024,1.36,,,,170.0,0.026,1.617,0.023,0.712,False
+trends,"Sec Industry Codes: group's climb, month",1 week,0.021,1.782,,,,191.0,0.008,0.503,0.034,2.022,False
+trends,"Sec Industry Codes: group's climb, month",1 month,0.01,0.93,,,,190.0,-0.008,-0.529,0.029,1.874,False
+trends,"Sec Industry Codes: group's climb, month",3 months,0.015,1.288,,,,188.0,0.022,1.392,0.008,0.47,False
+trends,"Sec Industry Codes: group's climb, month",6 months,0.035,2.752,,,,185.0,0.033,1.911,0.037,1.982,False
+trends,"Sec Industry Codes: group's climb, month",1 year,0.056,5.194,,,,179.0,0.042,2.819,0.07,4.715,True
+trends,"Sec Industry Codes: group's climb, 3 months",1 week,0.024,1.886,,,,191.0,0.028,1.547,0.02,1.13,False
+trends,"Sec Industry Codes: group's climb, 3 months",1 month,0.026,2.069,,,,190.0,0.028,1.664,0.024,1.28,False
+trends,"Sec Industry Codes: group's climb, 3 months",3 months,0.044,2.624,,,,188.0,0.051,2.118,0.036,1.58,False
+trends,"Sec Industry Codes: group's climb, 3 months",6 months,0.079,4.748,,,,185.0,0.057,2.506,0.1,4.414,True
+trends,"Sec Industry Codes: group's climb, 3 months",1 year,0.091,5.514,,,,179.0,0.072,3.166,0.108,4.868,True
+trends,"Sec Industry Codes: group's climb, 6 months",1 week,0.028,2.013,,,,191.0,0.02,0.987,0.035,1.93,False
+trends,"Sec Industry Codes: group's climb, 6 months",1 month,0.034,2.725,,,,190.0,0.024,1.363,0.045,2.502,False
+trends,"Sec Industry Codes: group's climb, 6 months",3 months,0.066,4.149,,,,188.0,0.045,1.898,0.087,4.277,False
+trends,"Sec Industry Codes: group's climb, 6 months",6 months,0.104,5.763,,,,185.0,0.064,2.694,0.145,6.474,True
+trends,"Sec Industry Codes: group's climb, 6 months",1 year,0.095,4.08,,,,179.0,0.067,2.446,0.124,3.495,True
+trends,"Sec Industry Codes: group's climb, year",1 week,0.022,1.682,,,,191.0,0.016,0.846,0.028,1.534,False
+trends,"Sec Industry Codes: group's climb, year",1 month,0.05,3.72,,,,190.0,0.044,2.522,0.057,2.748,True
+trends,"Sec Industry Codes: group's climb, year",3 months,0.071,4.263,,,,188.0,0.073,3.255,0.069,2.822,True
+trends,"Sec Industry Codes: group's climb, year",6 months,0.09,3.997,,,,185.0,0.086,3.143,0.094,2.669,True
+trends,"Sec Industry Codes: group's climb, year",1 year,0.079,2.61,,,,179.0,0.091,3.946,0.067,1.214,False
+trends,Sec Industry Codes: share above their 50 days,1 week,0.024,2.231,,,,191.0,0.006,0.421,0.041,2.693,False
+trends,Sec Industry Codes: share above their 50 days,1 month,0.016,1.51,,,,190.0,0.009,0.635,0.023,1.454,False
+trends,Sec Industry Codes: share above their 50 days,3 months,0.026,1.949,,,,188.0,0.039,2.266,0.014,0.666,False
+trends,Sec Industry Codes: share above their 50 days,6 months,0.044,3.245,,,,185.0,0.048,2.491,0.041,2.114,False
+trends,Sec Industry Codes: share above their 50 days,1 year,0.062,4.632,,,,179.0,0.046,2.82,0.077,3.665,True
+trends,"Sec Industry Codes: stock ahead of its group, month",1 week,-0.031,-5.731,,,,191.0,-0.029,-4.059,-0.033,-4.073,True
+trends,"Sec Industry Codes: stock ahead of its group, month",1 month,-0.027,-4.807,,,,190.0,-0.022,-2.927,-0.031,-3.869,True
+trends,"Sec Industry Codes: stock ahead of its group, month",3 months,-0.013,-2.238,,,,188.0,-0.007,-1.017,-0.018,-2.09,False
+trends,"Sec Industry Codes: stock ahead of its group, month",6 months,-0.004,-0.676,,,,185.0,-0.0,-0.032,-0.007,-0.904,False
+trends,"Sec Industry Codes: stock ahead of its group, month",1 year,0.005,0.72,,,,179.0,0.002,0.323,0.008,0.651,False
+trends,"Sec Industry Codes: stock ahead of its group, 6 months",1 week,-0.006,-1.054,,,,191.0,-0.009,-0.933,-0.004,-0.534,False
+trends,"Sec Industry Codes: stock ahead of its group, 6 months",1 month,-0.001,-0.152,,,,190.0,0.003,0.333,-0.005,-0.463,False
+trends,"Sec Industry Codes: stock ahead of its group, 6 months",3 months,0.007,0.954,,,,188.0,0.005,0.49,0.009,0.842,False
+trends,"Sec Industry Codes: stock ahead of its group, 6 months",6 months,0.018,1.904,,,,185.0,0.011,0.969,0.025,1.685,False
+trends,"Sec Industry Codes: stock ahead of its group, 6 months",1 year,0.013,0.884,,,,179.0,0.009,0.645,0.017,0.664,False
+trends,"Sec Industry Codes: stock ahead of its group, year",1 week,-0.002,-0.375,,,,191.0,-0.004,-0.501,-0.0,-0.02,False
+trends,"Sec Industry Codes: stock ahead of its group, year",1 month,0.007,0.995,,,,190.0,0.011,1.312,0.003,0.282,False
+trends,"Sec Industry Codes: stock ahead of its group, year",3 months,0.012,1.375,,,,188.0,0.017,1.646,0.008,0.516,False
+trends,"Sec Industry Codes: stock ahead of its group, year",6 months,0.018,1.414,,,,185.0,0.021,1.579,0.015,0.69,False
+trends,"Sec Industry Codes: stock ahead of its group, year",1 year,0.023,1.282,,,,179.0,0.029,2.138,0.016,0.495,False

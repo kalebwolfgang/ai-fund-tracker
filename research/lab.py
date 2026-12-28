@@ -178,24 +178,27 @@ def _table():
     items = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "net_income", "operating_cash_flow", "capital_expenditure", "dividends_paid", "share_repurchase", "stock_issued", "research_and_development",
              "revenue_ago", "net_income_ago", "operating_income_ago", "q_revenue", "q_revenue_ago", "q_revenue_before", "q_revenue_before_ago", "q_net_income", "q_net_income_ago", "q_operating_income", "q_operating_income_ago", "total_assets", "total_assets_ago", "common_equity",
              "total_equity", "cash_and_equivalents", "long_term_debt", "shares", "shares_ago", "shares_out"]
-    v = n[items].values.astype(np.float64)
-    out = np.lib.format.open_memmap(CACHE.replace('.pkl', '_numbers.npy'), 'w+', np.float32, (len(items), N, M))      # on the disk, too big for the memory
-    for i in range(len(items)):
-        out[i] = np.nan
+    v = n[items].values.astype(np.float32)
+    so, sh = items.index("shares_out"), items.index("shares")
+    v = np.vstack([v, np.full(len(items), np.nan, np.float32)])
+    v[:, so] = np.where(np.isfinite(v[:, so]), v[:, so], v[:, sh])
     dn = np.array(DATES, "datetime64[D]").astype(int)
-    newest = {}
+    which, now_, newest = np.full((M, N), len(n), np.int32), np.ones((M, N), np.float32), {}      # which report is the newest one on each day
+    row, cik, end = n.row.values, n.cik.values, n.end.values
     for i in np.argsort(n.public.values, kind="stable"):
-        r, c = n.row.values[i], n.cik.values[i]
-        if r >= N or c not in _col or n.end.values[i] < newest.get(c, -9**9):
+        r, c = row[i], cik[i]
+        if r >= N or c not in _col or end[i] < newest.get(c, -9**9):
             continue
-        newest[c] = n.end.values[i]
+        newest[c] = end[i]
         stop = np.searchsorted(dn, dn[r] + 200)
         for j in _col[c]:
-            out[:, r:, j] = np.nan
-            out[:, r:stop, j] = v[i][:, None]
-            out[-1, r:stop, j] = v[i][-1] if v[i][-1] == v[i][-1] else v[i][items.index("shares")]
-            out[-1, r:stop, j] *= SPLIT[r, j]           # in today's shares, so a later split doesn't matter
-            out[items.index("shares"), r:stop, j] *= SPLIT[r, j]
+            which[j, r:] = len(n)
+            which[j, r:stop] = i
+            now_[j, r:stop] = SPLIT[r, j]                # share counts in today's shares, so a later split doesn't matter
+    which, now_ = which.T.copy(), now_.T.copy()
+    out = np.lib.format.open_memmap(CACHE.replace('.pkl', '_numbers.npy'), 'w+', np.float32, (len(items), N, M))      # on the disk, too big for the memory
+    for i in range(len(items)):
+        out[i] = v[:, i][which] * (now_ if i in (so, sh) else 1)
     out.flush()
     return items
 
