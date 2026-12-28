@@ -58,7 +58,7 @@ def fails():
         x["public"] = (d.dt.to_period("M").dt.to_timestamp() + pd.offsets.MonthBegin(1) + pd.to_timedelta((d.dt.day <= 15).map({True: 4, False: 19}), unit="D")).dt.strftime("%Y-%m-%d")
         x["day"] = d.dt.strftime("%Y-%m-%d")
         save(x, f"bets_fails_{y}.csv.xz")
-    print(db.execute("select strftime(d, '%Y-%m') m, count(distinct d) days, count(*) n from g group by 1 order by days limit 8").fetchall())
+    print(db.execute("select strftime(d, '%Y-%m') as mo, count(distinct d) as n_days, count(*) as n from g group by 1 order by 2 limit 8").fetchall())
     print("by symbol", db.execute("select how, count(*), count(distinct stock) from g group by 1").fetchall())
 
 
@@ -85,7 +85,7 @@ def puts():
     db.execute("""create table l as select distinct accession_number, manager_name from read_parquet('t/data/filings/*/*.parquet', union_by_name=true)
                   where not coalesce(is_amendment, false) or upper(coalesce(amendment_type, '')) like '%NEW%'""")
     for y in years:
-        x = db.execute(f"""select strftime(h.accepted_at, '%Y-%m-%d %H:%M') public, strftime(h.period_of_report, '%Y-%m-%d') quarter, h.manager_cik manager, any_value(l.manager_name) as "name", c.stock, lower(h.put_call) side,
+        x = db.execute(f"""select strftime(h.accepted_at, '%Y-%m-%d %H:%M') public, strftime(h.period_of_report, '%Y-%m-%d') as "quarter", h.manager_cik manager, any_value(l.manager_name) as "name", c.stock, lower(h.put_call) side,
                              sum(h.shares_or_principal) shares, sum(h.value_usd) usd, max(h.value_flagged::int) usd_doubtful
                            from read_parquet('t/data/holdings/knowledge_year={y}/*.parquet', union_by_name=true) h join l using (accession_number) join c on c.cusip = upper(h.cusip)
                            where lower(h.put_call) in ('put', 'call') group by all order by 1, 3, 5""").df()
