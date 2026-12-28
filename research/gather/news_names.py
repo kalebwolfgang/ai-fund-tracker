@@ -24,11 +24,34 @@ def short(q):
 
 
 def table():
+    """Name -> companies. From: the SEC's names, each company's name in the price files, the name list of the daily tracker (gone companies are in it too), and news_nicknames.csv: press names for the 400 biggest of any year that weren't found, living and gone alike, written down before any result was seen."""
+    sys.path.insert(0, os.path.join(HERE, "..", ".."))
+    from collector.headlines import core_name
     s = open(os.path.join(HERE, "..", "talk.py")).read(); box = dict(pd=pd, np=np, LONGD=LONGD); exec(s[s.index("NAMES = pd.read_csv"):s.index("def wide(c, name")], box)
-    n = box["good_names"](); t = defaultdict(set)
+    n = box["good_names"](); t = defaultdict(set); full = lambda x: short(" ".join(LONGER.get(w, w) for w in x.split()))
     for r in n[n.ok].itertuples():
-        t[short(r.name)].add(r.cik); t[short(" ".join(LONGER.get(w, w) for w in r.name.split()))].add(r.cik)
-    return {k: tuple(v) for k, v in t.items() if len(k) > 1 and len(v) <= 6}
+        t[short(r.name)].add(r.cik); t[full(r.name)].add(r.cik)
+    c = pd.read_csv(LONGD + "companies.csv", dtype=str); L = pd.read_csv(os.path.join(LONGD, "..", "labels", "company_names.csv"), dtype=str).fillna(""); L = L[L.inside == "yes"]
+    now = c[c["last"] >= "2026-06-01"].drop_duplicates("symbol").set_index("symbol").cik.to_dict(); free = set(L[L.tickers == ""].name)
+    for r in L[L.tickers != ""].itertuples():
+        for k in r.tickers.split():
+            if k in now:
+                t[short(r.name)].add(now[k])
+    junk = {"com", "common", "cl", "class", "stk", "stock", "shs", "ord", "new", "a", "b", "sponsored", "adr", "de", "nv", "md", "usd", "sh", "ben", "int"}
+    for r in c.itertuples():
+        w = core_name(str(r.company).replace("&", " ").replace(";", " ")).split()
+        while w and w[-1] in junk:
+            w.pop()
+        x = full(" ".join(w))
+        if len(w) >= 2 and len(x.split()) >= 2:
+            t[x].add(r.cik)
+        for i in range(len(w), 0, -1):                       # the longest beginning of it that the tracker's list knows
+            q = " ".join(w[:i])
+            if q in free and (i >= 2 or i == len(w)):
+                t[short(q)].add(r.cik); break
+    for r in pd.read_csv(LONGD + "news_nicknames.csv", dtype=str).itertuples():
+        t[short(r.name)].add(r.cik)
+    return {k: tuple(sorted(v)) for k, v in t.items() if len(k) > 1 and len(v) <= 6}
 
 
 def one(f):
@@ -53,4 +76,5 @@ if __name__ == "__main__":
         for a, b in p.imap_unordered(one, sorted(glob.glob(os.path.join(sys.argv[1], "20??-??-??.tsv.xz")))):
             c += a; tot += b
     d = pd.DataFrame([(d, k, v) for (d, k), v in c.items()] + [(d, "all", v) for d, v in tot.items()], columns=["day", "cik", "stories"]).sort_values(["day", "cik"])
+    pd.DataFrame(sorted({(k, q) for q, v in table().items() for k in v}), columns=["cik", "name"]).to_csv(LONGD + "news_names.csv", index=False)
     d.to_csv(LONGD + "news_named.csv.xz", index=False); print(len(d), d.day.min(), d.day.max(), d.cik.nunique())

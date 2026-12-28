@@ -22,18 +22,19 @@ c = lambda x: np.where(np.isfinite(x), x, .5)
 def counts():
     """Stories a day (trading day x column), counted on the first trading day after they appeared."""
     d = pd.read_csv(os.path.join(HERE_, "..", "data", "long", "news_named.csv.xz"), dtype={"cik": str, "day": str}); tot = d[d.cik == "all"].set_index("day").stories; d = d[d.cik != "all"]; day_ = d.day.str[:4] + "-" + d.day.str[4:6] + "-" + d.day.str[6:]
+    has = {z.lstrip("0") for z in pd.read_csv(os.path.join(HERE_, "..", "data", "long", "news_names.csv"), dtype=str).cik}      # a company without any name to look for is unknown, not unnamed
     row = np.searchsorted(DATES, day_, side="right"); k = {x: i for i, x in enumerate(sorted(set(CIK_)))}; d["r"], d["c"] = row, d.cik.str.lstrip("0").map(k); d = d[(d.r < N) & d.c.notna()]
-    x = np.zeros((N, len(k)), np.float32); np.add.at(x, (d.r.values, d.c.values.astype(int)), d.stories.values); return np.cumsum(x, 0, dtype=np.float64), np.array([k[z] for z in CIK_]), min(DATES[min(row.min(), N - 1)], DATES[-1])
+    x = np.zeros((N, len(k)), np.float32); np.add.at(x, (d.r.values, d.c.values.astype(int)), d.stories.values); return np.cumsum(x, 0, dtype=np.float64), np.array([k[z] for z in CIK_]), np.array([z in has for z in CIK_]), min(DATES[min(row.min(), N - 1)], DATES[-1])
 
 
-CUM, AT, FIRST = counts(); f0 = day(FIRST); print("news from", FIRST, flush=True)
+CUM, AT, HAS, FIRST = counts(); f0 = day(FIRST); print("news from", FIRST, flush=True)
 
 
 def news_(late=0, swap=None):
     """Average rank of the four windows; before a year of news is in, only the windows that fit; .5 before any."""
-    t = np.maximum(D - late, 0); col = AT[np.maximum(COL, 0)] if swap is None else swap; out, n = np.zeros(COL.shape, np.float32), np.zeros((len(D), 1))
+    t = np.maximum(D - late, 0); j = COL if swap is None else swap; col, known = AT[np.maximum(j, 0)], HAS[np.maximum(j, 0)]; out, n = np.zeros(COL.shape, np.float32), np.zeros((len(D), 1))
     for w in (5, 21, 63, 250):
-        ok = (t - w >= f0)[:, None]; v = CUM[t[:, None], col] - CUM[np.maximum(t - w, 0)[:, None], col]; out += np.where(ok, pct(v), 0); n += ok
+        ok = (t - w >= f0)[:, None]; v = CUM[t[:, None], col] - CUM[np.maximum(t - w, 0)[:, None], col]; out += np.where(ok, c(pct(np.where(known, v, np.nan))), 0); n += ok
     return np.where(ON, np.where(n > 0, out / np.maximum(n, 1), .5), .5)
 
 
@@ -96,7 +97,7 @@ if __name__ == "__main__":
     for sd in range(200):
         r = np.random.default_rng(sd); key = r.random(M); sw = np.zeros_like(COL)
         for i in range(len(D)):                                                                                # the same swap all along as long as the group stays together
-            g = np.where(ON[i])[0]; a = g[np.lexsort((COL[i, g], grp[i, g]))]; b = g[np.lexsort((key[COL[i, g]], grp[i, g]))]; sw[i, a] = AT[COL[i, b]]
+            g = np.where(ON[i])[0]; a = g[np.lexsort((COL[i, g], grp[i, g]))]; b = g[np.lexsort((key[COL[i, g]], grp[i, g]))]; sw[i, a] = COL[i, b]
         p = go(news_(swap=sw)); res.append([v for x, y in SPANS for v in grade(p, x, y)])
     res = np.array(res); me = [v for x, y in SPANS for v in grade(HP, x, y)]
     for i, n in enumerate(("2014-17", "2018-22", "2023-26", "all")):
