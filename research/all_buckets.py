@@ -340,7 +340,7 @@ def size_later():
         for a, t in enumerate(DAYS):
             if t + 1 + h < N:
                 r = np.minimum(np.expm1(cum[t + 1 + h] - cum[t + 1]), 3)
-                ok = CELL[t] >= 0
+                ok = (CELL[t] >= 0) & (LR[t + 1] != 0)
                 c = CELL[t] // 5
                 m = np.bincount(c[ok], r[ok], 10) / np.maximum(np.bincount(c[ok], minlength=10), 1)
                 out[i, a, ok] = r[ok] - m[c[ok]]

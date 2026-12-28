@@ -1,0 +1,722 @@
+signal,size,span,times,extra,sure,old,old_sure,new,new_sure,won,counts
+"BUY any, $5,000 or more",all,1 week,36666,0.4,8.2,0.38,7.05,0.42,5.15,50.04,True
+"BUY any, $5,000 or more",all,1 month,36498,0.46,4.75,0.49,4.32,0.43,2.72,49.49,False
+"BUY any, $5,000 or more",all,3 months,36358,0.67,3.75,0.78,3.75,0.56,1.9,48.54,False
+"BUY any, $5,000 or more",all,6 months,35964,0.99,3.43,1.22,3.46,0.75,1.65,47.85,False
+"BUY any, $5,000 or more",all,1 year,35034,1.83,4.09,2.04,3.02,1.59,2.91,47.29,False
+"BUY any, $5,000 or more","biggest 1,000",1 week,5110,-0.11,-1.67,-0.03,-0.46,-0.18,-1.75,48.85,False
+"BUY any, $5,000 or more","biggest 1,000",1 month,5085,-0.17,-1.17,0.09,0.61,-0.43,-1.82,49.77,False
+"BUY any, $5,000 or more","biggest 1,000",3 months,5071,-0.15,-0.55,0.04,0.16,-0.34,-0.75,49.42,False
+"BUY any, $5,000 or more","biggest 1,000",6 months,5019,-0.33,-0.83,-0.24,-0.6,-0.42,-0.6,48.89,False
+"BUY any, $5,000 or more","biggest 1,000",1 year,4868,-0.37,-0.64,-0.88,-1.21,0.22,0.25,47.49,False
+"BUY any, $5,000 or more","next 1,600",1 week,12159,0.19,3.24,0.19,3.01,0.18,1.91,50.14,False
+"BUY any, $5,000 or more","next 1,600",1 month,12099,0.16,1.19,0.18,1.24,0.15,0.64,49.48,False
+"BUY any, $5,000 or more","next 1,600",3 months,12052,0.39,1.55,0.15,0.55,0.64,1.51,47.81,False
+"BUY any, $5,000 or more","next 1,600",6 months,11915,0.36,1.03,0.08,0.2,0.65,1.16,46.98,False
+"BUY any, $5,000 or more","next 1,600",1 year,11592,0.72,1.41,0.83,1.15,0.59,0.86,46.34,False
+"BUY any, $5,000 or more","smallest 1,600",1 week,19397,0.67,8.25,0.61,6.31,0.73,5.6,50.29,True
+"BUY any, $5,000 or more","smallest 1,600",1 month,19314,0.81,5.82,0.78,4.67,0.84,3.76,49.42,False
+"BUY any, $5,000 or more","smallest 1,600",3 months,19235,1.06,3.85,1.31,3.89,0.79,1.83,48.76,False
+"BUY any, $5,000 or more","smallest 1,600",6 months,19030,1.68,3.33,2.19,3.38,1.13,1.52,48.12,False
+"BUY any, $5,000 or more","smallest 1,600",1 year,18574,2.94,4.38,3.44,3.54,2.37,2.78,47.83,False
+"BUY $100,000 or more",all,1 week,16595,0.6,9.69,0.59,8.29,0.61,6.01,51.4,True
+"BUY $100,000 or more",all,1 month,16503,0.61,4.9,0.67,3.94,0.56,3.03,50.29,False
+"BUY $100,000 or more",all,3 months,16442,0.68,2.85,0.91,3.57,0.45,1.1,48.73,False
+"BUY $100,000 or more",all,6 months,16227,0.62,1.76,0.95,2.25,0.26,0.47,47.58,False
+"BUY $100,000 or more",all,1 year,15687,1.07,1.68,1.51,1.49,0.57,0.83,45.81,False
+"BUY $100,000 or more","biggest 1,000",1 week,3497,-0.15,-1.69,-0.05,-0.51,-0.25,-1.69,49.07,False
+"BUY $100,000 or more","biggest 1,000",1 month,3479,-0.19,-1.12,0.05,0.25,-0.44,-1.6,49.53,False
+"BUY $100,000 or more","biggest 1,000",3 months,3470,0.05,0.14,0.67,1.72,-0.6,-1.11,50.17,False
+"BUY $100,000 or more","biggest 1,000",6 months,3431,-0.2,-0.41,0.31,0.48,-0.76,-1.02,49.23,False
+"BUY $100,000 or more","biggest 1,000",1 year,3312,-0.14,-0.16,0.14,0.1,-0.47,-0.46,46.89,False
+"BUY $100,000 or more","next 1,600",1 week,6705,0.28,3.52,0.27,3.2,0.29,2.15,51.63,False
+"BUY $100,000 or more","next 1,600",1 month,6665,0.18,1.07,0.3,1.56,0.06,0.22,49.96,False
+"BUY $100,000 or more","next 1,600",3 months,6640,0.55,1.75,0.18,0.55,0.92,1.77,48.66,False
+"BUY $100,000 or more","next 1,600",6 months,6553,0.56,1.16,0.27,0.52,0.86,1.06,47.09,False
+"BUY $100,000 or more","next 1,600",1 year,6333,1.28,1.9,1.57,1.73,0.95,0.98,46.3,False
+"BUY $100,000 or more","smallest 1,600",1 week,6393,1.3,9.33,1.28,7.72,1.33,5.92,52.43,True
+"BUY $100,000 or more","smallest 1,600",1 month,6359,1.43,5.68,1.4,4.03,1.46,3.99,51.06,False
+"BUY $100,000 or more","smallest 1,600",3 months,6332,1.17,2.38,1.62,2.59,0.7,0.94,48.03,False
+"BUY $100,000 or more","smallest 1,600",6 months,6243,1.34,1.81,2.02,2.01,0.6,0.58,47.17,False
+"BUY $100,000 or more","smallest 1,600",1 year,6042,1.25,1.21,1.9,1.16,0.49,0.41,44.7,False
+BUY $1 million or more,all,1 week,3556,0.65,4.18,0.56,3.24,0.75,2.89,52.17,False
+BUY $1 million or more,all,1 month,3530,0.45,1.62,0.22,0.64,0.68,1.57,49.38,False
+BUY $1 million or more,all,3 months,3509,0.32,0.56,1.03,1.61,-0.39,-0.42,46.17,False
+BUY $1 million or more,all,6 months,3459,1.18,1.25,1.95,1.49,0.37,0.28,46.2,False
+BUY $1 million or more,all,1 year,3307,0.32,0.21,0.89,0.47,-0.32,-0.14,43.97,False
+BUY $1 million or more,"biggest 1,000",1 week,1010,0.05,0.29,-0.02,-0.14,0.11,0.39,50.4,False
+BUY $1 million or more,"biggest 1,000",1 month,1003,0.15,0.47,-0.11,-0.31,0.38,0.72,48.65,False
+BUY $1 million or more,"biggest 1,000",3 months,996,-0.43,-0.7,0.82,0.93,-1.53,-2.01,47.49,False
+BUY $1 million or more,"biggest 1,000",6 months,983,-0.36,-0.42,-0.08,-0.06,-0.62,-0.55,47.0,False
+BUY $1 million or more,"biggest 1,000",1 year,935,-0.05,-0.03,0.24,0.11,-0.32,-0.15,46.1,False
+BUY $1 million or more,"next 1,600",1 week,1468,0.83,4.86,0.46,2.23,1.18,4.61,53.81,False
+BUY $1 million or more,"next 1,600",1 month,1453,0.63,1.73,0.65,1.38,0.62,1.11,50.52,False
+BUY $1 million or more,"next 1,600",3 months,1444,1.07,1.62,0.98,1.15,1.16,1.16,47.23,False
+BUY $1 million or more,"next 1,600",6 months,1425,1.58,1.55,1.15,1.0,2.03,1.21,46.6,False
+BUY $1 million or more,"next 1,600",1 year,1365,1.3,0.75,0.01,0.0,2.75,0.92,45.05,False
+BUY $1 million or more,"smallest 1,600",1 week,1078,1.39,3.85,1.38,3.04,1.39,2.58,51.58,False
+BUY $1 million or more,"smallest 1,600",1 month,1074,0.77,1.32,0.11,0.16,1.31,1.46,48.51,False
+BUY $1 million or more,"smallest 1,600",3 months,1069,0.33,0.3,1.46,1.09,-0.62,-0.37,43.5,False
+BUY $1 million or more,"smallest 1,600",6 months,1051,2.57,1.48,5.1,2.05,0.4,0.17,44.91,False
+BUY $1 million or more,"smallest 1,600",1 year,1007,-0.95,-0.39,1.68,0.42,-3.38,-1.28,40.52,False
+BUY by an officer,all,1 week,17362,0.45,6.96,0.42,6.46,0.48,4.3,50.25,False
+BUY by an officer,all,1 month,17281,0.39,2.94,0.45,3.09,0.34,1.49,49.44,False
+BUY by an officer,all,3 months,17222,0.51,2.21,0.71,2.38,0.31,0.88,47.94,False
+BUY by an officer,all,6 months,17043,0.69,1.78,1.12,2.46,0.24,0.39,47.19,False
+BUY by an officer,all,1 year,16620,1.42,2.26,1.65,1.64,1.15,1.72,45.93,False
+BUY by an officer,"biggest 1,000",1 week,1722,-0.34,-2.73,0.03,0.23,-0.72,-3.61,47.5,False
+BUY by an officer,"biggest 1,000",1 month,1714,-0.72,-2.84,-0.1,-0.41,-1.39,-3.19,47.61,False
+BUY by an officer,"biggest 1,000",3 months,1713,-1.34,-2.87,-0.63,-1.29,-2.1,-2.69,46.12,False
+BUY by an officer,"biggest 1,000",6 months,1693,-1.64,-2.16,-1.7,-2.21,-1.58,-1.15,45.84,False
+BUY by an officer,"biggest 1,000",1 year,1634,-3.55,-2.86,-3.71,-3.12,-3.36,-1.44,42.78,False
+BUY by an officer,"next 1,600",1 week,5546,0.24,2.92,0.2,2.03,0.29,2.14,51.17,False
+BUY by an officer,"next 1,600",1 month,5518,0.09,0.55,0.14,0.86,0.04,0.15,50.07,False
+BUY by an officer,"next 1,600",3 months,5496,0.1,0.3,0.06,0.15,0.15,0.26,47.91,False
+BUY by an officer,"next 1,600",6 months,5431,-0.4,-0.76,-0.05,-0.11,-0.77,-0.83,46.35,False
+BUY by an officer,"next 1,600",1 year,5289,-0.12,-0.16,0.38,0.39,-0.69,-0.68,45.19,False
+BUY by an officer,"smallest 1,600",1 week,10094,0.71,7.21,0.6,5.87,0.83,4.92,50.21,False
+BUY by an officer,"smallest 1,600",1 month,10049,0.76,4.09,0.66,3.2,0.86,2.78,49.4,False
+BUY by an officer,"smallest 1,600",3 months,10013,1.09,3.33,1.26,2.93,0.92,1.85,48.27,False
+BUY by an officer,"smallest 1,600",6 months,9919,1.71,3.16,2.25,3.44,1.12,1.33,47.89,False
+BUY by an officer,"smallest 1,600",1 year,9697,3.15,4.06,3.29,2.75,2.98,3.22,46.87,False
+"BUY by an officer, $100,000 or more",all,1 week,7096,0.57,5.56,0.58,5.42,0.56,3.18,51.38,False
+"BUY by an officer, $100,000 or more",all,1 month,7054,0.56,2.86,0.65,2.72,0.47,1.5,50.55,False
+"BUY by an officer, $100,000 or more",all,3 months,7031,0.08,0.22,0.52,1.19,-0.38,-0.68,47.83,False
+"BUY by an officer, $100,000 or more",all,6 months,6937,-0.56,-1.12,0.13,0.21,-1.3,-1.85,46.56,False
+"BUY by an officer, $100,000 or more",all,1 year,6700,-0.62,-0.53,0.34,0.2,-1.73,-1.27,43.99,False
+"BUY by an officer, $100,000 or more","biggest 1,000",1 week,1282,-0.42,-2.75,-0.11,-0.69,-0.72,-2.91,47.66,False
+"BUY by an officer, $100,000 or more","biggest 1,000",1 month,1275,-0.6,-2.24,-0.13,-0.43,-1.07,-2.54,47.76,False
+"BUY by an officer, $100,000 or more","biggest 1,000",3 months,1274,-1.13,-2.05,-0.08,-0.1,-2.2,-2.94,46.7,False
+"BUY by an officer, $100,000 or more","biggest 1,000",6 months,1257,-1.63,-1.76,-0.81,-0.69,-2.49,-1.78,46.3,False
+"BUY by an officer, $100,000 or more","biggest 1,000",1 year,1206,-2.91,-1.68,-1.95,-0.74,-3.99,-1.92,41.79,False
+"BUY by an officer, $100,000 or more","next 1,600",1 week,3116,0.28,2.23,0.12,0.95,0.43,2.05,51.73,False
+"BUY by an officer, $100,000 or more","next 1,600",1 month,3095,0.26,1.26,0.12,0.47,0.4,1.25,50.69,False
+"BUY by an officer, $100,000 or more","next 1,600",3 months,3082,0.2,0.56,0.22,0.49,0.19,0.32,48.44,False
+"BUY by an officer, $100,000 or more","next 1,600",6 months,3038,-0.45,-0.81,0.01,0.01,-0.94,-1.04,46.58,False
+"BUY by an officer, $100,000 or more","next 1,600",1 year,2939,-0.3,-0.35,0.53,0.49,-1.25,-1.05,44.78,False
+"BUY by an officer, $100,000 or more","smallest 1,600",1 week,2698,1.27,6.32,1.13,5.53,1.4,4.12,52.74,False
+"BUY by an officer, $100,000 or more","smallest 1,600",1 month,2684,1.55,3.9,1.33,2.8,1.76,2.79,51.71,False
+"BUY by an officer, $100,000 or more","smallest 1,600",3 months,2675,0.95,1.45,1.32,1.37,0.56,0.65,47.66,False
+"BUY by an officer, $100,000 or more","smallest 1,600",6 months,2642,0.87,0.94,1.96,1.37,-0.27,-0.25,46.67,False
+"BUY by an officer, $100,000 or more","smallest 1,600",1 year,2555,0.74,0.4,1.08,0.39,0.36,0.15,44.11,False
+"BUY by a director or big owner, not an officer",all,1 week,25504,0.44,7.48,0.44,5.88,0.44,4.84,50.05,False
+"BUY by a director or big owner, not an officer",all,1 month,25389,0.52,4.57,0.56,4.31,0.48,2.56,49.45,False
+"BUY by a director or big owner, not an officer",all,3 months,25291,0.77,3.98,0.89,3.92,0.64,2.04,48.99,False
+"BUY by a director or big owner, not an officer",all,6 months,25015,1.05,3.39,1.28,3.2,0.8,1.72,48.15,False
+"BUY by a director or big owner, not an officer",all,1 year,24344,2.04,3.75,2.18,2.95,1.87,2.36,48.03,False
+"BUY by a director or big owner, not an officer","biggest 1,000",1 week,3878,0.02,0.33,-0.02,-0.24,0.07,0.59,49.9,False
+"BUY by a director or big owner, not an officer","biggest 1,000",1 month,3859,0.01,0.03,0.22,1.27,-0.21,-0.8,50.69,False
+"BUY by a director or big owner, not an officer","biggest 1,000",3 months,3846,0.25,0.86,0.38,1.24,0.1,0.21,50.65,False
+"BUY by a director or big owner, not an officer","biggest 1,000",6 months,3803,0.03,0.06,0.31,0.78,-0.27,-0.33,49.83,False
+"BUY by a director or big owner, not an officer","biggest 1,000",1 year,3688,0.73,1.04,0.06,0.08,1.5,1.37,49.16,False
+"BUY by a director or big owner, not an officer","next 1,600",1 week,8466,0.2,2.9,0.19,2.66,0.21,1.78,49.67,False
+"BUY by a director or big owner, not an officer","next 1,600",1 month,8421,0.24,1.54,0.16,0.87,0.32,1.28,49.16,False
+"BUY by a director or big owner, not an officer","next 1,600",3 months,8390,0.56,1.93,0.06,0.18,1.07,2.41,47.88,False
+"BUY by a director or big owner, not an officer","next 1,600",6 months,8302,0.45,1.19,-0.31,-0.62,1.27,2.49,46.81,False
+"BUY by a director or big owner, not an officer","next 1,600",1 year,8076,0.97,1.73,0.4,0.53,1.62,2.19,46.61,False
+"BUY by a director or big owner, not an officer","smallest 1,600",1 week,13160,0.73,7.05,0.75,5.11,0.7,4.87,50.33,False
+"BUY by a director or big owner, not an officer","smallest 1,600",1 month,13109,0.88,5.16,0.93,4.39,0.83,3.09,49.28,False
+"BUY by a director or big owner, not an officer","smallest 1,600",3 months,13055,1.12,3.57,1.58,4.15,0.64,1.32,49.21,False
+"BUY by a director or big owner, not an officer","smallest 1,600",6 months,12910,1.76,3.13,2.5,3.54,0.96,1.16,48.51,False
+"BUY by a director or big owner, not an officer","smallest 1,600",1 year,12580,2.99,3.7,3.82,3.72,2.03,1.74,48.62,False
+BUY by 2 or more people in a month,all,1 week,13264,0.58,8.05,0.49,6.13,0.67,5.61,50.26,False
+BUY by 2 or more people in a month,all,1 month,13213,0.48,3.17,0.58,3.1,0.39,1.6,48.93,False
+BUY by 2 or more people in a month,all,3 months,13174,0.58,2.15,0.79,2.49,0.37,0.84,49.04,False
+BUY by 2 or more people in a month,all,6 months,13057,0.79,1.72,1.5,2.52,0.03,0.05,48.0,False
+BUY by 2 or more people in a month,all,1 year,12731,1.69,2.62,1.66,1.85,1.72,1.87,47.14,False
+BUY by 2 or more people in a month,"biggest 1,000",1 week,1220,-0.16,-1.31,-0.13,-0.84,-0.21,-1.01,50.49,False
+BUY by 2 or more people in a month,"biggest 1,000",1 month,1212,-0.33,-1.25,-0.17,-0.53,-0.5,-1.19,48.18,False
+BUY by 2 or more people in a month,"biggest 1,000",3 months,1212,-0.32,-0.64,-0.17,-0.25,-0.48,-0.68,49.67,False
+BUY by 2 or more people in a month,"biggest 1,000",6 months,1198,-0.47,-0.58,-0.99,-1.02,0.1,0.07,48.16,False
+BUY by 2 or more people in a month,"biggest 1,000",1 year,1156,-0.07,-0.05,-2.64,-1.65,2.98,1.44,45.67,False
+BUY by 2 or more people in a month,"next 1,600",1 week,4021,0.28,2.45,0.16,1.27,0.41,2.13,50.11,False
+BUY by 2 or more people in a month,"next 1,600",1 month,4000,0.14,0.72,0.08,0.33,0.2,0.66,48.82,False
+BUY by 2 or more people in a month,"next 1,600",3 months,3981,-0.01,-0.02,-0.66,-1.33,0.68,1.14,47.65,False
+BUY by 2 or more people in a month,"next 1,600",6 months,3947,-0.85,-1.76,-1.47,-2.28,-0.16,-0.25,45.68,False
+BUY by 2 or more people in a month,"next 1,600",1 year,3843,-0.99,-1.37,-1.38,-1.68,-0.53,-0.46,44.94,False
+BUY by 2 or more people in a month,"smallest 1,600",1 week,8023,0.87,8.78,0.75,7.35,0.99,5.86,50.29,True
+BUY by 2 or more people in a month,"smallest 1,600",1 month,8001,0.84,4.21,0.91,3.86,0.77,2.38,49.09,False
+BUY by 2 or more people in a month,"smallest 1,600",3 months,7981,1.17,3.27,1.73,4.0,0.59,1.07,49.64,False
+BUY by 2 or more people in a month,"smallest 1,600",6 months,7912,1.92,2.82,3.31,3.86,0.41,0.46,49.13,False
+BUY by 2 or more people in a month,"smallest 1,600",1 year,7732,3.06,3.79,3.64,3.26,2.4,2.09,48.45,False
+BUY by 3 or more people in a month,all,1 week,6147,0.7,5.06,0.54,4.41,0.87,3.51,50.58,False
+BUY by 3 or more people in a month,all,1 month,6133,0.57,2.74,0.77,3.38,0.36,1.04,49.71,False
+BUY by 3 or more people in a month,all,3 months,6118,0.78,1.93,1.07,2.54,0.49,0.7,49.59,False
+BUY by 3 or more people in a month,all,6 months,6065,0.92,1.42,2.05,2.51,-0.27,-0.29,47.57,False
+BUY by 3 or more people in a month,all,1 year,5901,0.84,0.97,1.09,1.09,0.54,0.37,46.48,False
+BUY by 3 or more people in a month,"biggest 1,000",1 week,482,0.6,2.86,0.37,1.6,0.93,2.53,51.66,False
+BUY by 3 or more people in a month,"biggest 1,000",1 month,482,-0.09,-0.24,-0.16,-0.34,0.02,0.04,48.55,False
+BUY by 3 or more people in a month,"biggest 1,000",3 months,482,-0.6,-0.69,-0.29,-0.26,-1.05,-0.73,45.44,False
+BUY by 3 or more people in a month,"biggest 1,000",6 months,475,-1.58,-1.03,-0.34,-0.18,-3.47,-1.56,45.05,False
+BUY by 3 or more people in a month,"biggest 1,000",1 year,455,-1.09,-0.47,0.34,0.1,,,44.62,False
+BUY by 3 or more people in a month,"next 1,600",1 week,1840,0.26,1.65,0.31,1.82,0.2,0.77,51.25,False
+BUY by 3 or more people in a month,"next 1,600",1 month,1832,0.55,2.12,0.66,1.71,0.44,1.24,50.33,False
+BUY by 3 or more people in a month,"next 1,600",3 months,1824,0.1,0.18,-0.34,-0.47,0.58,0.62,49.95,False
+BUY by 3 or more people in a month,"next 1,600",6 months,1807,-0.17,-0.19,-0.79,-0.74,0.5,0.37,46.32,False
+BUY by 3 or more people in a month,"next 1,600",1 year,1753,-0.13,-0.1,-1.79,-1.25,1.81,0.8,44.1,False
+BUY by 3 or more people in a month,"smallest 1,600",1 week,3825,0.84,5.53,0.73,4.42,0.95,3.72,50.12,False
+BUY by 3 or more people in a month,"smallest 1,600",1 month,3819,0.92,3.08,1.09,3.19,0.75,1.52,49.57,False
+BUY by 3 or more people in a month,"smallest 1,600",3 months,3812,1.45,2.94,2.24,3.73,0.62,0.82,49.95,False
+BUY by 3 or more people in a month,"smallest 1,600",6 months,3783,2.16,2.33,3.83,3.17,0.38,0.3,48.48,False
+BUY by 3 or more people in a month,"smallest 1,600",1 year,3693,2.16,2.0,3.25,2.45,0.91,0.55,47.85,False
+BUY by 5 or more people in a month,all,1 week,1800,0.72,3.46,0.57,2.41,0.88,2.53,49.56,False
+BUY by 5 or more people in a month,all,1 month,1794,0.95,2.82,0.74,1.67,1.16,2.31,50.33,False
+BUY by 5 or more people in a month,all,3 months,1789,1.2,2.31,0.74,1.01,1.69,2.3,48.24,False
+BUY by 5 or more people in a month,all,6 months,1771,1.78,2.2,1.5,1.25,2.09,1.86,48.9,False
+BUY by 5 or more people in a month,all,1 year,1724,1.49,1.06,1.3,0.79,1.72,0.73,46.35,False
+BUY by 5 or more people in a month,"biggest 1,000",1 week,127,,,,,,,45.67,False
+BUY by 5 or more people in a month,"biggest 1,000",1 month,127,,,,,,,50.39,False
+BUY by 5 or more people in a month,"biggest 1,000",3 months,127,,,,,,,43.31,False
+BUY by 5 or more people in a month,"biggest 1,000",6 months,125,,,,,,,45.6,False
+BUY by 5 or more people in a month,"biggest 1,000",1 year,122,,,,,,,40.16,False
+BUY by 5 or more people in a month,"next 1,600",1 week,579,0.75,2.59,0.53,1.57,1.05,2.08,51.64,False
+BUY by 5 or more people in a month,"next 1,600",1 month,576,0.3,0.65,-0.14,-0.23,0.91,1.32,50.87,False
+BUY by 5 or more people in a month,"next 1,600",3 months,573,-1.15,-1.18,-2.46,-2.12,0.63,0.44,47.12,False
+BUY by 5 or more people in a month,"next 1,600",6 months,566,-1.75,-1.43,-1.54,-1.11,-2.05,-0.93,45.23,False
+BUY by 5 or more people in a month,"next 1,600",1 year,548,0.08,0.05,0.46,0.19,-0.52,-0.31,44.53,False
+BUY by 5 or more people in a month,"smallest 1,600",1 week,1094,0.72,2.45,0.34,1.31,1.15,2.11,48.9,False
+BUY by 5 or more people in a month,"smallest 1,600",1 month,1091,1.38,2.49,0.87,1.26,1.93,2.22,50.05,False
+BUY by 5 or more people in a month,"smallest 1,600",3 months,1089,1.69,1.87,0.9,0.82,2.56,1.74,49.4,False
+BUY by 5 or more people in a month,"smallest 1,600",6 months,1080,3.47,2.91,2.25,1.41,4.83,2.81,51.2,False
+BUY by 5 or more people in a month,"smallest 1,600",1 year,1054,3.46,2.04,2.44,1.28,4.69,1.63,48.01,False
+BUY worth 0.1% or more of the company,all,1 week,5472,1.36,7.72,1.34,5.95,1.38,5.1,52.38,False
+BUY worth 0.1% or more of the company,all,1 month,5449,1.31,5.12,1.73,5.98,0.9,2.17,50.06,False
+BUY worth 0.1% or more of the company,all,3 months,5430,1.42,2.84,1.96,4.0,0.86,1.02,47.24,False
+BUY worth 0.1% or more of the company,all,6 months,5373,1.35,1.61,2.27,2.9,0.4,0.27,46.55,False
+BUY worth 0.1% or more of the company,all,1 year,5221,1.79,1.18,2.25,1.14,1.28,0.55,44.17,False
+BUY worth 0.1% or more of the company,"biggest 1,000",1 week,150,,,,,,,49.33,False
+BUY worth 0.1% or more of the company,"biggest 1,000",1 month,150,,,,,,,54.67,False
+BUY worth 0.1% or more of the company,"biggest 1,000",3 months,150,,,,,,,50.67,False
+BUY worth 0.1% or more of the company,"biggest 1,000",6 months,149,,,,,,,46.31,False
+BUY worth 0.1% or more of the company,"biggest 1,000",1 year,144,,,,,,,47.92,False
+BUY worth 0.1% or more of the company,"next 1,600",1 week,941,1.02,4.75,0.63,2.59,1.41,4.15,55.15,False
+BUY worth 0.1% or more of the company,"next 1,600",1 month,935,0.81,1.9,1.26,2.29,0.34,0.53,50.05,False
+BUY worth 0.1% or more of the company,"next 1,600",3 months,932,1.04,1.29,0.65,0.69,1.44,1.12,47.75,False
+BUY worth 0.1% or more of the company,"next 1,600",6 months,924,1.55,1.03,0.88,0.59,2.26,0.87,46.1,False
+BUY worth 0.1% or more of the company,"next 1,600",1 year,897,1.98,0.73,0.01,0.01,4.19,0.89,44.37,False
+BUY worth 0.1% or more of the company,"smallest 1,600",1 week,4381,1.5,7.08,1.54,5.81,1.46,4.46,51.88,False
+BUY worth 0.1% or more of the company,"smallest 1,600",1 month,4364,1.58,4.83,1.89,5.25,1.27,2.37,49.91,False
+BUY worth 0.1% or more of the company,"smallest 1,600",3 months,4348,1.79,2.57,2.36,3.9,1.24,1.0,47.01,False
+BUY worth 0.1% or more of the company,"smallest 1,600",6 months,4300,1.73,1.58,2.93,3.15,0.51,0.26,46.65,False
+BUY worth 0.1% or more of the company,"smallest 1,600",1 year,4180,2.02,1.29,2.95,1.32,1.0,0.46,44.0,False
+BUY worth 1% or more of the company,all,1 week,1000,1.44,3.92,1.48,3.76,1.39,2.31,52.3,False
+BUY worth 1% or more of the company,all,1 month,997,1.06,1.64,0.78,0.91,1.32,1.37,48.14,False
+BUY worth 1% or more of the company,all,3 months,994,0.88,0.88,2.24,1.79,-0.39,-0.26,44.97,False
+BUY worth 1% or more of the company,all,6 months,984,1.88,1.08,4.84,2.06,-0.96,-0.4,44.21,False
+BUY worth 1% or more of the company,all,1 year,950,-0.69,-0.27,3.66,0.89,-5.11,-2.2,40.63,False
+BUY worth 1% or more of the company,"next 1,600",1 week,174,,,,,,,55.75,False
+BUY worth 1% or more of the company,"next 1,600",1 month,174,,,,,,,44.83,False
+BUY worth 1% or more of the company,"next 1,600",3 months,173,,,,,,,46.82,False
+BUY worth 1% or more of the company,"next 1,600",6 months,172,,,,,,,45.35,False
+BUY worth 1% or more of the company,"next 1,600",1 year,165,,,,,,,46.06,False
+BUY worth 1% or more of the company,"smallest 1,600",1 week,806,1.76,3.98,1.79,3.43,1.74,2.47,51.36,False
+BUY worth 1% or more of the company,"smallest 1,600",1 month,803,1.63,2.05,1.53,1.43,1.73,1.47,48.69,False
+BUY worth 1% or more of the company,"smallest 1,600",3 months,801,1.56,1.23,3.18,1.91,0.02,0.01,44.69,False
+BUY worth 1% or more of the company,"smallest 1,600",6 months,792,1.65,0.86,5.05,2.05,-1.65,-0.63,43.81,False
+BUY worth 1% or more of the company,"smallest 1,600",1 year,766,-1.49,-0.47,3.65,0.74,-6.79,-2.27,39.16,False
+"BUY, first by anyone there in 2 years",all,1 week,4666,0.42,3.11,0.19,1.59,0.63,2.74,50.81,False
+"BUY, first by anyone there in 2 years",all,1 month,4638,0.38,1.32,0.43,1.61,0.33,0.68,49.16,False
+"BUY, first by anyone there in 2 years",all,3 months,4615,0.49,1.26,0.9,1.9,0.12,0.2,48.58,False
+"BUY, first by anyone there in 2 years",all,6 months,4566,0.82,1.34,1.44,2.05,0.23,0.25,47.77,False
+"BUY, first by anyone there in 2 years",all,1 year,4429,2.04,2.01,2.43,2.07,1.64,1.0,47.12,False
+"BUY, first by anyone there in 2 years","biggest 1,000",1 week,998,-0.31,-2.17,-0.21,-1.38,-0.41,-1.7,48.5,False
+"BUY, first by anyone there in 2 years","biggest 1,000",1 month,995,-0.54,-1.82,-0.32,-1.0,-0.78,-1.54,45.63,False
+"BUY, first by anyone there in 2 years","biggest 1,000",3 months,992,-0.45,-0.71,0.37,0.45,-1.34,-1.41,47.68,False
+"BUY, first by anyone there in 2 years","biggest 1,000",6 months,984,-0.48,-0.51,0.36,0.33,-1.42,-0.93,48.88,False
+"BUY, first by anyone there in 2 years","biggest 1,000",1 year,955,-0.76,-0.59,1.36,1.06,-3.27,-1.84,48.06,False
+"BUY, first by anyone there in 2 years","next 1,600",1 week,1931,0.06,0.32,0.06,0.35,0.06,0.19,50.08,False
+"BUY, first by anyone there in 2 years","next 1,600",1 month,1918,0.25,0.76,0.03,0.08,0.46,0.84,48.7,False
+"BUY, first by anyone there in 2 years","next 1,600",3 months,1911,1.07,1.84,0.35,0.56,1.76,1.86,49.61,False
+"BUY, first by anyone there in 2 years","next 1,600",6 months,1890,0.82,1.1,0.48,0.61,1.15,0.91,47.83,False
+"BUY, first by anyone there in 2 years","next 1,600",1 year,1832,2.0,1.6,1.57,1.12,2.44,1.16,47.43,False
+"BUY, first by anyone there in 2 years","smallest 1,600",1 week,1737,1.07,4.3,0.56,1.92,1.49,3.98,52.96,False
+"BUY, first by anyone there in 2 years","smallest 1,600",1 month,1725,1.35,2.54,1.73,3.3,1.04,1.19,51.71,False
+"BUY, first by anyone there in 2 years","smallest 1,600",3 months,1712,0.46,0.62,2.32,2.27,-1.13,-1.19,47.96,False
+"BUY, first by anyone there in 2 years","smallest 1,600",6 months,1692,0.58,0.46,3.83,2.41,-2.29,-1.53,47.04,False
+"BUY, first by anyone there in 2 years","smallest 1,600",1 year,1642,3.55,2.23,4.63,2.7,2.54,0.96,46.22,False
+"BUY, this person's first ever",all,1 week,14167,0.57,7.42,0.4,5.13,0.71,5.84,50.35,False
+"BUY, this person's first ever",all,1 month,14116,0.67,3.41,0.73,4.07,0.62,1.84,49.34,False
+"BUY, this person's first ever",all,3 months,14060,1.03,3.74,1.08,4.22,0.99,2.08,49.15,False
+"BUY, this person's first ever",all,6 months,13901,1.09,3.9,1.42,3.75,0.78,2.02,48.11,False
+"BUY, this person's first ever",all,1 year,13520,1.5,2.56,1.3,1.58,1.69,2.12,46.78,False
+"BUY, this person's first ever","biggest 1,000",1 week,2376,-0.21,-1.99,-0.16,-1.49,-0.25,-1.44,47.52,False
+"BUY, this person's first ever","biggest 1,000",1 month,2363,-0.36,-1.58,-0.29,-1.19,-0.42,-1.12,47.99,False
+"BUY, this person's first ever","biggest 1,000",3 months,2357,-0.18,-0.41,-0.17,-0.39,-0.19,-0.25,49.38,False
+"BUY, this person's first ever","biggest 1,000",6 months,2329,0.19,0.32,0.03,0.05,0.35,0.34,49.51,False
+"BUY, this person's first ever","biggest 1,000",1 year,2248,0.56,0.58,-0.37,-0.34,1.55,1.02,47.33,False
+"BUY, this person's first ever","next 1,600",1 week,5090,0.21,2.03,0.24,2.13,0.18,1.08,50.1,False
+"BUY, this person's first ever","next 1,600",1 month,5069,0.12,0.52,0.17,0.61,0.08,0.22,49.0,False
+"BUY, this person's first ever","next 1,600",3 months,5045,0.44,1.05,0.16,0.35,0.7,1.02,48.68,False
+"BUY, this person's first ever","next 1,600",6 months,4989,0.03,0.05,-0.05,-0.08,0.11,0.1,46.94,False
+"BUY, this person's first ever","next 1,600",1 year,4843,0.23,0.25,1.06,0.91,-0.63,-0.48,46.44,False
+"BUY, this person's first ever","smallest 1,600",1 week,6701,1.12,7.59,0.71,4.47,1.48,6.51,51.54,False
+"BUY, this person's first ever","smallest 1,600",1 month,6684,1.44,4.76,1.49,5.42,1.4,2.7,50.07,False
+"BUY, this person's first ever","smallest 1,600",3 months,6658,1.78,4.31,2.09,5.52,1.5,2.11,49.43,False
+"BUY, this person's first ever","smallest 1,600",6 months,6583,2.06,3.09,2.81,4.67,1.35,1.18,48.5,False
+"BUY, this person's first ever","smallest 1,600",1 year,6429,2.59,2.71,2.01,1.8,3.17,2.14,46.83,False
+"BUY, this person's 4th or later",all,1 week,17276,0.36,5.09,0.4,4.14,0.33,3.12,49.87,False
+"BUY, this person's 4th or later",all,1 month,17180,0.45,3.6,0.51,3.57,0.39,1.88,49.44,False
+"BUY, this person's 4th or later",all,3 months,17109,0.61,2.56,0.76,3.09,0.45,1.09,48.58,False
+"BUY, this person's 4th or later",all,6 months,16924,0.75,1.63,1.2,2.2,0.26,0.36,47.51,False
+"BUY, this person's 4th or later",all,1 year,16448,1.41,2.19,1.57,1.71,1.22,1.39,46.94,False
+"BUY, this person's 4th or later","biggest 1,000",1 week,1693,-0.1,-1.1,0.07,0.57,-0.28,-2.09,49.26,False
+"BUY, this person's 4th or later","biggest 1,000",1 month,1681,-0.12,-0.61,0.16,0.61,-0.41,-1.39,49.97,False
+"BUY, this person's 4th or later","biggest 1,000",3 months,1676,-0.53,-1.52,-0.28,-0.62,-0.8,-1.49,48.93,False
+"BUY, this person's 4th or later","biggest 1,000",6 months,1657,-1.08,-1.99,-1.23,-2.0,-0.92,-0.99,47.68,False
+"BUY, this person's 4th or later","biggest 1,000",1 year,1610,-2.52,-2.55,-3.59,-3.06,-1.28,-0.89,44.47,False
+"BUY, this person's 4th or later","next 1,600",1 week,5087,0.12,1.54,0.08,0.99,0.17,1.21,49.87,False
+"BUY, this person's 4th or later","next 1,600",1 month,5058,0.12,0.76,0.1,0.53,0.15,0.56,49.76,False
+"BUY, this person's 4th or later","next 1,600",3 months,5038,0.06,0.16,-0.32,-0.89,0.44,0.73,47.08,False
+"BUY, this person's 4th or later","next 1,600",6 months,4982,-0.55,-0.96,-0.9,-1.38,-0.19,-0.19,46.19,False
+"BUY, this person's 4th or later","next 1,600",1 year,4835,-0.68,-0.73,-0.76,-0.66,-0.6,-0.41,45.13,False
+"BUY, this person's 4th or later","smallest 1,600",1 week,10496,0.57,5.23,0.62,4.05,0.52,3.35,49.97,False
+"BUY, this person's 4th or later","smallest 1,600",1 month,10441,0.76,4.36,0.78,3.53,0.75,2.75,49.19,False
+"BUY, this person's 4th or later","smallest 1,600",3 months,10395,1.13,3.62,1.42,3.7,0.82,1.69,49.25,False
+"BUY, this person's 4th or later","smallest 1,600",6 months,10285,1.72,2.72,2.58,3.12,0.79,0.89,48.13,False
+"BUY, this person's 4th or later","smallest 1,600",1 year,10003,2.98,3.77,3.38,2.67,2.51,2.97,48.22,False
+BUY that is not a yearly habit,all,1 week,35379,0.4,7.94,0.38,6.88,0.42,4.95,50.12,False
+BUY that is not a yearly habit,all,1 month,35216,0.46,4.64,0.51,4.4,0.42,2.55,49.49,False
+BUY that is not a yearly habit,all,3 months,35082,0.7,3.79,0.81,3.69,0.59,1.96,48.56,False
+BUY that is not a yearly habit,all,6 months,34699,1.1,3.75,1.29,3.41,0.89,2.01,48.03,False
+BUY that is not a yearly habit,all,1 year,33817,1.94,4.14,2.16,2.93,1.68,3.26,47.43,False
+BUY that is not a yearly habit,"biggest 1,000",1 week,4904,-0.13,-1.87,-0.05,-0.66,-0.2,-1.87,49.02,False
+BUY that is not a yearly habit,"biggest 1,000",1 month,4879,-0.13,-0.88,0.07,0.4,-0.32,-1.37,49.91,False
+BUY that is not a yearly habit,"biggest 1,000",3 months,4867,-0.08,-0.31,0.08,0.25,-0.25,-0.54,49.66,False
+BUY that is not a yearly habit,"biggest 1,000",6 months,4818,-0.13,-0.35,-0.04,-0.1,-0.23,-0.35,49.46,False
+BUY that is not a yearly habit,"biggest 1,000",1 year,4680,-0.01,-0.01,-0.36,-0.51,0.41,0.44,48.27,False
+BUY that is not a yearly habit,"next 1,600",1 week,11717,0.17,2.88,0.19,2.91,0.15,1.53,50.11,False
+BUY that is not a yearly habit,"next 1,600",1 month,11659,0.15,1.04,0.15,1.07,0.14,0.57,49.46,False
+BUY that is not a yearly habit,"next 1,600",3 months,11612,0.37,1.39,0.12,0.39,0.63,1.46,47.84,False
+BUY that is not a yearly habit,"next 1,600",6 months,11478,0.33,0.91,0.01,0.02,0.68,1.18,46.99,False
+BUY that is not a yearly habit,"next 1,600",1 year,11170,0.74,1.37,0.81,1.0,0.65,0.98,46.41,False
+BUY that is not a yearly habit,"smallest 1,600",1 week,18758,0.68,8.14,0.61,6.06,0.74,5.63,50.42,False
+BUY that is not a yearly habit,"smallest 1,600",1 month,18678,0.81,5.76,0.82,4.9,0.8,3.52,49.4,False
+BUY that is not a yearly habit,"smallest 1,600",3 months,18603,1.11,3.99,1.36,3.97,0.84,1.93,48.72,False
+BUY that is not a yearly habit,"smallest 1,600",6 months,18403,1.83,3.65,2.28,3.52,1.35,1.8,48.3,False
+BUY that is not a yearly habit,"smallest 1,600",1 year,17967,3.05,4.42,3.52,3.48,2.5,2.89,47.85,False
+BUY that is a yearly habit,all,1 week,2612,0.42,3.55,0.52,2.87,0.33,2.1,49.27,False
+BUY that is a yearly habit,all,1 month,2599,0.38,1.48,0.04,0.15,0.68,1.62,49.06,False
+BUY that is a yearly habit,all,3 months,2589,0.02,0.05,0.51,1.01,-0.42,-0.55,49.32,False
+BUY that is a yearly habit,all,6 months,2562,-0.54,-0.61,0.28,0.38,-1.32,-0.85,45.67,False
+BUY that is a yearly habit,all,1 year,2476,-0.78,-0.48,-0.24,-0.12,-1.33,-0.49,44.83,False
+BUY that is a yearly habit,"biggest 1,000",1 week,308,-0.11,-0.49,-0.13,-0.37,,,47.08,False
+BUY that is a yearly habit,"biggest 1,000",1 month,307,-0.8,-1.36,-0.76,-0.81,,,46.91,False
+BUY that is a yearly habit,"biggest 1,000",3 months,305,-0.95,-1.1,-1.84,-1.83,,,45.9,False
+BUY that is a yearly habit,"biggest 1,000",6 months,302,-2.68,-2.18,-3.77,-2.16,,,37.75,False
+BUY that is a yearly habit,"biggest 1,000",1 year,289,-6.21,-1.69,-9.28,-3.54,,,32.18,False
+BUY that is a yearly habit,"next 1,600",1 week,836,0.5,2.7,0.31,1.81,0.74,2.09,51.44,False
+BUY that is a yearly habit,"next 1,600",1 month,829,0.84,2.14,0.67,1.69,1.06,1.43,49.7,False
+BUY that is a yearly habit,"next 1,600",3 months,827,0.77,1.07,0.4,0.54,1.25,0.96,47.64,False
+BUY that is a yearly habit,"next 1,600",6 months,816,-0.11,-0.1,0.32,0.28,-0.7,-0.33,45.1,False
+BUY that is a yearly habit,"next 1,600",1 year,790,-0.53,-0.3,-0.29,-0.2,-0.89,-0.24,42.78,False
+BUY that is a yearly habit,"smallest 1,600",1 week,1468,0.52,2.86,0.64,2.7,0.42,1.5,48.5,False
+BUY that is a yearly habit,"smallest 1,600",1 month,1463,0.54,1.56,-0.12,-0.3,1.14,2.13,49.15,False
+BUY that is a yearly habit,"smallest 1,600",3 months,1457,0.21,0.31,1.03,1.31,-0.56,-0.55,51.0,False
+BUY that is a yearly habit,"smallest 1,600",6 months,1444,-0.04,-0.03,1.22,1.07,-1.24,-0.62,47.65,False
+BUY that is a yearly habit,"smallest 1,600",1 year,1397,1.34,0.65,2.8,1.13,-0.14,-0.04,48.6,False
+BUY after the stock fell 30%+ in a year,all,1 week,8197,1.0,4.9,1.16,3.17,0.85,4.5,51.04,False
+BUY after the stock fell 30%+ in a year,all,1 month,8161,1.16,3.32,1.31,2.42,1.02,2.29,49.94,False
+BUY after the stock fell 30%+ in a year,all,3 months,8133,1.23,2.23,1.12,1.27,1.34,2.01,48.12,False
+BUY after the stock fell 30%+ in a year,all,6 months,8056,1.08,1.0,0.92,0.57,1.24,0.85,45.88,False
+BUY after the stock fell 30%+ in a year,all,1 year,7843,1.23,0.62,1.21,0.44,1.24,0.45,45.26,False
+BUY after the stock fell 30%+ in a year,"biggest 1,000",1 week,566,-0.19,-0.52,-0.35,-0.65,-0.1,-0.2,47.53,False
+BUY after the stock fell 30%+ in a year,"biggest 1,000",1 month,563,-0.51,-0.94,0.03,0.03,-0.83,-1.41,49.02,False
+BUY after the stock fell 30%+ in a year,"biggest 1,000",3 months,561,-2.02,-2.19,-2.57,-1.9,-1.7,-1.37,49.55,False
+BUY after the stock fell 30%+ in a year,"biggest 1,000",6 months,549,-0.0,-0.0,-1.4,-0.91,0.86,0.48,48.09,False
+BUY after the stock fell 30%+ in a year,"biggest 1,000",1 year,519,0.28,0.1,-7.1,-3.25,5.26,2.78,49.13,False
+BUY after the stock fell 30%+ in a year,"next 1,600",1 week,2434,0.35,1.9,0.66,2.64,0.05,0.21,50.41,False
+BUY after the stock fell 30%+ in a year,"next 1,600",1 month,2423,0.19,0.46,0.19,0.35,0.18,0.31,50.35,False
+BUY after the stock fell 30%+ in a year,"next 1,600",3 months,2417,0.18,0.25,-0.47,-0.47,0.81,0.84,48.41,False
+BUY after the stock fell 30%+ in a year,"next 1,600",6 months,2398,-0.08,-0.08,-1.45,-0.92,1.3,1.03,46.25,False
+BUY after the stock fell 30%+ in a year,"next 1,600",1 year,2323,-0.62,-0.3,-2.15,-0.77,1.04,0.38,46.02,False
+BUY after the stock fell 30%+ in a year,"smallest 1,600",1 week,5197,1.36,4.79,1.47,2.97,1.26,4.32,51.72,False
+BUY after the stock fell 30%+ in a year,"smallest 1,600",1 month,5175,1.8,3.95,1.72,2.44,1.89,3.23,49.86,False
+BUY after the stock fell 30%+ in a year,"smallest 1,600",3 months,5155,1.76,2.4,1.73,1.53,1.79,1.92,47.84,False
+BUY after the stock fell 30%+ in a year,"smallest 1,600",6 months,5109,1.81,1.38,1.72,0.93,1.91,1.0,45.47,False
+BUY after the stock fell 30%+ in a year,"smallest 1,600",1 year,5001,2.27,1.05,2.56,0.93,1.96,0.59,44.51,False
+BUY after it fell 15%+ in a month,all,1 week,6990,0.84,4.18,0.59,2.31,1.08,3.55,50.62,False
+BUY after it fell 15%+ in a month,all,1 month,6945,0.88,2.4,0.62,1.09,1.13,2.42,49.16,False
+BUY after it fell 15%+ in a month,all,3 months,6915,0.04,0.06,-0.49,-0.53,0.56,0.6,46.81,False
+BUY after it fell 15%+ in a month,all,6 months,6841,-0.52,-0.54,-1.25,-1.06,0.22,0.15,44.39,False
+BUY after it fell 15%+ in a month,all,1 year,6638,-0.92,-0.48,-1.57,-0.61,-0.21,-0.08,43.33,False
+BUY after it fell 15%+ in a month,"biggest 1,000",1 week,571,0.23,0.75,0.02,0.1,0.36,0.75,46.41,False
+BUY after it fell 15%+ in a month,"biggest 1,000",1 month,565,0.65,1.01,-0.05,-0.06,1.1,1.22,50.62,False
+BUY after it fell 15%+ in a month,"biggest 1,000",3 months,564,1.06,0.76,1.23,0.6,0.96,0.5,53.19,False
+BUY after it fell 15%+ in a month,"biggest 1,000",6 months,557,0.41,0.22,1.86,0.66,-0.57,-0.24,46.86,False
+BUY after it fell 15%+ in a month,"biggest 1,000",1 year,527,0.67,0.27,2.62,1.01,-0.81,-0.21,47.44,False
+BUY after it fell 15%+ in a month,"next 1,600",1 week,2303,0.72,3.53,0.62,2.13,0.8,2.84,51.41,False
+BUY after it fell 15%+ in a month,"next 1,600",1 month,2290,1.21,2.78,1.11,1.71,1.31,2.21,49.52,False
+BUY after it fell 15%+ in a month,"next 1,600",3 months,2282,1.08,1.14,-0.54,-0.44,2.57,1.95,47.02,False
+BUY after it fell 15%+ in a month,"next 1,600",6 months,2257,0.44,0.33,-1.72,-1.09,2.51,1.36,45.02,False
+BUY after it fell 15%+ in a month,"next 1,600",1 year,2192,-0.93,-0.42,-2.77,-0.9,0.98,0.36,44.43,False
+BUY after it fell 15%+ in a month,"smallest 1,600",1 week,4116,0.87,3.58,0.66,1.96,1.06,3.07,50.75,False
+BUY after it fell 15%+ in a month,"smallest 1,600",1 month,4090,0.55,1.25,0.2,0.3,0.88,1.53,48.75,False
+BUY after it fell 15%+ in a month,"smallest 1,600",3 months,4069,-0.5,-0.66,-0.46,-0.44,-0.54,-0.49,45.81,False
+BUY after it fell 15%+ in a month,"smallest 1,600",6 months,4027,-0.8,-0.68,-1.49,-1.19,-0.13,-0.06,43.7,False
+BUY after it fell 15%+ in a month,"smallest 1,600",1 year,3919,-1.95,-0.91,-4.18,-2.17,0.42,0.11,42.15,False
+BUY after it rose 30%+ in a year,all,1 week,7084,0.5,4.48,0.35,2.93,0.65,3.48,49.52,False
+BUY after it rose 30%+ in a year,all,1 month,7047,0.36,1.64,0.37,1.54,0.34,0.92,49.33,False
+BUY after it rose 30%+ in a year,all,3 months,7023,1.1,2.6,1.1,2.82,1.09,1.43,48.26,False
+BUY after it rose 30%+ in a year,all,6 months,6911,1.71,2.53,1.8,2.59,1.6,1.37,47.71,False
+BUY after it rose 30%+ in a year,all,1 year,6714,2.06,2.06,3.21,2.96,0.71,0.46,47.77,False
+BUY after it rose 30%+ in a year,"biggest 1,000",1 week,974,-0.31,-1.65,-0.04,-0.29,-0.58,-1.71,48.15,False
+BUY after it rose 30%+ in a year,"biggest 1,000",1 month,971,-0.04,-0.09,-0.13,-0.42,0.06,0.07,48.71,False
+BUY after it rose 30%+ in a year,"biggest 1,000",3 months,970,0.51,0.69,1.05,1.89,-0.06,-0.04,50.82,False
+BUY after it rose 30%+ in a year,"biggest 1,000",6 months,958,0.85,0.79,0.65,0.77,1.07,0.52,49.27,False
+BUY after it rose 30%+ in a year,"biggest 1,000",1 year,931,-0.83,-0.59,0.39,0.29,-2.27,-0.88,48.87,False
+BUY after it rose 30%+ in a year,"next 1,600",1 week,2280,0.2,1.28,0.08,0.4,0.34,1.33,48.95,False
+BUY after it rose 30%+ in a year,"next 1,600",1 month,2265,0.07,0.21,-0.15,-0.48,0.31,0.47,48.52,False
+BUY after it rose 30%+ in a year,"next 1,600",3 months,2259,0.53,0.75,-0.2,-0.31,1.34,1.04,46.44,False
+BUY after it rose 30%+ in a year,"next 1,600",6 months,2219,1.31,1.07,-0.05,-0.05,2.85,1.23,45.65,False
+BUY after it rose 30%+ in a year,"next 1,600",1 year,2164,3.29,1.68,1.46,0.81,5.55,1.57,46.3,False
+BUY after it rose 30%+ in a year,"smallest 1,600",1 week,3830,0.86,4.22,0.65,3.46,1.08,2.97,50.21,False
+BUY after it rose 30%+ in a year,"smallest 1,600",1 month,3811,0.93,3.01,0.92,2.62,0.93,1.82,49.96,False
+BUY after it rose 30%+ in a year,"smallest 1,600",3 months,3794,1.92,2.76,2.2,3.61,1.63,1.27,48.68,False
+BUY after it rose 30%+ in a year,"smallest 1,600",6 months,3734,3.59,2.85,3.62,3.22,3.55,1.52,48.53,False
+BUY after it rose 30%+ in a year,"smallest 1,600",1 year,3619,4.69,2.8,4.63,4.0,4.75,1.41,48.36,False
+"BUY, 3+ people, after a 30%+ fall",all,1 week,2060,1.17,4.78,0.96,2.65,1.37,4.14,52.38,False
+"BUY, 3+ people, after a 30%+ fall",all,1 month,2057,1.17,2.54,1.01,1.65,1.32,1.93,51.09,False
+"BUY, 3+ people, after a 30%+ fall",all,3 months,2053,1.41,1.73,1.38,1.37,1.44,1.15,50.9,False
+"BUY, 3+ people, after a 30%+ fall",all,6 months,2035,2.49,1.47,4.42,1.93,0.66,0.28,48.16,False
+"BUY, 3+ people, after a 30%+ fall",all,1 year,1985,1.81,0.7,2.82,1.24,0.79,0.17,46.8,False
+"BUY, 3+ people, after a 30%+ fall","biggest 1,000",1 week,105,,,,,,,54.29,False
+"BUY, 3+ people, after a 30%+ fall","biggest 1,000",1 month,105,,,,,,,47.62,False
+"BUY, 3+ people, after a 30%+ fall","biggest 1,000",3 months,105,,,,,,,44.76,False
+"BUY, 3+ people, after a 30%+ fall","biggest 1,000",6 months,101,,,,,,,42.57,False
+"BUY, 3+ people, after a 30%+ fall","next 1,600",1 week,580,0.26,0.84,0.22,0.59,0.29,0.61,51.55,False
+"BUY, 3+ people, after a 30%+ fall","next 1,600",1 month,579,0.68,0.91,0.29,0.26,1.06,1.03,50.26,False
+"BUY, 3+ people, after a 30%+ fall","next 1,600",3 months,576,1.67,1.13,-0.45,-0.22,3.79,1.89,53.47,False
+"BUY, 3+ people, after a 30%+ fall","next 1,600",6 months,571,0.23,0.12,-2.12,-0.85,2.65,1.1,47.46,False
+"BUY, 3+ people, after a 30%+ fall","next 1,600",1 year,555,2.18,0.88,-1.19,-0.5,5.88,2.35,47.21,False
+"BUY, 3+ people, after a 30%+ fall","smallest 1,600",1 week,1375,1.38,4.29,1.48,3.27,1.29,2.88,52.58,False
+"BUY, 3+ people, after a 30%+ fall","smallest 1,600",1 month,1373,1.61,2.84,1.92,2.63,1.36,1.63,51.71,False
+"BUY, 3+ people, after a 30%+ fall","smallest 1,600",3 months,1372,2.56,2.29,3.17,2.26,2.07,1.27,50.29,False
+"BUY, 3+ people, after a 30%+ fall","smallest 1,600",6 months,1363,2.65,1.35,5.46,2.13,0.31,0.12,48.86,False
+"BUY, 3+ people, after a 30%+ fall","smallest 1,600",1 year,1337,3.83,1.44,6.18,2.11,1.78,0.43,46.82,False
+"BUY, 3+ people, after a 30%+ rise",all,1 week,852,0.54,1.74,0.88,2.32,0.12,0.24,49.88,False
+"BUY, 3+ people, after a 30%+ rise",all,1 month,848,0.8,1.4,1.42,2.7,0.03,0.02,50.94,False
+"BUY, 3+ people, after a 30%+ rise",all,3 months,848,2.16,1.85,2.57,2.25,1.63,0.74,48.11,False
+"BUY, 3+ people, after a 30%+ rise",all,6 months,840,3.29,2.08,3.21,1.39,3.39,1.68,47.74,False
+"BUY, 3+ people, after a 30%+ rise",all,1 year,810,3.28,1.51,1.44,0.55,5.97,2.04,46.91,False
+"BUY, 3+ people, after a 30%+ rise","next 1,600",1 week,215,0.27,0.64,,,,,49.77,False
+"BUY, 3+ people, after a 30%+ rise","next 1,600",1 month,212,-0.14,-0.15,,,,,48.11,False
+"BUY, 3+ people, after a 30%+ rise","next 1,600",3 months,212,-2.78,-1.68,,,,,38.68,False
+"BUY, 3+ people, after a 30%+ rise","next 1,600",6 months,209,0.54,0.34,,,,,42.58,False
+"BUY, 3+ people, after a 30%+ rise","next 1,600",1 year,203,1.16,0.79,,,,,45.32,False
+"BUY, 3+ people, after a 30%+ rise","smallest 1,600",1 week,591,0.9,2.12,1.23,2.02,0.48,0.85,50.08,False
+"BUY, 3+ people, after a 30%+ rise","smallest 1,600",1 month,590,1.64,2.15,1.87,2.14,1.35,1.02,51.69,False
+"BUY, 3+ people, after a 30%+ rise","smallest 1,600",3 months,590,3.07,2.33,3.59,2.34,2.41,1.09,52.37,False
+"BUY, 3+ people, after a 30%+ rise","smallest 1,600",6 months,585,5.36,2.35,5.9,1.86,4.67,1.46,49.91,False
+"BUY, 3+ people, after a 30%+ rise","smallest 1,600",1 year,562,4.3,1.77,0.79,0.31,9.42,2.88,48.4,False
+"BUY, officer, $100,000+, first by anyone in 2 years",all,1 week,1009,0.45,1.4,0.06,0.19,0.78,1.51,50.45,False
+"BUY, officer, $100,000+, first by anyone in 2 years",all,1 month,1002,0.78,1.36,1.04,1.34,0.55,0.66,49.4,False
+"BUY, officer, $100,000+, first by anyone in 2 years",all,3 months,997,0.78,0.79,0.91,0.89,0.66,0.41,48.85,False
+"BUY, officer, $100,000+, first by anyone in 2 years",all,6 months,983,0.87,0.64,2.14,2.31,-0.31,-0.13,48.02,False
+"BUY, officer, $100,000+, first by anyone in 2 years",all,1 year,942,0.21,0.09,1.61,0.64,-1.17,-0.33,46.6,False
+"BUY, officer, $100,000+, first by anyone in 2 years","biggest 1,000",1 week,204,0.2,0.52,,,,,43.63,False
+"BUY, officer, $100,000+, first by anyone in 2 years","biggest 1,000",1 month,203,0.64,0.77,,,,,44.33,False
+"BUY, officer, $100,000+, first by anyone in 2 years","biggest 1,000",3 months,202,0.0,0.0,,,,,48.02,False
+"BUY, officer, $100,000+, first by anyone in 2 years","biggest 1,000",6 months,202,0.39,0.17,,,,,49.01,False
+"BUY, officer, $100,000+, first by anyone in 2 years","biggest 1,000",1 year,192,1.66,0.54,,,,,45.31,False
+"BUY, officer, $100,000+, first by anyone in 2 years","next 1,600",1 week,505,0.53,1.71,-0.17,-0.5,1.03,2.36,51.88,False
+"BUY, officer, $100,000+, first by anyone in 2 years","next 1,600",1 month,501,0.14,0.21,-0.35,-0.49,0.5,0.52,47.5,False
+"BUY, officer, $100,000+, first by anyone in 2 years","next 1,600",3 months,499,0.5,0.43,1.17,0.81,-0.01,-0.0,48.1,False
+"BUY, officer, $100,000+, first by anyone in 2 years","next 1,600",6 months,489,-1.68,-0.93,0.79,0.59,-3.61,-1.27,45.4,False
+"BUY, officer, $100,000+, first by anyone in 2 years","next 1,600",1 year,472,-1.41,-0.48,2.21,0.77,-4.46,-1.05,47.03,False
+"BUY, officer, $100,000+, first by anyone in 2 years","smallest 1,600",1 week,300,1.88,2.17,,,3.68,2.84,52.67,False
+"BUY, officer, $100,000+, first by anyone in 2 years","smallest 1,600",1 month,298,3.54,2.17,,,4.73,2.35,56.04,False
+"BUY, officer, $100,000+, first by anyone in 2 years","smallest 1,600",3 months,296,3.53,2.01,,,4.12,1.67,50.68,False
+"BUY, officer, $100,000+, first by anyone in 2 years","smallest 1,600",6 months,292,3.88,1.0,,,,,51.71,False
+"BUY, officer, $100,000+, first by anyone in 2 years","smallest 1,600",1 year,278,3.16,0.86,,,,,46.76,False
+BUY while nobody sold that month,all,1 week,27929,0.41,7.48,0.42,6.75,0.4,4.41,50.23,False
+BUY while nobody sold that month,all,1 month,27783,0.42,3.79,0.5,3.65,0.33,1.92,49.41,False
+BUY while nobody sold that month,all,3 months,27662,0.63,2.8,0.81,3.02,0.45,1.23,48.39,False
+BUY while nobody sold that month,all,6 months,27350,0.81,2.18,1.25,3.05,0.33,0.56,47.72,False
+BUY while nobody sold that month,all,1 year,26676,1.6,3.24,1.88,2.66,1.28,1.97,46.99,False
+BUY while nobody sold that month,"biggest 1,000",1 week,2914,-0.16,-2.26,-0.14,-1.47,-0.18,-1.71,48.22,False
+BUY while nobody sold that month,"biggest 1,000",1 month,2893,-0.29,-1.65,-0.1,-0.51,-0.48,-1.7,49.12,False
+BUY while nobody sold that month,"biggest 1,000",3 months,2884,-0.4,-1.21,-0.27,-0.66,-0.53,-1.03,49.17,False
+BUY while nobody sold that month,"biggest 1,000",6 months,2849,-1.07,-1.83,-0.96,-1.7,-1.18,-1.12,47.21,False
+BUY while nobody sold that month,"biggest 1,000",1 year,2764,-1.28,-1.33,-1.72,-1.46,-0.77,-0.5,46.31,False
+BUY while nobody sold that month,"next 1,600",1 week,8523,0.22,3.07,0.24,2.94,0.2,1.7,50.73,False
+BUY while nobody sold that month,"next 1,600",1 month,8471,0.17,1.11,0.22,1.29,0.12,0.47,49.84,False
+BUY while nobody sold that month,"next 1,600",3 months,8429,0.28,0.82,0.13,0.35,0.42,0.77,47.78,False
+BUY while nobody sold that month,"next 1,600",6 months,8326,-0.03,-0.06,-0.27,-0.56,0.24,0.26,46.95,False
+BUY while nobody sold that month,"next 1,600",1 year,8119,-0.15,-0.19,-0.29,-0.37,0.01,0.01,45.94,False
+BUY while nobody sold that month,"smallest 1,600",1 week,16492,0.63,7.33,0.62,6.16,0.63,4.56,50.32,False
+BUY while nobody sold that month,"smallest 1,600",1 month,16419,0.67,4.49,0.7,3.83,0.63,2.69,49.24,False
+BUY while nobody sold that month,"smallest 1,600",3 months,16349,0.98,3.21,1.28,3.47,0.66,1.38,48.58,False
+BUY while nobody sold that month,"smallest 1,600",6 months,16175,1.49,2.69,2.26,3.59,0.66,0.76,48.2,False
+BUY while nobody sold that month,"smallest 1,600",1 year,15793,2.75,3.96,3.36,3.6,2.05,2.12,47.64,False
+"SELL without a plan, any",all,1 week,128596,-0.01,-0.42,-0.02,-0.66,0.0,0.01,48.07,False
+"SELL without a plan, any",all,1 month,128196,-0.04,-0.57,-0.01,-0.08,-0.07,-0.61,48.11,False
+"SELL without a plan, any",all,3 months,127849,0.1,0.6,0.06,0.36,0.14,0.49,47.56,False
+"SELL without a plan, any",all,6 months,126233,0.3,0.99,0.38,1.37,0.22,0.4,46.77,False
+"SELL without a plan, any",all,1 year,122398,0.63,1.11,1.0,2.21,0.21,0.2,46.03,False
+"SELL without a plan, any","biggest 1,000",1 week,40216,0.04,1.58,0.02,0.65,0.06,1.47,49.04,False
+"SELL without a plan, any","biggest 1,000",1 month,40079,0.05,0.84,0.02,0.28,0.09,0.82,49.5,False
+"SELL without a plan, any","biggest 1,000",3 months,39981,0.16,1.03,0.08,0.6,0.26,0.86,49.12,False
+"SELL without a plan, any","biggest 1,000",6 months,39541,0.36,1.23,0.23,1.12,0.51,0.9,48.32,False
+"SELL without a plan, any","biggest 1,000",1 year,38381,0.76,1.39,0.58,1.43,0.97,0.9,47.52,False
+"SELL without a plan, any","next 1,600",1 week,61052,0.0,0.0,-0.01,-0.45,0.02,0.38,48.15,False
+"SELL without a plan, any","next 1,600",1 month,60874,-0.03,-0.34,0.05,0.65,-0.11,-0.78,48.27,False
+"SELL without a plan, any","next 1,600",3 months,60739,0.21,1.06,0.24,1.23,0.19,0.52,47.6,False
+"SELL without a plan, any","next 1,600",6 months,59977,0.46,1.21,0.64,1.71,0.27,0.4,46.85,False
+"SELL without a plan, any","next 1,600",1 year,58195,0.92,1.27,1.62,2.59,0.11,0.08,45.99,False
+"SELL without a plan, any","smallest 1,600",1 week,27328,-0.08,-1.72,-0.05,-0.94,-0.11,-1.45,46.46,False
+"SELL without a plan, any","smallest 1,600",1 month,27243,-0.19,-1.63,-0.13,-1.17,-0.25,-1.21,45.73,False
+"SELL without a plan, any","smallest 1,600",3 months,27129,-0.32,-1.42,-0.37,-1.34,-0.28,-0.76,45.18,False
+"SELL without a plan, any","smallest 1,600",6 months,26715,-0.17,-0.43,0.08,0.17,-0.44,-0.69,44.28,False
+"SELL without a plan, any","smallest 1,600",1 year,25822,-0.21,-0.32,0.35,0.57,-0.85,-0.75,43.92,False
+"SELL without a plan, $1 million or more",all,1 week,48201,0.02,0.76,-0.03,-0.97,0.08,1.78,48.63,False
+"SELL without a plan, $1 million or more",all,1 month,48040,0.07,0.72,-0.03,-0.32,0.17,1.09,48.85,False
+"SELL without a plan, $1 million or more",all,3 months,47921,0.3,1.16,0.13,0.45,0.47,1.12,48.3,False
+"SELL without a plan, $1 million or more",all,6 months,47264,0.61,1.25,0.6,1.2,0.63,0.73,47.85,False
+"SELL without a plan, $1 million or more",all,1 year,45638,1.23,1.37,1.29,1.56,1.17,0.72,46.86,False
+"SELL without a plan, $1 million or more","biggest 1,000",1 week,24576,0.09,2.36,0.01,0.2,0.16,2.77,49.25,False
+"SELL without a plan, $1 million or more","biggest 1,000",1 month,24488,0.18,1.96,0.05,0.52,0.31,2.02,50.04,False
+"SELL without a plan, $1 million or more","biggest 1,000",3 months,24433,0.29,1.26,0.06,0.32,0.53,1.27,49.0,False
+"SELL without a plan, $1 million or more","biggest 1,000",6 months,24155,0.63,1.48,0.37,1.04,0.9,1.15,48.6,False
+"SELL without a plan, $1 million or more","biggest 1,000",1 year,23393,1.43,1.88,0.99,1.69,1.95,1.35,47.89,False
+"SELL without a plan, $1 million or more","next 1,600",1 week,20829,-0.02,-0.47,-0.07,-1.13,0.03,0.39,48.35,False
+"SELL without a plan, $1 million or more","next 1,600",1 month,20766,0.01,0.06,-0.1,-0.67,0.11,0.54,47.85,False
+"SELL without a plan, $1 million or more","next 1,600",3 months,20720,0.28,0.86,0.12,0.28,0.45,0.92,47.74,False
+"SELL without a plan, $1 million or more","next 1,600",6 months,20398,0.63,0.99,0.83,1.13,0.41,0.4,47.21,False
+"SELL without a plan, $1 million or more","next 1,600",1 year,19649,1.05,0.92,1.89,1.56,0.08,0.04,45.94,False
+"SELL without a plan, $1 million or more","smallest 1,600",1 week,2796,-0.21,-1.26,-0.05,-0.26,-0.35,-1.45,45.35,False
+"SELL without a plan, $1 million or more","smallest 1,600",1 month,2786,-0.55,-1.58,-0.38,-0.82,-0.72,-1.38,45.94,False
+"SELL without a plan, $1 million or more","smallest 1,600",3 months,2768,0.32,0.48,0.22,0.28,0.42,0.39,46.35,False
+"SELL without a plan, $1 million or more","smallest 1,600",6 months,2711,0.41,0.5,0.55,0.45,0.27,0.24,46.0,False
+"SELL without a plan, $1 million or more","smallest 1,600",1 year,2596,-0.69,-0.45,-2.58,-1.5,1.44,0.64,44.45,False
+"SELL without a plan, $10 million or more",all,1 week,8048,0.06,0.83,-0.02,-0.26,0.14,1.07,48.82,False
+"SELL without a plan, $10 million or more",all,1 month,8002,0.06,0.35,0.25,1.63,-0.14,-0.51,49.69,False
+"SELL without a plan, $10 million or more",all,3 months,7973,0.49,1.25,0.42,1.05,0.57,0.83,48.63,False
+"SELL without a plan, $10 million or more",all,6 months,7829,0.79,1.0,0.83,1.09,0.74,0.53,47.21,False
+"SELL without a plan, $10 million or more",all,1 year,7469,1.44,1.05,1.32,0.93,1.58,0.65,46.89,False
+"SELL without a plan, $10 million or more","biggest 1,000",1 week,5395,0.13,1.6,-0.01,-0.16,0.27,2.01,49.29,False
+"SELL without a plan, $10 million or more","biggest 1,000",1 month,5360,0.2,1.1,0.3,1.78,0.1,0.3,50.21,False
+"SELL without a plan, $10 million or more","biggest 1,000",3 months,5345,0.61,1.42,0.27,0.7,0.96,1.25,49.34,False
+"SELL without a plan, $10 million or more","biggest 1,000",6 months,5272,0.91,1.03,0.45,0.61,1.4,0.86,47.15,False
+"SELL without a plan, $10 million or more","biggest 1,000",1 year,5029,2.2,1.39,1.34,0.92,3.19,1.1,47.64,False
+"SELL without a plan, $10 million or more","next 1,600",1 week,2324,-0.24,-1.45,-0.12,-0.64,-0.35,-1.32,47.89,False
+"SELL without a plan, $10 million or more","next 1,600",1 month,2313,-0.35,-1.35,0.1,0.33,-0.79,-1.96,49.29,False
+"SELL without a plan, $10 million or more","next 1,600",3 months,2301,0.16,0.23,0.53,0.71,-0.21,-0.18,47.33,False
+"SELL without a plan, $10 million or more","next 1,600",6 months,2237,0.09,0.08,1.21,0.93,-1.06,-0.63,47.79,False
+"SELL without a plan, $10 million or more","next 1,600",1 year,2129,-0.3,-0.19,1.76,1.22,-2.57,-1.03,45.94,False
+"SELL without a plan, $10 million or more","smallest 1,600",1 week,329,-0.61,-1.2,,,-0.81,-1.05,47.72,False
+"SELL without a plan, $10 million or more","smallest 1,600",1 month,329,-0.3,-0.32,,,-0.97,-0.77,44.07,False
+"SELL without a plan, $10 million or more","smallest 1,600",3 months,327,-0.58,-0.29,,,-1.91,-0.65,46.18,False
+"SELL without a plan, $10 million or more","smallest 1,600",6 months,320,-0.63,-0.2,,,-0.64,-0.12,44.06,False
+"SELL without a plan, $10 million or more","smallest 1,600",1 year,311,0.47,0.1,,,-3.51,-0.49,41.16,False
+SELL by an officer without a plan,all,1 week,106201,0.01,0.71,-0.0,-0.15,0.03,1.13,48.21,False
+SELL by an officer without a plan,all,1 month,105901,-0.02,-0.23,0.0,0.0,-0.03,-0.27,48.17,False
+SELL by an officer without a plan,all,3 months,105632,0.12,0.63,0.09,0.52,0.14,0.43,47.56,False
+SELL by an officer without a plan,all,6 months,104354,0.33,0.97,0.45,1.51,0.2,0.32,46.79,False
+SELL by an officer without a plan,all,1 year,101141,0.58,0.9,1.05,2.06,0.03,0.03,45.92,False
+SELL by an officer without a plan,"biggest 1,000",1 week,35407,0.03,1.15,0.02,0.74,0.04,0.89,49.05,False
+SELL by an officer without a plan,"biggest 1,000",1 month,35291,0.06,0.86,0.05,0.72,0.07,0.59,49.47,False
+SELL by an officer without a plan,"biggest 1,000",3 months,35211,0.18,1.0,0.08,0.6,0.27,0.83,49.08,False
+SELL by an officer without a plan,"biggest 1,000",6 months,34842,0.38,1.18,0.29,1.33,0.48,0.76,48.24,False
+SELL by an officer without a plan,"biggest 1,000",1 year,33813,0.76,1.32,0.7,1.65,0.83,0.73,47.42,False
+SELL by an officer without a plan,"next 1,600",1 week,50563,0.03,0.97,0.01,0.31,0.05,0.98,48.36,False
+SELL by an officer without a plan,"next 1,600",1 month,50438,-0.0,-0.0,0.05,0.53,-0.05,-0.37,48.3,False
+SELL by an officer without a plan,"next 1,600",3 months,50329,0.29,1.26,0.32,1.44,0.26,0.64,47.65,False
+SELL by an officer without a plan,"next 1,600",6 months,49729,0.54,1.27,0.72,1.85,0.34,0.45,46.92,False
+SELL by an officer without a plan,"next 1,600",1 year,48256,1.0,1.23,1.75,2.52,0.14,0.1,45.92,False
+SELL by an officer without a plan,"smallest 1,600",1 week,20231,-0.06,-1.04,-0.08,-1.14,-0.04,-0.43,46.37,False
+SELL by an officer without a plan,"smallest 1,600",1 month,20172,-0.23,-1.64,-0.19,-1.52,-0.26,-1.05,45.55,False
+SELL by an officer without a plan,"smallest 1,600",3 months,20092,-0.51,-1.92,-0.46,-1.44,-0.56,-1.31,44.65,False
+SELL by an officer without a plan,"smallest 1,600",6 months,19783,-0.31,-0.69,0.15,0.26,-0.8,-1.14,43.92,False
+SELL by an officer without a plan,"smallest 1,600",1 year,19072,-0.85,-1.06,0.12,0.15,-1.97,-1.45,43.23,False
+"SELL without a plan, 3+ people in a month",all,1 week,51941,0.06,1.53,-0.01,-0.26,0.13,1.97,48.63,False
+"SELL without a plan, 3+ people in a month",all,1 month,51813,0.01,0.1,-0.02,-0.17,0.05,0.22,48.63,False
+"SELL without a plan, 3+ people in a month",all,3 months,51670,0.25,0.75,0.07,0.22,0.43,0.75,47.99,False
+"SELL without a plan, 3+ people in a month",all,6 months,51002,0.59,0.94,0.54,0.94,0.65,0.56,47.16,False
+"SELL without a plan, 3+ people in a month",all,1 year,49334,1.28,1.13,1.49,1.65,1.05,0.48,46.57,False
+"SELL without a plan, 3+ people in a month","biggest 1,000",1 week,20187,0.07,1.45,0.02,0.53,0.12,1.36,49.39,False
+"SELL without a plan, 3+ people in a month","biggest 1,000",1 month,20129,0.06,0.49,0.05,0.48,0.07,0.3,49.42,False
+"SELL without a plan, 3+ people in a month","biggest 1,000",3 months,20087,0.32,1.01,0.19,0.75,0.45,0.78,49.16,False
+"SELL without a plan, 3+ people in a month","biggest 1,000",6 months,19886,0.63,1.07,0.51,1.22,0.75,0.67,48.21,False
+"SELL without a plan, 3+ people in a month","biggest 1,000",1 year,19270,1.77,1.62,1.32,1.71,2.29,1.07,47.97,False
+"SELL without a plan, 3+ people in a month","next 1,600",1 week,25203,0.07,1.44,-0.01,-0.22,0.16,2.03,48.49,False
+"SELL without a plan, 3+ people in a month","next 1,600",1 month,25156,0.03,0.19,-0.03,-0.19,0.09,0.36,48.76,False
+"SELL without a plan, 3+ people in a month","next 1,600",3 months,25095,0.38,0.96,0.25,0.6,0.51,0.76,47.99,False
+"SELL without a plan, 3+ people in a month","next 1,600",6 months,24776,0.74,0.95,0.84,1.06,0.63,0.46,47.28,False
+"SELL without a plan, 3+ people in a month","next 1,600",1 year,24019,1.21,0.91,2.24,1.81,0.01,0.01,46.43,False
+"SELL without a plan, 3+ people in a month","smallest 1,600",1 week,6551,-0.01,-0.11,-0.08,-0.69,0.06,0.4,46.82,False
+"SELL without a plan, 3+ people in a month","smallest 1,600",1 month,6528,-0.27,-1.11,-0.33,-1.27,-0.2,-0.5,45.66,False
+"SELL without a plan, 3+ people in a month","smallest 1,600",3 months,6488,-0.83,-1.65,-1.32,-2.3,-0.32,-0.39,44.34,False
+"SELL without a plan, 3+ people in a month","smallest 1,600",6 months,6340,-0.47,-0.61,-0.83,-0.94,-0.1,-0.07,43.39,False
+"SELL without a plan, 3+ people in a month","smallest 1,600",1 year,6045,-0.38,-0.26,-1.17,-0.99,0.55,0.2,42.63,False
+"SELL without a plan, 5+ people in a month",all,1 week,21694,0.02,0.39,0.01,0.28,0.03,0.3,49.43,False
+"SELL without a plan, 5+ people in a month",all,1 month,21660,0.03,0.17,0.03,0.24,0.02,0.07,49.48,False
+"SELL without a plan, 5+ people in a month",all,3 months,21613,0.09,0.19,-0.01,-0.03,0.19,0.22,48.22,False
+"SELL without a plan, 5+ people in a month",all,6 months,21355,0.31,0.36,0.38,0.48,0.23,0.15,47.11,False
+"SELL without a plan, 5+ people in a month",all,1 year,20628,1.12,0.68,1.5,1.14,0.68,0.21,46.33,False
+"SELL without a plan, 5+ people in a month","biggest 1,000",1 week,9723,0.1,1.63,0.08,1.58,0.12,1.06,50.13,False
+"SELL without a plan, 5+ people in a month","biggest 1,000",1 month,9705,0.19,1.23,0.17,1.25,0.22,0.75,50.47,False
+"SELL without a plan, 5+ people in a month","biggest 1,000",3 months,9692,0.33,0.76,0.21,0.6,0.46,0.56,49.43,False
+"SELL without a plan, 5+ people in a month","biggest 1,000",6 months,9592,0.7,0.82,0.47,0.76,0.95,0.58,48.18,False
+"SELL without a plan, 5+ people in a month","biggest 1,000",1 year,9274,2.16,1.38,1.18,1.16,3.3,1.07,47.88,False
+"SELL without a plan, 5+ people in a month","next 1,600",1 week,10137,-0.02,-0.25,0.01,0.07,-0.05,-0.32,49.29,False
+"SELL without a plan, 5+ people in a month","next 1,600",1 month,10124,0.03,0.14,-0.02,-0.09,0.08,0.2,49.49,False
+"SELL without a plan, 5+ people in a month","next 1,600",3 months,10101,0.13,0.22,0.09,0.15,0.17,0.16,47.87,False
+"SELL without a plan, 5+ people in a month","next 1,600",6 months,9979,0.28,0.27,0.64,0.57,-0.1,-0.06,47.02,False
+"SELL without a plan, 5+ people in a month","next 1,600",1 year,9661,0.79,0.4,2.5,1.38,-1.19,-0.34,45.66,False
+"SELL without a plan, 5+ people in a month","smallest 1,600",1 week,1834,-0.1,-0.39,-0.23,-0.83,0.03,0.07,46.46,False
+"SELL without a plan, 5+ people in a month","smallest 1,600",1 month,1831,-0.57,-1.28,-0.7,-1.36,-0.44,-0.61,44.18,False
+"SELL without a plan, 5+ people in a month","smallest 1,600",3 months,1820,-1.44,-1.55,-2.8,-3.06,-0.07,-0.05,43.68,False
+"SELL without a plan, 5+ people in a month","smallest 1,600",6 months,1784,-1.5,-1.14,-2.24,-1.55,-0.72,-0.33,41.93,False
+"SELL without a plan, 5+ people in a month","smallest 1,600",1 year,1693,-2.14,-1.15,-3.06,-2.03,-1.12,-0.3,41.64,False
+"SELL without a plan, 1%+ of the company",all,1 week,2396,-0.23,-1.33,-0.08,-0.45,-0.39,-1.29,46.62,False
+"SELL without a plan, 1%+ of the company",all,1 month,2391,-0.39,-1.07,0.04,0.1,-0.84,-1.4,48.14,False
+"SELL without a plan, 1%+ of the company",all,3 months,2382,0.91,1.17,0.5,0.5,1.36,1.15,46.56,False
+"SELL without a plan, 1%+ of the company",all,6 months,2350,0.51,0.5,-0.17,-0.12,1.28,0.92,47.11,False
+"SELL without a plan, 1%+ of the company",all,1 year,2285,-0.07,-0.04,-1.83,-0.97,2.05,0.77,45.25,False
+"SELL without a plan, 1%+ of the company","biggest 1,000",1 week,229,0.23,0.99,0.36,1.2,,,48.03,False
+"SELL without a plan, 1%+ of the company","biggest 1,000",1 month,229,1.08,1.56,1.46,1.58,,,55.46,False
+"SELL without a plan, 1%+ of the company","biggest 1,000",3 months,229,1.08,0.86,0.78,0.51,,,49.78,False
+"SELL without a plan, 1%+ of the company","biggest 1,000",6 months,227,1.71,0.74,0.86,0.31,,,52.86,False
+"SELL without a plan, 1%+ of the company","biggest 1,000",1 year,226,4.14,1.57,4.34,1.32,,,52.21,False
+"SELL without a plan, 1%+ of the company","next 1,600",1 week,1176,-0.43,-1.9,-0.4,-1.74,-0.45,-1.15,47.45,False
+"SELL without a plan, 1%+ of the company","next 1,600",1 month,1172,-1.04,-2.61,-0.51,-1.2,-1.6,-2.38,48.98,False
+"SELL without a plan, 1%+ of the company","next 1,600",3 months,1169,0.55,0.65,1.04,0.81,0.04,0.03,47.56,False
+"SELL without a plan, 1%+ of the company","next 1,600",6 months,1152,0.22,0.16,1.83,0.99,-1.54,-0.72,49.39,False
+"SELL without a plan, 1%+ of the company","next 1,600",1 year,1123,1.4,0.57,2.88,1.17,-0.38,-0.08,47.46,False
+"SELL without a plan, 1%+ of the company","smallest 1,600",1 week,991,-0.13,-0.4,0.32,0.92,-0.65,-1.16,45.31,False
+"SELL without a plan, 1%+ of the company","smallest 1,600",1 month,990,-0.01,-0.02,0.74,0.7,-0.89,-0.71,45.45,False
+"SELL without a plan, 1%+ of the company","smallest 1,600",3 months,984,1.37,0.84,1.15,0.58,1.64,0.6,44.61,False
+"SELL without a plan, 1%+ of the company","smallest 1,600",6 months,971,0.46,0.21,-1.08,-0.44,2.3,0.64,43.05,False
+"SELL without a plan, 1%+ of the company","smallest 1,600",1 year,936,-0.39,-0.12,-6.33,-2.19,7.45,1.78,40.92,False
+"SELL without a plan, first by anyone in 2 years",all,1 week,2878,-0.55,-2.83,-0.51,-1.91,-0.58,-2.09,46.35,False
+"SELL without a plan, first by anyone in 2 years",all,1 month,2867,-0.9,-2.22,-1.13,-2.39,-0.69,-1.09,43.46,False
+"SELL without a plan, first by anyone in 2 years",all,3 months,2853,-1.52,-2.0,-1.4,-1.62,-1.63,-1.33,42.87,False
+"SELL without a plan, first by anyone in 2 years",all,6 months,2813,-2.36,-2.46,-2.01,-1.52,-2.68,-1.95,43.12,False
+"SELL without a plan, first by anyone in 2 years",all,1 year,2734,-2.87,-3.29,-2.73,-3.3,-3.0,-1.96,41.59,False
+"SELL without a plan, first by anyone in 2 years","biggest 1,000",1 week,146,,,,,,,47.26,False
+"SELL without a plan, first by anyone in 2 years","biggest 1,000",1 month,145,,,,,,,51.03,False
+"SELL without a plan, first by anyone in 2 years","biggest 1,000",3 months,145,,,,,,,48.28,False
+"SELL without a plan, first by anyone in 2 years","biggest 1,000",6 months,143,,,,,,,47.55,False
+"SELL without a plan, first by anyone in 2 years","biggest 1,000",1 year,140,,,,,,,40.71,False
+"SELL without a plan, first by anyone in 2 years","next 1,600",1 week,843,0.13,0.51,0.11,0.34,0.15,0.39,49.11,False
+"SELL without a plan, first by anyone in 2 years","next 1,600",1 month,841,-0.34,-0.56,-0.53,-1.0,-0.18,-0.18,43.88,False
+"SELL without a plan, first by anyone in 2 years","next 1,600",3 months,838,-2.04,-1.96,-1.54,-1.89,-2.45,-1.37,42.72,False
+"SELL without a plan, first by anyone in 2 years","next 1,600",6 months,826,-2.31,-1.29,-2.1,-1.78,-2.5,-0.76,44.31,False
+"SELL without a plan, first by anyone in 2 years","next 1,600",1 year,805,-4.58,-1.89,-1.37,-0.64,-7.47,-1.91,41.86,False
+"SELL without a plan, first by anyone in 2 years","smallest 1,600",1 week,1889,-0.69,-3.1,-0.67,-1.95,-0.7,-2.43,45.05,False
+"SELL without a plan, first by anyone in 2 years","smallest 1,600",1 month,1881,-1.05,-2.0,-1.14,-1.68,-0.97,-1.23,42.69,False
+"SELL without a plan, first by anyone in 2 years","smallest 1,600",3 months,1870,-0.97,-1.06,-1.0,-0.81,-0.94,-0.7,42.51,False
+"SELL without a plan, first by anyone in 2 years","smallest 1,600",6 months,1844,-1.21,-0.96,-1.06,-0.56,-1.35,-0.82,42.25,False
+"SELL without a plan, first by anyone in 2 years","smallest 1,600",1 year,1789,-0.73,-0.46,-1.79,-1.22,0.36,0.13,41.53,False
+"SELL without a plan, not a yearly habit",all,1 week,120548,-0.0,-0.12,-0.02,-0.64,0.01,0.36,48.02,False
+"SELL without a plan, not a yearly habit",all,1 month,120177,-0.03,-0.42,-0.01,-0.09,-0.05,-0.43,48.13,False
+"SELL without a plan, not a yearly habit",all,3 months,119865,0.08,0.52,0.03,0.21,0.14,0.48,47.43,False
+"SELL without a plan, not a yearly habit",all,6 months,118369,0.28,0.92,0.33,1.21,0.22,0.4,46.7,False
+"SELL without a plan, not a yearly habit",all,1 year,114869,0.59,1.04,0.93,2.07,0.21,0.19,45.87,False
+"SELL without a plan, not a yearly habit","biggest 1,000",1 week,37271,0.05,1.96,-0.0,-0.03,0.11,2.3,49.0,False
+"SELL without a plan, not a yearly habit","biggest 1,000",1 month,37141,0.06,0.88,0.02,0.31,0.1,0.84,49.51,False
+"SELL without a plan, not a yearly habit","biggest 1,000",3 months,37056,0.17,1.13,0.05,0.36,0.3,1.09,48.98,False
+"SELL without a plan, not a yearly habit","biggest 1,000",6 months,36649,0.33,1.18,0.13,0.68,0.55,1.02,48.21,False
+"SELL without a plan, not a yearly habit","biggest 1,000",1 year,35604,0.64,1.24,0.39,1.06,0.92,0.92,47.27,False
+"SELL without a plan, not a yearly habit","next 1,600",1 week,57111,0.0,0.0,-0.0,-0.05,0.0,0.05,48.08,False
+"SELL without a plan, not a yearly habit","next 1,600",1 month,56947,-0.0,-0.05,0.05,0.67,-0.06,-0.44,48.35,False
+"SELL without a plan, not a yearly habit","next 1,600",3 months,56821,0.22,1.08,0.23,1.22,0.21,0.57,47.54,False
+"SELL without a plan, not a yearly habit","next 1,600",6 months,56118,0.48,1.24,0.64,1.69,0.31,0.45,46.89,False
+"SELL without a plan, not a yearly habit","next 1,600",1 year,54495,1.0,1.35,1.66,2.62,0.23,0.18,45.95,False
+"SELL without a plan, not a yearly habit","smallest 1,600",1 week,26166,-0.08,-1.53,-0.05,-0.92,-0.1,-1.22,46.48,False
+"SELL without a plan, not a yearly habit","smallest 1,600",1 month,26089,-0.19,-1.66,-0.15,-1.23,-0.24,-1.19,45.71,False
+"SELL without a plan, not a yearly habit","smallest 1,600",3 months,25988,-0.38,-1.72,-0.42,-1.58,-0.34,-0.96,44.99,False
+"SELL without a plan, not a yearly habit","smallest 1,600",6 months,25602,-0.25,-0.65,0.01,0.01,-0.52,-0.85,44.11,False
+"SELL without a plan, not a yearly habit","smallest 1,600",1 year,24770,-0.37,-0.59,0.19,0.3,-1.02,-0.92,43.7,False
+"SELL without a plan, a yearly habit",all,1 week,28969,-0.01,-0.19,-0.07,-1.54,0.05,0.83,48.91,False
+"SELL without a plan, a yearly habit",all,1 month,28893,0.04,0.38,0.08,0.68,0.01,0.05,49.03,False
+"SELL without a plan, a yearly habit",all,3 months,28804,0.44,1.41,0.52,1.91,0.37,0.68,48.71,False
+"SELL without a plan, a yearly habit",all,6 months,28456,0.99,1.69,1.24,2.26,0.75,0.74,48.29,False
+"SELL without a plan, a yearly habit",all,1 year,27302,1.57,1.55,2.11,2.25,1.03,0.58,47.8,False
+"SELL without a plan, a yearly habit","biggest 1,000",1 week,12385,0.04,0.77,0.01,0.26,0.05,0.75,49.78,False
+"SELL without a plan, a yearly habit","biggest 1,000",1 month,12354,0.13,0.99,0.14,1.01,0.12,0.56,50.33,False
+"SELL without a plan, a yearly habit","biggest 1,000",3 months,12325,0.58,1.74,0.49,1.79,0.67,1.14,49.74,False
+"SELL without a plan, a yearly habit","biggest 1,000",6 months,12210,1.05,1.7,0.99,1.74,1.1,1.03,49.27,False
+"SELL without a plan, a yearly habit","biggest 1,000",1 year,11750,1.85,1.5,1.7,1.45,2.02,0.93,49.11,False
+"SELL without a plan, a yearly habit","next 1,600",1 week,13560,0.02,0.38,-0.08,-1.2,0.12,1.2,49.01,False
+"SELL without a plan, a yearly habit","next 1,600",1 month,13528,-0.03,-0.18,0.03,0.18,-0.08,-0.29,48.46,False
+"SELL without a plan, a yearly habit","next 1,600",3 months,13496,0.32,0.83,0.54,1.48,0.13,0.19,48.29,False
+"SELL without a plan, a yearly habit","next 1,600",6 months,13341,0.82,1.1,1.4,1.77,0.27,0.22,47.96,False
+"SELL without a plan, a yearly habit","next 1,600",1 year,12822,0.98,0.83,2.2,1.63,-0.25,-0.14,46.9,False
+"SELL without a plan, a yearly habit","smallest 1,600",1 week,3024,-0.34,-2.46,-0.51,-2.35,-0.19,-1.1,44.87,False
+"SELL without a plan, a yearly habit","smallest 1,600",1 month,3011,0.03,0.09,-0.13,-0.3,0.17,0.39,46.3,False
+"SELL without a plan, a yearly habit","smallest 1,600",3 months,2983,0.29,0.39,0.37,0.49,0.22,0.18,46.33,False
+"SELL without a plan, a yearly habit","smallest 1,600",6 months,2905,1.64,1.51,1.83,1.4,1.46,0.85,45.68,False
+"SELL without a plan, a yearly habit","smallest 1,600",1 year,2730,3.05,1.79,4.43,2.07,1.65,0.66,46.34,False
+SELL after the stock fell 30%+ in a year,all,1 week,10256,0.01,0.13,0.04,0.28,-0.02,-0.16,48.04,False
+SELL after the stock fell 30%+ in a year,all,1 month,10226,-0.3,-1.24,-0.33,-1.05,-0.26,-0.72,46.24,False
+SELL after the stock fell 30%+ in a year,all,3 months,10172,-0.35,-0.68,-0.69,-1.19,0.01,0.01,45.56,False
+SELL after the stock fell 30%+ in a year,all,6 months,10030,0.02,0.02,-0.17,-0.19,0.22,0.14,43.91,False
+SELL after the stock fell 30%+ in a year,all,1 year,9611,-0.92,-0.52,-0.94,-0.49,-0.91,-0.29,42.31,False
+SELL after the stock fell 30%+ in a year,"biggest 1,000",1 week,1343,0.22,1.21,0.17,0.7,0.25,1.0,49.89,False
+SELL after the stock fell 30%+ in a year,"biggest 1,000",1 month,1337,-0.28,-0.62,-0.16,-0.27,-0.35,-0.57,47.87,False
+SELL after the stock fell 30%+ in a year,"biggest 1,000",3 months,1329,-0.23,-0.21,0.19,0.28,-0.49,-0.28,48.38,False
+SELL after the stock fell 30%+ in a year,"biggest 1,000",6 months,1295,-0.25,-0.12,-1.31,-0.88,0.42,0.13,46.8,False
+SELL after the stock fell 30%+ in a year,"biggest 1,000",1 year,1231,0.13,0.04,-1.35,-1.04,1.15,0.22,46.87,False
+SELL after the stock fell 30%+ in a year,"next 1,600",1 week,4504,-0.11,-0.94,-0.04,-0.21,-0.18,-1.18,47.96,False
+SELL after the stock fell 30%+ in a year,"next 1,600",1 month,4491,-0.12,-0.4,-0.05,-0.13,-0.17,-0.43,47.21,False
+SELL after the stock fell 30%+ in a year,"next 1,600",3 months,4472,-0.14,-0.2,0.21,0.27,-0.48,-0.41,46.96,False
+SELL after the stock fell 30%+ in a year,"next 1,600",6 months,4420,0.1,0.08,0.57,0.42,-0.36,-0.17,44.68,False
+SELL after the stock fell 30%+ in a year,"next 1,600",1 year,4215,-0.39,-0.16,1.76,0.67,-2.64,-0.66,42.63,False
+SELL after the stock fell 30%+ in a year,"smallest 1,600",1 week,4409,-0.0,-0.02,-0.1,-0.43,0.09,0.6,47.56,False
+SELL after the stock fell 30%+ in a year,"smallest 1,600",1 month,4398,-0.66,-2.06,-0.93,-2.04,-0.4,-0.88,44.77,False
+SELL after the stock fell 30%+ in a year,"smallest 1,600",3 months,4371,-0.78,-1.2,-1.82,-2.08,0.28,0.31,43.26,False
+SELL after the stock fell 30%+ in a year,"smallest 1,600",6 months,4315,0.17,0.15,-0.47,-0.25,0.84,0.68,42.25,False
+SELL after the stock fell 30%+ in a year,"smallest 1,600",1 year,4165,-0.38,-0.17,-1.06,-0.32,0.39,0.14,40.62,False
+SELL after it rose 50%+ in a year,all,1 week,29588,0.02,0.4,-0.02,-0.28,0.07,0.79,48.21,False
+SELL after it rose 50%+ in a year,all,1 month,29500,-0.0,-0.01,-0.06,-0.32,0.05,0.22,47.45,False
+SELL after it rose 50%+ in a year,all,3 months,29412,0.3,0.84,0.19,0.41,0.41,0.79,46.46,False
+SELL after it rose 50%+ in a year,all,6 months,28874,0.67,1.15,0.72,0.99,0.61,0.69,45.06,False
+SELL after it rose 50%+ in a year,all,1 year,27698,1.35,1.12,0.87,0.69,1.91,0.93,44.34,False
+SELL after it rose 50%+ in a year,"biggest 1,000",1 week,7894,0.07,0.88,0.06,0.62,0.08,0.64,49.06,False
+SELL after it rose 50%+ in a year,"biggest 1,000",1 month,7873,0.16,0.86,0.31,1.21,0.0,0.0,49.0,False
+SELL after it rose 50%+ in a year,"biggest 1,000",3 months,7848,0.56,1.34,0.68,1.27,0.44,0.68,48.27,False
+SELL after it rose 50%+ in a year,"biggest 1,000",6 months,7704,1.21,1.54,1.28,1.36,1.13,0.88,46.34,False
+SELL after it rose 50%+ in a year,"biggest 1,000",1 year,7373,2.93,1.91,2.62,1.67,3.28,1.21,45.92,False
+SELL after it rose 50%+ in a year,"next 1,600",1 week,15197,0.08,1.06,-0.0,-0.03,0.17,1.41,48.5,False
+SELL after it rose 50%+ in a year,"next 1,600",1 month,15155,-0.03,-0.16,-0.08,-0.32,0.01,0.05,47.64,False
+SELL after it rose 50%+ in a year,"next 1,600",3 months,15117,0.7,1.6,0.67,1.18,0.73,1.12,46.7,False
+SELL after it rose 50%+ in a year,"next 1,600",6 months,14845,1.39,1.99,1.43,1.61,1.35,1.28,45.79,False
+SELL after it rose 50%+ in a year,"next 1,600",1 year,14271,1.96,1.33,1.58,0.96,2.41,1.0,44.71,False
+SELL after it rose 50%+ in a year,"smallest 1,600",1 week,6497,-0.21,-1.53,-0.05,-0.3,-0.37,-1.67,46.48,False
+SELL after it rose 50%+ in a year,"smallest 1,600",1 month,6472,-0.27,-0.88,-0.37,-1.35,-0.17,-0.3,45.1,False
+SELL after it rose 50%+ in a year,"smallest 1,600",3 months,6447,-1.07,-2.09,-1.26,-1.74,-0.88,-1.21,43.69,False
+SELL after it rose 50%+ in a year,"smallest 1,600",6 months,6325,-1.9,-2.17,-1.25,-0.97,-2.6,-2.33,41.77,False
+SELL after it rose 50%+ in a year,"smallest 1,600",1 year,6054,-2.24,-1.69,-2.07,-0.98,-2.45,-1.67,41.54,False
+SELL by a plan made earlier,all,1 week,1605,,,,,,,53.71,False
+SELL by a plan made earlier,all,1 month,1321,,,,,,,47.39,False
+SELL by a plan made earlier,all,3 months,821,,,,,,,48.84,False
+SELL by a plan made earlier,"biggest 1,000",1 week,566,,,,,,,50.71,False
+SELL by a plan made earlier,"biggest 1,000",1 month,460,,,,,,,45.87,False
+SELL by a plan made earlier,"biggest 1,000",3 months,277,,,,,,,47.29,False
+SELL by a plan made earlier,"next 1,600",1 week,750,,,,,,,54.4,False
+SELL by a plan made earlier,"next 1,600",1 month,628,,,,,,,46.66,False
+SELL by a plan made earlier,"next 1,600",3 months,397,,,,,,,49.12,False
+SELL by a plan made earlier,"smallest 1,600",1 week,289,,,,,,,57.79,False
+SELL by a plan made earlier,"smallest 1,600",1 month,233,,,,,,,52.36,False
+SELL by a plan made earlier,"smallest 1,600",3 months,147,,,,,,,51.02,False
+"STOPPED: sold most months, now silent for 3",all,1 week,6461,-0.15,-2.0,-0.08,-0.95,-0.22,-1.77,47.81,False
+"STOPPED: sold most months, now silent for 3",all,1 month,6421,-0.18,-0.99,-0.15,-0.89,-0.21,-0.67,46.47,False
+"STOPPED: sold most months, now silent for 3",all,3 months,6359,-0.09,-0.32,-0.28,-0.83,0.09,0.2,47.76,False
+"STOPPED: sold most months, now silent for 3",all,6 months,6273,0.03,0.06,-0.44,-0.76,0.49,0.52,47.36,False
+"STOPPED: sold most months, now silent for 3",all,1 year,6113,0.09,0.11,0.39,0.75,-0.23,-0.16,46.79,False
+"STOPPED: sold most months, now silent for 3","biggest 1,000",1 week,1948,-0.25,-2.34,-0.1,-0.86,-0.38,-2.26,47.18,False
+"STOPPED: sold most months, now silent for 3","biggest 1,000",1 month,1938,-0.37,-1.86,-0.35,-1.57,-0.39,-1.22,46.65,False
+"STOPPED: sold most months, now silent for 3","biggest 1,000",3 months,1923,-0.59,-1.79,-0.31,-0.89,-0.84,-1.57,47.32,False
+"STOPPED: sold most months, now silent for 3","biggest 1,000",6 months,1892,-0.41,-0.98,-0.34,-0.58,-0.46,-0.8,47.83,False
+"STOPPED: sold most months, now silent for 3","biggest 1,000",1 year,1849,-0.66,-1.09,-0.26,-0.29,-1.06,-1.45,47.59,False
+"STOPPED: sold most months, now silent for 3","next 1,600",1 week,3249,-0.11,-0.87,-0.14,-1.43,-0.08,-0.35,47.15,False
+"STOPPED: sold most months, now silent for 3","next 1,600",1 month,3232,-0.28,-1.14,-0.35,-1.56,-0.21,-0.5,46.01,False
+"STOPPED: sold most months, now silent for 3","next 1,600",3 months,3197,-0.16,-0.38,-0.7,-1.39,0.35,0.56,48.33,False
+"STOPPED: sold most months, now silent for 3","next 1,600",6 months,3154,-0.05,-0.08,-0.36,-0.57,0.25,0.22,48.29,False
+"STOPPED: sold most months, now silent for 3","next 1,600",1 year,3069,0.48,0.49,0.76,0.9,0.18,0.1,47.18,False
+"STOPPED: sold most months, now silent for 3","smallest 1,600",1 week,1264,-0.04,-0.17,0.2,0.99,-0.24,-0.66,50.47,False
+"STOPPED: sold most months, now silent for 3","smallest 1,600",1 month,1251,-0.18,-0.4,0.08,0.12,-0.41,-0.61,47.4,False
+"STOPPED: sold most months, now silent for 3","smallest 1,600",3 months,1239,0.25,0.3,1.04,1.12,-0.44,-0.33,46.97,False
+"STOPPED: sold most months, now silent for 3","smallest 1,600",6 months,1227,1.8,1.27,0.71,0.76,2.79,1.11,44.25,False
+"STOPPED: sold most months, now silent for 3","smallest 1,600",1 year,1195,0.51,0.26,0.56,0.29,0.47,0.14,44.52,False
