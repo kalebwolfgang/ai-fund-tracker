@@ -1,0 +1,5 @@
+from build import *
+NEW={
+'Chip machines':'AMAT LRCX KLAC ASML TER ENTG ONTO','Mortgage lenders':'CFC IMB WM FNM FRE NDE GDW MTG RDN','Trendy shoes':'DECK CROX SKX','Uranium':'CCJ LEU DNN UEC UUUU','Online travel':'PCLN BKNG EXPE TRIP','Luxury brands':'COH TIF RL LULU FOSL KORS','Railroads':'UNP CSX NSC KSU CP CNI','Silver miners':'WPM SLW PAAS CDE HL AG EXK','Video games':'ATVI EA TTWO','Lithium':'ALB SQM LAC LTHM PLL SGML ROC FMC','Payment companies':'V MA PYPL GPN FIS SQ XYZ','Fintech lenders':'SQ XYZ AFRM UPST SOFI LC','Sports betting':'DKNG PENN','Gene editing':'CRSP NTLA EDIT BEAM','Reopening travel':'CCL RCL NCLH DAL UAL AAL','Data center builders':'VRT ETN PWR FIX EME STRL IESC POWL','AI clouds':'CRWV NBIS APLD IREN WULF CIFR','AI software':'PLTR APP SOUN BBAI AI','Drones':'KTOS AVAV RCAT ONDS UMAC DPRO','Metaverse':'RBLX U MTTR','Used cars':'CVNA KMX','E-cigarettes':'VPCO','Robots':'SYM TER ISRG SERV RR','Banks':'JPM BAC C WFC GS MS','GPS':'GRMN TRMB'}
+for k,v in NEW.items():
+    print(k,' '.join(f"{t}:{str(clean(t).index[0])[:7]}..{str(clean(t).index[-1])[:7]}" if len(clean(t)) else t+':-' for t in v.split()))

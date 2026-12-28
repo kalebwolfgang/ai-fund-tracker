@@ -139,6 +139,10 @@ Tested on Feb 2020 to Dec 2026 it made about 21.4% a year against 14.4% for SPY,
 
 News comes from `collector/company_news.py`, manager numbers from `collector/managers.py` (refreshed every month), alarms from `collector/papercheck.py`, and `tests/stress_votes.py` works out every pick, money split and dollar a second time on made-up markets.
 
+### Testing new ideas
+
+The testing tool, the price history behind it, and a record of everything tried are in [`research/`](research/README.md). Nothing there runs on a schedule or touches the pretend account.
+
 ## Trends
 
 `collector/trends.py` (plain Python, no AI) scores 100 topics every trading day and runs one pretend account of $12,000 on them, started with prices of Dec 24, 2026. The topics and their stocks are in `data/labels/topics.csv`; only the `main` stocks count toward a score. **The score** is the share of 32 simple trend rules (8 ways in, 4 ways out, all on the topic against SPY) that say yes, averaged over 5 days. **The account** has 12 equal spots: it buys topics at 60% or more whose price is above its 100-day average and whose line against SPY is above its 50-day average, highest score first, at most 4 from one area, and sells under 40% or at +30%. Empty spots sit in SPY, a sold topic can't come back for 5 trading days, and buying and selling cost 0.15% each. Orders fill at the first close after the tracker had the prices.
