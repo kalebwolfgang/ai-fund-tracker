@@ -53,6 +53,8 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 |---|---|
 | Paper trades, single stocks and areas. Some signals from before Dec 25, 2026 are in here two or three times (a late file changed their wording): count only the first per signal and stock or area in 20 days | `data/paper/signals.csv` |
 | **The three-team pretend account, the one being tested (since Dec 27, 2026)**: one row per mini-account and check, with its stocks | `data/paper/teams.csv` |
+| The second pretend account, two teams side by side, for comparison (since Dec 28, 2026): one row per small account and check, with its stocks | `data/paper/pair.csv` |
+| Shares and research spending of each owned US stock, from SEC reports. Made by hand about every three months: `research/spend_list.py` | `data/labels/company_size.csv` |
 | How its money was split between the teams, one row each time | `data/paper/team_money.csv` |
 | The 24-vote account it grew out of: first orders, replaced before they filled | `data/paper/votes_never_filled.csv` |
 | How often each company is named inside big outlets' articles, per day (from Nov 1, 2026). The row with no ticker is the day's number of stories | `data/headlines/companies/{month}.csv` |

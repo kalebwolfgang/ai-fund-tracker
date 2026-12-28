@@ -848,6 +848,7 @@
       '<h2>What each check changed</h2><p class="note">x3 means 3 of the team\'s 24 mini-accounts made the same trade.</p><div id="v-log"></div>' +
       '<h2>Each team\'s favorites right now</h2><p class="note">Out of ' + int(v.scored) + ' US stocks that tracked funds own, with prices through ' + shortDay(v.judged) + '. Each number is the stock\'s place among all of them, 100 is best. One that isn\'t owned is next in line, or too many like it are owned already.</p>' +
       '<div class="periods" role="group" aria-label="Team" id="v-pick">' + v.teams.map((x, i) => '<button type="button" data-k="' + x.key + '" aria-pressed="' + !i + '">' + NAME[x.key] + '</button>').join('') + '</div><p class="note" id="v-long"></p><div id="v-board"></div>' +
+      '<div id="v-pair"></div>' +
       '<h2>How it works</h2><p class="note">All three teams only buy stocks among the 60% that the most active managers own. Nobody knows the best settings, so each team is split into 24 mini-accounts with 10, 20 or 30 stocks, at most 3 or 4 that move alike, checked every 21 or 42 trading days. ' +
       'A stock more of them pick is a bigger position. Buying and selling cost ' + v.cost + '%. News through ' + shortDay(v.news_through) + ', manager reports through ' + esc(v.managers_through) + '.</p>' +
       '<p class="note">In a test on 2020 to 2026, with companies that failed or were bought included, it beat SPY by about 6.3 points a year. Most of that came in 2020 and since 2024: in 2021 to 2023 it was about 2.4 a year. It fell a bit more than SPY did in March 2020, and lost to SPY in about 3 of every 10 quarters. The rules were picked knowing those years, so only what happens from here on counts. Not investment advice.</p>');
@@ -885,6 +886,28 @@
       if (b) { main.querySelectorAll('#v-pick button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.k); }
     };
     draw(v.teams[0].key);
+    pairPart();
+  }
+
+  /* The second account, two teams side by side (collector/pair.py): a short part on the pretend account's page */
+  async function pairPart() {
+    const spot = main.querySelector('#v-pair');
+    let p = null;
+    try { p = await get('pair.json'); } catch (e) { return; }
+    if (!spot || !main.contains(spot)) return;
+    const end = (k) => p.lines[k] && p.lines[k].length ? p.lines[k][p.lines[k].length - 1][1] : null;
+    const box = (label, value, note) => '<li style="flex:1 1 200px"><span class="v">' + value + '</span><span class="k">' + label + '</span><span class="k">' + note + '</span></li>';
+    const NAME = {climb: 'Climbing', research: 'Research'};
+    spot.innerHTML = '<h2>A second account, for comparison</h2><p class="note">Started Dec 28, 2026. Two teams with half the money each: 30 stocks that are already climbing, and 30 big companies that spend a lot on research for what they cost. They tend to have their bad years at different times. It is separate from the account above. In a test on 2012 to 2026 it beat SPY by about 6.8 points a year and was ahead in 12 of 15 years, but it was the best of many tries, so what counts is what happens from here.</p>' +
+      (p.problem ? '<p class="empty">Waiting to decide: ' + esc(p.problem) + '.</p>' : '') + '<ul class="facts">' +
+      (p.start ? box('Second account', signed(end('account'), 1), '$' + int(p.money) + ' is now $' + int(p.value) + ', since ' + day(p.start)) + box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) +
+        box('Climbing team', signed(end('climb'), 1), 'Stocks already climbing') + box('Research team', signed(end('research'), 1), 'Cheap for the research they do')
+        : box('Second account', 'Starts at the next close', '$' + int(p.money) + ' of pretend money')) + '</ul><div id="p-line"></div><div id="p-held"></div>';
+    if (p.start && p.lines.account.length > 1) lineChart(spot.querySelector('#p-line'), [{name: 'Second account', short: 'Second', color: FUND_COLORS[0], points: p.lines.account},
+      {name: BENCH.SPY.label, short: 'SPY', color: BENCH.SPY.color, dash: BENCH.SPY.dash, points: p.lines.spy}], {fmt: (x) => signed(x, 1), zero: true, label: 'Second account against SPY'});
+    mount('#p-held', table([{key: 'ticker', label: p.start ? 'Owns' : 'Will buy', render: (x) => (x.id ? '<a href="' + stockHref(x.id) + '"><b>' + esc(x.ticker) + '</b></a>' : '<b>' + esc(x.ticker) + '</b>') + '<span class="sub">' + esc(x.name) + '</span>'},
+      {key: 'teams', label: 'Team', sortValue: (x) => x.teams.join(), render: (x) => x.teams.map((k) => NAME[k]).join(', ')},
+      {key: 'share', label: 'Share', num: true, render: (x) => x.share.toFixed(1) + '%'}], p.held, {sort: 'share', page: 10}));
   }
 
   /* "Paused" under a page's first lines, when its strategy is not being tested right now (collector/paused.py) */

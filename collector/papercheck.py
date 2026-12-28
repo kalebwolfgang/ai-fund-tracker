@@ -15,7 +15,7 @@ import datetime as dt
 import json
 import os
 
-from collector import baskets, common, company_news, managers, market, niches, paused, trends, votes
+from collector import baskets, common, company_news, managers, market, niches, pair, paused, trends, votes
 from collector.health import trading_days
 
 CRASH_LOG = os.path.join(common.DATA, "status", "paper_crash.txt")
@@ -76,6 +76,35 @@ def trend_problems(due, page=None, second=None):
                 out.append(f"{word}: {name} moved from {a}% to {b}% in one day, {d}")
     if page and page["through"] < newest:
         out.append(f"{word}: the page stops at {page['through']} but scores go to {newest}")
+    return out
+
+
+def pair_problems(due, page=None):
+    """[text] about the second account, two teams side by side (collector/pair.py)."""
+    out, rows, seen, by = [], _rows(pair.LEDGER), set(), {}
+    for r in rows:
+        picks, key = r["stocks"].split(), (r["version"], r["date"])
+        if key in seen:
+            out.append(f"SECOND ACCOUNT: {r['version']} checked twice on {r['date']}")
+        seen.add(key)
+        by.setdefault(r["version"], []).append(r["date"])
+        if dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"])):
+            out.append(f"SECOND ACCOUNT: {r['version']} for {r['date']} was recorded before that day was over")
+        if len(picks) != pair.STOCKS or len(set(picks)) < len(picks):
+            out.append(f"SECOND ACCOUNT: {r['version']} for {r['date']} can't be right: {len(picks)} stocks")
+    page = page if page is not None else _page("pair.json") or {}
+    why = page.get("problem")
+    start = min((r["date"] for r in rows), default=pair.START)
+    for v in pair.VERSIONS:
+        done = by.get(v["key"], [])
+        since = votes.next_check(v, done, start, start) if done else start
+        if due >= since and len(trading_days(since, due)) > STALLED:
+            out.append(f"SECOND ACCOUNT: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
+            break
+    for name, line in (page.get("lines") or {}).items():
+        for (_, a), (d, b) in zip(line, line[1:]):
+            if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
+                out.append(f"SECOND ACCOUNT: {name} moved from {a}% to {b}% in one day, {d}")
     return out
 
 
@@ -156,4 +185,4 @@ def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page)
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due)

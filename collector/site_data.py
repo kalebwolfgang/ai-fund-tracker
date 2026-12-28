@@ -40,7 +40,7 @@ import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, niches, paused, trend_list, trends, votes
+from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, niches, pair, paused, trend_list, trends, votes
 
 DOCS = os.path.join(common.ROOT, "docs", "data")
 WINDOW = 5            # collection days counted for overlap
@@ -883,6 +883,8 @@ def build():
     paper_page("niches.json", lambda: trends.build(t_funds, t_dates, niches))
     # The three-team account: the one being tested, everything above is paused (collector/votes.py, collector/paused.py).
     paper_page("votes.json", lambda: votes.build(trends.coverage(t_funds, t_dates)))
+    # A second account next to it, for comparison: two teams side by side (collector/pair.py).
+    paper_page("pair.json", pair.build)
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")
