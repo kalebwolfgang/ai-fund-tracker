@@ -1,5 +1,5 @@
 """Whose tools do scientists use? Europe PMC, the open index of life-science papers with their full text: how many papers of each quarter name a company in their METHODS section, where the tools and materials are listed (Dec 28, 2026).
-Its service is free, for any use, no key, up to 10 questions a second; this asks at most 8. Only counts are kept.
+Its service is free, for any use, no key, up to 10 questions a second; this asks at most 9. Only counts are kept.
 EVERY name of data/long/names.csv is asked once for all years (`papers.py all`); those with 60 papers or more that are not everyday words are then asked by quarter from 2010 (`papers.py`).
 SAVES data/long/paper_names.csv.xz: quarter, name, papers; and paper_totals.csv: quarter, papers with a methods section. `quarter` is when the paper first came out online or in print."""
 import os, sys, time, threading, queue
@@ -13,7 +13,7 @@ lock, last = threading.Lock(), [0.]
 def ask(q):
     for n in range(6):
         with lock:
-            w = last[0] + 1 / 8 - time.time()
+            w = last[0] + 1 / 9 - time.time()
             if w > 0: time.sleep(w)
             last[0] = time.time()
         try:
@@ -34,7 +34,7 @@ def many(jobs):
             except queue.Empty: return
             out[k] = ask(x)
             if len(out) % 2000 == 0: print(len(out), "of", len(jobs), flush=True)
-    t = [threading.Thread(target=work) for _ in range(10)]
+    t = [threading.Thread(target=work) for _ in range(20)]
     [x.start() for x in t]; [x.join() for x in t]
     return out
 
@@ -50,7 +50,8 @@ if sys.argv[1:] == ["all"]:                                    # step 1: every n
     a = many([(n, f'METHODS:"{n}"') for n in names])
     d = pd.DataFrame([(n, a[n]) for n in names], columns=["name", "papers"]).sort_values("papers", ascending=False)
     d.to_csv(OUT + "paper_all_years.csv", index=False); print(d.head(60).to_string(), (d.papers >= 60).sum()); sys.exit()
-keep = pd.read_csv(OUT + "paper_ask.csv").name.tolist()       # step 2: by quarter, only names that are not everyday words (made by research/talk.py from hn_names)
-b = many([((n, q), f'METHODS:"{n}" AND {when(q)}') for n in keep for q in Q])
+ask_ = pd.read_csv(OUT + "paper_ask.csv")       # step 2: by quarter, only names that are not everyday words (made by research/talk.py from hn_names)
+start = lambda q: f"{q[:4]}-{int(q[-1]) * 3 - 2:02}"            # only the quarters from 27 months before the stock's first price to its last
+b = many([((r["name"], q), f'METHODS:"{r["name"]}" AND {when(q)}') for r in ask_.to_dict("records") for q in Q if r["first"][:7] <= start(q) <= r["last"][:7]])
 pd.DataFrame([(q, n, v) for (n, q), v in b.items() if v], columns=["quarter", "name", "papers"]).sort_values(["name", "quarter"]).to_csv(OUT + "paper_names.csv.xz", index=False)
 print("saved", len(b), "missing", sum(v is None for v in b.values()))
