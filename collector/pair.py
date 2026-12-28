@@ -6,7 +6,7 @@ TWO TEAMS, half the money each, among the 1,000 biggest US stocks that tracked f
 Each owns its 30 best in equal parts. A stock stays while it is among the team's best 90. Each team is three small accounts that all buy on the first day and then check every 21 trading days, a week apart.
 Every 63 trading days the two halves are made equal again. Decided from one day's closes, filled at the first close after the tracker had them, at 0.15% of all that is traded. No stock to buy: the money sits in SPY.
 
-WHY. Of all that was tried on 2012 to 2026 (research/README.md) this did best: 6.8 points a year ahead of SPY, ahead in 12 of 15 years, score 2.1. But those years were searched many times, so some of that is luck. What counts is what happens from here.
+WHY. Of all that was tried on 2012 to 2026 (research/README.md) this did best: 7.7 points a year ahead of SPY, ahead in 12 of 15 years, score 2.5. But those years were searched many times, so some of that is luck. What counts is what happens from here.
 In the test the 1,000 biggest came from every US company; here only from those that tracked funds own and whose number of shares is known.
 
   data/paper/pair.csv              one row per small account and check, never changed afterwards
