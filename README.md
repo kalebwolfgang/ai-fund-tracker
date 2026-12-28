@@ -141,7 +141,7 @@ News comes from `collector/company_news.py`, manager numbers from `collector/man
 
 ### Testing new ideas
 
-**A second account for comparison** (`collector/pair.py`, since Dec 28, 2026): two teams with half of $12,000 each, evened out every 63 trading days. One owns the 30 stocks climbing most, the other the 30 big companies that spend the most on research for what they cost. In the test it was the best of many tries (7.7 points a year ahead of SPY in 2012 to 2026, ahead in 12 of 15 years), so only what happens from here counts. It doesn't touch the account above. `research/spend_list.py` has to be run about every three months with new company reports; after 8 months without, the account stops deciding and the check turns red.
+**A second account for comparison** (`collector/pair.py`, since Dec 28, 2026): two teams with half of $12,000 each, evened out every 63 trading days. One owns the 30 stocks climbing most, the other the 30 big companies that spend the most on research for what they cost. In the test it was the best of many tries (7.2 points a year ahead of SPY in 2012 to 2026, ahead in 12 of 15 years), so only what happens from here counts. It doesn't touch the account above. `research/spend_list.py` has to be run about every three months with new company reports; after 8 months without, the account stops deciding and the check turns red.
 
 The testing tool, the price history behind it, and a record of everything tried are in [`research/`](research/README.md). Nothing there runs on a schedule or touches the pretend account.
 

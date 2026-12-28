@@ -272,3 +272,15 @@ Seven yes/no questions for each stock (up, up 5%+, beats similar stocks, falls 2
 
 **Exxon too (2:35pm).** About 1 in 6 of the biggest companies gave no average share count (Exxon, Bristol-Myers, Merck, Boeing), so their value was wrong or missing. `gather/long_history.py` now works it out as profit / profit per share; all 27 known values checked fit. With that (`recheck.py`): research +9.5 a year, score 2.5; the two teams **+7.7 a year (+7.8 to 2019, +7.7 after), 12 of 15 years, score 2.5, worst 12 months -30**; best of 20 random teams next to strength +4.3. The numbers in the section above are from before this. The second pretend account's first picks were made again with the right values at 2:36pm on Dec 28, before anything was bought.
 
+**Crashes that were read as splits (Dec 28, 3pm). These are the numbers that count now.** While checking company values, `lab.py` turned out to have removed some real price drops as if they were stock splits (ServiceNow on Oct 30, 2026: -33%, read as 3-for-2). That made the strength team look better than it was. Now a split needs proof: the company's own share count changed to match, or a second price source (Yahoo) shows no drop that day. A jump with neither source to check it is removed only if it is an exact 2, 3, 4... to 1; 2 of 256 such cases are in big companies.
+
+| `recheck.py`, points a year ahead of SPY | 2011-19 | 2020-26 | All | Ahead in | Score |
+|---|---|---|---|---|---|
+| Strength (no news) | +2.7 | +6.4 | +4.4 | 10 of 15 | 1.3 |
+| Research | +11.1 | +6.4 | +8.9 | 10 of 15 | 2.4 |
+| **Two teams** | +7.2 | +7.1 | **+7.2** | 12 of 15 | 2.4 |
+| 20 random teams next to strength | | | +2.3 (best +5.2) | | best 1.8 |
+
+Worst 12 months for the two teams: 30 points behind SPY. **Everything above this section was run before this fix**, so strength and anything that uses past prices may be a few points too high there.
+
+**How close the company values are.** Against 152 published values: half are within 0.9%, nine in ten within 3.5%. Further off: MicroStrategy (-19%), Hershey (-16%), Boeing (-16%), Intel and D.R. Horton (about 5%), mostly because of new shares since the last report we hold (Sep 30, 2026). Six are missing: Visa, Disney, BlackRock, Marvell, Copart, Veralto.
