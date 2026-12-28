@@ -69,7 +69,9 @@ def numbers():
     snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/fundamentals_wide/*"])
     c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
     db.register("cc", c[["cik"]].drop_duplicates())
-    cols = FLOWS + STOCKS_ + ["shares_diluted_weighted", "shares_basic_weighted", "shares_outstanding"]
+    have = {d[0] for d in db.execute("describe select * from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true)").fetchall()}
+    EPS = [k for k in ("eps_diluted", "eps_basic") if k in have]; print("profit per share:", EPS, [k for k in have if "share" in k or "eps" in k])
+    cols = FLOWS + STOCKS_ + ["shares_diluted_weighted", "shares_basic_weighted", "shares_outstanding"] + EPS
     x = db.execute(f"""select cik, strftime(accepted_at, '%Y-%m-%d %H:%M') public, date_diff('day', date '2000-01-01', period_end) e, period_kind kind, form, currency, accession_number rep, {', '.join(cols)}
                        from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true) where cik in (select cik from cc) and form in ('10-Q','10-K','20-F','40-F','10-KT','10-Q/A','10-K/A','20-F/A','40-F/A')
                          and period_kind in ('instant', 'quarter', 'half_year', 'nine_months', 'year') order by cik, accepted_at, accession_number, period_end""").df()
@@ -132,8 +134,23 @@ def numbers():
                 for item in ("shares_diluted_weighted", "shares_basic_weighted"):
                     if not o.get("shares", np.nan) == o.get("shares", np.nan):
                         o["shares"], o["shares_ago"] = at(item, kind, e), at(item, kind, e - 365)
+            # About 1 in 6 big companies (Exxon, Bristol-Myers) give no average share count here. Profit / profit per share is the same number (added Dec 28, 2026).
+            # The newest quarter if profit per share is big enough to be exact to 3% or so, else a longer part of the year.
+            def by_eps(e):
+                for least in (.15, .05):
+                    for kind in ("quarter", "half_year", "nine_months", "year"):
+                        for item in EPS:
+                            a, b = at("net_income", kind, e), at(item, kind, e)
+                            if a == a and b == b and abs(b) >= least and a / b > 1e5 and a / b < 6e10:
+                                return a / b
+                return np.nan
+            o["shares_by"] = ""
+            if not o.get("shares", np.nan) == o.get("shares", np.nan):
+                o["shares"], o["shares_ago"] = by_eps(e), by_eps(e - 365)
+                o["shares_by"] = "profit per share" if o["shares"] == o["shares"] else ""
             out.append(o)
     out = pd.DataFrame(out)
+    print("share counts from profit per share:", (out.shares_by != "").mean())
     out = out.drop(columns=[k for k in out if out[k].isna().all()])
     out["y"] = out.public.str[:4].astype(int)
     print(out.groupby("y").agg(reports=("cik", "size"), companies=("cik", "nunique"), revenue=("revenue", lambda v: v.notna().mean()), profit=("net_income", lambda v: v.notna().mean()), cash=("operating_cash_flow", lambda v: v.notna().mean()), shares=("shares", lambda v: v.notna().mean()), ago=("net_income_ago", lambda v: v.notna().mean())).round(2).to_string())
