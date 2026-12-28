@@ -124,6 +124,20 @@ def load():
         return pickle.load(f)
 
 
+def saved(f):
+    """Worked out once, then read from the disk."""
+    @functools.lru_cache(1)
+    def g():
+        path = CACHE.replace(".pkl", "_" + f.__name__ + ".pkl")
+        if not os.path.exists(path):
+            x = f()
+            with open(path, "wb") as h:
+                pickle.dump(x, h, 4)
+        with open(path, "rb") as h:
+            return pickle.load(h)
+    return g
+
+
 _g = load()
 DATES, KS, CIK, CO, NUM, ETFS = _g["dates"], _g["keep"], np.array(_g["cik"]), _g["co"], _g["num"], _g["etfs"]
 LR, PRICE, SPLIT = _g["R"], _g["C"], _g["F"]        # daily log return; price as it was; how many of today's shares one share of that day became
@@ -156,7 +170,7 @@ for j, c in enumerate(CIK):
     _col.setdefault(c, []).append(j)
 
 
-@functools.lru_cache(1)
+@saved
 def table():
     """Every number of the reports as day x stock: known from the close after it was public, for 200 days at most."""
     n = NUM
@@ -189,7 +203,7 @@ def value():
     return np.where(v < 7e12, v, np.nan)
 
 
-@functools.lru_cache(1)
+@saved
 def universe():
     age = np.cumsum(np.isfinite(PRICE), 0)
     moved = np.maximum.accumulate(np.where(LR != 0, np.arange(N)[:, None], 0), 0)
@@ -211,7 +225,7 @@ def universe():
     return out & ok
 
 
-@functools.lru_cache(1)
+@saved
 def returns():
     """Daily returns with dividends spread over the year."""
     t = table()
