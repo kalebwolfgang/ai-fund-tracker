@@ -164,3 +164,55 @@ if step == "best":
         out.append(dict(k, tried=len(g), beats_made_up=round((z.later_score < k.later_score).mean() * 100), share_up_later=round((g.later_score > 0).mean() * 100)))
     o = pd.DataFrame(out); o.to_csv(os.path.join(HERE_, "all_in_best.csv"), index=False); print(o.drop(columns=["known_from"]).to_string(index=False))
     print("made-up numbers, later years, change in points and score:"); print(l.groupby(["judged_from", "way"])[["later_points", "later_score"]].describe(percentiles=[.05, .5, .95]).round(2).to_string())
+
+if step == "mix":
+    best = pd.read_csv(os.path.join(HERE_, "all_in.csv"), dtype={"judged_from": str}); F_ = {(b, n): f for b, n, f in names()}; rows = []
+    full = lambda x: feature(np.load(x, mmap_mode="r")); P2 = (("2012-01-03", "2019-01-01"), ("2019-01-01", "2027-01-01"), ("2023-01-01", "2027-01-01"), ("2012-01-03", "2027-01-01"))
+
+    def tell(name, p):
+        g = [v for a, b in P2 for v in grade(p, a, b)]; y = [((p[j] / p[i]) - (SP[j] / SP[i])) * 100 for g_ in range(2012, 2027) for i, j in [(max(day(f"{g_}-01-01") - 1 - A0, 0), min(day(f"{g_ + 1}-01-01") - 1 - A0, len(p) - 1))]]
+        lr = np.log(p) - np.log(SP); w12 = (lr[252:] - lr[:-252]).min() * 100; won = sum(v > 0 for v in y)
+        rows.append((name, *g, won, w12)); print(f"{name:58} 2012-18 {g[0]:+5.1f} (score {g[1]:+.1f}) | 2019-26 {g[2]:+5.1f} ({g[3]:+.1f}) | 2023-26 {g[4]:+5.1f} | all {g[6]:+5.1f} ({g[7]:+.1f}) | won {won} of 15 | worst 12 months {w12:+.0f} | " + " ".join(f"{k + 12}:{v:+.0f}" for k, v in enumerate(y)), flush=True)
+    tell("the combo as it is", BASE)
+    pick_ = {}
+    for b, g in best[best.way == "help"].groupby("bucket"):
+        k = g.loc[g.first_score.idxmax()]; x = full(F_[(b, k.number)]); x = np.where(np.isfinite(x), x, .5); pick_[b] = x if k.good_is == "high" else 1 - x; print("  help from", b, "=", k.good_is, k.number)
+    allh = np.mean(list(pick_.values()), 0)
+    for w in (.5, 1.):
+        tell(f"(a) all buckets help, weight {w}", together([team(pct(S) + w * pct(allh)), team(pct(RS) + w * pct(allh))]))
+    first = lambda p: grade(p, "2012-01-03", "2019-01-01")[1]
+    cand = {b: (g.loc[g.first_score.idxmax()]) for b, g in best[best.judged_from == "2019"].groupby("bucket")}; h, leave, third, used, now = 0, np.ones((len(D), W), bool), [], [], first(BASE)
+
+    def build(h, leave, third):
+        return together([team(np.where(leave, pct(S) + .5 * h, np.nan)), team(np.where(leave, pct(RS) + .5 * h, np.nan))] + third)
+    while cand:
+        t = {}
+        for b, k in cand.items():
+            x = full(F_[(b, k.number)]); x = x if k.good_is == "high" else 1 - x; u = np.where(np.isfinite(x), x, .5)
+            t[b] = (h + u, leave, third) if k.way == "help" else (h, leave & (u > .3), third) if k.way == "leave" else (h, leave, third + [team(x)])
+        s = {b: first(build(*v)) for b, v in t.items()}; b = max(s, key=s.get)
+        if s[b] < now + .1:
+            break
+        (h, leave, third), now = t[b], s[b]; used.append(b); k = cand.pop(b); tell(f"(b) + {b}: {k.way}, {k.good_is} {k.number}"[:58], build(h, leave, third))
+    # (c) the learner with everything
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    cum = np.cumsum(np.log1p(np.clip(R, -.95, 5)), 0, dtype=np.float64); g_ = U[DAYS] & (IX >= 0)[None, :]; ii, jj = np.where(g_); X = np.empty((len(ii), len(F_)), np.float32)
+    for q, f in enumerate(F_.values()):
+        X[:, q] = np.load(f, mmap_mode="r")[ii, IX[jj]]
+    t0 = DAYS[ii]; done = t0 + 127 < N; y = np.full(len(ii), np.nan); y[done] = cum[t0[done] + 127, jj[done]] - cum[t0[done] + 1, jj[done]]; y = pd.Series(y).groupby(ii).rank(pct=True).values
+    out = np.full((len(DAYS), int(IX.max()) + 1), np.nan, np.float32)
+    for yr in range(2013, 2027):
+        a = day(f"{yr}-01-01"); tr = done & (t0 + 127 < a); te = (YEAR[t0] == yr)
+        m = HistGradientBoostingRegressor(max_iter=150, learning_rate=.05, max_leaf_nodes=16, min_samples_leaf=400, l2_regularization=10, max_features=.3, random_state=0).fit(X[tr], y[tr]); out[ii[te], IX[jj[te]]] = m.predict(X[te])
+    x = feature(out); u = np.where(np.isfinite(x), x, .5)
+    tell("(c) learner with all 147 numbers, alone", team(x)); w = ways(x); tell("(c) learner as third team", w["third"]); tell("(c) learner as help", w["help"]); tell("(c) learner: leave out its worst 30%", w["leave"])
+    # dials
+    f = pd.read_csv(os.path.join(HERE_, "..", "data", "long", "fed_rate.csv")).set_index("day"); r = f.high.fillna(f.rate); r = r.reindex(sorted(set(r.index) | set(DATES))).ffill().reindex(DATES).values
+    lv = np.cumsum(np.log1p(SPY)); sd = pd.Series(SPY).rolling(63).std(); up = lambda p, k: np.r_[np.full(k, np.nan), np.log(p[k:] / p[:-k])]; a_, b_ = up(ST, 126), up(RT, 126); on = {}
+    for n, k in (("3 months", 63), ("6 months", 126), ("year", 252)):
+        c = r - np.r_[np.full(k, np.nan), r[:-k]]; on[f"Fed rate down in a {n}"], on[f"Fed rate up in a {n}"] = c < 0, c > 0
+    on["SPY under its 200 days"] = lv < pd.Series(lv).rolling(200).mean().values; on["SPY swings more than usual"] = (sd > sd.rolling(756, min_periods=200).median()).values; on["strength did better in the last half year"] = np.r_[np.zeros(A0, bool), a_ > b_]
+    for n, z in on.items():
+        for act, w in (("75% strength", (.75, .25, 0)), ("75% research", (.25, .75, 0)), ("half in SPY", (.25, .25, .5))):
+            tell(f"dial: {n}: {act}"[:58], together([ST, RT, SP], lambda t: np.array(w if z[A0 + t] else (.5, .5, 0))))
+    pd.DataFrame(rows, columns=["name", "points_2012_18", "score_2012_18", "points_2019_26", "score_2019_26", "points_2023_26", "score_2023_26", "points_all", "score_all", "won", "worst12"]).round(2).to_csv(os.path.join(HERE_, "all_in_mix.csv"), index=False)
