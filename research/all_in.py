@@ -42,9 +42,9 @@ if step == "line_up":
 
 meta = pd.read_pickle(BOX_ + "meta.pkl"); DATES, SPY, YEAR = np.array(meta["DATES"]), meta["SPY"].astype(np.float64), meta["YEAR"]
 R, GONE, U, IX, DAYS = np.load(BOX_ + "R.npy"), np.load(BOX_ + "gone.npy").astype(np.uint8), np.load(BOX_ + "U.npy"), np.load(BOX_ + "ix.npy"), np.load(BOX_ + "days.npy")
-R = np.ascontiguousarray(R, np.float32); N, M = R.shape
+R, GONE = np.ascontiguousarray(R, np.float32), np.ascontiguousarray(GONE); N, M = R.shape
 day = lambda d: int(np.searchsorted(DATES, d)); A0 = day("2012-01-03")
-SO = "/tmp/all_in.so"; subprocess.run(["gcc", "-O3", "-march=native", "-shared", "-fPIC", "-o", SO, os.path.join(HERE_, "all_in.c")], check=True); LIB = ctypes.CDLL(SO)
+SO = "/tmp/allin/account.so"; subprocess.run(["gcc", "-O3", "-march=native", "-shared", "-fPIC", "-o", SO, os.path.join(HERE_, "all_in.c")], check=True); LIB = ctypes.CDLL(SO)
 ptr = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 
 # the days on which anything is decided, and the stocks that can be bought then
