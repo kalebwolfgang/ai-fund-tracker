@@ -2,6 +2,7 @@
 Nothing here is part of the daily run or feeds the pretend account. The files go in data/outside.
 
   wiki-map    which English Wikipedia article is which stock, from Wikidata's stock listings, then by name
+  wiki-more   the ones that missed: other names of the same company, and data/outside/wiki_hand.csv, kept by hand
   wiki-views  how many people read each article every day since 2018 (people only, no bots), with the article's older
               names added in, because a renamed page starts again from zero. Wikimedia gives this data away freely.
   gov-list    what the US Treasury's award archive (usaspending.gov) has, and whether the Pentagon's own daily contract
@@ -119,6 +120,65 @@ def wiki_map():
         w.writerow(["ticker", "name", "closest"])
         w.writerows(sorted(missing))
     print("articles found", len(out), "none", len(missing))
+
+
+def wiki_more():
+    """The rest: a page or an old name that is exactly the company's name (Fair Isaac leads to FICO), then the hand-kept fixes."""
+    path = lambda n: os.path.join(OUT, n)
+    read = lambda n: list(csv.DictReader(open(path(n), encoding="utf-8", newline="")))
+    found, left = {r["ticker"]: r for r in read("wiki_map.csv")}, read("wiki_missing.csv")
+    hand = {r["ticker"]: r["article"] for r in read("wiki_hand.csv")}
+    tries, still = {}, []
+    for r in left:
+        n = " ".join(w.capitalize() for w in core_name(r["name"]).split())
+        raw = re.sub(r"[,.]? (?:common stock|com|cl(?:ass)? [ab]|usd|adr|spon|sponsored|ordinary|ord|npv|eur|a|co)\b.*$", "", r["name"], flags=re.I).strip(" ,.")
+        raw = " ".join(w.capitalize() if w.isupper() and len(w) > 4 else w for w in raw.split())
+        tries[r["ticker"]] = [x for x in dict.fromkeys([raw, raw + ".", n + " Inc.", n + ", Inc.", n + " Corporation", n + " (company)", n, n.upper()]) if len(n) > 2]
+    every, to = sorted({x for v in tries.values() for x in v}), {}
+    for i in range(0, len(every), 50):
+        j = get(WIKI, {"action": "query", "format": "json", "titles": "|".join(every[i:i + 50]), "redirects": 1, "prop": "description|pageprops", "ppprop": "disambiguation"}).json().get("query", {})
+        step = {x["from"]: x["to"] for k in ("normalized", "redirects") for x in j.get(k, ())}
+        page = {p["title"]: p for p in j.get("pages", {}).values() if "missing" not in p and "disambiguation" not in p.get("pageprops", {})}
+        for x in every[i:i + 50]:
+            y = x
+            for _ in range(3):
+                y = step.get(y, y)
+            if y in page:
+                to[x] = (y, page[y].get("description", ""))
+    for r in left:
+        hit = next(((x, *to[x]) for x in tries[r["ticker"]] if x in to and (BUSINESS.search(to[x][1]) or re.search(r"(Inc\.?|Corporation|Corp\.?|\(company\)|Ltd\.?|plc)$", x)) and not to[x][1].lower().startswith(("list", "topics"))), None)
+        if hit:
+            found[r["ticker"]] = {"ticker": r["ticker"], "name": r["name"], "article": hit[1], "how": f"known as {hit[0]}"}
+        else:
+            still.append(r)
+    names = {c["ticker"]: c["name"] for c in companies()}
+    for t, a in hand.items():
+        found.pop(t, None)
+        if a:
+            found[t] = {"ticker": t, "name": names.get(t, ""), "article": a, "how": "by hand"}
+    # the title a page has today: views are counted under it
+    titles, now = sorted({r["article"] for r in found.values()}), {}
+    for i in range(0, len(titles), 50):
+        j = get(WIKI, {"action": "query", "format": "json", "titles": "|".join(titles[i:i + 50]), "redirects": 1, "prop": "description"}).json().get("query", {})
+        step = {x["from"]: x["to"] for k in ("normalized", "redirects") for x in j.get(k, ())}
+        page = {p["title"]: p.get("description", "") for p in j.get("pages", {}).values() if "missing" not in p}
+        for x in titles[i:i + 50]:
+            y = step.get(x, x)
+            y = step.get(y, y)
+            if y in page:
+                now[x] = (y, page[y])
+    rows = [[t, r["name"], *now[r["article"]], r["how"]] for t, r in sorted(found.items()) if r["article"] in now]
+    print("no such page:", [(t, r["article"]) for t, r in found.items() if r["article"] not in now][:60])
+    with open(path("wiki_map.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["ticker", "name", "article", "about", "how"])
+        w.writerows(rows)
+    have = {r[0] for r in rows}
+    with open(path("wiki_missing.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["ticker", "name", "closest"])
+        w.writerows([r["ticker"], r["name"], r["closest"]] for r in left if r["ticker"] not in have)
+    print("articles found", len(rows))
 
 
 def views(title, grain="daily", last=None):
@@ -264,4 +324,4 @@ def gov(year, kind):
 
 
 if __name__ == "__main__":
-    {"wiki-map": wiki_map, "wiki-views": wiki_views, "gov-list": gov_list, "gov": gov}[sys.argv[1]](*sys.argv[2:])
+    {"wiki-map": wiki_map, "wiki-more": wiki_more, "wiki-views": wiki_views, "gov-list": gov_list, "gov": gov}[sys.argv[1]](*sys.argv[2:])
