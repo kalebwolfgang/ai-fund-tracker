@@ -26,7 +26,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LONG = os.path.join(HERE, "..", "data", "long", "")
-WIDE = os.environ.get("LAB") == "wide"            # LAB=wide: also the smaller companies (for signal_lab.py); only the numbers it needs are kept
+WIDE = os.environ.get("LAB") == "wide"            # LAB=wide: also the smaller companies (for signal_lab.py)
 CACHE = os.path.join(os.environ.get("TMPDIR", "/tmp"), "lab_wide.pkl" if WIDE else "lab_v1.pkl")
 COST, TOP, EVER, LOWEST = .0015, 4000 if WIDE else 1000, 6000 if WIDE else 1300, 2 if WIDE else 5
 E0 = pd.Timestamp("2000-01-01")
@@ -178,10 +178,10 @@ def _table():
     items = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "net_income", "operating_cash_flow", "capital_expenditure", "dividends_paid", "share_repurchase", "stock_issued", "research_and_development",
              "revenue_ago", "net_income_ago", "operating_income_ago", "q_revenue", "q_revenue_ago", "q_revenue_before", "q_revenue_before_ago", "q_net_income", "q_net_income_ago", "q_operating_income", "q_operating_income_ago", "total_assets", "total_assets_ago", "common_equity",
              "total_equity", "cash_and_equivalents", "long_term_debt", "shares", "shares_ago", "shares_out"]
-    if WIDE:
-        items = ["dividends_paid", "shares", "shares_ago", "shares_out"]
     v = n[items].values.astype(np.float64)
-    out = np.full((len(items), N, M), np.nan, np.float32)
+    out = np.lib.format.open_memmap(CACHE.replace('.pkl', '_numbers.npy'), 'w+', np.float32, (len(items), N, M))      # on the disk, too big for the memory
+    for i in range(len(items)):
+        out[i] = np.nan
     dn = np.array(DATES, "datetime64[D]").astype(int)
     newest = {}
     for i in np.argsort(n.public.values, kind="stable"):
@@ -196,7 +196,7 @@ def _table():
             out[-1, r:stop, j] = v[i][-1] if v[i][-1] == v[i][-1] else v[i][items.index("shares")]
             out[-1, r:stop, j] *= SPLIT[r, j]           # in today's shares, so a later split doesn't matter
             out[items.index("shares"), r:stop, j] *= SPLIT[r, j]
-    np.save(CACHE.replace('.pkl', '_numbers.npy'), out)
+    out.flush()
     return items
 
 
