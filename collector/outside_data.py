@@ -246,7 +246,11 @@ API = "https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/"
 
 
 def archive(year, kind):
-    r = requests.post(API, json={"agency": "all", "fiscal_year": int(year), "type": kind}, headers=UA, timeout=90)
+    for n in range(8):
+        r = requests.post(API, json={"agency": "all", "fiscal_year": int(year), "type": kind}, headers=UA, timeout=90)
+        if r.ok:
+            break
+        time.sleep(30 * (n + 1))
     return [x for x in r.json().get("monthly_files", []) if "_Full_" in x["file_name"]] if r.ok else [{"file_name": f"error {r.status_code}", "url": ""}]
 
 
