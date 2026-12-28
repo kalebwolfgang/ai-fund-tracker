@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-27 22:07 UTC",
+  "run": "2026-12-28 00:31 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -51,16 +51,23 @@
       "stats_rows_added": 0
     },
     "alger": {
-      "ok": true,
+      "ok": false,
       "source": "https://www.alger.com/AlgerETFDailyHoldings/Daily_Holdings_{fund name}.csv",
       "funds": {
-        "ALAI": "already had 72 lines for 2026-12-24 {'cash': 1, 'stock': 71}; shares out 10,562,500 as of 2026-12-24",
-        "CNEQ": "already had 36 lines for 2026-12-24 {'cash': 2, 'stock': 34}; shares out 31,312,500 as of 2026-12-24",
-        "ATFV": "already had 39 lines for 2026-12-24 {'cash': 2, 'stock': 37}; shares out 5,987,500 as of 2026-12-24",
-        "FRTY": "already had 42 lines for 2026-12-24 {'cash': 2, 'stock': 40}; shares out 5,812,500 as of 2026-12-24",
-        "INVN": "already had 52 lines for 2026-12-24 {'cash': 2, 'stock': 50}; shares out 400,000 as of 2026-12-24"
+        "ALAI": "FAILED: ConnectionError: HTTPSConnectionPool(host='www.alger.com', port=443): Max retries exceeded with url: /AlgerETFDailyHoldings/Daily_Holdings_Alger_AI_Enablers_%26_Adopters_ETF.csv (Caused by NameResolutionError(\"HTTPSConnection(host='www.alger.com', port=443): Failed to resolve 'www.alger.com' ([Errno -5] No address associated with hostname)\"))",
+        "CNEQ": "FAILED: ConnectionError: HTTPSConnectionPool(host='www.alger.com', port=443): Max retries exceeded with url: /AlgerETFDailyHoldings/Daily_Holdings_Alger_Concentrated_Equity_ETF.csv (Caused by NameResolutionError(\"HTTPSConnection(host='www.alger.com', port=443): Failed to resolve 'www.alger.com' ([Errno -5] No address associated with hostname)\"))",
+        "ATFV": "FAILED: ConnectionError: HTTPSConnectionPool(host='www.alger.com', port=443): Max retries exceeded with url: /AlgerETFDailyHoldings/Daily_Holdings_Alger_35_ETF.csv (Caused by NameResolutionError(\"HTTPSConnection(host='www.alger.com', port=443): Failed to resolve 'www.alger.com' ([Errno -5] No address associated with hostname)\"))",
+        "FRTY": "FAILED: ConnectionError: HTTPSConnectionPool(host='www.alger.com', port=443): Max retries exceeded with url: /AlgerETFDailyHoldings/Daily_Holdings_Alger_Mid_Cap_40_ETF.csv (Caused by NameResolutionError(\"HTTPSConnection(host='www.alger.com', port=443): Failed to resolve 'www.alger.com' ([Errno -5] No address associated with hostname)\"))",
+        "INVN": "FAILED: ConnectionError: HTTPSConnectionPool(host='www.alger.com', port=443): Max retries exceeded with url: /AlgerETFDailyHoldings/Daily_Holdings_Alger_Russell_Innovation_ETF.csv (Caused by NameResolutionError(\"HTTPSConnection(host='www.alger.com', port=443): Failed to resolve 'www.alger.com' ([Errno -5] No address associated with hostname)\"))"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 0,
+      "problems": [
+        "ALAI",
+        "CNEQ",
+        "ATFV",
+        "FRTY",
+        "INVN"
+      ]
     },
     "franklin": {
       "ok": true,
