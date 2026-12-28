@@ -115,7 +115,7 @@ def main():
             done = {r["idea"] for r in csv.DictReader(f)}
     part, parts = (int(x) for x in (sys.argv[1:] or ["0", "1"]))
     jobs = [("NOW: three teams", now)] + list(IDEAS.items())
-    for i, (k, f) in enumerate(jobs):
+    for i, (k, f) in enumerate(jobs):          # IDEAS and FILE can be swapped by a later round
         if k in done or i % parts != part:
             continue
         p = f()
