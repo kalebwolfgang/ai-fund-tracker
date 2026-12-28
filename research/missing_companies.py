@@ -1,5 +1,8 @@
 """How much do missing companies flatter the tests? (Dec 28, 2026)
 
+OUTDATED THE SAME NIGHT: its answer (3 to 5 points a year) was too high, because a company that only changed its number counts as dead here.
+honest.py has the better answer: hardly at all. Kept as a record.
+
 data/prices.npz.xz holds only stocks that still trade today: companies that failed or were bought are not in it, although the notes said
 they were. Of the stocks 20+ active funds held in early 2020, 35% are missing (Silicon Valley Bank, First Republic, Twitter, Xilinx...).
 The SEC fund reports (../data/sec_funds) do have their prices, once a month. So here the same simple rules run twice on those monthly

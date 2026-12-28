@@ -36,6 +36,7 @@ What is saved, where, since when, and how to read it. Start here when testing a 
 | Company results (sales, profit, assets, shares) from SEC reports, with the minute each became public | `data/outside/results_*.csv.xz`, `results_companies.csv` | Published 2017 to Sep 30, 2026; announcement times to Dec 18, 2026 | One-time, for testing ideas (Actions > Research data: `company_results`, `results_foreign`, `results_dates`). Columns are at the top of each script in `research/gather/` |
 | What company insiders bought and sold on the open market (SEC Form 4) | `data/outside/insider_*.csv.xz` | 2017 to Dec 23, 2026 | Same, script `insiders` |
 | Signs of bets against stocks: failed deliveries, funds' own short positions, put and call options of big managers | `data/outside/bets_*.csv.xz` | 2017 to Nov 30, 2026; Oct 2019 to Sep 2026; 2017 to Dec 17, 2026 | Same, script `bets_against` |
+| Daily prices of about 2,900 companies that failed, were bought or changed their number; 120 industry ETFs; the Fed's rate | `data/outside/gone_*`, `etf_prices.csv.xz`, `fed_rate.csv` | 2018, 2017 and 2017 on | Same, scripts `gone_prices`, `etf_prices`, `fed_rate` |
 | Trades reported by members of Congress | `data/outside/officials_*.csv.xz` | 2014 to Dec 23, 2026 | Same, script `officials`. No commercial use: see `research/README.md` |
 | Stocks the price source can't match | `data/market/stocks_state.csv` | Dec 21, 2026 | Their prices are still in the holdings files |
 | Dividends and splits | `data/market/events.csv` | Same as the prices | |

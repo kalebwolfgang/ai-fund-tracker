@@ -1,5 +1,7 @@
 """The leads on February 2019 to January 2020, a year their rules never saw (Dec 28, 2026). Honest data. Before 2020 there are no fund reports or news here, so: stocks trading $5M+ a day at
 $5+, and gone companies at $5+ (their trading isn't known). Strength is without its news part. One year proves little. SAVED BEFORE RUNNING.   cd research && python check_2019.py"""
+import sys
+
 import honest
 from honest import *
 
@@ -9,6 +11,9 @@ seen = np.maximum.accumulate(np.where(RET != 0, np.arange(N)[:, None], 0), 0)
 ok = (np.nan_to_num(CLOSE) > 5) & np.where(GONE, np.arange(N)[:, None] - seen <= 25, usual >= 5e6)
 funds = "AGG AMLP BIL BND BSV CWB EMXC EWJ EWY EWZ FLRN FXI GDX GLD GLDM GOVT IAU IBB ICVT IEF IEI IGSB IJH IJR INDA IUSB IVW IWF IWM IWN IWO IXC IYR IYW JNK KRE LQD MBB MCHI MTUM PDBC PFF QQQ RSP SCHG SCHP SHY SJNK SMH SPSB SPTL SPTS SPY TFLO TIP TLH TLT USHY USMV VB VCSH VDE VGIT VGLT VGSH VGT VMBS VNQ VNQI VO VONG VTIP VUG XBI XLE XLF XLI XLK XLP XLRE XLU XLV XLY XOP".split()
 ok[:, [STOCKS.index(s) for s in funds if s in STOCKS]] = False
+if "managers" in sys.argv:         # only the half with the most active managers, by the first counts there are (early 2020, so a little hindsight about which stocks were popular)
+    h = np.where(ok[day("2019-12-31")] | ok[day("2019-06-28")], HOLDERS[5], 0)
+    ok &= h >= np.median(h[h > 0])
 k.BUYABLE = ok
 a, b = day("2019-02-01"), day("2020-01-31")
 k.START, k.END = a, b

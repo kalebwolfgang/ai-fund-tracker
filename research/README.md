@@ -38,19 +38,18 @@ First reported: 21.4% a year against 14.4% for SPY (+7.0). Re-run cleanly here i
 
 If manager reports ran 5 months late instead of 3, the edge was about +4 (original run). Its worst drop was a little deeper than SPY's.
 
-## Missing companies: every number here is too high (found Dec 28, 2026)
+## Missing companies: found and fixed on Dec 28, 2026
 
-These notes used to say the price table had many companies that are gone. It doesn't. Only 2 of 3,037 stop trading before the end. Of the stocks 20+ active funds held in early 2020, 35% are missing, among them Silicon Valley Bank, First Republic, Twitter and Xilinx. So past picks could never land on a company that later failed.
+**Use `honest.py`, not `kit.py`, for every new test** (`from honest import *`). These notes used to say `kit.py`'s price table had many companies that are gone. It had 2. Silicon Valley Bank, First Republic, Twitter and Xilinx were all missing, so no pick could ever go bust. `honest.py` adds 2,710 of them, with prices from the SEC's failed-delivery files (`../data/outside/gone_*`), under the same buying rules.
 
-`missing_companies.py` measures the damage with the monthly prices in the SEC fund reports, which do have those companies (Oct 2020 to Jul 2026, simplified versions of the teams):
+| Points a year ahead of SPY | Without them (`kit.py`) | With them (`honest.py`) |
+|---|---|---|
+| Live account | +6.5 | **+6.3** (+4.3 in 2020-23, +9.1 in 2024-26) |
+| Strength alone | +10.6 | +10.5 |
+| Managers alone | +5.5 | +5.0 |
+| Fame alone | +4.6 | +3.7 |
 
-| | Too high, 2020-23 | Too high, 2024 on | Too high, all |
-|---|---|---|---|
-| Strength | about 5 points a year | about 1 | about 3 (from -2 to +7 depending on the number of stocks) |
-| Managers | about 6 | about 4 | about 5 (0 to +11) |
-| Random picks | about 1 | under 1 | about 1 |
-
-**Read the live account's +6.5 as roughly +2 to +3, and unsure.** Fame can't be checked this way, because news was only counted for companies that still exist. No idea should go live until it has been tested on daily prices that include the missing companies. Finding those prices is the next job.
+A first estimate the same night (`missing_companies.py`, monthly prices) said results were 3 to 5 points too high. **That estimate was wrong:** it counted companies that only changed their number as dead. What is still weak: gone companies borrow the news rank of a living one of like size, have a price only every 2 to 3 days, no dividends and no trading volume. Tables below marked "before" used `kit.py`.
 
 ## What has been tried
 
@@ -71,13 +70,13 @@ These notes used to say the price table had many companies that are gone. It doe
 
 ### Combos with the new data (Dec 28, 2026): 70 ideas and 46 random runs, none adopted
 
-Three rounds, each list saved to GitHub before it was run (`combos_dec28*.py`, every result in the matching `.csv`). Points a year ahead of SPY, before taking off the flattery above. Live account: +3.7 (2020-23), +10.5 (2024-26), +6.5 (all).
+Three rounds, each list saved to GitHub before it was run (`combos_dec28*.py`, every result in the matching `.csv`). Before `honest.py`. Live account: +3.7 (2020-23), +10.5 (2024-26), +6.5 (all).
 
 | Idea | 2020-23 | 2024-26 | All | Verdict |
 |---|---|---|---|---|
-| Strength team alone (all start days) | +5.7 | +17.8 | +10.7 | Best lead. But its 2020-23 lead is about as big as the flattery, it lagged SPY in 2021 and 2023, and it is not clearly different from the live account (about 80% likely better) |
-| Strength alone, 10 stocks | +11.0 | +19.8 | +14.6 | Not believed: the check with missing companies turned 10 stocks negative |
-| Strength from any stock | +16.9 | +24.1 | +19.9 | Not believed: small stocks suffer most from missing companies |
+| Strength team alone (all start days) | +5.7 | +17.8 | +10.7 | Best lead. It lagged SPY in 2021 and 2023, and it is not clearly different from the live account (about 80% likely better) |
+| Strength alone, 10 stocks | +11.0 | +19.8 | +14.6 | Not tested again on honest data |
+| Strength from any stock | +16.9 | +24.1 | +19.9 | Too good to be true, and small stocks suffer most from missing companies. Not tested again |
 | Half the money in strength | +4.5 | +13.5 | +8.2 | Same lead, milder |
 | Fame + company results | +4.2 | +12.8 | +7.7 | Second lead. With random numbers in its place: +5.0 to +6.4 |
 | Fewer stocks in all teams (5 to 30) | +1.9 to +6.7 | +8.7 to +12.7 | +4.7 to +8.3 | Up and down, no steady climb. Start days alone move a result by a point |
@@ -86,7 +85,28 @@ Three rounds, each list saved to GitHub before it was run (`combos_dec28*.py`, e
 | All evidence in one score, or weights learned from the past | -3.1 to +2.2 | +0.9 to +8.4 | -1.0 to +4.7 | No |
 | The Fed's rate (`fed_rate_test.py`) | | | | Sitting in SPY while it rises +5.6, while it falls +2.8: neither helps. But strength was 26 points a year ahead while the rate fell and 1 behind while it rose. Only 5 such stretches, so a hint, not a rule |
 
-2019, which no other test used: strength rebuilt from prices made +23.8% against +21.4% for SPY and +0.6% to +17.8% for eight random runs (also flattered).
+2019, which no other test used: strength rebuilt from prices made +23.8% against +21.4% for SPY and +0.6% to +17.8% for eight random runs. That was before `honest.py`: see the harder 2019 check below.
+
+### Niche trends, ETFs and leaders, on honest data (Dec 28, 2026): 65 more versions, 24 random runs
+
+Lists saved before running: `niches_dec28.py`, `etf_rotation.py`, `leaders_dec28.py`, `check_2019.py`. With the earlier rounds that makes about 135 versions tried that night, so expect some luck in the best ones.
+
+| Idea | 2020-23 | 2024-26 | All | 2021-23 only | Verdict |
+|---|---|---|---|---|---|
+| Live account | +4.3 | +9.2 | +6.3 | +2.4 | The steadiest: ahead over 86% of 12-month stretches, worst one -4 |
+| **Lead 1. Leaders of their own niche**: half how far a stock beat its niche over 6 months, half how far it beat SPY over a year | +7.4 | +19.1 | +12.2 | -4.1 | Holds at 3 and 9 months, niches of 8 to 30, other start days, twice the cost (+10.4 to +12.4). Random groups instead of niches: +7.6 to +9.2. Worst 12 months -22 |
+| **Lead 2. Strength alone** | +7.6 | +14.3 | +10.4 | +1.0 | +11.2 on other start days. Without its 10 luckiest stocks +2.9, without 20 zero. Worst 12 months -13 |
+| **Lead 3. Leaders + strength + managers**, three teams | +6.8 | +13.8 | +9.7 | -1.5 | Smallest worst drop of the leads (-33%). Worst 12 months -12 |
+| Strength + managers, two teams | +5.6 | +11.8 | +8.2 | -0.7 | A milder lead 3 |
+| Hot niche by moving average points, then strength picks | +1.9 | +15.3 | +7.3 | | Not better than randomly dealt niches (+0.5 to +7.9) |
+| Hot niche, then managers, fame, results, insiders or everything picks | +0.3 to +5.9 | +1.2 to +9.1 | +1.4 to +4.8 | | No |
+| The site's 315 trends, then strength picks | +1.7 | +16.2 | +7.6 | | Behind the live account in 2020-23 |
+| In SPY while SPY is under its 200 day average | | | +3.8 | | No, for strength |
+| Rotating between 120 broad and industry ETFs (24 ways) | -9.7 to +8.5 | -7.3 to +3.3 | -8.7 to +3.6 | | No. The edge is in picking stocks, not areas |
+
+**The warning: 2019, which none of these rules had seen.** SPY made +21.4%. Among all stocks, leaders made +8% and strength (without news) +7%, no better than random picks. Among the most managed half, which is closer to the real rules but uses early 2020 counts, leaders made +19% and strength +13%, random picks +11% to +22%. So every lead lost to SPY that year, and all of them owe most of their edge to 2020 and 2024-25. They may only work in some kinds of market.
+
+**None is adopted.** The leads swing more than the live account (27% to 32% a year against 22%), and the chance that each is truly better than it is only about 70% to 77%.
 
 Short-term ideas from the first weeks are in `../IDEAS.md`.
 
