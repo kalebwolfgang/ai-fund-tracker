@@ -1,0 +1,17 @@
+bucket,way,question,span,old_score,new_score,falling,still,rising,usual,top5,up,usual_up
+fed,rate over 3 months,SPY up,3 months,63.932,49.785,0.509,0.751,0.737,0.705,,,
+fed,rate over 3 months,tech beats SPY,3 months,52.118,51.485,0.585,0.607,0.605,0.603,,,
+fed,rate over 6 months,SPY up,3 months,64.129,51.21,0.573,0.73,0.778,0.705,,,
+fed,rate over 6 months,tech beats SPY,3 months,51.969,47.119,0.573,0.635,0.578,0.603,,,
+fed,rate over 12 months,SPY up,3 months,65.608,49.615,0.621,0.708,0.782,0.705,,,
+fed,rate over 12 months,tech beats SPY,3 months,51.863,49.298,0.573,0.674,0.573,0.603,,,
+fed,rate over 3 months,SPY up,1 year,76.782,50.017,0.6,0.82,0.908,0.805,,,
+fed,rate over 3 months,tech beats SPY,1 year,54.982,47.982,0.64,0.713,0.671,0.689,,,
+fed,rate over 6 months,SPY up,1 year,83.689,52.666,0.652,0.799,0.933,0.805,,,
+fed,rate over 6 months,tech beats SPY,1 year,53.476,46.281,0.667,0.701,0.689,0.689,,,
+fed,rate over 12 months,SPY up,1 year,76.366,54.255,0.734,0.775,0.891,0.805,,,
+fed,rate over 12 months,tech beats SPY,1 year,55.491,42.732,0.66,0.674,0.727,0.689,,,
+etf money,"money in, month",beats the average fund,3 months,53.17,51.507,,,,0.493,0.5,0.633,0.643
+etf money,"money in, month",beats the average fund,1 year,51.932,52.887,,,,0.491,0.508,0.707,0.714
+etf money,"money in, 3 months",beats the average fund,3 months,50.784,52.928,,,,0.492,0.509,0.629,0.643
+etf money,"money in, 3 months",beats the average fund,1 year,50.311,53.664,,,,0.492,0.501,0.711,0.714
