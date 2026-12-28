@@ -1,7 +1,7 @@
 """The third team: what people who USE the products already know (Kaleb's idea, Dec 28, 2026). WRITTEN AND SAVED TO GITHUB BEFORE THE DATA HAD ARRIVED.      python talk.py ask | features | test | team | nvidia        results: talk_*.csv
 
 WHO: developers and tech people (Hacker News, different writers a month who name the company) and scientists (life-science papers that name it in their methods). Every company of the 17-year set, by a mechanical name rule (gather/company_names.py).
-EVERYDAY WORDS OUT: a one-word name counts only if tech people write it with a capital 70% of the time or more (Target, Gap, Match drop out by themselves).
+EVERYDAY WORDS OUT: a name counts only if tech people write it with a capital 70% of the time or more (Target, Gap, Match drop out by themselves). More in good_names().
 TIMING: a month of posts counts from the day after it ends; a quarter of papers from 90 days after it ends (papers are indexed late). Counts are shares of all writers or all papers, so a growing site doesn't look like growing interest.
 NUMBERS for each source, for companies with 12 or more writers in the last 12 months (20 or more papers in the last four quarters):
   level; level for its size (rank of level less rank of market value); growth 3m = last 3 months against the 12 before; growth year = last 12 months against the 12 before; speeding up = growth of the last 6 months against the 6 before, less the same a year ago
@@ -26,14 +26,19 @@ def good_names():
     h = hn(); t = h.pivot_table(index="name", columns="form", values="people", aggfunc="sum").fillna(0)
     t["share"] = t.Upper / (t.Upper + t.lower)
     n = NAMES.merge(t, left_on="name", right_index=True, how="left")
-    n["ok"] = (n.words >= 2) | (n.share >= .7)
+    # Changed Dec 28, 2026, 3pm, after seeing the names and before any result: "health in", "power of" and "California" had come through. Now EVERY name must be written with a capital 70% of the time; a name tech people never used is kept
+    # if it has 2 or 3 words and none of them is a small word; and a shortened name (Boston for Boston Therapeutics) only if it isn't used more than 300 times as often as the whole one (Tesla for Tesla Motors passes).
+    small = {"in", "of", "at", "on", "be", "is", "to", "for", "as", "by", "it", "we", "my", "no", "up", "all", "new", "t", "s"}
+    n["ok"] = np.where(n.share.isna(), (n.words >= 2) & [not (set(x.split()) & small) for x in n.name], n.share >= .7)
+    whole = n[n.how == "whole"].groupby("cik").Upper.max(); u = n.Upper.fillna(0) / (n.cik.map(whole).fillna(0) + 1)
+    n["ok"] &= (n.how != "without its general word") | (u <= 300)
     return n
 
 
 def ask():
     """Which names to ask the paper index by quarter."""
     n, a = good_names(), pd.read_csv(LONGD + "paper_all_years.csv")
-    n = n.merge(a, on="name"); q = n[(n.papers >= 60) & ((n.words >= 2) | (n.share >= .7))]
+    n = n.merge(a, on="name"); q = n[(n.papers >= 60) & n.ok]
     print(len(q), "names to ask; most:", q.sort_values("papers", ascending=False)[["name", "papers", "share"]].head(40).to_string(index=False)); q[["name"]].drop_duplicates().to_csv(LONGD + "paper_ask.csv", index=False)
 
 

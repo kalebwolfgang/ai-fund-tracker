@@ -39,6 +39,18 @@ def known_from(public, dates):
     return np.searchsorted(dates, t.dt.strftime("%Y-%m-%d").values)
 
 
+def _yahoo(dates):
+    """(ticker, None) -> daily log returns with splits taken out, 2018 on, for stocks that still trade (the older testing kit's prices)."""
+    import kit
+    at = {d: i for i, d in enumerate(dates)}
+    r, out = np.log1p(np.clip(kit.RET, -.95, 9)), {}
+    own = [(i, at[d]) for i, d in enumerate(kit.DATES) if d in at]
+    a, b = np.array([x for x, _ in own]), np.array([y for _, y in own])
+    for j, s in enumerate(kit.STOCKS):
+        y = np.zeros(len(dates), np.float32); y[b] = r[a, j]; out[(str(s).upper(), None)] = y
+    return out
+
+
 def build():
     etf = pd.read_csv(LONG + "etfs.csv")
     c = etf.pivot(index="day", columns="etf", values="close")
@@ -60,7 +72,8 @@ def build():
     q = p.pivot(index="day", columns="k", values="price").reindex(dates)
     cik = dict(zip(co.k, co.cik))
     by = dict(tuple(num.groupby("cik")))
-    keep, R, C, F, notes = [], [], [], [], []
+    keep, R, C, F, notes, refused = [], [], [], [], [], []
+    second, sym = _yahoo(dates), {k: str(a).upper() for k, a, z in zip(co.k, co.symbol, co["last"]) if z >= "2026-06-01"}
     Q = np.log(q.values)
     for j, k in enumerate(q.columns):
         i = np.where(np.isfinite(Q[:, j]))[0]
@@ -75,6 +88,7 @@ def build():
         g = by.get(cik[k])
         if g is not None:
             s = g[["endday", "shares", "row", "shares_ago", "end"]].dropna(subset=["shares"])
+            s = s[s.shares > 1e5]
         for a in np.where(np.abs(e) > .28)[0]:
             r = np.exp(-e[a])                   # 2 = a 2 for 1 split, 0.1 = 1 for 10
             best = min([1.5, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50] + [1 / z for z in (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 100)] + [4 / 3, 2.5], key=lambda z: abs(np.log(r / z)))
@@ -89,10 +103,27 @@ def build():
                     if len(b) and z.shares_ago == z.shares_ago and b.shares.iloc[-1] > 0:
                         agree = abs(np.log(z.shares_ago / b.shares.iloc[-1] / best)) < .12
                         break
-            if agree or (agree is None and off < .05 and (best > 1.4 and np.exp(x[a]) > 20 or best < 1 and np.exp(x[a]) < 12)):
+            why = "" if agree is None else "count"
+            if agree is None and g is not None and len(s):          # the newest count before against the first one after
+                u, v_ = s[s.row <= i[a]].shares, s[(s.row > i[a + 1]) & (s.row <= i[a + 1] + 200)].shares
+                if len(u) and len(v_):
+                    q_ = v_.iloc[0] / u.iloc[-1]
+                    if abs(np.log(q_ / best)) < .12 and abs(np.log(best)) > .25: agree, why = True, "count"
+                    elif abs(np.log(q_)) < .12: agree, why = False, "count"
+            if agree is None or why == "" or not agree:             # a second price source (Yahoo, splits and parts given to the shareholders, like VMware by Dell, already out): it shows a crash, but not those
+                y = second.get((sym.get(k), None)) if k in sym else None
+                if y is not None:
+                    d0, d1 = i[a], i[a + 1]
+                    m_ = np.nansum(y[max(d0 - 1, 0):d1 + 2])
+                    if y[max(d0 - 5, 0):d1 + 5].any():
+                        agree, why = bool(abs(m_ - e[a]) > abs(m_ - e[a] - np.log(best))), "yahoo"
+            # FIXED Dec 28, 2026, 3pm: with no proof either way, a fall of a third used to be taken for a 3 for 2 split (ServiceNow, Oct 30, 2026), which wiped out real crashes. Now it needs a whole split of 2 or more, or a reverse one, that fits to 2%.
+            if agree or (agree is None and off < .02 and (best >= 2 and best != 2.5 and np.exp(x[a]) > 20 or best < 1 and np.exp(x[a]) < 12)):
                 e[a] += np.log(best)
                 f[:i[a + 1]] *= best
-                notes.append((k, dates[i[a + 1]], round(best, 3), bool(agree)))
+                notes.append((k, dates[i[a + 1]], round(best, 3), why or "exact jump"))
+            else:
+                refused.append((k, dates[i[a + 1]], round(best, 3), why or "no proof"))
         lr = np.zeros(n)
         lr[i[1:]] = np.maximum(e, np.log(.003))
         cl = pd.Series(np.exp(np.where(np.isin(np.arange(n), i), Q[:, j], np.nan))).ffill().values.copy()
@@ -113,8 +144,8 @@ def build():
         big[np.argsort(-mv[t])[:EVER]] = True
     keep, R, C, F = [k for k, b in zip(keep, big) if b], R[:, big], C[:, big], F[:, big]
     num = num[num.cik.isin({cik[k] for k in keep})].drop(columns="so").reset_index(drop=True)
-    print("share classes", len(keep), "| splits taken out", len(notes), "of them confirmed by share counts", sum(z[3] for z in notes))
-    return dict(dates=dates, keep=keep, R=R, C=C, F=F, etfs=etfs, num=num, cik=[cik[k] for k in keep], co=co.set_index("k").loc[keep], notes=notes)
+    print("share classes", len(keep), "| splits taken out", len(notes), "by proof:", pd.Series([z[3] for z in notes]).value_counts().to_dict(), "| jumps left as real:", pd.Series([z[3] for z in refused]).value_counts().to_dict())
+    return dict(dates=dates, keep=keep, R=R, C=C, F=F, etfs=etfs, num=num, cik=[cik[k] for k in keep], co=co.set_index("k").loc[keep], notes=notes, refused=refused)
 
 
 def load():
