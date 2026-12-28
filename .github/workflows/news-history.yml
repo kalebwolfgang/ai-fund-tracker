@@ -5,6 +5,13 @@ name: News history
 # a private draft release, never in the repo itself. Not part of the daily run.
 on:
   workflow_dispatch:
+    inputs:
+      first:
+        description: First day
+        default: "2018-01-01"
+      last:
+        description: Last day (empty = yesterday)
+        default: ""
 
 permissions:
   contents: write
@@ -16,10 +23,14 @@ jobs:
       list: ${{ steps.s.outputs.list }}
     steps:
       - id: s
+        env:
+          FIRST: ${{ inputs.first }}
+          LAST: ${{ inputs.last }}
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
-          import datetime as dt, json
-          a, end, out = dt.date(2018, 1, 1), dt.date.today() - dt.timedelta(1), []
+          import datetime as dt, json, os
+          day = dt.date.fromisoformat
+          a, end, out = day(os.environ["FIRST"]), day(os.environ["LAST"]) if os.environ["LAST"] else dt.date.today() - dt.timedelta(1), []
           while a <= end:
               b = min(a + dt.timedelta(272), end)
               out.append(f"{a} {b}")
