@@ -69,13 +69,13 @@ def feature(x):
     return pct(np.where(j >= 0, x[MONTH_[:, None], np.maximum(j, 0)], np.nan))
 
 
-def team(score):
+def team(score, n=30, keep=90, cost=None):
     """One team's money, day by day, the average of seven start days (like run() in lab.py)."""
     s = np.where(np.isfinite(score), score, -np.inf); o = np.argsort(-s, 1, kind="stable"); pick = np.where(np.take_along_axis(s, o, 1) > -np.inf, np.take_along_axis(COL, o, 1), -1).astype(np.int32)
     pick = np.ascontiguousarray(pick); tot = np.zeros(N - A0)
     for f in OFF:
         out = np.zeros(N - A0)
-        LIB.account(ptr(R), ptr(GONE), ptr(SPY), M, A0, N - 1, ptr(ROW[f]), ptr(pick), W, 30, 90, ctypes.c_double(meta["COST"]), ptr(out)); tot += out
+        LIB.account(ptr(R), ptr(GONE), ptr(SPY), M, A0, N - 1, ptr(ROW[f]), ptr(pick), W, n, keep, ctypes.c_double(cost or meta["COST"]), ptr(out)); tot += out
     return tot / len(OFF)
 
 
@@ -203,7 +203,7 @@ if step == "mix":
     out = np.full((len(DAYS), int(IX.max()) + 1), np.nan, np.float32)
     for yr in range(2013, 2027):
         a = day(f"{yr}-01-01"); tr = done & (t0 + 127 < a); te = (YEAR[t0] == yr)
-        m = HistGradientBoostingRegressor(max_iter=150, learning_rate=.05, max_leaf_nodes=16, min_samples_leaf=400, l2_regularization=10, max_features=.3, random_state=0).fit(X[tr], y[tr]); out[ii[te], IX[jj[te]]] = m.predict(X[te])
+        m = HistGradientBoostingRegressor(max_iter=150, learning_rate=.05, max_leaf_nodes=16, min_samples_leaf=400, l2_regularization=10, max_features=.3, random_state=0); c_ = np.isfinite(X[tr]).sum(0) > 2000; m.fit(X[tr][:, c_], y[tr]); out[ii[te], IX[jj[te]]] = m.predict(X[te][:, c_])
     x = feature(out); u = np.where(np.isfinite(x), x, .5)
     tell("(c) learner with all 147 numbers, alone", team(x)); w = ways(x); tell("(c) learner as third team", w["third"]); tell("(c) learner as help", w["help"]); tell("(c) learner: leave out its worst 30%", w["leave"])
     # dials
@@ -216,3 +216,64 @@ if step == "mix":
         for act, w in (("75% strength", (.75, .25, 0)), ("75% research", (.25, .75, 0)), ("half in SPY", (.25, .25, .5))):
             tell(f"dial: {n}: {act}"[:58], together([ST, RT, SP], lambda t: np.array(w if z[A0 + t] else (.5, .5, 0))))
     pd.DataFrame(rows, columns=["name", "points_2012_18", "score_2012_18", "points_2019_26", "score_2019_26", "points_2023_26", "score_2023_26", "points_all", "score_all", "won", "worst12"]).round(2).to_csv(os.path.join(HERE_, "all_in_mix.csv"), index=False)
+
+if step == "closer":
+    """After seeing the results (so weaker proof): news as help and managers' average weight as "leave" came out best over all years. Are they better than made-up numbers over ALL years, at other strengths, and with other start years?"""
+    F_ = {(b, n): f for b, n, f in names()}; full = lambda b, n: feature(np.load(F_[(b, n)], mmap_mode="r")); rows = []
+    P3 = (("2012-01-03", "2018-01-02"), ("2018-01-02", "2023-01-01"), ("2023-01-01", "2027-01-01"), ("2012-01-03", "2027-01-01"))
+
+    def tell(name, p, quiet=False):
+        g = [v for a, b in P3 for v in grade(p, a, b)]; y = [((p[j] / p[i]) - (SP[j] / SP[i])) * 100 for g_ in range(2012, 2027) for i, j in [(max(day(f"{g_}-01-01") - 1 - A0, 0), min(day(f"{g_ + 1}-01-01") - 1 - A0, len(p) - 1))]]
+        lr = np.log(p) - np.log(SP); w12 = (lr[252:] - lr[:-252]).min() * 100; won = sum(v > 0 for v in y)
+        if not quiet:
+            rows.append((name, *g, won, w12)); print(f"{name:62} 2012-17 {g[0]:+5.1f} | 2018-22 {g[2]:+5.1f} | 2023-26 {g[4]:+5.1f} | all {g[6]:+5.1f} (score {g[7]:+.1f}) | won {won} | worst 12 months {w12:+.0f} | " + " ".join(f"{k + 12}:{v:+.0f}" for k, v in enumerate(y)), flush=True)
+        return g
+    c = lambda x: np.where(np.isfinite(x), x, .5)
+    mix = lambda h, w, l=None, q=.3: together([team(np.where((l > q) if l is not None else ON, pct(z) + w * h, np.nan)) for z in (S, RS)])
+    tell("the combo as it is", BASE); aw = c(full("managers", "average weight")); nw = {n: c(full("news", "named in the story, " + n)) for n in ("week", "month", "3 months", "year")}; m4 = np.mean(list(nw.values()), 0)
+    for w in (.1, .25, .5, 1.):
+        tell(f"news (4 windows together) as help, weight {w}", mix(m4, w))
+    for q in (.1, .2, .3, .4, .5):
+        tell(f"leave out the {q:.0%} with the lowest average weight at managers", mix(0 * aw, 0, aw, q))
+    for w, q in ((.25, .3), (.5, .3), (.25, .2)):
+        tell(f"both: news {w}, leave {q:.0%}", mix(m4, w, aw, q))
+    fin = {k: np.isfinite(full(*k)) for k in (("news", "named in the story, year"), ("managers", "average weight"))}; g1, g2, g3 = [], [], []
+    for i in range(200):
+        z = feature(made_up(i)); a, b = np.where(fin[("news", "named in the story, year")], c(z), .5), np.where(fin[("managers", "average weight")], c(z), .5)
+        g1.append(tell("", mix(a, .25), True)); g2.append(tell("", mix(0 * b, 0, b, .3), True))
+    for n, g in (("made-up number as help .25, known on the same days as the news", g1), ("made-up number as leave 30%, known on the same days as managers", g2)):
+        g = np.array(g); print(f"{n}: all years points middle {np.median(g[:, 6]):+.1f}, best 5% {np.quantile(g[:, 6], .95):+.1f}, best {g[:, 6].max():+.1f}; score middle {np.median(g[:, 7]):+.1f}, best 5% {np.quantile(g[:, 7], .95):+.1f}, best {g[:, 7].max():+.1f}")
+    pd.DataFrame(rows, columns=["name", "points_2012_17", "score_2012_17", "points_2018_22", "score_2018_22", "points_2023_26", "score_2023_26", "points_all", "score_all", "won", "worst12"]).round(2).to_csv(os.path.join(HERE_, "all_in_closer.csv"), index=False)
+
+if step == "attack":
+    """Trying to break the two helpers: old news and old manager reports, only a stand-in for size, only because of which names are known, other numbers of stocks, dearer trades. LAB= first saves value.npy."""
+    F_ = {(b, n): f for b, n, f in names()}; raw = lambda b, n: np.load(F_[(b, n)]); rows = []; c = lambda x, u=.5: np.where(np.isfinite(x), x, u)
+    late = lambda x, k: np.r_[np.full((k, x.shape[1]), np.nan, np.float32), x[:-k]] if k else x
+    NW = [raw("news", "named in the story, " + n) for n in ("week", "month", "3 months", "year")]; AW = raw("managers", "average weight"); P3 = (("2012-01-03", "2018-01-02"), ("2018-01-02", "2023-01-01"), ("2023-01-01", "2027-01-01"), ("2012-01-03", "2027-01-01"))
+    news_ = lambda k=0, u=.5: np.mean([c(feature(late(x, k)), u) for x in NW], 0); aw_ = lambda k=0, u=.5: c(feature(late(AW, k)), u)
+    def go(h, w, l=None, q=.2, **k): return together([team(np.where((l > q) if l is not None else ON, pct(z) + w * h, np.nan), **k) for z in (S, RS)])
+    def tell(name, p):
+        g = [v for a, b in P3 for v in grade(p, a, b)]; lr = np.log(p) - np.log(SP); rows.append((name, *g, (lr[252:] - lr[:-252]).min() * 100)); print(f"{name:62} 2012-17 {g[0]:+5.1f} | 2018-22 {g[2]:+5.1f} | 2023-26 {g[4]:+5.1f} | all {g[6]:+5.1f} (score {g[7]:+.1f}) | worst 12 months {rows[-1][-1]:+.0f}", flush=True)
+    n0, a0_ = news_(), aw_()
+    tell("the combo as it is", BASE); tell("news .25 + leave out 20%", go(n0, .25, a0_))
+    for k in (1, 3, 6):
+        tell(f"news {k} months older", go(news_(k), .25))
+    for k in (1, 3, 6):
+        tell(f"manager reports {k} months older", go(0 * a0_, 0, aw_(k)))
+    V_ = pct(np.load(BOX_ + "value.npy", mmap_mode="r")[D[:, None], np.maximum(COL, 0)]); nk, ak = np.isfinite(feature(NW[3])), np.isfinite(feature(AW))
+    tell("SIZE in place of the news (same days)", go(np.where(nk, V_, .5), .25)); tell("SIZE in place of managers (same days)", go(0 * V_, 0, np.where(ak, V_, .5)))
+    nr = lambda x: pct(np.where(np.isfinite(x), x, np.nan))
+    def beyond(x, known):                                                                                       # the number against stocks of the same size (tenths)
+        out = np.full(x.shape, .5, np.float32); g = np.minimum((np.nan_to_num(V_) * 10).astype(int), 9)
+        for i in range(10):
+            r = pd.DataFrame(np.where(known & ON & (g == i), x, np.nan)).rank(axis=1, pct=True).values; out = np.where(np.isfinite(r), r, out)
+        return out
+    tell("news against stocks of the same size", go(beyond(n0, nk), .25)); tell("managers' weight against stocks of the same size", go(0 * a0_, 0, beyond(a0_, ak)))
+    tell("news: only known or not", go(np.where(nk, .75, .25), .25)); tell("news: unknown counts as least", go(news_(0, 0.), .25)); tell("news: unknown counts as most", go(news_(0, 1.), .25))
+    tell("news the other way round", go(1 - n0, .25)); tell("leave out the 20% with the HIGHEST weight", go(0 * a0_, 0, 1 - a0_))
+    for z, nm in ((0, "climbing team only"), (1, "research team only")):
+        pair = [ST, RT]; pair[z] = team(np.where(a0_ > .2, pct((S, RS)[z]) + .25 * n0, np.nan)); tell("both helpers in the " + nm, together(pair))
+    for n, kp in ((15, 45), (20, 60), (50, 150)):
+        tell(f"{n} stocks a team: as it is", together([team(S, n, kp), team(RS, n, kp)])); tell(f"{n} stocks a team: with both", go(n0, .25, a0_, n=n, keep=kp))
+    tell("0.4% a trade: as it is", together([team(S, cost=.004), team(RS, cost=.004)])); tell("0.4% a trade: with both", go(n0, .25, a0_, cost=.004))
+    pd.DataFrame(rows, columns=["name", "points_2012_17", "score_2012_17", "points_2018_22", "score_2018_22", "points_2023_26", "score_2023_26", "points_all", "score_all", "worst12"]).round(2).to_csv(os.path.join(HERE_, "all_in_attack.csv"), index=False)

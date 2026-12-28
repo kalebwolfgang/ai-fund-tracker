@@ -1,0 +1,28 @@
+name,points_2012_17,score_2012_17,points_2018_22,score_2018_22,points_2023_26,score_2023_26,points_all,score_all,worst12
+the combo as it is,6.34,1.85,4.63,1.16,12.02,2.07,7.13,2.4,-30.62
+news .25 + leave out 20%,7.0,2.18,9.11,2.51,13.63,2.51,9.38,3.7,-14.95
+news 1 months older,6.34,1.85,7.32,1.97,12.03,2.19,8.09,3.1,-18.96
+news 3 months older,6.34,1.85,7.84,2.03,11.23,2.14,8.08,3.15,-19.89
+news 6 months older,6.34,1.85,7.33,2.01,12.31,2.21,8.17,3.14,-18.95
+manager reports 1 months older,6.6,2.0,7.73,1.88,14.44,2.27,8.93,3.13,-22.68
+manager reports 3 months older,6.37,1.89,5.48,1.37,14.04,2.21,7.94,2.71,-26.39
+manager reports 6 months older,6.1,1.87,3.35,0.94,15.1,2.48,7.31,2.52,-23.88
+SIZE in place of the news (same days),6.34,1.85,5.7,1.38,8.67,1.96,6.7,2.7,-24.29
+SIZE in place of managers (same days),6.55,2.1,5.29,1.11,13.97,2.23,7.93,2.76,-29.78
+news against stocks of the same size,6.34,1.85,7.26,1.85,12.76,1.83,8.25,2.91,-20.83
+managers' weight against stocks of the same size,6.05,1.73,4.9,1.16,13.6,2.3,7.5,2.44,-25.8
+news: only known or not,6.34,1.85,5.0,1.16,12.01,2.0,7.27,2.47,-29.42
+news: unknown counts as least,6.34,1.85,7.16,1.97,13.68,2.31,8.44,3.24,-18.83
+news: unknown counts as most,6.34,1.85,5.11,1.16,11.41,2.02,7.16,2.44,-21.08
+news the other way round,6.34,1.85,-0.68,0.08,1.79,0.39,2.7,0.87,-38.02
+leave out the 20% with the HIGHEST weight,5.75,1.66,3.01,0.79,10.74,1.47,6.01,1.75,-32.68
+both helpers in the climbing team only,6.96,2.15,6.27,1.69,13.39,2.6,8.31,3.14,-16.94
+both helpers in the research team only,6.38,1.9,7.54,1.89,12.29,2.07,8.25,2.97,-24.33
+15 stocks a team: as it is,7.34,1.78,5.12,1.02,15.16,2.02,8.47,2.35,-36.72
+15 stocks a team: with both,8.09,2.07,11.74,2.69,22.7,3.2,12.92,4.35,-19.27
+20 stocks a team: as it is,7.51,1.89,4.51,0.98,14.98,2.21,8.27,2.45,-35.66
+20 stocks a team: with both,7.1,1.91,9.43,2.3,17.62,2.87,10.49,3.72,-18.99
+50 stocks a team: as it is,3.84,1.29,4.15,1.0,8.99,1.56,5.22,1.86,-28.81
+50 stocks a team: with both,4.25,1.41,6.07,1.78,10.48,2.16,6.43,2.73,-16.95
+0.4% a trade: as it is,5.24,1.55,3.52,0.94,10.73,1.91,5.98,2.05,-31.73
+0.4% a trade: with both,5.88,1.85,8.12,2.26,12.46,2.35,8.3,3.31,-15.89

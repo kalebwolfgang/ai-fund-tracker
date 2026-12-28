@@ -284,3 +284,22 @@ Seven yes/no questions for each stock (up, up 5%+, beats similar stocks, falls 2
 Worst 12 months for the two teams: 30 points behind SPY. **Everything above this section was run before this fix**, so strength and anything that uses past prices may be a few points too high there.
 
 **How close the company values are.** Against 152 published values: half are within 0.9%, nine in ten within 3.5%. Further off: MicroStrategy (-19%), Hershey (-16%), Boeing (-16%), Intel and D.R. Horton (about 5%), mostly because of new shares since the last report we hold (Sep 30, 2026). Six are missing: Visa, Disney, BlackRock, Marvell, Copart, Veralto.
+
+### Every bucket on top of the two-team combo (`all_in.py`, Dec 28, 2026, 3:30pm)
+
+147 numbers from 7 buckets, each both ways round and in three ways (a third team, a help in picking, a reason to leave a stock out): 882 versions, plan saved before the run. Results: `all_in.csv`, `all_in_best.csv`, `all_in_luck.csv` (300 made-up numbers), `all_in_mix.csv`, `all_in_closer.csv`, `all_in_attack.csv`.
+
+- **By the rule set beforehand nothing passed.** The version chosen on the first years did not beat the plain combo in the later years for any bucket. Only 9 of 882 had a better score in both.
+- **All buckets at once is worse:** every bucket as help +4.9 a year (combo +7.1), a learner with all 147 numbers as third team +2.4, as help +3.4. The Fed rate, SPY's direction and swings as a dial between the teams: 24 of 27 within a point of the combo or worse, best +8.3.
+- **Two small helpers stood out over all years** (found by looking at all of them, so weaker proof): NEWS (how often stories name the company, last week to last year; a quarter as much say as the team's own rank) and MANAGERS (leave out the fifth of stocks that take the smallest place in managers' funds).
+
+| Points a year over SPY | 2012-17 | 2018-22 | 2023-26 | All | Score | Ahead in | Worst 12 months |
+|---|---|---|---|---|---|---|---|
+| The combo as it is | +6.3 | +4.6 | +12.0 | +7.1 | 2.4 | 12 of 15 | -31 |
+| + news (known since 2018) | +6.3 | +7.1 | +13.7 | +8.4 | 3.2 | 13 | -19 |
+| + managers | +7.0 | +8.4 | +14.8 | +9.4 | 3.3 | 14 | -22 |
+| **+ both** | +7.0 | +9.1 | +13.6 | **+9.4** | **3.7** | 14 | -15 |
+| Best of 200 made-up numbers in their place | | | | +8.0 / +7.7 | 2.7 / 2.5 | | |
+
+  **Attempts to break them:** news 1, 3 or 6 months old still +8.1 to +8.2 (score 3.1 to 3.2); every strength from 0.1 to 1 gives a score of 3.1 to 3.2; company size in place of the news +6.7; only whether a company is followed by the news +7.3; the news turned round +2.7; 15, 20 or 50 stocks a team and 0.4% a trade all better with both than without. The managers part is weaker: reports 3 to 6 months older take most of it away (+7.9, +7.3), against stocks of the same size +7.5, and size alone does nearly as well (+7.9).
+  Expect less than +9.4: these two were picked out of 882, and the news part rests on 9 years.

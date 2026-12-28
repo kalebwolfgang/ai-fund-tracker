@@ -1,0 +1,10 @@
+bucket,number,good_is,way,known_from,judged_from,first_points,first_score,later_points,later_score,all_points,all_score,tried,beats_made_up,share_up_later
+against,"FINRA shorts, share of the company",low,help,2018-02-07,2023,0.75,0.41,-11.86,-1.77,4.43,2.23,78,12,1
+congress,"members selling, 3 months",high,help,2015-01-07,2023,-0.17,0.39,-8.06,-1.02,5.04,2.45,102,66,9
+insiders,"officers buying, year",low,help,2012-01-03,2019,-0.46,0.07,-1.73,-0.42,6.01,2.06,120,99,2
+managers,"owners, up in a year",low,help,2014-06-09,2019,-1.12,0.24,-6.3,-1.7,3.45,1.29,72,19,8
+managers,FUNDS how many own it,high,help,2019-11-07,2023,2.31,0.47,-8.46,-0.99,5.56,2.54,24,68,0
+news,"named in the story, year",high,help,2019-01-09,2023,4.22,1.4,-3.61,-0.15,7.42,3.18,90,99,14
+prices,price of one share,low,leave,2012-01-03,2019,0.82,0.5,-0.07,-0.36,7.49,2.3,186,82,1
+prices,years 2 to 5,low,leave,2015-01-07,2023,-0.69,-0.18,3.71,-0.12,7.62,2.43,6,95,0
+results,cash in the bank against price,high,leave,2012-01-03,2019,0.82,0.47,0.75,-0.04,7.92,2.48,204,95,2
