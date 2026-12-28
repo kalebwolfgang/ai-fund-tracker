@@ -179,7 +179,7 @@ def _table():
              "revenue_ago", "net_income_ago", "operating_income_ago", "q_revenue", "q_revenue_ago", "q_revenue_before", "q_revenue_before_ago", "q_net_income", "q_net_income_ago", "q_operating_income", "q_operating_income_ago", "total_assets", "total_assets_ago", "common_equity",
              "total_equity", "cash_and_equivalents", "long_term_debt", "shares", "shares_ago", "shares_out"]
     v = n[items].values.astype(np.float32)
-    so, sh = items.index("shares_out"), items.index("shares")
+    so, sh, ago = items.index("shares_out"), items.index("shares"), items.index("shares_ago")
     v = np.vstack([v, np.full(len(items), np.nan, np.float32)])
     v[:, so] = np.where(np.isfinite(v[:, so]), v[:, so], v[:, sh])
     dn = np.array(DATES, "datetime64[D]").astype(int)
@@ -198,7 +198,7 @@ def _table():
     which, now_ = which.T.copy(), now_.T.copy()
     out = np.lib.format.open_memmap(CACHE.replace('.pkl', '_numbers.npy'), 'w+', np.float32, (len(items), N, M))      # on the disk, too big for the memory
     for i in range(len(items)):
-        out[i] = v[:, i][which] * (now_ if i in (so, sh) else 1)
+        out[i] = v[:, i][which] * (now_ if i in (so, sh, ago) else 1)          # shares_ago was forgotten until Dec 28, 2026, 12:50pm: shares / shares_ago then showed FUTURE splits
     out.flush()
     return items
 

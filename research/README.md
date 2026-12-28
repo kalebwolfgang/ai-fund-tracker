@@ -172,3 +172,36 @@ Short-term ideas from the first weeks are in `../IDEAS.md`.
 
 **Verdict: the best lead so far and the only one that held on years it had not seen, but not good enough to add.** The live account is unchanged. About 285 versions tried in all since Dec 28.
 
+## Every bucket scored by itself (Dec 28, 2026)
+
+The question: does the bucket say anything about how a stock does later, against stocks of the same size and climb? Not yet against SPY, and not a trading test. The 4,000 biggest US companies, 2011 to Nov 2026 where the data goes back, gone companies included, only what was public, only fresh prices.
+Scripts: `signal_lab.py` (the yardstick), `all_buckets.py` (147 numbers; `all_buckets_singles.csv` each alone, `all_buckets_best.csv` the most a bucket can tell), `bucket_insiders.py`, `market_buckets.py` (Fed, ETF money, trends), `follow_up.py`, `leak_check.py`.
+
+"Better of two" = of two stocks, how often the one with the better score did better (50 = coin flip), worked out from the rank correlation. From a learner that only ever saw earlier years.
+
+| Bucket | Correlation, 3 months / 1 year | Better of two, 1 year | The 800 biggest only, 1 year | Numbers that count alone |
+|---|---|---|---|---|
+| Prices | +0.091 / +0.137 | 54.4 | 50.7 | 12 of 32 |
+| Company results | +0.078 / +0.123 | 53.9 | 51.7 | 14 of 34 |
+| Bets against | +0.041 / +0.085 | 52.7 | 49.8 | 1 of 13 |
+| Managers and funds | +0.052 / +0.074 | 52.4 | 50.8 | 4 of 16 |
+| Insiders | +0.030 / +0.043 | 51.4 | 50.1 | 4 of 19 |
+| Congress | +0.014 / -0.002 | 49.9 | 49.8 | 4 of 17 |
+| News mentions | +0.011 / -0.011 | 49.7 | 50.2 | 0 of 15 |
+| Fed rate | no clear link with SPY | | | |
+| ETF money (33 funds) | about +0.05 at a year, not sure enough | | | |
+| Our trends | a trend's climb says nothing about its next months | | | |
+| Daily ETF holdings | since mid-December 2026: can't be scored yet | | | |
+
+- What works is mostly about AVOIDING: wild stocks (-0.114 at 6 months), companies that lose money, companies that keep issuing shares (-0.077), many shorts (-0.068, just under the line). Buybacks +0.054, profit on assets +0.077. Most of it is in smaller companies.
+- What managers and funds BUY or SELL has no link (-0.004 to +0.007). HOW MANY own a stock has a small one (+0.05).
+- News was only counted (how often a company is named), never read: good or bad news was not told apart.
+- `market_buckets.py` shows a strong link for SEC industries that climbed (+0.10); it did not hold up in money or among bigger companies (`follow_up.py`).
+
+### Two mistakes found and fixed that day
+1. **Old prices.** Small companies don't have a price every day in the failed-delivery files. A jump before the buy then looked like a gain after it: insider buying seemed to give +0.7% in a week at small companies, with fresh prices +0.3% and not sure. Always ask for a new price on the day of buying (`signal_lab.py`).
+2. **Future splits.** `shares_ago` was not put into today's shares while `shares` was, so "more shares than a year ago" held the stock's FUTURE splits. A learner found it: +12.3 a year with 20 stocks, score 4.7. Fixed: -3.8. `hunt.csv` and `all_buckets_*.csv` are from after the fix. Run `leak_check.py` on every new number.
+   NOT YET REDONE: `long_ideas.csv` from the same morning used the wrong number in "fewer shares", "MIX all five" and every idea with "good" in its name. Ignore those rows. *Research against price* didn't use it.
+
+`hunt.py`, the learner on company results as a pretend account: -2.7 a year against SPY for the version fixed beforehand. Not an idea to use.
+

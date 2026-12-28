@@ -136,6 +136,9 @@ combos = {
 }
 combos = Shelf('combos', combos)
 IDEAS = {**one, **combos}
+if len(sys.argv) > 2 and sys.argv[2] == "shares":          # only what used the wrong share counts until 12:50pm on Dec 28, 2026 (see lab.py)
+    IDEAS = {k: v for k, v in IDEAS.items() if k == "fewer shares" or "good" in k or k == "MIX all five"}
+    OUT = os.path.join(HERE, "long_ideas_fixed.csv")
 START, HALF = "2012-01-03", day("2019-12-31")
 if __name__ == "__main__":
     first = sys.argv[1] == "first"

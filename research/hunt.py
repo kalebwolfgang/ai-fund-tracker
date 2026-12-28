@@ -4,6 +4,7 @@ WHAT IS TRADED. A learner (many small decision trees, scikit-learn, no AI servic
 year traded is one it never saw. Pretend account as in lab.py: the N best, equal money, looked at every 21 days, a stock stays while in the best 3N, bought one day later, 0.15% on every trade, gone companies included, against SPY.
 SCORE = yearly edge over SPY / its yearly swing x square root of the years. Traded from January 2014 (three years to learn first).
 
+SECOND RUN. In the first run "more shares than a year ago" was multiplied by future splits by mistake (lab.py), and the learner used it: +6.3 for the main version, +12.3 with 20 stocks, all worthless. Fixed, same list run again.
 KNOWN BEFORE THIS RUN: all_buckets.py showed that company results rank the 800 biggest stocks best, and I saw that before writing this list. The learner itself never sees the future, but choosing this bucket and "the 800 biggest" did.
 So the main version is fixed here, one, before running: RESULTS, target 3 months and 1 year averaged, 800 biggest, 50 stocks. Everything else is to see whether it is an island.
 CONTROLS: the same learner on scrambled numbers (10 times), random stocks from the same 800, and the simple average of five plain numbers with no learning.

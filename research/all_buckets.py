@@ -424,6 +424,9 @@ def best():
     yr = YEAR[DAYS]
     every = {b: files(b) for b in BUCKETS}
     sets = {**{b: [b] for b in BUCKETS}, "all but prices": [b for b in BUCKETS if b != "prices"], "all seven": list(BUCKETS)}
+    old = os.path.join(HERE, "all_buckets_best.csv")
+    if len(sys.argv) > 2:                        # only some of them again; the others keep their rows
+        sets = {k: v for k, v in sets.items() if k in sys.argv[2:]}
     out = []
     for s, bs in sets.items():
         X = {f"{b}: {n}": x for b in bs for n, x in every[b].items()}
@@ -466,7 +469,11 @@ def best():
             ys = {int(Yr): np.nanmean(r[yr == Yr, 0]) for Yr in range(first, 2027) if np.isfinite(r[yr == Yr, 0]).any()}
             out.append(dict(bucket=s, span=sn, since=first, numbers=len(names), link=m, sure=sure_, years_right=sum(v > 0 for v in ys.values()), years=len(ys), top=tm * 100, top_sure=ts, bottom=lm * 100, bottom_sure=ls, big_link=bm, big_sure=bs_, big_top=bt * 100, big_top_sure=bts, scrambled_link=zm, scrambled_sure=zs))
             print(f"{s:16} {sn:9} since {first}: link {m:+.3f} (sure {sure_:+.1f}), right in {out[-1]['years_right']} of {len(ys)} years | top tenth {tm * 100:+.1f}% ({ts:+.1f}), bottom {lm * 100:+.1f}% ({ls:+.1f}) | 800 biggest: link {bm:+.3f} ({bs_:+.1f}), top tenth {bt * 100:+.1f}% ({bts:+.1f}) | scrambled {zm:+.3f} ({zs:+.1f})", flush=True)
-    pd.DataFrame(out).round(4).to_csv(os.path.join(HERE, "all_buckets_best.csv"), index=False)
+    d = pd.DataFrame(out).round(4)
+    if len(sys.argv) > 2 and os.path.exists(old):
+        e = pd.read_csv(old)
+        d = pd.concat([e[~e.bucket.isin(d.bucket)], d])
+    d.to_csv(old, index=False)
 
 
 if __name__ == "__main__":
