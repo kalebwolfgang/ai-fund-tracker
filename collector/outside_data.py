@@ -271,11 +271,17 @@ COLS = {"contracts": ["contract_transaction_unique_key", "award_id_piid", "modif
                        "awarding_agency_name", "awarding_sub_agency_name", "recipient_name", "recipient_parent_name", "recipient_parent_uei", "cfda_title", "transaction_description"]}
 
 
+# Government suppliers that go by another name than the company that owns them.
+SUBSIDIARIES = set("electric sikorsky rockwell raytheon pratt bell express health bath gulfstream newport hamilton goodrich alion perspecta engility csra pae vectrus aerojet orbital "
+                   "kellogg kbr wyle cerner optum national nassco spacex space x3 blackrock maxar collins hughes hawker textron westinghouse ingalls mantech navistar pfizer patheon genentech janssen "
+                   "amerisourcebergen cencora verily red mandiant tableau siemens philips roche sanofi emergent bavarian novavax moderna cue inovio astrazeneca".split())
+
+
 def first_words():
     """The first word of every company on the list, but not words that start thousands of names."""
     common = set("american united national general first global international advanced us the new north south western eastern pacific central federal applied universal standard premier".split())
     w = {core_name(c["name"]).split(" ")[0] for c in companies()}
-    return {x for x in w if len(x) > 2 and x not in common} | {x for x in common if x in ("general", "united", "applied", "advanced")}
+    return SUBSIDIARIES | {x for x in w if len(x) > 2 and x not in common} | {x for x in common if x in ("general", "united", "applied", "advanced")}
 
 
 def gov(year, kind):
