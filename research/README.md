@@ -303,3 +303,25 @@ Worst 12 months for the two teams: 30 points behind SPY. **Everything above this
 
   **Attempts to break them:** news 1, 3 or 6 months old still +8.1 to +8.2 (score 3.1 to 3.2); every strength from 0.1 to 1 gives a score of 3.1 to 3.2; company size in place of the news +6.7; only whether a company is followed by the news +7.3; the news turned round +2.7; 15, 20 or 50 stocks a team and 0.4% a trade all better with both than without. The managers part is weaker: reports 3 to 6 months older take most of it away (+7.9, +7.3), against stocks of the same size +7.5, and size alone does nearly as well (+7.9).
   Expect less than +9.4: these two were picked out of 882, and the news part rests on 9 years.
+
+### Trying to break the news helper (`break_news.py`, `break_both.py`, Dec 28, 2026, 4:15pm). THESE NUMBERS REPLACE THE +9.4 ABOVE
+
+List of attacks saved before any run. New data: `data/long/news_named.csv.xz`, stories that name each company, April 2013 to now, for living AND gone companies by one rule (`gather/news_names.py`, from GDELT). The old counts only covered companies that still exist.
+
+**As a way to earn more, the news broke.** By the rule set beforehand (no gain in the unseen years = broken):
+
+| Points a year over SPY, from April 2014 | 2014-17 (unseen) | 2018-22 | 2023-26 | All | Score | Worst 12 months |
+|---|---|---|---|---|---|---|
+| The combo as it is | +2.6 | +4.6 | +12.0 | +6.1 | 2.0 | -31 |
+| + news | +2.5 | +5.4 | +13.5 | +6.8 | 2.4 | -16 |
+| + managers | +3.6 | +8.4 | +14.8 | +8.8 | 2.8 | -22 |
+| + both | +2.7 | +6.7 | +13.1 | +7.3 | 2.8 | -13 |
+
+From January 2012, like the table above: combo +7.1 (2.4), + news +7.9 (3.0), + managers +9.4 (3.3), + both **+8.2 (3.3)**, not +9.4 (3.7). Both still ahead in 14 of 15 years.
+
+- **Gain from news:** +0.5 a year, drawn again from its own quarters between -1.8 and +2.8, above zero 64% of the time. The best of 882 made-up numbers does as well (+6.7, score 2.4).
+- **It is fame, not news:** 24 months old it works as well (+6.9). After size, climb, wildness and research are taken out: +6.3 against +6.1.
+- **What held:** the calmer ride. Worst 12 months -16 for -31; 150 times with the news of another company of the same size and industry: middle -24, best 5% -21. Better on 18 of 21 mixes of start day and evening-out day. Without its best 1, 5, 10, 20 stocks, without the 20 or 50 biggest, without 2020, a day late: a gain of 0.3 to 0.9 each time.
+- **Other stocks** (1,001st to 2,000th biggest): -0.6 becomes +2.8, all of it from 2018-22; -2.4 became -3.3 in 2023-26.
+- **The managers rule held better:** it helped in all three periods, and beat all 150 swaps with another company of the same size and industry (middle +5.3). But it was found by looking at these years, and reports 3 to 6 months older take most of it away.
+- **THE COMBO IS A TECH BET.** Without SIC 35, 36, 73 (computers, chips, software) it makes -0.5 a year against SPY, with both helpers -0.7. Whatever we add, it needs tech to do well.
