@@ -6,6 +6,7 @@ Everything needed to test a new idea is in this folder. Nothing here runs on a s
 |---|---|
 | `kit.py` | **Start here.** Runs the live three-team account on Feb 2020 to Dec 2026 and tries a new signal against it |
 | `example_wikipedia.py` | A complete example of testing a new data source |
+| `gather/` | The scripts that gathered company results, insider trades and Congress trades, run by hand on GitHub (Actions > Research data) |
 | `government_names.py` | Matches names in federal contract files to stocks |
 | `data/prices.npz.xz` | Daily returns, closes and dollars traded for 3,037 US stocks, 2018 to Dec 24, 2026, many of them gone now |
 | `data/open_high_low.npz.xz` | The day's open, high and low as log(price / close) x 20,000, same rows and columns |
@@ -16,7 +17,7 @@ Everything needed to test a new idea is in this folder. Nothing here runs on a s
 | `data/cusip_to_stock.pkl` | CUSIP numbers matched to stocks |
 | `past_scripts/` | Every script behind past tests, kept as a record. They use folders that no longer exist and won't run as they are |
 
-Outside data gathered so far is in `../data/outside/`: Wikipedia page views (2018 on) and federal contracts, grants and loans (fiscal 2018 to 2026).
+Outside data gathered so far is in `../data/outside/`: Wikipedia page views (2018 on), federal contracts, grants and loans (fiscal 2018 to 2026), and since Dec 27, 2026 company results, insider trades and trades by members of Congress (next section). The scripts that gathered those three are in `gather/`, run by hand on GitHub (Actions > Research data).
 
 ## Rules for a fair test
 
@@ -70,9 +71,26 @@ Short-term ideas from the first weeks are in `../IDEAS.md`.
 - The Pentagon's daily contract page refuses programs. That is respected.
 - Google Trends' official access is by application only. Reddit is closing its free access.
 
-## Next up (approved Dec 27, 2026, not started)
+## The four new sources (gathered Dec 27, 2026, NOT TESTED YET)
 
-1. **Company results** from SEC filings: sales growth speeding up, profit, margins, share count.
-2. **Insiders buying their own stock** (SEC Form 4, code P), above all several at once.
-3. **Bets against a stock** (FINRA short interest), mostly to avoid bad picks.
-4. **Trades by elected officials**, dated by the day they were disclosed.
+Plan: gather all of them first, then test them together as combos. The bar stays the same (see "Rules for a fair test"). Versions tried so far: none.
+
+| Source | Files | Stocks covered (of 3,037 in the test) | Years | Delay | Gaps |
+|---|---|---|---|---|---|
+| 1. Company results | `results_{year}`, `results_foreign`, `results_dates`, `results_companies` | 2,920. By days a stock could be bought: 98% | Reports published 2017 on. Each also repeats the year before | Full report: usually 38 days after the quarter ends, 9 in 10 within 59. The announcement is often earlier: `results_dates` has the minute | Numbers stop Sep 30, 2026 (announcement dates run to Dec 18). 246 are foreign companies, most with full numbers only once a year. The other 117 are mostly funds, plus foreign companies and a few banks that don't report to the SEC |
+| 2. Insider buys and sales | `insider_buys`, `insider_sales_{year}` | 2,737 with any trade, 2,498 with a buy | 2017 to Dec 23, 2026, no month missing | Usually 2 days after the trade, 9 in 10 within 4 | Most foreign companies didn't have to report. 1,062 of 156,090 buy lines are corrections nobody could match or have a warning: check `status` and `flags` |
+| 3. Bets against a stock | none | | | About 8 business days after each twice-a-month count | **Not gathered.** See below |
+| 4. Members of Congress | `officials_trades`, `officials_reports` | 1,814 since 2018 | 2014 to Dec 23, 2026 | Usually 26 to 40 days after the trade | Paper scans nobody could read: about 3% of House and 15% of Senate reports since 2018. Only dollar ranges, never amounts. The yearly lists (`annual_b`) come over a year late |
+
+**Using them without hindsight**
+- `public` is New York time. Anything after 3:30pm counts from the next trading day. Congress has only a day (`filed`), so always count it from the next trading day.
+- Never use `end`, `traded` or `noticed` as the date something was known.
+- Compare a quarter with the same quarter a year before inside the same report: share counts aren't adjusted for splits.
+- `results_companies.csv` says which SEC number is which stock. One with a blank `cusip` and a small `seen` is usually a typo in a filing. Some stocks have two numbers (Disney before and after 2019).
+- `results_foreign` is in each company's own currency.
+
+**Where they come from.** The SEC still turns away GitHub's machines (checked Dec 27, 2026), so sources 1 and 2 are read from open copies of the SEC's public domain files, by the same maker as the fund reports used since Dec 24 (ZipLime on Hugging Face, Apache 2.0). Source 4 is that maker's copy (CC0) of the House and Senate reports.
+
+**Terms, source 4.** Federal law (5 U.S.C. 13107(c)) and the Senate site forbid any commercial use of these reports, except by news media. Research with pretend money is all they are used for here. Settle whether trading real money on them is allowed before doing it.
+
+**Terms, source 3.** FINRA has exchange-listed stocks only since June 2021, so this could never pass the bar for 2020 to 2023. FINRA's website terms forbid bulk copying, storing and use with prediction programs. Its data service allows personal, non-commercial use with a free account of one's own, but not handing the data on freely, and this project is public. Nasdaq and NYSE sell theirs. So nothing was downloaded. It needs Kaleb's own account and a private place for the files.
