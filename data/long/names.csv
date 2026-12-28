@@ -7,10 +7,12 @@ cik,name,how,words
 0000002178,adams res,whole,2
 0000002186,bk technologies,whole,2
 0000002186,relm wireless,whole,2
+0000002488,amd,first letters,1
 0000002488,advanced micro devices,whole,3
 0000002488,advanced micro,without its general word,2
 0000002491,bally technologies,whole,2
 0000002491,bally,without its general word,1
+0000002809,aem,first letters,1
 0000002809,agnico eagle mines,whole,3
 0000002969,air prod chem,whole,3
 0000003116,akorn,whole,1
@@ -35,6 +37,7 @@ cik,name,how,words
 0000004447,hess,whole,1
 0000004457,amerco,whole,1
 0000004611,american biltrite,whole,2
+0000004904,aep,first letters,1
 0000004904,american electric power,whole,3
 0000004962,american express,whole,2
 0000004977,aflac,whole,1
@@ -50,7 +53,9 @@ cik,name,how,words
 0000006281,analog devices,whole,2
 0000006281,analog,without its general word,1
 0000006284,analogic,whole,1
+0000006292,analysts international,whole,2
 0000006292,analysts intl,whole,2
+0000006292,analysts,without its general word,1
 0000006314,anaren,whole,1
 0000006494,andrea electronics,whole,2
 0000006769,apache,whole,1
@@ -62,10 +67,12 @@ cik,name,how,words
 0000007039,arabian american dev,whole,3
 0000007039,trecora resources,whole,2
 0000007039,trecora,without its general word,1
+0000007084,adm,first letters,1
 0000007084,archer daniels midland,whole,3
 0000007332,southwestern energy,whole,2
 0000007332,southwestern,without its general word,1
 0000007332,southwestern enrg,whole,2
+0000007431,awi,first letters,1
 0000007431,armstrong world industries,whole,3
 0000007431,armstrong world,without its general word,2
 0000007536,arrow electronics,whole,2
@@ -76,10 +83,13 @@ cik,name,how,words
 0000008177,atlantic american,whole,2
 0000008328,applied minerals,whole,2
 0000008411,atwood oceanics,whole,2
+0000008504,ageagle aerial systems,whole,3
 0000008504,ageagle aerial sys,whole,3
+0000008504,ageagle aerial,without its general word,2
 0000008504,enerjex resources,whole,2
 0000008504,enerjex,without its general word,1
 0000008504,enerjex res,whole,2
+0000008670,adp,first letters,1
 0000008670,automatic data processing,whole,3
 0000008818,avery dennison,whole,2
 0000008855,american locker,whole,2
@@ -92,6 +102,7 @@ cik,name,how,words
 0000009342,baldor electric,whole,2
 0000009346,protective ins,whole,2
 0000009389,ball,whole,1
+0000009892,bcr,first letters,1
 0000009892,bard c r,whole,3
 0000009984,barrick mining,whole,2
 0000010048,barnwell industries,whole,2
@@ -99,7 +110,9 @@ cik,name,how,words
 0000010254,earthstone energy,whole,2
 0000010254,earthstone,without its general word,1
 0000010329,bassett furniture ind,whole,3
+0000010456,baxter international,whole,2
 0000010456,baxter intl,whole,2
+0000010456,baxter,without its general word,1
 0000010795,becton dickinson,whole,2
 0000011199,bemis,whole,1
 0000011544,berkley,whole,1
@@ -133,6 +146,7 @@ cik,name,how,words
 0000016104,cagles,whole,1
 0000016160,cal maine foods,whole,3
 0000016614,camco finl,whole,2
+0000016614,camco,without its general word,1
 0000016732,campbell soup,whole,2
 0000016859,scully rty,whole,2
 0000016875,canadian pacific railway,whole,3
@@ -149,6 +163,7 @@ cik,name,how,words
 0000018349,eni spa,whole,2
 0000018349,synovus financial,whole,2
 0000018349,synovus,without its general word,1
+0000018396,cdi,first letters,1
 0000018498,genesco,whole,1
 0000018926,centurylink,whole,1
 0000018926,lumen technologies,whole,2
@@ -191,9 +206,9 @@ cik,name,how,words
 0000022356,commerce,without its general word,1
 0000022444,commercial metals,whole,2
 0000022551,tri valley,whole,2
+0000022701,communications systems,whole,2
 0000022701,communications sys,whole,2
 0000022701,pineapple energy,whole,2
-0000022701,pineapple,without its general word,1
 0000022701,sunation energy,whole,2
 0000022701,sunation,without its general word,1
 0000022872,comprehensive care,whole,2
@@ -227,6 +242,7 @@ cik,name,how,words
 0000026780,dana,whole,1
 0000027093,dataram,whole,1
 0000027367,daxor,whole,1
+0000027904,dal,first letters,1
 0000027904,delta air lines,whole,3
 0000027996,deluxe,whole,1
 0000028412,comerica,whole,1
@@ -238,6 +254,7 @@ cik,name,how,words
 0000029332,dixie,whole,1
 0000029534,dollar gen,whole,2
 0000029644,donaldson,whole,1
+0000029669,rrd,first letters,1
 0000029669,r r donnelley,whole,3
 0000029669,donnelley r r,whole,3
 0000029834,double eagle petroleum,whole,3
@@ -256,7 +273,6 @@ cik,name,how,words
 0000030822,dynamics research,whole,2
 0000030828,cobra electronics,whole,2
 0000030831,dynasil,whole,1
-0000031107,eastern,whole,1
 0000031235,eastman kodak,whole,2
 0000031347,echelon,whole,1
 0000031462,ecolab,whole,1
@@ -266,6 +282,7 @@ cik,name,how,words
 0000032166,electro rent,whole,2
 0000032604,emerson electric,whole,2
 0000032621,emerson radio,whole,2
+0000032689,ede,first letters,1
 0000032689,empire district electric,whole,3
 0000032878,energy conversion devices,whole,3
 0000032878,energy conversion,without its general word,2
@@ -307,6 +324,7 @@ cik,name,how,words
 0000037472,flexsteel,without its general word,1
 0000037748,massey energy,whole,2
 0000037748,massey,without its general word,1
+0000037808,fnb,first letters,1
 0000037996,ford mtr,whole,2
 0000037996,ford motor,whole,2
 0000038067,forest city enterprises,whole,3
@@ -318,7 +336,6 @@ cik,name,how,words
 0000038264,forward,without its general word,1
 0000038725,franklin electric,whole,2
 0000038777,franklin resources,whole,2
-0000038777,franklin,without its general word,1
 0000038984,elah,whole,1
 0000038984,real ind,whole,2
 0000038984,signature,whole,1
@@ -366,6 +383,7 @@ cik,name,how,words
 0000046080,hasbro,whole,1
 0000046129,allied motion technologies,whole,3
 0000046129,allied motion,without its general word,2
+0000046195,boh,first letters,1
 0000046195,bank of hawaii,whole,3
 0000046250,hawkins,whole,1
 0000046619,heico,whole,1
@@ -391,6 +409,7 @@ cik,name,how,words
 0000049615,id systems,whole,2
 0000049728,iec electronics,whole,2
 0000049754,dineequity,whole,1
+0000049826,itw,first letters,1
 0000049826,illinois tool works,whole,3
 0000049938,imperial oil,whole,2
 0000050104,andeavor,whole,1
@@ -399,7 +418,10 @@ cik,name,how,words
 0000050493,ingles markets,whole,2
 0000050725,griffon,whole,1
 0000050863,intel,whole,1
+0000050957,furniture brands international,whole,3
 0000050957,furniture brands intl,whole,3
+0000050957,furniture brands,without its general word,2
+0000051143,ibm,first letters,1
 0000051143,intl business machines,whole,3
 0000051253,intl flavors,whole,2
 0000051253,international flavors,whole,2
@@ -414,7 +436,10 @@ cik,name,how,words
 0000052988,jacobs,without its general word,1
 0000053320,strategic internet investments,whole,3
 0000053669,johnson controls,whole,2
+0000053669,jci,first letters,1
+0000053669,johnson ctls international,whole,3
 0000053669,johnson ctls intl,whole,3
+0000053669,johnson ctls,without its general word,2
 0000054187,mays jw,whole,2
 0000054381,kaman,whole,1
 0000054441,furmanite,whole,1
@@ -430,7 +455,9 @@ cik,name,how,words
 0000055242,kennametal,whole,1
 0000055529,kewaunee scientific,whole,2
 0000055604,keystone consolidated industri,whole,3
+0000055772,kimball international,whole,2
 0000055772,kimball intl,whole,2
+0000055772,kimball,without its general word,1
 0000055785,kimberly clark,whole,2
 0000056047,kirby,whole,1
 0000056679,korn ferry international,whole,3
@@ -450,6 +477,7 @@ cik,name,how,words
 0000058361,enterra energy,whole,2
 0000058361,enterra,without its general word,1
 0000058361,global eagle entmt,whole,3
+0000058361,global eagle,without its general word,2
 0000058361,lee enterprises,whole,2
 0000058492,leggett platt,whole,2
 0000058592,4kids entertainment,whole,2
@@ -476,7 +504,9 @@ cik,name,how,words
 0000062709,marsh,whole,1
 0000062996,masco,whole,1
 0000063276,mattel,whole,1
+0000063296,matthews international,whole,2
 0000063296,matthews intl,whole,2
+0000063296,matthews,without its general word,1
 0000063330,maui land,whole,2
 0000063908,mcdonalds,whole,1
 0000064040,s p global,whole,3
@@ -494,6 +524,7 @@ cik,name,how,words
 0000065312,evi inds,whole,2
 0000065312,envirostar,whole,1
 0000065596,siebert finl,whole,2
+0000065596,siebert,without its general word,1
 0000065759,micropac industries,whole,2
 0000065759,micropac,without its general word,1
 0000065770,microvision,whole,1
@@ -503,6 +534,7 @@ cik,name,how,words
 0000066418,mexco energy,whole,2
 0000066418,mexco,without its general word,1
 0000066570,msa safety,whole,2
+0000066570,msa,first letters,1
 0000066570,mine safety appliances,whole,3
 0000066649,mines mgmt,whole,2
 0000066740,global cord blood,whole,3
@@ -529,6 +561,7 @@ cik,name,how,words
 0000069671,nash finch,whole,2
 0000069733,nathans famous,whole,2
 0000069891,national beverage,whole,2
+0000070145,nfg,first letters,1
 0000070145,national fuel gas,whole,3
 0000070318,tenet healthcare,whole,2
 0000070318,tenet,without its general word,1
@@ -541,6 +574,7 @@ cik,name,how,words
 0000070858,bank of america,whole,3
 0000071557,new ulm telecom,whole,3
 0000071557,nuvera communication,whole,2
+0000071691,nyt,first letters,1
 0000071691,new york times,whole,3
 0000071829,newpark resources,whole,2
 0000071829,newpark,without its general word,1
@@ -567,9 +601,14 @@ cik,name,how,words
 0000073088,northwestern,whole,1
 0000073290,biomerica,whole,1
 0000073309,nucor,whole,1
+0000073756,oceaneering international,whole,2
 0000073756,oceaneering intl,whole,2
+0000073756,oceaneering,without its general word,1
 0000074046,oil dri,whole,2
+0000074260,ori,first letters,1
+0000074260,old republic international,whole,3
 0000074260,old republic intl,whole,3
+0000074260,old republic,without its general word,2
 0000074303,olin,whole,1
 0000074818,orbit international,whole,2
 0000074818,orbit,without its general word,1
@@ -659,6 +698,7 @@ cik,name,how,words
 0000088948,seneca foods,whole,2
 0000089089,service,whole,1
 0000089140,servotronics,whole,1
+0000089270,sli,first letters,1
 0000089270,s l industries,whole,3
 0000089439,mueller inds,whole,2
 0000089800,sherwin williams,whole,2
@@ -672,15 +712,18 @@ cik,name,how,words
 0000091440,snap on,whole,2
 0000091576,keycorp,whole,1
 0000091767,sonoco products,whole,2
+0000091928,sji,first letters,1
 0000091928,south jersey inds,whole,3
 0000092122,southern,whole,1
 0000092230,bb t,whole,2
 0000092230,truist finl,whole,2
+0000092230,truist,without its general word,1
 0000092380,southwest airlines,whole,2
 0000092416,southwest gas,whole,2
 0000092679,sparton,whole,1
 0000093314,volitionrx,whole,1
 0000093384,standard microsystems,whole,2
+0000093389,smp,first letters,1
 0000093389,standard mtr prods,whole,3
 0000093410,chevron,whole,1
 0000093451,statoil,whole,1
@@ -690,7 +733,9 @@ cik,name,how,words
 0000093676,starrett ls cc,whole,3
 0000093751,state street,whole,2
 0000094049,stepan,whole,1
+0000094344,stewart information services,whole,3
 0000094344,stewart information svcs,whole,3
+0000094344,stewart information,without its general word,2
 0000094784,alseres pharmaceutical,whole,2
 0000094784,alseres,without its general word,1
 0000094845,levi strauss,whole,2
@@ -698,7 +743,9 @@ cik,name,how,words
 0000095052,elizabeth arden,whole,2
 0000095304,sunoco,whole,1
 0000095521,supervalu,whole,1
+0000095552,superior industries international,whole,3
 0000095552,superior industries intl,whole,3
+0000095552,superior industries,without its general word,2
 0000095574,superior uniform,whole,2
 0000095779,swank inc new,whole,3
 0000095953,synalloy,whole,1
@@ -748,7 +795,9 @@ cik,name,how,words
 0000100716,unico american,whole,2
 0000100726,unifi,whole,1
 0000100885,union pacific,whole,2
+0000101063,chiquita brands international,whole,3
 0000101063,chiquita brands intl,whole,3
+0000101063,chiquita brands,without its general word,2
 0000101199,united fire,whole,2
 0000101295,united guardian,whole,2
 0000101382,umb financial,whole,2
@@ -781,13 +830,17 @@ cik,name,how,words
 0000104169,wal mart stores,whole,3
 0000104207,walgreen,whole,1
 0000104777,alteva,whole,1
+0000104777,wvt,first letters,1
 0000104777,warwick vly tel,whole,3
 0000104889,washington post,whole,2
 0000104897,wsi industries,whole,2
 0000104918,avista,whole,1
 0000105016,watsco,whole,1
 0000105076,wausau paper,whole,2
+0000105319,weight watchers international,whole,3
 0000105319,weight watchers intl,whole,3
+0000105319,weight watchers,without its general word,2
+0000105319,ww international,whole,2
 0000105319,ww intl,whole,2
 0000105418,weis markets,whole,2
 0000105608,ag e,whole,2
@@ -822,13 +875,19 @@ cik,name,how,words
 0000109380,zions bancorporation dep,whole,3
 0000109380,zions bancorporation depositar,whole,3
 0000109471,aerosonic,whole,1
+0000109563,ait,first letters,1
 0000109563,applied industrial techs,whole,3
+0000109563,applied industrial,without its general word,2
 0000109657,gt biopharma,whole,2
+0000109657,oxis international,whole,2
 0000109657,oxis intl,whole,2
 0000109758,arbitron,whole,1
 0000110430,frontier oil,whole,2
+0000110471,www,first letters,1
 0000110471,wolverine world wide,whole,3
+0000110536,natl technical systems,whole,3
 0000110536,natl technical sys,whole,3
+0000110536,natl technical,without its general word,2
 0000110621,rpm international,whole,2
 0000200406,johnson,whole,1
 0000201461,city national,whole,2
@@ -915,6 +974,7 @@ cik,name,how,words
 0000315131,phx minerals,whole,2
 0000315131,panhandle oil,whole,2
 0000315189,deere,whole,1
+0000315213,rhi,first letters,1
 0000315213,robert half international,whole,3
 0000315213,robert half,without its general word,2
 0000315374,hurco companies,whole,2
@@ -924,12 +984,15 @@ cik,name,how,words
 0000315545,provectus biopharmaceuticals,whole,2
 0000315709,intl bancshares,whole,2
 0000315849,southwest georgia finl,whole,3
+0000315849,southwest georgia,without its general word,2
 0000315852,range resources,whole,2
 0000315852,range,without its general word,1
 0000315858,bfc finl,whole,2
 0000315858,bfc finl cp,whole,3
 0000315958,creditriskmonitor,whole,1
+0000316028,kent finl services,whole,3
 0000316028,kent finl svcs,whole,3
+0000316028,kent finl,without its general word,2
 0000316206,starwood hotels,whole,2
 0000316253,enzo biochem,whole,2
 0000316300,exco resources,whole,2
@@ -943,7 +1006,9 @@ cik,name,how,words
 0000317788,mandalay digital,whole,2
 0000317788,neumedia,whole,1
 0000318154,amgen,whole,1
+0000318299,sparta coml services,whole,3
 0000318299,sparta coml svcs,whole,3
+0000318299,sparta coml,without its general word,2
 0000318300,peoples bancorp,whole,2
 0000318306,abeona therapeutics,whole,2
 0000318306,abeona,without its general word,1
@@ -981,7 +1046,10 @@ cik,name,how,words
 0000320345,micros,without its general word,1
 0000320387,first m,whole,2
 0000320575,pioneer drilling,whole,2
+0000320575,pes,first letters,1
+0000320575,pioneer energy services,whole,3
 0000320575,pioneer energy svcs,whole,3
+0000320575,pioneer energy,without its general word,2
 0000350077,wms inds,whole,2
 0000350199,cache,whole,1
 0000350563,teco energy,whole,2
@@ -1036,6 +1104,7 @@ cik,name,how,words
 0000354655,bolt technology,whole,2
 0000354707,hawaiian electric industries,whole,3
 0000354707,hawaiian electric,without its general word,2
+0000354813,intl lottery totalizator,without its general word,3
 0000354869,firstmerit,whole,1
 0000354908,flir systems,whole,2
 0000354950,home depot,whole,2
@@ -1058,6 +1127,7 @@ cik,name,how,words
 0000356213,pinnacle,without its general word,1
 0000356292,next generation energy,whole,3
 0000356292,next generation,without its general word,2
+0000356309,njr,first letters,1
 0000356309,new jersey resources,whole,3
 0000356309,new jersey,without its general word,2
 0000356309,nidec cp,whole,2
@@ -1078,6 +1148,7 @@ cik,name,how,words
 0000357294,hovnanian enterprises,whole,2
 0000357301,trustco bk,whole,2
 0000700564,fulton finl,whole,2
+0000700564,fulton,without its general word,1
 0000700565,first mid ill,without its general word,3
 0000700721,amer medical alert,whole,3
 0000700733,natl penn bancshares,whole,3
@@ -1092,9 +1163,9 @@ cik,name,how,words
 0000701221,cigna,whole,1
 0000701288,atrion,whole,1
 0000701345,us airways,whole,2
+0000701347,cpf,first letters,1
 0000701347,central pacific financial,whole,3
 0000701347,central pacific,without its general word,2
-0000701374,six flags,whole,2
 0000701719,dgse companies,whole,2
 0000701719,envela,whole,1
 0000701811,mentor graphics,whole,2
@@ -1110,19 +1181,26 @@ cik,name,how,words
 0000702325,first midwest banc,whole,3
 0000702513,bank of commerce,whole,3
 0000703329,first fmrs,whole,2
+0000703351,brinker international,whole,2
 0000703351,brinker intl,whole,2
+0000703351,brinker,without its general word,1
+0000703361,integrated device technology,whole,3
 0000703361,integrated device tech,whole,3
 0000703361,integrated device,without its general word,2
 0000703604,lawson products,whole,2
 0000703901,viropro,whole,1
 0000704051,legg mason,whole,2
 0000704159,paulson capital,whole,2
+0000704384,biovest international,whole,2
 0000704384,biovest intl,whole,2
+0000704384,biovest,without its general word,1
 0000704415,healthways,whole,1
 0000704415,tivity health,whole,2
 0000704415,tivity,without its general word,1
 0000704432,hydromer,whole,1
+0000704440,repro med systems,whole,3
 0000704440,repro med sys,whole,3
+0000704440,repro med,without its general word,2
 0000704532,nanometrics,whole,1
 0000704532,onto innovation,whole,2
 0000704562,avid bioservices,whole,2
@@ -1134,6 +1212,7 @@ cik,name,how,words
 0000706698,utah medical products,whole,3
 0000706874,palmetto bancshares,whole,2
 0000706874,palmetto,without its general word,1
+0000707179,onb,first letters,1
 0000707179,old natl bancorp,whole,3
 0000707179,old natl,without its general word,2
 0000707388,digirad,whole,1
@@ -1151,9 +1230,15 @@ cik,name,how,words
 0000708781,cass information,without its general word,2
 0000708818,nextgen healthcare,whole,2
 0000708818,nextgen,without its general word,1
+0000708818,quality systems,whole,2
 0000708818,quality sys,whole,2
+0000708818,quality,without its general word,1
+0000708819,mc dermott international,whole,3
 0000708819,mc dermott intl,whole,3
+0000708819,mc dermott,without its general word,2
+0000708819,mcdermott international,whole,2
 0000708819,mcdermott intl,whole,2
+0000708819,mcdermott,without its general word,1
 0000708821,par technology,whole,2
 0000708821,3par,whole,1
 0000708850,dionex,whole,1
@@ -1171,20 +1256,25 @@ cik,name,how,words
 0000712034,acco brands,whole,2
 0000712515,electronic arts,whole,2
 0000712534,first merchants,whole,2
+0000712537,fcf,first letters,1
 0000712537,first commonwealth finl,whole,3
+0000712537,first commonwealth,without its general word,2
+0000712770,olp,first letters,1
 0000712770,one liberty properties,whole,3
 0000712771,center bancorp,whole,2
-0000712771,center,without its general word,1
 0000712771,connectone bancorp,whole,2
 0000712771,connectone,without its general word,1
 0000712771,connectone bancrp,whole,2
+0000713002,flow international,whole,2
 0000713002,flow intl,whole,2
 0000713095,farmers capital bank,whole,3
 0000713095,farmers capital,without its general word,2
 0000713275,pharmos,whole,1
 0000713425,amer software,whole,2
 0000713671,dnb finl,whole,2
+0000713676,pnc finl services,whole,3
 0000713676,pnc finl svcs,whole,3
+0000713676,pnc finl,without its general word,2
 0000713676,pnc financial serv,whole,3
 0000714256,sanara medtech,whole,2
 0000714284,sorl auto parts,whole,3
@@ -1212,7 +1302,9 @@ cik,name,how,words
 0000716133,cincinnati bell,whole,2
 0000716605,penns woods bancorp,whole,3
 0000716605,penns woods,without its general word,2
+0000716634,reading international,whole,2
 0000716634,reading intl,whole,2
+0000716634,reading,without its general word,1
 0000716643,regis corp mn,whole,3
 0000716643,regis,whole,1
 0000716688,microwave filter,whole,2
@@ -1231,7 +1323,6 @@ cik,name,how,words
 0000718332,pizza inn,whole,2
 0000718332,rave restaurant,whole,2
 0000718413,community bancorp,whole,2
-0000718413,community,without its general word,1
 0000718789,shfl entmt,whole,2
 0000718789,shuffle master,whole,2
 0000718877,activision blizzard,whole,2
@@ -1255,6 +1346,7 @@ cik,name,how,words
 0000719955,williams sonoma,whole,2
 0000720002,mainsource financial,whole,2
 0000720002,mainsource,without its general word,1
+0000720005,rjf,first letters,1
 0000720005,raymond james financial,whole,3
 0000720005,raymond james,without its general word,2
 0000720005,ramond james financial,whole,3
@@ -1271,6 +1363,7 @@ cik,name,how,words
 0000720875,dynatronics,whole,1
 0000721083,smith international,whole,2
 0000721371,cardinal health,whole,2
+0000721683,tss,first letters,1
 0000721683,total system services,whole,3
 0000721683,total system,without its general word,2
 0000721693,smart pwr,whole,2
@@ -1278,7 +1371,9 @@ cik,name,how,words
 0000722104,savient pharmaceuticals,whole,2
 0000722104,savient,without its general word,1
 0000722256,hudson vy,whole,2
+0000722313,nortech systems,whole,2
 0000722313,nortech sys,whole,2
+0000722313,nortech,without its general word,1
 0000722392,planar systems,whole,2
 0000722392,planar,without its general word,1
 0000722572,franklin wireless,whole,2
@@ -1355,7 +1450,9 @@ cik,name,how,words
 0000730669,fccc,whole,1
 0000730708,seacoast bkg,whole,2
 0000730716,zygo,whole,1
+0000731012,health care services,whole,3
 0000731012,health care svcs,whole,3
+0000731012,health care,without its general word,2
 0000731122,ccfnb bancorp,whole,2
 0000731122,ccfnb,without its general word,1
 0000731245,presidental rlty,whole,2
@@ -1365,7 +1462,9 @@ cik,name,how,words
 0000731859,ampal american isreal,whole,3
 0000731859,ampal amern israel,whole,3
 0000731939,temple inland,whole,2
+0000732026,trio tech international,whole,3
 0000732026,trio tech intl,whole,3
+0000732026,trio tech,without its general word,2
 0000732412,multiband,whole,1
 0000732417,hills bancorporation,whole,2
 0000732485,genzyme,whole,1
@@ -1405,14 +1504,18 @@ cik,name,how,words
 0000740761,bucyrus,without its general word,1
 0000740942,tower bancorp,whole,2
 0000740971,old point finl,whole,3
+0000740971,old point,without its general word,2
 0000741114,isatori,whole,1
 0000741508,nv energy,whole,2
 0000741815,hooper holmes,whole,2
 0000742112,invacare,whole,1
 0000742126,us ecology,whole,2
 0000743238,shyft,whole,1
+0000743238,spartan motors,whole,2
 0000743238,spartan mtrs,whole,2
+0000743238,spartan,without its general word,1
 0000743316,maxim integrated products,whole,3
+0000743367,bhb,first letters,1
 0000743367,bar harbor bankshares,whole,3
 0000743758,cloudcommerce,whole,1
 0000743758,warp 9,whole,2
@@ -1422,6 +1525,7 @@ cik,name,how,words
 0000744452,applied dna sciences,whole,3
 0000744452,applied dna,without its general word,2
 0000744485,northern states finl,whole,3
+0000744485,northern states,without its general word,2
 0000744825,american shared hospital,whole,3
 0000745308,stjoe,whole,1
 0000745651,advanced battery technologies,whole,3
@@ -1451,7 +1555,9 @@ cik,name,how,words
 0000748790,global clean,without its general word,2
 0000749038,ccur,whole,1
 0000749038,concurrent computer,whole,2
+0000749098,magna international,whole,2
 0000749098,magna intl,whole,2
+0000749098,magna,without its general word,1
 0000749251,gartner,whole,1
 0000749647,celsion,whole,1
 0000749647,imunon,whole,1
@@ -1474,6 +1580,7 @@ cik,name,how,words
 0000751978,vicor,whole,1
 0000752294,electronic sys technology,whole,3
 0000752294,electronic sys,without its general word,2
+0000752431,network equipment technology,whole,3
 0000752431,network equipment tech,whole,3
 0000752431,network equipment,without its general word,2
 0000752642,umh properties,whole,2
@@ -1484,7 +1591,9 @@ cik,name,how,words
 0000753308,nextera energy,whole,2
 0000753308,nextera,without its general word,1
 0000753568,exar,whole,1
+0000753772,medizone international,whole,2
 0000753772,medizone intl,whole,2
+0000753772,medizone,without its general word,1
 0000754673,suffolk bancorp,whole,2
 0000754673,suffolk,without its general word,1
 0000754737,scana,whole,1
@@ -1504,6 +1613,7 @@ cik,name,how,words
 0000760498,bancfirst,whole,1
 0000763532,lsi industries,whole,2
 0000763563,chemung finl,whole,2
+0000763563,chemung,without its general word,1
 0000763744,drew industries,whole,2
 0000763744,lci inds,whole,2
 0000763901,popular,whole,1
@@ -1526,11 +1636,14 @@ cik,name,how,words
 0000764811,fnb united,whole,2
 0000764839,puresafe water systems,whole,3
 0000764839,puresafe water,without its general word,2
+0000764897,banyan rail services,whole,3
 0000764897,banyan rail svcs,whole,3
+0000764897,banyan rail,without its general word,2
 0000764897,broad street realty,whole,3
 0000766011,caledonia mng,whole,2
 0000766421,alaska air,whole,2
 0000766561,enventis,whole,1
+0000766561,hickory technology,whole,2
 0000766561,hickory tech,whole,2
 0000766561,hickory,without its general word,1
 0000766701,capstead mtg,whole,2
@@ -1538,12 +1651,15 @@ cik,name,how,words
 0000766704,welltower,whole,1
 0000766792,cvd equipment,whole,2
 0000767405,rurban finl,whole,2
+0000767405,rurban,without its general word,1
 0000767405,sb finl,whole,2
 0000767884,ceres,whole,1
 0000768251,altera,whole,1
 0000768408,cyanotech,whole,1
 0000768411,cyberoptics,whole,1
+0000768710,reliv international,whole,2
 0000768710,reliv intl,whole,2
+0000768710,reliv,without its general word,1
 0000768835,big lots,whole,2
 0000768899,trueblue,whole,1
 0000769207,fidelity bancorp,whole,2
@@ -1560,9 +1676,12 @@ cik,name,how,words
 0000771950,westwood one,whole,2
 0000771992,pan american silver,whole,3
 0000771992,pan amern silver,whole,3
+0000771999,dss,first letters,1
 0000771999,documents security systems,whole,3
 0000771999,documents security,without its general word,2
+0000771999,document sec systems,whole,3
 0000771999,document sec sys,whole,3
+0000771999,document sec,without its general word,2
 0000772320,cardium therapeutics,whole,2
 0000772320,cardium,without its general word,1
 0000772320,taxus cardium pharmaceuticals,whole,3
@@ -1599,6 +1718,7 @@ cik,name,how,words
 0000779125,pimco investment grade,whole,3
 0000779152,henry jack,whole,2
 0000779544,ark restaurants,whole,2
+0000780053,nhp,first letters,1
 0000780053,nationwide health properties,whole,3
 0000780127,synovis life technologies,whole,3
 0000780127,synovis life,without its general word,2
@@ -1619,6 +1739,7 @@ cik,name,how,words
 0000784199,cryolife,whole,1
 0000784539,eaco,whole,1
 0000784977,portland general electric,whole,3
+0000785024,mid wisconsin finl,without its general word,3
 0000785161,encompass health,whole,2
 0000785161,encompass,without its general word,1
 0000785161,healthsouth,whole,1
@@ -1632,7 +1753,9 @@ cik,name,how,words
 0000786620,cimetrix,whole,1
 0000786947,acura pharmaceuticals,whole,2
 0000786947,acura,without its general word,1
+0000787253,natural alternatives international,whole,3
 0000787253,natural alternatives intl,whole,3
+0000787253,natural alternatives,without its general word,2
 0000788329,johnson outdoors,whole,2
 0000788611,sigma labs,whole,2
 0000788611,sigma,without its general word,1
@@ -1680,6 +1803,7 @@ cik,name,how,words
 0000792935,ethema health,whole,2
 0000792935,ethema,without its general word,1
 0000792977,amag pharmaceuticals,whole,2
+0000792985,hma,first letters,1
 0000792985,health mgmt assoc,whole,3
 0000792987,astec inds,whole,2
 0000793074,werner enterprises,whole,2
@@ -1708,7 +1832,9 @@ cik,name,how,words
 0000795800,nexmetals mng,whole,2
 0000796124,eldorado artesian springs,whole,3
 0000796317,alliance financial,whole,2
+0000796343,adobe systems,whole,2
 0000796343,adobe sys,whole,2
+0000796343,adobe,without its general word,1
 0000796505,clearfield in,whole,2
 0000796534,natl bankshares,whole,2
 0000796764,premier exhibitions,whole,2
@@ -1721,7 +1847,9 @@ cik,name,how,words
 0000797662,element 21 golf,whole,3
 0000797721,viasat,whole,1
 0000798081,lakeland industries,whole,2
+0000798287,pam transportation services,whole,3
 0000798287,pam transportation svcs,whole,3
+0000798287,pam transportation,without its general word,2
 0000798354,fiserv,whole,1
 0000798359,centerspace,whole,1
 0000798528,odyssey marine exploration,whole,3
@@ -1740,6 +1868,7 @@ cik,name,how,words
 0000799235,erhc energy,whole,2
 0000799288,lands end,whole,2
 0000799292,m i homes,whole,3
+0000799694,oncologix technology,whole,2
 0000799694,oncologix tech,whole,2
 0000799694,oncologix,without its general word,1
 0000799698,cytrx,whole,1
@@ -1753,6 +1882,7 @@ cik,name,how,words
 0000800458,rentrak,whole,1
 0000800459,harman intl ind,whole,3
 0000801337,webster finl,whole,2
+0000801337,webster,without its general word,1
 0000801351,warnaco,whole,1
 0000801748,hemacare,whole,1
 0000801898,joy global,whole,2
@@ -1766,8 +1896,11 @@ cik,name,how,words
 0000802724,insite vision,whole,2
 0000802851,logic devices,whole,2
 0000802851,logic,without its general word,1
+0000803014,comverse technology,whole,2
 0000803014,comverse tech,whole,2
+0000803164,choiceone financial services,whole,3
 0000803164,choiceone financial svcs,whole,3
+0000803164,choiceone financial,without its general word,2
 0000803578,firefly neuroscience,whole,2
 0000803578,information analysis,whole,2
 0000803578,wavedancer,whole,1
@@ -1786,6 +1919,7 @@ cik,name,how,words
 0000805326,emisphere technologies,whole,2
 0000805326,emisphere,without its general word,1
 0000805676,park national,whole,2
+0000805792,baldwin technology,whole,2
 0000805792,baldwin tech,whole,2
 0000805928,axogen,whole,1
 0000805928,lectec,whole,1
@@ -1797,6 +1931,7 @@ cik,name,how,words
 0000806517,psychemedics,whole,1
 0000806592,sunwin international neutraceu,whole,3
 0000807707,audiovox,whole,1
+0000807707,voxx international,whole,2
 0000807707,voxx intl,whole,2
 0000807863,mitek systems,whole,2
 0000807863,mitek,without its general word,1
@@ -1808,11 +1943,14 @@ cik,name,how,words
 0000808047,qkl stores,whole,2
 0000808064,c d technologies,whole,3
 0000808326,emcore,whole,1
+0000808450,navistar international,whole,2
 0000808450,navistar intl,whole,2
+0000808450,navistar,without its general word,1
 0000808461,general communication,whole,2
 0000809248,carrols restaurant,whole,2
 0000809933,ecology,whole,1
 0000810084,bioject medical techs,whole,3
+0000810084,bioject medical,without its general word,2
 0000810136,photronics,whole,1
 0000810332,mesa air,whole,2
 0000810332,republic airways,whole,2
@@ -1851,8 +1989,12 @@ cik,name,how,words
 0000813298,destination xl,whole,2
 0000813619,southwall technologies,whole,2
 0000813619,southwall,without its general word,1
+0000813621,amcol international,whole,2
 0000813621,amcol intl,whole,2
+0000813621,amcol,without its general word,1
+0000813672,cadence design systems,whole,3
 0000813672,cadence design sys,whole,3
+0000813672,cadence design,without its general word,2
 0000813762,icahn enterprises lp,whole,3
 0000813779,crimson exploration,whole,2
 0000813781,exide technologies,whole,2
@@ -1892,7 +2034,9 @@ cik,name,how,words
 0000818033,ap pharma,whole,2
 0000818033,heron therapeutics,whole,2
 0000818033,heron,without its general word,1
+0000818479,dentsply international,whole,2
 0000818479,dentsply intl,whole,2
+0000818479,dentsply,without its general word,1
 0000818479,dentsply sirona,whole,2
 0000818677,security fed,whole,2
 0000818686,teva pharmaceutical,whole,2
@@ -1906,13 +2050,19 @@ cik,name,how,words
 0000819689,arrhythmia research technology,whole,3
 0000819689,arrhythmia research,without its general word,2
 0000819689,micron solutions,whole,2
+0000819793,albany international,whole,2
 0000819793,albany intl,whole,2
+0000819793,albany,without its general word,1
+0000819926,cws,first letters,1
 0000819926,china wind systems,whole,3
 0000819926,china wind,without its general word,2
 0000819926,cleantech solutions,whole,2
 0000819926,cleantech,without its general word,1
+0000819926,cleantech solutions international,whole,3
 0000819926,cleantech solutions intl,whole,3
+0000819926,sharing economy international,whole,3
 0000819926,sharing economy intl,whole,3
+0000819926,sharing economy,without its general word,2
 0000820027,ameriprise financial,whole,2
 0000820027,ameriprise,without its general word,1
 0000820081,cambrex,whole,1
@@ -1929,6 +2079,7 @@ cik,name,how,words
 0000821002,g iii apparel,whole,3
 0000821026,andersons,whole,1
 0000821127,boston private finl,whole,3
+0000821127,boston private,without its general word,2
 0000821130,united states cellular,whole,3
 0000821130,united sts cellular,whole,3
 0000821189,eog resources,whole,2
@@ -1965,7 +2116,9 @@ cik,name,how,words
 0000825411,tech ops sevcon,whole,3
 0000825542,scotts miracle gro,whole,3
 0000826083,dell,whole,1
+0000826154,orrstown finl services,whole,3
 0000826154,orrstown finl svcs,whole,3
+0000826154,orrstown finl,without its general word,2
 0000826253,aura systems,whole,2
 0000826326,arc wireless solutions,whole,3
 0000826326,arc wireless,without its general word,2
@@ -1990,11 +2143,13 @@ cik,name,how,words
 0000827876,cleanspark,whole,1
 0000828146,interlink electronics,whole,2
 0000828678,first city fincl,whole,3
+0000828678,first city,without its general word,2
 0000828750,gsi commerce,whole,2
 0000828944,wsfs finl,whole,2
 0000829224,starbucks,whole,1
 0000829323,inuvo,whole,1
 0000829325,spyr,whole,1
+0000829365,ntp,first letters,1
 0000829365,nam tai ppty,whole,3
 0000829608,psychiatric solutions,whole,2
 0000829608,psychiatric,without its general word,1
@@ -2014,6 +2169,7 @@ cik,name,how,words
 0000831355,lka gold,whole,2
 0000831355,lka international,whole,2
 0000831547,spectrum parmaceuticals,whole,2
+0000831641,tetra technology,whole,2
 0000831641,tetra tech,whole,2
 0000831967,kinetic concepts,whole,2
 0000831968,providence worcester railroad,whole,3
@@ -2029,8 +2185,8 @@ cik,name,how,words
 0000833079,meritage homes,whole,2
 0000833081,pride international,whole,2
 0000833081,pride,without its general word,1
-0000833444,tyco intl,whole,2
 0000833444,tyco international,whole,2
+0000833444,tyco intl,whole,2
 0000833640,power intagrations,whole,2
 0000833795,homefed,whole,1
 0000834285,republic first bancorp,whole,3
@@ -2045,7 +2201,9 @@ cik,name,how,words
 0000835729,bmc software,whole,2
 0000835887,progenics pharmaceuticals,whole,2
 0000835887,progenics,without its general word,1
+0000836106,novellus systems,whole,2
 0000836106,novellus sys,whole,2
+0000836106,novellus,without its general word,1
 0000836147,middlefield banc,whole,2
 0000836157,lindsay,whole,1
 0000836429,synergetics usa,whole,2
@@ -2060,11 +2218,14 @@ cik,name,how,words
 0000837465,callaway golf,whole,2
 0000837852,china broadband,whole,2
 0000837852,ideanomics,whole,1
+0000837852,ssc,first letters,1
 0000837852,seven stars cloud,whole,3
+0000837852,yod,first letters,1
 0000837852,you on demand,whole,3
 0000838796,kiwibox,whole,1
 0000838875,willamette valley vineyrds,whole,3
 0000838875,willamette vy vineyard,whole,3
+0000838879,rpc,first letters,1
 0000838879,radient pharmaceuticals corpor,whole,3
 0000839087,vasomedical,whole,1
 0000839087,vaso,whole,1
@@ -2115,6 +2276,7 @@ cik,name,how,words
 0000844887,diamondhead casino,whole,2
 0000844965,tetra technologies,whole,2
 0000844985,positron,whole,1
+0000845289,hnr,first letters,1
 0000845289,harvest natural resources,whole,3
 0000845289,harvest natural,without its general word,2
 0000845818,radiant systems,whole,2
@@ -2130,6 +2292,7 @@ cik,name,how,words
 0000846617,bridge,without its general word,1
 0000846876,presstek,whole,1
 0000846901,lakeland bancorp,whole,2
+0000846913,fuel technology,whole,2
 0000846913,fuel tech,whole,2
 0000846931,lake sunapee bank,whole,3
 0000846931,lake sunapee,without its general word,2
@@ -2189,9 +2352,12 @@ cik,name,how,words
 0000856982,merit medical systems,whole,3
 0000856982,merit medical,without its general word,2
 0000856984,qhslab,whole,1
+0000857005,ptc,first letters,1
 0000857005,parametric technology corporat,whole,3
 0000857737,iconix brand,whole,2
+0000857855,ucb,first letters,1
 0000857855,united community banks,whole,3
+0000857949,cga,first letters,1
 0000857949,china green agriculture,whole,3
 0000858339,caesars entertainment,whole,2
 0000858339,caesars,without its general word,1
@@ -2200,8 +2366,11 @@ cik,name,how,words
 0000858452,transcend services,whole,2
 0000858452,transcend,without its general word,1
 0000858470,cabot oil,whole,2
+0000858655,haynes international,whole,2
 0000858655,haynes intl,whole,2
+0000858655,haynes,without its general word,1
 0000858800,emclaire finl,whole,2
+0000858800,emclaire,without its general word,1
 0000858803,avanir pharmaceuticals,whole,2
 0000858803,avanir,without its general word,1
 0000858877,cisco systems,whole,2
@@ -2239,7 +2408,9 @@ cik,name,how,words
 0000862651,investview,whole,1
 0000862668,escalon medical,whole,2
 0000862668,escalon,without its general word,1
+0000862692,cryo cell international,whole,3
 0000862692,cryo cell intl,whole,3
+0000862692,cryo cell,without its general word,2
 0000862831,financial institutions,whole,2
 0000862861,janone,whole,1
 0000863061,odyssey pictures,whole,2
@@ -2265,6 +2436,7 @@ cik,name,how,words
 0000865058,natl security,whole,2
 0000865415,adept technology,whole,2
 0000865415,adept,without its general word,1
+0000865436,wfm,first letters,1
 0000865436,whole foods mkt,whole,3
 0000865752,hansen natural,whole,2
 0000865752,monster beverage,whole,2
@@ -2273,12 +2445,15 @@ cik,name,how,words
 0000865917,versant,whole,1
 0000865941,celadon,whole,1
 0000866054,commercial natl finl,whole,3
+0000866054,commercial natl,without its general word,2
 0000866121,alliant techsystems,whole,2
 0000866121,orbital atk,whole,2
 0000866273,matrix service,whole,2
 0000866291,allegro microsystems,whole,2
 0000866368,ps business parks,whole,3
+0000866374,flextronics international,whole,2
 0000866374,flextronics intl,whole,2
+0000866374,flextronics,without its general word,1
 0000866439,darkpulse,whole,1
 0000866609,ion geophysical,whole,2
 0000866706,esco technologies,whole,2
@@ -2318,7 +2493,9 @@ cik,name,how,words
 0000869487,tandy brands accessories,whole,3
 0000869495,deep well oil,whole,3
 0000869531,advantego,whole,1
+0000869531,golden eagle international,whole,3
 0000869531,golden eagle intl,whole,3
+0000869531,golden eagle,without its general word,2
 0000869986,advanced photonix,whole,2
 0000870385,carolina finl corpn,whole,3
 0000870753,numerex,whole,1
@@ -2326,7 +2503,9 @@ cik,name,how,words
 0000870826,imedia brands,whole,2
 0000870826,imedia,without its general word,1
 0000870826,valuevision,whole,1
+0000871344,moller international,whole,2
 0000871344,moller intl,whole,2
+0000871344,moller,without its general word,1
 0000871763,manpower,whole,1
 0000872248,petroquest energy,whole,2
 0000872248,petroquest,without its general word,1
@@ -2367,7 +2546,9 @@ cik,name,how,words
 0000874710,allied healthcare prods,whole,3
 0000874716,idexx laboratories,whole,2
 0000874716,idexx,without its general word,1
+0000874733,mediware information systems,whole,3
 0000874733,mediware information sys,whole,3
+0000874733,mediware information,without its general word,2
 0000874866,corvel,whole,1
 0000874977,state auto financial,whole,3
 0000874977,state auto,without its general word,2
@@ -2381,7 +2562,9 @@ cik,name,how,words
 0000875355,insignia,without its general word,1
 0000875355,insignia sys,whole,2
 0000875357,bok finl,whole,2
+0000875582,northern tech international,whole,3
 0000875582,northern tech intl,whole,3
+0000875582,northern tech,without its general word,2
 0000875622,biospecifics technologies,whole,2
 0000875622,biospecifics,without its general word,1
 0000875657,ultralife,whole,1
@@ -2403,6 +2586,7 @@ cik,name,how,words
 0000877212,zebra,without its general word,1
 0000877422,spartan stores,whole,2
 0000877422,spartannash,whole,1
+0000877860,nhi,first letters,1
 0000877860,natl health investors,whole,3
 0000877890,citrix systems,whole,2
 0000877890,citrix,without its general word,1
@@ -2424,8 +2608,10 @@ cik,name,how,words
 0000879407,arrowhead,without its general word,1
 0000879526,wabash national,whole,2
 0000879575,terra nitro,whole,2
+0000879585,atn international,whole,2
 0000879585,atn intl,whole,2
 0000879585,atlantic tele network,whole,3
+0000879635,mpb,first letters,1
 0000879635,mid penn bancorp,whole,3
 0000879635,mid penn,without its general word,2
 0000879682,plc systems,whole,2
@@ -2433,7 +2619,9 @@ cik,name,how,words
 0000879682,viveve,without its general word,1
 0000879682,viveve med,whole,2
 0000879764,totalenergies,whole,1
+0000879796,ari network services,whole,3
 0000879796,ari network svcs,whole,3
+0000879796,ari network,without its general word,2
 0000879911,applied energetics,whole,2
 0000879993,dusa pharmaceuticals,whole,2
 0000880059,education mgmt,whole,2
@@ -2465,6 +2653,7 @@ cik,name,how,words
 0000881464,amylin pharmaceuticals,whole,2
 0000881464,amylin,without its general word,1
 0000881524,vivus,whole,1
+0000881695,palomar medical technology,whole,3
 0000881695,palomar medical tech,whole,3
 0000881695,palomar medical,without its general word,2
 0000881790,h f finl,whole,3
@@ -2472,7 +2661,9 @@ cik,name,how,words
 0000882095,gilead sciences,whole,2
 0000882095,gilead,without its general word,1
 0000882104,pdl biopharma,whole,2
+0000882154,powersecure international,whole,2
 0000882154,powersecure intl,whole,2
+0000882154,powersecure,without its general word,1
 0000882184,dr horton,whole,2
 0000882235,lincare,whole,1
 0000882291,aethlon medical,whole,2
@@ -2499,6 +2690,7 @@ cik,name,how,words
 0000883902,nci building,without its general word,2
 0000883943,christopher,whole,1
 0000883945,usa truck,whole,2
+0000883948,aub,first letters,1
 0000883948,atlantic un bankshares,whole,3
 0000883975,microbot med,whole,2
 0000883975,stemcells,whole,1
@@ -2511,6 +2703,8 @@ cik,name,how,words
 0000884217,tailored brands,whole,2
 0000884217,tailored,without its general word,1
 0000884219,viad,whole,1
+0000884269,apt,first letters,1
+0000884269,alpha pro technology,whole,3
 0000884269,alpha pro tech,whole,3
 0000884269,alpha pro,without its general word,2
 0000884504,thermoenergy,whole,1
@@ -2536,10 +2730,13 @@ cik,name,how,words
 0000885550,credit acceptance,whole,2
 0000885551,valence technology,whole,2
 0000885551,valence,without its general word,1
+0000885590,bhc,first letters,1
 0000885590,bausch health companies,whole,3
 0000885590,biovail,whole,1
 0000885590,valeant pharmaceuticals intern,whole,3
+0000885590,valeant pharmaceuticals international,whole,3
 0000885590,valeant pharmaceuticals intl,whole,3
+0000885590,valeant pharmaceuticals,without its general word,2
 0000885639,kohls,whole,1
 0000885725,boston scientific,whole,2
 0000885978,usphysical therapy,whole,2
@@ -2558,7 +2755,9 @@ cik,name,how,words
 0000886346,kadant,whole,1
 0000886475,mktg,whole,1
 0000886744,geron,whole,1
+0000886835,superior energy services,whole,3
 0000886835,superior energy svcs,whole,3
+0000886835,superior energy,without its general word,2
 0000886912,zunicom,whole,1
 0000886977,methanex,whole,1
 0000886982,goldman sachs,whole,2
@@ -2591,6 +2790,7 @@ cik,name,how,words
 0000887936,fti consulting,whole,2
 0000887969,mrv communications,whole,2
 0000888165,interactive data,whole,2
+0000888491,ohi,first letters,1
 0000888491,omega healthcare investors,whole,3
 0000888504,layne christensen,whole,2
 0000888702,coupon express,whole,2
@@ -2621,11 +2821,14 @@ cik,name,how,words
 0000890447,vertex energy,whole,2
 0000890465,nps pharmaceuticals,whole,2
 0000890541,banco latinoamericano,whole,2
+0000890543,intl barrier technology,whole,3
 0000890543,intl barrier tech,whole,3
 0000890543,intl barrier,without its general word,2
 0000890564,asgn,whole,1
 0000890564,on assignment,whole,2
+0000890634,allied healthcare international,whole,3
 0000890634,allied healthcare intl,whole,3
+0000890634,allied healthcare,without its general word,2
 0000890821,ameri,whole,1
 0000890821,enveric biosciences,whole,2
 0000890821,enveric,without its general word,1
@@ -2650,6 +2853,7 @@ cik,name,how,words
 0000891456,plains expl,whole,2
 0000891478,banco santander,whole,2
 0000891482,full house resorts,whole,3
+0000891532,perma fix environmntl,without its general word,3
 0000891919,books a million,whole,3
 0000892025,martek biosciences,whole,2
 0000892025,martek,without its general word,1
@@ -2658,7 +2862,9 @@ cik,name,how,words
 0000892222,craft brew alliance,whole,3
 0000892482,qumu,whole,1
 0000892482,rimage,whole,1
+0000892537,mantech international,whole,2
 0000892537,mantech intl,whole,2
+0000892537,mantech,without its general word,1
 0000892553,chart industries,whole,2
 0000892553,chart,without its general word,1
 0000892986,warren resources,whole,2
@@ -2687,7 +2893,9 @@ cik,name,how,words
 0000894627,vaalco energy,whole,2
 0000894627,vaalco,without its general word,1
 0000894671,ohio valley banc,whole,3
+0000894738,easylink svcs international,whole,3
 0000894738,easylink svcs intl,whole,3
+0000894738,easylink svcs,without its general word,2
 0000894871,themaven,whole,1
 0000895051,casi pharmaceuticals,whole,2
 0000895051,entremed,whole,1
@@ -2704,6 +2912,7 @@ cik,name,how,words
 0000895655,jarden,whole,1
 0000895663,global inds,whole,2
 0000895665,superconductor techs,whole,2
+0000895665,superconductor,without its general word,1
 0000895728,enbridge,whole,1
 0000895930,amsurg,whole,1
 0000896156,ethan allen interiors,whole,3
@@ -2723,6 +2932,7 @@ cik,name,how,words
 0000896726,geoglobal,without its general word,1
 0000896747,american bio medica,whole,3
 0000896778,conceptus,whole,1
+0000896841,avid technology,whole,2
 0000896841,avid tech,whole,2
 0000896878,intuit,whole,1
 0000896985,destination maternity,whole,2
@@ -2756,22 +2966,29 @@ cik,name,how,words
 0000899597,buckeye technology,whole,2
 0000899597,buckeye,without its general word,1
 0000899647,rivera,whole,1
+0000899751,titan international,whole,2
 0000899751,titan intl,whole,2
 0000899866,alexion pharmaceuticals,whole,2
 0000899866,alexion,without its general word,1
 0000899923,myriad genetics,whole,2
 0000900075,copart,whole,1
+0000900349,perry ellis international,whole,3
 0000900349,perry ellis intl,whole,3
+0000900349,perry ellis,without its general word,2
 0000900391,natuzzi spa,whole,2
 0000900393,turbosonics technology,whole,2
 0000900393,turbosonics,without its general word,1
 0000901219,human genome sciences,whole,3
 0000901219,human genome,without its general word,2
+0000901491,papa johns international,whole,3
 0000901491,papa johns intl,whole,3
+0000901491,papa johns,without its general word,2
 0000901832,astrazeneca,whole,1
 0000902274,libbey,whole,1
 0000902622,icagen,whole,1
+0000902791,barrett business services,whole,3
 0000902791,barrett business svcs,whole,3
+0000902791,barrett business,without its general word,2
 0000903127,post properties,whole,2
 0000903129,amerigon,whole,1
 0000903129,gentherm,whole,1
@@ -2785,7 +3002,9 @@ cik,name,how,words
 0000904163,american natl,whole,2
 0000904163,amer national insurance,whole,3
 0000904851,ypf sociedad anonima,whole,3
+0000904896,n viro international,whole,3
 0000904896,n viro intl,whole,3
+0000904896,n viro,without its general word,2
 0000904978,sun healthcare,whole,2
 0000904979,shiloh industries,whole,2
 0000904979,shiloh,without its general word,1
@@ -2819,6 +3038,7 @@ cik,name,how,words
 0000908937,sirius xm,whole,2
 0000909327,suzano sasponsored,whole,2
 0000909494,tucows,whole,1
+0000909724,tlf,first letters,1
 0000909724,tandy leather factory,whole,3
 0000909791,ultratech,whole,1
 0000909954,keurig green mtn,whole,3
@@ -2878,7 +3098,9 @@ cik,name,how,words
 0000912562,gibraltar,without its general word,1
 0000912593,sun communities,whole,2
 0000912603,schnitzer steel inds,whole,3
+0000912607,mace security international,whole,3
 0000912607,mace security intl,whole,3
+0000912607,mace security,without its general word,2
 0000912615,urban outfitters,whole,2
 0000912728,forward air,whole,2
 0000912750,newfield exploration,whole,2
@@ -2898,7 +3120,9 @@ cik,name,how,words
 0000913241,madden,whole,1
 0000913290,frontline,whole,1
 0000913341,c f financial,whole,3
+0000913353,colliers international,whole,2
 0000913353,colliers intl,whole,2
+0000913353,colliers,without its general word,1
 0000913443,cambridge heart,whole,2
 0000913760,intl asset,whole,2
 0000913760,intl fcstone,whole,2
@@ -2908,7 +3132,9 @@ cik,name,how,words
 0000914024,shaw,whole,1
 0000914025,plantronics,whole,1
 0000914122,mfri,whole,1
+0000914122,perma pipe international,whole,3
 0000914122,perma pipe intl,whole,3
+0000914122,perma pipe,without its general word,2
 0000914138,middleburg financial corporati,whole,3
 0000914139,parkervision,whole,1
 0000914156,ufp technologies,whole,2
@@ -2921,8 +3147,11 @@ cik,name,how,words
 0000914475,neurocrine,without its general word,1
 0000914712,steel connect,whole,2
 0000915191,fairfax finl,whole,2
+0000915191,fairfax,without its general word,1
 0000915324,telular corporation new,whole,3
+0000915358,sigmatron international,whole,2
 0000915358,sigmatron intl,whole,2
+0000915358,sigmatron,without its general word,1
 0000915389,eastman chemical,whole,2
 0000915735,stratasys,whole,1
 0000915779,daktronics,whole,1
@@ -2955,12 +3184,15 @@ cik,name,how,words
 0000918251,motorcar pts amer,whole,3
 0000918386,qlogic,whole,1
 0000918387,diversinet,whole,1
+0000918580,gaming partners international,whole,3
 0000918580,gaming partners intl,whole,3
+0000918580,gaming partners,without its general word,2
 0000918581,ciber,whole,1
 0000918608,eldorado gold,whole,2
 0000918646,eagle materials,whole,2
 0000918946,brightpoint inc new,whole,3
 0000918965,scansource,whole,1
+0000919012,aeo,first letters,1
 0000919012,american eagle outfitter,whole,3
 0000919013,wave systems,whole,2
 0000919013,wave sys,whole,2
@@ -2990,6 +3222,7 @@ cik,name,how,words
 0000920148,laboratory crp amer,whole,3
 0000920321,cenveo,whole,1
 0000920371,simpson manufacturing,whole,2
+0000920424,investment technology,whole,2
 0000920424,investment tech,whole,2
 0000920424,investment,without its general word,1
 0000920427,unity bancorp,whole,2
@@ -3018,6 +3251,7 @@ cik,name,how,words
 0000921557,republic bancorp,whole,2
 0000921582,imax,whole,1
 0000921590,valley finl,whole,2
+0000921590,valley,without its general word,1
 0000921638,ssr mng,whole,2
 0000921691,cole,whole,1
 0000921738,penn natl gaming,whole,3
@@ -3029,7 +3263,6 @@ cik,name,how,words
 0000922011,lustros,whole,1
 0000922204,r f monolithics,whole,3
 0000922237,enova systems,whole,2
-0000922237,enova,without its general word,1
 0000922247,cyclo therapeutics,whole,2
 0000922247,cyclo,without its general word,1
 0000922330,regi us,whole,2
@@ -3041,7 +3274,9 @@ cik,name,how,words
 0000922612,schmitt industries,whole,2
 0000922612,schmitt,without its general word,1
 0000922621,erie indemnity,whole,2
+0000922717,chindex international,whole,2
 0000922717,chindex intl,whole,2
+0000922717,chindex,without its general word,1
 0000922863,quality distr,whole,2
 0000922864,apartment invst,whole,2
 0000923118,home properties,whole,2
@@ -3086,6 +3321,7 @@ cik,name,how,words
 0000926423,mind technology,whole,2
 0000926423,mitcham industries,whole,2
 0000926423,mitcham,without its general word,1
+0000926617,awh,first letters,1
 0000926617,aspira womens health,whole,3
 0000926617,aspira womens,without its general word,2
 0000926617,vermillion,whole,1
@@ -3099,10 +3335,13 @@ cik,name,how,words
 0000927355,tessco technologies,whole,2
 0000927355,tessco,without its general word,1
 0000927472,parabel,whole,1
+0000927628,cof,first letters,1
 0000927628,capital one financial,whole,3
 0000927628,capital one,without its general word,2
 0000927653,mckesson,whole,1
+0000927720,spanish broadcasting systems,whole,3
 0000927720,spanish broadcasting sys,whole,3
+0000927720,spanish broadcasting,without its general word,2
 0000927761,mymetics,whole,1
 0000927807,intervest bancshares,whole,2
 0000927807,intervest,without its general word,1
@@ -3124,10 +3363,13 @@ cik,name,how,words
 0000929008,wesco,without its general word,1
 0000929351,lions gate ent,whole,3
 0000929351,lions gate entmt,whole,3
+0000929351,lions gate,without its general word,2
 0000929351,starz entmt,whole,2
+0000929351,starz,without its general word,1
 0000929545,supertel hospitality,whole,2
 0000929869,relx,whole,1
 0000929940,aspen technology,whole,2
+0000929994,alc,first letters,1
 0000929994,assisted living concepts,whole,3
 0000930157,rentokil initial,whole,2
 0000930236,redwood tst,whole,2
@@ -3152,12 +3394,15 @@ cik,name,how,words
 0000931799,glyeco,whole,1
 0000931948,stillwater mining,whole,2
 0000932111,micrel,whole,1
+0000932136,sustainable environmental technology,whole,3
 0000932136,sustainable environmental tech,whole,3
 0000932136,sustainable environmental,without its general word,2
 0000932372,orange21,whole,1
 0000932470,telecom argentina,whole,2
 0000932628,amerigas prtnrs,whole,2
+0000932695,china yuchai international,whole,3
 0000932695,china yuchai intl,whole,3
+0000932695,china yuchai,without its general word,2
 0000932696,insight enterprises,whole,2
 0000932699,american power,whole,2
 0000932699,greenman technologies,whole,2
@@ -3169,6 +3414,7 @@ cik,name,how,words
 0000933136,mr cooper,whole,2
 0000933136,wmih,whole,1
 0000933141,iberiabank,whole,1
+0000933590,ycb,first letters,1
 0000933590,your cmnty bankshares,whole,3
 0000933738,englobal,whole,1
 0000933972,powerverde,whole,1
@@ -3187,7 +3433,9 @@ cik,name,how,words
 0000935036,aci worldwide,whole,2
 0000935226,benihana,whole,1
 0000935419,rci hospitality,whole,2
+0000935419,ricks cabaret international,whole,3
 0000935419,ricks cabaret intl,whole,3
+0000935419,ricks cabaret,without its general word,2
 0000935494,natl instruments,whole,2
 0000935703,dollar tree,whole,2
 0000936340,dte energy,whole,2
@@ -3203,9 +3451,14 @@ cik,name,how,words
 0000937966,asml,whole,1
 0000938323,pearson,whole,1
 0000939767,exelixis,whole,1
+0000939930,aoi,first letters,1
 0000939930,alliance one internation,whole,3
+0000939930,alliance one international,whole,3
 0000939930,alliance one intl,whole,3
+0000939930,alliance one,without its general word,2
+0000939930,pyxus international,whole,2
 0000939930,pyxus intl,whole,2
+0000939930,pyxus,without its general word,1
 0000940332,anadigics,whole,1
 0000940944,darden restaurants,whole,2
 0000941020,genelink,whole,1
@@ -3238,6 +3491,7 @@ cik,name,how,words
 0000944075,socket mobile,whole,2
 0000944148,cbiz,whole,1
 0000944314,life storage,whole,2
+0000944314,sss,first letters,1
 0000944314,sovran self storage,whole,3
 0000944480,gse systems,whole,2
 0000944480,gse sys,whole,2
@@ -3263,7 +3517,9 @@ cik,name,how,words
 0000945699,ixys,whole,1
 0000945764,denbury,whole,1
 0000945764,denbury resources,whole,2
+0000945764,china networks international,whole,3
 0000945764,china networks intl,whole,3
+0000945764,china networks,without its general word,2
 0000945828,amerityre,whole,1
 0000945841,pool,whole,1
 0000945983,wayside technology,whole,2
@@ -3284,6 +3540,7 @@ cik,name,how,words
 0000946644,hemispherx biopharma,whole,2
 0000946644,hemispherx,without its general word,1
 0000946647,first defiance finl,whole,3
+0000946647,first defiance,without its general word,2
 0000946673,banner,whole,1
 0000946823,vitran,whole,1
 0000946840,viropharma,whole,1
@@ -3325,10 +3582,12 @@ cik,name,how,words
 0000949870,boston beer,whole,2
 0000949874,young innovations,whole,2
 0001000045,nicholas finl,whole,2
+0001000045,nicholas,without its general word,1
+0001000177,nat,first letters,1
 0001000177,nordic american tankers,whole,3
 0001000209,medallion finl,whole,2
-0001000209,medallion financial,whole,2
 0001000209,medallion,without its general word,1
+0001000209,medallion financial,whole,2
 0001000228,schein,whole,1
 0001000229,core laboratories,whole,2
 0001000229,core labs nv,whole,3
@@ -3337,7 +3596,9 @@ cik,name,how,words
 0001000278,pacifichealth,without its general word,1
 0001000298,impac mortgage,whole,2
 0001000298,impac mtg,whole,2
+0001000623,schweitzer mauduit international,whole,3
 0001000623,schweitzer mauduit intl,whole,3
+0001000623,schweitzer mauduit,without its general word,2
 0001000683,blonder tongue laboratories,whole,3
 0001000683,blonder tongue,without its general word,2
 0001000694,novavax,whole,1
@@ -3351,11 +3612,14 @@ cik,name,how,words
 0001001115,geospace,without its general word,1
 0001001115,oyo geospace,whole,2
 0001001171,broadway finl,whole,2
+0001001171,broadway,without its general word,1
 0001001233,sangamo biosciences,whole,2
 0001001233,sangamo,without its general word,1
 0001001250,estee lauder cos,whole,3
 0001001279,internet america,whole,2
+0001001288,lexmark international,whole,2
 0001001288,lexmark intl,whole,2
+0001001288,lexmark,without its general word,1
 0001001290,credicorp,whole,1
 0001001316,manhattan pharm,whole,2
 0001001316,tg therapeutics,whole,2
@@ -3372,7 +3636,9 @@ cik,name,how,words
 0001001871,investors capital,whole,2
 0001001902,intevac,whole,1
 0001001907,astrotech,whole,1
+0001002037,learning tree international,whole,3
 0001002037,learning tree intl,whole,3
+0001002037,learning tree,without its general word,2
 0001002047,netapp,whole,1
 0001002135,westell technologies,whole,2
 0001002135,westell,without its general word,1
@@ -3408,13 +3674,16 @@ cik,name,how,words
 0001004315,national grid,whole,2
 0001004411,gilla,whole,1
 0001004434,affiliated managers,whole,2
+0001004440,ceg,first letters,1
 0001004440,constellation enrgy gp,whole,3
 0001004608,pinnacle data systems,whole,3
 0001004608,pinnacle data,without its general word,2
+0001004673,egt,first letters,1
 0001004673,elixir gaming technologies,whole,3
 0001004673,elixir gaming,without its general word,2
 0001004673,entertainment gaming asia,whole,3
 0001004702,oceanfirst fincl,whole,2
+0001004702,oceanfirst,without its general word,1
 0001004702,oceanfirst fin,whole,2
 0001004724,adcare health systems,whole,3
 0001004724,adcare health,without its general word,2
@@ -3442,7 +3711,9 @@ cik,name,how,words
 0001006269,loral space,whole,2
 0001006281,protalix biotherapeutics,whole,2
 0001006281,protalix,without its general word,1
+0001006424,bsf,first letters,1
 0001006424,bear st finl,whole,3
+0001006424,bear st,without its general word,2
 0001006459,homeland security capital,whole,3
 0001006459,timios natl,whole,2
 0001006655,evolution petroleum,whole,2
@@ -3463,7 +3734,9 @@ cik,name,how,words
 0001009356,salix pharmaceuticals,whole,2
 0001009356,salix,without its general word,1
 0001009379,metropolitan health ntwrks,whole,3
+0001009626,brocade comm systems,whole,3
 0001009626,brocade comm sys,whole,3
+0001009626,brocade comm,without its general word,2
 0001009672,carbo ceramics,whole,2
 0001009759,capstone turbine,whole,2
 0001009759,capstone energy,whole,2
@@ -3507,6 +3780,7 @@ cik,name,how,words
 0001012477,avadel,without its general word,1
 0001012477,flamel technologies,whole,2
 0001012477,flamel,without its general word,1
+0001012569,etp,first letters,1
 0001012569,energy transfer partners,whole,3
 0001012620,genesee,whole,1
 0001012771,fbl financial,whole,2
@@ -3521,8 +3795,8 @@ cik,name,how,words
 0001013554,park bancorp,whole,2
 0001013605,precision drilling,whole,2
 0001013606,endologix,whole,1
-0001013706,wilhelmina intl,whole,2
 0001013706,wilhelmina international,whole,2
+0001013706,wilhelmina intl,whole,2
 0001013706,wilhelmina,without its general word,1
 0001013796,tib financial,whole,2
 0001013857,pegasystems,whole,1
@@ -3549,6 +3823,7 @@ cik,name,how,words
 0001014763,amarillo,without its general word,1
 0001015155,charles,whole,1
 0001015328,wintrust finl,whole,2
+0001015328,wintrust,without its general word,1
 0001015383,ammo,whole,1
 0001015593,river valley bancorp,whole,3
 0001015593,river valley,without its general word,2
@@ -3572,7 +3847,6 @@ cik,name,how,words
 0001016504,integrated,without its general word,1
 0001016546,altair nanotechnologoes,whole,2
 0001016708,janus resources,whole,2
-0001016708,janus,without its general word,1
 0001016708,renovacare,whole,1
 0001016838,radcom,whole,1
 0001017110,genethera,whole,1
@@ -3592,9 +3866,11 @@ cik,name,how,words
 0001017712,hot topic,whole,2
 0001017793,sun bancorp,whole,2
 0001017907,first acceptance,whole,2
+0001017968,edgewater technology,whole,2
 0001017968,edgewater tech,whole,2
 0001018005,coldwater creek,whole,2
 0001018164,willis lease finl,whole,3
+0001018164,willis lease,without its general word,2
 0001018281,integral technologies,whole,2
 0001018281,integral,without its general word,1
 0001018332,l 1 identity,without its general word,3
@@ -3612,7 +3888,9 @@ cik,name,how,words
 0001019034,bio key intl,whole,3
 0001019272,empire resources,whole,2
 0001019361,rofin sinar techno,whole,3
+0001019671,seachange international,whole,2
 0001019671,seachange intl,whole,2
+0001019671,seachange,without its general word,1
 0001019695,arqule,whole,1
 0001019737,navigant consulting,whole,2
 0001019849,penske automotive,whole,2
@@ -3630,14 +3908,18 @@ cik,name,how,words
 0001021561,nu skin enterprises,whole,3
 0001021604,on track innovations,whole,3
 0001021635,oge energy,whole,2
+0001021860,nov,first letters,1
 0001021860,national oilwell varco,whole,3
 0001022079,quest diagnostics,whole,2
 0001022225,oplink communications,whole,2
 0001022225,oplink,without its general word,1
+0001022321,gel,first letters,1
 0001022321,genesis energy lp,whole,3
 0001022345,mariner energy,whole,2
 0001022345,mariner,without its general word,1
+0001022368,schiff nutrition international,whole,3
 0001022368,schiff nutrition intl,whole,3
+0001022368,schiff nutrition,without its general word,2
 0001022408,eplus,whole,1
 0001022469,deltic timber,whole,2
 0001022505,cipherloc,whole,1
@@ -3646,11 +3928,13 @@ cik,name,how,words
 0001022652,inseego,whole,1
 0001022652,novatel wireless,whole,2
 0001022671,steel dynamics,whole,2
+0001022701,neomedia technology,whole,2
 0001022701,neomedia tech,whole,2
 0001022701,neomedia,without its general word,1
 0001022705,tesco,whole,1
 0001022759,cardinal bankshares,whole,2
 0001022837,sumitomo mitsui finl,whole,3
+0001022837,sumitomo mitsui,without its general word,2
 0001022899,atrinsic,whole,1
 0001022899,protagenic therapeutics,whole,2
 0001022899,protagenic,without its general word,1
@@ -3671,6 +3955,7 @@ cik,name,how,words
 0001023731,8x8 inc new,whole,3
 0001023734,bpz resources,whole,2
 0001023860,stewardship finl,whole,2
+0001023860,stewardship,without its general word,1
 0001023994,sg blocks,whole,2
 0001023994,olenox inds,whole,2
 0001024048,panacea global,whole,2
@@ -3695,15 +3980,20 @@ cik,name,how,words
 0001025771,chase packaging,whole,2
 0001025835,enterprise financial services,whole,3
 0001025835,enterprise financial,without its general word,2
+0001025835,entfinl services,whole,2
 0001025835,entfinl svcs,whole,2
+0001025835,entfinl,without its general word,1
 0001025953,novation companies,whole,2
 0001025953,novastar financial,whole,2
 0001025953,novastar,without its general word,1
 0001025996,kilroy realty,whole,2
+0001026650,eresearch technology,whole,2
 0001026650,eresearch tech,whole,2
 0001026650,eresearch,without its general word,1
+0001026655,cmt,first letters,1
 0001026655,core molding technologies,whole,3
 0001026655,core molding,without its general word,2
+0001026662,euro technology,whole,2
 0001026662,euro tech,whole,2
 0001026785,highway,whole,1
 0001026980,asia pacific wire,whole,3
@@ -3719,7 +4009,9 @@ cik,name,how,words
 0001028087,american dental partners,whole,3
 0001028153,axion power international,whole,3
 0001028153,axion power,without its general word,2
+0001028153,axion pwr international,whole,3
 0001028153,axion pwr intl,whole,3
+0001028153,axion pwr,without its general word,2
 0001028734,cobiz financial,whole,2
 0001028734,cobiz,without its general word,1
 0001028918,pacific premier bancorp,whole,3
@@ -3740,10 +4032,13 @@ cik,name,how,words
 0001029506,ralcorp,whole,1
 0001029581,bluephoenix solutions,whole,2
 0001029581,bluephoenix,without its general word,1
+0001029581,modsys international,whole,2
 0001029581,modsys intl,whole,2
+0001029581,modsys,without its general word,1
 0001029730,ladenburg thalmann financial,whole,3
 0001029730,ladenburg thalmann,without its general word,2
 0001029744,sonic foundry,whole,2
+0001029800,ubp,first letters,1
 0001029800,urstadt biddle properties,whole,3
 0001029800,urstadt biddle props,whole,3
 0001030058,worldgate communications,whole,2
@@ -3753,6 +4048,7 @@ cik,name,how,words
 0001030206,vascular sollutions,whole,2
 0001030469,ofg bancorp,whole,2
 0001030469,oriental finl,whole,2
+0001030469,oriental,without its general word,1
 0001030471,utsarcom,whole,1
 0001030471,utstarcom,whole,1
 0001030484,renaissance learning,whole,2
@@ -3771,7 +4067,9 @@ cik,name,how,words
 0001031235,global self storage,whole,3
 0001031235,self storage,whole,2
 0001031296,firstenergy,whole,1
+0001031308,bentley systems,whole,2
 0001031308,bentley sys,whole,2
+0001031308,bentley,without its general word,1
 0001031623,gulf island fabrication,whole,3
 0001031927,echo therapeutics,whole,2
 0001032067,meade instrs,whole,2
@@ -3813,6 +4111,7 @@ cik,name,how,words
 0001035976,fncb bancorp,whole,2
 0001035983,comfort systems usa,whole,3
 0001035991,first robinson finl,whole,3
+0001035991,first robinson,without its general word,2
 0001036030,wayne saving bancshares,whole,3
 0001036030,wayne saving,without its general word,2
 0001036044,identive,whole,1
@@ -3832,13 +4131,18 @@ cik,name,how,words
 0001037390,griffin land,whole,2
 0001037461,bjs wholesale club,whole,3
 0001037540,boston properties,whole,2
+0001037646,mettler toledo international,whole,3
 0001037646,mettler toledo intl,whole,3
+0001037646,mettler toledo,without its general word,2
 0001037649,interleukin genetics,whole,2
 0001037676,arch coal,whole,2
 0001037676,arch resources,whole,2
 0001037760,cepheid,whole,1
 0001037868,ametek,whole,1
+0001037949,qwest communications international,whole,3
 0001037949,qwest communications intl,whole,3
+0001037949,qwest communications,without its general word,2
+0001037976,jll,first letters,1
 0001037976,jones lang lasalle,whole,3
 0001038074,silicon laboratories,whole,2
 0001038074,silicon,without its general word,1
@@ -3872,6 +4176,7 @@ cik,name,how,words
 0001040799,four oaks fincorp,whole,3
 0001040829,gaylord entertainment,whole,2
 0001040829,gaylord,without its general word,1
+0001040829,rhp,first letters,1
 0001040829,ryman hospitality properties,whole,3
 0001040850,agritek,whole,1
 0001040850,cannabis med solutions,whole,3
@@ -3903,6 +4208,7 @@ cik,name,how,words
 0001041792,companhia paranaense,whole,2
 0001041803,pricesmart,whole,1
 0001041859,childrens pl,whole,2
+0001042046,afg,first letters,1
 0001042046,american finl gp,whole,3
 0001042046,american finl,whole,2
 0001042046,american financial,whole,2
@@ -3927,7 +4233,9 @@ cik,name,how,words
 0001042821,pervasive,without its general word,1
 0001042825,power one,whole,2
 0001042893,dril quip,whole,2
+0001042893,innovex international,whole,2
 0001042893,innovex intl,whole,2
+0001042893,innovex,without its general word,1
 0001043000,capital senior living,whole,3
 0001043000,sonida senior living,whole,3
 0001043156,star buffet,whole,2
@@ -3945,6 +4253,7 @@ cik,name,how,words
 0001043604,juniper networks,whole,2
 0001043873,novadel pharma,whole,2
 0001043873,novadel,without its general word,1
+0001043894,enviro voraxial technology,whole,3
 0001043894,enviro voraxial tech,whole,3
 0001043894,enviro voraxial,without its general word,2
 0001043894,enviro technologies us,whole,3
@@ -3976,18 +4285,24 @@ cik,name,how,words
 0001046102,rb global,whole,2
 0001046102,ritchie brosauctioneers,whole,2
 0001046131,midas,whole,1
+0001046179,tsm,first letters,1
 0001046179,taiwan semicon mfg,whole,3
 0001046203,guaranty fed bancshares,whole,3
 0001046203,guaranty fed,without its general word,2
+0001046257,corn products international,whole,3
 0001046257,corn products intl,whole,3
+0001046257,corn products,without its general word,2
 0001046257,ingredion,whole,1
+0001046311,choice hotels international,whole,3
 0001046311,choice hotels intl,whole,3
+0001046311,choice hotels,without its general word,2
 0001046327,realnetworks,whole,1
 0001046568,career education,whole,2
 0001046568,perdoceo ed,whole,2
 0001046672,mexoro minerals,whole,2
 0001046672,pan american goldfields,whole,3
 0001046788,hsbc hold,whole,2
+0001046859,remy international,whole,2
 0001046859,remy intl,whole,2
 0001046880,central european dist,whole,3
 0001046995,emagin,whole,1
@@ -4006,10 +4321,13 @@ cik,name,how,words
 0001047919,ambient,whole,1
 0001048268,integrated electrical services,whole,3
 0001048268,integrated electrical,without its general word,2
+0001048286,marriott international,whole,2
 0001048286,marriott intl,whole,2
+0001048286,marriott,without its general word,1
 0001048477,biomarin pharmaceutical,whole,2
 0001048477,biomarin,without its general word,1
 0001048501,xformity techs,whole,2
+0001048501,xformity,without its general word,1
 0001048620,granite city food,whole,3
 0001048685,metalico,whole,1
 0001048695,f5 networks,whole,2
@@ -4025,7 +4343,9 @@ cik,name,how,words
 0001049659,companhia siderurgica nacional,whole,3
 0001049782,brookline bancorp,whole,2
 0001049782,brookline,without its general word,1
+0001050007,nutraceutical international,whole,2
 0001050007,nutraceutical intl,whole,2
+0001050007,nutraceutical,without its general word,1
 0001050140,descartes systems gp,whole,3
 0001050180,phase forward,whole,2
 0001050377,pc connection,whole,2
@@ -4035,6 +4355,7 @@ cik,name,how,words
 0001050550,volterra semconductor,whole,2
 0001050606,salem media,whole,2
 0001050743,peapack gladstone finl,whole,3
+0001050743,peapack gladstone,without its general word,2
 0001050797,columbia sportswear,whole,2
 0001050825,steelcase,whole,1
 0001050915,quanta services,whole,2
@@ -4042,8 +4363,13 @@ cik,name,how,words
 0001051251,j crew,whole,2
 0001051343,community west bancshares,whole,3
 0001051343,community west,without its general word,2
+0001051470,cci,first letters,1
+0001051470,crown castle international,whole,3
 0001051470,crown castle intl,whole,3
+0001051470,crown castle,without its general word,2
+0001051512,telephone data systems,whole,3
 0001051512,telephone data sys,whole,3
+0001051512,telephone data,without its general word,2
 0001051512,telephone,whole,1
 0001051514,electro optical sciences,whole,3
 0001051514,electro optical,without its general word,2
@@ -4056,6 +4382,7 @@ cik,name,how,words
 0001052054,evolving,without its general word,1
 0001052100,waddell,whole,1
 0001052257,z trim,whole,2
+0001052595,rlh,first letters,1
 0001052595,red lion hotels,whole,3
 0001052752,getty realty,whole,2
 0001053092,credit suisse,whole,2
@@ -4087,7 +4414,9 @@ cik,name,how,words
 0001054274,hepalife technologies,whole,2
 0001054274,hepalife,without its general word,1
 0001054303,rodman,whole,1
+0001054508,penseco finl services,whole,3
 0001054508,penseco finl svcs,whole,3
+0001054508,penseco finl,without its general word,2
 0001054579,hastings entertainment,whole,2
 0001054579,hastings,without its general word,1
 0001054721,bsquare,whole,1
@@ -4114,7 +4443,9 @@ cik,name,how,words
 0001056757,seychelle envirnmt techinc,whole,3
 0001056903,american states water,whole,3
 0001056923,datalink,whole,1
+0001056943,peoples finl services,whole,3
 0001056943,peoples finl svcs,whole,3
+0001056943,peoples finl,without its general word,2
 0001057058,waste connections,whole,2
 0001057060,marinemax,whole,1
 0001057083,pc tel,whole,2
@@ -4127,6 +4458,7 @@ cik,name,how,words
 0001058057,marvell technology,whole,2
 0001058057,marvell,without its general word,1
 0001058057,marvell tech,whole,2
+0001058090,cmg,first letters,1
 0001058090,chipolte mexican grill,whole,3
 0001058290,cognizant tech solutions,whole,3
 0001058290,cognizant tech,without its general word,2
@@ -4230,6 +4562,7 @@ cik,name,how,words
 0001065865,janus capital,whole,2
 0001066026,concur technologies,whole,2
 0001066026,concur,without its general word,1
+0001066104,ceb,first letters,1
 0001066104,corporate executive brd,whole,3
 0001066107,el paso,whole,2
 0001066119,telefonica brasil,whole,2
@@ -4252,6 +4585,7 @@ cik,name,how,words
 0001067491,infosys,whole,1
 0001067701,united rentals,whole,2
 0001067837,audacy,whole,1
+0001067873,as ip technology,whole,3
 0001067873,as ip tech,whole,3
 0001067873,as ip,without its general word,2
 0001067983,berkshire hathwy,whole,2
@@ -4272,7 +4606,9 @@ cik,name,how,words
 0001069183,axon enterprise,whole,2
 0001069183,taser international,whole,2
 0001069183,taser,without its general word,1
+0001069202,lennox international,whole,2
 0001069202,lennox intl,whole,2
+0001069202,lennox,without its general word,1
 0001069258,kratos defense,whole,2
 0001069308,acer therapeutics,whole,2
 0001069308,opexa therapeutics,whole,2
@@ -4280,7 +4616,10 @@ cik,name,how,words
 0001069308,opexa thereapeutics,whole,2
 0001069353,conexant systems,whole,2
 0001069353,conexant,without its general word,1
+0001069394,fsi,first letters,1
+0001069394,flexible solutions international,whole,3
 0001069394,flexible solutions intl,whole,3
+0001069394,flexible solutions,without its general word,2
 0001069489,wescorp energy,whole,2
 0001069489,wescorp,without its general word,1
 0001069530,cassava sciences,whole,2
@@ -4323,11 +4662,15 @@ cik,name,how,words
 0001071236,red riv bancshares,whole,3
 0001071236,red riv,without its general word,2
 0001071255,golden entmt,whole,2
+0001071255,golden,without its general word,1
 0001071255,lakes entertainment,whole,2
 0001071255,lakes,without its general word,1
 0001071341,edelman finl,whole,2
+0001071341,edelman,without its general word,1
 0001071411,fusion telecommunications inte,whole,3
+0001071411,fusion telecommunications international,whole,3
 0001071411,fusion telecommunications intl,whole,3
+0001071411,fusion telecommunications,without its general word,2
 0001071411,fusion connect,whole,2
 0001071438,braskem sa,whole,2
 0001071739,centene,whole,1
@@ -4335,6 +4678,7 @@ cik,name,how,words
 0001071760,ecosphere,without its general word,1
 0001071840,new energy technologies,whole,3
 0001071840,new energy,without its general word,2
+0001071840,new energy technology,whole,3
 0001071840,new energy tech,whole,3
 0001071840,solarwindow technologies,whole,2
 0001071840,solarwindow,without its general word,1
@@ -4343,12 +4687,16 @@ cik,name,how,words
 0001071993,contango oil,whole,2
 0001072343,arch chemicals,whole,2
 0001072379,northwest biotherapeutics,whole,2
+0001072627,kfs,first letters,1
+0001072627,kingsway financial services,whole,3
 0001072627,kingsway financial svcs,whole,3
+0001072627,kingsway financial,without its general word,2
 0001072725,gold reserve,whole,2
 0001072725,gold resv,whole,2
 0001072847,tower financial,whole,2
 0001073146,american intl inds,whole,3
 0001073146,american international industr,whole,3
+0001073349,bottomline technology,whole,2
 0001073349,bottomline tech,whole,2
 0001073349,bottomline,without its general word,1
 0001073404,gerdau sa,whole,2
@@ -4424,6 +4772,7 @@ cik,name,how,words
 0001079282,bio matrix scientific,whole,3
 0001079297,progreen us,whole,2
 0001079577,stancorp finl,whole,2
+0001079577,stancorp,without its general word,1
 0001080014,innoviva,whole,1
 0001080034,conversant,whole,1
 0001080034,valueclick,whole,1
@@ -4454,6 +4803,7 @@ cik,name,how,words
 0001082038,durect,whole,1
 0001082278,environmental slts worldwide,whole,3
 0001082324,virnetx,whole,1
+0001082506,gec,first letters,1
 0001082506,openwave systems,whole,2
 0001082506,openwave,without its general word,1
 0001082506,unwired planet,whole,2
@@ -4495,7 +4845,6 @@ cik,name,how,words
 0001084551,community redev,whole,2
 0001084554,lightbridge,whole,1
 0001084577,cyren,whole,1
-0001084580,jefferies,whole,1
 0001084717,pacific continental,whole,2
 0001084752,eon communications,whole,2
 0001084752,inventergy global,whole,2
@@ -4506,6 +4855,7 @@ cik,name,how,words
 0001084869,1 800 flowers,whole,3
 0001084899,greenworld development,whole,2
 0001084961,encore capital,whole,2
+0001084991,ngs,first letters,1
 0001084991,natural gas services,whole,3
 0001084991,natural gas,without its general word,2
 0001085243,virtra,whole,1
@@ -4525,6 +4875,7 @@ cik,name,how,words
 0001086195,art technology,whole,2
 0001086222,akamai technologies,whole,2
 0001086222,akamai,without its general word,1
+0001086303,heyu biological technology,whole,3
 0001086303,heyu biological tech,whole,3
 0001086303,heyu biological,without its general word,2
 0001086303,pacific webworks,whole,2
@@ -4576,7 +4927,9 @@ cik,name,how,words
 0001089319,freestone,without its general word,1
 0001089473,inventiv health,whole,2
 0001089473,inventiv,without its general word,1
+0001089511,alaska commun systems,whole,3
 0001089511,alaska commun sys,whole,3
+0001089511,alaska commun,without its general word,2
 0001089531,kingold jewelry,whole,2
 0001089590,new dragon asia,whole,3
 0001089638,ness technologies,whole,2
@@ -4595,6 +4948,7 @@ cik,name,how,words
 0001090403,catalyst health solutions,whole,3
 0001090403,catalyst health,without its general word,2
 0001090425,lamar advertising,whole,2
+0001090514,aob,first letters,1
 0001090514,american oriental bioengr,whole,3
 0001090872,agilent technologies,whole,2
 0001090872,agilent,without its general word,1
@@ -4609,11 +4963,14 @@ cik,name,how,words
 0001091596,nuo therapeutics,whole,2
 0001091667,charter communications,whole,2
 0001091667,charter comm,whole,2
+0001091735,pacer international,whole,2
 0001091735,pacer intl,whole,2
+0001091735,pacer,without its general word,1
 0001091748,argo,whole,1
 0001091862,chemtura,whole,1
 0001091883,circor international,whole,2
 0001091883,circor,without its general word,1
+0001091907,wwe,first letters,1
 0001091907,world wrestling entertainment,whole,3
 0001091907,world wrestling,without its general word,2
 0001091983,forevergreen worldwide,whole,2
@@ -4631,6 +4988,7 @@ cik,name,how,words
 0001092914,atlas pipeline partners,whole,3
 0001093082,helix biopharma,whole,2
 0001093082,helix,without its general word,1
+0001093082,hbp,first letters,1
 0001093082,huttig building prods,whole,3
 0001093207,crossroads systems,whole,2
 0001093207,crossroads,without its general word,1
@@ -4643,6 +5001,7 @@ cik,name,how,words
 0001093649,idenix,without its general word,1
 0001093691,plug power,whole,2
 0001093728,pacific finl,whole,2
+0001093728,pacific,without its general word,1
 0001093897,coastal banking,whole,2
 0001093903,china america,whole,2
 0001093903,ziyang ceramics,whole,2
@@ -4682,7 +5041,9 @@ cik,name,how,words
 0001095315,pfsweb,whole,1
 0001095435,portage biotech,whole,2
 0001095565,healthstream,whole,1
+0001095600,blue coat systems,whole,3
 0001095600,blue coat sys,whole,3
+0001095600,blue coat,without its general word,2
 0001095651,istar,whole,1
 0001095858,erba diagnostics,whole,2
 0001095858,ivax diagnostics,whole,2
@@ -4709,6 +5070,7 @@ cik,name,how,words
 0001096555,myriad interactive media,whole,3
 0001096654,ohio legacy,whole,2
 0001096738,epocrates,whole,1
+0001096752,epc,first letters,1
 0001096752,edgewell pers car,whole,3
 0001096752,energizer,whole,1
 0001096788,knology,whole,1
@@ -4722,9 +5084,12 @@ cik,name,how,words
 0001097149,align,without its general word,1
 0001097264,allos therapeutics,whole,2
 0001097264,allos,without its general word,1
+0001097362,slf,first letters,1
 0001097362,sun life financial,whole,3
 0001097362,sun life,without its general word,2
+0001097430,international monetary systems,whole,3
 0001097430,international monetary sys,whole,3
+0001097430,international monetary,without its general word,2
 0001097718,iceweb,whole,1
 0001097792,dubli,whole,1
 0001097792,medianet,whole,1
@@ -4760,6 +5125,7 @@ cik,name,how,words
 0001099728,sibling,without its general word,1
 0001099800,edwards lifesciences,whole,2
 0001099977,china marine food,whole,3
+0001100270,kkd,first letters,1
 0001100270,krispy kreme doughnuts,whole,3
 0001100394,redfin network,whole,2
 0001100394,secured financial network,whole,3
@@ -4776,6 +5142,7 @@ cik,name,how,words
 0001101020,overhill farms,whole,2
 0001101026,zivo bioscience,whole,2
 0001101169,viasystems,whole,1
+0001101215,ads,first letters,1
 0001101215,alliance data systems,whole,3
 0001101215,alliance data,without its general word,2
 0001101239,equinix,whole,1
@@ -4784,6 +5151,7 @@ cik,name,how,words
 0001101433,quotemedia,whole,1
 0001101680,dasan zhone solutions,whole,3
 0001101680,dasan zhone,without its general word,2
+0001101680,zhone technology,whole,2
 0001101680,zhone tech,whole,2
 0001101680,zhone,without its general word,1
 0001102112,pacwest bancorp,whole,2
@@ -4803,7 +5171,9 @@ cik,name,how,words
 0001102934,cmc matls,whole,2
 0001102934,cabot microelectronics,whole,2
 0001102993,liveperson,whole,1
+0001103021,biodelivery sciences international,whole,3
 0001103021,biodelivery sciences intl,whole,3
+0001103021,biodelivery sciences,without its general word,2
 0001103090,reflect scientific,whole,2
 0001103345,beacon power,whole,2
 0001103390,ardea biosciences,whole,2
@@ -4813,7 +5183,9 @@ cik,name,how,words
 0001103795,save,whole,1
 0001103833,crown equity,whole,2
 0001103837,crown media,whole,2
+0001103982,mondelez international,whole,2
 0001103982,mondelez intl,whole,2
+0001103982,mondelez,without its general word,1
 0001104038,laserlock technologies,whole,2
 0001104038,laserlock,without its general word,1
 0001104038,verifyme,whole,1
@@ -4821,7 +5193,9 @@ cik,name,how,words
 0001104042,advanced analogic,without its general word,2
 0001104188,sohu,whole,1
 0001104265,grow solutions,whole,2
+0001104280,sangui biotech international,whole,3
 0001104280,sangui biotech intl,whole,3
+0001104280,sangui biotech,without its general word,2
 0001104349,capella education,whole,2
 0001104462,new centy res,whole,3
 0001104485,northern oil,whole,2
@@ -4880,6 +5254,7 @@ cik,name,how,words
 0001108967,orbital energy,whole,2
 0001108967,waytronx,whole,1
 0001109116,entravision communicatns,whole,2
+0001109116,entravision,without its general word,1
 0001109138,camtek,whole,1
 0001109153,biopack environmental solution,whole,3
 0001109153,tristar wellness solutions,whole,3
@@ -4918,7 +5293,9 @@ cik,name,how,words
 0001111485,rxsight,whole,1
 0001111632,avistar communications,whole,2
 0001111632,avistar,without its general word,1
+0001111665,telecommunications systems,whole,2
 0001111665,telecommunications sys,whole,2
+0001111665,telecommunications,without its general word,1
 0001111711,nisource,whole,1
 0001111741,dynaresource,whole,1
 0001111928,ipg photonics,whole,2
@@ -4942,7 +5319,9 @@ cik,name,how,words
 0001113513,mobilesmith,whole,1
 0001113513,smart online,whole,2
 0001113668,princeton review,whole,2
+0001114200,american medical systems,whole,3
 0001114200,american medical sys,whole,3
+0001114200,american medical,without its general word,2
 0001114208,nightculture,whole,1
 0001114220,keryx biopharmaceuticals,whole,2
 0001114448,novartis,whole,1
@@ -5011,7 +5390,9 @@ cik,name,how,words
 0001121142,maxar technologies,whole,2
 0001121142,maxar,without its general word,1
 0001121404,sanofi adr,whole,2
+0001121484,oil states international,whole,3
 0001121484,oil states intl,whole,3
+0001121484,oil states,without its general word,2
 0001121702,metalbolix,whole,1
 0001121702,yield10 bioscience,whole,2
 0001121702,yield10,without its general word,1
@@ -5090,6 +5471,7 @@ cik,name,how,words
 0001127993,galaxy next generation,whole,3
 0001128189,protokinetix,whole,1
 0001128281,saker aviation,whole,2
+0001128281,saker aviation services,whole,3
 0001128281,saker aviation svcs,whole,3
 0001128353,enerteck,whole,1
 0001128361,bbcn bancorp,whole,2
@@ -5131,6 +5513,7 @@ cik,name,how,words
 0001130781,viratech,whole,1
 0001130866,hittite microwave,whole,2
 0001131096,athenahealth,whole,1
+0001131227,hos,first letters,1
 0001131227,hornbeck offshore services,whole,3
 0001131227,hornbeck offshore,without its general word,2
 0001131312,zion oil,whole,2
@@ -5188,7 +5571,9 @@ cik,name,how,words
 0001136174,hythiam,whole,1
 0001136174,ontrak,whole,1
 0001136294,global power equipment,whole,3
+0001136294,williams indl services,whole,3
 0001136294,williams indl svcs,whole,3
+0001136294,williams indl,without its general word,2
 0001136352,crestwood equity partners,whole,3
 0001136352,inergy lp,whole,2
 0001136869,zimmer biomet,whole,2
@@ -5250,6 +5635,7 @@ cik,name,how,words
 0001141103,cross country healthcare,whole,3
 0001141103,cross country,without its general word,2
 0001141107,arris,whole,1
+0001141107,arris international,whole,2
 0001141107,arris intl,whole,2
 0001141197,blast energy services,whole,3
 0001141197,blast energy,without its general word,2
@@ -5273,6 +5659,7 @@ cik,name,how,words
 0001142576,optimer,without its general word,1
 0001142596,nuvasive,whole,1
 0001142701,united online,whole,2
+0001142750,ahs,first letters,1
 0001142750,amn healthcare services,whole,3
 0001142750,amn healthcare,without its general word,2
 0001142790,immunovative,whole,1
@@ -5294,7 +5681,9 @@ cik,name,how,words
 0001143921,vantagesouth banchares,whole,2
 0001144215,acuity brands,whole,2
 0001144215,acuity,without its general word,1
+0001144320,new eng systems,whole,3
 0001144320,new eng sys,whole,3
+0001144320,new eng,without its general word,2
 0001144354,heartland payment systems,whole,3
 0001144354,heartland payment,without its general word,2
 0001144519,bunge,whole,1
@@ -5336,6 +5725,7 @@ cik,name,how,words
 0001157602,vitae,without its general word,1
 0001157647,western,whole,1
 0001157647,westfield finl,whole,2
+0001157647,westfield,without its general word,1
 0001157758,cycle country accessoreis,whole,3
 0001157762,china automotive systems,whole,3
 0001157762,china automotive,without its general word,2
@@ -5353,6 +5743,7 @@ cik,name,how,words
 0001158399,burcon nutrascience,whole,2
 0001158419,speedemissions,whole,1
 0001158420,green giant,whole,2
+0001158449,aap,first letters,1
 0001158449,advance auto parts,whole,3
 0001158463,jetblue airways,whole,2
 0001158694,efactor,whole,1
@@ -5387,6 +5778,7 @@ cik,name,how,words
 0001160791,gold resource,whole,2
 0001160791,goldgroup mng,whole,2
 0001160858,true religion apparel,whole,3
+0001160951,dct,first letters,1
 0001160951,duck creek technologies,whole,3
 0001160951,duck creek,without its general word,2
 0001160958,inphi,whole,1
@@ -5404,7 +5796,9 @@ cik,name,how,words
 0001162324,uranerz energy,whole,2
 0001162324,uranerz,without its general word,1
 0001162461,cutera,whole,1
+0001162816,neah pwr systems,whole,3
 0001162816,neah pwr sys,whole,3
+0001162816,neah pwr,without its general word,2
 0001162896,creek rd miners,whole,3
 0001162896,prairie oper,whole,2
 0001162896,wizard world,whole,2
@@ -5417,6 +5811,7 @@ cik,name,how,words
 0001163573,protext mobility,whole,2
 0001163653,nomura,whole,1
 0001163668,south plains finl,whole,3
+0001163668,south plains,without its general word,2
 0001163698,soundbite communications,whole,2
 0001163698,soundbite,without its general word,1
 0001163739,nabors inds,whole,2
@@ -5445,11 +5840,13 @@ cik,name,how,words
 0001166338,ireland,whole,1
 0001166388,verint systems,whole,2
 0001166388,verint,without its general word,1
+0001166663,ten,first letters,1
 0001166691,comcast,whole,1
 0001166708,brownies marine,whole,2
 0001166789,lin tv,whole,2
 0001166847,delta oil,whole,2
 0001166928,west bancorporation,whole,2
+0001167178,a123 systems,whole,2
 0001167178,a123 sys,whole,2
 0001167294,meru networks,whole,2
 0001167379,alcon,whole,1
@@ -5494,6 +5891,7 @@ cik,name,how,words
 0001170534,mitel networks,whole,2
 0001170534,mitel,without its general word,1
 0001170593,primus guaranty,whole,2
+0001170650,mhs,first letters,1
 0001170650,medco health solutions,whole,3
 0001170650,medco health,without its general word,2
 0001170858,companhia,whole,1
@@ -5530,6 +5928,7 @@ cik,name,how,words
 0001173431,td ameritrade,whole,2
 0001173489,ceva,whole,1
 0001173643,trx gold,whole,2
+0001173643,tre,first letters,1
 0001173643,tanzanian royalty exploration,whole,3
 0001173738,cdex,whole,1
 0001173752,aruba networks,whole,2
@@ -5607,7 +6006,9 @@ cik,name,how,words
 0001179929,molina,without its general word,1
 0001180079,silver spring networks,whole,3
 0001180079,silver spring,without its general word,2
+0001180145,cardiovascular systems,whole,2
 0001180145,cardiovascular sys,whole,2
+0001180145,cardiovascular,without its general word,1
 0001180262,herbalife,whole,1
 0001181001,alliance bankshares,whole,2
 0001181412,collaborative invt ser,whole,3
@@ -5617,6 +6018,7 @@ cik,name,how,words
 0001182325,tangoe,whole,1
 0001182737,dakota territory resource,whole,3
 0001182737,mustang geothermal,whole,2
+0001183186,nfp,first letters,1
 0001183186,national financial partners,whole,3
 0001183276,sky petroleum,whole,2
 0001183765,molecular templates,whole,2
@@ -5672,6 +6074,7 @@ cik,name,how,words
 0001211351,rtw retailwinds,whole,2
 0001211583,adherex technologies,whole,2
 0001211583,adherex,without its general word,1
+0001211583,adherex technology,whole,2
 0001211583,adherex tech,whole,2
 0001211583,fennec pharmaceuticals,whole,2
 0001211583,fennec,without its general word,1
@@ -5744,6 +6147,7 @@ cik,name,how,words
 0001229146,surrey,without its general word,1
 0001229195,horne international,whole,2
 0001229195,horne,without its general word,1
+0001230245,pjc,first letters,1
 0001230245,piper jaffray companies,whole,3
 0001230276,pandora media,whole,2
 0001230355,baxano surgical,whole,2
@@ -5769,7 +6173,9 @@ cik,name,how,words
 0001236275,silversun technologies,whole,2
 0001236275,silversun,without its general word,1
 0001236997,counterpath,whole,1
+0001237746,endurance international,whole,2
 0001237746,endurance intl,whole,2
+0001237746,endurance,without its general word,1
 0001237831,globus med,whole,2
 0001239188,general steel,whole,2
 0001239188,general stl,whole,2
@@ -5802,14 +6208,19 @@ cik,name,how,words
 0001260221,transdigm,whole,1
 0001260625,china security,whole,2
 0001260828,central energy partners,whole,3
+0001260968,marlin business services,whole,3
 0001260968,marlin business svcs,whole,3
+0001260968,marlin business,without its general word,2
 0001260990,oncternal therapeutics,whole,2
 0001260990,oncternal,without its general word,1
+0001260996,american defense systems,whole,3
 0001260996,american defense sys,whole,3
+0001260996,american defense,without its general word,2
 0001261249,agile therapeutics,whole,2
 0001261249,agile,without its general word,1
 0001261333,docusign,whole,1
 0001261487,sunergy,whole,1
+0001261654,uti,first letters,1
 0001261654,universal technical institute,whole,3
 0001261694,tessera technologies,whole,2
 0001261694,tessera,without its general word,1
@@ -5822,16 +6233,19 @@ cik,name,how,words
 0001262104,marshall edwards,whole,2
 0001262200,daystar technologies,whole,2
 0001262200,daystar,without its general word,1
+0001262200,daystar technology,whole,2
 0001262200,daystar tech,whole,2
 0001262279,first marblehead,whole,2
 0001262823,westlake chemical,whole,2
 0001262976,cimpress,whole,1
 0001262976,vistaprint,whole,1
 0001263043,shinhan finl,whole,2
+0001263043,shinhan,without its general word,1
 0001263762,new century bancorp,whole,3
 0001263762,new century,without its general word,2
 0001263762,select bancorp,whole,2
 0001264136,woori finl,whole,2
+0001264136,woori,without its general word,1
 0001264587,stemline therapeutics,whole,2
 0001264587,stemline,without its general word,1
 0001264707,asset accep cap,whole,3
@@ -5887,11 +6301,15 @@ cik,name,how,words
 0001272597,graymark,without its general word,1
 0001272830,vonage,whole,1
 0001272842,airgain,whole,1
+0001273385,nutrastar international,whole,2
 0001273385,nutrastar intl,whole,2
+0001273385,nutrastar,without its general word,1
+0001273441,gte,first letters,1
 0001273441,gran tierra energy,whole,3
 0001273441,gran tierra,without its general word,2
 0001273507,wind works power,whole,3
 0001273685,new york mortgage,whole,3
+0001273801,nrf,first letters,1
 0001273801,northstar realty finance,whole,3
 0001273801,northstar rlty fin,whole,3
 0001273813,assured guarnaty,whole,2
@@ -5967,6 +6385,7 @@ cik,name,how,words
 0001281984,social life network,whole,3
 0001281984,social life,without its general word,2
 0001282224,dolphin entmt,whole,2
+0001282224,dolphin,without its general word,1
 0001282224,dolphin digital media,whole,3
 0001282398,wca waste,whole,2
 0001282543,affirmative ins,whole,2
@@ -6056,6 +6475,7 @@ cik,name,how,words
 0001289636,profire energy,whole,2
 0001289636,profire,without its general word,1
 0001289701,mercantile bancrp,whole,2
+0001289790,mic,first letters,1
 0001289790,macquarie infrastructure corpo,whole,3
 0001289848,huron consulting,whole,2
 0001289850,neurometrix,whole,1
@@ -6071,6 +6491,7 @@ cik,name,how,words
 0001290506,ecolocap solutions,whole,2
 0001290506,ecolocap,without its general word,1
 0001290658,iiot oxys,whole,2
+0001290677,tpb,first letters,1
 0001290677,turning pt brands,whole,3
 0001290900,commercial vehicle,whole,2
 0001290903,elong,whole,1
@@ -6156,11 +6577,13 @@ cik,name,how,words
 0001299901,trade street residential,whole,3
 0001299967,jmg exploration,whole,2
 0001299967,mediashift,whole,1
+0001300514,lvs,first letters,1
 0001300514,las vegas sands,whole,3
 0001300699,athenex,whole,1
 0001300867,on4 comm,whole,2
 0001300938,abco energy,whole,2
 0001301031,demandware,whole,1
+0001301063,anr,first letters,1
 0001301063,alpha natural resources,whole,3
 0001301063,alpha natural,without its general word,2
 0001301075,brazil gold,whole,2
@@ -6175,7 +6598,9 @@ cik,name,how,words
 0001301787,bluelinx,whole,1
 0001301874,heavy earth resources,whole,3
 0001301874,heavy earth,without its general word,2
+0001302028,manitex international,whole,2
 0001302028,manitex intl,whole,2
+0001302028,manitex,without its general word,1
 0001302084,energizer res,whole,2
 0001302084,nextsource matls,whole,2
 0001302177,pokerteck,whole,1
@@ -6197,7 +6622,9 @@ cik,name,how,words
 0001303330,china hsg,whole,2
 0001303433,optionable,whole,1
 0001303523,british am tob,whole,3
+0001303652,datatrak international,whole,2
 0001303652,datatrak intl,whole,2
+0001303652,datatrak,without its general word,1
 0001303652,tableau software,whole,2
 0001303652,tableau,without its general word,1
 0001303849,avantair,whole,1
@@ -6224,7 +6651,9 @@ cik,name,how,words
 0001306109,national health partners,whole,3
 0001306830,celanese,whole,1
 0001306965,royal dutch shell,whole,3
+0001307579,liqtech international,whole,2
 0001307579,liqtech intl,whole,2
+0001307579,liqtech,without its general word,1
 0001307624,healthtech solutions,whole,2
 0001307624,healthtech,without its general word,1
 0001307748,inventrust pptys,whole,2
@@ -6236,6 +6665,7 @@ cik,name,how,words
 0001308547,dolby laboratories,whole,2
 0001308547,dolby,without its general word,1
 0001308569,major league football,whole,3
+0001308606,src,first letters,1
 0001308606,spirit rlty capital,whole,3
 0001308648,first majestic silver,whole,3
 0001308710,jayhawk energy,whole,2
@@ -6249,7 +6679,9 @@ cik,name,how,words
 0001309402,green plains,whole,2
 0001310067,sears,whole,1
 0001310094,accentia biopharmacueticals in,whole,3
+0001310114,servicesource international,whole,2
 0001310114,servicesource intl,whole,2
+0001310114,servicesource,without its general word,1
 0001310291,smartpay express,whole,2
 0001310313,brooklyn federal bancorp,whole,3
 0001310313,brooklyn federal,without its general word,2
@@ -6330,13 +6762,17 @@ cik,name,how,words
 0001318484,citi trends,whole,2
 0001318545,white river capital,whole,3
 0001318568,everi,whole,1
+0001318568,gca,first letters,1
 0001318568,global cash access,whole,3
+0001318605,tesla motors,whole,2
 0001318605,tesla mtrs,whole,2
+0001318605,tesla,without its general word,1
 0001318641,cleveland biolabs,whole,2
 0001318641,statera biopharma,whole,2
 0001318641,statera,without its general word,1
 0001318885,diana shipping,whole,2
 0001319009,midway gold,whole,2
+0001319150,pbm,first letters,1
 0001319150,pacific booker minerals,whole,3
 0001319161,warner music,whole,2
 0001319229,transmontaigne partners lp,whole,3
@@ -6348,7 +6784,9 @@ cik,name,how,words
 0001320461,cooper std,whole,2
 0001320695,treehouse foods,whole,2
 0001320729,universal bioenergy,whole,2
+0001320760,fortress international,whole,2
 0001320760,fortress intl,whole,2
+0001320760,fortress,without its general word,1
 0001320767,revolutionary concepts,whole,2
 0001320854,freightcar america,whole,2
 0001320947,diamond foods,whole,2
@@ -6378,6 +6816,7 @@ cik,name,how,words
 0001323033,tennessee commerce bancorp,whole,3
 0001323033,tennessee commerce,without its general word,2
 0001323143,taglikeme,whole,1
+0001323404,wpm,first letters,1
 0001323404,wheaton precious metals,whole,3
 0001323468,global partners,whole,2
 0001323531,maidenform brands,whole,2
@@ -6406,6 +6845,7 @@ cik,name,how,words
 0001325281,kapstone paper,whole,2
 0001325618,iradimed,whole,1
 0001325670,primis finl,whole,2
+0001325670,primis,without its general word,1
 0001325702,magnachip semiconductor,whole,2
 0001325702,magnachip,without its general word,1
 0001325879,aveo pharmaceuticals,whole,2
@@ -6419,6 +6859,7 @@ cik,name,how,words
 0001326190,altimmune,whole,1
 0001326190,pharmathene,whole,1
 0001326200,genco shipping,whole,2
+0001326205,igc,first letters,1
 0001326205,india globalization cap,whole,3
 0001326364,sino gas international,whole,3
 0001326364,sino gas,without its general word,2
@@ -6446,6 +6887,7 @@ cik,name,how,words
 0001327567,palo alto networks,whole,3
 0001327567,palo alto,without its general word,2
 0001327607,first westn finl,whole,3
+0001327607,first westn,without its general word,2
 0001327688,ooma,whole,1
 0001327811,workday,whole,1
 0001328003,redpoint bio,whole,2
@@ -6475,10 +6917,14 @@ cik,name,how,words
 0001331745,tal education,whole,2
 0001331745,tal international,whole,2
 0001331875,fidelity national title,whole,3
+0001331875,fnf,first letters,1
 0001331875,fidelity national finl,whole,3
+0001331875,fidelity national,without its general word,2
 0001331875,fidelity nat finl,whole,3
+0001331875,fidelity nat,without its general word,2
 0001332349,brookdale senior living,whole,3
 0001332349,brookdale sr living,whole,3
+0001332551,acr,first letters,1
 0001332551,acres coml rlty,whole,3
 0001332551,exantas capital,whole,2
 0001332551,resource capital,whole,2
@@ -6492,14 +6938,18 @@ cik,name,how,words
 0001333172,navios maritime,whole,2
 0001333248,cadence pharmaceuticals,whole,2
 0001333248,cadence,without its general word,1
+0001333274,mercer international,whole,2
 0001333274,mercer intl,whole,2
+0001333274,mercer,without its general word,1
 0001333493,ehealth,whole,1
 0001333513,dealertrack technologies,whole,2
 0001333513,dealertrack,without its general word,1
 0001333563,force energy,whole,2
 0001333563,force,without its general word,1
 0001333563,force minerals,whole,2
+0001333763,chelsea therapeutics international,whole,3
 0001333763,chelsea therapeutics intl,whole,3
+0001333763,chelsea therapeutics,without its general word,2
 0001333822,semileds,whole,1
 0001333835,casa systems,whole,2
 0001333986,axa equitable,whole,2
@@ -6511,6 +6961,7 @@ cik,name,how,words
 0001334586,jammin java,whole,2
 0001334699,li3 energy,whole,2
 0001334933,uranium energy,whole,2
+0001334978,cco,first letters,1
 0001334978,clear channel outdoor,whole,3
 0001335103,protea biosciences,whole,2
 0001335103,protea,without its general word,1
@@ -6518,6 +6969,7 @@ cik,name,how,words
 0001335112,logiq,whole,1
 0001335112,sinobiomed,whole,1
 0001335137,china energy,whole,2
+0001335190,mhr,first letters,1
 0001335190,magnum hunter resources,whole,3
 0001335190,magnum hunter,without its general word,2
 0001335258,live nation entertainment,whole,3
@@ -6528,6 +6980,7 @@ cik,name,how,words
 0001335294,keyon communications,whole,2
 0001335294,keyon,without its general word,1
 0001335730,mizuho finl,whole,2
+0001335730,mizuho,without its general word,1
 0001335793,cnx gas,whole,2
 0001336364,giga metals,whole,2
 0001336545,american apparel,whole,2
@@ -6603,6 +7056,7 @@ cik,name,how,words
 0001342423,limoneira,whole,1
 0001342643,paxton energy,whole,2
 0001342643,paxton,without its general word,1
+0001342916,hno international,whole,2
 0001342916,hno intl,whole,2
 0001342958,digital ally,whole,2
 0001343009,cannabics pharmaceuticals,whole,2
@@ -6692,6 +7146,7 @@ cik,name,how,words
 0001351285,rosetta stone,whole,2
 0001351288,gw pharmaceuticals,whole,2
 0001351636,shotspotter,whole,1
+0001352010,epam systems,whole,2
 0001352010,epam sys,whole,2
 0001352302,geomet,whole,1
 0001352341,verigy,whole,1
@@ -6701,6 +7156,7 @@ cik,name,how,words
 0001352952,cfn enterprises,whole,2
 0001353209,loopnet,whole,1
 0001353283,splunk,whole,1
+0001353386,liandi clean technology,whole,3
 0001353386,liandi clean tech,whole,3
 0001353386,liandi clean,without its general word,2
 0001353406,independence energy,whole,2
@@ -6741,7 +7197,9 @@ cik,name,how,words
 0001355839,paltalk,whole,1
 0001355839,peerstream,whole,1
 0001355839,snap interactive,whole,2
+0001355848,genius brands international,whole,3
 0001355848,genius brands intl,whole,3
+0001355848,genius brands,without its general word,2
 0001355848,kartoon studios,whole,2
 0001355855,newport bancorp,whole,2
 0001356090,intrexon,whole,1
@@ -6766,7 +7224,6 @@ cik,name,how,words
 0001357459,neuralstem,whole,1
 0001357459,palisade bio,whole,2
 0001357459,seneca biopharma,whole,2
-0001357459,seneca,without its general word,1
 0001357531,china tel,whole,2
 0001357531,velatel global communications,whole,3
 0001357531,velatel global,without its general word,2
@@ -6776,6 +7233,7 @@ cik,name,how,words
 0001357874,precision biosciences,whole,2
 0001358071,concho resources,whole,2
 0001358071,concho,without its general word,1
+0001358190,itp,first letters,1
 0001358190,it tech packaging,whole,3
 0001358190,orient paper,whole,2
 0001358356,limestone bancorp,whole,2
@@ -6816,11 +7274,17 @@ cik,name,how,words
 0001360901,evercore partners,whole,2
 0001361103,complete genomics,whole,2
 0001361103,complete,without its general word,1
+0001361113,varonis systems,whole,2
 0001361113,varonis sys,whole,2
+0001361113,varonis,without its general word,1
 0001361248,tetralogic pharmaceuticals,whole,2
 0001361248,tetralogic,without its general word,1
+0001361470,mavenir systems,whole,2
 0001361470,mavenir sys,whole,2
+0001361470,mavenir,without its general word,1
+0001361538,primoris services,whole,2
 0001361538,primoris svcs,whole,2
+0001361538,primoris,without its general word,1
 0001361658,travel leisure,whole,2
 0001361658,wyndham worldwide,whole,2
 0001361709,susser,whole,1
@@ -6871,7 +7335,9 @@ cik,name,how,words
 0001365216,sucampo pharmaceuticals,whole,2
 0001365216,sucampo,without its general word,1
 0001365357,zzll information tec,whole,3
+0001365555,amtrust finl services,whole,3
 0001365555,amtrust finl svcs,whole,3
+0001365555,amtrust finl,without its general word,2
 0001365748,blugrass energy,whole,2
 0001365748,blugrass,without its general word,1
 0001365767,allot communications,whole,2
@@ -6885,6 +7351,7 @@ cik,name,how,words
 0001366340,converted organics,whole,2
 0001366340,finjan,whole,1
 0001366367,yadkin finl,whole,2
+0001366367,yadkin,without its general word,1
 0001366367,yadkin valley financial,whole,3
 0001366367,yadkin valley,without its general word,2
 0001366407,denarii resources,whole,2
@@ -6911,7 +7378,9 @@ cik,name,how,words
 0001367408,sino american oil,whole,3
 0001367644,emergent biosolutions,whole,2
 0001367722,spicy pickle franchising,whole,3
+0001367898,china ed international,whole,3
 0001367898,china ed intl,whole,3
+0001367898,china ed,without its general word,2
 0001367920,concert pharmaceuticals,whole,2
 0001367920,concert,without its general word,1
 0001367993,legend media,whole,2
@@ -6953,6 +7422,7 @@ cik,name,how,words
 0001370030,flex fuels,without its general word,2
 0001370053,anaptysbio,whole,1
 0001370291,first calif finl,whole,3
+0001370291,first calif,without its general word,2
 0001370416,westport innovations,whole,2
 0001370416,westport fuel system,whole,3
 0001370450,willdan,whole,1
@@ -7042,6 +7512,7 @@ cik,name,how,words
 0001374845,tamm oil,whole,2
 0001374993,nextwave wireless in,whole,3
 0001374993,nextwave wireless,whole,2
+0001375063,ses,first letters,1
 0001375063,synthesis energy systems,whole,3
 0001375063,synthesis energy,without its general word,2
 0001375151,zogenix,whole,1
@@ -7073,6 +7544,7 @@ cik,name,how,words
 0001376793,cavitation,without its general word,1
 0001376804,vnue,whole,1
 0001376812,patriot coal,whole,2
+0001377013,twc,first letters,1
 0001377013,time warner cable,whole,3
 0001377053,atheronova,whole,1
 0001377121,protagonist therapeutics,whole,2
@@ -7097,7 +7569,9 @@ cik,name,how,words
 0001378140,ocean power,without its general word,2
 0001378140,ocean pwr technologies,whole,3
 0001378140,ocean pwr,without its general word,2
+0001378195,mogul energy international,whole,3
 0001378195,mogul energy intl,whole,3
+0001378195,mogul energy,without its general word,2
 0001378325,capsovision,whole,1
 0001378453,travelcenters of america,whole,3
 0001378453,travelcenters amer,whole,2
@@ -7171,6 +7645,7 @@ cik,name,how,words
 0001383312,broadridge finl,without its general word,2
 0001383414,pennant investment,whole,2
 0001383414,pennantpark invt,whole,2
+0001383571,gsm,first letters,1
 0001383571,globe specialty metals,whole,3
 0001383571,ferroglobe,whole,1
 0001383701,conatus pharmaceuticals,whole,2
@@ -7191,6 +7666,7 @@ cik,name,how,words
 0001385228,bind therapeutics,whole,2
 0001385280,cinemark,whole,1
 0001385292,monotype imaging,whole,2
+0001385310,uv flu technology,whole,3
 0001385310,uv flu tech,whole,3
 0001385310,uv flu,without its general word,2
 0001385508,lightlake therapeutics,whole,2
@@ -7270,6 +7746,7 @@ cik,name,how,words
 0001390312,bancorp of,whole,2
 0001390478,galena biopharma,whole,2
 0001390478,galena,without its general word,1
+0001390478,sls,first letters,1
 0001390478,sellas life sciences,whole,3
 0001390478,sellas life,without its general word,2
 0001390778,verde science,whole,2
@@ -7310,6 +7787,7 @@ cik,name,how,words
 0001393052,veeva systems,whole,2
 0001393052,veeva,without its general word,1
 0001393066,abitibibowater,whole,1
+0001393066,rfp,first letters,1
 0001393066,resolute fst prods,whole,3
 0001393311,public storage,whole,2
 0001393434,ocular therapeutix,whole,2
@@ -7317,6 +7795,7 @@ cik,name,how,words
 0001393463,dc brands,without its general word,2
 0001393540,igen networks,whole,2
 0001393584,american well,whole,2
+0001393612,dfs,first letters,1
 0001393612,discover financial services,whole,3
 0001393612,discover financial,without its general word,2
 0001393631,xhibit,whole,1
@@ -7331,7 +7810,11 @@ cik,name,how,words
 0001393935,thinspace technology,whole,2
 0001393935,thinspace,without its general word,1
 0001393935,vanity events,whole,2
+0001394056,oss,first letters,1
+0001394056,one stop systems,whole,3
 0001394056,one stop sys,whole,3
+0001394056,one stop,without its general word,2
+0001394074,sep,first letters,1
 0001394074,spectra energy partners,whole,3
 0001394120,anhui taiyang poultry,whole,3
 0001394130,event cardio,whole,2
@@ -7353,7 +7836,9 @@ cik,name,how,words
 0001395848,adesto,without its general word,1
 0001395937,syndax pharmaceuticals,whole,2
 0001395937,syndax,without its general word,1
+0001395942,kar auction services,whole,3
 0001395942,kar auction svcs,whole,3
+0001395942,kar auction,without its general word,2
 0001396009,vulcan materials,whole,2
 0001396009,vulcan,without its general word,1
 0001396033,lumber liquidators,whole,2
@@ -7396,13 +7881,17 @@ cik,name,how,words
 0001398659,genpact,whole,1
 0001398664,encore energy partners,whole,3
 0001398702,electronic cigarettes internat,whole,3
+0001398702,electronic cigs international,whole,3
 0001398702,electronic cigs intl,whole,3
+0001398702,electronic cigs,without its general word,2
 0001398702,victory electronic cigarettes,whole,3
 0001398733,aquestive therapeutics,whole,2
 0001398733,aquestive,without its general word,1
 0001398797,new 360,whole,2
 0001398805,beam global,whole,2
+0001398805,envision solar international,whole,3
 0001398805,envision solar intl,whole,3
+0001398805,envision solar,without its general word,2
 0001398987,realogy,whole,1
 0001399095,axiom gold,whole,2
 0001399306,grid petroleum,whole,2
@@ -7414,7 +7903,9 @@ cik,name,how,words
 0001399480,winwheel bullion,whole,2
 0001399488,in media,whole,2
 0001399520,committed cap acquisition,whole,3
+0001399521,lihua international,whole,2
 0001399521,lihua intl,whole,2
+0001399521,lihua,without its general word,1
 0001399529,dicerna pharmaceuticals,whole,2
 0001399529,dicerna,without its general word,1
 0001399587,blue calypso,whole,2
@@ -7425,7 +7916,9 @@ cik,name,how,words
 0001400118,sagimet biosciences,whole,2
 0001400118,sagimet,without its general word,1
 0001400400,demandtec,whole,1
+0001400431,igate computer systems,whole,3
 0001400431,igate computer sys,whole,3
+0001400431,igate computer,without its general word,2
 0001400431,patni computer systems,whole,3
 0001400431,patni computer,without its general word,2
 0001400438,largo,whole,1
@@ -7437,6 +7930,7 @@ cik,name,how,words
 0001401040,diamedica,without its general word,1
 0001401040,diamedica therapeuti,whole,2
 0001401106,mf global,whole,2
+0001401257,fet,first letters,1
 0001401257,forum energy technologies,whole,3
 0001401257,forum energy,without its general word,2
 0001401395,neptune wellness solutions,whole,3
@@ -7464,12 +7958,14 @@ cik,name,how,words
 0001402281,camac energy,whole,2
 0001402281,camac,without its general word,1
 0001402281,erin energy,whole,2
+0001402281,pap,first letters,1
 0001402281,pacific asia petroleum,whole,3
 0001402305,successfactors,whole,1
 0001402328,sunshine biopharma,whole,2
 0001402371,elray resources,whole,2
 0001402371,elray,without its general word,1
 0001402388,west fraser timber,whole,3
+0001402436,ss c technology,whole,3
 0001402436,ss c tech,whole,3
 0001402479,atlas therapeutics,whole,2
 0001402479,myos,whole,1
@@ -7504,6 +8000,7 @@ cik,name,how,words
 0001403802,spindle,whole,1
 0001403853,heckmann,whole,1
 0001403853,nuverra environmental,whole,2
+0001403853,nes,first letters,1
 0001403853,nuverra environmental solution,whole,3
 0001404079,samson oil,whole,2
 0001404123,1life healthcare,whole,2
@@ -7536,6 +8033,7 @@ cik,name,how,words
 0001405260,multi corp international,whole,3
 0001405260,multi corp,without its general word,2
 0001405277,constant contact,whole,2
+0001405287,sgs,first letters,1
 0001405287,stream global services,whole,3
 0001405287,stream global,without its general word,2
 0001405424,vision inds,whole,2
@@ -7545,6 +8043,7 @@ cik,name,how,words
 0001405858,abtech,whole,1
 0001406234,bip bermuda,whole,2
 0001406234,brookfield infrastructure fin,whole,3
+0001406234,bip,first letters,1
 0001406234,brookfield infrastructure part,whole,3
 0001406243,reliabrand,whole,1
 0001406251,western liberty bancorp,whole,3
@@ -7563,9 +8062,12 @@ cik,name,how,words
 0001407268,sunsi energies,whole,2
 0001407450,convio,whole,1
 0001407539,liberty acquisition,whole,2
+0001407573,phonebrasil international,whole,2
 0001407573,phonebrasil intl,whole,2
+0001407573,phonebrasil,without its general word,1
 0001407583,bunker hill mng,whole,3
 0001407623,retail opportunity investments,whole,3
+0001407739,dft,first letters,1
 0001407739,dupont fabros technology,whole,3
 0001407739,dupont fabros,without its general word,2
 0001407878,carbon sciences,whole,2
@@ -7577,6 +8079,7 @@ cik,name,how,words
 0001408100,kennedy wilson,whole,2
 0001408198,msci,whole,1
 0001408276,seven arts entmt,whole,3
+0001408276,seven arts,without its general word,2
 0001408278,synacor,whole,1
 0001408299,entia biosciences,whole,2
 0001408299,entia,without its general word,1
@@ -7591,7 +8094,9 @@ cik,name,how,words
 0001408710,fabrinet,whole,1
 0001409036,silver north res,whole,3
 0001409171,titan machinery,whole,2
+0001409175,weconnect tech international,whole,3
 0001409175,weconnect tech intl,whole,3
+0001409175,weconnect tech,without its general word,2
 0001409197,bespoke extracts,whole,2
 0001409269,restoration robotics,whole,2
 0001409269,restoration,without its general word,1
@@ -7636,6 +8141,7 @@ cik,name,how,words
 0001411207,allison transmission,whole,2
 0001411303,cape bancorp,whole,2
 0001411342,ellington finl,whole,2
+0001411342,ellington,without its general word,1
 0001411488,blackhawk network,whole,2
 0001411488,blackhawk,without its general word,1
 0001411574,surgical care affiliates,whole,3
@@ -7657,6 +8163,7 @@ cik,name,how,words
 0001412095,troops,whole,1
 0001412100,maiden,whole,1
 0001412109,kaiser fed finl,whole,3
+0001412109,kaiser fed,without its general word,2
 0001412109,simplicity bancorp,whole,2
 0001412109,simplicity,without its general word,1
 0001412126,remsleep,whole,1
@@ -7671,7 +8178,9 @@ cik,name,how,words
 0001412707,level one bancorp,whole,3
 0001412707,level one,without its general word,2
 0001413299,lantis laser,whole,2
+0001413329,philip morris international,whole,3
 0001413329,philip morris intl,whole,3
+0001413329,philip morris,without its general word,2
 0001413488,cannabis global,whole,2
 0001413488,cannabis,without its general word,1
 0001413488,microchannel technologies,whole,2
@@ -7698,7 +8207,9 @@ cik,name,how,words
 0001414043,friendable,whole,1
 0001414043,titan iron ore,whole,3
 0001414374,paragon coml,whole,2
+0001414382,concrete leveling systems,whole,3
 0001414382,concrete leveling sys,whole,3
+0001414382,concrete leveling,without its general word,2
 0001414628,calpian,whole,1
 0001414628,moneyonmobile,whole,1
 0001414767,netcapital,whole,1
@@ -7721,7 +8232,9 @@ cik,name,how,words
 0001415998,national automation services,whole,3
 0001415998,national automation,without its general word,2
 0001415998,national automation svcs,whole,3
+0001415998,national energy services,whole,3
 0001415998,national energy svcs,whole,3
+0001415998,national energy,without its general word,2
 0001416090,inception mng,whole,2
 0001416183,attitude drinks,whole,2
 0001416299,avatar ventures,whole,2
@@ -7729,11 +8242,15 @@ cik,name,how,words
 0001416792,relypsa,whole,1
 0001416995,hicks acquisition,whole,2
 0001417398,hillenbrand,whole,1
+0001417624,changda international,whole,2
 0001417624,changda intl,whole,2
+0001417624,changda,without its general word,1
 0001417663,sanuwave health,whole,2
 0001417663,sanuwave,without its general word,1
 0001417664,sino payments,whole,2
+0001417664,value exchange international,whole,3
 0001417664,value exchange intl,whole,3
+0001417664,value exchange,without its general word,2
 0001417892,renesola,whole,1
 0001417926,invo bioscience,whole,2
 0001417926,invo fertility,whole,2
@@ -7743,7 +8260,9 @@ cik,name,how,words
 0001418121,apple hospitality reit,whole,3
 0001418133,biostar pharmaceuticals,whole,2
 0001418133,biostar,without its general word,1
+0001418135,dps,first letters,1
 0001418135,dr pepper snapple,whole,3
+0001418135,kdp,first letters,1
 0001418135,keurig dr pepper,whole,3
 0001418819,iridium comm,whole,2
 0001418819,iridium communications,whole,2
@@ -7752,7 +8271,9 @@ cik,name,how,words
 0001419041,forte biosciences,whole,2
 0001419041,forte,without its general word,1
 0001419041,tocagen,whole,1
+0001419051,therapeutic solutions international,whole,3
 0001419051,therapeutic solutions intl,whole,3
+0001419051,therapeutic solutions,without its general word,2
 0001419177,kunekt,whole,1
 0001419178,artio global investors,whole,3
 0001419242,atlantic pwr,whole,2
@@ -7803,7 +8324,9 @@ cik,name,how,words
 0001421517,energy recovery,whole,2
 0001421561,china shengda packaging,whole,3
 0001421601,westmountain gold,whole,2
+0001421636,c bond systems,whole,3
 0001421636,c bond sys,whole,3
+0001421636,c bond,without its general word,2
 0001421642,satellos bioscience,whole,2
 0001421642,satellos,without its general word,1
 0001421871,bonamour,whole,1
@@ -7843,8 +8366,10 @@ cik,name,how,words
 0001423774,zuora,whole,1
 0001423824,alder biopharmaceuticals,whole,2
 0001423869,pcb bancorp,whole,2
+0001423902,wgp,first letters,1
 0001423902,western gas partners,whole,3
 0001424030,liberty coal engy,whole,3
+0001424182,bnl,first letters,1
 0001424182,broadstone net lease,whole,3
 0001424328,explore anywhere,whole,2
 0001424328,multimedia platforms,whole,2
@@ -7903,6 +8428,7 @@ cik,name,how,words
 0001427925,acelrx pharmaceuticals,whole,2
 0001427925,acelrx,without its general word,1
 0001427925,talphera,whole,1
+0001428205,arr,first letters,1
 0001428205,armour residential reit,whole,3
 0001428336,healthequity,whole,1
 0001428389,blox,whole,1
@@ -7928,6 +8454,7 @@ cik,name,how,words
 0001429560,trevena,whole,1
 0001429592,guardian 8,whole,2
 0001429764,blink charging,whole,2
+0001429775,lps,first letters,1
 0001429775,lender processing services,whole,3
 0001429775,lender processing,without its general word,2
 0001429896,activecare,whole,1
@@ -7939,10 +8466,13 @@ cik,name,how,words
 0001430306,tonix pharmaceuticals,whole,2
 0001430306,tonix,without its general word,1
 0001430523,realbiz media,whole,2
+0001430523,verus international,whole,2
 0001430523,verus intl,whole,2
+0001430523,verus,without its general word,1
 0001430592,financial engines,whole,2
 0001430723,servisfirst bancshares,whole,2
 0001430723,servisfirst,without its general word,1
+0001430725,gsl,first letters,1
 0001430725,global ship lease,whole,3
 0001431074,bergio international,whole,2
 0001431074,bergio,without its general word,1
@@ -7997,7 +8527,10 @@ cik,name,how,words
 0001434728,global wtr res,whole,3
 0001434740,ranger gold,whole,2
 0001434754,safe bulkers,whole,2
+0001434842,fes,first letters,1
+0001434842,forbes energy services,whole,3
 0001434842,forbes energy svcs,whole,3
+0001434842,forbes energy,without its general word,2
 0001434868,esperion therapeutics,whole,2
 0001434868,esperion,without its general word,1
 0001435049,aduro biotech,whole,2
@@ -8019,12 +8552,15 @@ cik,name,how,words
 0001436304,kythera biopharmaceuticals in,whole,3
 0001436309,us tungsten,whole,2
 0001436425,home bancorp,whole,2
+0001436549,methes energies international,whole,3
 0001436549,methes energies intl,whole,3
+0001436549,methes energies,without its general word,2
 0001437071,invesco mortgage capital,whole,3
 0001437071,invesco mtg cap,whole,3
 0001437106,ascent capital,whole,2
 0001437107,discovery communications,whole,2
 0001437107,discovery comm,whole,2
+0001437107,wbd,first letters,1
 0001437107,warner bros discovery,whole,3
 0001437213,coastal carolina bancshares,whole,3
 0001437213,coastal carolina,without its general word,2
@@ -8051,6 +8587,7 @@ cik,name,how,words
 0001437822,eternity,without its general word,1
 0001437925,golden matrix,whole,2
 0001437958,coastal finl,whole,2
+0001437958,coastal,without its general word,1
 0001438035,rangeford resources,whole,2
 0001438035,rangeford,without its general word,1
 0001438133,tandem diabetes care,whole,3
@@ -8058,7 +8595,9 @@ cik,name,how,words
 0001438423,everspin technologies,whole,2
 0001438423,everspin,without its general word,1
 0001438461,yinfu gold,whole,2
+0001438472,miami international,whole,2
 0001438472,miami intl,whole,2
+0001438472,miami,without its general word,1
 0001438533,retrophin,whole,1
 0001438533,travere therapeutics,whole,2
 0001438533,travere,without its general word,1
@@ -8086,7 +8625,9 @@ cik,name,how,words
 0001439971,circle star energy,whole,3
 0001439971,circle star,without its general word,2
 0001440024,roadrunner transportation syst,whole,3
+0001440024,roadrunner transn systems,whole,3
 0001440024,roadrunner transn sys,whole,3
+0001440024,roadrunner transn,without its general word,2
 0001440153,bakhu,whole,1
 0001440172,bluforest,whole,1
 0001440799,mmex resources,whole,2
@@ -8095,6 +8636,7 @@ cik,name,how,words
 0001440972,lithium argentina,whole,2
 0001441236,clearwater paper,whole,2
 0001441567,mmodal,whole,1
+0001441634,avago technology,whole,2
 0001441634,avago tech,whole,2
 0001441634,avago,without its general word,1
 0001441683,appian,whole,1
@@ -8125,6 +8667,7 @@ cik,name,how,words
 0001443611,carbon credits international,whole,3
 0001443611,carbon credits,without its general word,2
 0001443611,singlepoint,whole,1
+0001443646,bah,first letters,1
 0001443646,booz allen hamilton,whole,3
 0001443669,proto labs,whole,2
 0001443669,proto,without its general word,1
@@ -8218,6 +8761,7 @@ cik,name,how,words
 0001450704,vivakor,whole,1
 0001451448,esports entmt,whole,2
 0001451505,transocean,whole,1
+0001451512,terra technology,whole,2
 0001451512,terra tech,whole,2
 0001451512,terra,without its general word,1
 0001451512,unrivaled brands,whole,2
@@ -8229,16 +8773,21 @@ cik,name,how,words
 0001451951,friendfinder networks,whole,2
 0001451951,friendfinder,without its general word,1
 0001452164,beta music,whole,2
+0001452575,mjn,first letters,1
 0001452575,mead johnson nutrition,whole,3
 0001452751,nimble storage,whole,2
 0001452857,steel partners,whole,2
 0001452965,minerva surgical,whole,2
 0001453001,vaccinogen,whole,1
+0001453015,ballard power systems,whole,3
 0001453015,ballard power sys,whole,3
+0001453015,ballard power,without its general word,2
 0001453099,cerebain biotech,whole,2
 0001453122,3dx industries,whole,2
 0001453420,echo automotive,whole,2
+0001453593,bacterin international,whole,2
 0001453593,bacterin intl,whole,2
+0001453593,bacterin,without its general word,1
 0001453593,xtant med,whole,2
 0001453687,selecta biosciences,whole,2
 0001453687,selecta,without its general word,1
@@ -8271,7 +8820,9 @@ cik,name,how,words
 0001455926,ironclad encryption,whole,2
 0001456090,game plan,whole,2
 0001456189,leatt,whole,1
+0001456212,blackridge technology international,whole,3
 0001456212,blackridge technology intl,whole,3
+0001456212,blackridge technology,without its general word,2
 0001456346,franco nev,whole,2
 0001456802,first amern silver,whole,3
 0001457543,carefusion,whole,1
@@ -8306,13 +8857,16 @@ cik,name,how,words
 0001462013,gold hill resources,whole,3
 0001462013,gold hill,without its general word,2
 0001462056,backblaze,whole,1
+0001462120,lob,first letters,1
 0001462120,live oak bancshares,whole,3
 0001462120,live oak,without its general word,2
 0001462223,recruiter,whole,1
 0001462223,nixxy,whole,1
 0001462223,truli media,whole,2
 0001462633,jive software,whole,2
+0001463000,grown rogue international,whole,3
 0001463000,grown rogue intl,whole,3
+0001463000,grown rogue,without its general word,2
 0001463101,enphase energy,whole,2
 0001463101,enphase,without its general word,1
 0001463172,zendesk,whole,1
@@ -8403,13 +8957,18 @@ cik,name,how,words
 0001470795,omniamerican bancorp,whole,2
 0001470795,omniamerican,without its general word,1
 0001471055,banco santander brasil,whole,3
+0001471088,oba finl services,whole,3
 0001471088,oba finl svcs,whole,3
+0001471088,oba finl,without its general word,2
 0001471136,hondo minerals,whole,2
+0001471261,cie,first letters,1
 0001471261,cobalt intl energy,whole,3
 0001471261,cobalt intl,without its general word,2
 0001471265,northwest bancshares,whole,2
 0001471271,firemans contractors,whole,2
+0001471302,aivtech international,whole,2
 0001471302,aivtech intl,whole,2
+0001471302,aivtech,without its general word,1
 0001471387,pmx cmntys,whole,2
 0001471458,rue21,whole,1
 0001471727,better choice,whole,2
@@ -8419,7 +8978,9 @@ cik,name,how,words
 0001471781,gbt technologies,whole,2
 0001471781,gopher protocol,whole,2
 0001472012,immunome,whole,1
+0001472072,concord med services,whole,3
 0001472072,concord med svcs,whole,3
+0001472072,concord med,without its general word,2
 0001472091,edge therapeutics,whole,2
 0001472091,pds biotechnology,whole,2
 0001472093,athens bancshares,whole,2
@@ -8471,6 +9032,7 @@ cik,name,how,words
 0001476170,unilife,whole,1
 0001476204,phillips edison,whole,2
 0001476246,tropicana entmt,whole,2
+0001476246,tropicana,without its general word,1
 0001476264,washingtonfirst bankshares,whole,2
 0001476278,medient studios,whole,2
 0001476638,rackwise,whole,1
@@ -8529,7 +9091,9 @@ cik,name,how,words
 0001479681,igambit,whole,1
 0001479681,nutex health,whole,2
 0001479681,nutex,without its general word,1
+0001479750,cbf,first letters,1
 0001479750,capital bk finl,whole,3
+0001479750,capital bk,without its general word,2
 0001479920,tbs international,whole,2
 0001481028,hypersolar,whole,1
 0001481028,sunhydrogen,whole,1
@@ -8546,8 +9110,11 @@ cik,name,how,words
 0001481646,accolade,whole,1
 0001481792,quad graphics,whole,2
 0001482075,citadel expl,whole,2
+0001482080,cellular dynamics international,whole,3
 0001482080,cellular dynamics intl,whole,3
+0001482080,cellular dynamics,without its general word,2
 0001482361,stratex oil,whole,2
+0001482512,hpp,first letters,1
 0001482512,hudson pac properties,whole,3
 0001482541,cea ind,whole,2
 0001482981,vita coco,whole,2
@@ -8582,9 +9149,14 @@ cik,name,how,words
 0001485074,freeze tag,whole,2
 0001485176,fox chase bancorp,whole,3
 0001485176,fox chase,without its general word,2
+0001485469,tower international,whole,2
 0001485469,tower intl,whole,2
+0001485527,colonial finl services,whole,3
 0001485527,colonial finl svcs,whole,3
+0001485527,colonial finl,without its general word,2
+0001485933,trunkbow international,whole,2
 0001485933,trunkbow intl,whole,2
+0001485933,trunkbow,without its general word,1
 0001485964,peoples fed bancshares,whole,3
 0001485964,peoples fed,without its general word,2
 0001486058,fed first financial,whole,3
@@ -8598,6 +9170,7 @@ cik,name,how,words
 0001486800,higher one,whole,2
 0001486957,bwx technologies,whole,2
 0001487052,legacy tex finl,whole,3
+0001487052,legacy tex,without its general word,2
 0001487052,viewpoint financial,whole,2
 0001487052,viewpoint,without its general word,1
 0001487052,viewpoint finl,whole,2
@@ -8606,8 +9179,10 @@ cik,name,how,words
 0001487101,keyw,whole,1
 0001487197,barfresh food,whole,2
 0001487347,santaro interactive entmt,whole,3
+0001487347,santaro interactive,without its general word,2
 0001487371,genmark diagnostics,whole,2
 0001487371,genmark,without its general word,1
+0001487428,htf,first letters,1
 0001487428,horizon technology fin,whole,3
 0001487712,air lease,whole,2
 0001487718,boxscore brands,whole,2
@@ -8632,7 +9207,9 @@ cik,name,how,words
 0001488039,atossa,without its general word,1
 0001488075,intralinks,whole,1
 0001488139,ameresco,whole,1
+0001488309,e waste systems,whole,3
 0001488309,e waste sys,whole,3
+0001488309,e waste,without its general word,2
 0001488419,sino agro foods,whole,3
 0001488419,sino agro food,whole,3
 0001488613,foundation medicine,whole,2
@@ -8640,6 +9217,7 @@ cik,name,how,words
 0001488813,customers bancorp,whole,2
 0001488813,customers,without its general word,1
 0001488917,electromed,whole,1
+0001488934,scio diamond technology,whole,3
 0001488934,scio diamond tech,whole,3
 0001488934,scio diamond,without its general word,2
 0001489096,thermon,whole,1
@@ -8691,6 +9269,7 @@ cik,name,how,words
 0001492832,equal energy,whole,2
 0001492832,equal,without its general word,1
 0001492915,standard avb finl,whole,3
+0001492915,standard avb,without its general word,2
 0001492915,standard financial,whole,2
 0001492915,standard,without its general word,1
 0001493006,century next financial,whole,3
@@ -8739,8 +9318,11 @@ cik,name,how,words
 0001495584,firsthand technology value,whole,3
 0001495850,makism 3d,whole,2
 0001495925,fortegra finl,whole,2
+0001495925,fortegra,without its general word,1
 0001495932,exp world,whole,2
+0001496048,bpr,first letters,1
 0001496048,brookfield ppty reit,whole,3
+0001496048,ggp,first letters,1
 0001496048,general growth properties,whole,3
 0001496099,new mtn fin,whole,3
 0001496323,igm biosciences,whole,2
@@ -8777,6 +9359,7 @@ cik,name,how,words
 0001498067,progaming platforms,whole,2
 0001498067,progaming,without its general word,1
 0001498067,techcare,whole,1
+0001498068,ara,first letters,1
 0001498068,american renal assocs,whole,3
 0001498148,artificial intelligence,whole,2
 0001498233,cepton,whole,1
@@ -8791,11 +9374,14 @@ cik,name,how,words
 0001498403,biolinerx,whole,1
 0001498710,spirit airls,whole,2
 0001498710,spirit aviation,whole,2
+0001499274,xumanii international,whole,2
 0001499274,xumanii intl,whole,2
+0001499274,xumanii,without its general word,1
 0001499361,dts8 coffee,whole,2
 0001499422,rbb bancorp,whole,2
 0001499494,china xiniya fashion,whole,3
 0001499494,dunxin finl,whole,2
+0001499494,dunxin,without its general word,1
 0001499494,eason technology,whole,2
 0001499494,eason,without its general word,1
 0001499505,adecoagro s a,whole,3
@@ -8824,6 +9410,7 @@ cik,name,how,words
 0001500837,sunshine finl,whole,2
 0001500881,encore energy,whole,2
 0001501078,oconee fed finl,whole,3
+0001501078,oconee fed,without its general word,2
 0001501112,mix 1 life,whole,3
 0001501134,invitae,whole,1
 0001501331,minden bancorp,whole,2
@@ -8835,6 +9422,7 @@ cik,name,how,words
 0001501364,unitied financial bancorp,whole,3
 0001501364,unitied financial,without its general word,2
 0001501570,veritex,whole,1
+0001501585,hii,first letters,1
 0001501585,huntington ingalls inds,whole,3
 0001501697,arsanis,whole,1
 0001501697,x4 pharmaceuticals,whole,2
@@ -8848,6 +9436,7 @@ cik,name,how,words
 0001502377,contango ore,whole,2
 0001502557,cx network,whole,2
 0001502749,everbank finl,whole,2
+0001502749,everbank,without its general word,1
 0001502774,rio bravo oil,whole,3
 0001502966,digipath,whole,1
 0001503063,fraternity community bancorp,whole,3
@@ -8874,8 +9463,8 @@ cik,name,how,words
 0001505497,biorestorative therapies incc,whole,3
 0001505512,regulus therapeutics,whole,2
 0001505512,regulus,without its general word,1
-0001505611,decisionpoint sys,whole,2
 0001505611,decisionpoint systems,whole,2
+0001505611,decisionpoint sys,whole,2
 0001505611,decisionpoint,without its general word,1
 0001505732,bankwell financial,whole,2
 0001505732,bankwell,without its general word,1
@@ -8900,6 +9489,7 @@ cik,name,how,words
 0001506928,avinger,whole,1
 0001506929,verde resources,whole,2
 0001506929,verde,without its general word,1
+0001506932,lpr,first letters,1
 0001506932,lone pine res,whole,3
 0001506983,integrity applications incorpo,whole,3
 0001506983,gluco track,whole,2
@@ -9033,11 +9623,14 @@ cik,name,how,words
 0001517006,gatos silver,whole,2
 0001517022,akebia therapeutics,whole,2
 0001517022,akebia,without its general word,1
+0001517130,pme,first letters,1
 0001517130,pingtan marine enterprise,whole,3
 0001517175,chefs warehouse,whole,2
 0001517342,pacific drilling saluxembour,whole,3
 0001517375,sprout social,whole,2
+0001517389,jubilant flame international,whole,3
 0001517389,jubilant flame intl,whole,3
+0001517389,jubilant flame,without its general word,2
 0001517401,peak resorts,whole,2
 0001517413,fastly,whole,1
 0001517496,bit mng,whole,2
@@ -9111,6 +9704,7 @@ cik,name,how,words
 0001524931,chuys,whole,1
 0001525773,intelsat s a,whole,3
 0001525852,mcig,whole,1
+0001526113,gnl,first letters,1
 0001526113,global net lease,whole,3
 0001526119,verastem,whole,1
 0001526160,fleetmatics,whole,1
@@ -9173,6 +9767,7 @@ cik,name,how,words
 0001528837,sanchez energy,whole,2
 0001528837,sanchez,without its general word,1
 0001528843,cheviot finl,whole,2
+0001528843,cheviot,without its general word,1
 0001528849,restoration hardware,whole,2
 0001528930,liberty tax,whole,2
 0001529113,inpixon,whole,1
@@ -9181,8 +9776,10 @@ cik,name,how,words
 0001529192,vipshop,whole,1
 0001529274,alkami technology,whole,2
 0001529274,alkami,without its general word,1
+0001529463,fts international,whole,2
 0001529463,fts intl,whole,2
 0001529628,smart sand,whole,2
+0001529864,enova international,whole,2
 0001529864,enova intl,whole,2
 0001529979,fx alliance,whole,2
 0001530163,samsara luggage,whole,2
@@ -9197,6 +9794,7 @@ cik,name,how,words
 0001530981,panther biotechnology,whole,2
 0001530981,probility media,whole,2
 0001531031,esquire finl,whole,2
+0001531031,esquire,without its general word,1
 0001531048,inari med,whole,2
 0001531152,bjs whsl club,whole,3
 0001531177,sight sciences,whole,2
@@ -9212,18 +9810,22 @@ cik,name,how,words
 0001532619,pittsburg,whole,1
 0001532619,power reit,whole,2
 0001532750,titan energy,whole,2
+0001532930,sse,first letters,1
 0001532930,seventy seven energy,whole,3
 0001532930,seventy seven,without its general word,2
 0001532961,nv5 global,whole,2
 0001533030,cryomass technologies,whole,2
 0001533030,cryomass,without its general word,1
 0001533040,phio pharmaceuticals,whole,2
+0001533106,global equity international,whole,3
 0001533106,global equity intl,whole,3
+0001533106,global equity,without its general word,2
 0001533232,brookfield brp,whole,2
 0001533232,brookfield renewable partners,whole,3
 0001533311,olie,whole,1
 0001533357,defense technologies,whole,2
 0001533357,defense,without its general word,1
+0001533357,defense technologies international,whole,3
 0001533357,defense technologies intl,whole,3
 0001533454,northern tier energy,whole,3
 0001533454,northern tier,without its general word,2
@@ -9279,12 +9881,14 @@ cik,name,how,words
 0001536196,can fite biopharma,whole,3
 0001536196,can fite,without its general word,2
 0001536394,u s lighting,whole,3
+0001537028,icd,first letters,1
 0001537028,independence contract drilling,whole,3
 0001537054,gogo,whole,1
 0001537137,standard lithium,whole,2
 0001537293,av therapeutics,whole,2
 0001537435,tecogen,whole,1
 0001537561,arch therapeutics,whole,2
+0001537667,sir,first letters,1
 0001537667,select income reit,whole,3
 0001537834,richfield oil,whole,2
 0001537917,tyme technologies,whole,2
@@ -9295,9 +9899,11 @@ cik,name,how,words
 0001538263,hometrust bancshares,whole,2
 0001538263,hometrust,without its general word,1
 0001538379,ibotta,whole,1
+0001538495,earth science technology,whole,3
 0001538495,earth science tech,whole,3
 0001538495,earth science,without its general word,2
 0001538716,oportun finl,whole,2
+0001538716,oportun,without its general word,1
 0001538847,goldmining,whole,1
 0001538849,crossamerica partners,whole,2
 0001538927,forma therapeutics,whole,2
@@ -9370,9 +9976,11 @@ cik,name,how,words
 0001546853,skkynet cloud systems,whole,3
 0001546853,skkynet cloud,without its general word,2
 0001547063,taminco,whole,1
+0001547282,bkw,first letters,1
 0001547282,burger king worldwide,whole,3
 0001547546,five oaks invt,whole,3
 0001547635,madison cnty finl,whole,3
+0001547635,madison cnty,without its general word,2
 0001547638,southcross energy partners,whole,3
 0001547716,sunvault energy,whole,2
 0001547716,sunvault,without its general word,1
@@ -9404,6 +10012,7 @@ cik,name,how,words
 0001550603,malvern federal bancorp,whole,3
 0001550603,malvern federal,without its general word,2
 0001550695,performant finl,whole,2
+0001550695,performant,without its general word,1
 0001550913,mackenzie rlty cap,whole,3
 0001551152,abbvie,whole,1
 0001551182,eaton,whole,1
@@ -9432,6 +10041,7 @@ cik,name,how,words
 0001552719,embarr downs,whole,2
 0001552797,delek logistics partners,whole,3
 0001552800,tile shop,whole,2
+0001552890,jmi,first letters,1
 0001552890,javelin mtg investment,whole,3
 0001553023,cyrusone,whole,1
 0001553326,westbury bancorp,whole,2
@@ -9450,7 +10060,9 @@ cik,name,how,words
 0001555039,altisource residentional,whole,2
 0001555039,front yd residential,whole,3
 0001555074,altisource asset management,whole,3
+0001555177,emerge energy services,whole,3
 0001555177,emerge energy svcs,whole,3
+0001555177,emerge energy,without its general word,2
 0001555279,908 devices,whole,2
 0001555280,zoetis,whole,1
 0001555365,whitewave foods,whole,2
@@ -9461,6 +10073,7 @@ cik,name,how,words
 0001556263,syros,without its general word,1
 0001556266,china commercial credit,whole,3
 0001556266,baiyu,whole,1
+0001556364,orm,first letters,1
 0001556364,owens rlty mtg,whole,3
 0001556508,ces synergies,whole,2
 0001556593,new residential invt,whole,3
@@ -9471,14 +10084,18 @@ cik,name,how,words
 0001556801,diamante minerals,whole,2
 0001557127,usertesting,whole,1
 0001557142,kadmon,whole,1
+0001557376,biotech prods services,whole,3
 0001557376,biotech prods svcs,whole,3
+0001557376,biotech prods,without its general word,2
 0001557376,organicell regenerative medici,whole,3
 0001557421,ignyta,whole,1
 0001557644,greenwood hall,whole,2
 0001557746,aclaris therapeutics,whole,2
 0001557746,aclaris,without its general word,1
 0001557798,steampunk wizards,whole,2
+0001557798,tianci international,whole,2
 0001557798,tianci intl,whole,2
+0001557798,tianci,without its general word,1
 0001557860,globant s a,whole,3
 0001557883,dermira,whole,1
 0001558432,capstone financial,whole,2
@@ -9529,6 +10146,7 @@ cik,name,how,words
 0001562733,synergy chc,whole,2
 0001563411,constellium,whole,1
 0001563463,nutrafuels,whole,1
+0001563536,adb international,whole,2
 0001563536,adb intl,whole,2
 0001563568,adomani,whole,1
 0001563568,envirotech vehicles,whole,2
@@ -9542,6 +10160,7 @@ cik,name,how,words
 0001563880,trevi therapeutics,whole,2
 0001563880,trevi,without its general word,1
 0001564180,knot offshore partners,whole,3
+0001564406,osh,first letters,1
 0001564406,oak street health,whole,3
 0001564406,oak street,without its general word,2
 0001564408,snap,whole,1
@@ -9572,7 +10191,9 @@ cik,name,how,words
 0001566610,verb technology,whole,2
 0001566826,nxt id,whole,2
 0001566826,logicmark,whole,1
+0001566897,diamond resorts international,whole,3
 0001566897,diamond resorts intl,whole,3
+0001566897,diamond resorts,without its general word,2
 0001567264,intensity therapeutics,whole,2
 0001567264,intensity,without its general word,1
 0001567345,hemisphere media,whole,2
@@ -9600,8 +10221,11 @@ cik,name,how,words
 0001568651,oscar,without its general word,1
 0001568832,rcs capital,whole,2
 0001568875,znergy,whole,1
+0001569134,tep,first letters,1
 0001569134,tallgrass energy partners,whole,3
+0001569329,youngevity international,whole,2
 0001569329,youngevity intl,whole,2
+0001569329,youngevity,without its general word,1
 0001569340,cell source,whole,2
 0001569345,sprinklr,whole,1
 0001569391,knight capital,whole,2
@@ -9611,9 +10235,13 @@ cik,name,how,words
 0001570562,evolus,whole,1
 0001570649,medicus homecare,whole,2
 0001570827,victory cap,whole,2
+0001570937,altair international,whole,2
 0001570937,altair intl,whole,2
+0001570937,altair,without its general word,1
 0001571088,medworth rx,whole,2
+0001571123,science applications international,whole,3
 0001571123,science applications intl,whole,3
+0001571123,science applications,without its general word,2
 0001571283,rexford indl rlty,whole,3
 0001571329,capitala fin,whole,2
 0001571329,capitala finance,whole,2
@@ -9644,6 +10272,7 @@ cik,name,how,words
 0001573516,metals usa,whole,2
 0001573516,murphy usa,whole,2
 0001573766,ebullion,whole,1
+0001574085,ahp,first letters,1
 0001574085,ashford hospitality prime,whole,3
 0001574085,braemar hotels,whole,2
 0001574094,renovorx,whole,1
@@ -9665,12 +10294,14 @@ cik,name,how,words
 0001574815,stock bldg supply,whole,3
 0001574863,drone guarder,whole,2
 0001574910,success entertainment,whole,2
+0001574963,wpt,first letters,1
 0001574963,world point terminals,whole,3
 0001575142,bioadaptives,whole,1
 0001575345,black cactus global,whole,3
 0001575345,black cactus,without its general word,2
 0001575345,envoy,whole,1
 0001575434,vericity,whole,1
+0001575515,sfm,first letters,1
 0001575515,sprouts fmrs mkt,whole,3
 0001575571,lin media,whole,2
 0001575599,azure midstream partners,whole,3
@@ -9752,6 +10383,7 @@ cik,name,how,words
 0001580149,biovie,whole,1
 0001580156,houghton mifflin harcourt,whole,3
 0001580185,jgwpt,whole,1
+0001580185,jgw,first letters,1
 0001580185,j g wentworth,whole,3
 0001580490,i on digital,whole,3
 0001580560,flywire,whole,1
@@ -9823,7 +10455,9 @@ cik,name,how,words
 0001585689,hilton worldwide,whole,2
 0001585755,arias intel,whole,2
 0001585755,first harvest,whole,2
+0001585790,advanced disp services,whole,3
 0001585790,advanced disp svcs,whole,3
+0001585790,advanced disp,without its general word,2
 0001585854,sunedison semiconductor,whole,2
 0001586049,oxford immunotec global,whole,3
 0001586049,oxford immunotec,without its general word,2
@@ -9843,6 +10477,7 @@ cik,name,how,words
 0001588084,tantech,whole,1
 0001588216,rsp permian,whole,2
 0001588238,rice energy,whole,2
+0001588823,tfi international,whole,2
 0001588823,tfi intl,whole,2
 0001588869,cambridge cap acquisition,whole,3
 0001588972,recro pharma,whole,2
@@ -9885,6 +10520,7 @@ cik,name,how,words
 0001591165,medovex,whole,1
 0001591517,time,whole,1
 0001591587,assetmark finl,whole,2
+0001591587,assetmark,without its general word,1
 0001591670,farmland partners,whole,2
 0001591698,paylocity,whole,1
 0001591763,enable midstream partners,whole,3
@@ -9907,6 +10543,7 @@ cik,name,how,words
 0001592329,clifton savings,without its general word,2
 0001592379,papa murphys,whole,2
 0001592386,virtu finl,whole,2
+0001592386,virtu,without its general word,1
 0001592407,sugar creek financial,whole,3
 0001592407,sugar creek,without its general word,2
 0001592480,continental bldg prods,whole,3
@@ -9915,6 +10552,7 @@ cik,name,how,words
 0001592560,visionsys ai,whole,2
 0001593001,nightfood,whole,1
 0001593034,endo pharmaceuticals,whole,2
+0001593034,endo international,whole,2
 0001593034,endo intl,whole,2
 0001593195,tribune pubg,whole,2
 0001593195,tribune publishing,whole,2
@@ -9923,7 +10561,9 @@ cik,name,how,words
 0001593275,hamilton ins,whole,2
 0001593538,navient,whole,1
 0001593548,playags,whole,1
+0001593549,nugene international,whole,2
 0001593549,nugene intl,whole,2
+0001593549,nugene,without its general word,1
 0001593899,atea pharmaceuticals,whole,2
 0001593936,michaels,whole,1
 0001593984,mediwound,whole,1
@@ -9972,6 +10612,7 @@ cik,name,how,words
 0001597313,viewray,whole,1
 0001597503,northstar asset mgmt,whole,3
 0001597553,sage therapeutics,whole,2
+0001597659,nao,first letters,1
 0001597659,nordic american offshore,whole,3
 0001597672,rayonier advanced matls,whole,3
 0001597835,cheetah mobile,whole,2
@@ -9986,6 +10627,7 @@ cik,name,how,words
 0001598924,image chain,whole,2
 0001598981,skyx platforms,whole,2
 0001599117,mentor capital,whole,2
+0001599222,mrd,first letters,1
 0001599222,memorial resource dev,whole,3
 0001599298,summit therapeutics,whole,2
 0001599298,summit,without its general word,1
@@ -10024,6 +10666,7 @@ cik,name,how,words
 0001601548,vectrus,whole,1
 0001601669,watford,whole,1
 0001601712,synchrony finl,whole,2
+0001601712,synchrony,without its general word,1
 0001601830,recursion pharmaceuticals,whole,2
 0001601830,recursion,without its general word,1
 0001602065,viper energy,whole,2
@@ -10037,6 +10680,7 @@ cik,name,how,words
 0001602409,fingermotion,whole,1
 0001602658,investar,whole,1
 0001603015,via transn,whole,2
+0001603145,nep,first letters,1
 0001603145,nexera energy partners,whole,3
 0001603207,notable labs,whole,2
 0001603207,notable,without its general word,1
@@ -10051,8 +10695,11 @@ cik,name,how,words
 0001603978,aquabounty,without its general word,1
 0001603993,hebron technology,whole,2
 0001603993,hebron,without its general word,1
+0001603993,aios technology,whole,2
 0001603993,aios tech,whole,2
+0001604028,advanced drain systems,whole,3
 0001604028,advanced drain sys,whole,3
+0001604028,advanced drain,without its general word,2
 0001604191,azurrx biopharma,whole,2
 0001604191,azurrx,without its general word,1
 0001604191,first wave biopharma,whole,3
@@ -10081,11 +10728,14 @@ cik,name,how,words
 0001605057,vemanti,whole,1
 0001605301,cb financial services,whole,3
 0001605301,cb financial,without its general word,2
+0001605331,ab international,whole,2
 0001605331,ab intl,whole,2
 0001605481,nevada canyon gold,whole,3
 0001605484,stellantis n v,whole,3
 0001605607,paramount,whole,1
+0001605888,atlantic international,whole,2
 0001605888,atlantic intl,whole,2
+0001605888,atlantic,without its general word,1
 0001605888,seqll,whole,1
 0001606163,limbach,whole,1
 0001606163,1347 capital,whole,2
@@ -10134,7 +10784,9 @@ cik,name,how,words
 0001609253,california res,whole,2
 0001609258,america res expl,whole,3
 0001609351,spark therapeutics,whole,2
+0001609550,inspire med systems,whole,3
 0001609550,inspire med sys,whole,3
+0001609550,inspire med,without its general word,2
 0001609702,cdk global,whole,2
 0001609711,godaddy,whole,1
 0001609727,synthorx,whole,1
@@ -10154,6 +10806,7 @@ cik,name,how,words
 0001610618,cidara therapeutics,whole,2
 0001610618,cidara,without its general word,1
 0001610682,usd partners,whole,2
+0001610793,snc,first letters,1
 0001610793,state national companies,whole,3
 0001610820,briacell therapeutics,whole,2
 0001610820,briacell,without its general word,1
@@ -10188,6 +10841,7 @@ cik,name,how,words
 0001612720,nextdecade,whole,1
 0001613011,code rebel,whole,2
 0001613103,medtronic,whole,1
+0001613665,gwb,first letters,1
 0001613665,great westn bancorp,whole,3
 0001613665,great westn,without its general word,2
 0001613780,dbv technologies sa,whole,3
@@ -10206,6 +10860,7 @@ cik,name,how,words
 0001614818,cardconnect,whole,1
 0001615055,isoplexis,whole,1
 0001615063,inspired entmt,whole,2
+0001615063,inspired,without its general word,1
 0001615153,fenix pts,whole,2
 0001615165,veritone,whole,1
 0001615219,flex pharma,whole,2
@@ -10219,7 +10874,10 @@ cik,name,how,words
 0001615418,beneficial,without its general word,1
 0001615418,beneficial mutual bankcorp,whole,3
 0001615892,ar capital acquisition,whole,3
+0001615903,ifs,first letters,1
+0001615903,intercorp finl services,whole,3
 0001615903,intercorp finl svcs,whole,3
+0001615903,intercorp finl,without its general word,2
 0001615999,neuropathix,whole,1
 0001616000,xenia hotels,whole,2
 0001616101,symmetry surgical,whole,2
@@ -10232,7 +10890,9 @@ cik,name,how,words
 0001616707,wayfair,whole,1
 0001616741,patriot transn,whole,2
 0001616817,metaldyne performance,whole,2
+0001616862,axalta coating systems,whole,3
 0001616862,axalta coating sys,whole,3
+0001616862,axalta coating,without its general word,2
 0001617227,j alexanders,whole,2
 0001617291,mb bancorp,whole,2
 0001617406,park hotels,whole,2
@@ -10251,6 +10911,7 @@ cik,name,how,words
 0001618835,evofem biosciences,whole,2
 0001618835,evofem,without its general word,1
 0001618835,neothetics in,whole,2
+0001618921,wba,first letters,1
 0001618921,walgreen boots alliance,whole,3
 0001619055,coffeesmiths collective,whole,2
 0001619087,steadymed,whole,1
@@ -10275,6 +10936,7 @@ cik,name,how,words
 0001620702,terraform,without its general word,1
 0001620737,organigram global,whole,2
 0001620737,organigram,without its general word,1
+0001620928,rmp,first letters,1
 0001620928,rice midstream partners,whole,3
 0001621199,union brdg,whole,2
 0001621221,artelo biosciences,whole,2
@@ -10285,6 +10947,7 @@ cik,name,how,words
 0001621443,zynerba,without its general word,1
 0001621563,summit matls,whole,2
 0001621672,super league gaming,whole,3
+0001621672,sle,first letters,1
 0001621672,super league enterprise,whole,3
 0001621832,aqua metals,whole,2
 0001621906,western uranium,whole,2
@@ -10356,6 +11019,7 @@ cik,name,how,words
 0001628908,evolent,without its general word,1
 0001628945,cue health,whole,2
 0001629019,merchants bancorp ind,whole,3
+0001629137,gbt,first letters,1
 0001629137,global blood therapeutics,whole,3
 0001629137,global blood,without its general word,2
 0001629205,gridiron bionutrients,whole,2
@@ -10365,6 +11029,7 @@ cik,name,how,words
 0001629995,columbia pipeline,whole,2
 0001630113,biotricity,whole,1
 0001630132,bojangles,whole,1
+0001630176,grey cloak technology,whole,3
 0001630176,grey cloak tech,whole,3
 0001630176,grey cloak,without its general word,2
 0001630176,healthy extracts,whole,2
@@ -10382,6 +11047,7 @@ cik,name,how,words
 0001631761,yirendai,whole,1
 0001631825,presidio,whole,1
 0001632127,cable one,whole,2
+0001632970,ahr,first letters,1
 0001632970,american healthcare reit,whole,3
 0001633070,axcella health,whole,2
 0001633070,axcella,without its general word,1
@@ -10412,8 +11078,10 @@ cik,name,how,words
 0001635261,msb financial,whole,2
 0001635282,rimini str,whole,2
 0001635327,flutter entmt,whole,2
+0001635327,flutter,without its general word,1
 0001635581,8point3 energy partners,whole,3
 0001635626,equitable financial,whole,2
+0001635650,gpp,first letters,1
 0001635650,green plains partners,whole,3
 0001635984,national westn life,whole,3
 0001636050,sio gene therapies,whole,3
@@ -10426,6 +11094,7 @@ cik,name,how,words
 0001636282,spyre therapeutics,whole,2
 0001636282,spyre,without its general word,1
 0001636286,altabancorp,whole,1
+0001636286,pub,first letters,1
 0001636286,peoples utah bancorp,whole,3
 0001636286,peoples utah,without its general word,2
 0001636422,health catalyst,whole,2
@@ -10468,6 +11137,7 @@ cik,name,how,words
 0001639723,navan,whole,1
 0001639825,peloton interactive,whole,2
 0001639825,peloton,without its general word,1
+0001639947,ccp,first letters,1
 0001639947,care capital properties,whole,3
 0001640043,pyxis tankers,whole,2
 0001640147,snowflake,whole,1
@@ -10530,7 +11200,6 @@ cik,name,how,words
 0001644903,level brands,whole,2
 0001644903,level,without its general word,1
 0001644963,avenue therapeutics,whole,2
-0001644963,avenue,without its general word,1
 0001645070,sterling check,whole,2
 0001645113,novocure,whole,1
 0001645155,webstar technology,whole,2
@@ -10540,6 +11209,7 @@ cik,name,how,words
 0001645469,monopar therapeutics,whole,2
 0001645469,monopar,without its general word,1
 0001645569,dice therapeutics,whole,2
+0001645590,hpe,first letters,1
 0001645590,hewlett packard enterprise,whole,3
 0001645666,kezar life sciences,whole,3
 0001645666,kezar life,without its general word,2
@@ -10548,6 +11218,7 @@ cik,name,how,words
 0001646188,ondas,whole,1
 0001646228,at home,whole,2
 0001646383,csra,whole,1
+0001646587,nre,first letters,1
 0001646587,northstar reality europe,whole,3
 0001646972,albertsons companies,whole,2
 0001647088,willscot,whole,1
@@ -10560,7 +11231,9 @@ cik,name,how,words
 0001648416,ferrari n v,whole,3
 0001648428,sequential brands,whole,2
 0001648428,sequential,without its general word,1
+0001648636,trillion energy international,whole,3
 0001648636,trillion energy intl,whole,3
+0001648636,trillion energy,without its general word,2
 0001648893,nuvectra,whole,1
 0001648955,capitol acquisition,whole,2
 0001648960,datchat,whole,1
@@ -10571,8 +11244,10 @@ cik,name,how,words
 0001649173,boulevard acquisition,whole,2
 0001649313,bw lpg,whole,2
 0001649739,bayfirst finl,whole,2
+0001649739,bayfirst,without its general word,1
 0001649744,duluth,whole,1
 0001649749,fb finl,whole,2
+0001649752,nmg,first letters,1
 0001649752,nouveau monde graphite,whole,3
 0001649904,rhythm pharmaceuticals,whole,2
 0001649904,rhythm,without its general word,1
@@ -10615,6 +11290,7 @@ cik,name,how,words
 0001652106,pb bancorp,whole,2
 0001652130,intellia therapeutics,whole,2
 0001652130,intellia,without its general word,1
+0001652133,omp,first letters,1
 0001652133,oasis midstream partners,whole,3
 0001652362,infrastructure,whole,1
 0001652362,m iii acquisition,whole,3
@@ -10636,6 +11312,7 @@ cik,name,how,words
 0001653558,priority technology,whole,2
 0001653558,priority,without its general word,1
 0001653606,ehave,whole,1
+0001653653,rrr,first letters,1
 0001653653,red rock resorts,whole,3
 0001653909,allbirds,whole,1
 0001654151,deciphera pharmaceuticals,whole,2
@@ -10657,6 +11334,7 @@ cik,name,how,words
 0001656536,decibel therapeutics,whole,2
 0001656536,decibel,without its general word,1
 0001656634,gritstone bio,whole,2
+0001656936,mgp,first letters,1
 0001656936,mgm growth properties,whole,3
 0001657045,next chemx,whole,2
 0001657197,cotiviti,whole,1
@@ -10666,6 +11344,7 @@ cik,name,how,words
 0001657573,xometry,whole,1
 0001657642,parkway acquisition,whole,2
 0001657677,parabilis medicines,whole,2
+0001657788,krp,first letters,1
 0001657788,kimbell royalty partners,whole,3
 0001658247,crinetics pharmaceuticals,whole,2
 0001658247,crinetics,without its general word,1
@@ -10695,7 +11374,9 @@ cik,name,how,words
 0001660690,versum matls,whole,2
 0001660719,aralez pharmaceuticals,whole,2
 0001660719,aralez,without its general word,1
+0001660734,triton international,whole,2
 0001660734,triton intl,whole,2
+0001660734,triton,without its general word,1
 0001661053,envveno med,whole,2
 0001661053,hancock jaffe laboratories,whole,3
 0001661053,hancock jaffe,without its general word,2
@@ -10720,7 +11401,9 @@ cik,name,how,words
 0001662991,sezzle,whole,1
 0001664106,logicbio therapeutics,whole,2
 0001664106,logicbio,without its general word,1
+0001664127,altitude international,whole,2
 0001664127,altitude intl,whole,2
+0001664127,altitude,without its general word,1
 0001664703,bloom energy,whole,2
 0001664703,bloom,without its general word,1
 0001664710,keros therapeutics,whole,2
@@ -10796,6 +11479,7 @@ cik,name,how,words
 0001673772,rapt therapeutics,whole,2
 0001673985,advansix,whole,1
 0001674101,vertiv,whole,1
+0001674168,hgv,first letters,1
 0001674168,hilton grand vacations,whole,3
 0001674227,alliance mma,whole,2
 0001674227,scworx,whole,1
@@ -10816,15 +11500,19 @@ cik,name,how,words
 0001675634,shiftpixy,whole,1
 0001675644,fvcbankcorp,whole,1
 0001676047,nutriband,whole,1
+0001676163,ss innovations international,whole,3
 0001676163,ss innovations intl,whole,3
+0001676163,ss innovations,without its general word,2
 0001676238,braze,whole,1
 0001676479,capstar finl,whole,2
+0001676479,capstar,without its general word,1
 0001676580,h cell energy,whole,3
 0001676580,h cell,without its general word,2
 0001676580,vision energy,whole,2
 0001676725,ideaya biosciences,whole,2
 0001676725,ideaya,without its general word,1
 0001677077,alzamend neuro,whole,2
+0001677203,qcp,first letters,1
 0001677203,quality care pptys,whole,3
 0001677250,zto express cayman,whole,3
 0001677576,innovative indl pptys,whole,3
@@ -10838,7 +11526,9 @@ cik,name,how,words
 0001679063,chicken soup for,whole,3
 0001679082,myovant sciences,whole,2
 0001679082,myovant,without its general word,1
+0001679268,mammoth energy services,whole,3
 0001679268,mammoth energy svcs,whole,3
+0001679268,mammoth energy,without its general word,2
 0001679273,lamb weston,whole,2
 0001679363,morphic,whole,1
 0001679426,global recycle energy,whole,3
@@ -10876,6 +11566,7 @@ cik,name,how,words
 0001681682,endra life sciences,whole,3
 0001681682,endra life,without its general word,2
 0001681689,bioverativ,whole,1
+0001681714,wrd,first letters,1
 0001681714,wildhorse resource dev,whole,3
 0001681941,ifresh,whole,1
 0001682149,summit wireless technologies,whole,3
@@ -10884,7 +11575,9 @@ cik,name,how,words
 0001682149,datavault ai,whole,2
 0001682220,sachem cap,whole,2
 0001682220,sachem capital,whole,2
+0001682241,dragon victory international,whole,3
 0001682241,dragon victory intl,whole,3
+0001682241,dragon victory,without its general word,2
 0001682325,gty technology,whole,2
 0001682639,eyenovia,whole,1
 0001682639,hyperion defi,whole,2
@@ -10903,6 +11596,7 @@ cik,name,how,words
 0001684693,sol gel technologies,whole,3
 0001684693,sol gel,without its general word,2
 0001685040,brighthouse finl,whole,2
+0001685040,brighthouse,without its general word,1
 0001685040,brighthouse fin,whole,2
 0001685071,dova pharmaceuticals,whole,2
 0001685316,obseva,whole,1
@@ -10911,6 +11605,7 @@ cik,name,how,words
 0001686850,motus gi,whole,2
 0001687187,ramaco res,whole,2
 0001687229,invitation homes,whole,2
+0001687451,zk international,whole,2
 0001687451,zk intl,whole,2
 0001687542,freight technologies,whole,2
 0001687542,freight,without its general word,1
@@ -10923,6 +11618,7 @@ cik,name,how,words
 0001688757,establishment,without its general word,1
 0001688852,safehold,whole,1
 0001688852,safety income,whole,2
+0001688941,fbm,first letters,1
 0001688941,foundation building materials,whole,3
 0001688941,foundation building,without its general word,2
 0001689375,entrada therapeutics,whole,2
@@ -10962,6 +11658,7 @@ cik,name,how,words
 0001691936,andina acq,whole,2
 0001692063,schneider natl,whole,2
 0001692376,velocity finl,whole,2
+0001692376,velocity,without its general word,1
 0001692412,playa hotels,whole,2
 0001692415,co diagnostics,whole,2
 0001692427,ncs multistage,whole,2
@@ -10974,13 +11671,17 @@ cik,name,how,words
 0001692830,satsuma,without its general word,1
 0001693011,inozyme pharma,whole,2
 0001693011,inozyme,without its general word,1
+0001693256,select energy services,whole,3
 0001693256,select energy svcs,whole,3
+0001693256,select energy,without its general word,2
 0001693415,translate bio,whole,2
 0001693577,mainstreet bancshares,whole,2
 0001693577,mainstreet,without its general word,1
 0001693736,equipmentsharecom,whole,1
 0001693853,vine energy,whole,2
+0001694028,liberty oilfield services,whole,3
 0001694028,liberty oilfield svcs,whole,3
+0001694028,liberty oilfield,without its general word,2
 0001694187,neon therapeutics,whole,2
 0001694426,delek us,whole,2
 0001694665,evelo biosciences,whole,2
@@ -10991,13 +11692,18 @@ cik,name,how,words
 0001695473,greater cannabis,whole,2
 0001696558,jerash,whole,1
 0001697152,convergeone,whole,1
+0001697500,soi,first letters,1
 0001697500,solaris oilfiels infrastructur,whole,3
 0001697532,applied therapeutics,whole,2
 0001697805,bison cap acquisition,whole,3
+0001697818,amber international,whole,2
 0001697818,amber intl,whole,2
+0001697818,amber,without its general word,1
 0001697851,novume solutions,whole,2
 0001697851,novume,without its general word,1
+0001697851,rekor systems,whole,2
 0001697851,rekor sys,whole,2
+0001697851,rekor,without its general word,1
 0001697862,argenx,whole,1
 0001698113,legacy acquisition,whole,2
 0001698113,parts id,whole,2
@@ -11008,10 +11714,13 @@ cik,name,how,words
 0001698990,magnolia oil,whole,2
 0001698990,tpg pace energy,whole,3
 0001698991,accel entmt,whole,2
+0001698991,accel,without its general word,1
 0001699018,eagle finl bancorp,whole,3
 0001699018,eagle finl,without its general word,2
 0001699031,grail,whole,1
+0001699039,ranger energy services,whole,3
 0001699039,ranger energy svcs,whole,3
+0001699039,ranger energy,without its general word,2
 0001699136,cactus,whole,1
 0001699350,shoulder innovations,whole,2
 0001699382,pmv pharmaceuticals,whole,2
@@ -11033,7 +11742,9 @@ cik,name,how,words
 0001701756,sadot,whole,1
 0001701758,lovesac,whole,1
 0001701821,federal str acquisition,whole,3
+0001701963,versus systems,whole,2
 0001701963,versus sys,whole,2
+0001701963,versus,without its general word,1
 0001702123,cardiol therapeutics,whole,2
 0001702123,cardiol,without its general word,1
 0001702318,akso health,whole,2
@@ -11050,7 +11761,10 @@ cik,name,how,words
 0001703647,korro bio,whole,2
 0001703956,concrete pumping,whole,2
 0001703956,industrea acquisition,whole,2
+0001704235,qes,first letters,1
+0001704235,quintana energy services,whole,3
 0001704235,quintana energy svcs,whole,3
+0001704235,quintana energy,without its general word,2
 0001704287,bluejay diagnostics,whole,2
 0001704287,bluejay,without its general word,1
 0001704292,zai lab,whole,2
@@ -11077,7 +11791,9 @@ cik,name,how,words
 0001706946,virgin galactic hld,whole,3
 0001707178,corepoint lodging,whole,2
 0001707210,navios maritime containers,whole,3
+0001707303,dogness international,whole,2
 0001707303,dogness intl,whole,2
+0001707303,dogness,without its general word,1
 0001707502,solid biosciences,whole,2
 0001707502,solid,without its general word,1
 0001707910,reborn coffee,whole,2
@@ -11092,6 +11808,7 @@ cik,name,how,words
 0001708331,virpax pharmaceuticals,whole,2
 0001708331,virpax,without its general word,1
 0001708341,allied esports entmt,whole,3
+0001708341,allied esports,without its general word,2
 0001708410,simplicity esports,whole,2
 0001708441,mynd ai,whole,2
 0001708493,harpoon therapeutics,whole,2
@@ -11103,6 +11820,7 @@ cik,name,how,words
 0001708688,inflarx n v,whole,3
 0001708715,seneca finl,whole,2
 0001709048,globalfoundries,whole,1
+0001709164,hbb,first letters,1
 0001709164,hamilton beach brands,whole,3
 0001709164,hamilton beach,without its general word,2
 0001709401,rubius therapeutics,whole,2
@@ -11119,6 +11837,7 @@ cik,name,how,words
 0001710155,national vision,whole,2
 0001710340,eton pharmaceuticals,whole,2
 0001710350,bit digital,whole,2
+0001710366,cnr,first letters,1
 0001710366,core natural resources,whole,3
 0001710366,core natural,without its general word,2
 0001710482,john marshall bancor,whole,3
@@ -11146,7 +11865,9 @@ cik,name,how,words
 0001712807,pagseguro digital,whole,2
 0001712923,greensky,whole,1
 0001713210,agape atp,whole,2
+0001713334,studio city international,whole,3
 0001713334,studio city intl,whole,3
+0001713334,studio city,without its general word,2
 0001713445,reddit,whole,1
 0001713539,kaixin auto,whole,2
 0001713539,kaixin,whole,1
@@ -11173,8 +11894,12 @@ cik,name,how,words
 0001716188,ssb bancorp,whole,2
 0001716338,pintec technology,whole,2
 0001716338,pintec,without its general word,1
+0001716583,hyzon motors,whole,2
 0001716583,hyzon mtrs,whole,2
+0001716583,hyzon,without its general word,1
+0001716621,ra med systems,whole,3
 0001716621,ra med sys,whole,3
+0001716621,ra med,without its general word,2
 0001716621,catheter precision,whole,2
 0001716697,first choice bancorp,whole,3
 0001716697,first choice,without its general word,2
@@ -11257,9 +11982,11 @@ cik,name,how,words
 0001723580,burgerfi,without its general word,1
 0001723580,opes acquisition,whole,2
 0001723596,columbia finl,whole,2
+0001723596,columbia,without its general word,1
 0001723648,crescent acquisition,whole,2
 0001723648,livevox,whole,1
 0001723690,bilibili,whole,1
+0001723866,sic,first letters,1
 0001723866,select interior concepts,whole,3
 0001723935,sunlands technology,whole,2
 0001723935,sunlands,without its general word,1
@@ -11279,6 +12006,7 @@ cik,name,how,words
 0001725033,x finl,whole,2
 0001725057,ceridian hcm,whole,2
 0001725123,cango,whole,1
+0001725134,dms,first letters,1
 0001725134,digital media solutions,whole,3
 0001725134,digital media,without its general word,2
 0001725160,zentalis pharmaceuticals,whole,2
@@ -11341,6 +12069,7 @@ cik,name,how,words
 0001731727,lmp automotive,whole,2
 0001731831,eidos therapeutics,whole,2
 0001731831,eidos,without its general word,1
+0001732379,bmm,first letters,1
 0001732379,blue moon metals,whole,3
 0001732409,grayscale bitcoin ca,whole,3
 0001732845,westrock comp,whole,2
@@ -11394,10 +12123,14 @@ cik,name,how,words
 0001738021,compass therapeutics,whole,2
 0001738177,cambium networks,whole,2
 0001738177,cambium,without its general word,1
+0001738699,wisekey international,whole,2
 0001738699,wisekey intl,whole,2
+0001738699,wisekey,without its general word,1
 0001738758,glory star,whole,2
 0001738758,tkk symphony acquisition,whole,3
+0001738827,klx energy services,whole,3
 0001738827,klx energy svcs,whole,3
+0001738827,klx energy,without its general word,2
 0001739016,elevra lithium,whole,2
 0001739104,elanco animal health,whole,3
 0001739104,elanco animal,without its general word,2
@@ -11456,7 +12189,9 @@ cik,name,how,words
 0001744494,advent technologies,whole,2
 0001744659,akero therapeutics,whole,2
 0001744659,akero,without its general word,1
+0001744676,tme,first letters,1
 0001744676,tencent music entmt,whole,3
+0001744676,tencent music,without its general word,2
 0001744781,niu technologies,whole,2
 0001744894,sirius intl ins,whole,3
 0001745020,theseus pharmaceuticals,whole,2
@@ -11466,7 +12201,9 @@ cik,name,how,words
 0001745317,velodyne lidar,whole,2
 0001745431,stoneco,whole,1
 0001745797,brigham minerals,whole,2
+0001745916,pennymac finl services,whole,3
 0001745916,pennymac finl svcs,whole,3
+0001745916,pennymac finl,without its general word,2
 0001745999,beam therapeutics,whole,2
 0001746109,bank first,whole,2
 0001746129,bank7,whole,1
@@ -11483,7 +12220,9 @@ cik,name,how,words
 0001747661,color star technology,whole,3
 0001747661,color star,without its general word,2
 0001747661,zeta network,whole,2
+0001747748,qualtrics international,whole,2
 0001747748,qualtrics intl,whole,2
+0001747748,qualtrics,without its general word,1
 0001748137,neovolta,whole,1
 0001748621,alberton acqcorp usd,whole,3
 0001748621,alberton acquisition,whole,2
@@ -11493,10 +12232,12 @@ cik,name,how,words
 0001748907,orchard therapeutics,whole,2
 0001748907,orchard,without its general word,1
 0001749704,agiliti,whole,1
+0001749723,nfe,first letters,1
 0001749723,new fortress energy,whole,3
 0001749723,new fortress,without its general word,2
 0001750019,tcr2 therapeutics,whole,2
 0001750106,alset,whole,1
+0001750106,aei,first letters,1
 0001750106,alset ehome international,whole,3
 0001750106,alset ehome,without its general word,2
 0001750149,inhibikase therapeutics,whole,2
@@ -11509,7 +12250,9 @@ cik,name,how,words
 0001750593,fangdd network,whole,2
 0001750593,fangdd,without its general word,1
 0001750704,hawkeye 360,whole,2
+0001750777,hawkeye systems,whole,2
 0001750777,hawkeye sys,whole,2
+0001750777,hawkeye,without its general word,1
 0001751008,applovin,whole,1
 0001751143,atlas technical consultants,whole,3
 0001751143,boxwood merger,whole,2
@@ -11588,7 +12331,9 @@ cik,name,how,words
 0001758057,luminar technologies,whole,2
 0001758057,luminar,without its general word,1
 0001758488,onespaworld,whole,1
+0001758530,so young international,whole,3
 0001758530,so young intl,whole,3
+0001758530,so young,without its general word,2
 0001758730,tradeweb mkts,whole,2
 0001759008,acamar partners acquisition,whole,3
 0001759008,acamar partners acq,whole,3
@@ -11602,7 +12347,9 @@ cik,name,how,words
 0001759425,mirum,without its general word,1
 0001759509,lyft,whole,1
 0001759546,diamondpeak,whole,1
+0001759546,lordstown motors,whole,2
 0001759546,lordstown mtrs,whole,2
+0001759546,lordstown,without its general word,1
 0001759546,nu ride,whole,2
 0001759614,yunji,whole,1
 0001759631,hyliion,whole,1
@@ -11634,13 +12381,17 @@ cik,name,how,words
 0001761918,erasca,whole,1
 0001761940,diamond s shipping,whole,3
 0001762239,kaival brands innovations,whole,3
+0001762301,fiverr international,whole,2
 0001762301,fiverr intl,whole,2
+0001762301,fiverr,without its general word,1
 0001762303,avita medical,whole,2
 0001762303,avita,without its general word,1
 0001762322,shift technologies,whole,2
 0001762322,shift,without its general word,1
 0001762359,acreage,whole,1
+0001762417,douyu international,whole,2
 0001762417,douyu intl,whole,2
+0001762417,douyu,without its general word,1
 0001762506,vista energy sab,whole,3
 0001763660,seatech ventures,whole,2
 0001763731,replay acquisition,whole,2
@@ -11663,7 +12414,10 @@ cik,name,how,words
 0001766478,angel oak mtg,whole,3
 0001766502,chewy,whole,1
 0001766600,sundial growers,whole,2
+0001767042,kgs,first letters,1
+0001767042,kodiak gas services,whole,3
 0001767042,kodiak gas svcs,whole,3
+0001767042,kodiak gas,without its general word,2
 0001767258,xpel,whole,1
 0001767582,luckin coffee,whole,2
 0001768224,arcturus therapeutics,whole,2
@@ -11673,6 +12427,7 @@ cik,name,how,words
 0001768446,eliem therapeutics,whole,2
 0001768446,eliem,without its general word,1
 0001768910,greencity acquisition,whole,2
+0001769256,q k international,whole,3
 0001769256,q k intl,whole,3
 0001769256,xchange tec,whole,2
 0001769484,bioceres crop solutions,whole,3
@@ -11688,6 +12443,7 @@ cik,name,how,words
 0001769697,frontier nuclear,whole,2
 0001769725,eureka homestead bancorp,whole,3
 0001769725,eureka homestead,without its general word,2
+0001769731,amtd international,whole,2
 0001769731,amtd intl,whole,2
 0001769731,amtd idea,whole,2
 0001769759,monogram orthopaedics,whole,2
@@ -11719,7 +12475,9 @@ cik,name,how,words
 0001772028,scopus,without its general word,1
 0001772177,kura sushi usa,whole,3
 0001772253,flex lng,whole,2
+0001772695,sunnova energy international,whole,3
 0001772695,sunnova energy intl,whole,3
+0001772695,sunnova energy,without its general word,2
 0001772720,xl fleet,whole,2
 0001772720,spruce pwr,whole,2
 0001772757,diamond eagle acquisition,whole,3
@@ -11754,6 +12512,7 @@ cik,name,how,words
 0001777319,ciso global,whole,2
 0001777393,chargepoint,whole,1
 0001777393,switchback energy acquisition,whole,3
+0001777835,pwp,first letters,1
 0001777835,perella weinberg partners,whole,3
 0001777921,avepoint,whole,1
 0001777946,ironnet,whole,1
@@ -11771,7 +12530,9 @@ cik,name,how,words
 0001779474,wm technology,whole,2
 0001779474,silver spike acquisition,whole,3
 0001779476,36kr,whole,1
+0001779578,qilian international,whole,2
 0001779578,qilian intl,whole,2
+0001779578,qilian,without its general word,1
 0001780097,baudax bio,whole,2
 0001780201,lulus fashion lounge,whole,3
 0001780232,gfl environmental,whole,2
@@ -11794,6 +12555,7 @@ cik,name,how,words
 0001781983,aprea therapeutics,whole,2
 0001781983,aprea,without its general word,1
 0001782037,mingzhu logistics,whole,2
+0001782107,bwv,first letters,1
 0001782107,blue wtr vaccines,whole,3
 0001782107,onconetix,whole,1
 0001782170,remitly global,whole,2
@@ -11848,7 +12610,9 @@ cik,name,how,words
 0001786286,draganfly,whole,1
 0001786352,bill,whole,1
 0001786431,reynolds consumer prods,whole,3
+0001786471,aptera motors,whole,2
 0001786471,aptera mtrs,whole,2
+0001786471,aptera,without its general word,1
 0001786842,vontier,whole,1
 0001786909,sibanye stillwater,whole,2
 0001787005,cincinnati bancorp,whole,2
@@ -11858,9 +12622,12 @@ cik,name,how,words
 0001787384,ffbw,whole,1
 0001787400,nkarta,whole,1
 0001787414,bogota finl,whole,2
+0001787414,bogota,without its general word,1
 0001787518,t3 defense,whole,2
 0001787518,brilliant acquisition,whole,2
+0001787740,tivic health systems,whole,3
 0001787740,tivic health sys,whole,3
+0001787740,tivic health,without its general word,2
 0001787791,juniper indl,whole,2
 0001787803,meiwu technology,whole,2
 0001787803,meiwu,without its general word,1
@@ -11900,9 +12667,12 @@ cik,name,how,words
 0001791091,healthcare merger,whole,2
 0001791091,soc telemed,whole,2
 0001791145,gbank finl,whole,2
+0001791145,gbank,without its general word,1
 0001791703,titan mng,whole,2
 0001791706,li auto,whole,2
+0001791725,huadi international,whole,2
 0001791725,huadi intl,whole,2
+0001791725,huadi,without its general word,1
 0001791863,brookfield renewable,whole,2
 0001791942,jbs n v,whole,3
 0001792030,im cannabis,whole,2
@@ -11917,6 +12687,7 @@ cik,name,how,words
 0001792849,highpeak,without its general word,1
 0001793229,multiplan,whole,1
 0001793229,claritev,whole,1
+0001793659,rsi,first letters,1
 0001793659,rush str interactive,whole,3
 0001793659,rush str,without its general word,2
 0001793663,vtex,whole,1
@@ -11925,7 +12696,9 @@ cik,name,how,words
 0001794515,zoominfo technologies,whole,2
 0001794515,zoominfo,without its general word,1
 0001794546,carlsmed,whole,1
+0001794621,quanergy systems,whole,2
 0001794621,quanergy sys,whole,2
+0001794621,quanergy,without its general word,1
 0001794621,citic cap acquisition,whole,3
 0001794669,shift4 payments,whole,2
 0001794717,scvx,whole,1
@@ -11941,6 +12714,7 @@ cik,name,how,words
 0001795250,sphere,without its general word,1
 0001795251,nano x imaging,whole,3
 0001795586,chime finl,whole,2
+0001795586,chime,without its general word,1
 0001795589,kingsoft cloud,whole,2
 0001795815,southern calif bancorp,whole,3
 0001795815,southern calif,without its general word,2
@@ -11968,7 +12742,9 @@ cik,name,how,words
 0001799191,dfp healthcare acquisitions,whole,3
 0001799191,oncology institute,whole,2
 0001799207,auna s a,whole,3
+0001799290,ebang international,whole,2
 0001799290,ebang intl,whole,2
+0001799290,ebang,without its general word,1
 0001799448,aligos therapeutics,whole,2
 0001799448,aligos,without its general word,1
 0001799567,doubledown interactive,whole,2
@@ -11999,7 +12775,9 @@ cik,name,how,words
 0001801777,applied molecular trans,whole,3
 0001801834,prf technologies,whole,2
 0001802156,xponential fitness,whole,2
+0001802255,guardian pharmacy services,whole,3
 0001802255,guardian pharmacy svcs,whole,3
+0001802255,guardian pharmacy,without its general word,2
 0001802450,lionheart acquisition,whole,2
 0001802450,msp recovery,whole,2
 0001802457,artius acquisition,whole,2
@@ -12103,6 +12881,7 @@ cik,name,how,words
 0001810806,unity software,whole,2
 0001810997,xpeng incads,whole,2
 0001811063,nuvation bio,whole,2
+0001811074,tpl,first letters,1
 0001811074,texas pac ld,whole,3
 0001811109,applied uv,whole,2
 0001811115,renalytix,whole,1
@@ -12234,12 +13013,14 @@ cik,name,how,words
 0001819157,north mountain merger,whole,3
 0001819253,biote,whole,1
 0001819263,montes archimedes acquisition,whole,3
+0001819313,twc technology,whole,2
 0001819313,twc tech,whole,2
 0001819394,matterport,whole,1
 0001819395,gores metropoulos ii,whole,3
 0001819395,sonder,whole,1
 0001819404,nerdy,whole,1
 0001819411,gain therapeutics,whole,2
+0001819438,ess technology,whole,2
 0001819438,ess tech,whole,2
 0001819438,acon s2 acquisition,whole,3
 0001819496,ig acquisition,whole,2
@@ -12251,6 +13032,7 @@ cik,name,how,words
 0001819584,volta,whole,1
 0001819608,avanti acquisition,whole,2
 0001819615,clever leaves,whole,2
+0001819704,medirom healthcare technology,whole,3
 0001819704,medirom healthcare tech,whole,3
 0001819704,medirom healthcare,without its general word,2
 0001819790,tarsus pharmaceuticals,whole,2
@@ -12274,6 +13056,7 @@ cik,name,how,words
 0001820190,vickers vantage,whole,2
 0001820191,aea bridges impact,whole,3
 0001820201,redbox entmt,whole,2
+0001820201,redbox,without its general word,1
 0001820302,bakkt,whole,1
 0001820566,inspirato,whole,1
 0001820566,thayer ventures acquisition,whole,3
@@ -12294,7 +13077,9 @@ cik,name,how,words
 0001821318,otr acquisition,whole,2
 0001821323,sigilon therapeutics,whole,2
 0001821323,sigilon,without its general word,1
+0001821424,ucommune international,whole,2
 0001821424,ucommune intl,whole,2
+0001821424,ucommune,without its general word,1
 0001821468,17 ed,whole,2
 0001821534,exodus movement,whole,2
 0001821586,moonlake immunotherapeutics,whole,2
@@ -12306,6 +13091,7 @@ cik,name,how,words
 0001821812,stratim cloud acquisition,whole,3
 0001821825,organon,whole,1
 0001821850,sunlight finl,whole,2
+0001821850,sunlight,without its general word,1
 0001822027,tekkorp digital acquisition,whole,3
 0001822027,tekkorp digital acquisit,whole,3
 0001822145,presto automation,whole,2
@@ -12342,6 +13128,7 @@ cik,name,how,words
 0001822935,healthcare cap,whole,2
 0001822966,nuscale pwr,whole,2
 0001822993,jackson finl,whole,2
+0001822993,jackson,without its general word,1
 0001823000,conx,whole,1
 0001823086,kingswood acquisition,whole,2
 0001823144,composecure,whole,1
@@ -12367,6 +13154,7 @@ cik,name,how,words
 0001823593,tusimple,whole,1
 0001823608,amalgamated bk,whole,2
 0001823608,amalgamated finl,whole,2
+0001823608,amalgamated,without its general word,1
 0001823634,carney technology acquisition,whole,3
 0001823652,zanite acquisition,whole,2
 0001823733,fortress cap acquisition,whole,3
@@ -12409,8 +13197,11 @@ cik,name,how,words
 0001825042,investindustrial acquisition c,whole,3
 0001825079,velo3d,whole,1
 0001825079,jaws spitfire acquisition,whole,3
+0001825088,dfh,first letters,1
 0001825088,dream finders homes,whole,3
+0001825349,chanson international,whole,2
 0001825349,chanson intl,whole,2
+0001825349,chanson,without its general word,1
 0001825367,rayzebio,whole,1
 0001825452,onfolio,whole,1
 0001825480,poshmark,whole,1
@@ -12421,15 +13212,20 @@ cik,name,how,words
 0001825962,kismet acq two,whole,3
 0001825962,kismet acquisition two,whole,3
 0001826000,latch,whole,1
+0001826011,banzai international,whole,2
 0001826011,banzai intl,whole,2
+0001826011,banzai,without its general word,1
 0001826018,rover,whole,1
+0001826058,mit,first letters,1
 0001826058,mason indl technology,whole,3
 0001826058,mason indl,without its general word,2
 0001826168,tim sa,whole,2
 0001826286,vinci partners invts,whole,3
 0001826397,avax one technology,whole,3
 0001826397,avax one,without its general word,2
+0001826397,agriforce growing systems,whole,3
 0001826397,agriforce growing sys,whole,3
+0001826397,agriforce growing,without its general word,2
 0001826457,monte rosa therapeutics,whole,3
 0001826457,monte rosa,without its general word,2
 0001826470,petco health,whole,2
@@ -12503,6 +13299,7 @@ cik,name,how,words
 0001828811,li cycle,whole,2
 0001828852,mondee,whole,1
 0001828852,ithax acquisition,whole,2
+0001828937,foa,first letters,1
 0001828937,finance of amer,whole,3
 0001828957,dd3 acquisition,whole,2
 0001828962,cricut,whole,1
@@ -12528,7 +13325,6 @@ cik,name,how,words
 0001829959,docebo,whole,1
 0001829966,ebet,whole,1
 0001829966,esports technologies,whole,2
-0001829966,esports,without its general word,1
 0001830029,griid infrastructure,whole,2
 0001830033,purecycle technologies,whole,2
 0001830033,purecycle,without its general word,1
@@ -12614,6 +13410,7 @@ cik,name,how,words
 0001833908,alfi,whole,1
 0001834026,gold rty,whole,2
 0001834032,constellations acquisition cor,whole,3
+0001834045,vwe,first letters,1
 0001834045,vintage wine estates,whole,3
 0001834105,impact biomedical,whole,2
 0001834342,evo acquisition,whole,2
@@ -12708,7 +13505,9 @@ cik,name,how,words
 0001839285,healthcare triangle,whole,2
 0001839341,core scientific,whole,2
 0001839360,faze,whole,1
+0001839412,qualtek services,whole,2
 0001839412,qualtek svcs,whole,2
+0001839412,qualtek,without its general word,1
 0001839434,ejf acquisition,whole,2
 0001839439,paycor hcm,whole,2
 0001839530,xbp europe,whole,2
@@ -12718,6 +13517,7 @@ cik,name,how,words
 0001839608,getaround,whole,1
 0001839608,interprivate ii acquisition,whole,3
 0001839799,gambling,whole,1
+0001839839,janus international,whole,2
 0001839839,janus intl,whole,2
 0001839990,artemis strategic invt,whole,3
 0001839998,american oncology network,whole,3
@@ -12783,6 +13583,7 @@ cik,name,how,words
 0001842566,byte acquisition,whole,2
 0001842609,jaws juggernaut acquisition,whole,3
 0001842644,silverspac,whole,1
+0001842718,ias,first letters,1
 0001842718,integral ad science,whole,3
 0001842731,similarweb,whole,1
 0001842827,kanzhun,whole,1
@@ -12798,6 +13599,7 @@ cik,name,how,words
 0001843162,silver spike invt,whole,3
 0001843165,lqr hse,whole,2
 0001843212,kkr acquisition,whole,2
+0001843248,gsd,first letters,1
 0001843248,global systems dynamics,whole,3
 0001843248,gladstone acquisition,whole,2
 0001843370,bleuacacia,whole,1
@@ -12898,6 +13700,7 @@ cik,name,how,words
 0001848097,spk acquisition,whole,2
 0001848275,top finl,whole,2
 0001848309,sigma lithium,whole,2
+0001848364,logistics innovation technology,whole,3
 0001848364,logistics innovation tech,whole,3
 0001848364,logistics innovation,without its general word,2
 0001848410,catalyst partners acquisition,whole,3
@@ -12921,7 +13724,9 @@ cik,name,how,words
 0001849296,okyo pharma,whole,2
 0001849380,data knights acquisition,whole,3
 0001849380,onemednet,whole,1
+0001849396,nexxen international,whole,2
 0001849396,nexxen intl,whole,2
+0001849396,nexxen,without its general word,1
 0001849466,texas cmnty bancshares,whole,3
 0001849466,texas cmnty,without its general word,2
 0001849475,newcourt acqcorp,whole,2
@@ -12941,6 +13746,7 @@ cik,name,how,words
 0001850079,codex dna,whole,2
 0001850079,telesis bio,whole,2
 0001850119,century therapeutics,whole,2
+0001850235,d market electr,without its general word,3
 0001850262,integral acqcorp 1,whole,3
 0001850266,akili,whole,1
 0001850270,prokidney,whole,1
@@ -12951,7 +13757,9 @@ cik,name,how,words
 0001850838,omega therapeutics,whole,2
 0001850838,omega,without its general word,1
 0001850902,alpha teknova,whole,2
+0001850906,singular genomics systems,whole,3
 0001850906,singular genomics sys,whole,3
+0001850906,singular genomics,without its general word,2
 0001851003,zeta global,whole,2
 0001851112,riskified,whole,1
 0001851194,ventyx biosciences,whole,2
@@ -13000,6 +13808,7 @@ cik,name,how,words
 0001853138,ares acquisition,whole,2
 0001853145,evercommerce,whole,1
 0001853397,xpac acquisition,whole,2
+0001853513,mcw,first letters,1
 0001853513,mister car wash,whole,3
 0001853580,portage fintech acquisition,whole,3
 0001853717,atour lifestyle,whole,2
@@ -13105,6 +13914,7 @@ cik,name,how,words
 0001859007,larkspur health acquisition,whole,3
 0001859007,zyversa therapeutics,whole,2
 0001859007,zyversa,without its general word,1
+0001859199,realpha technology,whole,2
 0001859199,realpha tech,whole,2
 0001859199,realpha,without its general word,1
 0001859285,hireright,whole,1
@@ -13216,7 +14026,9 @@ cik,name,how,words
 0001868275,constellation energy corporati,whole,3
 0001868279,arrivent biopharma,whole,2
 0001868279,arrivent,without its general word,1
+0001868395,planet image international,whole,3
 0001868395,planet image intl,whole,3
+0001868395,planet image,without its general word,2
 0001868419,cycurion,whole,1
 0001868573,apx acquisition,whole,2
 0001868640,roadzen,whole,1
@@ -13245,6 +14057,7 @@ cik,name,how,words
 0001870940,airsculpt technologies,whole,2
 0001870940,airsculpt,without its general word,1
 0001870997,loyalty ventures,whole,2
+0001871149,rgf,first letters,1
 0001871149,real good food,whole,3
 0001871181,qualis innovations,whole,2
 0001871321,alpha tau med,whole,3
@@ -13259,6 +14072,7 @@ cik,name,how,words
 0001872529,mdxhealth,whole,1
 0001872789,embecta,whole,1
 0001872812,tc biopharm,whole,2
+0001872964,maris technology,whole,2
 0001872964,maris tech,whole,2
 0001872964,maris,without its general word,1
 0001873093,cytomed therapeutics,whole,2
@@ -13268,6 +14082,7 @@ cik,name,how,words
 0001873441,blockchain coinvestors acqcor,whole,3
 0001873454,ruanyun edai technology,whole,3
 0001873454,ruanyun edai,without its general word,2
+0001873529,klc,first letters,1
 0001873529,kindercare learning companies,whole,3
 0001873722,bubblr,whole,1
 0001873835,immix biopharma,whole,2
@@ -13279,6 +14094,7 @@ cik,name,how,words
 0001874071,pdl cmnty bancorp,whole,3
 0001874071,pdl cmnty,without its general word,2
 0001874071,ponce finl,whole,2
+0001874071,ponce,without its general word,1
 0001874097,cyngn,whole,1
 0001874178,rivian automotive,whole,2
 0001874259,maxpro cap acquisition,whole,3
@@ -13351,6 +14167,7 @@ cik,name,how,words
 0001882963,aib acquisition,whole,2
 0001883085,pagaya technologies,whole,2
 0001883085,pagaya,without its general word,1
+0001883313,svv,first letters,1
 0001883313,savers value vlg,whole,3
 0001883437,epsium enterprise,whole,2
 0001883685,draftkings,whole,1
@@ -13392,15 +14209,19 @@ cik,name,how,words
 0001888654,5e advanced matls,whole,3
 0001888886,structure therapeutics,whole,2
 0001888886,structure,without its general word,1
+0001888980,lre,first letters,1
 0001888980,lead real estate,whole,3
 0001889109,belite bio,whole,2
 0001889123,fold,whole,1
 0001889123,ftac emerald acquisition,whole,3
 0001889450,futuretech ii acquisition,whole,3
 0001889539,corebridge finl,whole,2
+0001889539,corebridge,without its general word,1
 0001889823,defsec technologies,whole,2
 0001889823,defsec,without its general word,1
+0001889823,kwesst micro systems,whole,3
 0001889823,kwesst micro sys,whole,3
+0001889823,kwesst micro,without its general word,2
 0001889956,onestream,whole,1
 0001889983,keen vision acquisition,whole,3
 0001890671,duet acquisition,whole,2
@@ -13421,7 +14242,9 @@ cik,name,how,words
 0001893219,abpro,whole,1
 0001893311,luxurban hotels,whole,2
 0001893325,screaming eagle acquisition,whole,3
+0001893448,sge,first letters,1
 0001893448,strong global entmt,whole,3
+0001893448,strong global,without its general word,2
 0001893645,polyrizon,whole,1
 0001893899,alaska silver,whole,2
 0001894057,papaya growth opportunity,whole,3
@@ -13441,10 +14264,13 @@ cik,name,how,words
 0001896212,conduit pharmaceuticals,whole,2
 0001896212,conduit,without its general word,1
 0001896212,cdt equity,whole,2
+0001896425,li bang international,whole,3
 0001896425,li bang intl,whole,3
+0001896425,li bang,without its general word,2
 0001897087,superx ai technology,whole,3
 0001897087,superx ai,without its general word,2
 0001897245,alset cap acquisition,whole,3
+0001897245,hwh international,whole,2
 0001897245,hwh intl,whole,2
 0001897463,graf global,whole,2
 0001897532,ping an biomedical,whole,3
@@ -13499,6 +14325,7 @@ cik,name,how,words
 0001905956,treasure,without its general word,1
 0001906133,fg merger,whole,2
 0001906364,fg merger ii,whole,3
+0001907085,oddity technology,whole,2
 0001907085,oddity tech,whole,2
 0001907085,oddity,without its general word,1
 0001907108,lexeo therapeutics,whole,2
@@ -13538,7 +14365,9 @@ cik,name,how,words
 0001915657,hf sinclair,whole,2
 0001916241,parazero technologies,whole,2
 0001916241,parazero,without its general word,1
+0001916331,neo concept international,whole,3
 0001916331,neo concept intl,whole,3
+0001916331,neo concept,without its general word,2
 0001918102,deep fission,whole,2
 0001918661,esh acquisition,whole,2
 0001919246,channel therapeutics corporati,whole,3
@@ -13561,6 +14390,7 @@ cik,name,how,words
 0001922858,ecd automotive design,whole,3
 0001923780,northann,whole,1
 0001923840,third harmonic bio,whole,3
+0001923891,nne,first letters,1
 0001923891,nano nuclear energy,whole,3
 0001923891,nano nuclear,without its general word,2
 0001924482,innovation beverage,whole,2
@@ -13571,8 +14401,12 @@ cik,name,how,words
 0001927958,airo,whole,1
 0001928340,golden heaven,whole,2
 0001928446,granite ridge res,whole,3
+0001928948,caravelle international,whole,2
 0001928948,caravelle intl,whole,2
+0001928948,caravelle,without its general word,1
+0001928948,high trend international,whole,3
 0001928948,high trend intl,whole,3
+0001928948,high trend,without its general word,2
 0001929231,plutonian acquisition,whole,2
 0001929589,mariadb,whole,1
 0001929783,work med technology,whole,3
@@ -13583,7 +14417,9 @@ cik,name,how,words
 0001930313,sbc medical,whole,2
 0001930510,vci global,whole,2
 0001931691,mobiv acquisition,whole,2
+0001931717,ccsc technology international,whole,3
 0001931717,ccsc technology intl,whole,3
+0001931717,ccsc technology,without its general word,2
 0001932072,lobo ev technologies,whole,3
 0001932072,lobo ev,without its general word,2
 0001932393,ge healthcare technologies,whole,3
@@ -13592,6 +14428,7 @@ cik,name,how,words
 0001932737,robo ai,whole,2
 0001932770,quantasing,whole,1
 0001933021,plutus finl,whole,2
+0001933021,plutus,without its general word,1
 0001933414,mineralys therapeutics,whole,2
 0001933414,mineralys,without its general word,1
 0001933567,neuraxis,whole,1
@@ -13615,6 +14452,7 @@ cik,name,how,words
 0001936817,haoxin,whole,1
 0001937891,amc robotics,whole,2
 0001937891,alphavest acquisition,whole,2
+0001937926,bam,first letters,1
 0001937926,brookfiled asset mgmt,whole,3
 0001937987,falcons beyond global,whole,3
 0001937987,falcons beyond,without its general word,2
@@ -13629,9 +14467,12 @@ cik,name,how,words
 0001939965,brera,whole,1
 0001940177,podcastone,whole,1
 0001940674,smx sec matters,whole,3
+0001940941,mf international,whole,2
 0001940941,mf intl,whole,2
 0001941029,advanced biomed,whole,2
+0001941158,webus international,whole,2
 0001941158,webus intl,whole,2
+0001941158,webus,without its general word,1
 0001941158,wetour robotics,whole,2
 0001941158,wetour,without its general word,1
 0001941365,masterbrand,whole,1
@@ -13649,10 +14490,14 @@ cik,name,how,words
 0001944399,earlyworks,whole,1
 0001944552,adlai nortye,whole,2
 0001944558,vitesse energy,whole,2
+0001944712,baiya international,whole,2
 0001944712,baiya intl,whole,2
+0001944712,baiya,without its general word,1
 0001944885,apollomics,whole,1
 0001945240,roma green finance,whole,3
+0001945415,huhutech international,whole,2
 0001945415,huhutech intl,whole,2
+0001945415,huhutech,without its general word,1
 0001945422,oak woods acquisition,whole,3
 0001945565,bgin blockchain,whole,2
 0001945619,bellatora,whole,1
@@ -13666,7 +14511,9 @@ cik,name,how,words
 0001947210,high roller,without its general word,2
 0001947244,us goldmining,whole,2
 0001947861,natures miracle,whole,2
+0001948099,mingteng international,whole,2
 0001948099,mingteng intl,whole,2
+0001948099,mingteng,without its general word,1
 0001948294,nature wood,whole,2
 0001948436,j long,whole,2
 0001948443,raytech,whole,1
@@ -13812,9 +14659,11 @@ cik,name,how,words
 0001979407,orangekloud,without its general word,1
 0001979414,neonc technologies,whole,2
 0001979414,neonc,without its general word,1
+0001979610,wf international,whole,2
 0001979610,wf intl,whole,2
 0001979887,xchg,whole,1
 0001980845,engene,whole,1
+0001981519,mma,first letters,1
 0001981519,mixed martial arts,whole,3
 0001981599,centuri,whole,1
 0001982444,baird med invt,whole,3
@@ -13824,6 +14673,7 @@ cik,name,how,words
 0001982960,knorex,whole,1
 0001982961,enigmatig,whole,1
 0001983324,real messenger,whole,2
+0001983550,trident digital technology,whole,3
 0001983550,trident digital tech,whole,3
 0001983550,trident digital,without its general word,2
 0001983736,eva live,whole,2
@@ -13841,11 +14691,13 @@ cik,name,how,words
 0001987189,smart logistics,without its general word,2
 0001987240,schmid,whole,1
 0001987363,waton finl,whole,2
+0001987363,waton,without its general word,1
 0001988494,frontview reit,whole,2
 0001988776,murano global invts,whole,3
 0001988894,amer sports,whole,2
 0001989930,founder,whole,1
 0001990354,waystar,whole,1
+0001991332,mkdwell technology,whole,2
 0001991332,mkdwell tech,whole,2
 0001991332,mkdwell,without its general word,1
 0001991592,inlif,whole,1
@@ -13855,16 +14707,21 @@ cik,name,how,words
 0001993344,allied gold,whole,2
 0001993400,fatpipe,whole,1
 0001993431,micropolis,whole,1
+0001993463,ysx technology,whole,2
 0001993463,ysx tech,whole,2
 0001993727,senstar technologies,whole,2
 0001993727,senstar,without its general word,1
 0001994214,nomadar,whole,1
+0001994624,scantech ai systems,whole,3
 0001994624,scantech ai sys,whole,3
+0001994624,scantech ai,without its general word,2
 0001994702,kyverna therapeutics,whole,2
 0001994702,kyverna,without its general word,1
 0001995075,megan,whole,1
 0001995116,rectitude,whole,1
+0001995306,super hi international,whole,3
 0001995306,super hi intl,whole,3
+0001995306,super hi,without its general word,2
 0001995413,colombier acquisition,whole,2
 0001995520,yuanbao,whole,1
 0001995574,icon energy,whole,2
@@ -13872,6 +14729,7 @@ cik,name,how,words
 0001995807,landbridge,whole,1
 0001996192,lakeside,whole,1
 0001996810,ge vernova,whole,2
+0001997201,ps international,whole,2
 0001997201,ps intl,whole,2
 0001997296,medicus pharma,whole,2
 0001997296,medicus,without its general word,1
@@ -13883,7 +14741,9 @@ cik,name,how,words
 0001997652,tamboran res,whole,2
 0001997711,logistic pptys of,whole,3
 0001997859,webtoon entmt,whole,2
+0001997859,webtoon,without its general word,1
 0001998560,mint incorporation,whole,2
+0001998768,pal,first letters,1
 0001998768,proficient auto logistics,whole,3
 0001998781,ib acquisition,whole,2
 0001999297,big tree cloud,whole,3
@@ -13895,6 +14755,7 @@ cik,name,how,words
 0002000366,scage future,whole,2
 0002000530,gamehaus,whole,1
 0002000640,damon,whole,1
+0002000756,kwm,first letters,1
 0002000756,k wave media,whole,3
 0002000775,black hawk acquisition,whole,3
 0002001184,pacs,whole,1
@@ -13902,7 +14763,9 @@ cik,name,how,words
 0002001288,pn smart,without its general word,2
 0002001557,innventure,whole,1
 0002001699,helport ai,whole,2
+0002001794,concorde international,whole,2
 0002001794,concorde intl,whole,2
+0002001794,concorde,without its general word,1
 0002002045,gcl global,whole,2
 0002002236,springview,whole,1
 0002002453,stak,whole,1
@@ -13910,7 +14773,9 @@ cik,name,how,words
 0002003061,star fashion culture,whole,3
 0002003292,klarna,whole,1
 0002003977,cre8 enterprise,whole,2
+0002004024,lianhe sowell international,whole,3
 0002004024,lianhe sowell intl,whole,3
+0002004024,lianhe sowell,without its general word,2
 0002004489,basel med,whole,2
 0002005951,smurfit westrock,whole,2
 0002006291,churchill capital,whole,2
@@ -13918,6 +14783,7 @@ cik,name,how,words
 0002006986,adagio med,whole,2
 0002007191,telix pharmaceuticals,whole,2
 0002007191,telix,without its general word,1
+0002007587,aii,first letters,1
 0002007587,american integrity ins,whole,3
 0002007596,twfg,whole,1
 0002007691,ionic digital,whole,2
@@ -13956,6 +14822,7 @@ cik,name,how,words
 0002012964,aa mission acquisition,whole,3
 0002013186,tnl mediagene,whole,2
 0002013223,highlander silver,whole,2
+0002013320,eastern international,whole,2
 0002013320,eastern intl,whole,2
 0002013639,fb bancorp,whole,2
 0002013649,chagee,whole,1
@@ -13983,6 +14850,8 @@ cik,name,how,words
 0002019410,caris life sciences,whole,3
 0002019410,caris life,without its general word,2
 0002019435,blue gold,whole,2
+0002019505,hit,first letters,1
+0002019505,health in technology,whole,3
 0002019505,health in tech,whole,3
 0002019505,health in,without its general word,2
 0002019793,xcf global,whole,2
@@ -13997,7 +14866,9 @@ cik,name,how,words
 0002020932,agomab,without its general word,1
 0002021042,eqv ventures acqstn,whole,3
 0002021688,uni fuels,whole,2
+0002021728,cerebras systems,whole,2
 0002021728,cerebras sys,whole,2
+0002021728,cerebras,without its general word,1
 0002022308,classover,whole,1
 0002022416,silexion therapeutics,whole,2
 0002022416,silexion,without its general word,1
@@ -14046,6 +14917,7 @@ cik,name,how,words
 0002029023,gsr iii acquisition,whole,3
 0002029039,nasus pharma,whole,2
 0002029039,nasus,without its general word,1
+0002029118,inr,first letters,1
 0002029118,infinity nat res,whole,3
 0002029138,sagtec global,whole,2
 0002029138,sagtec,without its general word,1
@@ -14101,10 +14973,11 @@ cik,name,how,words
 0002041338,dreamland,whole,1
 0002041385,ralliant,whole,1
 0002041610,paramount skydance,whole,2
+0002041829,chowchow cloud international,whole,3
 0002041829,chowchow cloud intl,whole,3
+0002041829,chowchow cloud,without its general word,2
 0002042022,whitefiber,whole,1
 0002042347,seaport therapeutics,whole,2
-0002042347,seaport,without its general word,1
 0002042694,primo brands,whole,2
 0002042694,primo,without its general word,1
 0002043508,lake superior acquisition,whole,3
@@ -14115,7 +14988,9 @@ cik,name,how,words
 0002044725,evommune,whole,1
 0002045473,copley acquisition cor,whole,3
 0002046042,jefferson cap,whole,2
+0002046117,magnitude international,whole,2
 0002046117,magnitude intl,whole,2
+0002046117,magnitude,without its general word,1
 0002046386,medline,whole,1
 0002046656,happy city,whole,2
 0002047148,ctw cayman usd,whole,3
@@ -14192,6 +15067,7 @@ cik,name,how,words
 0002070849,billiontoone,whole,1
 0002070887,crown resv acquisition,whole,3
 0002070900,quantumsphere acquisition,whole,2
+0002070954,smj international,whole,2
 0002070954,smj intl,whole,2
 0002071288,lumexa imaging,whole,2
 0002071668,magnum ice cream,whole,3
@@ -14203,6 +15079,7 @@ cik,name,how,words
 0002075320,polaryx therapeutics,whole,2
 0002075320,polaryx,without its general word,1
 0002076163,procap finl,whole,2
+0002076163,procap,without its general word,1
 0002076163,columbus circle cap,whole,3
 0002076616,tailwind 20 acquisition,whole,3
 0002078416,liberty live,whole,2
@@ -14214,6 +15091,7 @@ cik,name,how,words
 0002079999,cardinal infrastructure,whole,2
 0002080019,gigcapital8,whole,1
 0002080073,versamet royalties,whole,2
+0002080126,fps,first letters,1
 0002080126,forgent pwr solutions,whole,3
 0002080126,forgent pwr,without its general word,2
 0002080215,stablecoinx,whole,1
@@ -14226,7 +15104,10 @@ cik,name,how,words
 0002083632,octave intelligence,whole,2
 0002083785,sunbelt rentals,whole,2
 0002085187,bobs disc furniture,whole,3
+0002086587,yss,first letters,1
+0002086587,york space systems,whole,3
 0002086587,york space sys,whole,3
+0002086587,york space,without its general word,2
 0002086716,standard nuclear,whole,2
 0002086771,elemental rty,whole,2
 0002087398,metals rty,whole,2
@@ -14251,6 +15132,7 @@ cik,name,how,words
 0002094433,suncrete,whole,1
 0002094496,securitize,whole,1
 0002095443,breeze acquisition,whole,2
+0002095743,rea,first letters,1
 0002095743,rare earths amers,whole,3
 0002096300,aevex,whole,1
 0002096362,aiai,whole,1
