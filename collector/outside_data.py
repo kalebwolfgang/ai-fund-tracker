@@ -278,7 +278,7 @@ COLS = {"contracts": ["contract_transaction_unique_key", "award_id_piid", "modif
 # Government suppliers that go by another name than the company that owns them.
 SUBSIDIARIES = set("electric sikorsky rockwell raytheon pratt bell express health bath gulfstream newport hamilton goodrich alion perspecta engility csra pae vectrus aerojet orbital "
                    "kellogg kbr wyle cerner optum national nassco spacex space x3 blackrock maxar collins hughes hawker textron westinghouse ingalls mantech navistar pfizer patheon genentech janssen "
-                   "amerisourcebergen cencora verily red mandiant tableau siemens philips roche sanofi emergent bavarian novavax moderna cue inovio astrazeneca".split())
+                   "amerisourcebergen cencora verily red mandiant tableau siemens philips roche sanofi emergent bavarian novavax moderna cue inovio astrazeneca l3 glaxosmithkline gsk triwest".split())
 
 
 def first_words():
@@ -316,10 +316,11 @@ def gov(year, kind):
     print("days until reported, middle and 90% by department", db.execute("""select agency, count(*) n, median(d) mid, quantile_cont(d, .9) late from (
         select agency, date_diff('day', try_cast(day as date), try_cast(substr(reported, 1, 10) as date)) d from t) group by 1 order by 2 desc limit 8""").fetchall(), flush=True)
     mine = first_words()
+    long = tuple(x for x in mine if len(x) >= 7 and x not in ("general", "national", "electric", "advanced", "express", "applied"))   # MODERNATX is Moderna
     names = [x[0] for x in db.execute("select distinct coalesce(nullif(trim(parent), ''), trim(name)) from t").fetchall() if x[0]]
     print("top recipients", db.execute("select coalesce(nullif(trim(parent), ''), trim(name)) w, round(sum(usd) / 1e9, 2) b from t group by 1 order by 2 desc nulls last limit 40").fetchall(), flush=True)
     db.execute("create table ours (w varchar)")
-    db.executemany("insert into ours values (?)", [[n] for n in names if core_name(n).split(" ")[0] in mine] or [[""]])
+    db.executemany("insert into ours values (?)", [[n] for n in names if (w := core_name(n).split(" ")[0]) in mine or any(w.startswith(x) for x in long)] or [[""]])
     db.execute("create table p as select * from (select *, coalesce(nullif(trim(parent), ''), trim(name)) who, agency ilike '%defense%' or agency ilike '%war%' dod from t) where who in (select w from ours)")
     db.execute(f"""copy (select who, uei, day, dod, round(sum(usd)) usd, count(*) n, round(max(case when mod in ('0', '', 'P00000') or mod is null then ceiling end)) new_award,
         median(date_diff('day', try_cast(day as date), try_cast(substr(reported, 1, 10) as date))) late from p
