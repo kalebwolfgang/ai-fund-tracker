@@ -325,3 +325,14 @@ From January 2012, like the table above: combo +7.1 (2.4), + news +7.9 (3.0), + 
 - **Other stocks** (1,001st to 2,000th biggest): -0.6 becomes +2.8, all of it from 2018-22; -2.4 became -3.3 in 2023-26.
 - **The managers rule held better:** it helped in all three periods, and beat all 150 swaps with another company of the same size and industry (middle +5.3). But it was found by looking at these years, and reports 3 to 6 months older take most of it away.
 - **THE COMBO IS A TECH BET.** Without SIC 35, 36, 73 (computers, chips, software) it makes -0.5 a year against SPY, with both helpers -0.7. Whatever we add, it needs tech to do well.
+
+### The third team: what developers and scientists already know (`talk.py`, Dec 28, 2026, 5:15pm)
+
+818 companies looked up in life-science papers by quarter, 2010 to 2026, and every company in Hacker News posts by month. Tests and rules saved before the data arrived. Results: `talk_links.csv`, `talk_team.csv`.
+
+- **The business: yes, a little.** When scientists use a company's products more, its sales grow faster a year later, beyond what today's growth and size say: link +0.038 (sure 3.5; +0.027 / +0.055 in the two halves); papers and developers together +0.030 (3.9).
+- **The stock: no.** The same growth says nothing about the later return against similar stocks (0.00 a year on, +0.01 / -0.03). The market already sees it.
+- **As a third team: no.** Alone +5.4 a year in 2012-18, -3.1 in 2019-26. Next to the other two it takes the score of 2019-26 from 2.7 to 1.6 and beats 0 of 20 random teams there (17 of 20 in 2012-18). EARLY (talk grows, price and sales don't yet): +1.0 and -7.0.
+- **One number passed the saved rule: how MUCH developers talk about a company, not how fast it grows.** Link with the next 3 months +0.036, sure 3.0 and 2.0 in the two halves (1 of 56 tests of stocks that points up in both). `talk_level.py`: see the table in the script's output; without tech it is -1.7 a year, so it is another tech bet, and mostly the famous names (Apple, Microsoft, Amazon, Facebook, Nvidia, Tesla).
+- Nvidia: always among the most talked about (top 10% from 2013 on), but the growth numbers were usual before its best years. They would not have singled it out.
+- A weak spot: which names were looked up in papers was decided by their total over all years, so companies that became known later are in. That helps the team, and it still failed.
