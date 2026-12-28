@@ -1,4 +1,4 @@
-"""Which pretend strategies are paused. Since Dec 27, 2026 only the 24-vote account (collector/votes.py) is
+"""Which pretend strategies are paused. Since Dec 27, 2026 only one pretend account (collector/votes.py) is
 being tested, so everything else is.
 
 Paused means no new pretend trades. Everything the strategies are made of is still collected and worked out

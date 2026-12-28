@@ -5,7 +5,7 @@
                                          the day's total number of stories, so a day that couldn't be
                                          read is never mistaken for a quiet one.
 
-The 24-vote account (collector/votes.py) uses the last 21 trading days of this as its news part. It
+The pretend account (collector/votes.py) uses the last 21 trading days of this as its news part. It
 reads GDELT's one-file-a-day news index, the same file and the same matching its test used from 2018
 on, so the numbers mean the same thing live as they did in the test. That is why it is separate from
 collector/headlines.py, which reads the 15-minute files and counts trends, not companies.

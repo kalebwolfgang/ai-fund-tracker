@@ -6,7 +6,7 @@ stops recording, or a score that can't be right, turns the run red like a missin
   LEDGER    a basket was recorded twice, or before its day was over
   SCORE     a finished basket made or lost more than 40% in a week, or never got its last prices
   TRENDS    the same kinds of trouble in the 100 topic scores and the account that trades them
-  VOTES     the same kinds of trouble in the 24-vote account, the one being tested
+  ACCOUNT   the same kinds of trouble in the three-team account, the one being tested
   PRICES    SPY or QQQ is missing a day, so nothing can be compared
 Plain Python, no AI.
 """
@@ -80,38 +80,48 @@ def trend_problems(due, page=None, second=None):
 
 
 def vote_problems(due, page=None):
-    """[text] about the 24-vote account (collector/votes.py)."""
-    out, rows, seen, by = [], _rows(votes.LEDGER), set(), {}
+    """[text] about the pretend account being tested (collector/votes.py)."""
+    out, rows, splits, seen, by = [], _rows(votes.LEDGER), _rows(votes.SPLITS), set(), {}
+    early = lambda r: dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"]))
     for r in rows:
         v, picks, key = votes.BY_KEY.get(r["version"]), r["stocks"].split(), (r["version"], r["date"])
         if key in seen:
-            out.append(f"VOTES: {r['version']} checked twice on {r['date']}")
+            out.append(f"ACCOUNT: {r['version']} checked twice on {r['date']}")
         seen.add(key)
         by.setdefault(r["version"], []).append(r["date"])
-        if dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"])):
-            out.append(f"VOTES: {r['version']} for {r['date']} was recorded before that day was over")
-        if not v or len(picks) > v["stocks"] or len(set(picks)) < len(picks) or not 0 <= float(r["in_picks"]) <= 1 or not picks:
-            out.append(f"VOTES: {r['version']} for {r['date']} can't be right: {len(picks)} stocks, {r['in_picks']} of the money")
+        if early(r):
+            out.append(f"ACCOUNT: {r['version']} for {r['date']} was recorded before that day was over")
+        if not v or v["team"] != r["team"] or len(picks) > v["stocks"] or len(set(picks)) < len(picks) or not picks:
+            out.append(f"ACCOUNT: {r['version']} for {r['date']} can't be right: {len(picks)} stocks")
+    for r in splits:
+        if early(r) or abs(sum(float(r[k]) for k in votes.TEAMS) - 1) > 0.001 or min(float(r[k]) for k in votes.TEAMS) < 0.05:
+            out.append(f"ACCOUNT: the money split of {r['date']} can't be right: {', '.join(r[k] for k in votes.TEAMS)}")
+    if len({r["date"] for r in splits}) < len(splits):
+        out.append("ACCOUNT: the money was split twice on one day")
+    why = (page if page is not None else _page("votes.json") or {}).get("problem")
+    why = f" ({why})" if why else ""
     start = min((r["date"] for r in rows), default=votes.START)
     for v in votes.VERSIONS:
         done = by.get(v["key"], [])
         since = votes.next_check(v, done, start, start) if done else start
-        late = trading_days(since, due) if due >= since else []
-        if len(late) > STALLED:
-            why = (page if page is not None else _page("votes.json") or {}).get("problem")
-            out.append(f"VOTES: STALLED, version {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
+        if due >= since and len(trading_days(since, due)) > STALLED:
+            out.append(f"ACCOUNT: STALLED, version {v['key']} should have checked on {since}{why}")
             break
+    if rows and due >= start and votes.split_due(splits, start, due):
+        n = len(trading_days(start, due)) - 1
+        if n % votes.SPLIT_EVERY >= STALLED or not splits:
+            out.append(f"ACCOUNT: STALLED, the money should have been split again by now{why}")
     page = page if page is not None else _page("votes.json")
     for name, line in ((page or {}).get("lines") or {}).items():
         for (_, a), (d, b) in zip(line, line[1:]):
             if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
-                out.append(f"VOTES: {name} moved from {a}% to {b}% in one day, {d}")
+                out.append(f"ACCOUNT: {name} moved from {a}% to {b}% in one day, {d}")
     news = max(company_news.saved(), default="")
     if rows and news and len(trading_days(news, due)) > company_news.LATE + 1:
-        out.append(f"VOTES: no company news since {news}")
+        out.append(f"ACCOUNT: no company news since {news}")
     through = managers.saved()[1]
     if through and (int(due[:4]) - int(through[:4])) * 12 + int(due[5:7]) - int(through[5:7]) >= votes.OLD:
-        out.append(f"VOTES: the manager counts stop at {through}. Run the SEC fund history workflow again")
+        out.append(f"ACCOUNT: the manager reports stop at {through}. Run the SEC fund history workflow (managers) and see if newer ones are out")
     return out
 
 

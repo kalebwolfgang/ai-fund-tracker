@@ -815,69 +815,76 @@
     ], c.trades, {page: 25}));
   }
 
-  /* ---------- Pretend account: the 24-vote account, the one being tested (collector/votes.py) ---------- */
+  /* ---------- Pretend account: three teams, the one being tested (collector/votes.py) ---------- */
   async function votesPage() {
-    const v = await get('votes.json'), c = v.coverage;
-    const dash = '<span class="muted">-</span>', n = v.versions.length;
+    const v = await get('votes.json'), c = v.coverage, w = v.waiting;
+    const NAME = {strength: 'Strength', fame: 'Fame', managers: 'Managers'};
+    const LONG = {strength: 'Stocks already climbing: how far they beat SPY over a year and over 6 months, and how far they are above their 200-day average, plus a little for being in the news.',
+      fame: 'Stocks big outlets keep naming inside their articles, over 21 trading days.',
+      managers: 'Stocks where managers act out of character: more buyers than usual, more first-time buyers, bigger bets than usual, and positions growing inside their funds.'};
+    const PARTS = {strength: ['1 year', '6 months', '200 days', 'News'], fame: ['News'], managers: ['First-time buyers', 'More buyers', 'Bigger bets', 'Conviction']};
+    const dash = '<span class="muted">-</span>', pct = (x) => x.toFixed(1) + '%';
     const pts = (x) => x == null ? dash : '<span class="' + (x > 0 ? 'up' : x < 0 ? 'down' : '') + '">' + signed(x, 1) + '</span>';
     const end = (k) => v.lines[k] && v.lines[k].length ? v.lines[k][v.lines[k].length - 1][1] : null;
     const box = (label, value, note) => '<li style="flex:1 1 200px"><span class="v">' + value + '</span><span class="k">' + label + '</span><span class="k">' + note + '</span></li>';
     const stock = (x) => (x.id ? '<a href="' + stockHref(x.id) + '"><b>' + esc(x.ticker) + '</b></a>' : '<b>' + esc(x.ticker) + '</b>') + '<span class="sub">' + esc(x.name) + '</span>';
+    const team = (x) => Object.keys(NAME).filter((k) => x.votes[k]).map((k) => NAME[k] + ' <span class="muted">' + x.votes[k] + '</span>').join(', ');
+    const count = (x) => Object.values(x.votes).reduce((a, b) => a + b, 0);
     const list = (xs) => xs.length ? '<span style="white-space:normal;display:block;max-width:420px">' + xs.map(([s, k]) => esc(s) + (k > 1 ? ' <span class="muted">x' + k + '</span>' : '')).join(', ') + '</span>' : dash;
-    const next = v.versions.map((x) => x.next).filter(Boolean).sort()[0];
+    const next = v.teams.map((x) => x.next).filter(Boolean).sort()[0];
     const ahead = v.start ? ((1 + end('account') / 100) / (1 + end('spy') / 100) - 1) * 100 : null;
-    const w = v.waiting;
-    page('<h1>Pretend account</h1><p class="lede">The strategy being tested since Dec 27, 2026. ' + n + ' versions of the same rules each pick stocks, and a stock more of them agree on is a bigger position. No real money.</p>' +
+    page('<h1>Pretend account</h1><p class="lede">The strategy being tested since Dec 27, 2026. Three teams pick stocks for three different reasons, because they tend to be good at different times. No real money.</p>' +
       (v.problem ? '<p class="empty">Waiting to decide: ' + esc(v.problem) + '.</p>' : '') +
       '<ul class="facts">' +
       (v.start ? box('Account', signed(end('account'), 1), '$' + int(v.money) + ' is now $' + int(v.value) + ', since ' + day(v.start)) +
-        box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) + box('Ahead of SPY', signed(ahead, 1), 'The number that matters') +
-        box('Sitting in SPY', Math.round(v.in_spy) + '%', 'Goes up when the picks swing a lot')
-        : box('Account', 'Starts at the next close', '$' + int(v.money) + ', split evenly between ' + n + ' versions')) +
-      (next ? box('Next check', shortDay(next), 'Versions check on different days') : '') +
+        box('SPY since then', signed(end('spy'), 1), 'QQQ ' + signed(end('qqq'), 1)) + box('Ahead of SPY', signed(ahead, 1), 'The number that matters')
+        : box('Account', 'Starts at the next close', '$' + int(v.money) + ' of pretend money')) +
+      (next ? box('Next check', shortDay(next), 'A few small checks a week') : '') +
       (c ? box('Full days of fund data', c.since ? 'Day ' + c.done + ' of ' + c.goal : 'Not started', c.since ? 'Since ' + shortDay(c.since) + '. Day ' + c.goal + ' is likely ' + day(c.likely) + '.' : 'The ' + c.goal + '-day clock starts once a full week runs with nothing to fix.') : '') + '</ul>' +
       '<div id="v-line"></div>' +
-      (w.versions ? '<h2>Orders for the next close</h2><p class="note">' + (v.start ? plural(w.versions, 'version') + ' checked' : 'Decided') + ' with prices through ' + shortDay(w.date) + '. ' + (v.start ? 'What ' + (w.versions === 1 ? 'it' : 'they') + ' will own after the close, as a share of ' + (w.versions === 1 ? 'its' : 'their') + ' money. ' : '') + Math.round(w.in_spy) + '% sits in SPY.</p><div id="v-wait"></div>' : '') +
+      '<h2>The three teams</h2><p class="note">Every ' + v.split_every + ' trading days the money is split again, and calmer teams get more of it.</p><div id="v-teams"></div>' +
+      (w.versions ? '<h2>Orders for the next close</h2><p class="note">' + (v.start ? plural(w.versions, 'mini-account') + ' checked' : 'Decided') + ' with prices through ' + shortDay(w.date) + '. Share is of all the money.</p><div id="v-wait"></div>' : '') +
       '<h2>What it owns</h2><div id="v-held"></div>' +
-      '<h2>What each check changed</h2><p class="note">x3 means 3 versions made the same trade.</p><div id="v-log"></div>' +
-      '<h2>The best stocks right now</h2><p class="note">The top 100 of ' + int(v.scored) + ' US stocks that tracked funds own, with prices through ' + shortDay(v.judged) + '. Each number is the stock\'s place among all of them, 100 is best. A high one that isn\'t owned is next in line, or its group is full.</p><div id="v-board"></div>' +
-      '<h2>The ' + n + ' versions</h2><p class="note">$' + int(v.money / n) + ' each. Nobody knows the best settings, so all of them run at once.</p><div id="v-all"></div>' +
-      '<h2>How it picks</h2><p class="note"><b>Prices:</b> how far a stock beat SPY over a year (skipping the last month) and over 6 months, and how far it is above its 200-day average. ' +
-      '<b>News:</b> how often big outlets named it inside their articles over 21 trading days, counting half as much. <b>Funds:</b> only stocks in the top half by how many active managers own them. ' +
-      'Then it buys from the top, with no more than 3 or 4 stocks that move alike. Buying and selling cost ' + v.cost + '%. News through ' + shortDay(v.news_through) + ', manager counts through ' + esc(v.managers_through) + '.</p>' +
-      '<p class="note">Tested on 2020 to 2026 it made about 21.6% a year against 14.4% for SPY, and at its worst was down 35%. The rules were picked knowing those years, so only what happens from here on counts. Not investment advice.</p>');
+      '<h2>What each check changed</h2><p class="note">x3 means 3 of the team\'s 24 mini-accounts made the same trade.</p><div id="v-log"></div>' +
+      '<h2>Each team\'s favorites right now</h2><p class="note">Out of ' + int(v.scored) + ' US stocks that tracked funds own, with prices through ' + shortDay(v.judged) + '. Each number is the stock\'s place among all of them, 100 is best. One that isn\'t owned is next in line, or too many like it are owned already.</p>' +
+      '<div class="periods" role="group" aria-label="Team" id="v-pick">' + v.teams.map((x, i) => '<button type="button" data-k="' + x.key + '" aria-pressed="' + !i + '">' + NAME[x.key] + '</button>').join('') + '</div><p class="note" id="v-long"></p><div id="v-board"></div>' +
+      '<h2>How it works</h2><p class="note">All three teams only buy stocks among the 60% that the most active managers own. Nobody knows the best settings, so each team is split into 24 mini-accounts with 10, 20 or 30 stocks, at most 3 or 4 that move alike, checked every 21 or 42 trading days. ' +
+      'A stock more of them pick is a bigger position. Buying and selling cost ' + v.cost + '%. News through ' + shortDay(v.news_through) + ', manager reports through ' + esc(v.managers_through) + '.</p>' +
+      '<p class="note">Tested on 2020 to 2026 it made about 21.4% a year against 14.4% for SPY. It fell a bit more than SPY did in March 2020, and lost to SPY in about 3 of every 10 quarters. The rules were picked knowing those years, so only what happens from here on counts. Not investment advice.</p>');
     if (v.start && v.lines.account.length > 1) lineChart(main.querySelector('#v-line'), [{name: 'Pretend account', short: 'Account', color: FUND_COLORS[0], points: v.lines.account},
       {name: BENCH.SPY.label, short: 'SPY', color: BENCH.SPY.color, dash: BENCH.SPY.dash, points: v.lines.spy},
       {name: BENCH.QQQ.label, short: 'QQQ', color: BENCH.QQQ.color, dash: BENCH.QQQ.dash, points: v.lines.qqq}], {fmt: (x) => signed(x, 1), zero: true, label: 'Pretend account against the market'});
-    const pct = (x) => x.toFixed(1) + '%';
+    mount('#v-teams', table([
+      {key: 'key', label: 'Team', render: (x) => '<b>' + NAME[x.key] + '</b><span class="sub" style="white-space:normal;display:block;max-width:300px">' + esc(x.why) + '</span>'},
+      {key: 'share', label: 'Share of the money', num: true, render: (x) => pct(x.share)},
+      {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
+      {key: 'owns', label: 'Stocks', num: true, cls: 'hide-sm'},
+      {key: 'next', label: 'Next check', cls: 'hide-sm', render: (x) => x.next ? shortDay(x.next) : dash}], v.teams, {}));
     const trend = {key: 'trend', label: 'Trend', cls: 'hide-sm', render: (x) => esc(x.trend || '-')};
-    if (w.versions) mount('#v-wait', table([
-      {key: 'ticker', label: 'Stock', render: stock}, trend,
-      {key: 'votes', label: 'Versions', num: true, render: (x) => x.votes + ' of ' + w.versions},
-      {key: 'share', label: 'Share', num: true, render: (x) => pct(x.share)}], w.stocks, {sort: 'share', page: 40}));
+    const who = {key: 'votes', label: 'Picked by', sortValue: count, render: team};
+    if (w.versions) mount('#v-wait', table([{key: 'ticker', label: 'Stock', render: stock}, trend, who,
+      {key: 'share', label: 'Share', num: true, render: (x) => pct(x.share)}], w.stocks, {sort: 'share', page: 25}));
     if (!v.held.length) main.querySelector('#v-held').innerHTML = '<p class="empty-sm">Nothing yet. The first orders fill at the next close.</p>';
-    else mount('#v-held', table([
-      {key: 'ticker', label: 'Stock', render: stock}, trend,
-      {key: 'votes', label: 'Versions', num: true, render: (x) => x.votes + ' of ' + n},
+    else mount('#v-held', table([{key: 'ticker', label: 'Stock', render: stock}, trend, who,
       {key: 'share', label: 'Share', num: true, render: (x) => pct(x.share)},
-      {key: 'since', label: 'Since', render: (x) => shortDay(x.since)},
-      {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
-      {key: 'place', label: 'Place now', num: true, render: (x) => x.place == null ? dash : x.place.toFixed(1)}], v.held, {sort: 'share', page: 60}));
+      {key: 'since', label: 'Since', cls: 'hide-sm', render: (x) => shortDay(x.since)},
+      {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)}], v.held, {sort: 'share', page: 30}));
     mount('#v-log', table([
-      {key: 'date', label: 'Day', render: (x) => shortDay(x.date) + '<span class="sub">' + plural(x.versions, 'version') + '</span>'},
+      {key: 'date', label: 'Day', render: (x) => shortDay(x.date) + '<span class="sub">' + NAME[x.team] + ', ' + x.versions + ' checked</span>'},
       {key: 'bought', label: 'Bought', sortValue: (x) => x.bought.length, render: (x) => list(x.bought)},
-      {key: 'sold', label: 'Sold', sortValue: (x) => x.sold.length, render: (x) => list(x.sold)}], v.changes, {page: 10}));
-    mount('#v-board', table([
-      {key: 'ticker', label: 'Stock', render: (x) => stock(x) + (x.owned ? '<span class="sub">owned</span>' : '')}, trend,
-      {key: 'place', label: 'Overall', num: true, render: (x) => '<b>' + x.place.toFixed(1) + '</b>'},
-      {key: 'year', label: '1 year', num: true}, {key: 'half', label: '6 months', num: true}, {key: 'above', label: '200 days', num: true, cls: 'hide-sm'},
-      {key: 'news', label: 'News', num: true}, {key: 'managers', label: 'Managers', num: true, cls: 'hide-sm'}], v.board, {sort: 'place', page: 25}));
-    mount('#v-all', table([
-      {key: 'stocks', label: 'Stocks', num: true}, {key: 'group', label: 'Most that move alike', num: true},
-      {key: 'every', label: 'Checks every', num: true, render: (x) => x.every + ' days'},
-      {key: 'keep', label: 'Keeps while in top', num: true, render: (x) => x.keep + '%'},
-      {key: 'ret', label: 'Made', num: true, render: (x) => pts(x.ret)},
-      {key: 'next', label: 'Next check', render: (x) => x.next ? shortDay(x.next) : dash}], v.versions, {page: 24}));
+      {key: 'sold', label: 'Sold', sortValue: (x) => x.sold.length, render: (x) => list(x.sold)}], v.changes, {page: 9}));
+    const draw = (k) => {
+      const t = v.teams.find((x) => x.key === k);
+      main.querySelector('#v-long').textContent = LONG[k];
+      mount('#v-board', table([{key: 'ticker', label: 'Stock', render: (x) => stock(x) + (x.owned ? '<span class="sub">owned</span>' : '')}, trend,
+        {key: 'place', label: 'Overall', num: true, render: (x) => '<b>' + x.place.toFixed(1) + '</b>'},
+        ...PARTS[k].map((label, i) => ({key: 'p' + i, label, num: true, cls: i > 1 ? 'hide-sm' : '', sortValue: (x) => x.parts[i], render: (x) => x.parts[i]}))], t.board, {sort: 'place', page: 15}));
+    };
+    main.querySelector('#v-pick').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b) { main.querySelectorAll('#v-pick button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.k); }
+    };
+    draw(v.teams[0].key);
   }
 
   /* "Paused" under a page's first lines, when its strategy is not being tested right now (collector/paused.py) */

@@ -881,7 +881,7 @@ def build():
         trend_list.previous(os.path.join(DOCS, "trend_list.json"))))
     # The second pretend account, on those trends (collector/niches.py). After the list, so it uses today's.
     paper_page("niches.json", lambda: trends.build(t_funds, t_dates, niches))
-    # The 24-vote account: the one being tested, everything above is paused (collector/votes.py, collector/paused.py).
+    # The three-team account: the one being tested, everything above is paused (collector/votes.py, collector/paused.py).
     paper_page("votes.json", lambda: votes.build(trends.coverage(t_funds, t_dates)))
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:

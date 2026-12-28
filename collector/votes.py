@@ -1,30 +1,33 @@
-"""The 24-vote account: the pretend account being tested from Dec 27, 2026 on. Everything else is paused
-(collector/paused.py).
+"""The pretend account being tested: three teams, 72 votes (started Dec 27, 2026, instead of the 24 votes it grew out
+of). Every other strategy is paused (collector/paused.py).
 
-HOW IT PICKS. Every US stock a tracked fund owns gets a score from the three kinds of data here:
-  prices   how far it beat SPY over a year (skipping the last month), over 6 months, and how far it is
-           above its own 200-day average. Each is a rank from worst to best; the three are averaged.
-  news     how often big outlets named it inside their articles over 21 trading days (company_news.py),
-           ranked the same way, counting half as much as prices.
-  funds    only stocks in the top half by number of active managers that own them (managers.py).
-Then it buys from the top. The 300 best are sorted into 15 groups of stocks that move together, and no
-version owns more than 3 or 4 from one group, so it can't turn into one big bet.
+THREE TEAMS. Each looks at the US stocks tracked funds own, only the 60% with the most active managers, and
+buys for its own reason. They are good at different times, which is the point: one is often up while another is cold.
+  strength   it is already climbing: how far it beat SPY over a year (skipping the last month) and over 6 months, and
+             how far it is above its own 200-day average, plus half as much for being in the news
+  fame       big outlets keep naming it inside their articles, over 21 trading days (company_news.py). Between stocks
+             named equally often, the stronger one goes first
+  managers   managers act out of character: more of them than usual buy it, buy it for the first time, bet bigger
+             than usual on it, and let it grow as a part of their fund (managers.py)
 
-24 VERSIONS. Nobody knows the best settings, so it runs 24 at once, $500 each: 10, 20 or 30 stocks; at most
-3 or 4 from a group; checked every 21 or 42 trading days; and a stock is kept until it falls out of the top
-30% or the top 15%. A stock most versions own is a bigger position. When a version's picks have been swinging a
-lot against SPY, part of its money sits in SPY instead.
+24 VERSIONS OF EACH. Nobody knows the best settings, so every team runs 24 at once: 10, 20 or 30 stocks; at most 3 or 4
+from one group of stocks that move together (the team's 300 best are sorted into 15 groups); checked every 21 or
+42 trading days; and a stock is kept until it falls out of the top 30% or the top 15%.
+
+CALM TEAMS GET MORE. On the first day and every 63 trading days after, the money is split again: a team whose stocks have
+swung half as much against SPY over 126 trading days gets twice as much.
 
 WHEN. All versions buy on the first day. After that their checks are spread out, a few a week. Decided from
 one day's closes and news, filled at the first close after the tracker had the data, at 0.15% of whatever
 is traded. If something it needs is missing, it waits, and after three trading days papercheck.py turns
 the run red.
 
-  data/paper/votes.csv    one row per version and check, never changed afterwards
+  data/paper/teams.csv         one row per version and check, never changed afterwards
+  data/paper/team_money.csv    how the money was split, one row each time
 
-TESTED Feb 2020 to Dec 2026: about 21.6% a year against 14.4% for SPY, with a worst drop of 35%. All 24
-versions beat SPY. The rules were chosen with those years in view, so what counts is what happens from here.
-Plain Python, no AI, no real money.
+TESTED Feb 2020 to Dec 2026: about 21.4% a year against 14.4% for SPY with manager reports as late as they really are,
+ahead in six of the seven years and level with it in 2023. At 5 months late it was about 18%, which is why old reports
+are an alarm. The rules were chosen with those years in view, so what counts is what happens from here. Plain Python, no AI, no real money.
 """
 import bisect
 import csv
@@ -40,8 +43,11 @@ from collector import common, company_news, managers, market, prices, trends
 from collector.headlines import core_name
 from collector.health import trading_days
 
-LEDGER = os.path.join(common.DATA, "paper", "votes.csv")
-COLUMNS = ["date", "known_at", "version", "in_picks", "stocks"]
+LEDGER = os.path.join(common.DATA, "paper", "teams.csv")
+SPLITS = os.path.join(common.DATA, "paper", "team_money.csv")
+COLUMNS = ["date", "known_at", "team", "version", "stocks"]
+TEAMS = {"strength": "Already climbing", "fame": "Big outlets keep naming it", "managers": "Managers act out of character"}
+SPLIT_COLUMNS = ["date", "known_at", *TEAMS]
 STOCKS = os.path.join(common.DATA, "labels", "trend_stocks.csv")
 HISTORY = (os.path.join(market.ROOT, "history", "us_stocks_2y.csv.xz"), os.path.join(market.ROOT, "history", "us_stocks_2y_more.csv.xz"))
 MONEY, COST = 12000.0, 0.0015
@@ -49,15 +55,17 @@ START = "2026-12-24"                 # the first day it could decide
 PRICE, DOLLARS = 5.0, 5e6            # a stock must cost more than this, and trade more than this on a usual day
 BUY_AT = 0.85                        # only stocks ahead of 85% of the others are bought
 TOP, GROUPS = 300, 15
-SWING = 0.10                         # the most the picks may swing against SPY in a year before money moves to SPY
+SPLIT_EVERY, CALM_DAYS = 63, 126      # the money is split again this often, by how calm each team was over these days
 NEWS_DAYS, YEAR = 21, 252
 ENOUGH, NEWS_GAP = 1200, 5           # it waits if fewer stocks can be scored, or more news days are missing
+WIDE = 0.6                           # the share of stocks, by number of managers, that may be bought: about 1,100, as many as in the test
+UNUSUAL = ("first_time", "more_buyers", "bigger_bet", "conviction")
 WAIT = 3                             # trading days it waits for a day's news before going on without
-OLD = 9                              # months after which the manager counts are too old
-VERSIONS = [{"key": f"{n}-{g}-{e}-{round(k * 100)}", "stocks": n, "group": g, "every": e, "keep": k}
-            for e in (21, 42) for n in (10, 20, 30) for g in (3, 4) for k in (0.7, 0.85)]
-for i, v in enumerate(VERSIONS):     # days after the start on which it checks again: spread evenly
+OLD = 6                              # months after which the manager counts are too old
+SETTINGS = [{"stocks": n, "group": g, "every": e, "keep": k} for e in (21, 42) for n in (10, 20, 30) for g in (3, 4) for k in (0.7, 0.85)]
+for i, v in enumerate(SETTINGS):     # days after the start on which it checks again: spread evenly
     v["first"] = v["every"] // 2 + round(i % 12 * v["every"] / 12)
+VERSIONS = [dict(v, team=t, key=f"{t} {v['stocks']}-{v['group']}-{v['every']}-{round(v['keep'] * 100)}") for t in TEAMS for v in SETTINGS]
 BY_KEY = {v["key"]: v for v in VERSIONS}
 
 
@@ -78,16 +86,18 @@ def back_sum(c, t, k):
 
 
 def day_score(t, w):
-    """Every stock's place at the close of day t, 0 (worst) to 1 (best), and the parts it is made of.
+    """({team: every stock's place at the close of day t, 0 (worst) to 1 (best)}, the parts they are made of).
     w: what world() returns."""
     c, lv = w["beat"], w["log"]
     ok = w["real"][t]
     part = {"year": back_sum(c, t - 21, YEAR - 21), "half": back_sum(c, t, 126), "above": lv[t] - lv[t - 199:t + 1].mean(axis=0),
-            "news": w["drops"](t), "managers": np.log1p(w["managers"])}
+            "news": w["drops"](t), "managers": np.log1p(w["managers"]["managers"])}
     r = {k: np.nan_to_num(rank(v, ok) - 0.5) for k, v in part.items()}
-    s = (r["year"] + r["half"] + r["above"]) / 3 + r["news"] / 2
-    s = np.where(r["managers"] < 0, -9.0, s)
-    return np.nan_to_num(rank(s, ok), nan=-1.0), r
+    wide = ok & (r["managers"] >= 0.5 - WIDE)
+    for k in UNUSUAL:
+        r[k] = np.nan_to_num(rank(w["managers"][k], wide) - 0.5)
+    raw = {"strength": (r["year"] + r["half"] + r["above"]) / 3 + r["news"] / 2, "fame": r["news"] + 1e-4 * (r["year"] + r["half"] + r["above"]), "managers": sum(r[k] for k in UNUSUAL)}
+    return {k: np.nan_to_num(rank(np.where(wide, x, -9.0), ok), nan=-1.0) for k, x in raw.items()}, r
 
 
 def ward(d, k):
@@ -141,12 +151,21 @@ def choose(v, held, q, group):
     return out
 
 
-def share(picks, t, w):
-    """How much of a version's money goes in its picks. The rest sits in SPY."""
-    if not picks:
-        return 0.0
-    x = w["ret"][t - 62:t + 1, picks].mean(axis=1) - w["spy"][t - 62:t + 1]
-    return float(min(1.0, SWING / (x.std() * 252 ** 0.5 + 1e-9)))
+def split(plan, t, w):
+    """{team: its share of the money}. plan: {version: [stocks]} as decided. The calmer a team's stocks have been against
+    SPY, the more it gets."""
+    swing = {}
+    for team in TEAMS:
+        weight = np.zeros(len(w["symbols"]))
+        for v in VERSIONS:
+            picks = [w["index"][s] for s in plan.get(v["key"], ()) if s in w["index"]] if v["team"] == team else []
+            if picks:
+                weight[picks] += 1 / len(picks)
+        if weight.any():
+            x = w["ret"][t - CALM_DAYS + 1:t + 1] @ (weight / weight.sum()) - w["spy"][t - CALM_DAYS + 1:t + 1]
+            swing[team] = max(float(x.std()), 1e-6)
+    calm = {k: 1 / swing.get(k, max(swing.values(), default=1.0)) for k in TEAMS}
+    return {k: v / sum(calm.values()) for k, v in calm.items()}
 
 
 # ---------------------------------------------------------------- what goes in
@@ -227,7 +246,7 @@ def world(days, names, lv, raw, spy, drops, held_by, extra=()):
             return self[t]
     return {"symbols": syms, "index": index, "days": days, "real": Real(), "beat": np.cumsum(beat, axis=0), "log": np.cumsum(np.log1p(ret), axis=0),
             "alike": np.log1p(np.clip(ret, -0.5, 1)) - np.log1p(spy_ret)[:, None], "ret": ret, "spy": spy_ret, "val": val, "have": have, "drops": named,
-            "managers": np.array([held_by.get(s, 0) for s in syms], float)}
+            "managers": {k: np.array([held_by.get(s, {}).get(k, 0) for s in syms], float) for k in managers.COLUMNS[1:6]}}
 
 
 def news_gap(day, before, drops):
@@ -266,50 +285,78 @@ def pick_day(days, ready, drops):
 def decide(t, w, rows, start):
     """The checks due on day t: [ledger rows without known_at]."""
     q, _ = day_score(t, w)
-    group, out, day = groups(q, t, w), [], w["days"][t]
+    group, out, day = {}, [], w["days"][t]
     for v in VERSIONS:
         mine = [r for r in rows if r["version"] == v["key"]]
         if not due(v, [r["date"] for r in mine], start or day, day):
             continue
+        k = v["team"]
+        if k not in group:
+            group[k] = groups(q[k], t, w)
         held = [w["index"][s] for s in (mine[-1]["stocks"].split() if mine else []) if s in w["index"]]
-        picks = choose(v, held, q, group)
-        out.append({"date": day, "version": v["key"], "in_picks": round(share(picks, t, w), 4), "stocks": " ".join(w["symbols"][i] for i in picks)})
+        picks = choose(v, held, q[k], group[k])
+        out.append({"date": day, "team": k, "version": v["key"], "stocks": " ".join(w["symbols"][i] for i in picks)})
     return out
 
 
+def split_due(splits, start, day):
+    """Is it time to split the money again?"""
+    n = lambda d: len(trading_days(start, d)) - 1
+    return not splits or n(day) // SPLIT_EVERY > n(max(r["date"] for r in splits)) // SPLIT_EVERY
+
+
 # ---------------------------------------------------------------- the account
-def replay(rows, days, val, spy, upto):
+def replay(rows, splits, days, val, spy, upto):
     """Plays the ledger through real closes. val: ticker -> value of $1 on every day.
-    Returns ({version: what it owns}, [(day, worth of everything)], orders still waiting)."""
-    todo, waiting = defaultdict(list), []
+    Returns ({version: what it owns}, [(day, worth of everything)], orders still waiting, {team: value of $1 on every day})."""
+    todo, money, waiting = defaultdict(list), defaultdict(list), []
     for r in rows:
         d = prices.first_close(r["known_at"], days)
         (todo[d] if d and d <= upto else waiting).append(r)
+    for r in splits:
+        d = prices.first_close(r["known_at"], days)
+        if d and d <= upto:
+            money[d].append(r)
     if not todo:
-        return {}, [], waiting
+        return {}, [], waiting, {}
     start, end = days.index(min(todo)), days.index(upto) + 1
     each = MONEY / len(VERSIONS)
-    own = {v["key"]: {"cash": each, "at": start, "in": {}, "since": {}} for v in VERSIONS}      # in: ticker -> dollars when last traded
+    own = {v["key"]: {"team": v["team"], "cash": each, "at": start, "in": {}, "since": {}} for v in VERSIONS}      # in: ticker -> dollars when last traded
 
     def now(p, t):
         parts = {s: x * val[s][t] / val[s][p["at"]] if s in val and val[s][p["at"]] > 0 else x for s, x in p["in"].items()}
         return parts, p["cash"] * spy[t] / spy[p["at"]]
-    path = []
+    worth = lambda p, t: sum(now(p, t)[0].values()) + now(p, t)[1]
+    team = lambda t: {k: sum(worth(p, t) for p in own.values() if p["team"] == k) for k in TEAMS}
+    path, line, was = [], {k: [] for k in TEAMS}, team(start)
     for t in range(start, end):
+        before = team(t)
+        grown = {k: before[k] / was[k] for k in TEAMS}
         for r in sorted(todo.get(days[t], ()), key=lambda r: r["date"]):
             p = own[r["version"]]
             parts, idle = now(p, t)
-            total, picks, x = sum(parts.values()) + idle, r["stocks"].split(), float(r["in_picks"])
-            want = {s: total * x / len(picks) for s in picks}
-            left = total * (1 - x) if picks else total
-            traded = sum(abs(want.get(s, 0) - parts.get(s, 0)) for s in set(want) | set(parts)) + (abs(left - idle) if p["since"] or p["in"] else left)
+            total, picks = sum(parts.values()) + idle, r["stocks"].split()
+            want = {s: total / len(picks) for s in picks}
+            left = 0.0 if picks else total               # nothing to buy: the money sits in SPY
+            traded = sum(abs(want.get(s, 0) - parts.get(s, 0)) for s in set(want) | set(parts)) + (abs(left - idle) if p["in"] else left)
             cut = 1 - COST * traded / total
             p.update({"in": {s: v * cut for s, v in want.items()}, "cash": left * cut, "at": t, "since": {s: p["since"].get(s, days[t]) for s in picks}})
-        path.append((days[t], sum(sum(a.values()) + b for a, b in (now(p, t) for p in own.values()))))
+        was = team(t)
+        for k in TEAMS:                                  # a team's own result: what its stocks made, less its trading
+            line[k].append((line[k][-1] if line[k] else 1.0) * grown[k] * was[k] / before[k])
+        for r in sorted(money.get(days[t], ()), key=lambda r: r["date"]):
+            total = sum(was.values())
+            goal = {k: total * float(r[k]) for k in TEAMS}
+            cut = 1 - COST * sum(abs(goal[k] - was[k]) for k in TEAMS) / total
+            for p in own.values():
+                f = goal[p["team"]] / was[p["team"]] * cut
+                p.update({"in": {s: v * f for s, v in now(p, t)[0].items()}, "cash": now(p, t)[1] * f, "at": t})
+            was = team(t)
+        path.append((days[t], sum(was.values())))
     for p in own.values():
         p["parts"], p["idle"] = now(p, end - 1)
         p["worth"] = sum(p["parts"].values()) + p["idle"]
-    return own, path, waiting
+    return own, path, waiting, line
 
 
 def ready_problem(w, t, drops, through):
@@ -357,7 +404,6 @@ def load(rows):
     days = [d for d in days if not hole or d < hole]
     b = {s: trends._filled(a) for s, a in trends.grid(bench, days).items()}
     held_by, through = managers.saved()
-    held_by = {s: v["managers"] for s, v in held_by.items()}
     was, drops = carried(names), {}
     for d, by in company_news.saved().items():
         drops[d] = {}
@@ -365,7 +411,7 @@ def load(rows):
             s = was.get(s, s)
             drops[d][s] = drops[d].get(s, 0) + n
     for old, new in was.items():
-        held_by[new] = max(held_by.get(new, 0), held_by.get(old, 0))
+        held_by[new] = max((held_by.get(x, {}) for x in (new, old)), key=lambda v: v.get("managers", 0))
     raw = _raw(set(names) | extra | set(was))
     for old, new in was.items():
         raw[new] = {**raw.get(old, {}), **raw.get(new, {})}
@@ -377,22 +423,29 @@ def load(rows):
 
 
 def build(coverage=None):
-    """Records the checks that are due, then plays the account. Returns docs/data/votes.json."""
+    """Records the checks and the money split that are due, then plays the account. Returns docs/data/votes.json."""
     rows, w, days, spy, qqq, ready, drops, through = load(market._read(LEDGER))
+    splits = market._read(SPLITS)
     t = pick_day(days, ready, drops)
-    start, last = min((r["date"] for r in rows), default=None), max((r["date"] for r in rows), default="")
+    start, last = min((r["date"] for r in rows), default=None), max((r["date"] for r in rows + splits), default="")
     problem = ready_problem(w, t, drops, through)
     if not problem and days[t] >= max(last, START):
         new = [dict(r, known_at=common.COLLECTED_AT) for r in decide(t, w, rows, start)]
-        market._append(LEDGER, COLUMNS, new)
         rows += new
-    return dict(page(rows, w, days, spy, qqq, ready, t, drops, through, problem), coverage=coverage)
+        money = []
+        if split_due(splits, start or days[t], days[t]):
+            plan = {r["version"]: r["stocks"].split() for r in rows}
+            money = [{"date": days[t], "known_at": common.COLLECTED_AT, **{k: round(v, 4) for k, v in split(plan, t, w).items()}}]
+        market._append(LEDGER, COLUMNS, new)
+        market._append(SPLITS, SPLIT_COLUMNS, money)
+        splits += money
+    return dict(page(rows, splits, w, days, spy, qqq, ready, t, drops, through, problem), coverage=coverage)
 
 
-def page(rows, w, days, spy, qqq, ready, t, drops, through, problem):
+def page(rows, splits, w, days, spy, qqq, ready, t, drops, through, problem):
     r2 = lambda v: round(float(v), 2)
     val = {s: w["val"][:, j] for s, j in w["index"].items()}
-    own, path, waiting = replay(rows, days, val, spy, days[ready])
+    own, path, waiting, line = replay(rows, splits, days, val, spy, days[ready])
     about = listed()
     who = lambda s: {"ticker": s, "name": about.get(s, {}).get("name", ""), "trend": about.get(s, {}).get("trend", ""), "id": about.get(s, {}).get("id", "")}
     total = path[-1][1] if path else MONEY
@@ -402,53 +455,51 @@ def page(rows, w, days, spy, qqq, ready, t, drops, through, problem):
         i0 = days.index(start)
         for name, a in (("spy", spy), ("qqq", qqq)):
             lines[name] = [[days[i], r2((a[i] / a[i0] - 1) * 100)] for i in range(i0, ready + 1)]
+        for k in TEAMS:
+            lines[k] = [[d, r2((v - 1) * 100)] for (d, _), v in zip(path, line[k])]
     q, parts = day_score(t, w)
-    # What every version has decided to own, filled or not
-    plan, before = {}, {}
-    for r in rows:
-        if r["version"] in plan:
-            before[r["version"]] = plan[r["version"]]
-        plan[r["version"]] = r
-    votes, money, since = defaultdict(int), defaultdict(float), {}
-    for p in own.values():
-        for s, v in p["parts"].items():
-            votes[s] += 1
-            money[s] += v
-            since[s] = min(p["since"][s], since.get(s, "9"))
-    held = [dict(who(s), votes=votes[s], share=r2(money[s] / total * 100), since=since[s], ret=r2((val[s][ready] / val[s][days.index(since[s])] - 1) * 100),
-                 place=round(float(q[w["index"][s]]) * 100, 1) if q[w["index"][s]] >= 0 else None) for s in sorted(money, key=lambda s: -money[s])]
-    order = defaultdict(lambda: [0, 0.0])
+    plan = {r["version"]: r for r in rows}               # what every version has decided to own, filled or not
+    votes, money, since = defaultdict(lambda: defaultdict(int)), defaultdict(float), {}
+    for v in VERSIONS:
+        for s, x in own.get(v["key"], {}).get("parts", {}).items():
+            votes[s][v["team"]] += 1
+            money[s] += x
+            since[s] = min(own[v["key"]]["since"][s], since.get(s, "9"))
+    held = [dict(who(s), votes=votes[s], share=r2(money[s] / total * 100), since=since[s], ret=r2((val[s][ready] / val[s][days.index(since[s])] - 1) * 100))
+            for s in sorted(money, key=lambda s: -money[s])]
+    part = splits[-1] if splits else {k: 1 / len(TEAMS) for k in TEAMS}
+    waits = {k: sum(r["team"] == k for r in waiting) for k in TEAMS}
+    order = defaultdict(lambda: [defaultdict(int), 0.0])
     for r in waiting:
         for s in r["stocks"].split():
-            order[s][0] += 1
-            order[s][1] += float(r["in_picks"]) / len(r["stocks"].split()) / len(VERSIONS)
+            order[s][0][r["team"]] += 1
+            order[s][1] += float(part[r["team"]]) / len(SETTINGS) / len(r["stocks"].split())      # of all the money
     # Every past check: what came in and what went out
-    log, mine = [], {}
+    log, mine = defaultdict(lambda: [0, defaultdict(int), defaultdict(int)]), {}
     for r in sorted(rows, key=lambda r: r["date"]):
-        old, new = set(mine.get(r["version"], ())), set(r["stocks"].split())
-        log.append((r["date"], r["version"], new - old, old - new))
+        old, new, x = set(mine.get(r["version"], ())), set(r["stocks"].split()), log[r["date"], r["team"]]
+        x[0] += 1
+        for s in new - old:
+            x[1][s] += 1
+        for s in old - new:
+            x[2][s] += 1
         mine[r["version"]] = new
-    changes = []
-    for d in sorted({x[0] for x in log}, reverse=True):
-        got, gone = defaultdict(int), defaultdict(int)
-        for _, _, a, b in (x for x in log if x[0] == d):
-            for s in a:
-                got[s] += 1
-            for s in b:
-                gone[s] += 1
-        top = lambda c: [[s, n] for s, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))]
-        changes.append({"date": d, "versions": sum(x[0] == d for x in log), "bought": top(got), "sold": top(gone)})
-    taken = {s for r in plan.values() for s in r["stocks"].split()}
-    best = [i for i in np.argsort(-q, kind="stable").tolist() if q[i] >= 0]
-    board = [dict(who(w["symbols"][i]), place=round(float(q[i]) * 100, 1), owned=w["symbols"][i] in taken,
-                  **{k: round((float(parts[k][i]) + 0.5) * 100) for k in ("year", "half", "above", "news", "managers")}) for i in best[:100]]
+    top = lambda c: [[s, n] for s, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))]
+    changes = [{"date": d, "team": k, "versions": x[0], "bought": top(x[1]), "sold": top(x[2])} for (d, k), x in sorted(log.items(), key=lambda x: (x[0][0], -list(TEAMS).index(x[0][1])), reverse=True)]
+    taken = {k: {s for v, r in plan.items() if r["team"] == k for s in r["stocks"].split()} for k in TEAMS}
     begin = min((r["date"] for r in rows), default=None)
     done = lambda k: [r["date"] for r in rows if r["version"] == k]
+    nexts = {v["key"]: next_check(v, done(v["key"]), begin, days[t]) for v in VERSIONS if done(v["key"])}
+    worth = {k: sum(p["worth"] for p in own.values() if p["team"] == k) for k in TEAMS}
+    best = lambda k: [i for i in np.argsort(-q[k], kind="stable").tolist() if q[k][i] >= BUY_AT][:40]
+    show = {"strength": ("year", "half", "above", "news"), "fame": ("news",), "managers": UNUSUAL}
     return {"through": days[ready], "judged": days[t], "start": start, "money": MONEY, "value": r2(total), "cost": COST * 100, "lines": lines,
-            "in_spy": r2(sum(p["idle"] for p in own.values()) / total * 100) if own else None, "held": held, "problem": problem,
-            "waiting": {"date": max((r["date"] for r in waiting), default=None), "versions": len(waiting), "in_spy": r2((1 - sum(o[1] for o in order.values()) * len(VERSIONS) / max(len(waiting), 1)) * 100),
-                        "stocks": [dict(who(s), votes=n, share=r2(x * 100 * len(VERSIONS) / len(waiting))) for s, (n, x) in sorted(order.items(), key=lambda o: (-o[1][1], o[0]))]},
-            "versions": [dict({k: v[k] for k in ("key", "stocks", "group", "every")}, keep=round((1 - v["keep"]) * 100), owns=len(plan[v["key"]]["stocks"].split()) if v["key"] in plan else 0,
-                              ret=r2((own[v["key"]]["worth"] / (MONEY / len(VERSIONS)) - 1) * 100) if own else None,
-                              next=next_check(v, done(v["key"]), begin, days[t]) if done(v["key"]) else None) for v in VERSIONS],
-            "changes": changes[:40], "board": board, "scored": int(w["real"][t].sum()), "news_through": max(drops, default=None), "managers_through": through}
+            "in_spy": r2(sum(p["idle"] for p in own.values()) / total * 100) if own else None, "held": held, "problem": problem, "versions": len(VERSIONS),
+            "waiting": {"date": max((r["date"] for r in waiting), default=None), "versions": len(waiting), "teams": waits,
+                        "stocks": [dict(who(s), votes=n, share=r2(x * 100)) for s, (n, x) in sorted(order.items(), key=lambda o: (-o[1][1], o[0]))]},
+            "teams": [{"key": k, "why": why, "share": r2(worth[k] / total * 100 if own else float(part[k]) * 100), "ret": lines[k][-1][1] if start else None, "owns": len(taken[k]),
+                       "next": min((d for v, d in nexts.items() if BY_KEY[v]["team"] == k), default=None),
+                       "board": [dict(who(w["symbols"][i]), place=round(float(q[k][i]) * 100, 1), owned=w["symbols"][i] in taken[k],
+                                      parts=[round((float(parts[c][i]) + 0.5) * 100) for c in show[k]]) for i in best(k)]} for k, why in TEAMS.items()],
+            "splits": [[r["date"], *(r2(float(r[k]) * 100) for k in TEAMS)] for r in splits], "split_every": SPLIT_EVERY,
+            "changes": changes[:60], "scored": int(w["real"][t].sum()), "news_through": max(drops, default=None), "managers_through": through}

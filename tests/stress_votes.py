@@ -1,4 +1,4 @@
-"""Stress test for the 24-vote account, the one being tested. Run:  python tests/stress_votes.py 1 2
+"""Stress test for the three-team account, the one being tested. Run:  python tests/stress_votes.py 1 2
 
 A made-up market where every right answer is known, and the tracker's real code (prices, company news, picks,
 account, alarms) run on it up to four times a day for 70 trading days while things break: news files that come
@@ -69,6 +69,7 @@ class Market(World):
             for x in self.days:
                 self.bars[a][x]["volume"], self.bars[b][x]["volume"] = 5 * 10 ** 7, 5 * 10 ** 5
         self.managers = {s: int(rnd.lognormvariate(4, 1)) for s in self.stocks}
+        self.odd = [{s: [round(rnd.gauss(0, 1), 4) for _ in votes.UNUSUAL] for s in self.stocks} for _ in range(3)]       # what managers do: changes twice
         loud = {s: rnd.choice([0, 0, 0, 0, 0.05, 0.2, 1, 4]) for s in self.stocks}
         self.news, day = {}, dt.date(2026, 11, 1)
         while day.isoformat() <= LAST:
@@ -109,16 +110,21 @@ class Market(World):
         return out
 
 
+def phase(day):
+    return (day >= "2027-02-01") + (day >= "2027-03-10")
+
+
 def simulate(seed):
     w, rnd, tmp = Market(seed), random.Random(seed + 500), tempfile.mkdtemp()
     data = os.path.join(tmp, "data")
     for x in ("paper", "labels", "market/history", "market/etf", "sec_funds"):
         os.makedirs(os.path.join(data, x))
     keep = {(o, k): getattr(o, k) for o, k in [(common, "ROOT"), (common, "DATA"), (common, "COLLECTED_AT"), (market, "ROOT"), (market, "time"), (market, "stock_list"),
-            (market, "GAUGES"), (market.requests, "get"), (prices, "exchanges"), (trends, "HISTORY"), (votes, "LEDGER"), (votes, "STOCKS"), (votes, "HISTORY"),
+            (market, "GAUGES"), (market.requests, "get"), (prices, "exchanges"), (trends, "HISTORY"), (votes, "LEDGER"), (votes, "SPLITS"), (votes, "STOCKS"), (votes, "HISTORY"),
             (votes, "ENOUGH"), (votes, "TOP"), (company_news, "saved"), (managers, "saved")]}
     common.ROOT, common.DATA, market.ROOT = tmp, data, os.path.join(data, "market")
-    votes.LEDGER, votes.STOCKS = os.path.join(data, "paper", "votes.csv"), os.path.join(data, "labels", "trend_stocks.csv")
+    votes.SPLITS = os.path.join(data, "paper", "team_money.csv")
+    votes.LEDGER, votes.STOCKS = os.path.join(data, "paper", "teams.csv"), os.path.join(data, "labels", "trend_stocks.csv")
     votes.HISTORY = tuple(os.path.join(data, "market", "history", n) for n in ("a.csv.xz", "b.csv.xz"))
     trends.HISTORY, votes.ENOUGH, votes.TOP = votes.HISTORY[0], 150, 120
     folder, saved_news, saved_managers = os.path.join(data, "news"), keep[company_news, "saved"], keep[managers, "saved"]
@@ -137,7 +143,7 @@ def simulate(seed):
             csv.writer(f).writerows([["area", "trend", "ticker", "name", "on_the_list_since", "also_fits", "id", "us_ticker"]]
                                     + [["Area", "Trend", s, w.name(s).title() + " Inc", "", "", k, s] for s, k in sorted(held.items())])
         with open(os.path.join(data, "sec_funds", "managers.csv"), "w") as f:
-            f.write("ticker,managers,through\n" + "".join(f"{s},{w.managers[s]},2026-12\n" for s in w.stocks))        # under the first ticker, like the real file
+            f.write(",".join(managers.COLUMNS) + "\n" + "".join(",".join(map(str, [s, w.managers[s], *w.odd[phase(day.isoformat())][s], "2027-01"])) + "\n" for s in w.stocks))        # under the first ticker, like the real file
     half = set(rnd.sample(sorted(w.stocks), len(w.stocks) // 4))
     for path, mine in ((votes.HISTORY[0], [s for s in w.stocks if s not in half]), (votes.HISTORY[1], sorted(half))):
         with lzma.open(path, "wt", newline="") as f:
@@ -157,7 +163,7 @@ def simulate(seed):
         return Answer(*w.answer(s, dt.datetime.now(ET)))
     market.requests.get, clock = get, Clock()
     market.time = clock
-    page, before, runs, alarms, news_in, lists = None, "", 0, [], {}, {}
+    page, before, runs, alarms, news_in, lists = None, ["", ""], 0, [], {}, {}
     live = [x for x in w.days if FIRST <= x <= LAST]
     first_skip = rnd.randint(12, 40)
     skipped = set(rnd.sample(live[4:-6], 3)) | set(live[first_skip:first_skip + 3])        # and once three days in a row
@@ -186,15 +192,15 @@ def simulate(seed):
                         company_news.run(day, lambda d: w.news_file(d, at), folder, os.path.join(data, "labels"))
                     news_in[common.COLLECTED_AT] = set(company_news.saved())
                     page = votes.build()
-                    now = open(votes.LEDGER, newline="").read() if os.path.exists(votes.LEDGER) else ""
-                    check(now.startswith(before), f"{at}: an old row changed")
+                    now = [open(p, newline="").read() if os.path.exists(p) else "" for p in (votes.LEDGER, votes.SPLITS)]
+                    check(all(a.startswith(b) for a, b in zip(now, before)), f"{at}: an old row changed")
                     before = now
                     due = max(x for x in w.days if x < day.isoformat())
                     due = max((x for x in w.days if x < due), default=due)
                     alarms += [f"{at}: {x}" for x in papercheck.vote_problems(due, page) if not skipped & set(w.days[w.days.index(due) - 6:w.days.index(due) + 3])]
             day += dt.timedelta(1)
         check(not alarms, f"{len(alarms)} false alarms: {alarms[:3]}")
-        said = verify(w, page, market._read(votes.LEDGER), news_in, lists, skipped)
+        said = verify(w, page, market._read(votes.LEDGER), market._read(votes.SPLITS), news_in, lists, skipped)
         broken(page)
     finally:
         for (o, k), v in keep.items():
@@ -208,19 +214,24 @@ def broken(page):
     old, last = open(votes.LEDGER, newline="").read(), market._read(votes.LEDGER)[-1]
     for bad, word in ((dict(last), "twice"), (dict(last, date="2027-04-08", known_at="2027-04-08T15:00:00Z"), "before that day"),
                       (dict(last, date="2027-04-09", stocks=last["stocks"] + " " + " ".join(f"X{n}" for n in range(40))), "can't be right"),
-                      (dict(last, date="2027-04-09", in_picks="1.3"), "can't be right"), (dict(last, date="2027-04-09", stocks=""), "can't be right")):
+                      (dict(last, date="2027-04-09", team="fame" if last["team"] != "fame" else "strength"), "can't be right"), (dict(last, date="2027-04-09", stocks=""), "can't be right")):
         market._append(votes.LEDGER, votes.COLUMNS, [bad])
         check(any(word in x for x in papercheck.vote_problems("2027-04-08", page)), f"no alarm: {word}")
         open(votes.LEDGER, "w", newline="").write(old)
-    check(any("STALLED" in x for x in papercheck.vote_problems("2027-07-08", page)), "no alarm when it stalls")
+    check(any("STALLED, version" in x for x in papercheck.vote_problems("2027-07-08", page)), "no alarm when it stalls")
+    check(any("STALLED, the money" in x for x in papercheck.vote_problems("2027-07-08", page)), "no alarm when the money isn't split")
+    old = open(votes.SPLITS, newline="").read()
+    market._append(votes.SPLITS, votes.SPLIT_COLUMNS, [{"date": "2027-04-09", "known_at": "2027-04-09T23:00:00Z", "strength": 0.5, "fame": 0.6, "managers": 0.2}])
+    check(any("money split" in x for x in papercheck.vote_problems("2027-04-08", page)), "no alarm for a wrong split")
+    open(votes.SPLITS, "w", newline="").write(old)
     check(any("company news" in x for x in papercheck.vote_problems("2027-04-30", page)), "no alarm when the news stops")
-    check(any("manager counts" in x for x in papercheck.vote_problems("2027-10-08", page)), "no alarm for old manager counts")
+    check(any("manager reports" in x for x in papercheck.vote_problems("2027-10-08", page)), "no alarm for old manager counts")
     jump = dict(page, lines={"account": [["2027-01-04", 1.0], ["2027-01-05", 30.0]]})
     check(any("in one day" in x for x in papercheck.vote_problems("2027-04-08", jump)), "no alarm for a jump")
 
 
 # ---------------------------------------------------------------- the same thing again, from the true prices
-def verify(w, page, rows, news_in, lists, skipped):
+def verify(w, page, rows, splits, news_in, lists, skipped):
     days = [d for d in w.days if d <= page["through"]]
     level = {}
     for s in w.stocks + ["SPY", "QQQ"]:
@@ -243,16 +254,22 @@ def verify(w, page, rows, news_in, lists, skipped):
     lead = {b: a for a, b in w.twin.items()}
     cache = {}
 
-    def scores(d, known):
-        k = (d, known)
+    def scores(d, known, team):
+        k = (d, known, team)
         if k not in cache:
             i = days.index(d)
             ok = pd.Series([s in lists[known] and s not in lead and raw[s].iloc[i - 2:i + 1].ffill().iloc[-1] > 5 and usual[s].iloc[i] > 5e6 for s in S], S)
             seen = [x for x in w.news if days[i - 21] < x <= d and x in news_in[known]]
             n = pd.Series({s: sum(w.news[x].get(s, 0) + w.news[x].get(w.twin.get(s), 0) for x in seen) for s in S}, dtype=float)     # both share classes have one name
             r = lambda v: v[ok].rank(pct=True) - .5
-            q = (r(parts["y"].loc[d]) + r(parts["h"].loc[d]) + r(parts["a"].loc[d])) / 3 + r(n) / 2
-            q = q.where(r(pd.Series(w.managers, dtype=float).reindex(S)) >= 0, -9).rank(pct=True)
+            wide = (r(pd.Series(w.managers, dtype=float).reindex(S)) >= -.1).reindex(S, fill_value=False)
+            if team == "managers":
+                odd = pd.DataFrame(w.odd[phase(dt.datetime.fromisoformat(known.replace("Z", "+00:00")).astimezone(ET).date().isoformat())], index=votes.UNUSUAL).T.reindex(S)
+                q = (odd[wide].rank(pct=True) - .5).sum(axis=1).reindex(S)
+            else:
+                strong = r(parts["y"].loc[d]) + r(parts["h"].loc[d]) + r(parts["a"].loc[d])
+                q = r(n) + strong / 1e4 if team == "fame" else strong / 3 + r(n) / 2
+            q = q.reindex(S).where(wide, -9)[ok].rank(pct=True)
             top = q.sort_values(ascending=False, kind="stable").index[:120]
             x = rel[top].iloc[i - 251:i + 1]
             c = np.sqrt(np.clip((1 - np.corrcoef(x.values.T)) / 2, 0, 1))
@@ -263,7 +280,7 @@ def verify(w, page, rows, news_in, lists, skipped):
     same, off, mine, dates = [], [], defaultdict(list), defaultdict(list)
     for r in rows:
         v = votes.BY_KEY[r["version"]]
-        q, g, i = scores(r["date"], r["known_at"])
+        q, g, i = scores(r["date"], r["known_at"], r["team"])
         n, picks = Counter(), []
         for s in [s for s in q.sort_values(ascending=False, kind="stable").index if s in mine[r["version"]] and q[s] >= v["keep"]] + \
                  [s for s in q.sort_values(ascending=False, kind="stable").index[:120] if q[s] >= .85]:
@@ -274,13 +291,21 @@ def verify(w, page, rows, news_in, lists, skipped):
                 picks.append(s)
         real = base(r["stocks"])
         same.append(len(set(picks) & set(real)) / max(len(set(picks) | set(real)), 1))
-        x = ret[real].iloc[i - 62:i + 1].mean(axis=1) - spy.iloc[i - 62:i + 1]
-        off.append(abs(min(1, .1 / (x.std(ddof=0) * 252 ** .5)) - float(r["in_picks"])))
         check(len(real) <= v["stocks"] and len(set(real)) == len(real), f"{r['version']} {r['date']}: {len(real)} stocks")
         mine[r["version"]] = real
         dates[r["version"]].append(r["date"])
     check(np.mean(same) > .97 and np.mean(np.array(same) < .8) < .02, f"picks differ: {np.mean(same):.3f} the same on average, worst {min(same):.2f}")
-    check(np.mean(off) < .01, f"share in picks is off by {np.mean(off):.3f} on average, worst {max(off):.3f}")
+    # the money split: calmer teams get more
+    for sp in splits:
+        i, want = days.index(sp["date"]), {}
+        for k in votes.TEAMS:
+            plan = {r["version"]: base(r["stocks"]) for r in rows if r["team"] == k and r["date"] <= sp["date"]}
+            mean = sum(ret[p].iloc[i - 125:i + 1].mean(axis=1) for p in plan.values()) / len(plan)
+            want[k] = 1 / (mean - spy.iloc[i - 125:i + 1]).std(ddof=0)
+        off.append(max(abs(want[k] / sum(want.values()) - float(sp[k])) for k in want))
+    check(max(off) < .02, f"the money split is off by {max(off):.3f}")
+    n_ = len(days[days.index(rows[0]["date"]):]) - 1
+    check(len(splits) in (n_ // 63 + 1, n_ // 63 + (n_ % 63 > 4)), f"{len(splits)} splits in {n_} days")
     # every check happened, once, and on time unless the news was late or nothing ran
     begin = rows[0]["date"]
     ahead = days[days.index(begin):]
@@ -301,8 +326,10 @@ def verify(w, page, rows, news_in, lists, skipped):
             end = common.closes_at(dt.date.fromisoformat(d)).astimezone(ET)
             if t < end - dt.timedelta(minutes=30):
                 return d
-    own = {v["key"]: {"SPY": 500.0} for v in votes.VERSIONS}
-    todo = defaultdict(list)
+    own = {v["key"]: {"SPY": 12000 / 72} for v in votes.VERSIONS}
+    todo, money = defaultdict(list), defaultdict(list)
+    for r in splits:
+        money[filled(r["known_at"])].append(r)
     for r in rows:
         todo[filled(r["known_at"])].append(r)
     path, start = {}, min(d for d in todo if d)
@@ -314,13 +341,20 @@ def verify(w, page, rows, news_in, lists, skipped):
                 for s in p:
                     p[s] *= 1 + ret[s].iloc[i]
         for r in todo.get(d, []):
-            p, x = own[r["version"]], float(r["in_picks"])
+            p, x = own[r["version"]], 1.0
             tot, real = sum(p.values()), base(r["stocks"])
             new = {s: tot * x / len(real) for s in real}
             new["SPY"] = tot * (1 - x)
             fresh = d == start
             cost = .0015 * (tot if fresh else sum(abs(new.get(s, 0) - p.get(s, 0)) for s in set(new) | set(p))) / tot
             own[r["version"]] = {s: a * (1 - cost) for s, a in new.items()}
+        for r in money.get(d, []):
+            had = {k: sum(sum(p.values()) for v, p in own.items() if v.startswith(k)) for k in votes.TEAMS}
+            tot = sum(had.values())
+            cost = .0015 * sum(abs(tot * float(r[k]) - had[k]) for k in had) / tot
+            for v, p in own.items():
+                k = v.split()[0]
+                own[v] = {s: a * tot * float(r[k]) / had[k] * (1 - cost) for s, a in p.items()}
         path[d] = sum(sum(p.values()) for p in own.values())
     line = dict(page["lines"]["account"])
     check(set(line) == set(path), f"the line has {len(line)} days, should have {len(path)}")
@@ -328,12 +362,12 @@ def verify(w, page, rows, news_in, lists, skipped):
     check(far < .003, f"the account is off by up to {far:.3%}")
     votes_now = Counter(s for p in own.values() for s in p if s != "SPY")
     if not todo.get(None):
-        check({w.old.get(h["ticker"], h["ticker"]): h["votes"] for h in page["held"]} == dict(votes_now), "the page's votes are wrong")
+        check({w.old.get(h["ticker"], h["ticker"]): sum(h["votes"].values()) for h in page["held"]} == dict(votes_now), "the page's votes are wrong")
     check(abs(sum(h["share"] for h in page["held"]) + page["in_spy"] - 100) < .5, "the shares don't add up")
     renamed = sum(1 for r in rows for s in r["stocks"].split() if s in w.old)
     check(renamed > 0, "no company that changed its ticker was ever picked")
     check(not any(s in w.gone and w.gone[s] < r["date"] and days.index(r["date"]) - days.index(w.gone[s]) > 3 for r in rows for s in base(r["stocks"])), "bought a stock that stopped trading")
-    return f"{len(rows)} checks ({slow} late), picks {np.mean(same):.1%} the same (worst {min(same):.0%}), account within {far:.3%} of the truth, made {line[days[-1]]}%"
+    return f"{len(rows)} checks ({slow} late), picks {np.mean(same):.1%} the same (worst {min(same):.0%}), {len(splits)} money splits right, account within {far:.3%} of the truth, made {line[days[-1]]}%"
 
 
 if __name__ == "__main__":
@@ -345,4 +379,4 @@ if __name__ == "__main__":
             print("  WRONG:", b)
         if BAD:
             sys.exit(1)
-    print("The 24-vote account passed.")
+    print("The three-team account passed.")

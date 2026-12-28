@@ -234,7 +234,7 @@ def keep_topics(ids, saved):
     prices until lately, so a topic's score and a pretend trade don't lose a stock halfway.
     saved: symbol -> stock ID, from the saved prices."""
     want = {s for r in _read(os.path.join(common.DATA, "labels", "topics.csv")) for s in r["main"].split()}
-    want |= {s for n in ("trends.csv", "niches.csv", "votes.csv") for r in _read(os.path.join(common.DATA, "paper", n)) for s in r["stocks"].split()}
+    want |= {s for n in ("trends.csv", "niches.csv", "teams.csv") for r in _read(os.path.join(common.DATA, "paper", n)) for s in r["stocks"].split()}
     for s in want & set(saved) - set(ids):
         ids[s] = (saved[s], {})
     return ids

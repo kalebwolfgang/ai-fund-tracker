@@ -1,7 +1,7 @@
 """Seven years of what every US mutual fund and ETF held, boiled down to small files for testing ideas.
 
 By hand (GitHub: Actions > SEC fund history > Run workflow), and once a quarter only for the number of active
-managers that own each stock (collector/managers.py), which the 24-vote account uses.
+managers that own each stock (collector/managers.py), which the pretend account uses.
 
 WHERE IT COMES FROM. Every US fund reports its holdings to the SEC on Form N-PORT; the report for the last month
 of the fund's quarter becomes public about 60 days later. The SEC's own files are public domain, but the SEC turns

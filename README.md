@@ -124,13 +124,20 @@ State Street's daily files have no dollar value per holding. The website works i
 
 Paper-trade signals from it: build-up paid by selling, build-up paid with cash (buying at least doubled the position and added 2%+ of the fund), trimmed down (sold half or more of a position, 2%+ of the fund), and theme build-up and theme sell-down (3+ companies each moved 1%+ of a fund the same way, at least twice as many as went the other way). They need a full 5 or 20 days of files.
 
-### The pretend account being tested: 24 votes (since Dec 27, 2026)
+### The pretend account being tested: three teams (since Dec 27, 2026)
 
-`collector/votes.py` is the one strategy being tested. **Every other pretend strategy is paused** (`collector/paused.py`): the two trend accounts, combos, baskets and signals make no new pretend trades, but everything they use is still collected and scored every day, and nothing was deleted. Trades that were already open finish.
+`collector/votes.py` is the one strategy being tested. **Every other pretend strategy is paused** (`collector/paused.py`): the two trend accounts, combos, baskets and signals make no new pretend trades, but everything they use is still collected and scored every day, and nothing was deleted. Trades that were already open finish. It grew out of the 24-vote account, which was replaced on its first day, before it bought anything (`data/paper/votes_never_filled.csv`).
 
-It gives every US stock a tracked fund owns a score from all three kinds of data: **prices** (how far it beat SPY over a year and 6 months, and how far it is above its 200-day average), **news** (how often big outlets name it inside articles, half as much) and **funds** (only the top half by number of active managers). 24 versions with different settings run at once with $500 each, so a stock most of them pick is a bigger position. No version owns more than 3 or 4 stocks that move alike, and when its picks swing a lot, part of its money waits in SPY. After the first day the versions check on different days.
+Three teams buy for three different reasons, because they tend to be good at different times:
+- **Strength:** already climbing (beat SPY over a year and 6 months, above its 200-day average), plus half as much for news.
+- **Fame:** big outlets keep naming it inside their articles.
+- **Managers:** managers act out of character. More buyers than usual, more first-time buyers, bigger bets than usual, positions growing inside their funds.
 
-Tested on Feb 2020 to Dec 2026 it made about 21.6% a year against 14.4% for SPY, with a worst drop of 35%. The rules were chosen knowing those years, so only what happens from here counts. Its news comes from `collector/company_news.py`, its manager counts from `collector/managers.py`, its alarms from `collector/papercheck.py`, and `tests/stress_votes.py` works out every pick and dollar a second time on made-up markets.
+All of them only buy stocks among the 60% with the most active managers. Each team runs 24 mini-accounts with different settings, so a stock most of them pick is a bigger position. Every 63 trading days the money is split again, and calmer teams get more.
+
+Tested on Feb 2020 to Dec 2026 it made about 21.4% a year against 14.4% for SPY, and beat it in six of the seven years (2023 was a tie). Its three parts alone were less steady. 24 sets of random picks from the same stocks all lost to SPY. More than 2,300 mixes were tried and these rules were chosen knowing those years, so only what happens from here counts. If manager reports ran 5 months late, the edge was about half as big, so old reports set off an alarm. Buying a whole area because it was strong, in the news or being bought by managers lost to SPY, and so did buying dips, earnings reactions and heavy trading.
+
+News comes from `collector/company_news.py`, manager numbers from `collector/managers.py` (refreshed every month), alarms from `collector/papercheck.py`, and `tests/stress_votes.py` works out every pick, money split and dollar a second time on made-up markets.
 
 ## Trends
 

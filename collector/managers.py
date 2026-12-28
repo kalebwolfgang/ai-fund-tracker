@@ -9,7 +9,7 @@
     through      the newest month in it
 
 "Usual" is the same stock 3, 6, 9 and 12 months before. The pretend account (collector/votes.py) only buys stocks in
-the top half by managers, and its third team buys where managers act out of character, by the other four. Funds report
+the top 60% by managers, and its third team buys where managers act out of character, by the other four. Funds report
 once a quarter and about two months late. In the test the picks held up with this file up to 5 months behind.
 Refreshed every month by .github/workflows/sec-funds.yml.
 
