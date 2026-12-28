@@ -41,7 +41,7 @@ def sizes(day):
     for r in market._read(SIZE):
         n = float(r["shares"])
         for d, x in splits.get(r["ticker"], ()):
-            if r["public"] < d <= day:
+            if r["counted"] < d <= day:
                 n *= x
         out[r["ticker"]] = (n, float(r["research"]) if r["research"] else None)
     return out

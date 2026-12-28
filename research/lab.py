@@ -149,31 +149,73 @@ SPY = ETFS.SPY.values
 np.seterr(divide="ignore", invalid="ignore")
 
 
+def right_shares(cik, own, cover, by_eps, ago=None, end=None):
+    """The best guess of the shares in investors' hands for every report, using only it and earlier ones (rows sorted by company, then by day public). Third version, Dec 28, 2026, 2:50pm; checked against the next report's average and 152 published values.
+    own = the report's average for the quarter; the most exact. cover = its other count, which can be all shares ever issued (McDonald's: 1,661 million for 712). by_eps = own was worked out from profit per share.
+    0. Both given and cover at 80 to 103% of own, or suddenly up to 30% higher: cover, the exact count of one day.   1. own, if it fits the company's last good count (within a fifth, half as strict when it is worked out).   2. cover, put right by how far it usually is from own.
+    3. A number that doesn't fit is only believed when the next report, or the other count now, says the same: a typing error doesn't come twice, a merger or a split does.   4. Nothing given: the last good count, for up to 2 years."""
+    n, out = len(cik), np.full(len(cik), np.nan)
+    last = None
+    for i in range(n):
+        if cik[i] != last:
+            last, good, gaps, doubt, old, by_end = cik[i], np.nan, [], np.nan, 0, {}
+        A = cover[i] if cover[i] > 0 else np.nan
+        B = own[i] if own[i] > 0 else np.nan
+        usual = np.median(gaps[-6:]) if len(gaps) >= 2 else (gaps[-1] if gaps else 1.)
+        A_ = A / usual if .2 < usual < 5 and abs(usual - 1) > .05 else A
+        for f in (1e3, 1e6):                      # given in thousands or millions (McDonald's: 711.1)
+            if B == B and B < 1e6 and any(z == z and abs(np.log(B * f / z)) < .25 for z in (good, A, A_)):
+                B *= f
+                break
+        near = lambda x, y, r: x == x and y == y and abs(np.log(x / y)) < r
+        if ago is not None:                       # last year's count given again in new shares = there was a split since (CrowdStrike 4 for 1, with no new count in the report)
+            was = next((by_end[e] for e in range(end[i] - 375, end[i] - 354) if e in by_end), np.nan)
+            k = ago[i] / was if ago[i] > 1e5 and was == was else 1.
+            if (k > 1.35 or k < .7) and good == good and not near(B, good, .25) and (B != B or near(B, good * k, .25)):
+                good *= k; gaps = []; A = A if near(A, good, .3) else np.nan; A_ = A
+            if B == B and not by_eps[i]:
+                by_end[end[i]] = B
+        room = .1 if by_eps[i] else .18
+        v, r = np.nan, A / B
+        if .8 <= r <= 1.03 or (1.03 < r < 1.3 and len(gaps) >= 2 and np.median(gaps[-6:]) <= 1.03):
+            v = A                                 # own is with the shares promised to staff, cover without: a little lower is right. Suddenly higher = new shares sold since.
+        elif near(A, B, .06):
+            v = B
+        if v != v and near(B, doubt, .15):
+            v = B                                 # the second report in a row that says so
+        for x in (B, A_) if v != v else ():
+            if x == x and (good != good or near(x, good, room)):
+                v = x
+                break
+        if v != v:
+            for x in (B, A_, A):
+                if x == x and (near(x, doubt, .15) or (x is not A_ and near(A, B, .06))):
+                    v = x
+                    break
+        if v == v:
+            good, doubt, old = v, (B if B == B and not near(B, v, .2) else np.nan), 0
+        else:
+            doubt, old = next((x for x in (B, A_) if x == x), doubt), old + 1
+            v = good if old <= 8 else np.nan
+        if A == A and near(B, v, .2) and .1 < A / B < 10:
+            gaps.append(A / B)
+        out[i] = v if v == v and v < 6e10 else np.nan
+    return out
+
+
 def _fix_share_counts():
-    """Some reports give shares in thousands, or a typing error 1,000 times too big. Each is held against the company's own reports up to then; more than 30 times off is not believed."""
-    a, b, c = NUM.shares_out.values.copy(), NUM.shares.values.copy(), NUM.cik.values
-    past, last = [], None
-    for i in range(len(NUM)):
-        if c[i] != last:
-            past, last = [], c[i]
-        now_ = [x for x in (a[i], b[i]) if x == x and x > 0]
-        mid = np.median(past[-8:] + now_) if past or now_ else np.nan
-        for v in (a, b):
-            if v[i] == v[i] and not (v[i] > 0 and mid / 30 < v[i] < mid * 30):
-                v[i] = np.nan
-        past += [x for x in (a[i], b[i]) if x == x]
-    a = np.where((a > b * 5) | (a < b / 5), np.where(np.isfinite(b), b, a), a)
-    # Issued is not outstanding (added Dec 28, 2026, 2:10pm). Some reports give all shares ever issued, with those the company bought back itself: Coca-Cola came out at $319 billion for $196 billion. `shares` is the average that
-    # really was in investors' hands in the quarter. When the count was 8% or more above it in most of the company's last 8 reports (3 at least, this one with them), the average is used. A company that just sold new shares is not caught.
-    high, last = [], None
-    for i in range(len(NUM)):
-        if c[i] != last:
-            high, last = [], c[i]
-        if a[i] == a[i] and b[i] == b[i]:
-            high.append(a[i] > b[i] * 1.08)
-            if len(high) >= 3 and high[-1] and np.mean(high[-8:]) > .5:
-                a[i] = b[i]
-    NUM["shares_out"], NUM["shares"] = a, b
+    """NUM["shares_out"] = the number for the company's value; NUM["shares"] stays the report's own average, without typing errors, for "fewer shares than a year ago"."""
+    by = (NUM.shares_by.fillna("") != "").values if "shares_by" in NUM else np.zeros(len(NUM), bool)
+    v = right_shares(NUM.cik.values, NUM.shares.values, NUM.shares_out.values, by, NUM.shares_ago.values, NUM.end.values.astype(int))
+    b = NUM.shares.values.copy()
+    for f in (1e3, 1e6):
+        b = np.where((b < 1e6) & (np.abs(np.log(b * f / v)) < .3), b * f, b)
+    ago = NUM.shares_ago.values.copy()
+    for f in (1e3, 1e6):
+        ago = np.where((ago < 1e6) & (np.abs(np.log(ago * f / v)) < .7), ago * f, ago)
+    NUM["shares_ago"] = ago
+    NUM["shares_out"] = v
+    NUM["shares"] = np.where((b > v / 3) & (b < v * 3), b, np.nan)
 
 
 _fix_share_counts()
