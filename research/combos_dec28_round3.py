@@ -56,7 +56,7 @@ def year_2019(kind, seed=0):
     ok[:, fund] = False
     a, b = day("2019-02-01"), day("2020-01-31")
     rk = lambda x: np.nan_to_num(pd.DataFrame(np.where(ok, x, np.nan)).rank(axis=1, pct=True).values - .5)
-    x = sum(rk(z) for z in rebuilt_strength()) if kind == "strength" else random_team(ok, 400 + seed)
+    x = sum(rk(z) for z in rebuilt_strength()) if kind == "strength" else np.random.default_rng(400 + seed).normal(size=(1, M)).repeat(N, 0)
     kit.START, kit.END, keep = a, b, (kit.START, kit.END)
     p = account([rank(x, ok)])
     kit.START, kit.END = keep
