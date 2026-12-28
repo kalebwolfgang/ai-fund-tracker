@@ -205,3 +205,24 @@ Scripts: `signal_lab.py` (the yardstick), `all_buckets.py` (147 numbers; `all_bu
 
 `hunt.py`, the learner on company results as a pretend account: -2.7 a year against SPY for the version fixed beforehand. Not an idea to use.
 
+### The single best way in each bucket (`best_way.py`, Dec 28, 2026)
+
+Picked on the older half of each bucket's history only, out of 60 to 170 ways, then measured once on the newer half. "Better of two": 50 = coin flip. "Fifths": return of the best fifth less the worst fifth over the span, newer half.
+
+| Bucket | Best way | Span | Newer half: link, better of two, years right | Fifths |
+|---|---|---|---|---|
+| Company results | fewer shares than a year ago | 1 year | +0.142, 54.5, 7 of 7 | +9.7% |
+| Bets against, 800 biggest | shorts need few days to buy back | 1 year | +0.081, 52.6, 3 of 3 (from Mar 2023) | +7.0% |
+| Bets against, all | shorted by mutual funds + few shorts in all + many failed deliveries | 3 months | +0.044, 51.4, 4 of 4 | +1.8% |
+| Company results, 800 biggest | big buybacks for the price | 1 year | +0.089, 52.8, 6 of 7 | +4.2% |
+| Prices | small daily swings | 1 year | +0.115, 53.7, 5 of 7 | -1.5% (few huge winners among the wild ones) |
+| Managers | few owners leaving + owned by many | 1 year | +0.067, 52.1, 5 of 5 | -0.5% |
+| Congress | big buys, $50,000 or more | 3 months | +0.024, 50.8, 5 of 6 | too few to say |
+| ETF money (33 funds) | money that came in last month | 1 year | +0.064, 52.0, SURE only 2.1 | |
+| Fed | falling rates: fast growers do better (+3.8% in 3 months, -1.1% while rising) | 3 months | only 3 falling stretches, no separate check possible | |
+| Insiders | nothing held (+0.002) | | | |
+| News | nothing held (+0.002). Good and bad headlines by word list, 2026 only (`news_tone.py`): +0.005 | | | |
+| Our trends | nothing to trust: trends that climbed for a year did worse the next (-0.09), but the labels are from Dec 2026, which makes fallen stocks that came back look better | | | |
+
+`trends_fresh.py`: with fresh prices the strong industry link of `market_buckets.py` falls from +0.10 to about +0.02, and "ahead of its trend last month falls back" from -0.045 to -0.008. Both were old prices.
+

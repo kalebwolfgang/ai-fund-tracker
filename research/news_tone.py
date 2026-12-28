@@ -15,7 +15,27 @@ ny = pd.to_datetime(d.time_utc, utc=True, format="ISO8601").dt.tz_convert("Ameri
 d["t"] = known_from(ny.dt.strftime("%Y-%m-%d %H:%M"), DATES)
 d = d.assign(one=d.companies.astype(str).str.split(r"[;,|]\s*")).explode("one")
 d["one"] = d.one.str.strip()
-d = d[(d.t < N - 6) & (d.one != "")]
+d = d[(d.t < N - 6) & (d.one != "")].reset_index(drop=True)
+# headlines name companies, not tickers (first run matched almost nothing): the project's own name list, then the plain company name
+nm = pd.read_csv(os.path.join(HERE, "..", "data", "labels", "company_names.csv"))
+short = lambda s: re.sub(r"[^a-z0-9]", "", re.sub(r"\b(inc|corp|corporation|co|company|companies|plc|ltd|limited|holdings?|group|the|class [a-c]|com|sa|nv|ag|se)\b", "", str(s).lower().replace(".com", " ")))
+to = {}
+name_cols = [c for c in nm.columns if nm[c].dtype == object and "tick" not in c]
+tick = [c for c in nm.columns if "tick" in c][0]
+for r in nm.itertuples(index=False):
+    r = dict(zip(nm.columns, r))
+    for c in name_cols:
+        for q in str(r[c]).split(";"):
+            if short(q):
+                to.setdefault(short(q), r[tick])
+tr = pd.read_csv(os.path.join(HERE, "..", "data", "labels", "trend_stocks.csv"))
+for a, b in zip(tr.name, tr.us_ticker):
+    if isinstance(b, str) and short(a):
+        to.setdefault(short(a), b)
+d["who"], raw = d.one, d.one
+d["one"] = d.one.map(short).map(to)
+print("names not found, most common:", raw[d.one.isna()].value_counts().head(12).to_dict())
+d = d[d.one.notna()]
 d["j"] = cols_of(d.one, d.t)
 print("headlines with a company", len(d), "| matched to a stock", int((d.j >= 0).sum()), "| good", int((d.tone > 0).sum()), "bad", int((d.tone < 0).sum()), "| example", d.one.head(5).tolist())
 d = d[d.j >= 0]
