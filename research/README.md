@@ -8,7 +8,7 @@ Everything needed to test a new idea is in this folder. Nothing here runs on a s
 | `example_wikipedia.py` | A complete example of testing a new data source |
 | `gather/` | The scripts that gathered company results, insider trades and Congress trades, run by hand on GitHub (Actions > Research data) |
 | `government_names.py` | Matches names in federal contract files to stocks |
-| `data/prices.npz.xz` | Daily returns, closes and dollars traded for 3,037 US stocks, 2018 to Dec 24, 2026, many of them gone now |
+| `data/prices.npz.xz` | Daily returns, closes and dollars traded for 3,037 US stocks, 2018 to Dec 24, 2026. **Nearly all still trade today: companies that failed or were bought are missing, which flatters every test (see "Missing companies")** |
 | `data/open_high_low.npz.xz` | The day's open, high and low as log(price / close) x 20,000, same rows and columns |
 | `data/signals.npz.xz` | Which stocks could be bought each day, and the strength and news ranks |
 | `data/managers.npz.xz` | Monthly manager counts per stock from SEC fund reports, Oct 2019 on |
@@ -38,6 +38,20 @@ First reported: 21.4% a year against 14.4% for SPY (+7.0). Re-run cleanly here i
 
 If manager reports ran 5 months late instead of 3, the edge was about +4 (original run). Its worst drop was a little deeper than SPY's.
 
+## Missing companies: every number here is too high (found Dec 28, 2026)
+
+These notes used to say the price table had many companies that are gone. It doesn't. Only 2 of 3,037 stop trading before the end. Of the stocks 20+ active funds held in early 2020, 35% are missing, among them Silicon Valley Bank, First Republic, Twitter and Xilinx. So past picks could never land on a company that later failed.
+
+`missing_companies.py` measures the damage with the monthly prices in the SEC fund reports, which do have those companies (Oct 2020 to Jul 2026, simplified versions of the teams):
+
+| | Too high, 2020-23 | Too high, 2024 on | Too high, all |
+|---|---|---|---|
+| Strength | about 5 points a year | about 1 | about 3 (from -2 to +7 depending on the number of stocks) |
+| Managers | about 6 | about 4 | about 5 (0 to +11) |
+| Random picks | about 1 | under 1 | about 1 |
+
+**Read the live account's +6.5 as roughly +2 to +3, and unsure.** Fame can't be checked this way, because news was only counted for companies that still exist. No idea should go live until it has been tested on daily prices that include the missing companies. Finding those prices is the next job.
+
 ## What has been tried
 
 "Ahead" means points a year ahead of SPY, Feb 2020 to Dec 2026, from the original runs.
@@ -55,6 +69,25 @@ If manager reports ran 5 months late instead of 3, the edge was about +4 (origin
 | **Wikipedia readers** (26 versions, Dec 27, 2026) | No. As a fourth team, the same as random picks. Readers come 2 to 5 days after the price moves |
 | **Government contracts** (28 versions, Dec 27, 2026) | No. Big new contracts alone were +1.5 to +3 but very bumpy (-19 in 2020, +26 in 2022). As a fourth team at best +6.2 against +7.0. Knowing contracts a day later instead of 90 didn't help |
 
+### Combos with the new data (Dec 28, 2026): 70 ideas and 46 random runs, none adopted
+
+Three rounds, each list saved to GitHub before it was run (`combos_dec28*.py`, every result in the matching `.csv`). Points a year ahead of SPY, before taking off the flattery above. Live account: +3.7 (2020-23), +10.5 (2024-26), +6.5 (all).
+
+| Idea | 2020-23 | 2024-26 | All | Verdict |
+|---|---|---|---|---|
+| Strength team alone (all start days) | +5.7 | +17.8 | +10.7 | Best lead. But its 2020-23 lead is about as big as the flattery, it lagged SPY in 2021 and 2023, and it is not clearly different from the live account (about 80% likely better) |
+| Strength alone, 10 stocks | +11.0 | +19.8 | +14.6 | Not believed: the check with missing companies turned 10 stocks negative |
+| Strength from any stock | +16.9 | +24.1 | +19.9 | Not believed: small stocks suffer most from missing companies |
+| Half the money in strength | +4.5 | +13.5 | +8.2 | Same lead, milder |
+| Fame + company results | +4.2 | +12.8 | +7.7 | Second lead. With random numbers in its place: +5.0 to +6.4 |
+| Fewer stocks in all teams (5 to 30) | +1.9 to +6.7 | +8.7 to +12.7 | +4.7 to +8.3 | Up and down, no steady climb. Start days alone move a result by a point |
+| Company results, insiders, Congress, signs of bets against, as a 4th team or a filter | +0.1 to +4.0 | +4.2 to +12.4 | +4.1 to +6.0 | No. Little better than a random 4th team (+2.8 to +4.5) |
+| FINRA short interest (7 ideas) | +0.7 to +5.1 | +5.3 to +16.6 | +2.6 to +9.7 | No. Best as a 4th team of little shorted stocks, +6.45, the same as live |
+| All evidence in one score, or weights learned from the past | -3.1 to +2.2 | +0.9 to +8.4 | -1.0 to +4.7 | No |
+| The Fed's rate (`fed_rate_test.py`) | | | | Sitting in SPY while it rises +5.6, while it falls +2.8: neither helps. But strength was 26 points a year ahead while the rate fell and 1 behind while it rose. Only 5 such stretches, so a hint, not a rule |
+
+2019, which no other test used: strength rebuilt from prices made +23.8% against +21.4% for SPY and +0.6% to +17.8% for eight random runs (also flattered).
+
 Short-term ideas from the first weeks are in `../IDEAS.md`.
 
 ## Traps already found
@@ -71,9 +104,7 @@ Short-term ideas from the first weeks are in `../IDEAS.md`.
 - The Pentagon's daily contract page refuses programs. That is respected.
 - Google Trends' official access is by application only. Reddit is closing its free access.
 
-## The four new sources (gathered Dec 27, 2026, NOT TESTED YET)
-
-Plan: gather all of them first, then test them together as combos. The bar stays the same (see "Rules for a fair test"). Versions tried so far: none.
+## The four new sources (gathered Dec 27, 2026, tested Dec 28: see the combos above)
 
 | Source | Files | Stocks covered (of 3,037 in the test) | Years | Delay | Gaps |
 |---|---|---|---|---|---|
@@ -95,4 +126,4 @@ Plan: gather all of them first, then test them together as combos. The bar stays
 
 **Terms, source 4.** Federal law (5 U.S.C. 13107(c)) and the Senate site forbid any commercial use of these reports, except by news media. Research with pretend money is all they are used for here. Settle whether trading real money on them is allowed before doing it.
 
-**Source 3 is a stand-in.** The number of shares sold short belongs to FINRA. Its files have exchange-listed stocks only since June 2021, and its terms don't allow keeping them in a public project. Nasdaq and NYSE sell theirs. Copies of FINRA's numbers on Hugging Face were left alone for the same reason. The three sets above are public domain SEC records instead, read from open copies (XOOMAR for failed deliveries, ZipLime for the other two). None of them counts all the bets against a stock, so say "signs of bets against", never "short interest".
+**Source 3, the real numbers.** Since Dec 28, 2026 FINRA's own short interest is gathered through Kaleb's free account into his private repo `short-data`: all 216 counts from Dec 29, 2017 to Dec 15, 2026, NYSE and Nasdaq stocks included, known for 99% of the days a stock could be bought. FINRA doesn't allow passing it on, so nothing per stock may be copied here. The three sets above came first, as stand-ins. Nasdaq and NYSE sell theirs. Copies of FINRA's numbers on Hugging Face were left alone for the same reason. The three sets above are public domain SEC records instead, read from open copies (XOOMAR for failed deliveries, ZipLime for the other two). None of them counts all the bets against a stock, so say "signs of bets against", never "short interest".

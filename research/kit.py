@@ -14,7 +14,8 @@ WATCH OUT
 - About 2,350 mixes were already tried on these same years. A new "best" is often just luck.
 - THE BAR for a new team, set before testing: it beats the present account in BOTH 2020 to 2023 and 2024 to 2026,
   and clearly beats random picks from the same stocks.
-- The stocks include many that are gone, but not all, and a renamed company may sit under its older or newer ticker.
+- Companies that failed or were bought are MISSING, so every result is too high, by roughly 3 to 5 points a year (missing_companies.py). A renamed
+  company may sit under its older or newer ticker.
 """
 import functools
 import io
