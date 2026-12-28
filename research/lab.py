@@ -328,7 +328,7 @@ def grade(p, a):
     an = lambda lo, hi: np.nan if hi <= lo else ((p[hi] / p[lo]) ** (252 / (hi - lo)) - (s[hi] / s[lo]) ** (252 / (hi - lo))) * 100
     d = np.diff(np.log(p)) - np.diff(np.log(s))
     q = np.add.reduceat(d[:len(d) // 63 * 63], np.arange(0, len(d) // 63 * 63, 63))
-    m = max(day("2019-12-31") - a, 1)
+    m = min(max(day("2019-12-31") - a, 1), len(p) - 1)
     r12 = np.array([d[i:i + 252].sum() for i in range(0, len(d) - 252, 21)])
     return dict(old=an(0, m), new=an(m, len(p) - 1), all=an(0, len(p) - 1), won=sum(v > 0 for v in y.values()), years=len(y), score=q.mean() * 4 / (q.std() * 2) * (len(d) / 252) ** .5, worst12=r12.min() * 100, drop=(p / np.maximum.accumulate(p) - 1).min() * 100, by=y)
 
