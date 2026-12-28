@@ -162,7 +162,18 @@ def _fix_share_counts():
             if v[i] == v[i] and not (v[i] > 0 and mid / 30 < v[i] < mid * 30):
                 v[i] = np.nan
         past += [x for x in (a[i], b[i]) if x == x]
-    NUM["shares_out"], NUM["shares"] = np.where((a > b * 5) | (a < b / 5), np.where(np.isfinite(b), b, a), a), b
+    a = np.where((a > b * 5) | (a < b / 5), np.where(np.isfinite(b), b, a), a)
+    # Issued is not outstanding (added Dec 28, 2026, 2:10pm). Some reports give all shares ever issued, with those the company bought back itself: Coca-Cola came out at $319 billion for $196 billion. `shares` is the average that
+    # really was in investors' hands in the quarter. When the count was 8% or more above it in most of the company's last 8 reports (3 at least, this one with them), the average is used. A company that just sold new shares is not caught.
+    high, last = [], None
+    for i in range(len(NUM)):
+        if c[i] != last:
+            high, last = [], c[i]
+        if a[i] == a[i] and b[i] == b[i]:
+            high.append(a[i] > b[i] * 1.08)
+            if len(high) >= 3 and high[-1] and np.mean(high[-8:]) > .5:
+                a[i] = b[i]
+    NUM["shares_out"], NUM["shares"] = a, b
 
 
 _fix_share_counts()
