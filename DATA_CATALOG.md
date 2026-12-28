@@ -81,3 +81,15 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 - Analyst estimates and price targets. No free source keeps their history, so these can't be recovered later.
 - Social media, and the text of news articles. Headlines are collected (see above). Story counts back to 2018 were tested once, on Dec 26, 2026, and did not help the buys or the sells; `collector/news_history.py` can pull them again (run by hand: News history).
 - Funds from companies that aren't on the list in `funds.csv`.
+
+### `data/long/` (17 years, for testing only)
+
+| File | What | From |
+|---|---|---|
+| `prices_{year}.csv.xz` | prices of about 2,800 stocks a day, 2010 on, gone companies included; splits not taken out | SEC failed-delivery files |
+| `companies.csv` | which share belongs to which company | the same, and SEC company lists |
+| `numbers_*.csv.xz` | company results with the time they were public, 2009 on (good from 2012) | SEC reports |
+| `insiders.csv.xz` | insider buys and sales, 2009 on | SEC Form 4 |
+| `holders.csv.xz` | managers in and out of each stock by quarter, usable from mid-2013 | SEC 13F |
+| `etfs.csv` | 12 big funds by day with dividends, 2009 on | Yahoo |
+

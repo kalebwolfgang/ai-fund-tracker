@@ -147,3 +147,28 @@ Short-term ideas from the first weeks are in `../IDEAS.md`.
 **Terms, source 4.** Federal law (5 U.S.C. 13107(c)) and the Senate site forbid any commercial use of these reports, except by news media. Research with pretend money is all they are used for here. Settle whether trading real money on them is allowed before doing it.
 
 **Source 3, the real numbers.** Since Dec 28, 2026 FINRA's own short interest is gathered through Kaleb's free account into his private repo `short-data`: all 216 counts from Dec 29, 2017 to Dec 15, 2026, NYSE and Nasdaq stocks included, known for 99% of the days a stock could be bought. FINRA doesn't allow passing it on, so nothing per stock may be copied here. The three sets above came first, as stand-ins. Nasdaq and NYSE sell theirs. Copies of FINRA's numbers on Hugging Face were left alone for the same reason. The three sets above are public domain SEC records instead, read from open copies (XOOMAR for failed deliveries, ZipLime for the other two). None of them counts all the bets against a stock, so say "signs of bets against", never "short interest".
+
+## The 17-year lab (Dec 28, 2026)
+
+`lab.py` tests on 2012 to 2026: the 1,000 biggest US companies of each day, gone companies included, 30 stocks, 0.15% cost. Made from `data/long/`. Checked: all 1,000 in equal amounts lands within half a point a year of RSP, the real fund.
+
+**The bar, set before testing:** ahead of SPY in 12 of 15 years, a score of 3 (yearly edge / its yearly swing x square root of years), and ahead in both halves. Why so high: with 7 years, 1 idea in 16 is ahead in 6 of them by luck alone, and the best of 50 useless ideas usually shows +10 to +13 a year.
+
+**Round 1, `long_ideas.py`, 68 ideas, listed first.** Picked on 2012-19 only, then run on 2020-26. One got through: *research against price* (research spending / market value).
+
+| Points a year against SPY | 2012-19 | 2020-26 | all | years ahead | score |
+|---|---|---|---|---|---|
+| research against price | +9.7 | +7.4 | +8.6 | 10 of 15 | 2.1 |
+| strength (our own first team, no news) | +2.5 | +5.5 | +3.9 | 9 of 15 | 1.1 |
+| leader of its industry | +3.6 | +1.8 | +2.8 | 9 of 15 | 0.8 |
+| cheap / good business / insiders / managers and mixes of them | below 0 to +2 | mixed | mostly below 0 | | |
+
+**Trying to break it, `break_research.py` and `research_big.py` (about 80 more versions).** Holds: other start days, costs, sizes, 3 months late, without drug companies, without its 10 luckiest stocks (+6.5). Does not hold up:
+- Random companies that do research made +2.1 (biggest 1,000) and +2.9 (biggest 500); the luckiest of 40 random sets made +9.3. QQQ, a plain tech fund, made +4.4. So a good part is "tech won", and the real extra is nearer 4 to 6 points.
+- Without chips, computers and software the second half drops to +0.8.
+- "Only the biggest 500" met the bar in this lab (+9.3, 13 of 15 years, score 3.1), but in the other lab (`honest.py`, other prices and pretend account) it made +3.9 in 2020-26 instead of +10.2, while the biggest 1,000 made +9.5. The order flips, so the 500 was partly luck.
+- As a 4th team beside the live three it adds nothing (+5.8 against +6.3), the same as random research companies (+4.8 to +6.0).
+- It is public knowledge: Chan, Lakonishok and Sougiannis, Journal of Finance 2001 (older years than ours).
+
+**Verdict: the best lead so far and the only one that held on years it had not seen, but not good enough to add.** The live account is unchanged. About 285 versions tried in all since Dec 28.
+
