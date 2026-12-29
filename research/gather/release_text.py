@@ -5,6 +5,7 @@ huggingface.co/datasets/lfqian/sec-edgar-feed (one file a day, 1993 to now, ever
 
   python release_text.py recent          who of our 50 filed what since the other list ends  -> data/long/reports/recent.csv
   python release_text.py get AAPL        every results release of one company               -> data/long/reports/AAPL.csv.xz
+  python release_text.py more BRK 20030101 20271231    one company's other 8-K filings with a results release in them, whatever the item number  -> data/long/reports/text_more_BRK.csv.xz
   python release_text.py all 2010 2013   every results release of all 50 in those years      -> data/long/reports/text_2010_2013.csv.xz
 """
 import html, os, re, sys, time
@@ -97,3 +98,17 @@ if __name__ == "__main__":
             rows = [z for x in ex.map(one, mine) for z in x]
         d = pd.DataFrame(rows, columns=["ticker", "accession", "form", "filed", "period", "feed_day", "items", "type", "description", "filename", "text"]).drop_duplicates(["accession", "type", "filename"]).sort_values(["ticker", "feed_day", "accession", "type"]); d.to_csv(OUT + f"text_{y0}_{y1}.csv.xz", index=False); e = d[d.type.str.upper().str.startswith("EX-99")]
         print(len(d), round(os.path.getsize(OUT + f"text_{y0}_{y1}.csv.xz") / 1e6, 1), "MB"); print(e.groupby("ticker").agg(releases=("accession", "nunique"), first=("filed", "min"), last=("filed", "max"), letters=("text", lambda s: int(s.str.len().median()))).to_string())
+    if sys.argv[1] == "more":
+        T, d0, d1 = sys.argv[2:5]; ck = ", ".join(f"'{c}'" for c, t in WHO.items() if t == T); a = pd.read_csv(OUT + "list.csv", dtype=str); a = a[(a.ticker == T) & a.day.between(d0, d1)]; b = pd.read_csv(OUT + "recent.csv", dtype=str); b = b[(b.ticker == T) & b.feed_day.between(d0, d1)]; near = set(b.feed_day)
+        if len(sys.argv) > 5: near |= set(x for x in days if d0 <= x <= d1)
+        for d in set(a.day):
+            i = next((n for n, x in enumerate(days) if x >= d), None); near |= set(days[i:i + 2]) if i is not None else set()
+        with ThreadPoolExecutor(5) as ex:
+            got = [z for x in ex.map(lambda d: day_rows(d, ck), sorted(near)) for z in x]
+        rows = []
+        for acc, form, filed, period, feed, docs in got:
+            for x in docs or []:
+                if x["text"] and not x["is_binary"] and str(x["type"]).upper().startswith("EX-99"):
+                    w = words(x["text"])
+                    if re.search(r"(?i)results|earnings", w[:3000]): rows.append((T, acc, form, filed, period, feed, "2.02?", x["type"], x["description"], x["filename"], w))
+        d = pd.DataFrame(rows, columns=["ticker", "accession", "form", "filed", "period", "feed_day", "items", "type", "description", "filename", "text"]).drop_duplicates(["accession", "type", "filename"]).sort_values("feed_day"); d.to_csv(OUT + f"text_more_{T}.csv.xz", index=False); print(len(near), "days", len(got), "filings"); print(d.assign(n=d.text.str.len(), h=d.text.str[:90])[["filed", "type", "n", "h"]].to_string())
