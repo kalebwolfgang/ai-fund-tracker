@@ -613,6 +613,34 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Sales jumps crossed with everything we have (Dec 29, 2026, 6:30pm, Kaleb's idea)
+
+Kaleb: "What if they had to hit other metrics as well? ... find where the best of it overlaps with existing stuff." Plans saved before every run. Reports of 240 tech companies, all read by the script. Jump = growth of sales (or the growth its own forecast means) at least 10 points above the growth before, and 15% or more. Takeovers out (assets up more than 60% in a year).
+
+**1. With which clues does a jump work best? (`jumps.py`, 762 mixes of 3 kinds of jump and 22 clues.)** Average lead over the average tech company, next 6 months, 2012-18 / 2019-26:
+- sales jump alone +5.9 / +5.5; **with profit going up +9.3 / +11.5**; on the recipe's list +11.9 / +9.0; clues that help in both halves: hot already, profit up, on the recipe's list, above the 200-day line, makes good money.
+- forecast jump alone +2.9 / +17.8; helped by: above the 200-day line, ahead of SPY, makes good money.
+- Careful: choosing the best PAIR on one half and judging it on the other (+6.3, +2.1) is no better than with results dealt at random. Only the single clues are worth something.
+
+**2. Inside K5 (`jumps2.py`).** Every case gets 5% of the money for a fixed time, at most 6 at once, taken from K5. The first result, sales jump + profit up, looked huge: +15.0, score 5.1.
+
+**3. Breaking it (`jumps_break.py`) found a mistake.** The 240 companies were read because they were among the 100 biggest tech companies at SOME time; one in six cases was still smaller on its day, so it was there only because it grew later (Lumentum 2025, Vertiv and Super Micro 2023). Honest = only companies among the 100 biggest tech that day, bought 5 trading days later: **+12.4, score 4.5, worst 17 behind.** Slow prices were no problem: 1 to 21 days later gives about the same.
+- All 44 plates again, honest: more points than K5 in both halves in 41 of 44 (average +11.9), but a better score in both in only 4, and usually a worse worst year (15 behind on average).
+
+**4. The best honest one (`jumps_final.py`): A = a forecast jump at a company that already makes good money (upper half of the 1,000 in operating profit on assets), held 126 trading days.**
+
+| 2012 to 2026 against SPY | Points | Score | 2012-18 / 2019-26 | Worst 12 months | Deepest fall |
+|---|---|---|---|---|---|
+| K5 | +10.4 | 4.8 | 3.6 / 3.4 | 12 behind | 15 |
+| **K5 + A** | **+12.4** | **5.3** | 3.8 / 3.8 | **10 behind** | 19 |
+| K5 + B (sales jump on the recipe's list, 252 days) | +12.7 | 4.5 | 3.5 / 3.3 | 12 behind | 15 |
+| K5 + A and B, up to 5 cases each | +14.4 | 4.9 | 3.9 / 3.5 | 11 behind | 18 |
+
+- A has 62 cases, 56% ahead of SPY, middle +5.5, average +17.9 in half a year (Dell, Super Micro, Nvidia, Seagate, Teradyne; worst: Dell -41). On average only a tenth of the money is in it.
+- **A held in every check:** without its 3 or 5 best cases 5.3, 5.3; without any single year 5.1 to 5.4; bought 1 to 21 days later 5.3; good money cut at 40 or 60% 5.3, 5.3; jump of 15 or 20 points 5.4, 5.1; held 63 or 189 days 5.0, 5.0; 3 or 10% a case 5.2, 5.3. Better than all 100 plates with random companies of the list on the same days. Ahead of SPY in all 15 calendar years.
+- Weak spots: picked as the best of 44 with all years known; most cases are from 2019 on, in 2012-18 it adds little (+0.4 a year); K5 under it is flattered too; all tech; the deepest fall is a little deeper than K5's.
+- It fits Kaleb's idea: a good company, and then something changes. "Good" alone was worth nothing, the jump alone was risky, together they work.
+
 ## Two scores: a good company, and a world turning its way (Dec 29, 2026, 5:45pm, Kaleb's idea)
 
 Plans saved before each run. **Small areas without labels (`neighbors.py`):** each company's 8 neighbors are the ones whose 10-day moves went most alike in the last year, after taking out the market and its big area. (Daily moves didn't work: our free long prices are not fresh every day.) It finds Micron, Western Digital, Seagate; the airlines; the oil companies; and Vertiv, Eaton, nVent, Vistra, Constellation, the AI power boom, across four industries.
