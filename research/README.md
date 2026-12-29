@@ -613,6 +613,27 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Two scores: a good company, and a world turning its way (Dec 29, 2026, 5:45pm, Kaleb's idea)
+
+Plans saved before each run. **Small areas without labels (`neighbors.py`):** each company's 8 neighbors are the ones whose 10-day moves went most alike in the last year, after taking out the market and its big area. (Daily moves didn't work: our free long prices are not fresh every day.) It finds Micron, Western Digital, Seagate; the airlines; the oil companies; and Vertiv, Eaton, nVent, Vistra, Constellation, the AI power boom, across four industries.
+
+**Scores (`two_scores.py`).** Company = good (profit on assets, margin, cash, few new shares) and getting better (profit, margin, sales speeding up, report well taken). Tailwind = the neighbors getting better, climbing, and in the news. Both = the lower of the two.
+
+| Ten tech stocks by, against SPY | 2012-18 | 2019-26 | All, score |
+|---|---|---|---|
+| good (level) | +0.9 | +4.0 | +2.5, 0.9 |
+| **getting better** | +11.1 | +6.1 | **+8.5, 2.3** |
+| company (both of these) | -0.3 | +3.0 | +1.4, 0.5 |
+| **tailwind** | +3.0 | +14.0 | **+8.6, 2.1** |
+| both scores high | +0.4 | +5.5 | +3.1, 1.2 |
+
+- **The idea as a rule: not passed.** Needing both is worse than either "getting better" or "tailwind" alone. Among all 1,000 companies nothing works (-3.2 to +0.3 a year).
+- **The neighbors are real:** in tech the tailwind beats 40 of 40 versions with random neighbors in both halves (random: 0.0 a year).
+- **Every boom, also the fizzled ones:** 2,885 signals since 2012. It lit up on Western Digital (July 17, 2025, then +497 against SPY in a year), Micron (Aug 12, +528) and Seagate (Aug 15, +422), Nvidia (2016, 2024), Vistra (2023), Palantir (2024). But over all signals the next 12 months were ahead of SPY in only 45% and 39%, no better than any company; doubled as rarely as the rest (1%).
+- The other way round: of 217 runs of 2.5 times SPY within a year, 16% were in the top tenth of "getting better" at the start and 17% of the stock's own climb (10% by chance), only 4 to 5% in "good" or "both". **Future giants usually don't look like good companies at the start.**
+- **Clusters (`two_scores_more.py`):** signals where 2 or more neighbors lit up within 63 days are no better either (tech 2019-26: middle -6.7, average -0.3). So "three at once" was memory's story, not a rule.
+- **As ingredient:** a quarter of the money in any of these teams next to K5, the tailwind as eleventh list in the votes, or as fifth ingredient of the recipe: none beats K5 (+10.4, 4.8) in both halves; best +10.1, 4.7. K5 holds most of what they know already: climb, sales speeding up, profit up and news are among its lists.
+
 ## Looking back: could we see memory chips coming? (Dec 29, 2026, 5pm, Kaleb's question)
 
 Kaleb: the best stocks are companies that are great at something, and then the world changes so that it is suddenly worth far more. Can our data show that? `lookback_memory.py`; one case picked because it went up, so it teaches, it proves nothing.

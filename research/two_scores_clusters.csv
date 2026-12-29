@@ -1,0 +1,2886 @@
+day,who,n,with,tech,half,year,late,cluster
+2012-01-03,AAP,1,ORLY,False,-8.5,-9.8,False,False
+2012-01-03,ALGN,1,AGP,False,34.5,4.3,False,False
+2012-01-03,ARLP,2,CLB SM,False,-29.3,-31.8,False,True
+2012-01-03,AGP,2,WCG ALGN,False,0.6,32.5,False,True
+2012-01-03,BIIB,0,,False,21.0,15.5,False,False
+2012-01-03,CMG,0,,False,2.4,-25.0,False,False
+2012-01-03,CMP,0,,False,3.2,-3.1,False,False
+2012-01-03,CLR,0,,False,-6.5,-5.5,False,False
+2012-01-03,DPM,0,,False,-19.6,-23.2,False,False
+2012-01-03,DISCA,1,NUS,False,22.7,37.7,False,False
+2012-01-03,DCI,4,ORLY AAP FAST GWW,False,-14.9,-12.3,False,True
+2012-01-03,EFX,0,,False,14.4,21.4,False,False
+2012-01-03,FAST,4,ORLY AAP GWW DCI,False,-13.4,-4.8,False,True
+2012-01-03,GWW,4,ORLY AAP FAST DCI,False,-3.6,-3.0,False,True
+2012-01-03,IGTE,0,,False,-0.2,-14.9,False,False
+2012-01-03,INTU,1,DISCA,True,5.3,1.3,False,False
+2012-01-03,MAT,1,THI,False,11.1,17.6,False,False
+2012-01-03,MTD,1,WCG,False,-5.6,12.8,False,False
+2012-01-03,NSC,0,,False,-13.3,-24.9,False,False
+2012-01-03,NUS,1,DISCA,False,-7.6,-26.7,False,False
+2012-01-03,ORLY,2,AAP FAST,False,-0.8,-1.7,False,True
+2012-01-03,PLL,0,,False,-12.5,-6.7,False,False
+2012-01-03,ROL,0,,False,-6.9,-11.3,False,False
+2012-01-03,SM,0,,False,-35.7,-35.0,False,False
+2012-01-03,SBUX,0,,False,5.9,5.9,False,False
+2012-01-03,THI,0,,False,2.4,-12.6,False,False
+2012-01-03,UTHR,0,,False,-1.1,-4.1,False,False
+2012-01-03,WCG,2,AGP MTD,False,-6.3,-23.4,False,True
+2012-01-03,TYC,0,,False,5.4,-45.7,False,False
+2012-01-03,CLB,2,ARLP SM,False,-6.1,-16.8,False,True
+2012-01-04,BBBY,3,TYC BIIB MAT,False,-1.1,-17.3,False,True
+2012-01-04,CDE,1,SM,False,-35.9,-21.4,False,False
+2012-01-04,PCLN,1,SM,False,29.9,16.0,False,False
+2012-01-09,ARG,0,,False,-3.6,1.4,False,False
+2012-01-09,ANSS,1,ORLY,True,-2.9,8.6,False,False
+2012-01-09,CMI,0,,False,-5.6,1.0,False,False
+2012-01-09,ISRG,0,,False,15.5,-4.4,False,False
+2012-01-09,MSM,0,,False,-19.6,-13.2,False,False
+2012-01-09,MELI,0,,False,-14.5,-8.2,False,False
+2012-01-09,HLF,1,NUS,False,-6.8,-34.9,False,False
+2012-01-12,IGT,2,CMI NSC,False,-19.1,-25.2,False,True
+2012-01-12,TTC,2,INTU EFX,False,17.6,21.9,False,True
+2012-01-12,CBE,1,IGTE,True,14.5,23.5,False,False
+2012-01-18,TSCO,1,TYC,False,-7.5,0.3,False,False
+2012-01-18,VRSN,1,PLL,True,16.9,-3.8,False,False
+2012-01-18,ZBRA,0,,False,-9.2,2.4,False,False
+2012-01-23,A,0,,False,-13.6,-6.1,False,False
+2012-01-23,CSX,1,NSC,False,-5.9,-15.8,False,False
+2012-01-23,JBHT,0,,False,8.1,21.1,False,False
+2012-01-23,EL,0,,False,-11.5,-2.9,False,False
+2012-01-26,CY,0,,False,-40.6,-49.0,False,False
+2012-01-26,DNB,0,,False,-18.1,-15.7,False,False
+2012-01-26,HMSY,0,,False,-9.8,-25.6,False,False
+2012-01-26,HUM,2,WCG ORLY,False,-26.7,-33.2,False,True
+2012-01-26,PNRA,2,WCG AGP,False,2.4,-7.3,False,True
+2012-01-31,GGG,2,A AGP,False,-4.9,5.1,False,True
+2012-01-31,RAX,1,MELI,True,-2.3,50.9,False,False
+2012-02-03,AH,0,,False,-53.5,-58.2,False,False
+2012-02-03,AKAM,0,,False,0.9,7.6,False,False
+2012-02-03,CLC,2,ORLY DCI,False,-13.7,-16.4,False,True
+2012-02-03,GLW,2,MTD HUM,False,-19.4,-20.3,False,True
+2012-02-03,HNT,1,AGP,False,-54.5,-36.5,False,False
+2012-02-03,R,0,,False,-27.5,0.0,False,False
+2012-02-03,URI,0,,False,-28.3,13.4,False,False
+2012-02-08,CRR,3,WCG HUM AGP,False,-31.2,-17.3,False,True
+2012-02-08,LULU,1,CMI,False,-14.4,-9.4,False,False
+2012-02-08,WCRX,0,,False,-4.0,-24.7,False,False
+2012-02-13,ALB,0,,False,-10.9,-11.4,False,False
+2012-02-13,CA,1,CMI,True,-10.7,-18.1,False,False
+2012-02-13,STX,1,GGG,True,24.4,18.0,False,False
+2012-02-16,CTXS,0,,True,-3.5,-14.5,False,False
+2012-02-16,KMT,1,AGP,False,-23.2,-20.4,False,False
+2012-02-16,SLXP,0,,False,-10.7,-11.0,False,False
+2012-02-16,SPR,0,,False,-2.0,-38.6,False,False
+2012-02-22,COH,1,WBC,False,-29.4,-41.9,False,False
+2012-02-22,FFIV,2,CTXS ALGN,True,-23.2,-28.7,False,True
+2012-02-22,WBC,2,ALB STX,False,-11.7,-0.7,False,True
+2012-02-27,EGN,1,CLR,False,-9.3,-24.6,False,False
+2012-02-27,MW,0,,False,-23.8,-35.5,False,False
+2012-02-27,VMW,2,COH WBC,True,-11.9,-36.7,False,True
+2012-03-06,AAPL,0,,True,20.4,-31.0,False,False
+2012-03-06,BRCD,2,SPR IGTE,False,2.8,-8.0,False,True
+2012-03-06,FMC,1,R,False,6.1,6.4,False,False
+2012-03-06,LSTR,1,JBHT,False,-17.3,-11.5,False,False
+2012-03-06,LTD,2,BBBY BIIB,False,5.8,-8.5,False,True
+2012-03-06,MYGN,1,ZBRA,False,1.6,-10.7,False,False
+2012-03-06,NVDA,2,CA COH,True,-14.7,-26.2,False,True
+2012-03-06,ROST,0,,False,20.6,-13.8,False,False
+2012-03-06,SNI,1,ROST,False,30.3,25.0,False,False
+2012-03-06,SWI,3,ANSS PLL CLB,True,44.1,30.1,False,True
+2012-03-06,SYNT,0,,False,9.8,5.2,False,False
+2012-03-06,VFC,1,MAT,False,-0.2,-3.1,False,False
+2012-03-06,VPHM,3,VRSN HMSY PLL,False,-15.5,-29.2,False,True
+2012-03-09,EXPD,2,INTU BBBY,False,-19.8,-23.8,False,True
+2012-03-09,RVBD,5,FFIV CTXS CY STX A,True,-25.9,-50.9,False,True
+2012-03-09,TPX,2,LULU WBC,False,-63.8,-52.3,False,True
+2012-03-09,TIBX,1,CTXS,True,5.1,-30.4,False,False
+2012-03-14,ASNA,0,,False,-6.0,-20.2,False,False
+2012-03-14,FOSL,2,COH WBC,False,-37.1,-30.1,False,True
+2012-03-22,EMC,2,VMW CA,True,-10.1,-28.9,False,True
+2012-03-22,TDC,1,TIBX,True,5.3,-27.2,False,False
+2012-03-27,BYI,0,,False,-3.8,-2.4,False,False
+2012-03-27,PII,4,BIIB VMW COH WBC,False,5.9,12.6,False,True
+2012-03-30,DPZ,2,NUS ROST,False,0.6,20.8,False,True
+2012-03-30,WAT,3,CA MYGN EMC,False,-11.3,-10.2,False,True
+2012-04-04,CHS,2,FOSL TPX,False,12.6,1.8,False,True
+2012-04-04,FTNT,5,FFIV RVBD CTXS GGG SWI,True,-20.9,-31.5,False,True
+2012-04-04,IT,2,TDC BBBY,False,1.5,7.7,False,True
+2012-04-10,FISV,1,LSTR,False,2.0,6.1,False,False
+2012-04-10,ULTA,1,TSCO,False,-3.2,-22.2,False,False
+2012-04-13,WYNN,1,LULU,False,-14.4,-8.5,False,False
+2012-04-18,BKE,1,ASNA,False,-1.5,-6.2,False,False
+2012-04-18,MCRS,0,,True,-16.7,-32.8,False,False
+2012-04-23,NKE,0,,False,-16.5,-4.0,False,False
+2012-04-23,TWTC,0,,False,17.0,6.7,False,False
+2012-04-26,QSII,0,,False,-53.7,-58.6,False,False
+2012-04-26,SLGN,0,,False,-4.1,-5.0,False,False
+2012-05-01,DISH,1,BRCD,False,9.0,6.0,False,False
+2012-05-04,BAX,0,,False,12.5,9.3,False,False
+2012-05-04,DVA,0,,False,25.8,15.0,False,False
+2012-05-04,FDS,1,ROST,True,-15.8,-24.1,False,False
+2012-05-04,KRO,1,STX,False,-45.8,-35.1,False,False
+2012-05-04,LECO,0,,False,-14.8,-4.6,False,False
+2012-05-04,LOW,1,ROST,False,2.7,13.8,False,False
+2012-05-04,MCO,1,FDS,False,15.2,32.3,False,False
+2012-05-04,PENN,0,,False,-13.5,8.8,False,False
+2012-05-04,VMED,0,,False,36.4,88.4,False,False
+2012-05-09,CVD,0,,False,12.5,32.5,False,False
+2012-05-09,GILD,1,PII,False,26.5,71.8,False,False
+2012-05-09,HD,2,LOW ROST,False,18.2,25.3,False,True
+2012-05-09,TW,1,VFC,False,-20.3,-4.6,False,False
+2012-05-09,VIAB,0,,False,3.1,20.6,False,False
+2012-05-14,AXP,0,,False,-9.1,-0.6,False,False
+2012-05-14,HOG,2,WBC FOSL,False,-7.6,-2.5,False,True
+2012-05-14,SNA,1,STX,False,23.1,24.2,False,False
+2012-05-17,CERN,2,BAX TW,True,-10.1,-7.1,False,True
+2012-05-17,FDO,0,,False,-5.4,-26.1,False,False
+2012-05-17,M,0,,False,-2.0,-1.9,False,False
+2012-05-17,TSS,1,ROST,False,-7.6,-16.4,False,False
+2012-05-17,JWA,0,,False,-10.5,-30.4,False,False
+2012-05-17,ZOLL,1,SLXP,False,-5.0,-23.4,False,False
+2012-05-22,AAN,0,,False,3.3,-16.4,False,False
+2012-05-25,DLTR,0,,False,-20.9,-21.9,False,False
+2012-05-25,WMB,1,FDO,False,-1.5,-4.7,False,False
+2012-06-05,CLX,1,KMB,False,-0.8,-4.5,False,False
+2012-06-05,CCI,0,,False,12.7,0.1,False,False
+2012-06-05,DKS,2,LTD WAT,False,1.6,-10.4,False,True
+2012-06-05,DIS,1,DLB,False,-0.2,12.4,False,False
+2012-06-05,DLB,1,DIS,False,-27.2,-34.3,False,False
+2012-06-05,ENR,1,CLX,False,1.5,7.3,False,False
+2012-06-05,FRX,1,KMB,False,-6.0,-10.6,False,False
+2012-06-05,KMB,0,,False,-0.1,-3.4,False,False
+2012-06-05,MMC,0,,False,1.8,0.8,False,False
+2012-06-05,RTN,1,KMB,False,5.9,7.6,False,False
+2012-06-05,RGC,0,,False,9.6,11.6,False,False
+2012-06-05,VRTX,1,SNI,False,-38.2,10.0,False,False
+2012-06-08,CNK,1,RGC,False,11.1,5.0,False,False
+2012-06-08,DTG,1,TWTC,False,1.4,-11.8,False,False
+2012-06-08,PETM,0,,False,-1.9,-16.9,False,False
+2012-06-13,ABVT,0,,False,-8.2,-21.3,False,False
+2012-06-13,FDX,0,,False,-5.1,-11.3,False,False
+2012-06-13,LNCR,2,RTN LOW,False,53.8,31.8,False,True
+2012-06-21,ORCL,1,IT,True,11.6,-10.7,False,False
+2012-06-26,MSG,0,,False,10.3,28.6,False,False
+2012-06-26,SHW,2,FRX KMB,False,8.5,10.1,False,True
+2012-07-05,ADBE,0,,True,8.5,17.7,False,False
+2012-07-05,CVA,1,CERN,False,1.2,-2.8,False,False
+2012-07-05,WYN,1,DLB,False,-1.6,-11.5,False,False
+2012-07-10,ALXN,0,,False,-7.9,-8.8,False,False
+2012-07-10,CHD,1,KMB,False,-10.8,-12.3,False,False
+2012-07-10,JKHY,0,,True,6.9,12.3,False,False
+2012-07-10,LLY,1,KMB,False,13.6,-2.4,False,False
+2012-07-10,PGR,1,CHD,False,-0.9,2.2,False,False
+2012-07-13,HSY,1,KMB,False,-4.3,-0.3,False,False
+2012-07-23,QCOR,0,,False,-48.3,-14.4,False,False
+2012-07-23,UZA,1,KMB,False,-9.9,-26.2,False,False
+2012-07-26,STE,1,CVA,False,14.2,20.0,False,False
+2012-07-26,TDI,1,UZA,False,-11.1,-21.8,False,False
+2012-07-26,VRSK,2,KMB TDI,True,-1.7,-3.1,False,True
+2012-07-31,KO,1,KMB,False,-15.5,-19.0,False,False
+2012-07-31,DTV,1,JWA,False,-4.8,-16.6,False,False
+2012-08-03,CBOE,2,HSNI ALXN,False,11.5,37.8,False,True
+2012-08-03,CTAS,0,,False,-2.3,-1.1,False,False
+2012-08-03,HSNI,1,PETM,False,25.5,13.3,False,False
+2012-08-03,IRM,3,HSY KMB CLX,False,-2.8,-28.1,False,True
+2012-08-03,NOC,2,RTN KMB,False,-8.4,20.9,False,True
+2012-08-03,ROP,0,,False,5.2,2.6,False,False
+2012-08-03,YHOO,1,JKHY,True,13.2,37.8,False,False
+2012-08-08,PFE,1,LLY,False,4.5,-0.1,False,False
+2012-08-13,CVH,0,,False,31.1,28.9,False,False
+2012-08-13,IDXX,2,HSY IRM,False,-6.0,-13.2,False,True
+2012-08-13,PM,0,,False,-9.0,-19.0,False,False
+2012-08-21,CLGX,0,,False,-5.5,-2.8,False,False
+2012-08-21,JNJ,2,KMB LLY,False,4.8,8.5,False,True
+2012-08-21,SBH,1,PM,False,-7.8,-19.8,False,False
+2012-08-21,RNR,2,VRSK UZA,False,5.7,-5.4,False,True
+2012-08-24,NEU,0,,False,-7.4,0.8,False,False
+2012-08-29,MO,2,KMB JNJ,False,-8.9,-13.6,False,True
+2012-08-29,QSFT,0,,False,-9.4,-15.7,False,False
+2012-09-04,ALGN,1,SIX,False,-16.7,3.0,False,False
+2012-09-04,AZPN,0,,False,11.8,16.3,False,False
+2012-09-04,EAT,1,HSY,False,-7.6,-4.6,False,False
+2012-09-04,CL,4,KMB DPS CHD MO,False,-3.3,-10.1,False,True
+2012-09-04,DPS,4,CL KMB MO HSY,False,-10.9,-15.3,False,True
+2012-09-04,GPS,1,RMD,False,-8.7,-4.4,False,False
+2012-09-04,LO,2,MO CHD,False,-17.7,-10.8,False,True
+2012-09-04,MD,0,,False,11.1,18.7,False,False
+2012-09-04,NSC,2,NEU NOC,False,-6.2,-14.4,False,True
+2012-09-04,OCN,2,STE MD,False,38.9,73.6,False,True
+2012-09-04,ODFL,0,,False,7.2,21.8,False,False
+2012-09-04,RMD,1,GPS,False,4.2,8.8,False,False
+2012-09-04,SIX,1,ALGN,False,7.3,0.9,False,False
+2012-09-04,TSO,1,WNR,False,31.8,-2.5,False,False
+2012-09-04,WNR,1,TSO,False,22.8,-11.8,False,False
+2012-09-04,AVGO,0,,True,-13.6,-10.0,False,False
+2012-09-07,CVLT,0,,False,33.2,36.5,False,False
+2012-09-07,MIDD,1,JKHY,False,16.6,50.0,False,False
+2012-09-07,SYMC,1,AVGO,True,18.6,11.3,False,False
+2012-09-07,WFM,1,IRM,False,-17.9,-4.9,False,False
+2012-09-07,WSM,0,,False,-2.8,11.6,False,False
+2012-09-07,AGO,0,,False,29.1,10.3,False,False
+2012-09-12,CDNS,1,GPS,True,-8.5,-16.0,False,False
+2012-09-12,PIR,1,ODFL,False,6.6,-3.5,False,False
+2012-09-12,MLNX,0,,True,-49.0,-69.3,False,False
+2012-09-17,ANSS,1,CVLT,True,2.1,-1.9,False,False
+2012-09-17,CF,0,,False,-17.5,-21.7,False,False
+2012-09-17,EBAY,1,MLNX,False,-2.0,-10.3,False,False
+2012-09-17,WCRX,0,,False,-1.1,45.0,False,False
+2012-09-20,CVI,1,WNR,False,26.0,-13.9,False,False
+2012-09-20,FLIR,1,SYMC,False,13.5,28.9,False,False
+2012-09-20,EL,0,,False,-3.7,-1.2,False,False
+2012-09-25,AOL,2,SHW CVLT,True,5.4,-12.8,False,True
+2012-09-25,DSW,0,,False,-11.7,11.2,False,False
+2012-09-25,OZM,1,CVI,False,-11.3,3.0,False,False
+2012-09-25,PKG,0,,False,14.3,40.0,False,False
+2012-09-25,TDG,1,AZPN,False,-3.6,-12.7,False,False
+2012-09-25,SIG,1,EL,False,26.2,21.2,False,False
+2012-10-03,LIFE,1,OZM,False,21.2,29.1,False,False
+2012-10-08,AYI,0,,False,7.3,32.1,False,False
+2012-10-08,MELI,0,,False,0.6,28.6,False,False
+2012-10-08,URBN,2,WSM CVH,False,1.0,-17.7,False,True
+2012-10-11,MMS,0,,False,25.1,36.0,False,False
+2012-10-11,THC,2,OZM MD,False,-11.0,-19.5,False,True
+2012-10-16,FLS,2,MELI CVLT,False,9.0,21.3,False,True
+2012-10-19,ARLP,1,EAT,False,-6.7,-4.4,False,False
+2012-10-19,CAKE,2,EAT MMS,False,-0.3,2.5,False,True
+2012-10-19,CACC,2,CBOE PM,False,5.3,9.7,False,True
+2012-10-24,SYK,1,IDXX,False,10.4,13.2,False,False
+2012-10-31,LANC,0,,False,-2.3,-3.6,False,False
+2012-10-31,GRMN,1,FLIR,False,-18.8,1.4,False,False
+2012-11-05,CRL,0,,False,-7.3,-2.8,False,False
+2012-11-05,FII,0,,False,-4.5,4.4,False,False
+2012-11-05,HXL,0,,False,8.4,32.7,False,False
+2012-11-05,ITW,0,,False,-6.9,2.1,False,False
+2012-11-05,LSTR,2,ODFL CL,False,-7.6,-13.1,False,True
+2012-11-05,PCS,2,TSO SYMC,False,2.0,-6.5,False,True
+2012-11-05,MYL,0,,False,-2.0,22.2,False,False
+2012-11-05,RAX,4,VC MELI GRMN GPS,True,-35.7,-40.5,False,True
+2012-11-05,VC,1,RAX,False,3.8,21.3,False,False
+2012-11-08,AGN,0,,False,-3.3,-24.7,False,False
+2012-11-08,CSCO,1,EL,True,6.5,8.5,False,False
+2012-11-08,CMCSA,0,,False,0.3,1.2,False,False
+2012-11-08,COO,0,,False,2.9,1.9,False,False
+2012-11-08,VAR,0,,False,-15.6,-18.5,False,False
+2012-11-08,WBC,0,,False,6.6,13.6,False,False
+2012-11-13,ARUN,1,CSCO,False,-21.2,-22.8,False,False
+2012-11-13,HRS,3,MD ARUN OZM,False,-13.8,3.6,False,True
+2012-11-16,CTSH,3,MELI CSCO ARUN,True,-19.9,7.0,False,True
+2012-11-21,CXO,0,,False,-15.7,0.8,False,False
+2012-11-21,LSI,2,SYMC WBC,True,-8.5,-5.4,False,True
+2012-11-21,OAS,0,,False,1.5,17.9,False,False
+2012-11-27,BAH,2,MYL CACC,False,10.0,5.6,False,True
+2012-11-27,FDO,1,CL,False,-23.9,-21.2,False,False
+2012-11-27,GCI,2,AGO CVI,False,3.7,18.8,False,True
+2012-11-27,SEIC,1,CDNS,False,17.8,17.8,False,False
+2012-11-27,TWC,2,PKG CMCSA,False,-13.7,13.9,False,True
+2012-12-05,AMCX,1,BAX,False,5.9,-6.3,False,False
+2012-12-05,ALK,1,LANC,False,14.4,35.2,False,False
+2012-12-05,CAR,0,,False,48.9,45.5,False,False
+2012-12-05,BAX,2,FLIR AMCX,False,-6.9,-18.1,False,True
+2012-12-05,EA,1,VC,True,37.0,11.1,False,False
+2012-12-05,EXPD,1,VAR,False,-12.4,-9.8,False,False
+2012-12-05,MTD,2,CRL SIRO,False,0.0,3.1,False,True
+2012-12-05,MSI,0,,True,-11.4,-7.4,False,False
+2012-12-05,PPG,2,EBAY MSI,False,10.2,19.5,False,True
+2012-12-05,PCYC,0,,False,36.2,84.9,False,False
+2012-12-05,REGN,1,WBC,False,18.4,21.3,False,False
+2012-12-05,SIRO,4,CSCO MTD VC EL,False,-6.0,-16.4,False,True
+2012-12-10,ANF,0,,False,-6.8,-44.3,False,False
+2012-12-10,UHAL,0,,False,27.4,45.7,False,False
+2012-12-10,TROW,1,FII,False,1.9,-1.3,False,False
+2012-12-10,WDC,2,LSI SYMC,True,46.3,59.8,False,True
+2012-12-13,BRCD,4,ARUN LIFE HRS CSCO,False,-5.2,21.2,False,True
+2012-12-13,MSM,1,FLIR,False,-2.2,-13.2,False,False
+2012-12-18,NDSN,1,URBN,False,-1.4,-6.9,False,False
+2012-12-21,HCA,0,,False,10.3,26.1,False,False
+2012-12-27,WTW,0,,False,-23.1,-51.2,False,False
+2013-01-02,AME,0,,False,1.1,6.0,False,False
+2013-01-02,GME,3,EA VC ANF,False,49.1,54.0,False,True
+2013-01-07,EV,1,GCI,False,4.2,4.0,False,False
+2013-01-07,TFM,0,,False,1.3,-29.6,False,False
+2013-01-07,MYGN,1,AMCX,False,-1.4,-38.1,False,False
+2013-01-07,VAL,1,ANF,False,-12.4,-12.9,False,False
+2013-01-07,IR,0,,False,4.3,-1.5,False,False
+2013-01-10,MORN,0,,False,3.1,-4.2,False,False
+2013-01-15,HAS,2,REGN EA,False,9.1,13.2,False,True
+2013-01-15,ILMN,0,,False,22.6,79.7,False,False
+2013-01-18,WAT,2,ILMN VAR,False,-0.6,-9.8,False,True
+2013-01-24,CPRT,1,MYGN,False,-12.3,-9.6,False,False
+2013-01-24,HFC,1,EV,False,-12.2,-7.5,False,False
+2013-01-29,BKE,2,CPRT MYGN,False,10.4,-13.9,False,True
+2013-01-29,CERN,0,,True,4.9,8.3,False,False
+2013-02-01,K,1,MYL,False,-1.0,-13.2,False,False
+2013-02-06,EXPE,1,MSI,False,-31.6,-17.2,False,False
+2013-02-06,TUP,1,ANF,False,0.6,-15.3,False,False
+2013-02-20,HRB,2,MORN EXPD,False,6.3,4.5,False,True
+2013-02-20,PCLN,1,CERN,False,22.7,50.2,False,False
+2013-02-25,AZO,0,,False,-1.5,12.6,False,False
+2013-02-25,LECO,1,CPRT,False,-0.3,6.6,False,False
+2013-02-25,TRIP,1,CERN,True,44.6,86.7,False,False
+2013-02-28,SAM,2,TRIP ALK,False,21.3,21.5,False,True
+2013-03-05,SBUX,1,TRIP,False,17.4,2.8,False,False
+2013-03-08,BMY,0,,False,5.5,25.2,False,False
+2013-03-08,CR,0,,False,-2.3,9.6,False,False
+2013-03-08,FEIC,0,,False,18.1,34.1,False,False
+2013-03-08,HOG,0,,False,5.4,0.8,False,False
+2013-03-08,HRC,0,,False,-2.2,-4.5,False,False
+2013-03-08,NDAQ,1,CR,False,-11.4,2.5,False,False
+2013-03-08,OII,0,,False,17.2,-10.1,False,False
+2013-03-08,PLL,0,,False,-1.5,4.7,False,False
+2013-03-08,RHI,0,,False,-4.2,-2.9,False,False
+2013-03-08,SHS,0,,False,-7.6,-19.3,False,False
+2013-03-08,WDR,0,,False,8.9,42.5,False,False
+2013-03-13,ATVI,1,HAS,True,4.0,15.9,False,False
+2013-03-13,KSU,1,HOG,False,-5.1,-24.0,False,False
+2013-03-13,NWL,1,HOG,False,-3.3,-1.9,False,False
+2013-03-13,ORLY,3,AZO AME CERN,False,10.3,18.0,False,True
+2013-03-13,TMK,0,,False,11.9,9.5,False,False
+2013-03-18,SM,0,,False,12.9,-2.3,False,False
+2013-03-18,WLK,0,,False,-2.4,17.7,False,False
+2013-03-21,MRO,0,,False,-3.7,-16.1,False,False
+2013-03-26,MNST,0,,False,2.2,15.6,False,False
+2013-03-26,POOL,0,,False,7.5,10.3,False,False
+2013-03-26,VRSK,1,SBUX,True,-2.6,-18.1,False,False
+2013-04-01,MJN,0,,False,-9.8,-10.2,False,False
+2013-04-01,PG,2,HRB MORN,False,-7.2,-12.7,False,True
+2013-04-01,VCLK,2,MORN ATVI,False,-34.8,-41.3,False,True
+2013-04-09,HBI,0,,False,16.6,25.1,False,False
+2013-04-09,KR,0,,False,15.8,15.7,False,False
+2013-04-12,TSS,0,,False,9.8,0.6,False,False
+2013-04-12,XRX,0,,True,6.2,7.9,False,False
+2013-04-17,ZBRA,0,,False,-6.2,15.2,False,False
+2013-04-22,AMT,2,CL KO,False,-13.3,-14.8,False,True
+2013-04-22,CSL,1,LECO,False,-2.1,1.6,False,False
+2013-04-22,CPK,0,,False,-10.5,1.9,False,False
+2013-04-22,KO,1,CL,False,-18.4,-20.2,False,False
+2013-04-22,CL,0,,False,-6.6,-10.2,False,False
+2013-04-22,FTNT,1,MPC,True,2.1,2.4,False,False
+2013-04-22,MPC,2,HFC FTNT,False,-25.0,-11.3,False,True
+2013-04-22,SLXP,0,,False,32.0,83.4,False,False
+2013-04-25,GNC,1,CL,False,13.5,-13.0,False,False
+2013-04-30,AHGP,1,OII,False,-15.4,-10.7,False,False
+2013-05-03,CELG,1,TSS,False,14.3,5.5,False,False
+2013-05-03,CHD,1,BMY,False,-6.7,-9.0,False,False
+2013-05-03,RGC,0,,False,-3.1,-8.8,False,False
+2013-05-03,MMM,0,,False,7.2,11.7,False,False
+2013-05-08,BDX,0,,False,1.5,3.7,False,False
+2013-05-08,BIIB,0,,False,4.5,15.0,False,False
+2013-05-08,CSX,1,KSU,False,-4.2,-3.5,False,False
+2013-05-08,CRI,0,,False,-2.6,-6.9,False,False
+2013-05-08,CMG,1,SBUX,False,38.0,18.2,False,False
+2013-05-08,OTEX,0,,True,-2.2,17.9,False,False
+2013-05-08,PHM,0,,False,-29.7,-32.1,False,False
+2013-05-08,AXS,1,GNC,False,-3.6,-13.2,False,False
+2013-05-08,HLF,2,TSS CELG,False,35.4,22.9,False,True
+2013-05-13,DPZ,0,,False,6.7,4.3,False,False
+2013-05-13,STJ,0,,False,19.0,25.2,False,False
+2013-05-13,VMI,1,NDAQ,False,-15.6,-16.5,False,False
+2013-05-16,COH,1,CRI,False,-15.2,-36.6,False,False
+2013-05-16,MAR,0,,False,-0.5,17.1,False,False
+2013-05-21,BBBY,1,HBI,False,3.9,-22.9,False,False
+2013-05-21,DNB,0,,False,9.4,-6.6,False,False
+2013-05-21,IGT,2,SBUX TRIP,False,-10.5,-38.0,False,True
+2013-05-21,MELI,0,,False,-17.8,-43.6,False,False
+2013-05-21,NUS,2,HLF PCLN,False,68.0,0.1,False,True
+2013-05-21,WLP,0,,False,4.8,20.7,False,False
+2013-05-24,GWW,0,,False,-9.6,-16.1,False,False
+2013-05-24,LYB,2,WLK PHM,False,10.8,33.2,False,True
+2013-05-30,LL,0,,False,14.4,-20.4,False,False
+2013-06-04,ARLP,1,AHGP,False,-8.7,2.3,False,False
+2013-06-04,CBS,1,FEIC,False,7.7,2.0,False,False
+2013-06-04,BEN,1,RGC,False,-2.7,-7.8,False,False
+2013-06-04,VAR,0,,False,6.1,1.3,False,False
+2013-06-07,ALXN,0,,False,18.0,46.9,False,False
+2013-06-07,EOG,3,ROSE MRO WLK,False,13.7,36.3,False,True
+2013-06-07,HSNI,1,EOG,False,-5.8,-13.1,False,False
+2013-06-07,LSTR,1,VRSK,False,-2.3,2.6,False,False
+2013-06-07,MSFT,0,,True,-1.6,-1.9,False,False
+2013-06-07,RL,3,TIF COH ATVI,False,-9.7,-26.5,False,True
+2013-06-07,ROSE,2,EOG MRO,False,1.0,-9.8,False,True
+2013-06-07,SOHU,0,,False,3.3,-26.1,False,False
+2013-06-07,TIF,1,RL,False,4.0,6.2,False,False
+2013-06-07,WYNN,2,ARLP MAR,False,18.3,28.1,False,True
+2013-06-12,UNH,1,WLP,False,3.3,3.2,False,False
+2013-06-17,DRQ,1,MRO,False,6.6,-4.7,False,False
+2013-06-17,SWFT,0,,False,25.8,27.1,False,False
+2013-06-20,HLS,0,,False,1.9,-1.8,False,False
+2013-06-25,CBOE,0,,False,3.8,-11.7,False,False
+2013-06-25,DNKN,2,WLP IGT,False,-0.4,-11.3,False,True
+2013-06-28,CHRW,1,WLP,False,-11.1,-6.3,False,False
+2013-06-28,NOC,0,,False,22.0,20.2,False,False
+2013-07-03,CF,2,OTEX HSNI,False,20.2,16.0,False,True
+2013-07-09,GMCR,0,,False,-2.7,19.4,False,False
+2013-07-09,PAYX,0,,False,7.0,-7.4,False,False
+2013-07-09,SNI,0,,False,6.7,-5.5,False,False
+2013-07-12,AOL,1,RGC,False,10.1,-7.6,False,False
+2013-07-12,ROL,1,CBOE,False,-0.9,-8.2,False,False
+2013-07-17,GRMN,0,,False,18.7,34.3,False,False
+2013-07-22,HEI,0,,False,-1.6,-22.2,False,False
+2013-07-22,SWKS,2,GMCR BBBY,True,18.8,90.0,False,True
+2013-07-25,ABT,3,UNH BIIB PAYX,False,-5.0,1.0,False,True
+2013-07-25,MAT,2,AXS RGC,False,-3.8,-27.9,False,True
+2013-07-25,TYL,0,,False,28.0,6.4,False,False
+2013-07-30,AKAM,1,OTEX,False,-5.0,8.3,False,False
+2013-08-02,BYI,0,,False,-3.3,-8.1,False,False
+2013-08-02,BR,0,,False,21.2,23.6,False,False
+2013-08-07,GILD,1,BEN,False,16.4,29.0,False,False
+2013-08-07,GGG,0,,False,-10.9,-12.3,False,False
+2013-08-07,JBHT,1,SWFT,False,-10.1,-15.4,False,False
+2013-08-07,PPC,1,VAR,False,-19.0,34.9,False,False
+2013-08-07,WAB,1,BIIB,False,17.6,20.0,False,False
+2013-08-07,WCRX,1,SOHU,False,1.7,-6.4,False,False
+2013-08-12,LKQ,1,DRQ,False,-15.2,-23.5,False,False
+2013-08-12,MCO,2,MELI AKAM,False,6.2,11.8,False,True
+2013-08-12,UAA,0,,False,34.7,58.5,False,False
+2013-08-12,VIAB,1,ALXN,False,-3.2,-12.2,False,False
+2013-08-15,EAT,1,MELI,False,8.2,-5.6,False,False
+2013-08-15,KORS,0,,False,23.7,-8.3,False,False
+2013-08-20,ANSS,1,BYI,True,-13.6,-22.0,False,False
+2013-08-20,NBL,1,EOG,False,-3.0,-6.9,False,False
+2013-08-20,RMD,1,MCO,False,-15.4,-12.3,False,False
+2013-08-28,FNGN,1,WCRX,False,-8.5,-46.0,False,False
+2013-08-28,QCOR,1,GMCR,False,-22.3,11.1,False,False
+2013-09-03,URBN,0,,False,-23.2,-24.0,False,False
+2013-09-06,FISV,0,,False,6.1,10.4,False,False
+2013-09-06,HRS,2,AKAM MCO,False,15.8,2.3,False,True
+2013-09-06,PII,0,,False,9.4,8.3,False,False
+2013-09-06,QCOM,0,,True,0.9,-7.5,False,False
+2013-09-06,SYMC,0,,True,-29.2,-21.4,False,False
+2013-09-06,WST,1,FNGN,False,7.8,-4.0,False,False
+2013-09-06,XLNX,1,HEI,True,1.4,-23.1,False,False
+2013-09-11,ODFL,0,,False,10.1,25.5,False,False
+2013-09-16,MA,0,,False,5.0,-4.0,False,False
+2013-09-16,UTHR,0,,False,11.0,36.4,False,False
+2013-09-24,SAM,2,ANSS FISV,False,-9.3,-23.9,False,True
+2013-09-24,NTAP,0,,True,-22.3,-15.9,False,False
+2013-09-27,CVLT,1,GGG,True,-33.5,-51.3,False,False
+2013-09-27,MDSO,2,OII GGG,False,-1.2,-23.2,False,True
+2013-09-27,OII,2,MDSO LKQ,False,-20.0,-31.7,False,True
+2013-10-07,DVN,1,SWKS,False,4.8,-6.7,False,False
+2013-10-15,GNRC,1,ODFL,False,34.8,-6.1,False,False
+2013-10-18,GPN,0,,False,10.6,16.4,False,False
+2013-10-18,OAS,0,,False,-23.0,-51.0,False,False
+2013-10-23,BKE,1,FNGN,False,-8.4,-9.0,False,False
+2013-10-28,WLL,1,OAS,False,-0.5,-27.8,False,False
+2013-11-05,AAP,0,,False,14.7,28.6,False,False
+2013-11-05,ALGN,1,GNRC,False,-21.1,-21.2,False,False
+2013-11-05,BKW,0,,False,11.9,34.5,False,False
+2013-11-05,FIG,0,,False,-26.1,-25.9,False,False
+2013-11-05,HXL,0,,False,-7.4,-14.1,False,False
+2013-11-05,SIAL,0,,False,5.8,36.4,False,False
+2013-11-05,LUV,0,,False,27.6,76.7,False,False
+2013-11-05,VRSN,0,,True,-18.3,-7.5,False,False
+2013-11-05,WBC,0,,False,13.2,-0.5,False,False
+2013-11-08,IPGP,0,,True,-14.1,-8.4,False,False
+2013-11-13,LCC,1,LUV,False,-9.9,-17.8,False,False
+2013-11-18,XEC,1,WLL,False,24.0,1.1,False,False
+2013-11-18,CACC,0,,False,-3.9,7.5,False,False
+2013-11-18,LII,2,LCC ALGN,False,-2.5,-1.1,False,True
+2013-11-18,NEU,1,BKW,False,13.0,3.1,False,False
+2013-11-18,HOT,0,,False,-2.7,-8.4,False,False
+2013-11-21,BHI,1,AAP,False,13.0,-4.1,False,False
+2013-11-21,BSX,0,,False,1.0,-7.4,False,False
+2013-11-21,CLGX,1,GNRC,False,-24.0,-18.7,False,False
+2013-11-21,MSCI,0,,False,-7.9,-5.6,False,False
+2013-11-26,BCR,1,BHI,False,-1.1,3.6,False,False
+2013-11-26,BWLD,0,,False,-10.5,-5.1,False,False
+2013-11-26,DLTR,0,,False,-12.0,2.3,False,False
+2013-11-26,SHOO,0,,False,-24.0,-25.6,False,False
+2013-11-26,TSCO,2,VRSN ALGN,False,-18.5,-12.4,False,True
+2013-12-02,PETM,0,,False,-25.6,-5.8,False,False
+2013-12-05,ALK,2,LUV LCC,False,20.6,30.6,False,True
+2013-12-05,CLR,2,OAS WLL,False,21.2,-40.8,False,True
+2013-12-05,EMR,0,,False,-7.0,-15.9,False,False
+2013-12-05,JNPR,0,,True,7.6,-9.5,False,False
+2013-12-05,BID,0,,False,-27.7,-27.5,False,False
+2013-12-05,TECH,1,BCR,False,-7.0,-8.9,False,False
+2013-12-05,UPS,1,BWLD,False,-6.6,-5.6,False,False
+2013-12-05,VMW,1,PII,True,4.0,-15.7,False,False
+2013-12-05,ZBRA,2,CACC GPN,False,38.6,25.2,False,True
+2013-12-10,ADT,0,,False,-21.4,-28.6,False,False
+2013-12-10,CTSH,1,JNPR,True,-8.2,-5.4,False,False
+2013-12-10,HUBB,0,,True,6.3,-11.9,False,False
+2013-12-10,AVGO,2,WLL OAS,True,43.4,88.3,False,True
+2013-12-13,AZPN,2,ZBRA CACC,True,3.4,-23.9,False,True
+2013-12-13,FIVE,0,,False,-21.5,-21.3,False,False
+2013-12-13,ORCL,0,,True,15.4,9.5,False,False
+2013-12-13,JAZZ,1,MSCI,False,18.3,24.3,False,False
+2013-12-18,NSR,0,,False,-53.3,-53.0,False,False
+2013-12-18,PLL,2,EMR UPS,False,-6.1,1.7,False,True
+2013-12-23,UBNT,1,DVN,True,-7.2,-39.6,False,False
+2013-12-27,MMM,0,,False,-3.1,5.4,False,False
+2014-01-07,ROP,0,,False,-2.7,-2.0,False,False
+2014-01-07,TTC,2,JAZZ CTSH,False,-8.0,-11.8,False,True
+2014-01-10,EW,1,JNPR,False,17.1,76.3,False,False
+2014-01-15,UHAL,1,CACC,False,14.2,7.8,False,False
+2014-01-15,JKHY,1,GPN,True,-5.6,-0.9,False,False
+2014-01-21,FAST,0,,False,-12.0,-12.2,False,False
+2014-01-24,IBM,1,CTSH,True,-2.0,-24.2,False,False
+2014-01-24,KEX,0,,False,10.6,-30.4,False,False
+2014-01-29,BMY,0,,False,-7.9,7.7,False,False
+2014-01-29,M,1,JAZZ,False,-4.2,4.0,False,False
+2014-02-06,AYI,2,HUBB JNPR,False,-20.1,2.6,False,True
+2014-02-06,MSM,3,FAST SIAL CACC,False,-1.1,-20.2,False,True
+2014-02-06,PTC,2,CACC JAZZ,True,-1.6,-18.4,False,True
+2014-02-06,PTEN,1,CTSH,False,9.9,-44.6,False,False
+2014-02-06,SNDK,2,SAVE BCR,True,19.3,-5.9,False,True
+2014-02-06,SWI,0,,False,-12.0,-0.1,False,False
+2014-02-06,SAVE,2,SNDK LUV,False,31.9,44.0,False,True
+2014-02-06,TSN,0,,False,-5.9,-5.1,False,False
+2014-02-06,TEL,2,JNPR BSX,True,1.6,6.3,False,True
+2014-02-11,LVS,0,,False,-19.0,-37.5,False,False
+2014-02-14,GNTX,0,,False,-14.0,-3.3,False,False
+2014-02-14,STJ,3,VMW EW BSX,False,-10.7,-11.7,False,True
+2014-02-20,HAL,1,UBNT,False,16.2,-31.3,False,False
+2014-02-25,COG,0,,False,-13.7,-27.7,False,False
+2014-02-25,FB,0,,True,-1.7,-3.8,False,False
+2014-02-28,MYGN,0,,False,-8.3,-20.3,False,False
+2014-02-28,TXN,0,,True,-0.3,17.7,False,False
+2014-03-10,AXE,0,,False,-21.1,-33.9,False,False
+2014-03-10,BWA,0,,False,-4.9,-12.1,False,False
+2014-03-10,FEIC,0,,False,-25.0,-31.6,False,False
+2014-03-10,GD,2,OTEX TEL,False,5.6,11.8,False,True
+2014-03-10,LLTC,0,,True,-10.8,-9.7,False,False
+2014-03-10,MAR,0,,False,22.2,38.5,False,False
+2014-03-10,OTEX,1,GD,True,7.3,5.3,False,False
+2014-03-10,SLXP,2,KEX PTC,False,32.7,29.2,False,True
+2014-03-10,FSL,0,,True,-14.1,55.2,False,False
+2014-03-10,GRMN,1,BWA,False,-5.0,-13.6,False,False
+2014-03-10,ST,0,,False,8.3,19.0,False,False
+2014-03-18,ADI,1,LLTC,True,-9.1,0.5,False,False
+2014-03-18,IEX,0,,False,-4.1,-7.6,False,False
+2014-03-21,CF,2,LVS MSM,False,-6.0,0.7,False,True
+2014-03-21,SEIC,0,,False,0.9,16.3,False,False
+2014-03-21,SIX,0,,False,-23.1,3.1,False,False
+2014-03-21,TYC,0,,False,-2.7,-12.4,False,False
+2014-03-26,CVC,1,TYC,False,1.2,-1.1,False,False
+2014-03-31,LXK,0,,False,-12.9,-16.4,False,False
+2014-03-31,MMS,0,,False,-12.8,36.0,False,False
+2014-04-03,DTV,1,SIX,False,6.8,-1.9,False,False
+2014-04-03,PNRA,0,,False,-7.6,-14.6,False,False
+2014-04-08,COO,0,,False,13.5,24.4,False,False
+2014-04-08,MNST,0,,False,33.2,81.6,False,False
+2014-04-16,BFB,0,,False,-4.6,-7.3,False,False
+2014-04-22,DLPH,0,,False,-9.6,5.7,False,False
+2014-04-25,NTAP,1,TEL,True,9.6,-9.3,False,False
+2014-04-30,UNP,2,GD OTEX,False,15.9,0.7,False,True
+2014-04-30,XLNX,3,FSL AXE FEIC,True,-12.8,-16.7,False,True
+2014-05-08,AAPL,1,MTD,True,18.2,31.2,False,False
+2014-05-08,BLL,0,,False,2.4,9.0,False,False
+2014-05-08,DPS,1,BFB,False,13.5,20.5,False,False
+2014-05-08,IDXX,0,,False,1.2,-13.4,False,False
+2014-05-08,MHP,1,FB,False,8.0,21.1,False,False
+2014-05-08,MTD,1,AAPL,False,0.9,20.0,False,False
+2014-05-08,ODFL,0,,False,13.5,4.8,False,False
+2014-05-08,STRZA,2,LVS MMS,False,-3.5,11.8,False,True
+2014-05-08,UPL,2,UNP GD,False,-25.5,-48.3,False,True
+2014-05-13,CTXS,1,AXE,True,1.9,-3.0,False,False
+2014-05-13,PPC,2,UNP COO,False,15.5,-7.9,False,True
+2014-05-16,ENR,1,DPS,False,1.1,8.1,False,False
+2014-05-16,IT,2,OTEX ODFL,False,12.4,9.2,False,True
+2014-05-16,LSTR,2,ODFL UNP,False,11.1,-11.0,False,True
+2014-05-21,SWN,1,UPL,False,-33.1,-47.2,False,False
+2014-06-04,TRN,1,MAR,False,-28.1,-31.1,False,False
+2014-06-09,EOG,0,,False,-22.8,-25.1,False,False
+2014-06-09,NDSN,0,,False,-12.4,-10.4,False,False
+2014-06-12,COLM,1,SIX,False,1.4,27.9,False,False
+2014-06-12,NVDA,0,,True,-1.2,-0.6,False,False
+2014-06-17,ATML,0,,False,-17.0,0.4,False,False
+2014-06-20,SD,0,,False,-76.6,-87.1,False,False
+2014-06-30,AKRX,0,,False,2.9,22.4,False,False
+2014-06-30,INTU,1,TRN,True,9.5,17.7,False,False
+2014-06-30,MCRS,0,,True,-7.1,-6.6,False,False
+2014-07-03,CNC,1,ODFL,False,24.1,89.2,False,False
+2014-07-09,SHW,1,INTU,False,25.4,28.7,False,False
+2014-07-09,VFC,0,,False,12.9,7.0,False,False
+2014-07-14,RL,0,,False,6.1,-24.3,False,False
+2014-07-17,LB,0,,False,39.1,35.2,False,False
+2014-07-22,CE,1,AAPL,False,-9.8,-3.2,False,False
+2014-07-22,NKE,2,AKRX MHP,False,17.9,37.6,False,True
+2014-07-25,APC,0,,False,-27.6,-39.2,False,False
+2014-07-30,DNR,1,EOG,False,-64.0,-77.8,False,False
+2014-07-30,OXY,0,,False,-22.7,-31.9,False,False
+2014-08-04,EXPE,0,,False,-3.2,33.0,False,False
+2014-08-04,FISV,1,IT,False,12.1,29.9,False,False
+2014-08-07,AGN,3,CNC WWD ODFL,False,33.5,42.5,False,True
+2014-08-07,ANSS,2,WWD CA,True,-2.0,7.1,False,True
+2014-08-07,APA,1,APC,False,-36.7,-57.9,False,False
+2014-08-07,BCR,0,,False,7.3,21.6,False,False
+2014-08-07,CA,0,,True,6.5,-3.9,False,False
+2014-08-07,CRI,0,,False,-0.2,16.4,False,False
+2014-08-07,KOG,1,EOG,False,-59.1,-60.0,False,False
+2014-08-07,PCYC,1,MTD,False,26.9,95.2,False,False
+2014-08-07,WWD,1,CTXS,False,-12.0,-12.8,False,False
+2014-08-12,THI,1,LB,False,28.2,25.8,False,False
+2014-08-12,VRSN,0,,True,2.4,16.7,False,False
+2014-08-15,CELG,2,AKRX WWD,False,19.2,33.5,False,True
+2014-08-20,EXPD,1,APA,False,3.9,17.2,False,False
+2014-08-20,NOC,2,CA BCR,False,26.5,31.2,False,True
+2014-08-20,RMD,2,APA OXY,False,18.9,0.9,False,True
+2014-08-20,SBH,2,VFC LB,False,16.2,-5.0,False,True
+2014-08-20,VZ,0,,False,-4.9,-4.7,False,False
+2014-08-25,GILD,2,AKRX CELG,False,-9.0,0.1,False,True
+2014-08-28,DAL,0,,False,6.7,9.2,False,False
+2014-09-03,EFX,1,VFC,False,13.3,26.2,False,False
+2014-09-08,HCA,1,PCYC,False,-3.1,24.1,False,False
+2014-09-08,ITW,1,EFX,False,7.5,-2.8,False,False
+2014-09-08,MPC,1,WNR,False,8.0,4.9,False,False
+2014-09-08,WNR,1,MPC,False,-5.0,-9.1,False,False
+2014-09-16,DISH,0,,False,5.5,-11.9,False,False
+2014-09-19,NWL,2,ANSS VRSN,False,7.5,22.8,False,True
+2014-09-24,HD,2,LOW CRI,False,17.3,29.1,False,True
+2014-09-24,LOW,2,HD INTU,False,31.6,31.6,False,True
+2014-09-24,TJX,2,LB THI,False,12.3,20.9,False,True
+2014-09-29,ROP,2,WWD FISV,False,11.1,7.7,False,True
+2014-09-29,ULTA,1,LB,False,20.8,40.7,False,False
+2014-10-02,HSNI,2,RL SBH,False,1.6,-3.4,False,True
+2014-10-02,Q,1,EXPE,False,12.8,27.7,False,False
+2014-10-07,FDS,0,,True,22.6,27.4,False,False
+2014-10-07,MSFT,0,,True,-16.5,-1.0,False,False
+2014-10-07,NSC,1,VZ,False,-9.6,-27.1,False,False
+2014-10-10,FDX,0,,False,2.3,-5.0,False,False
+2014-10-10,PII,1,CRI,False,-9.9,-18.5,False,False
+2014-10-10,REGN,2,PCYC Q,False,23.9,47.0,False,True
+2014-10-15,CMG,0,,False,-6.2,1.0,False,False
+2014-10-15,WSM,2,LB HSNI,False,7.6,8.8,False,True
+2014-10-20,SYMC,1,VRSN,True,-2.0,-13.3,False,False
+2014-10-23,BIIB,2,GILD CELG,False,12.8,-19.3,False,True
+2014-10-23,CERN,1,REGN,True,12.1,-2.6,False,False
+2014-10-23,EW,0,,False,20.4,31.2,False,False
+2014-10-31,DLB,0,,False,-9.8,-20.6,False,False
+2014-11-05,ALSN,1,GD,False,-8.9,-16.2,False,False
+2014-11-05,AZO,0,,False,16.2,34.2,False,False
+2014-11-05,BURL,1,ULTA,False,19.4,8.2,False,False
+2014-11-05,CGNX,0,,False,8.7,-18.4,False,False
+2014-11-05,FFIV,0,,True,-4.9,-17.5,False,False
+2014-11-05,GD,3,NOC ALSN RFMD,False,-4.7,-0.5,False,True
+2014-11-05,MMC,1,NSC,False,-0.1,-2.3,False,False
+2014-11-05,PTC,0,,True,-4.0,-9.6,False,False
+2014-11-05,RFMD,1,GD,True,14.3,13.9,False,False
+2014-11-05,TSCO,0,,False,12.6,21.4,False,False
+2014-11-05,TYL,1,VRSN,False,5.2,49.3,False,False
+2014-11-05,WAB,0,,False,9.3,-15.2,False,False
+2014-11-10,GPN,0,,False,17.4,58.9,False,False
+2014-11-10,ILMN,2,PTC FFIV,False,1.4,-21.2,False,True
+2014-11-10,MELI,1,LOW,False,4.1,-14.4,False,False
+2014-11-10,ROL,0,,False,-27.7,-21.1,False,False
+2014-11-13,SIX,1,GPN,False,18.3,30.5,False,False
+2014-12-02,DSW,1,TJX,False,3.4,-33.0,False,False
+2014-12-05,CBOE,1,MPC,False,-6.3,9.8,False,False
+2014-12-05,CACC,1,DST,False,47.1,57.9,False,False
+2014-12-05,DST,0,,False,20.3,20.6,False,False
+2014-12-05,DLTR,1,LOW,False,11.4,10.5,False,False
+2014-12-05,EA,1,GD,True,30.8,48.5,False,False
+2014-12-05,GNTX,2,TYL TSCO,False,-10.4,-14.4,False,True
+2014-12-05,RHI,1,WAB,False,-1.0,-12.0,False,False
+2014-12-10,CPRT,0,,False,-7.0,1.5,False,False
+2014-12-10,MA,0,,False,0.5,8.1,False,False
+2014-12-18,SBUX,1,HSNI,False,30.3,49.2,False,False
+2014-12-29,CBRL,1,DLTR,False,6.4,-9.2,False,False
+2015-01-07,MUSA,0,,False,-22.6,-8.7,False,False
+2015-01-12,SAM,1,CBOE,False,-26.1,-39.2,False,False
+2015-01-12,SYK,1,AZO,False,-0.4,-3.5,False,False
+2015-01-12,ZTS,0,,False,4.2,8.3,False,False
+2015-01-15,MANH,1,SIX,False,33.2,32.7,False,False
+2015-01-15,ALLE,2,ILMN EA,False,6.1,13.8,False,True
+2015-01-21,IP,0,,False,-13.7,-28.5,False,False
+2015-01-26,ACN,2,ZTS CERN,False,12.8,24.1,False,True
+2015-01-29,BWLD,1,ALLE,False,1.4,-14.3,False,False
+2015-01-29,MON,0,,False,-16.8,-20.4,False,False
+2015-02-03,ATML,0,,False,-5.7,1.3,False,False
+2015-02-03,MD,2,TSCO DST,False,20.7,3.4,False,True
+2015-02-03,VAL,1,ALSN,False,-5.5,-2.4,False,False
+2015-02-06,RVBD,0,,False,-1.3,9.5,False,False
+2015-02-06,FSL,0,,True,18.2,21.2,False,False
+2015-02-11,CI,0,,False,26.7,29.3,False,False
+2015-02-11,MMM,0,,False,-11.1,3.2,False,False
+2015-03-05,HII,0,,False,-13.0,-1.4,False,False
+2015-03-10,AMGN,1,MDVN,False,4.4,-3.4,False,False
+2015-03-10,CRL,0,,False,-11.4,-4.5,False,False
+2015-03-10,CHH,0,,False,-14.6,-14.4,False,False
+2015-03-10,DIS,0,,False,4.2,-3.5,False,False
+2015-03-10,GHC,1,GNTX,False,-34.3,-51.4,False,False
+2015-03-10,INFA,3,EA FSL CACC,True,17.1,14.6,False,True
+2015-03-10,MDVN,1,AMGN,False,-27.8,-39.3,False,False
+2015-03-10,SAVE,0,,False,-31.2,-37.6,False,False
+2015-03-10,UTHR,0,,False,-1.2,-22.2,False,False
+2015-03-10,UNH,1,CI,False,1.2,8.1,False,False
+2015-03-13,MMS,1,MD,False,1.9,-17.9,False,False
+2015-03-13,RAX,0,,True,-38.1,-59.2,False,False
+2015-03-18,ADI,1,FSL,True,7.1,0.1,False,False
+2015-03-18,BAH,0,,False,-1.0,3.6,False,False
+2015-03-18,FLIR,1,MD,False,-5.6,2.4,False,False
+2015-03-23,VRSK,1,CI,True,8.6,10.0,False,False
+2015-03-26,ORCL,1,ACN,True,-11.1,-5.3,False,False
+2015-04-06,CPB,0,,False,14.6,40.8,False,False
+2015-04-06,IPGP,0,,True,-11.0,2.5,False,False
+2015-04-06,RHP,0,,False,-11.9,-15.6,False,False
+2015-04-09,AEO,0,,False,-6.4,-4.0,False,False
+2015-04-09,LII,1,MD,False,8.2,26.6,False,False
+2015-04-09,LULU,0,,False,-19.7,-8.6,False,False
+2015-04-17,LLTC,3,ADI ATML FSL,True,-1.1,-3.0,False,True
+2015-04-22,DLX,0,,False,-10.2,-10.9,False,False
+2015-05-05,NATI,1,SAVE,False,6.3,-1.7,False,False
+2015-05-08,CTSH,2,CI MMS,True,5.6,-3.0,False,True
+2015-05-08,DPZ,0,,False,-4.9,12.0,False,False
+2015-05-08,GPS,1,AEO,False,-27.6,-42.8,False,False
+2015-05-08,JBLU,0,,False,14.7,-10.0,False,False
+2015-05-08,Q,0,,False,1.3,2.3,False,False
+2015-05-08,TSS,0,,False,27.7,30.5,False,False
+2015-05-13,CTAS,0,,False,9.4,9.5,False,False
+2015-05-21,DG,1,AEO,False,-12.8,13.5,False,False
+2015-05-27,FL,3,AEO GPS MDVN,False,4.0,-12.7,False,True
+2015-05-27,TDG,1,LULU,False,6.3,13.6,False,False
+2015-05-27,MTN,0,,False,14.3,24.0,False,False
+2015-06-01,IFF,1,CHH,False,2.7,10.1,False,False
+2015-06-01,ISRG,0,,False,3.3,26.4,False,False
+2015-06-04,MSG,1,FLIR,False,-16.2,-17.8,False,False
+2015-06-09,ADBE,0,,True,17.3,21.9,False,False
+2015-06-09,DAL,1,JBLU,False,26.4,0.2,False,False
+2015-06-09,MIDD,0,,False,1.2,12.1,False,False
+2015-06-09,OCR,1,DPZ,False,2.4,-0.7,False,False
+2015-06-09,PLL,0,,False,0.6,-2.4,False,False
+2015-06-09,WAT,2,LII TSS,False,-2.8,-0.5,False,True
+2015-06-12,MPC,0,,False,4.6,-32.7,False,False
+2015-06-12,SBAC,0,,False,-8.9,-14.3,False,False
+2015-06-17,COTY,0,,False,-10.6,-16.4,False,False
+2015-06-17,JNPR,1,SKX,True,9.0,-15.9,False,False
+2015-06-17,VAC,0,,False,-31.7,-32.8,False,False
+2015-06-17,SKX,1,JNPR,False,-17.0,-21.4,False,False
+2015-06-17,VEEV,0,,False,2.6,24.4,False,False
+2015-06-25,SEE,0,,False,-16.1,-10.1,False,False
+2015-06-25,WU,1,CTSH,False,-9.3,-7.0,False,False
+2015-06-25,AGO,1,PLL,False,-2.6,-6.3,False,False
+2015-06-30,PZZA,1,DPZ,False,-25.8,-13.7,False,False
+2015-06-30,AMBA,0,,False,-44.8,-52.4,False,False
+2015-07-06,UHS,0,,False,-15.7,-9.5,False,False
+2015-07-09,ANET,2,AMBA AEO,True,-8.3,-18.4,False,True
+2015-07-09,CVC,2,OCR SKX,False,33.3,34.6,False,True
+2015-07-09,LLY,0,,False,-1.7,-12.0,False,False
+2015-07-09,WNR,1,MPC,False,-3.9,-53.6,False,False
+2015-07-17,ABT,0,,False,-8.2,-17.1,False,False
+2015-07-22,VLO,2,WNR MPC,False,7.7,-26.3,False,True
+2015-07-27,HAS,0,,False,-1.5,-3.3,False,False
+2015-07-30,AYI,0,,False,10.2,26.2,False,False
+2015-07-30,INSY,0,,False,-57.6,-66.2,False,False
+2015-08-04,ALGT,2,DAL TSS,False,-20.2,-45.9,False,True
+2015-08-04,RE,0,,False,5.7,0.3,False,False
+2015-08-07,ATR,1,SEE,False,18.7,5.5,False,False
+2015-08-07,CMG,1,ISRG,False,-34.1,-50.0,False,False
+2015-08-07,EEFT,0,,False,16.9,4.8,False,False
+2015-08-07,MORN,1,TSS,False,1.8,-6.7,False,False
+2015-08-07,UAL,3,DAL ALGT JBLU,False,-10.7,-20.2,False,True
+2015-08-12,HFC,3,VLO WNR MPC,False,-35.6,-50.8,False,True
+2015-08-17,CVI,4,HFC WNR VLO MPC,False,-28.4,-65.0,False,True
+2015-08-17,CDNS,0,,True,3.7,5.7,False,False
+2015-08-20,CHRW,1,WM,False,6.0,-6.2,False,False
+2015-08-20,CHD,1,WM,False,6.1,3.9,False,False
+2015-08-20,PSA,0,,False,22.7,-2.6,False,False
+2015-08-20,WM,2,CHD CMG,False,12.3,16.0,False,True
+2015-08-28,TIF,0,,False,-18.7,-20.2,False,False
+2015-09-02,AAL,2,DAL UAL,False,-3.3,-23.2,False,True
+2015-09-02,INGR,1,ATR,False,20.1,46.4,False,False
+2015-09-08,ABMD,1,CVI,False,-11.0,9.2,False,False
+2015-09-08,CBOE,0,,False,-1.0,-6.2,False,False
+2015-09-08,GPRO,2,AMBA TIF,False,-67.9,-67.3,False,True
+2015-09-08,TSO,5,VLO MPC WNR HFC CVI,False,-9.0,-25.2,False,True
+2015-09-11,MO,2,CHD PSA,False,15.2,11.2,False,True
+2015-09-11,GNC,1,ATR,False,-38.9,-58.5,False,False
+2015-09-21,ALK,3,UAL AAL ALGT,False,-4.6,-27.1,False,True
+2015-09-24,IDXX,1,WM,False,-7.1,27.0,False,False
+2015-09-24,SYK,0,,False,1.0,5.0,False,False
+2015-09-29,UHAL,0,,False,-19.9,-28.6,False,False
+2015-10-20,HRB,3,ALK IDXX UHAL,False,-34.1,-37.3,False,True
+2015-10-20,BAH,3,UAL ALGT PSA,False,-2.5,4.4,False,True
+2015-10-20,BRCD,0,,True,-10.6,-19.7,False,False
+2015-10-20,FDS,1,ABMD,True,-7.9,-11.9,False,False
+2015-11-05,DPS,2,PSA MO,False,10.3,1.3,False,True
+2015-11-05,NOC,1,HRB,False,17.4,23.0,False,False
+2015-11-05,PAYX,0,,False,2.9,5.2,False,False
+2015-11-05,VAR,0,,False,3.2,10.1,False,False
+2015-11-10,GGG,1,CDNS,False,7.8,0.5,False,False
+2015-11-13,CL,1,MO,False,7.3,-0.2,False,False
+2015-11-18,MENT,0,,False,-24.1,24.4,False,False
+2015-11-18,PSX,1,TSO,False,-14.3,-13.1,False,False
+2015-11-23,MYGN,1,CBOE,False,-22.0,-64.2,False,False
+2015-11-27,UPS,1,INGR,False,-0.9,6.2,False,False
+2015-12-02,GNTX,0,,False,-0.9,5.8,False,False
+2015-12-07,IFF,1,MO,False,5.7,-6.1,False,False
+2015-12-07,SIRO,0,,False,-5.3,-10.2,False,False
+2015-12-10,IDTI,0,,True,-16.4,-21.9,False,False
+2015-12-10,DGX,0,,False,10.9,18.3,False,False
+2015-12-15,MTD,0,,False,7.2,8.6,False,False
+2015-12-29,GMED,0,,False,-16.8,-21.5,False,False
+2015-12-29,JACK,0,,False,8.5,30.7,False,False
+2016-01-04,CRL,1,DGX,False,-1.6,-17.7,False,False
+2016-01-04,ODFL,0,,False,-1.3,29.8,False,False
+2016-01-04,RHT,0,,True,-15.2,-25.0,False,False
+2016-01-07,EXPD,0,,False,6.5,5.7,False,False
+2016-01-07,MUSA,0,,False,9.6,-16.1,False,False
+2016-01-12,SIX,1,DPS,False,-4.2,-1.8,False,False
+2016-01-12,MTN,1,DGX,False,5.5,13.3,False,False
+2016-02-03,BFB,1,CL,False,-11.3,-21.9,False,False
+2016-02-03,MMM,0,,False,3.7,-3.2,False,False
+2016-02-03,VR,0,,False,-1.2,11.5,False,False
+2016-02-08,CTXS,0,,True,13.2,-2.5,False,False
+2016-02-08,FB,1,POOL,True,5.7,4.8,False,False
+2016-02-08,MJN,0,,False,9.2,-0.2,False,False
+2016-02-08,POOL,2,MMM FB,False,9.2,11.9,False,True
+2016-02-08,SYY,0,,False,1.2,-4.0,False,False
+2016-02-11,AMGN,0,,False,1.3,-6.1,False,False
+2016-02-11,IPGP,0,,True,-13.8,10.4,False,False
+2016-02-17,CRI,0,,False,-2.4,-26.3,False,False
+2016-02-17,PG,1,CL,False,-6.6,-8.4,False,False
+2016-02-22,MCD,0,,False,-10.9,-9.6,False,False
+2016-03-01,SYNT,0,,True,-10.2,-67.1,False,False
+2016-03-04,HOMB,0,,False,0.7,14.1,False,False
+2016-03-04,JNJ,2,PG MCD,False,2.0,-4.1,False,True
+2016-03-04,AHL,0,,False,-9.9,0.9,False,False
+2016-03-09,APD,1,ODFL,False,5.3,-12.8,False,False
+2016-03-09,CACC,1,TSN,False,-16.3,-25.6,False,False
+2016-03-09,FEIC,1,XRX,False,12.5,3.7,False,False
+2016-03-09,LAMR,0,,False,-3.3,5.9,False,False
+2016-03-09,EL,1,PG,False,-13.3,-23.8,False,False
+2016-03-09,MSI,0,,True,0.3,-3.4,False,False
+2016-03-09,RBA,0,,False,26.0,1.4,False,False
+2016-03-09,SBH,1,TSN,False,-15.8,-45.7,False,False
+2016-03-09,SYNA,0,,False,-37.6,-50.4,False,False
+2016-03-09,TSN,1,SBH,False,3.0,-21.7,False,False
+2016-03-09,XRX,1,FEIC,True,-15.0,-40.4,False,False
+2016-03-09,G,2,MMM EXPD,False,-18.1,-25.9,False,True
+2016-03-14,MKC,0,,False,-4.7,-9.4,False,False
+2016-03-14,MLNX,0,,False,-20.5,-13.2,False,False
+2016-03-17,CA,0,,True,0.4,-8.9,False,False
+2016-03-17,COTY,1,APD,False,-15.8,-41.4,False,False
+2016-03-17,UBNT,0,,False,56.0,35.8,False,False
+2016-03-28,WBMD,1,LAMR,False,-19.7,-26.1,False,False
+2016-03-31,CAKE,0,,False,-7.4,0.1,False,False
+2016-03-31,DPZ,1,CRI,False,8.8,18.3,False,False
+2016-04-05,IEX,1,MMM,False,5.9,-2.0,False,False
+2016-04-05,WAT,0,,False,11.1,-0.5,False,False
+2016-04-08,CDK,0,,False,13.7,16.2,False,False
+2016-04-08,CW,0,,False,14.7,2.9,False,False
+2016-04-08,INTU,0,,True,-0.7,-1.7,False,False
+2016-04-08,MSCI,1,WAT,False,7.8,14.7,False,False
+2016-04-08,NKE,1,AHL,False,-17.3,-20.1,False,False
+2016-04-13,HAS,1,CW,False,-5.2,6.0,False,False
+2016-04-13,IBM,1,TSN,True,0.4,2.5,False,False
+2016-04-13,NUAN,0,,True,-30.1,-23.2,False,False
+2016-04-13,ROK,0,,False,4.3,23.0,False,False
+2016-04-18,CSL,2,UBNT SBH,False,0.5,-9.4,False,True
+2016-04-18,DD,0,,False,3.7,4.9,False,False
+2016-04-18,RGC,0,,False,8.0,-3.3,False,False
+2016-04-21,EFX,0,,False,8.5,2.7,False,False
+2016-04-21,FL,0,,False,9.7,12.3,False,False
+2016-04-21,SHW,1,IPGP,False,-11.7,-3.9,False,False
+2016-04-26,FAST,1,SBH,False,-18.3,-13.2,False,False
+2016-04-26,YUM,1,DPZ,False,4.4,-30.0,False,False
+2016-04-29,ALGN,2,FB POOL,False,18.5,56.8,False,True
+2016-04-29,CBRL,1,DPZ,False,-10.7,-4.8,False,False
+2016-04-29,LULU,1,CRI,False,-16.4,-32.8,False,False
+2016-04-29,MIK,2,CSL CRI,False,-24.8,-29.4,False,True
+2016-05-04,IDXX,0,,False,20.7,58.8,False,False
+2016-05-04,SFM,2,SBH IBM,False,-22.5,-30.1,False,True
+2016-05-09,DVA,0,,False,-24.7,-27.0,False,False
+2016-05-09,GD,0,,False,3.4,15.8,False,False
+2016-05-09,GPN,0,,False,-5.5,-5.4,False,False
+2016-05-09,HXL,0,,False,-1.7,0.3,False,False
+2016-05-09,HII,3,MSCI IPGP SHW,False,-1.2,18.5,False,True
+2016-05-09,KAR,0,,False,-3.2,-8.4,False,False
+2016-05-09,TCO,0,,False,-6.0,-27.6,False,False
+2016-05-09,VZ,1,JNJ,False,-8.1,-19.6,False,False
+2016-05-09,ACN,1,MCD,False,0.1,-10.0,False,False
+2016-05-12,BCR,1,CLX,False,-5.5,19.2,False,False
+2016-05-12,CLX,0,,False,-17.1,-13.6,False,False
+2016-05-12,JNPR,2,EFX ACN,True,6.2,17.7,False,True
+2016-05-12,MLM,2,CSL UBNT,False,14.5,6.8,False,True
+2016-05-17,IT,1,CLX,False,-3.1,-1.2,False,False
+2016-05-17,OTEX,2,APD IDXX,True,0.1,-1.5,False,True
+2016-05-17,WWD,0,,False,10.8,2.8,False,False
+2016-05-20,PKI,1,WAT,False,-12.1,-3.5,False,False
+2016-05-25,ITW,1,ROK,False,12.7,15.4,False,False
+2016-05-25,MDLZ,2,TCO EFX,False,-7.1,-10.2,False,True
+2016-05-31,NDAQ,0,,False,-6.4,-9.9,False,False
+2016-06-03,GLPI,0,,False,-8.9,-0.2,False,False
+2016-06-08,ABBV,1,HII,False,-5.8,-3.7,False,False
+2016-06-08,HLF,0,,False,-25.6,-4.7,False,False
+2016-06-13,CHD,0,,False,-18.0,-10.1,False,False
+2016-06-24,WOOF,2,BCR OTEX,False,-9.2,14.4,False,True
+2016-06-29,TECH,3,IDXX BCR CHD,False,-13.4,-9.4,False,True
+2016-07-08,CABO,0,,False,12.9,26.1,False,False
+2016-07-08,GIS,1,CLX,False,-20.4,-32.3,False,False
+2016-07-13,CMN,0,,False,10.6,-3.2,False,False
+2016-07-18,EBAY,0,,False,8.2,19.9,False,False
+2016-07-21,POL,0,,False,-19.1,-11.0,False,False
+2016-07-29,LANC,0,,False,-1.8,-15.8,False,False
+2016-08-03,AZPN,0,,False,20.6,19.6,False,False
+2016-08-03,SNA,2,PKI LANC,False,9.3,-15.3,False,True
+2016-08-08,ADBE,2,SNA ACN,True,8.9,29.0,False,True
+2016-08-08,ANET,1,PKI,True,25.5,103.8,False,False
+2016-08-08,MMC,0,,False,-0.4,2.3,False,False
+2016-08-08,MAS,0,,False,-14.9,-10.3,False,False
+2016-08-08,MRK,0,,False,-2.4,-10.2,False,False
+2016-08-08,NUS,1,GLPI,False,-14.9,-5.5,False,False
+2016-08-08,SYK,2,BCR VZ,False,1.2,10.6,False,True
+2016-08-08,UTHR,0,,False,21.1,-11.4,False,False
+2016-08-08,XLNX,0,,True,7.3,8.1,False,False
+2016-08-08,GRMN,0,,False,-12.6,-14.7,False,False
+2016-08-11,BUFF,0,,False,-8.1,-19.0,False,False
+2016-08-11,KMB,0,,False,-9.1,-15.4,False,False
+2016-08-11,TXN,1,XLNX,True,1.5,3.7,False,False
+2016-08-11,TDG,0,,False,-15.6,-10.1,False,False
+2016-08-16,QSR,0,,False,7.6,12.5,False,False
+2016-08-19,TTC,1,ITW,False,14.7,29.1,False,False
+2016-08-24,APH,3,XLNX ITW TXN,True,5.5,15.7,False,True
+2016-08-24,FICO,0,,False,-5.3,-4.8,False,False
+2016-08-24,S,0,,False,33.0,18.5,False,False
+2016-08-29,BEAV,0,,False,13.2,9.0,False,False
+2016-08-29,SATS,0,,False,28.8,33.4,False,False
+2016-08-29,MASI,0,,False,41.7,21.5,False,False
+2016-08-29,MNST,1,LANC,False,-24.6,-7.8,False,False
+2016-09-01,MPWR,3,XLNX TXN APH,False,6.4,13.7,False,True
+2016-09-07,AMAT,1,NCR,True,13.6,31.3,False,False
+2016-09-07,BWXT,1,CMN,False,8.5,20.2,False,False
+2016-09-07,BWLD,0,,False,-15.0,-46.0,False,False
+2016-09-07,DIS,0,,False,8.8,-9.0,False,False
+2016-09-07,DLB,1,CHD,False,-5.9,-9.3,False,False
+2016-09-07,GNTX,2,TPX TDC,False,8.8,-10.8,False,True
+2016-09-07,NCR,1,MAS,True,32.2,-9.4,False,False
+2016-09-07,NFX,0,,False,-29.6,-49.4,False,False
+2016-09-07,PZZA,1,QCOM,False,-3.7,-15.8,False,False
+2016-09-07,QCOM,1,PZZA,True,-15.1,-27.2,False,False
+2016-09-07,TPX,2,GNTX GRMN,False,-48.9,-34.1,False,True
+2016-09-07,TDC,1,GNTX,True,-8.9,-14.6,False,False
+2016-09-12,MXIM,1,TXN,True,9.7,5.9,False,False
+2016-09-12,MDSO,0,,False,-4.8,18.5,False,False
+2016-09-12,NVDA,3,AMAT ANET ADBE,True,47.1,130.5,False,True
+2016-09-15,LRCX,4,AMAT NCR MSFT TXN,False,21.9,57.7,False,True
+2016-09-15,MSFT,2,TXN EBAY,True,2.5,12.7,False,True
+2016-09-28,CERN,0,,True,-14.1,-3.5,False,False
+2016-09-28,SNPS,1,MASI,True,9.9,13.6,False,False
+2016-10-03,CSCO,3,PCLN QCOM PZZA,True,-1.8,-7.2,False,True
+2016-10-03,MELI,1,AZPN,False,3.7,19.1,False,False
+2016-10-03,PCLN,2,CSCO PZZA,False,7.8,5.1,False,True
+2016-10-06,GOOGL,1,MSFT,True,-3.4,0.3,False,False
+2016-10-11,URI,0,,False,41.1,45.1,False,False
+2016-10-19,VMW,1,URI,True,11.8,31.2,False,False
+2016-10-24,MTD,0,,False,10.7,33.7,False,False
+2016-10-27,TIF,0,,False,11.3,5.8,False,False
+2016-11-01,LAZ,1,NCR,False,7.9,12.1,False,False
+2016-11-04,CGNX,6,PZZA TDC GNTX PCLN APH WCG,False,54.9,114.0,False,True
+2016-11-04,LEA,2,GNTX MA,False,3.5,16.2,False,True
+2016-11-04,MA,1,LEA,False,-2.3,15.2,False,False
+2016-11-04,MON,0,,False,0.8,-4.0,False,False
+2016-11-04,WCG,2,PZZA CGNX,False,23.4,33.6,False,True
+2016-11-09,CRUS,0,,True,2.3,-15.8,False,False
+2016-11-09,IDCC,1,PCLN,False,8.0,-15.7,False,False
+2016-11-09,TMUS,0,,False,11.3,-13.1,False,False
+2016-11-14,DRI,0,,False,8.7,-3.6,False,False
+2016-11-14,JBHT,0,,False,-16.2,-6.9,False,False
+2016-11-17,MANH,1,PCLN,True,-21.3,-34.5,False,False
+2016-11-17,MS,0,,False,-4.4,2.4,False,False
+2016-11-17,VRSN,2,APH PCLN,True,0.5,16.9,False,True
+2016-11-22,LSTR,1,JBHT,False,-6.1,0.9,False,False
+2016-12-01,FDX,1,NCR,False,-5.3,-6.8,False,False
+2016-12-01,LMT,0,,False,-4.8,-1.8,False,False
+2016-12-01,ROL,0,,False,19.5,18.9,False,False
+2016-12-06,ADI,1,NCR,True,8.7,3.5,False,False
+2016-12-06,BAH,1,DRI,False,-5.8,-15.7,False,False
+2016-12-06,CAKE,0,,False,-13.5,-34.0,False,False
+2016-12-06,CHH,1,STAY,False,15.2,27.4,False,False
+2016-12-06,DCI,1,LSTR,False,-5.7,-9.1,False,False
+2016-12-06,STAY,1,CHH,False,1.6,-9.6,False,False
+2016-12-06,LPLA,0,,False,0.6,22.2,False,False
+2016-12-06,R,1,JBHT,False,-26.5,-17.2,False,False
+2016-12-06,SWKS,2,LRCX AMAT,True,28.0,6.4,False,True
+2016-12-09,NDSN,1,CGNX,False,-1.5,-3.5,False,False
+2016-12-09,WOR,0,,False,-27.9,-37.7,False,False
+2016-12-09,NCLH,0,,False,11.4,6.9,False,False
+2016-12-22,HUM,3,DRI WCG CAKE,False,6.6,-1.1,False,True
+2016-12-28,BRKR,1,NUAN,False,23.8,33.6,False,False
+2016-12-28,NUAN,1,BRKR,True,9.1,-9.2,False,False
+2016-12-28,RCL,1,NCLH,False,20.6,20.5,False,False
+2017-01-03,CAR,1,R,False,-31.7,-4.5,False,False
+2017-01-03,CI,0,,False,13.5,22.2,False,False
+2017-01-03,IPGP,0,,True,38.1,83.9,False,False
+2017-01-06,CBS,0,,False,-7.5,-27.5,False,False
+2017-01-06,DHR,3,HUM LEA MA,False,-4.3,-3.0,False,True
+2017-01-11,CE,0,,False,14.5,15.0,False,False
+2017-01-11,COHR,0,,False,53.2,66.4,False,False
+2017-01-17,HRB,0,,False,18.4,-8.6,False,False
+2017-01-17,TWX,3,CBS TMUS CE,False,-2.2,-20.7,False,True
+2017-01-17,WFM,1,CAR,False,26.4,9.8,False,False
+2017-01-25,SMG,1,TWX,False,-8.3,-7.3,False,False
+2017-01-30,MSGS,0,,False,13.8,-3.8,False,False
+2017-01-30,PAH,1,LAZ,False,6.7,-22.8,False,False
+2017-01-30,LYB,1,CE,False,-12.0,2.5,False,False
+2017-02-02,GGG,1,ROL,False,17.6,29.5,False,False
+2017-02-02,LECO,0,,False,-2.8,-5.6,False,False
+2017-02-02,MSM,2,JBHT LECO,False,-36.7,-24.2,False,True
+2017-02-02,TEL,3,RCL SWKS CAKE,True,-0.2,13.3,False,True
+2017-02-07,AAPL,1,SWKS,True,11.7,2.2,False,False
+2017-02-07,EXP,0,,False,-18.5,-9.5,False,False
+2017-02-10,EV,0,,False,4.7,18.5,False,False
+2017-02-21,GD,3,LMT LECO MSM,False,5.2,4.9,False,True
+2017-03-01,SCCO,3,LECO MSM R,False,6.3,23.9,False,True
+2017-03-09,ALSN,4,EMR SCCO MSM EXP,False,-11.4,-6.9,False,True
+2017-03-09,ANSS,0,,True,15.3,34.6,False,False
+2017-03-09,EMR,3,ALSN EXP STAY,False,-1.9,5.9,False,True
+2017-03-09,ENTG,1,COHR,False,15.5,37.2,False,False
+2017-03-09,MMS,0,,False,-4.7,-5.4,False,False
+2017-03-09,NTAP,2,SWKS STX,True,-11.9,28.4,False,True
+2017-03-09,QRVO,1,SWKS,True,4.6,5.3,False,False
+2017-03-09,SEIC,1,CE,False,5.2,26.9,False,False
+2017-03-09,SBGI,1,NUAN,False,-34.4,-32.3,False,False
+2017-03-09,STX,0,,True,-31.6,13.2,False,False
+2017-03-14,TSE,0,,False,-13.3,-6.7,False,False
+2017-03-17,EA,0,,True,25.3,20.4,False,False
+2017-03-17,KEYS,1,DHR,False,-0.1,16.1,False,False
+2017-03-30,GLW,2,AAPL STX,False,1.6,-9.3,False,True
+2017-03-30,SLAB,1,ENTG,False,3.6,6.5,False,False
+2017-04-07,LOW,1,MSGS,False,-7.3,-4.7,False,False
+2017-04-07,SIRI,0,,False,1.7,6.4,False,False
+2017-04-07,DLPH,1,EMR,False,14.1,13.1,False,False
+2017-04-18,CMI,2,EMR LECO,False,10.7,2.8,False,True
+2017-04-18,FBHS,2,LOW MSGS,False,-1.0,-18.4,False,True
+2017-05-01,MDSO,1,ENTG,False,1.3,-2.7,False,False
+2017-05-01,MTD,0,,False,21.2,-3.7,False,False
+2017-05-04,HD,1,LOW,False,-0.8,7.2,False,False
+2017-05-09,ABBV,0,,False,25.9,36.0,False,False
+2017-05-09,A,0,,False,10.1,3.4,False,False
+2017-05-09,CDNS,1,MTD,True,20.3,11.1,False,False
+2017-05-09,JCOM,0,,False,-24.8,-12.7,False,False
+2017-05-09,MCD,1,WYN,False,7.9,1.5,False,False
+2017-05-09,PNRA,0,,False,-42.1,-44.9,False,False
+2017-05-09,SFM,0,,False,-18.7,-18.0,False,False
+2017-05-09,TKR,0,,False,-8.4,-10.2,False,False
+2017-05-09,WYN,2,MCD ALSN,False,5.1,2.7,False,True
+2017-05-12,ALXN,0,,False,-14.5,-20.0,False,False
+2017-05-12,FB,0,,True,9.2,6.6,False,False
+2017-05-12,LVS,0,,False,5.9,14.6,False,False
+2017-05-12,NEU,1,DLPH,False,-21.9,-32.2,False,False
+2017-05-17,ATR,0,,False,-5.5,-2.6,False,False
+2017-05-17,ISRG,2,EL FB,False,26.1,41.5,False,True
+2017-05-17,EL,2,EA FB,False,23.6,35.6,False,True
+2017-05-25,CSGP,2,ATR MCD,False,11.9,32.0,False,True
+2017-05-25,SPGI,0,,False,7.5,25.7,False,False
+2017-05-31,GRMN,1,ENTG,False,11.8,5.2,False,False
+2017-06-05,TDG,2,MTD ISRG,False,0.4,19.1,False,True
+2017-06-05,VRTX,2,PNRA MDSO,False,6.7,10.5,False,True
+2017-06-08,CTSH,1,WST,True,-2.1,-0.8,False,False
+2017-06-08,MSCI,1,ISRG,False,14.7,37.2,False,False
+2017-06-08,MMC,1,MTD,False,2.3,-5.7,False,False
+2017-06-08,TUP,1,SPGI,False,-18.3,-44.7,False,False
+2017-06-08,UTX,2,WST CTSH,False,-7.1,-8.6,False,True
+2017-06-08,VMW,1,SPGI,True,18.1,42.0,False,False
+2017-06-08,WST,2,UTX CTSH,False,-8.1,-17.2,False,True
+2017-06-13,EW,1,CSGP,False,-8.1,9.6,False,False
+2017-06-13,REGN,3,ABBV MDSO GRMN,False,-26.8,-43.8,False,True
+2017-06-13,VEEV,2,LVS CSGP,True,-17.3,11.3,False,True
+2017-06-16,CERN,2,EL FB,True,-4.5,-20.3,False,True
+2017-06-21,CMG,2,CSGP VRTX,False,-32.5,-2.4,False,True
+2017-06-21,OLED,1,REGN,True,30.2,-36.0,False,False
+2017-06-26,DPZ,0,,False,-21.3,19.6,False,False
+2017-06-29,ADBE,2,ISRG FB,True,9.9,49.4,False,True
+2017-07-10,COH,1,DLPH,False,-25.8,-27.7,False,False
+2017-07-10,ITW,0,,False,0.3,-16.3,False,False
+2017-07-10,RHT,2,ADBE ISRG,True,11.8,24.6,False,True
+2017-07-31,VAC,1,ITW,False,13.0,-11.5,False,False
+2017-07-31,PINC,1,CERN,False,-16.8,-9.4,False,False
+2017-07-31,BID,0,,False,-18.2,-19.1,False,False
+2017-08-08,CTLT,1,REGN,False,22.9,-1.0,False,False
+2017-08-08,FTV,0,,False,-1.3,3.0,False,False
+2017-08-08,LFUS,0,,False,1.5,2.8,False,False
+2017-08-08,MCHP,0,,True,-10.4,-2.3,False,False
+2017-08-08,PEGA,3,REGN MCHP CTLT,True,-22.8,-14.5,False,True
+2017-08-08,RLGY,2,EW CSGP,False,-32.3,-44.3,False,True
+2017-08-08,TYL,2,FB ISRG,True,9.2,18.6,False,True
+2017-08-08,WAT,3,ISRG TUP A,False,4.5,-5.7,False,True
+2017-08-08,NLSN,0,,False,-18.9,-55.4,False,False
+2017-08-11,CMCSA,1,VEEV,False,-14.0,-25.6,False,False
+2017-08-11,HII,0,,False,-2.2,-5.9,False,False
+2017-08-11,TXRH,0,,False,5.1,13.0,False,False
+2017-08-16,CABO,0,,False,-16.1,-13.2,False,False
+2017-08-16,LOPE,2,HII TXRH,False,3.8,29.1,False,True
+2017-08-16,LMT,2,NOC GRMN,False,3.7,-6.9,False,True
+2017-08-16,NOC,2,LMT GRMN,False,16.1,-6.4,False,True
+2017-08-24,INTC,0,,True,24.8,17.3,False,False
+2017-08-29,WTW,0,,False,29.2,32.4,False,False
+2017-09-07,BUFF,0,,False,34.3,29.6,False,False
+2017-09-07,CRI,2,RL VFC,False,13.5,1.8,False,True
+2017-09-07,INTU,1,OLED,True,6.6,31.8,False,False
+2017-09-07,RL,1,VFC,False,6.7,26.7,False,False
+2017-09-07,VFC,2,RL CRI,False,2.9,21.4,False,True
+2017-09-12,BA,0,,False,30.8,23.7,False,False
+2017-09-12,CELG,0,,False,-41.4,-44.6,False,False
+2017-09-20,PPC,0,,False,-19.4,-45.3,False,False
+2017-09-25,DLX,0,,False,3.0,-30.2,False,False
+2017-09-28,CAR,1,YELP,False,19.1,-28.6,False,False
+2017-09-28,YELP,2,CAR INTC,False,4.5,-2.5,False,True
+2017-10-03,MRVL,1,INTU,True,11.8,-6.8,False,False
+2017-10-06,DNKN,0,,False,9.0,18.6,False,False
+2017-10-11,CMN,0,,False,11.1,-13.6,False,False
+2017-10-16,ILMN,0,,False,13.0,41.1,False,False
+2017-10-16,TER,0,,True,7.9,-20.6,False,False
+2017-10-19,MXIM,1,MCHP,True,4.5,-4.8,False,False
+2017-10-24,BFB,0,,False,-6.4,-18.6,False,False
+2017-10-24,IDTI,1,MXIM,False,-0.2,55.3,False,False
+2017-10-27,AEIS,2,TER MXIM,False,-38.4,-52.3,False,True
+2017-10-27,GNRC,1,CMN,False,-16.6,-6.2,False,False
+2017-11-01,JEC,0,,False,-3.8,19.8,False,False
+2017-11-06,CSL,1,INTC,False,-6.7,-18.1,False,False
+2017-11-06,CBRL,2,TXRH DNKN,False,0.7,4.6,False,True
+2017-11-06,IEX,1,WAT,False,2.0,-2.2,False,False
+2017-11-06,KLAC,2,AEIS MXIM,True,-0.5,-14.9,False,True
+2017-11-06,ODFL,0,,False,13.5,-0.6,False,False
+2017-11-09,ABMD,0,,False,80.1,93.2,False,False
+2017-11-17,DLB,1,KLAC,False,-4.5,6.7,False,False
+2017-11-17,EXEL,0,,False,-27.5,-36.9,False,False
+2017-11-22,ANET,1,TRU,True,-0.0,-2.9,False,False
+2017-11-22,TRU,1,ANET,False,19.8,8.3,False,False
+2017-11-28,FTNT,0,,True,40.8,50.9,False,False
+2017-11-28,TREE,0,,False,-18.6,-24.4,False,False
+2017-11-28,TREX,2,CRI ODFL,False,1.1,2.2,False,True
+2017-12-01,DRI,1,CBRL,False,5.1,30.1,False,False
+2017-12-01,LULU,0,,False,75.8,69.8,False,False
+2017-12-01,SMG,1,YELP,False,-19.3,-28.3,False,False
+2017-12-06,MKSI,3,AEIS TER KLAC,False,13.7,-17.7,False,True
+2017-12-06,MPC,0,,False,18.0,-4.3,False,False
+2017-12-06,MPWR,1,CSL,True,1.6,-1.8,False,False
+2017-12-06,VLO,0,,False,32.7,-10.6,False,False
+2017-12-22,HDS,1,BFB,False,7.1,-2.2,False,False
+2017-12-22,SCCO,0,,False,-0.8,-29.8,False,False
+2018-01-08,NTAP,0,,True,39.1,12.4,False,False
+2018-01-08,TSCO,1,VLO,False,-4.5,11.4,False,False
+2018-01-11,HLT,0,,False,-4.1,-7.7,False,False
+2018-01-22,MU,0,,True,26.7,-15.9,False,False
+2018-02-02,TOL,0,,False,-27.0,-19.8,False,False
+2018-02-07,HLI,0,,False,-11.6,-15.9,False,False
+2018-02-07,CMPR,1,ABMD,False,-15.5,-52.2,False,False
+2018-02-12,RHI,0,,False,35.2,9.1,False,False
+2018-02-12,XLNX,0,,True,3.6,70.1,False,False
+2018-02-15,CTXS,1,HDS,True,16.7,12.8,False,False
+2018-02-21,SWKS,0,,True,-19.0,-26.2,False,False
+2018-03-09,BR,0,,False,24.2,-7.5,False,False
+2018-03-09,CTSH,1,NVDA,True,-13.7,-15.6,False,False
+2018-03-09,FISV,1,BR,False,4.3,13.1,False,False
+2018-03-09,GGG,1,XLNX,False,-1.9,1.8,False,False
+2018-03-09,MTCH,1,SWKS,False,11.4,17.6,False,False
+2018-03-09,MSI,0,,True,16.6,30.2,False,False
+2018-03-09,NVDA,1,CTSH,True,6.7,-35.5,False,False
+2018-03-09,PANW,1,MU,True,17.4,24.8,False,False
+2018-03-14,CSCO,0,,True,-0.0,15.5,False,False
+2018-03-14,ASGN,3,CMPR RHI BR,False,-7.3,-6.2,False,True
+2018-03-19,NATI,2,SWKS MSI,True,-12.0,-16.7,False,True
+2018-03-19,MMM,0,,False,-14.8,-13.1,False,False
+2018-03-27,BWXT,0,,False,-15.5,-30.7,False,False
+2018-03-27,TJX,0,,False,21.8,20.4,False,False
+2018-04-02,GD,0,,False,-18.0,-31.7,False,False
+2018-04-02,RMD,0,,False,5.9,-3.3,False,False
+2018-04-05,STX,0,,True,-25.5,-19.6,False,False
+2018-04-10,AEO,5,GPS M JWN BUFF TJX,False,-4.3,-1.9,False,True
+2018-04-10,BUFF,3,TJX AEO CSCO,False,-8.5,-9.6,False,True
+2018-04-10,GPS,3,AEO M JWN,False,-15.9,-21.5,False,True
+2018-04-10,M,4,AEO JWN GPS TJX,False,6.1,-19.6,False,True
+2018-04-10,JWN,3,M AEO GPS,False,15.9,-16.7,False,True
+2018-04-10,VRSN,1,MU,True,14.2,39.3,False,False
+2018-04-18,VRTX,0,,False,3.9,-5.9,False,False
+2018-04-23,XEC,0,,False,-12.7,-38.9,False,False
+2018-04-23,FIVE,0,,False,49.6,72.9,False,False
+2018-05-01,ZTS,0,,False,6.3,6.7,False,False
+2018-05-04,VRSK,1,ZTS,True,12.8,26.9,False,False
+2018-05-09,CMG,3,FFIV CTXS TJX,False,8.4,53.3,False,True
+2018-05-09,FFIV,1,CMG,True,3.5,-19.1,False,False
+2018-05-09,PEGA,0,,False,-18.9,-0.3,False,False
+2018-05-09,ULTA,0,,False,11.1,25.9,False,False
+2018-05-14,BURL,0,,False,23.8,10.6,False,False
+2018-05-17,TDG,0,,False,5.2,35.6,False,False
+2018-05-22,LGND,0,,False,-19.5,-42.6,False,False
+2018-05-22,HLF,0,,False,2.3,-19.5,False,False
+2018-05-31,TIF,1,M,False,-20.9,-32.7,False,False
+2018-05-31,VSH,0,,False,-6.4,-29.0,False,False
+2018-05-31,WWE,0,,False,17.6,19.6,False,False
+2018-06-08,ATHN,1,BR,False,-12.6,-19.6,False,False
+2018-06-08,HRB,1,CHDN,False,-0.4,-5.8,False,False
+2018-06-08,CHDN,1,HRB,False,-7.3,6.7,False,False
+2018-06-08,DECK,1,TIF,False,21.1,34.6,False,False
+2018-06-08,EA,0,,True,-37.0,-34.8,False,False
+2018-06-08,TTD,1,LGND,False,57.7,166.3,False,False
+2018-06-08,VC,0,,False,-40.3,-63.0,False,False
+2018-06-13,CE,2,CHDN VC,False,-14.6,-13.6,False,True
+2018-06-18,EOG,0,,False,-8.2,-30.1,False,False
+2018-06-18,MORN,1,VRSN,False,-7.4,5.5,False,False
+2018-06-21,KSS,2,JWN M,False,-12.0,-43.0,False,True
+2018-06-26,IDTI,0,,False,54.4,31.1,False,False
+2018-06-29,LOW,2,KSS TIF,False,3.3,-5.0,False,True
+2018-07-05,ORCL,0,,True,11.1,20.2,False,False
+2018-07-05,VSM,1,TTD,False,-27.7,26.0,False,False
+2018-07-10,EXPD,1,M,False,-4.2,-9.5,False,False
+2018-07-10,VMW,0,,True,3.9,1.8,False,False
+2018-07-10,MDT,0,,False,3.0,7.1,False,False
+2018-07-13,MC,1,DECK,False,-27.6,-42.9,False,False
+2018-07-18,ORLY,1,CMG,False,27.3,27.2,False,False
+2018-07-23,INTU,0,,True,4.0,18.8,False,False
+2018-07-23,LULU,3,TIF BURL FIVE,False,24.4,38.5,False,True
+2018-07-23,UBNT,0,,True,26.6,39.6,False,False
+2018-07-23,INFO,1,MDT,True,2.4,12.9,False,False
+2018-07-26,DNB,0,,False,20.4,4.7,False,False
+2018-07-26,INGN,0,,False,-25.9,-75.2,False,False
+2018-08-03,RL,3,LOW TIF KSS,False,-1.3,-27.8,False,True
+2018-08-03,STMP,0,,False,-25.2,-82.9,False,False
+2018-08-03,ACN,1,INTU,False,1.7,13.6,False,False
+2018-08-08,APC,1,EOG,False,-29.4,-3.0,False,False
+2018-08-08,LOPE,0,,False,-18.5,2.1,False,False
+2018-08-08,LLY,1,WST,False,23.4,8.9,False,False
+2018-08-08,MTN,1,VSH,False,-24.4,-15.4,False,False
+2018-08-08,WST,1,LLY,False,-6.9,14.0,False,False
+2018-08-13,GMED,0,,False,-10.2,-10.5,False,False
+2018-08-16,COLM,1,DECK,False,16.0,6.5,False,False
+2018-08-21,NSC,0,,False,9.0,-2.9,False,False
+2018-08-24,CLB,0,,False,-38.5,-67.2,False,False
+2018-08-29,ALSN,1,CLB,False,6.1,-13.7,False,False
+2018-08-29,AMED,0,,False,6.5,1.3,False,False
+2018-09-07,BAH,1,LLY,False,5.6,41.5,False,False
+2018-09-07,BRKR,1,WST,False,9.0,14.3,False,False
+2018-09-07,CERN,1,LLY,True,-12.2,-2.1,False,False
+2018-09-07,CLR,1,CLB,False,-38.0,-53.1,False,False
+2018-09-07,KSU,2,WM NSC,False,-3.3,4.6,False,True
+2018-09-07,LSTR,0,,False,-5.6,-10.4,False,False
+2018-09-07,PBF,0,,False,-38.1,-51.0,False,False
+2018-09-07,PAYC,0,,True,18.3,51.4,False,False
+2018-09-07,ULTI,0,,True,7.9,-0.4,False,False
+2018-09-07,WM,2,KSU WST,False,10.8,19.3,False,True
+2018-09-07,YELP,0,,False,-19.1,-30.9,False,False
+2018-09-12,HAE,2,INGN COLM,False,-21.6,13.2,False,True
+2018-09-12,LPX,0,,False,-21.3,-24.5,False,False
+2018-09-12,TTC,1,KSS,False,10.2,12.7,False,False
+2018-09-17,AZPN,2,YELP DNB,True,-9.2,3.7,False,True
+2018-09-17,SNDR,1,LSTR,False,-21.6,-19.2,False,False
+2018-09-17,AGO,1,LPX,False,13.7,7.5,False,False
+2018-09-20,JKHY,1,AMED,True,-11.3,-12.8,False,False
+2018-09-25,KAR,1,WM,False,-16.8,-60.1,False,False
+2018-09-28,GNRC,3,SNDR UBNT LSTR,False,-8.6,32.2,False,True
+2018-09-28,TREX,2,ALSN BRKR,False,-18.3,8.2,False,True
+2018-10-03,NFX,0,,False,-42.1,-43.8,False,False
+2018-10-08,CI,0,,False,-16.6,-18.2,False,False
+2018-10-08,HQY,2,MSCI VEEV,False,-12.1,-40.7,False,True
+2018-10-08,MSCI,1,HQY,False,21.3,28.9,False,False
+2018-10-08,VEEV,0,,True,35.3,52.2,False,False
+2018-10-11,ZBRA,2,DNB VEEV,False,26.9,10.9,False,True
+2018-10-16,NUS,0,,False,-30.0,-44.4,False,False
+2018-10-16,POOL,1,ULTI,False,15.2,24.4,False,False
+2018-10-24,AMCX,1,POOL,False,0.0,-25.2,False,False
+2018-10-29,CDK,1,COLM,False,-3.7,-24.8,False,False
+2018-10-29,REGN,1,GNRC,False,-6.5,-21.4,False,False
+2018-10-29,URBN,1,COLM,False,-30.7,-35.7,False,False
+2018-11-01,CHD,0,,False,6.3,-8.6,False,False
+2018-11-06,APH,0,,True,1.5,2.7,False,False
+2018-11-06,FIVE,1,MTN,False,9.3,-5.2,False,False
+2018-11-06,HD,0,,False,2.1,14.9,False,False
+2018-11-06,LITE,1,HAE,False,4.2,4.6,False,False
+2018-11-06,HELE,1,TTC,False,2.4,5.0,False,False
+2018-11-09,BLL,0,,False,24.2,17.5,False,False
+2018-11-09,CELG,2,PFE REGN,False,20.0,27.7,False,True
+2018-11-09,EXEL,0,,False,15.8,-14.0,False,False
+2018-11-09,PFE,0,,False,-10.6,-25.8,False,False
+2018-11-09,ALLE,1,AGO,False,7.6,16.5,False,False
+2018-11-14,CP,1,PBF,False,4.3,-0.6,False,False
+2018-11-14,EXPE,0,,False,-13.5,-33.7,False,False
+2018-11-14,TMUS,1,PFE,False,1.8,-6.4,False,False
+2018-11-14,TDC,0,,False,-7.4,-42.7,False,False
+2018-11-19,NTAP,0,,True,-12.6,-20.5,False,False
+2018-11-23,CBRL,0,,False,-12.2,-22.1,False,False
+2018-11-28,ETSY,1,TDC,False,20.0,-27.7,False,False
+2018-12-03,ALB,1,HELE,False,-31.3,-40.8,False,False
+2018-12-03,HDS,0,,False,2.0,-12.5,False,False
+2018-12-03,NSP,1,HQY,False,16.8,-29.6,False,False
+2018-12-03,MMC,0,,False,6.6,7.5,False,False
+2018-12-07,CINF,2,BLL ALLE,False,17.1,10.7,False,True
+2018-12-07,DLB,4,VAR TMUS TDC UHS,False,-16.8,-14.8,False,True
+2018-12-07,HEI,1,VEEV,False,42.5,29.9,False,False
+2018-12-07,NGVT,1,APH,False,-16.1,-24.6,False,False
+2018-12-07,NEM,0,,False,-4.8,-1.1,False,False
+2018-12-07,NXST,1,AMCX,False,4.8,6.8,False,False
+2018-12-07,TRIP,0,,True,-32.9,-61.2,False,False
+2018-12-07,UAL,0,,False,-15.3,-18.0,False,False
+2018-12-07,UHS,2,WM CINF,False,-12.3,-5.3,False,True
+2018-12-07,VAR,1,MMC,False,-1.5,-10.6,False,False
+2018-12-12,CDW,1,EXPE,False,4.8,23.9,False,False
+2018-12-12,COG,0,,False,-5.6,-45.1,False,False
+2018-12-12,RMD,1,VAR,False,-5.1,9.5,False,False
+2018-12-17,UNH,1,WBA,False,-19.5,-12.9,False,False
+2018-12-17,WBA,1,CI,False,-41.3,-39.8,False,False
+2018-12-20,KO,0,,False,-8.5,-12.1,False,False
+2018-12-26,DIS,0,,False,11.2,3.2,False,False
+2018-12-31,RH,3,NXST AMCX HD,False,-16.6,35.8,False,True
+2019-01-04,CSX,1,CP,False,4.2,-10.0,True,False
+2019-01-04,SEIC,0,,False,7.4,14.2,True,False
+2019-01-04,SBGI,1,NXST,False,72.4,-8.1,True,False
+2019-01-09,HRB,1,BLL,False,-3.6,-26.3,True,False
+2019-01-09,CHE,0,,False,16.2,26.7,True,False
+2019-01-09,CSCO,0,,True,13.6,-12.2,True,False
+2019-01-09,STAY,1,RH,False,-3.7,-21.6,True,False
+2019-01-09,USNA,0,,False,-55.9,-47.1,True,False
+2019-01-09,GRMN,1,CHD,False,6.0,20.4,True,False
+2019-01-14,CIEN,2,CHD BLL,True,2.3,-12.1,True,True
+2019-01-14,NATI,3,SEIC ALLE CINF,True,-21.8,-29.1,True,True
+2019-01-14,PNR,0,,False,-19.1,-11.1,True,False
+2019-01-17,AAPL,0,,True,19.4,67.6,True,False
+2019-01-17,AZO,1,HELE,False,23.5,8.5,True,False
+2019-01-17,MRK,2,PFE KO,False,-2.9,-3.5,True,True
+2019-01-23,ABBV,0,,False,-30.8,-21.1,True,False
+2019-01-23,GGG,1,PNR,False,5.0,0.1,True,False
+2019-01-28,SIRI,0,,False,-6.8,-1.1,True,False
+2019-01-31,DNKN,0,,False,10.7,-5.1,True,False
+2019-01-31,MSM,0,,False,-22.9,-28.6,True,False
+2019-01-31,IR,1,AZO,False,13.1,11.5,True,False
+2019-02-05,EL,2,SEIC ALLE,False,17.8,7.1,True,True
+2019-02-05,ODFL,1,SEIC,False,9.6,18.0,True,False
+2019-02-05,PHM,0,,False,5.2,30.9,True,False
+2019-02-08,GOOGL,0,,True,0.5,8.5,True,False
+2019-02-08,CDNS,0,,True,41.1,27.5,True,False
+2019-02-08,CMCSA,1,KO,False,5.9,-4.1,True,False
+2019-02-08,HOG,0,,False,-13.3,-22.0,True,False
+2019-02-08,ON,0,,True,-29.5,-27.1,True,False
+2019-02-08,PXD,0,,False,-14.1,-20.7,True,False
+2019-02-08,UNP,0,,False,-3.6,-8.0,True,False
+2019-02-08,XLNX,0,,True,-15.2,-39.5,True,False
+2019-02-13,MTD,1,ALLE,False,-4.3,-8.5,True,False
+2019-02-19,OSK,1,MTD,False,-18.1,-12.0,True,False
+2019-02-19,LOGI,0,,True,1.0,-3.4,True,False
+2019-02-22,SPR,1,CDNS,False,-25.9,-43.0,True,False
+2019-02-22,TOL,1,PHM,False,-5.5,10.1,True,False
+2019-02-27,MU,1,ON,True,1.4,16.7,True,False
+2019-02-27,TDG,2,EL OSK,False,17.2,24.4,True,True
+2019-03-04,SAM,1,CDNS,False,35.2,10.6,True,False
+2019-03-07,LANC,0,,False,-12.0,-8.4,True,False
+2019-03-12,ANSS,1,CSGP,True,9.3,24.4,True,False
+2019-03-12,BKNG,1,TDG,False,8.2,-15.7,True,False
+2019-03-12,CHDN,0,,False,33.2,13.6,True,False
+2019-03-12,CLX,0,,False,-2.8,11.7,True,False
+2019-03-12,CSGP,1,ANSS,False,22.7,51.6,True,False
+2019-03-12,FISV,0,,False,15.7,19.6,True,False
+2019-03-12,INCY,0,,False,-13.3,-7.4,True,False
+2019-03-12,INTU,1,CDNS,True,4.6,6.5,True,False
+2019-03-12,IRBT,0,,False,-52.1,-67.6,True,False
+2019-03-12,TTD,1,NXST,True,5.0,7.7,True,False
+2019-03-12,TSS,2,AAPL FISV,False,32.8,42.5,True,True
+2019-03-12,MLNX,1,EL,True,-14.1,-2.4,True,False
+2019-03-15,CHTR,2,NATI EL,False,11.3,26.6,True,True
+2019-03-15,CW,0,,False,7.6,-2.4,True,False
+2019-03-15,MKTX,1,MLNX,False,37.5,54.2,True,False
+2019-03-15,UBNT,2,SPR CDW,True,-28.2,-10.7,True,True
+2019-03-20,FDS,0,,True,11.0,15.6,True,False
+2019-03-25,EPAM,0,,True,1.3,18.3,True,False
+2019-03-25,HEIA,0,,False,13.9,-7.5,True,False
+2019-03-25,SKX,2,NATI CHTR,False,2.2,-28.2,True,True
+2019-03-28,BMS,0,,False,-0.9,14.9,True,False
+2019-03-28,RTN,0,,False,3.2,-5.2,True,False
+2019-04-10,AKAM,0,,False,20.6,33.5,True,False
+2019-04-10,ADSK,3,OSK IRBT ON,True,-15.5,-1.8,True,True
+2019-04-10,FB,0,,True,-2.0,0.0,True,False
+2019-04-10,VMW,1,AZO,True,-21.1,-28.1,True,False
+2019-04-10,WU,0,,False,22.8,11.7,True,False
+2019-04-15,GWW,0,,False,-9.2,-7.4,True,False
+2019-04-15,WSM,0,,False,18.5,-8.2,True,False
+2019-04-18,MASI,0,,False,14.6,65.3,True,False
+2019-04-24,KLAC,3,MU ON XLNX,True,27.8,32.9,True,True
+2019-04-29,MIDD,0,,False,-13.1,-58.6,True,False
+2019-04-29,G,0,,False,7.3,-3.9,True,False
+2019-05-02,ABMD,0,,False,-36.9,-32.4,True,False
+2019-05-07,ALSN,1,UNP,False,-12.3,-25.2,True,False
+2019-05-07,CGNX,0,,False,1.2,12.7,True,False
+2019-05-07,MTN,1,UBNT,False,-2.9,-23.0,True,False
+2019-05-10,AMZN,0,,False,-12.4,23.0,True,False
+2019-05-10,GPN,1,SAM,False,6.7,15.0,True,False
+2019-05-10,HLT,1,UBNT,False,-1.1,-22.8,True,False
+2019-05-10,IDXX,1,AMZN,False,4.1,12.1,True,False
+2019-05-10,JCOM,2,CDNS UBNT,False,1.7,-12.4,True,True
+2019-05-10,KMB,1,BMS,False,-1.9,9.2,True,False
+2019-05-10,NVR,0,,False,-2.9,-9.8,True,False
+2019-05-10,PANW,2,ANSS CSGP,True,-12.6,-16.7,True,True
+2019-05-10,QCOM,0,,True,-2.9,-9.5,True,False
+2019-05-10,RHP,1,INCY,False,-5.7,-63.1,True,False
+2019-05-10,NOW,1,FB,True,-18.9,34.7,True,False
+2019-05-10,SBUX,0,,False,-0.5,-4.3,True,False
+2019-05-10,TNET,0,,False,-14.8,-30.6,True,False
+2019-05-15,QLYS,1,NOW,False,-15.1,8.7,True,False
+2019-05-15,RDN,0,,False,-7.3,-46.4,True,False
+2019-05-20,EBAY,1,CHDN,False,-13.8,10.0,True,False
+2019-05-23,BR,0,,False,-11.3,-9.1,True,False
+2019-05-23,VRSK,0,,True,-8.7,3.4,True,False
+2019-05-23,YUMC,0,,False,-4.7,11.7,True,False
+2019-05-23,ESNT,3,SPR GPN SAM,False,-0.2,-39.5,True,True
+2019-05-29,APD,0,,False,6.0,8.5,True,False
+2019-05-29,DK,0,,False,-2.5,-39.1,True,False
+2019-06-03,GNRC,0,,False,55.4,86.8,True,False
+2019-06-03,UNF,3,QCOM NVR KMB,False,12.2,-0.1,True,True
+2019-06-06,NKTR,0,,False,-44.3,-41.0,True,False
+2019-06-11,CABO,0,,False,24.3,42.6,True,False
+2019-06-11,CTAS,1,CPRT,False,0.7,6.6,True,False
+2019-06-11,CPRT,1,CTAS,False,9.8,5.9,True,False
+2019-06-11,EXP,1,CHDN,False,-7.1,-28.2,True,False
+2019-06-11,FLT,1,APD,False,0.9,-6.0,True,False
+2019-06-11,HXL,3,TSS CHDN RTN,False,-5.7,-44.1,True,True
+2019-06-11,OTEX,1,IDXX,True,-4.8,-3.9,True,False
+2019-06-11,SPGI,2,GPN TGT,False,7.2,29.1,True,True
+2019-06-11,TGT,2,WSM TSS,False,30.8,25.4,True,True
+2019-06-14,DRI,0,,False,-12.3,-40.3,True,False
+2019-06-19,WST,1,RDN,False,16.1,65.1,True,False
+2019-06-24,MNST,1,CTAS,False,-13.8,-1.6,True,False
+2019-06-27,FCFS,0,,False,-25.5,-34.0,True,False
+2019-07-02,BFB,1,APD,False,10.4,6.5,True,False
+2019-07-02,MTCH,2,MASI BR,False,7.5,43.7,True,True
+2019-07-08,AJRD,0,,False,-4.1,-18.7,True,False
+2019-07-08,LII,0,,False,-18.8,-26.4,True,False
+2019-07-08,NUAN,3,MTCH MASI RHP,False,2.6,43.5,True,True
+2019-07-11,Y,0,,False,2.2,-38.1,True,False
+2019-07-11,CERN,2,WST BR,True,-12.1,-14.9,True,True
+2019-07-11,HEI,3,CABO TGT CPRT,False,-19.6,-32.7,True,True
+2019-07-11,MA,1,NOW,False,2.1,-1.3,True,False
+2019-07-11,ZAYO,2,BR MTCH,False,-5.8,-3.3,True,True
+2019-07-11,HELE,0,,False,18.9,24.6,True,False
+2019-07-24,TREE,0,,False,-36.0,-24.3,True,False
+2019-07-24,SLG,0,,False,6.2,-40.0,True,False
+2019-07-24,ALLE,1,HELE,False,6.3,-14.2,True,False
+2019-07-29,HSY,0,,False,-8.5,-20.5,True,False
+2019-08-01,MANH,0,,False,-13.3,-1.7,True,False
+2019-08-06,SYY,1,Y,False,-3.8,-30.6,True,False
+2019-08-09,ATUS,0,,False,-11.0,-12.0,True,False
+2019-08-09,AWI,1,POOL,False,-9.1,-37.3,True,False
+2019-08-09,CBOE,1,HSY,False,-9.1,-37.9,True,False
+2019-08-09,COO,0,,False,-9.0,-22.4,True,False
+2019-08-09,EW,1,GMED,False,-9.1,-10.7,True,False
+2019-08-09,EXPO,2,HSY RGLD,False,-14.0,0.8,True,True
+2019-08-09,GMED,1,EW,False,-7.3,-1.4,True,False
+2019-08-09,HHC,0,,False,-16.7,-62.8,True,False
+2019-08-09,POOL,1,VRSK,False,-1.3,41.5,True,False
+2019-08-09,RHI,0,,False,-12.8,-21.3,True,False
+2019-08-09,RGLD,1,BFB,False,-26.9,-7.3,True,False
+2019-08-09,ZTS,0,,False,-1.6,7.7,True,False
+2019-08-09,JAZZ,0,,False,-8.1,-31.4,True,False
+2019-08-14,VVV,1,SPGI,False,-14.6,-19.1,True,False
+2019-08-14,VRTX,0,,False,11.4,20.3,True,False
+2019-08-19,BWXT,2,MTCH ZAYO,False,0.9,-12.0,True,True
+2019-08-19,LOPE,1,CBOE,False,-45.9,-33.0,True,False
+2019-08-27,FCN,1,HSY,False,-0.6,-10.7,True,False
+2019-08-30,ARWR,1,HEI,False,-0.7,1.4,True,False
+2019-08-30,GNTX,1,VVV,False,-0.0,-12.8,True,False
+2019-09-05,NEU,1,Y,False,-11.5,-32.1,True,False
+2019-09-10,BURL,1,EXPE,False,16.9,-9.3,True,False
+2019-09-10,CF,2,EXPO RGLD,False,-36.4,-39.2,True,True
+2019-09-10,CHRW,0,,False,-15.2,1.5,True,False
+2019-09-10,DAL,2,MSA HELE,False,-14.7,-51.5,True,True
+2019-09-10,EXPE,1,BURL,False,-29.2,-35.0,True,False
+2019-09-10,MSA,2,FCFS DAL,False,21.4,8.8,True,True
+2019-09-10,SEIC,0,,False,5.0,-18.7,True,False
+2019-09-10,SAFM,0,,False,-7.5,-32.1,True,False
+2019-09-10,SNPS,0,,True,8.4,35.1,True,False
+2019-09-10,CMPR,3,VVV GNTX FCN,False,8.7,-13.1,True,True
+2019-09-10,NXPI,2,VVV GNTX,True,9.0,1.9,True,True
+2019-09-13,UHS,1,WST,False,-30.4,-32.2,True,False
+2019-09-18,CP,1,SAFM,False,0.3,16.9,True,False
+2019-09-26,COLM,0,,False,-20.0,-18.7,True,False
+2019-09-26,LLY,0,,False,41.0,20.1,True,False
+2019-10-04,IEX,0,,False,-2.0,-4.7,True,False
+2019-10-09,SIRI,1,NEU,False,-12.7,-20.1,True,False
+2019-10-14,LW,1,NEU,False,-22.5,-21.0,True,False
+2019-10-14,PNR,1,LLY,False,-8.4,15.3,True,False
+2019-10-30,MAS,0,,False,-3.9,10.3,True,False
+2019-11-04,MO,0,,False,-4.8,-22.1,True,False
+2019-11-07,AMGN,3,VRTX LLY VVV,False,19.2,-4.5,True,True
+2019-11-07,CSL,0,,False,-17.5,-26.3,True,False
+2019-11-07,CRUS,0,,False,45.6,25.1,True,False
+2019-11-07,HUM,1,GMED,False,33.8,26.5,True,False
+2019-11-07,JNJ,0,,False,18.6,-7.9,True,False
+2019-11-07,MOH,1,VRTX,False,52.0,53.1,True,False
+2019-11-07,ORLY,1,RGLD,False,-4.2,-10.4,True,False
+2019-11-07,REGN,4,VRTX PNR LLY AMGN,False,79.9,52.9,True,True
+2019-11-07,RS,1,CRUS,False,-21.2,-18.5,True,False
+2019-11-07,SNA,2,GNTX CMPR,False,-20.0,-16.8,True,True
+2019-11-07,UFPI,1,CRUS,False,-19.0,-32.9,True,False
+2019-11-07,WRI,0,,False,-42.6,-54.3,True,False
+2019-11-12,HRB,0,,False,-32.6,-35.8,True,False
+2019-11-12,MCO,0,,False,28.3,17.0,True,False
+2019-11-12,TROW,0,,False,1.6,-0.7,True,False
+2019-11-15,JBLU,1,UFPI,False,-51.9,-42.3,True,False
+2019-11-15,NUVA,1,WRI,False,-9.1,-45.6,True,False
+2019-11-15,GRMN,1,REGN,False,-13.1,5.4,True,False
+2019-11-20,CELG,0,,False,4.0,-14.8,True,False
+2019-11-25,AMED,3,JBLU HUM CRUS,False,24.4,30.7,True,True
+2019-11-25,TMO,1,MOH,False,16.4,23.9,True,False
+2019-11-25,UPS,2,UHS SEIC,False,-16.0,25.3,True,True
+2019-11-29,ILMN,3,IEX TMO JNJ,False,15.2,-14.5,True,True
+2019-11-29,MUSA,2,RS CP,False,-0.4,-6.3,True,True
+2019-12-09,DVA,1,FMC,False,11.3,24.4,True,False
+2019-12-09,FMC,1,DVA,False,3.0,5.0,True,False
+2019-12-09,JKHY,0,,True,17.1,-11.2,True,False
+2019-12-09,NCR,0,,False,-39.4,-15.6,True,False
+2019-12-09,RL,0,,False,-25.4,-26.6,True,False
+2019-12-09,MMM,1,ZBRA,False,-2.7,-12.4,True,False
+2019-12-09,ZBRA,2,MMM SEIC,False,7.7,24.8,True,True
+2019-12-12,AMTD,0,,False,-20.8,-32.7,True,False
+2019-12-12,VMI,0,,False,-20.9,1.9,True,False
+2019-12-17,ETFC,1,AMTD,False,9.8,-7.8,True,False
+2019-12-17,LULU,0,,False,38.1,40.1,True,False
+2019-12-20,MUR,0,,False,-40.1,-57.2,True,False
+2019-12-20,QRVO,2,CRUS RL,True,-1.0,19.5,True,True
+2019-12-26,ADBE,0,,True,39.5,31.4,True,False
+2019-12-26,FB,0,,True,12.2,12.0,True,False
+2019-12-26,GWW,2,MMM JBHT,False,4.1,6.8,True,True
+2019-12-26,JBHT,1,GWW,False,7.5,2.2,True,False
+2019-12-26,ISRG,2,PNR ILMN,False,-2.2,13.2,True,True
+2020-01-06,MAR,1,QRVO,False,-40.5,-27.6,True,False
+2020-01-09,CDK,0,,False,-24.6,-20.1,True,False
+2020-01-09,MSCI,0,,False,34.6,40.4,True,False
+2020-01-09,NRG,1,LW,False,-16.2,-22.7,True,False
+2020-01-09,PHM,0,,False,-11.7,-8.0,True,False
+2020-01-09,UNH,1,HUM,False,0.9,4.8,True,False
+2020-01-14,ABMD,0,,False,65.7,62.9,True,False
+2020-01-23,DXC,1,CDK,True,-22.0,10.8,True,False
+2020-01-28,SQ,0,,True,72.1,152.2,True,False
+2020-01-31,ADSK,0,,True,15.2,20.1,True,False
+2020-01-31,TREE,0,,False,7.7,-14.2,True,False
+2020-02-05,CCOI,0,,False,14.7,-29.5,True,False
+2020-02-05,PTC,2,TREE ADSK,True,-2.6,34.0,True,True
+2020-02-10,AMAT,1,LRCX,True,2.7,43.3,True,False
+2020-02-10,ANET,0,,True,15.1,20.6,True,False
+2020-02-10,BRKR,1,SQ,False,-17.2,-6.8,True,False
+2020-02-10,CHTR,1,ABMD,False,12.1,-1.5,True,False
+2020-02-10,KBH,1,PHM,False,-12.9,-2.2,True,False
+2020-02-10,LRCX,1,AMAT,False,15.9,40.9,True,False
+2020-02-10,MNST,1,BRKR,False,16.5,9.7,True,False
+2020-02-10,NDSN,0,,False,14.1,-4.6,True,False
+2020-02-10,NOC,0,,False,-16.0,-29.3,True,False
+2020-02-10,ACN,1,JKHY,False,5.1,3.2,True,False
+2020-02-13,ENTG,0,,False,21.6,52.4,True,False
+2020-02-13,KEYS,0,,False,5.8,33.8,True,False
+2020-02-13,HLF,0,,False,16.5,17.9,True,False
+2020-02-19,QDEL,1,NDSN,False,217.3,155.3,True,False
+2020-02-24,CNS,1,PHM,False,-18.7,-24.6,True,False
+2020-02-24,TER,1,ENTG,True,15.9,51.7,True,False
+2020-03-03,APD,0,,False,10.4,-9.2,True,False
+2020-03-03,EA,0,,True,13.0,-3.7,True,False
+2020-03-06,HDS,0,,False,-15.5,7.0,True,False
+2020-03-06,HLI,0,,False,-5.4,-2.0,True,False
+2020-03-11,ABBV,1,GLPI,False,-11.6,-8.9,True,False
+2020-03-11,BIIB,0,,False,-29.7,-41.2,True,False
+2020-03-11,CL,0,,False,-13.7,-28.3,True,False
+2020-03-11,ETSY,1,DGX,False,75.9,180.5,True,False
+2020-03-11,GLPI,1,CL,False,-20.5,-23.4,True,False
+2020-03-11,HPQ,2,DVA FMC,True,-17.0,11.0,True,True
+2020-03-11,HD,0,,False,2.9,-17.5,True,False
+2020-03-11,MASI,1,DGX,False,-4.6,-14.1,True,False
+2020-03-11,PRAH,1,ISRG,False,-17.9,3.6,True,False
+2020-03-11,DGX,1,MASI,False,-11.9,-17.5,True,False
+2020-03-11,TDY,0,,False,-24.7,-20.9,True,False
+2020-03-11,TSCO,0,,False,30.9,35.5,True,False
+2020-03-11,TREX,0,,False,9.5,23.1,True,False
+2020-03-11,VRTX,0,,False,-3.4,-33.2,True,False
+2020-03-16,AWI,0,,False,-29.4,-22.7,True,False
+2020-03-16,DPZ,0,,False,-19.4,-34.5,True,False
+2020-03-16,INTC,1,LRCX,True,-21.4,-12.9,True,False
+2020-03-19,ALXN,1,VRTX,False,-3.1,9.2,True,False
+2020-03-19,DBX,0,,True,-22.5,-9.0,True,False
+2020-03-19,MEDP,0,,False,33.6,61.4,True,False
+2020-03-19,TNET,2,TDY HPQ,False,25.2,43.0,True,True
+2020-03-19,WAT,1,JBHT,False,-18.3,-8.4,True,False
+2020-03-19,YUMC,1,QDEL,False,-9.2,-9.7,True,False
+2020-03-19,WTM,0,,False,-25.0,-9.0,True,False
+2020-03-24,DXCM,1,APD,False,38.1,4.5,True,False
+2020-03-24,FTNT,1,ADBE,True,-13.5,10.8,True,False
+2020-03-24,GDDY,1,DPZ,False,-7.7,-19.7,True,False
+2020-03-27,IONS,1,VRTX,False,-25.2,-45.6,True,False
+2020-04-01,KO,0,,False,-15.0,-22.8,True,False
+2020-04-01,GILD,0,,False,-37.6,-44.1,True,False
+2020-04-01,LSCC,0,,False,17.6,44.7,True,False
+2020-04-06,HAE,0,,False,-31.9,-25.5,True,False
+2020-04-09,BAX,0,,False,-25.1,-32.8,True,False
+2020-04-09,CASY,0,,False,1.7,1.5,True,False
+2020-04-09,WTS,0,,False,-0.9,-7.8,True,False
+2020-04-09,WING,2,TDY WTM,False,6.9,-8.8,True,True
+2020-04-09,STE,0,,False,-1.4,-11.9,True,False
+2020-04-15,OLED,0,,True,17.8,9.3,True,False
+2020-04-23,AMT,0,,False,-20.9,-31.5,True,False
+2020-04-28,CIEN,0,,True,-30.5,-28.3,True,False
+2020-05-06,BKNG,0,,False,-2.4,13.2,True,False
+2020-05-06,LMT,1,NOC,False,-20.7,-31.8,True,False
+2020-05-06,MSI,0,,True,-0.6,-9.7,True,False
+2020-05-11,CDNS,0,,True,25.2,5.4,True,False
+2020-05-11,CHD,1,CL,False,2.2,-15.6,True,False
+2020-05-11,EBAY,1,DGX,False,0.3,0.9,True,False
+2020-05-11,IDXX,0,,False,22.2,35.0,True,False
+2020-05-11,ODFL,1,UTHR,False,10.3,18.6,True,False
+2020-05-11,NOW,0,,True,10.9,-15.4,True,False
+2020-05-11,UTHR,3,DPZ ODFL QDEL,False,0.6,19.0,True,True
+2020-05-11,STX,1,INTC,True,-10.9,23.6,True,False
+2020-05-19,CSCO,0,,True,-23.3,-15.9,True,False
+2020-05-19,MXIM,1,CSCO,True,27.7,23.8,True,False
+2020-05-22,NBIX,1,VRTX,False,-42.6,-46.7,True,False
+2020-05-28,STRA,0,,False,-54.9,-68.3,True,False
+2020-06-02,DLB,2,AWI GILD,False,23.5,15.8,True,True
+2020-06-10,MPWR,1,CSCO,True,37.7,26.8,True,False
+2020-06-10,NVDA,1,IDXX,True,21.9,37.5,True,False
+2020-06-10,ORCL,1,CSCO,True,-4.7,14.5,True,False
+2020-06-10,STMP,1,DPZ,False,-8.4,-22.6,True,False
+2020-06-15,HOLX,0,,False,21.0,-15.1,True,False
+2020-07-10,ALRM,0,,False,28.1,-8.6,True,False
+2020-07-15,TTWO,0,,True,14.0,-13.8,True,False
+2020-07-31,GOOGL,1,ORCL,True,10.4,33.3,True,False
+2020-07-31,SFM,0,,False,-28.8,-33.1,True,False
+2020-08-10,AMD,0,,True,-5.7,-2.3,True,False
+2020-08-10,AMZN,1,ORCL,False,-10.5,-20.4,True,False
+2020-08-10,AAPL,2,TTWO ORCL,True,4.7,-1.5,True,True
+2020-08-10,SAM,1,MKC,False,13.7,-41.8,True,False
+2020-08-10,CTXS,1,ORCL,True,-15.2,-44.3,True,False
+2020-08-10,CLGX,1,EBAY,False,2.8,-11.8,True,False
+2020-08-10,FDS,0,,True,-23.7,-23.1,True,False
+2020-08-10,KLAC,0,,True,26.7,30.6,True,False
+2020-08-10,KMB,1,CHD,False,-26.5,-33.8,True,False
+2020-08-10,MKC,1,KMB,False,-22.7,-37.3,True,False
+2020-08-10,FIZZ,0,,False,61.7,14.7,True,False
+2020-08-13,LHCG,1,TTWO,False,-10.4,-31.4,True,False
+2020-08-13,POWI,1,ORCL,False,30.1,24.9,True,False
+2020-08-21,TECH,2,SFM MKC,False,25.6,37.7,True,True
+2020-08-31,RBA,0,,False,-18.5,-17.3,True,False
+2020-09-03,GNRC,0,,False,48.6,84.3,True,False
+2020-09-09,ATVI,2,TTWO ORCL,True,-1.5,-24.5,True,True
+2020-09-09,EBS,1,MPWR,False,-28.4,-56.4,True,False
+2020-09-09,SNPS,2,AMZN CTXS,True,-8.9,16.7,True,True
+2020-09-09,ZM,0,,True,-31.7,-43.4,True,False
+2020-09-09,LOGI,2,TTWO CTXS,True,17.9,8.2,True,True
+2020-09-17,BAH,1,KMB,False,-18.7,-25.5,True,False
+2020-09-17,PZZA,0,,False,-17.9,7.1,True,False
+2020-09-22,BBY,0,,False,-9.3,-24.8,True,False
+2020-09-22,LITE,2,AMD AMZN,False,-6.7,-16.1,True,True
+2020-10-16,INFO,0,,True,6.6,12.0,True,False
+2020-10-21,DG,0,,False,-21.2,-25.9,True,False
+2020-10-26,UI,2,LOGI LHCG,True,16.2,13.2,True,True
+2020-11-06,AMG,0,,False,80.0,69.2,True,False
+2020-11-06,ALGN,0,,False,5.1,9.5,True,False
+2020-11-06,DAR,0,,False,33.6,35.3,True,False
+2020-11-06,ENPH,0,,True,-15.8,45.2,True,False
+2020-11-06,ENTG,0,,False,8.5,29.2,True,False
+2020-11-06,FBHS,0,,False,5.9,-14.3,True,False
+2020-11-06,LII,0,,False,5.6,-19.0,True,False
+2020-11-06,LOW,2,FBHS MANH,False,3.1,4.1,True,True
+2020-11-06,MANH,1,LOW,False,15.2,38.5,True,False
+2020-11-06,NTAP,2,POWI MKC,True,44.9,47.3,True,True
+2020-11-06,QCOM,2,AAPL BAH,True,-19.7,-15.8,True,True
+2020-11-06,PWR,0,,False,27.2,28.4,True,False
+2020-11-06,DGX,0,,False,-7.7,-16.1,True,False
+2020-11-06,SEE,0,,False,13.0,4.4,True,False
+2020-11-06,OLED,1,QCOM,False,-20.9,-39.0,True,False
+2020-11-06,PNR,0,,False,8.7,5.3,True,False
+2020-11-11,LPX,2,FBHS MANH,False,95.9,79.4,True,True
+2020-11-11,RH,0,,False,34.7,23.8,True,False
+2020-11-11,SCCO,1,ALGN,False,27.9,-16.0,True,False
+2020-11-11,TPR,0,,False,58.8,40.1,True,False
+2020-11-16,CQP,1,WSM,False,-1.0,-9.8,True,False
+2020-11-16,IAA,0,,False,-24.2,-36.2,True,False
+2020-11-16,POOL,0,,False,14.8,28.5,True,False
+2020-11-16,SSD,1,POOL,False,5.6,-5.1,True,False
+2020-11-16,WSM,2,RH LOW,False,54.2,78.5,True,True
+2020-11-16,HELE,1,LOW,False,-0.9,-5.0,True,False
+2020-11-19,LH,1,DGX,False,13.8,9.2,True,False
+2020-11-24,NRG,2,HELE WSM,False,-8.1,-6.0,True,True
+2020-12-08,CPRT,0,,False,-2.7,3.8,True,False
+2020-12-08,DCI,1,LII,False,-0.8,-15.5,True,False
+2020-12-08,QRVO,3,OLED QCOM BAH,True,-6.0,-26.2,True,True
+2020-12-08,TPX,0,,False,33.6,37.8,True,False
+2020-12-08,VVV,1,TPX,False,30.4,22.8,True,False
+2020-12-08,HLF,2,LOGI SCCO,False,-3.0,-40.0,True,True
+2020-12-08,NVCR,0,,False,23.5,-51.1,True,False
+2020-12-16,TTD,1,WSM,True,-42.8,-27.5,True,False
+2020-12-21,SWKS,0,,True,-1.5,-19.0,True,False
+2020-12-24,FL,0,,False,32.8,-21.7,True,False
+2020-12-24,FRHC,0,,False,4.2,3.1,True,False
+2020-12-24,SNA,0,,False,13.3,-4.9,True,False
+2020-12-30,ADSK,0,,True,-15.9,-27.2,True,False
+2020-12-30,EXPI,0,,False,-0.2,-22.5,True,False
+2021-01-05,MELI,0,,False,-18.0,-41.9,True,False
+2021-01-05,PRAH,1,NRG,False,13.4,2.4,True,False
+2021-01-05,PTC,0,,True,3.2,-20.6,True,False
+2021-01-05,SAIA,1,HELE,False,-1.4,34.8,True,False
+2021-01-08,CROX,1,RH,False,46.3,54.6,True,False
+2021-01-08,DE,0,,False,2.2,2.2,True,False
+2021-01-08,APPS,2,TPX EXPI,False,30.1,-18.8,True,True
+2021-01-08,ROST,0,,False,-12.0,-27.6,True,False
+2021-01-08,YETI,2,TTD RH,False,15.5,-12.5,True,True
+2021-01-13,FICO,1,TPX,False,-7.8,-27.0,True,False
+2021-01-19,CRWD,0,,True,-1.3,-35.4,True,False
+2021-01-27,QRTEA,1,PTC,False,-24.2,-49.8,True,False
+2021-02-01,ENSG,0,,False,-7.1,-22.4,True,False
+2021-02-01,HALO,0,,False,-25.7,-41.5,True,False
+2021-02-09,DLB,1,HALO,False,-6.3,-28.1,True,False
+2021-02-09,GNTX,0,,False,-17.0,-22.7,True,False
+2021-02-09,EL,2,CPRT GNTX,False,2.6,-3.2,True,True
+2021-02-09,VMI,0,,False,-1.9,-16.5,True,False
+2021-02-12,AVGO,1,CROX,True,-11.5,6.7,True,False
+2021-02-12,IT,0,,False,45.8,40.0,True,False
+2021-02-12,NOW,0,,True,-13.5,-13.6,True,False
+2021-02-18,WMS,0,,False,7.5,8.5,True,False
+2021-02-18,MSCI,0,,False,23.6,7.9,True,False
+2021-02-23,WAT,0,,False,23.4,-1.0,True,False
+2021-03-03,KSU,1,ENSG,False,10.7,18.8,True,False
+2021-03-03,MKSI,1,MELI,False,-24.0,-19.7,True,False
+2021-03-03,VST,0,,False,-6.5,18.3,True,False
+2021-03-08,DECK,0,,False,11.9,-19.2,True,False
+2021-03-08,LECO,1,GNTX,False,-5.6,-3.9,True,False
+2021-03-08,SYK,0,,False,-3.1,-4.3,True,False
+2021-03-11,ADI,0,,True,-1.9,-1.9,True,False
+2021-03-11,CE,1,PRAH,False,-5.5,-11.5,True,False
+2021-03-11,HII,1,UHS,False,-6.7,4.7,True,False
+2021-03-11,NXST,0,,False,-16.6,12.6,True,False
+2021-03-11,TTC,2,DE KSU,False,-5.7,-22.3,True,True
+2021-03-11,UHS,1,HII,False,3.2,8.6,True,False
+2021-03-11,WY,0,,False,-10.0,0.0,True,False
+2021-03-11,LAZ,0,,False,-0.1,-24.8,True,False
+2021-03-11,NXPI,1,MSCI,True,-2.4,-10.5,True,False
+2021-03-16,AZPN,1,EXPI,False,-23.3,-16.1,True,False
+2021-03-16,CGNX,1,TREX,False,-5.2,-27.1,True,False
+2021-03-16,CMI,0,,False,-24.8,-33.6,True,False
+2021-03-16,LSTR,1,WMS,False,-8.3,-14.1,True,False
+2021-03-16,SAGE,2,HALO CGNX,False,-47.7,-60.7,True,True
+2021-03-16,SITE,1,TREX,False,1.0,-9.4,True,False
+2021-03-16,BLD,1,TREX,False,-3.3,-0.1,True,False
+2021-03-16,TREX,1,CGNX,False,-0.8,-33.8,True,False
+2021-03-16,TRMB,1,CRWD,False,14.9,-16.3,True,False
+2021-03-19,LPLA,0,,False,-12.2,9.1,True,False
+2021-03-19,MLM,0,,False,-6.4,-1.2,True,False
+2021-03-19,ODFL,2,SAIA LSTR,False,10.3,22.7,True,True
+2021-03-19,SMTC,3,MKSI WMS ADSK,False,-8.4,-16.0,True,True
+2021-03-19,TJX,1,ROST,False,-7.1,-18.6,True,False
+2021-03-19,TXN,1,NXPI,True,-1.3,-11.5,True,False
+2021-03-24,LKQ,1,NXST,False,7.9,-2.2,True,False
+2021-03-24,SMG,1,TREX,False,-44.1,-51.1,True,False
+2021-03-29,LULU,1,ADSK,False,21.0,-10.1,True,False
+2021-04-01,FLIR,0,,False,-5.0,-10.3,True,False
+2021-04-01,IPAR,0,,False,-9.7,8.6,True,False
+2021-04-01,RGLD,1,CGNX,False,-16.2,16.0,True,False
+2021-04-01,SNDR,2,ODFL LSTR,False,-11.9,-3.3,True,True
+2021-04-01,HZNP,0,,False,17.9,6.9,True,False
+2021-04-07,AWI,0,,False,-1.7,-10.6,True,False
+2021-04-07,RHI,0,,False,24.3,31.0,True,False
+2021-04-12,INTC,2,MU FLIR,True,-22.7,-33.0,True,True
+2021-04-12,LB,1,DE,False,16.2,12.9,True,False
+2021-04-12,MU,1,INTC,True,-30.0,-30.4,True,False
+2021-04-12,TROW,1,ODFL,False,0.2,-23.9,True,False
+2021-04-12,TOL,1,BLD,False,-8.7,-28.3,True,False
+2021-04-20,CHRW,2,CE LSTR,False,-9.5,-3.0,True,True
+2021-04-23,A,0,,False,4.8,-12.4,True,False
+2021-04-23,MEDP,2,RGLD LSTR,False,-12.8,-22.6,True,True
+2021-05-03,CRUS,1,FLIR,False,-0.7,3.4,True,False
+2021-05-06,ITT,0,,False,-8.1,-22.9,True,False
+2021-05-06,OLLI,1,SITE,False,-29.3,-45.9,True,False
+2021-05-11,AN,2,HCA LECO,False,1.5,19.9,True,True
+2021-05-11,CLR,1,XOM,False,40.6,90.8,True,False
+2021-05-11,XRAY,2,MTZ GNTX,False,-29.4,-45.2,True,True
+2021-05-11,DOV,0,,False,1.2,-10.3,True,False
+2021-05-11,XOM,1,CLR,False,-2.1,51.6,True,False
+2021-05-11,HCA,3,UHS AN RGLD,False,3.4,9.6,True,True
+2021-05-11,THG,0,,False,-19.5,9.7,True,False
+2021-05-11,JBHT,3,ODFL LSTR OC,False,0.0,2.4,True,True
+2021-05-11,MTZ,1,XRAY,False,-24.4,-32.9,True,False
+2021-05-11,MAT,1,DECK,False,-13.8,18.5,True,False
+2021-05-11,OC,1,BLD,False,-21.2,-9.0,True,False
+2021-05-11,SC,0,,False,3.7,21.4,True,False
+2021-05-11,STLD,0,,False,-8.1,24.6,True,False
+2021-05-11,WWE,0,,False,-7.1,3.0,True,False
+2021-05-11,JHG,2,LAZ OC,False,15.4,-22.3,True,True
+2021-05-14,NLY,1,DOV,False,-11.4,-15.6,True,False
+2021-05-14,GPC,2,RS CE,False,-6.7,3.6,True,True
+2021-05-14,RS,2,GPC THG,False,-16.7,9.1,True,True
+2021-05-19,AJG,0,,False,0.4,18.2,True,False
+2021-05-19,MKL,1,LB,False,-6.2,12.8,True,False
+2021-05-24,ISRG,1,WY,False,16.0,-16.0,True,False
+2021-05-27,MO,2,THG JBHT,False,-17.6,21.4,True,True
+2021-05-27,HLI,0,,False,39.9,19.0,True,False
+2021-05-27,MHK,0,,False,-23.0,-31.8,True,False
+2021-06-02,AM,1,CLR,False,-6.5,24.8,True,False
+2021-06-02,BRKR,0,,False,9.1,-8.7,True,False
+2021-06-02,JAZZ,1,GPC,False,-36.1,-14.2,True,False
+2021-06-07,UGI,1,RHI,False,-14.6,-4.8,True,False
+2021-06-07,UPS,1,AJG,False,-11.0,-11.7,True,False
+2021-06-07,W,2,HZNP LB,False,-33.9,-82.5,True,True
+2021-06-10,COG,0,,False,6.4,119.5,True,False
+2021-06-10,DD,1,XRAY,False,-17.9,-18.0,True,False
+2021-06-10,HPQ,0,,True,12.0,35.3,True,False
+2021-06-10,ITW,1,GPC,False,-6.8,-5.4,True,False
+2021-06-10,LEN,2,TOL BLD,False,10.6,-11.8,True,True
+2021-06-15,CR,1,THG,False,-0.7,12.3,True,False
+2021-06-28,JCOM,0,,False,-30.9,-40.1,True,False
+2021-06-28,TSCO,1,OC,False,14.3,25.1,True,False
+2021-07-01,RVLV,1,WWE,False,-29.1,-58.1,True,False
+2021-07-01,SEE,2,NLY ITW,False,4.0,13.7,True,True
+2021-07-01,CPRI,2,CR MU,False,6.7,-15.8,True,True
+2021-07-07,RE,0,,False,-1.0,27.7,True,False
+2021-07-12,FL,2,JAZZ GPC,False,-34.9,-54.2,True,True
+2021-07-12,INTU,0,,True,4.7,-9.6,True,False
+2021-07-12,TPR,1,CPRI,False,-9.1,-16.0,True,False
+2021-07-15,ALL,2,NLY AJG,False,-12.3,6.8,True,True
+2021-07-15,EFX,0,,False,-4.0,-16.4,True,False
+2021-07-15,MCO,0,,False,-8.6,-15.1,True,False
+2021-07-15,SSD,4,GPC SEE JBHT RS,False,15.2,5.3,True,True
+2021-07-20,OTIS,2,UPS EFX,False,-6.0,-7.9,True,True
+2021-07-20,LBTYA,1,EFX,False,4.5,-9.6,True,False
+2021-07-23,FIVE,1,CPRI,False,-16.2,-29.1,True,False
+2021-07-23,MSFT,0,,True,10.4,3.0,True,False
+2021-08-05,BPMC,0,,False,-11.9,-21.6,True,False
+2021-08-10,XEC,1,XOM,False,32.8,41.5,True,False
+2021-08-10,CTSH,1,SKX,True,19.7,-0.6,True,False
+2021-08-10,EME,0,,False,-5.8,0.5,True,False
+2021-08-10,EXPO,1,POWI,False,-27.9,-10.9,True,False
+2021-08-10,MSGS,1,GPC,False,6.4,3.1,True,False
+2021-08-10,OXY,2,CLR XOM,False,58.1,160.1,True,True
+2021-08-10,POWI,0,,False,-15.1,-13.6,True,False
+2021-08-10,SKX,2,DOV CTSH,False,-16.1,-23.9,True,True
+2021-08-10,SONO,0,,False,-25.4,-31.9,True,False
+2021-08-10,ULTA,0,,False,-1.7,7.0,True,False
+2021-08-10,UAA,3,TPR MAT MHK,False,-24.3,-60.8,True,True
+2021-08-10,AXTA,0,,False,-9.9,-15.4,True,False
+2021-08-13,IART,0,,False,-5.8,-15.6,True,False
+2021-08-13,LLY,0,,False,-7.8,23.7,True,False
+2021-08-13,GRMN,0,,False,-22.6,-36.8,True,False
+2021-08-13,LYB,0,,False,-0.8,-5.4,True,False
+2021-08-18,CSX,1,RE,False,2.3,4.5,True,False
+2021-08-18,EW,2,ISRG INTU,False,-7.0,-11.0,True,True
+2021-08-23,GOOGL,2,MSFT GRMN,True,0.9,-13.1,True,True
+2021-08-23,NSC,2,CSX RE,False,2.1,6.0,True,True
+2021-08-26,BX,1,EFX,False,4.9,-5.4,True,False
+2021-08-26,NKE,1,BPMC,False,-17.0,-30.3,True,False
+2021-08-26,QCOM,2,POWI BRKR,True,15.7,9.9,True,True
+2021-08-31,CRI,1,FIVE,False,-0.4,-17.4,True,False
+2021-08-31,GMED,0,,False,-11.7,-17.3,True,False
+2021-08-31,GGG,0,,False,-7.5,-7.0,True,False
+2021-08-31,ILMN,0,,False,-27.2,-50.2,True,False
+2021-09-03,LSCC,0,,False,-11.3,-1.9,True,False
+2021-09-09,EYE,0,,False,-26.2,-31.7,True,False
+2021-09-09,UNP,0,,False,27.6,17.9,True,False
+2021-09-17,MRO,1,OXY,False,85.5,137.6,True,False
+2021-09-17,SYK,1,EW,False,-10.8,-8.5,True,False
+2021-09-22,HOLX,0,,False,-3.2,-5.8,True,False
+2021-09-22,EL,0,,False,-15.6,-13.3,True,False
+2021-09-30,ADI,1,POWI,True,-6.2,1.0,True,False
+2021-09-30,MIXT,2,MRO XEC,False,-16.9,-29.3,True,True
+2021-09-30,VICR,0,,False,-50.4,-47.4,True,False
+2021-10-05,BYD,1,MRO,False,-5.0,-9.4,True,False
+2021-10-05,CHH,0,,False,4.4,-3.4,True,False
+2021-10-05,PDCE,1,MRO,False,56.8,57.0,True,False
+2021-10-05,RL,1,LYB,False,-8.7,-10.3,True,False
+2021-10-08,EOG,0,,False,42.4,73.2,True,False
+2021-10-08,FCX,0,,False,39.3,7.3,True,False
+2021-10-08,HRI,0,,False,-17.3,-16.8,True,False
+2021-10-08,MET,0,,False,7.0,24.2,True,False
+2021-10-08,OVV,2,MRO OXY,False,39.9,77.7,True,True
+2021-10-08,SGEN,0,,False,-15.4,1.1,True,False
+2021-10-13,FOXA,0,,False,-9.2,-13.6,True,False
+2021-10-13,ROK,0,,False,-12.9,-7.4,True,False
+2021-10-13,WTS,0,,False,-15.1,-12.5,True,False
+2021-10-18,NXST,1,FOXA,False,16.8,44.7,True,False
+2021-10-21,ELS,0,,False,-2.4,-10.6,True,False
+2021-10-21,MTD,1,QCOM,False,-2.4,-6.0,True,False
+2021-10-26,TECH,0,,False,-20.2,-35.6,True,False
+2021-10-26,DEI,0,,False,2.8,-40.7,True,False
+2021-10-29,ADBE,0,,True,-30.5,-42.6,True,False
+2021-10-29,COLM,0,,False,-10.7,-13.8,True,False
+2021-10-29,SIG,1,FOXA,False,-9.0,-13.9,True,False
+2021-11-03,CHDN,2,FOXA PDCE,False,-0.1,10.1,True,True
+2021-11-03,KSS,1,RL,False,31.4,-21.2,True,False
+2021-11-08,CTVA,0,,False,37.4,72.4,True,False
+2021-11-08,MTDR,3,OVV PDCE OXY,False,20.6,84.5,True,True
+2021-11-08,MCHP,0,,True,-5.4,-8.3,True,False
+2021-11-08,PSA,1,ELS,False,12.7,2.6,True,False
+2021-11-08,RRC,1,MTDR,False,58.9,45.1,True,False
+2021-11-08,SEIC,0,,False,3.5,6.8,True,False
+2021-11-08,SWKS,2,HOLX GOOGL,True,-26.5,-38.3,True,True
+2021-11-08,X,1,RL,False,10.9,-0.4,True,False
+2021-11-08,VEEV,1,ADBE,True,-40.5,-37.5,True,False
+2021-11-08,ZBRA,2,MCHP EL,False,-27.4,-53.3,True,True
+2021-11-08,NVT,0,,False,7.7,13.9,True,False
+2021-11-11,AYI,0,,False,-15.4,-5.3,True,False
+2021-11-11,CDNS,0,,True,-7.8,-3.6,True,False
+2021-11-11,EXP,0,,False,-12.8,-11.3,True,False
+2021-11-11,MEDP,0,,False,-28.7,12.9,True,False
+2021-11-11,OLN,0,,False,16.6,8.1,True,False
+2021-11-11,PFE,0,,False,18.5,12.9,True,False
+2021-11-11,TEL,1,LYB,True,-8.5,-15.9,True,False
+2021-11-16,ANSS,2,CDNS VEEV,True,-26.4,-26.5,True,True
+2021-11-16,MU,1,MCHP,True,10.1,-10.3,True,False
+2021-11-16,MORN,0,,False,-11.6,-15.6,True,False
+2021-11-16,AOS,0,,False,-16.1,-13.0,True,False
+2021-11-16,TNET,1,TEL,False,-10.3,-27.7,True,False
+2021-11-19,NVDA,1,ANSS,True,-37.4,-43.3,True,False
+2021-11-24,FAST,0,,False,-1.2,1.1,True,False
+2021-11-24,KNX,0,,False,-4.7,9.8,True,False
+2021-11-30,ATKR,1,RL,False,2.2,15.4,True,False
+2021-11-30,AVGO,2,ANSS CDNS,True,16.0,6.8,True,True
+2021-11-30,MPWR,2,ANSS CDNS,True,-7.2,-21.0,True,True
+2021-11-30,POOL,2,GGG VRSN,False,-22.4,-30.6,True,True
+2021-11-30,VRSN,1,POOL,True,-23.2,-8.6,True,False
+2021-12-03,ACN,1,FAST,False,-12.2,-9.3,True,False
+2021-12-08,DIOD,2,MCHP MPWR,False,-17.2,-4.9,True,True
+2021-12-08,SPGI,1,ADBE,False,-16.5,-12.6,True,False
+2021-12-08,TTD,1,NVDA,True,-36.4,-41.9,True,False
+2021-12-13,CNS,3,SGEN WTS POOL,False,-9.1,-13.2,True,True
+2021-12-13,CPRT,1,ADBE,False,-11.9,1.0,True,False
+2021-12-13,SYNA,3,MU MCHP DIOD,False,-35.6,-59.2,True,True
+2021-12-16,FDS,2,FAST PFE,True,-0.7,14.6,True,True
+2021-12-30,COKE,0,,False,6.6,5.0,True,False
+2021-12-30,GLW,1,FAST,False,7.0,4.3,True,False
+2021-12-30,SNDR,1,NVT,False,15.1,9.9,True,False
+2022-01-04,HLI,1,WTS,False,-8.1,0.7,True,False
+2022-01-07,MTSI,2,SYNA WD,False,-27.7,-1.3,True,True
+2022-01-07,NMRK,0,,False,-28.2,-41.3,True,False
+2022-01-07,ON,3,MU MCHP DIOD,True,-4.7,12.9,True,True
+2022-01-07,TPL,1,NMRK,False,49.8,137.2,True,False
+2022-01-07,WD,3,MU MTSI SYNA,False,-17.8,-29.8,True,True
+2022-01-18,CIEN,1,AVGO,False,-22.6,-18.9,True,False
+2022-01-18,EVR,0,,False,-25.2,13.1,True,False
+2022-01-18,ROG,3,AOS SYNA KSS,False,12.7,-44.9,True,True
+2022-01-18,MIME,0,,False,14.8,15.6,True,False
+2022-01-21,C,0,,False,-7.2,-7.9,True,False
+2022-01-21,EQH,0,,False,-15.7,-6.2,True,False
+2022-01-21,PAYX,0,,False,11.6,8.0,True,False
+2022-01-21,SEAS,0,,False,-16.6,8.3,True,False
+2022-01-26,REG,1,DEI,False,-2.8,1.9,True,False
+2022-01-31,AMAT,2,MCHP ON,True,-16.5,-14.8,True,True
+2022-01-31,CACC,1,MORN,False,19.8,6.7,True,False
+2022-02-08,CSCO,1,CIEN,True,-12.0,-4.5,True,False
+2022-02-08,KLAC,4,AMAT MCHP ON MPWR,True,13.5,19.2,True,True
+2022-02-08,ONTO,4,SYNA NVDA ROG MU,False,-11.8,-0.8,True,True
+2022-02-08,QLYS,2,MEDP CDNS,False,20.5,1.7,True,True
+2022-02-08,SIRI,0,,False,7.3,-22.2,True,False
+2022-02-08,XLNX,2,NVDA TTD,True,-1.1,1.1,True,True
+2022-02-11,NUE,1,ATKR,False,23.0,54.1,True,False
+2022-02-11,URI,0,,False,6.4,48.3,True,False
+2022-03-07,AKAM,0,,False,-16.1,-31.6,True,False
+2022-03-07,NDSN,0,,False,9.2,5.0,True,False
+2022-03-10,ANET,3,ROG AMAT CIEN,True,11.4,39.4,True,True
+2022-03-10,BWXT,0,,False,4.9,28.1,True,False
+2022-03-10,CF,1,MOS,False,14.9,-14.8,True,False
+2022-03-10,CARG,1,MOS,False,-52.4,-52.8,True,False
+2022-03-10,COP,0,,False,17.8,19.6,True,False
+2022-03-10,FANG,1,COP,False,5.3,13.4,True,False
+2022-03-10,FMC,0,,False,-7.4,6.1,True,False
+2022-03-10,HSY,0,,False,11.2,24.5,True,False
+2022-03-10,LUMN,3,REG SIRI CF,False,-0.7,-70.3,True,True
+2022-03-10,MKL,0,,False,-2.5,6.5,True,False
+2022-03-10,MOS,0,,False,1.5,-9.7,True,False
+2022-03-10,NFG,0,,False,14.3,-5.6,True,False
+2022-03-10,GEN,0,,True,-12.0,-29.4,True,False
+2022-03-10,RS,0,,False,4.6,46.0,True,False
+2022-03-10,WLK,0,,False,-7.1,17.4,True,False
+2022-03-10,WWE,0,,False,23.6,53.5,True,False
+2022-03-15,MA,0,,False,6.6,12.8,True,False
+2022-03-15,MRK,1,COP,False,20.3,48.6,True,False
+2022-03-15,ROL,0,,False,17.0,15.9,True,False
+2022-03-18,EXEL,1,WLK,False,-6.3,-7.3,True,False
+2022-03-18,HBI,0,,False,-36.1,-61.1,True,False
+2022-03-23,MO,1,HSY,False,-1.5,-1.8,True,False
+2022-03-23,ANTM,0,,False,20.3,10.6,True,False
+2022-03-23,AM,0,,False,17.7,14.9,True,False
+2022-03-28,MAA,0,,False,2.7,-18.1,True,False
+2022-03-31,LMT,1,HSY,False,12.2,20.3,True,False
+2022-03-31,ORLY,0,,False,30.3,27.6,True,False
+2022-03-31,SWN,0,,False,5.1,-24.5,True,False
+2022-03-31,SNPS,0,,True,20.3,25.3,True,False
+2022-04-05,SM,2,FANG COP,False,30.1,-20.0,True,True
+2022-04-05,UPS,0,,False,2.2,9.4,True,False
+2022-04-08,JBHT,0,,False,16.2,7.1,True,False
+2022-04-08,MRVI,0,,False,-28.8,-59.0,True,False
+2022-04-08,MATX,1,JBHT,False,-6.5,-21.4,True,False
+2022-04-08,TSCO,1,HBI,False,8.3,13.0,True,False
+2022-04-13,ALL,1,MO,False,14.8,-9.6,True,False
+2022-04-13,LFUS,0,,False,12.6,18.2,True,False
+2022-05-02,BOX,0,,False,1.5,-13.9,True,False
+2022-05-02,ENLC,1,COP,False,30.0,2.2,True,False
+2022-05-10,MUSA,0,,False,29.1,10.4,True,False
+2022-05-10,OMF,0,,False,0.9,-6.4,True,False
+2022-05-10,OC,2,TXT WLK,False,-9.7,7.7,True,True
+2022-05-10,PKG,1,MO,False,-18.6,-19.1,True,False
+2022-05-10,SHW,0,,False,-18.4,-20.1,True,False
+2022-05-10,TXT,2,OC LFUS,False,-0.4,-9.9,True,True
+2022-05-10,MTN,1,MUSA,False,-13.9,-10.4,True,False
+2022-05-10,VRSK,0,,True,-3.2,14.9,True,False
+2022-05-10,WH,0,,False,-5.9,-24.5,True,False
+2022-05-10,LYB,0,,False,-18.8,-16.2,True,False
+2022-05-13,MHK,0,,False,-31.8,-34.5,True,False
+2022-05-13,NSC,1,JBHT,False,1.5,-16.3,True,False
+2022-05-18,AN,2,MHK LFUS,False,-4.5,1.2,True,True
+2022-05-18,FICO,2,UPS MA,False,57.5,80.5,True,True
+2022-05-23,KO,0,,False,4.6,-0.2,True,False
+2022-05-23,RGLD,1,RS,False,-7.4,7.2,True,False
+2022-05-26,LLY,1,MRVI,False,18.5,33.4,True,False
+2022-05-26,PAG,4,AN MHK LFUS MTN,False,8.5,18.6,True,True
+2022-05-26,TNL,1,WLK,False,-23.7,-28.7,True,False
+2022-06-01,CRK,1,SWN,False,-8.5,-53.4,True,False
+2022-06-01,MGY,2,ENLC COP,False,-9.3,-29.6,True,True
+2022-06-01,COOP,2,R OC,False,1.9,3.8,True,True
+2022-06-01,R,5,JBHT LFUS PAG AN BLD,False,16.6,-0.8,True,True
+2022-06-01,BLD,2,LFUS MHK,False,-24.7,4.0,True,True
+2022-06-06,Y,1,MKL,False,4.1,-3.3,True,False
+2022-06-06,SNA,0,,False,10.9,14.4,True,False
+2022-06-06,HELE,0,,False,-42.9,-46.9,True,False
+2022-06-09,CC,1,LYB,False,-28.8,-28.7,True,False
+2022-06-09,EA,1,MRK,True,-4.3,-17.3,True,False
+2022-06-09,OLN,2,LFUS R,False,-11.7,-26.3,True,True
+2022-06-09,PEP,2,KO HSY,False,12.7,3.0,True,True
+2022-06-14,ITW,1,PEP,False,13.3,11.8,True,False
+2022-06-14,SAFM,0,,False,-7.2,-16.4,True,False
+2022-06-17,GILD,1,PEP,False,43.3,14.3,True,False
+2022-06-17,TXN,1,GILD,True,7.4,-2.1,True,False
+2022-06-23,CE,2,CC LYB,False,-15.8,-21.3,True,True
+2022-06-23,DRI,0,,False,19.3,24.5,True,False
+2022-06-23,NRG,1,GILD,False,-17.2,-14.7,True,False
+2022-06-28,BFB,1,SAFM,False,-8.4,-19.7,True,False
+2022-06-28,INCY,1,GILD,False,4.1,-30.1,True,False
+2022-06-28,UGIC,1,PEP,False,-7.3,-38.9,True,False
+2022-07-01,UTHR,0,,False,17.4,-20.6,True,False
+2022-07-12,CPB,3,KO GIS PEP,False,12.2,-19.4,True,True
+2022-07-12,GIS,2,CPB PEP,False,8.4,-15.6,True,True
+2022-07-12,LECO,2,ITW BLD,False,23.8,38.4,True,True
+2022-07-12,PG,3,PEP KO GIS,False,2.5,-12.3,True,True
+2022-07-12,SYF,1,OMF,False,8.5,0.9,True,False
+2022-07-12,TEL,1,ITW,True,3.8,6.8,True,False
+2022-07-20,OGN,0,,False,4.0,-39.9,True,False
+2022-07-20,WY,2,PG DRI,False,-5.0,-9.8,True,True
+2022-07-25,ALGM,0,,False,41.5,85.0,True,False
+2022-07-25,MANH,1,LECO,False,-1.7,31.9,True,False
+2022-07-28,PTC,2,MHK TEL,True,5.4,1.1,True,True
+2022-08-05,PSTG,1,VRSK,False,5.8,19.3,True,False
+2022-08-10,AR,2,MGY CHK,False,-26.1,-29.7,True,True
+2022-08-10,CHK,1,AR,False,-8.0,-8.7,True,False
+2022-08-10,DAR,1,MGY,False,-4.0,-11.8,True,False
+2022-08-10,EXLS,0,,False,-1.1,-27.6,True,False
+2022-08-10,FFIV,0,,False,-10.8,-14.5,True,False
+2022-08-10,JKHY,0,,True,-12.7,-23.1,True,False
+2022-08-10,IRDM,0,,False,29.8,4.2,True,False
+2022-08-10,MSM,1,UGIC,False,5.2,13.4,True,False
+2022-08-10,MUR,1,MGY,False,29.9,28.3,True,False
+2022-08-15,SYNA,0,,False,-10.4,-42.7,True,False
+2022-08-18,GMED,1,CHK,False,-6.5,-20.9,True,False
+2022-08-23,WTS,0,,False,24.2,18.3,True,False
+2022-08-26,CMG,1,EXLS,False,-7.1,0.8,True,False
+2022-08-31,ABMD,0,,False,42.3,26.5,True,False
+2022-08-31,MPC,0,,False,25.7,25.2,True,False
+2022-09-09,AIT,1,LECO,False,34.7,37.4,True,False
+2022-09-09,ENPH,0,,True,-30.7,-65.5,True,False
+2022-09-09,GWW,2,ITW WTS,False,24.4,12.1,True,True
+2022-09-09,HEIA,0,,False,8.4,-6.4,True,False
+2022-09-09,VLO,1,MPC,False,20.2,19.6,True,False
+2022-09-14,WM,0,,False,-10.5,-18.1,True,False
+2022-09-22,APH,0,,True,2.6,1.1,True,False
+2022-09-22,KEYS,2,APH TEL,False,-7.4,-29.7,True,True
+2022-09-27,CW,0,,False,10.5,19.7,True,False
+2022-09-27,GGG,0,,False,4.4,1.2,True,False
+2022-09-27,PBF,2,MPC VLO,False,27.9,54.4,True,True
+2022-10-10,A,1,APH,False,-1.5,-25.0,True,False
+2022-10-10,CSX,1,UNP,False,-5.5,-7.5,True,False
+2022-10-10,DCI,1,WTS,False,13.6,-2.8,True,False
+2022-10-10,UNP,1,CSX,False,-9.3,-12.3,True,False
+2022-10-13,BAH,0,,False,-10.8,1.2,True,False
+2022-10-13,IEX,0,,False,-5.3,-15.4,True,False
+2022-10-18,LRCX,1,ALGM,False,37.6,72.9,True,False
+2022-10-21,CROX,0,,False,66.2,-7.7,True,False
+2022-10-26,HUBB,1,IEX,True,4.4,11.0,True,False
+2022-10-31,CVI,3,PBF VLO MPC,False,-35.1,-20.9,True,True
+2022-10-31,CHH,2,AIT IEX,False,-5.8,-22.1,True,True
+2022-11-03,QSR,0,,False,11.3,-1.8,True,False
+2022-11-08,ALL,1,CINF,False,-15.1,-10.3,True,False
+2022-11-08,AMP,0,,False,-14.5,-14.1,True,False
+2022-11-08,CARR,3,MTSI LRCX GGG,False,-1.6,11.1,True,True
+2022-11-08,CAT,2,PBF CVI,False,-12.8,-9.5,True,True
+2022-11-08,CINF,0,,False,-4.8,-14.6,True,False
+2022-11-08,KLAC,1,LRCX,True,11.2,38.1,True,False
+2022-11-08,LTHM,0,,False,-22.5,-58.9,True,False
+2022-11-08,MTSI,1,GGG,False,-23.2,-5.6,True,False
+2022-11-08,OTIS,2,MMM APH,False,11.4,0.9,True,True
+2022-11-08,MMM,1,OTIS,False,-24.1,-32.8,True,False
+2022-11-11,HON,2,MMM CAT,False,-9.4,-18.6,True,True
+2022-11-11,RE,1,CINF,False,16.4,5.7,True,False
+2022-11-16,ANTM,0,,False,-12.2,-17.9,True,False
+2022-11-16,MTD,1,APH,False,-7.5,-39.0,True,False
+2022-11-16,SLAB,2,LRCX MTSI,False,-7.1,-38.8,True,True
+2022-11-16,URI,0,,False,-7.9,15.4,True,False
+2022-11-21,UNH,0,,False,-10.9,-10.5,True,False
+2022-11-30,ALSN,1,HON,False,3.7,7.7,True,False
+2022-11-30,JEF,0,,False,-22.5,-16.8,True,False
+2022-11-30,CHRD,1,PBF,False,2.8,7.7,True,False
+2022-11-30,RMBS,1,URI,False,65.3,59.9,True,False
+2022-12-08,AZO,2,ANTM UNH,False,-13.7,-9.5,True,True
+2022-12-08,CRUS,1,DCI,False,-5.0,-12.2,True,False
+2022-12-08,DKS,0,,False,1.3,-3.2,True,False
+2022-12-08,IT,1,JEF,False,-11.3,6.0,True,False
+2022-12-08,HALO,0,,False,-46.8,-41.7,True,False
+2022-12-08,JBHT,0,,False,-13.1,-7.8,True,False
+2022-12-08,MSCI,1,ENPH,False,-13.8,-12.3,True,False
+2022-12-08,MCHP,1,RMBS,True,-2.2,-5.4,True,False
+2022-12-08,ROL,0,,False,-5.3,-9.3,True,False
+2022-12-13,ANET,3,RMBS CARR IT,True,8.1,42.8,True,True
+2022-12-13,TTC,1,JEF,False,-19.7,-34.1,True,False
+2022-12-16,AYI,1,JBHT,False,-21.4,-9.3,True,False
+2022-12-21,DDS,1,CHRD,False,-3.8,10.4,True,False
+2022-12-30,CDNS,0,,True,25.5,38.5,True,False
+2022-12-30,WSC,1,ANET,False,-9.9,-20.8,True,False
+2023-01-05,BTU,0,,False,-31.7,-29.4,True,False
+2023-01-05,VRTX,0,,False,3.4,14.6,True,False
+2023-01-10,AMAT,2,LRCX RMBS,True,13.5,16.2,True,True
+2023-01-10,BRKR,1,MTD,False,-3.9,-13.9,True,False
+2023-01-10,CSCO,0,,True,-6.6,-13.4,True,False
+2023-01-10,MUSA,0,,False,-0.6,14.4,True,False
+2023-01-10,TXRH,1,TTC,False,-1.3,-1.6,True,False
+2023-01-10,YUMC,1,MTD,False,-19.8,-47.1,True,False
+2023-01-10,LIN,2,HON SLAB,False,-6.1,-12.0,True,True
+2023-01-13,POWI,0,,False,7.3,-18.4,True,False
+2023-01-19,EEFT,0,,False,-6.1,-26.0,True,False
+2023-01-19,ACGL,2,RE ANTM,False,7.0,-5.8,True,True
+2023-01-24,IQV,1,BRKR,False,-11.9,-23.7,True,False
+2023-01-27,TXT,2,MCHP AYI,False,-5.1,-3.1,True,True
+2023-01-27,WH,2,CHH CAT,False,-10.3,-14.4,True,True
+2023-02-01,IR,0,,False,10.0,29.4,True,False
+2023-02-01,MA,0,,False,-3.3,1.4,True,False
+2023-02-09,LII,1,ANET,False,21.5,30.4,True,False
+2023-02-09,ON,2,MCHP AMAT,True,1.2,-23.6,True,True
+2023-02-14,EXPD,1,HON,False,-3.2,-7.8,True,False
+2023-02-14,ALLE,0,,False,-15.6,-8.6,True,False
+2023-02-17,TECH,0,,False,-5.6,-25.8,True,False
+2023-02-23,LSCC,2,MCHP AMAT,True,-0.7,-28.9,True,True
+2023-03-03,ADSK,3,DIOD CHRD ON,True,-5.7,-6.4,True,True
+2023-03-03,AN,1,EXPD,False,0.6,-20.7,True,False
+2023-03-03,DIOD,4,LSCC ON RMBS AYI,False,-20.6,-40.7,True,True
+2023-03-13,ADI,1,LSCC,True,-16.7,-17.9,True,False
+2023-03-13,ANSS,0,,True,-10.8,-18.6,True,False
+2023-03-13,BKNG,1,DDS,False,11.6,5.6,True,False
+2023-03-13,BYD,3,AYI DIOD WH,False,-6.5,-20.1,True,True
+2023-03-13,AVGO,2,ADI CSCO,True,20.7,53.2,True,True
+2023-03-13,CLX,0,,False,-9.9,-20.9,True,False
+2023-03-13,DXCM,1,IT,False,-20.2,-10.1,True,False
+2023-03-13,EVR,2,ITT SPG,False,2.3,14.6,True,True
+2023-03-13,HSY,0,,False,-23.5,-38.5,True,False
+2023-03-13,ITT,1,EVR,False,-7.7,0.4,True,False
+2023-03-13,LKQ,0,,False,-18.2,-27.1,True,False
+2023-03-13,SPSC,0,,False,4.6,-8.0,True,False
+2023-03-13,SPG,2,EVR WH,False,-11.2,-0.4,True,True
+2023-03-16,TKR,2,DIOD IR,False,-21.9,-21.2,True,True
+2023-03-21,ATR,0,,False,0.2,-5.6,True,False
+2023-03-21,CPRT,1,LSCC,False,11.7,20.4,True,False
+2023-03-21,FTNT,0,,True,-10.9,-16.9,True,False
+2023-03-21,R,2,AN DIOD,False,9.4,3.0,True,True
+2023-03-24,EW,0,,False,-21.6,-13.0,True,False
+2023-03-24,HCA,0,,False,-11.0,-4.8,True,False
+2023-03-24,KMB,0,,False,-9.2,-21.7,True,False
+2023-03-24,RRR,1,BYD,False,-8.9,8.6,True,False
+2023-03-29,MLI,1,ADI,False,-1.3,13.4,True,False
+2023-03-29,OLED,3,LSCC DIOD AMAT,False,-1.3,-12.5,True,True
+2023-04-03,VNT,1,EVR,False,8.7,27.6,True,False
+2023-04-03,SIG,0,,False,-11.2,8.0,True,False
+2023-04-06,CHE,1,CLX,False,-9.9,-11.3,True,False
+2023-04-12,ELF,1,LII,False,10.8,56.7,True,False
+2023-04-12,GIS,1,HSY,False,-31.5,-38.2,True,False
+2023-04-12,FIZZ,0,,False,-15.3,-25.4,True,False
+2023-04-17,GWW,3,MLI SPSC HSY,False,-1.7,21.0,True,True
+2023-04-17,IDXX,1,DXCM,False,-11.5,-11.7,True,False
+2023-04-25,NVR,0,,False,-12.2,4.4,True,False
+2023-04-28,CL,2,GIS KMB,False,-3.9,-4.9,True,True
+2023-05-03,DRI,0,,False,-8.8,-16.6,True,False
+2023-05-03,PINC,2,HSY GIS,False,-44.9,-51.0,True,True
+2023-05-03,TSCO,0,,False,-21.2,-11.1,True,False
+2023-05-03,VRSN,0,,True,-16.2,-32.9,True,False
+2023-05-08,DLB,0,,False,-8.7,-24.3,True,False
+2023-05-08,IPAR,1,AVGO,False,-21.1,-31.8,True,False
+2023-05-11,AAPL,3,MSFT CMG SKY,True,-0.7,-15.9,True,True
+2023-05-11,CMG,2,MSFT AAPL,False,-4.0,22.7,True,True
+2023-05-11,CHDN,1,MNST,False,-24.8,-28.1,True,False
+2023-05-11,EME,1,HUBB,False,17.9,76.5,True,False
+2023-05-11,EXPE,0,,False,13.8,-6.7,True,False
+2023-05-11,HTZ,0,,False,-47.7,-73.0,True,False
+2023-05-11,HUBB,2,EME MLI,True,-0.5,18.9,True,True
+2023-05-11,LANC,2,GIS HSY,False,-28.1,-28.3,True,True
+2023-05-11,MANH,2,MLI MSFT,True,18.3,-3.6,True,True
+2023-05-11,MSFT,2,AAPL CMG,True,10.6,5.3,True,True
+2023-05-11,MNST,0,,False,-11.1,-27.7,True,False
+2023-05-11,SKY,0,,False,-28.1,-7.1,True,False
+2023-05-11,WING,1,LII,False,-5.4,43.4,True,False
+2023-05-16,CHD,2,KMB MNST,False,-13.3,-13.4,True,True
+2023-05-16,FAST,3,ANSS EXPD AVGO,False,2.7,-1.5,True,True
+2023-05-16,NATI,1,CMG,False,-5.4,-20.3,True,False
+2023-05-16,SQSP,1,HSY,False,-2.1,17.8,True,False
+2023-05-30,HLT,1,BYD,False,12.4,16.2,True,False
+2023-06-02,BMI,3,HUBB CHDN MNST,False,-6.0,10.6,True,True
+2023-06-02,DPZ,3,KMB MSFT MNST,False,21.3,39.4,True,True
+2023-06-02,HST,2,HLT EXPE,False,-6.6,-14.5,True,True
+2023-06-02,MEDP,2,SPG BMI,False,23.8,50.2,True,True
+2023-06-02,ACN,1,CPRT,False,-0.5,-27.4,True,False
+2023-06-07,MAR,1,HST,False,13.2,9.3,True,False
+2023-06-07,MELI,0,,False,18.7,-0.9,True,False
+2023-06-12,ABNB,2,HTZ MAR,False,6.9,-7.0,True,True
+2023-06-12,BSY,2,CPRT MSFT,True,-2.6,-19.6,True,True
+2023-06-12,CSX,1,HCA,False,-3.0,-18.6,True,False
+2023-06-12,NOW,0,,True,17.3,2.5,True,False
+2023-06-15,MSM,1,ELF,False,-7.1,-30.8,True,False
+2023-06-15,TOL,1,NVR,False,32.9,29.6,True,False
+2023-06-21,HAE,1,HST,False,-3.3,-19.6,True,False
+2023-06-21,PRI,0,,False,-1.8,-6.2,True,False
+2023-06-21,RHP,3,HST MAR HLT,False,4.3,-16.0,True,True
+2023-06-26,ISRG,1,KMB,False,-7.9,5.5,True,False
+2023-06-26,TMHC,2,NVR TOL,False,4.2,-5.2,True,True
+2023-06-26,TDG,0,,False,5.9,20.8,True,False
+2023-07-05,BOX,0,,False,-20.6,-30.1,True,False
+2023-07-05,TRTN,1,MSM,False,-6.1,-21.1,True,False
+2023-07-10,RMD,2,NATI CMG,False,-29.0,-31.5,True,True
+2023-07-10,VSH,0,,False,-22.7,-39.2,True,False
+2023-07-13,APP,0,,False,35.1,138.5,True,False
+2023-07-13,CLH,1,CMG,False,-0.5,5.0,True,False
+2023-07-13,FB,2,MANH MSFT,True,10.5,25.0,True,True
+2023-07-18,FLT,0,,False,3.6,-5.0,True,False
+2023-07-21,ESNT,0,,False,5.1,1.6,True,False
+2023-07-26,DV,0,,False,-7.5,-58.8,True,False
+2023-07-26,MMC,0,,False,-7.2,-4.9,True,False
+2023-07-31,DFS,0,,False,-7.2,8.0,True,False
+2023-08-03,LPLA,1,PRI,False,-5.8,-27.7,True,False
+2023-08-03,PLTK,0,,False,-43.7,-43.0,True,False
+2023-08-03,PII,0,,False,-38.0,-48.0,True,False
+2023-08-08,LULU,0,,False,7.9,-46.7,True,False
+2023-08-11,GOOGL,3,MSFT FB VRSK,True,-1.0,1.2,True,True
+2023-08-11,BAH,0,,False,7.5,-0.3,True,False
+2023-08-11,CDNS,3,SNPS NOW AAPL,True,19.7,-11.5,True,True
+2023-08-11,HP,0,,False,-18.2,-32.1,True,False
+2023-08-11,JEF,0,,False,-2.3,26.1,True,False
+2023-08-11,LLY,1,MNST,False,23.7,40.3,True,False
+2023-08-11,MTG,1,ESNT,False,-4.3,9.3,True,False
+2023-08-11,MTCH,1,EXPE,True,-28.6,-38.2,True,False
+2023-08-11,NWS,0,,False,15.9,13.9,True,False
+2023-08-11,PHM,2,TMHC TOL,False,10.5,20.3,True,True
+2023-08-11,QLYS,1,GOOGL,False,13.6,-29.9,True,False
+2023-08-11,SNPS,3,CDNS BSY GOOGL,True,17.7,-2.1,True,True
+2023-08-11,VRSK,2,GOOGL CHD,True,-5.8,-6.7,True,True
+2023-08-11,WFRD,0,,False,-11.2,0.3,True,False
+2023-08-16,FSK,1,MTG,False,-8.5,-15.9,True,False
+2023-08-21,CBOE,0,,False,7.9,7.0,True,False
+2023-08-21,GNTX,0,,False,-2.5,-25.0,True,False
+2023-08-24,OC,0,,False,-11.8,-11.8,True,False
+2023-08-24,TRGP,0,,False,-0.6,30.2,True,False
+2023-08-29,OLLI,2,LULU HLT,False,-5.8,1.9,True,True
+2023-09-01,FTV,0,,False,-7.7,-25.6,True,False
+2023-09-07,ACLS,0,,False,-49.5,-57.5,True,False
+2023-09-07,NYT,0,,False,-15.9,-2.6,True,False
+2023-09-07,PANW,1,CDNS,True,-1.5,12.5,True,False
+2023-09-12,LNG,1,CBOE,False,-18.0,-12.6,True,False
+2023-09-12,EPAM,2,NOW SNPS,True,-0.4,-40.7,True,True
+2023-09-12,JKHY,1,MTG,True,-2.7,-10.5,True,False
+2023-09-12,CRM,0,,True,15.7,-14.8,True,False
+2023-09-12,SPLK,0,,True,9.5,0.7,True,False
+2023-09-12,BLD,0,,False,26.8,17.3,True,False
+2023-09-12,WMB,0,,False,-4.0,8.4,True,False
+2023-09-15,CINF,0,,False,-2.9,4.4,True,False
+2023-09-15,MA,0,,False,-1.7,-8.3,True,False
+2023-09-20,AKAM,2,NWS LLY,False,-16.1,-31.7,True,True
+2023-09-20,VEEV,1,MTCH,True,-7.1,-21.4,True,False
+2023-09-25,BRBR,3,HUM CBOE LLY,False,19.7,2.0,True,True
+2023-09-25,HUM,2,CBOE BRBR,False,-42.5,-53.0,True,True
+2023-09-25,TREX,0,,False,23.9,-29.3,True,False
+2023-09-25,VST,1,CBOE,False,84.1,179.9,True,False
+2023-09-28,CMCSA,1,MA,False,-22.9,-30.1,True,False
+2023-09-28,CPNG,2,FLT CMCSA,False,-12.5,7.9,True,True
+2023-09-28,EQT,0,,False,-24.7,-32.4,True,False
+2023-10-03,CNC,1,BAH,False,-9.6,-24.6,True,False
+2023-10-11,HRB,0,,False,-6.8,6.8,True,False
+2023-10-11,PAYX,0,,False,-10.8,-8.3,True,False
+2023-10-11,TXT,0,,False,2.4,-17.0,True,False
+2023-10-16,AMGN,2,CBOE LLY,False,-19.2,-14.0,True,True
+2023-10-16,FNF,1,MTG,False,4.8,19.5,True,False
+2023-10-16,NFE,1,CNC,False,-25.3,-77.5,True,False
+2023-10-19,INTU,2,QLYS BLD,True,-0.9,-14.7,True,True
+2023-10-24,ADBE,1,VEEV,True,-26.2,-35.5,True,False
+2023-10-24,CW,2,BAH LNG,False,3.0,24.1,True,True
+2023-10-27,ANTM,2,HUM CBOE,False,-3.4,-34.5,True,True
+2023-11-01,CSCO,0,,True,-24.7,-19.8,True,False
+2023-11-01,LBRT,1,HP,False,-3.6,-35.0,True,False
+2023-11-01,WH,1,MTG,False,-15.8,-8.5,True,False
+2023-11-01,WTM,1,HUM,False,-2.7,-7.3,True,False
+2023-11-06,WMS,1,MTCH,False,19.2,6.0,True,False
+2023-11-09,DECK,0,,False,6.3,21.1,True,False
+2023-11-09,DINO,2,MPC PSX,False,-11.7,-40.2,True,True
+2023-11-09,MPC,2,PSX DINO,False,7.6,-19.8,True,True
+2023-11-09,MCO,0,,False,-1.6,1.7,True,False
+2023-11-09,NFLX,2,NWS ADBE,False,17.2,32.3,True,True
+2023-11-09,PSX,3,MPC TRGP DINO,False,8.9,-16.5,True,True
+2023-11-09,TMUS,0,,False,-8.1,16.5,True,False
+2023-11-09,WEX,1,WFRD,False,0.4,-25.5,True,False
+2023-11-14,COP,0,,False,-7.8,-24.8,True,False
+2023-11-14,EOG,0,,False,-11.1,-18.3,True,False
+2023-11-14,EXPE,0,,False,-22.6,9.7,True,False
+2023-11-14,MSI,1,TMUS,True,-1.8,21.0,True,False
+2023-11-14,PTC,2,MCO RMBS,True,0.3,-6.8,True,True
+2023-11-14,RMBS,0,,False,-27.2,-40.8,True,False
+2023-11-14,AOS,0,,False,-0.5,-21.9,True,False
+2023-12-01,LOGI,0,,True,-3.6,-29.7,True,False
+2023-12-06,FIX,1,LNG,False,43.0,94.4,True,False
+2023-12-11,LECO,0,,False,-19.4,-22.6,True,False
+2023-12-11,NTAP,0,,True,15.4,9.9,True,False
+2023-12-11,PVH,1,CRM,False,2.6,-14.9,True,False
+2023-12-11,SGMS,2,HRB NFE,False,0.7,-15.8,True,True
+2023-12-14,LOW,0,,False,-7.4,-1.7,True,False
+2023-12-14,MAS,1,TREX,False,-3.9,3.8,True,False
+2023-12-14,SPG,0,,False,-5.8,2.9,True,False
+2023-12-19,BBWI,0,,False,-7.8,-23.9,True,False
+2023-12-19,CQP,0,,False,-24.7,-23.4,True,False
+2023-12-22,ANF,1,ADBE,False,61.6,26.9,True,False
+2024-01-03,AZEK,0,,False,-2.4,2.7,True,False
+2024-01-03,NVDA,1,RMBS,True,119.4,134.6,True,False
+2024-01-08,AAON,1,AOS,False,-4.6,30.0,True,False
+2024-01-11,AMAT,1,NVDA,True,36.6,-7.1,True,False
+2024-01-11,BECN,0,,False,-6.9,-6.1,True,False
+2024-01-11,DOCU,0,,True,-16.7,35.7,True,False
+2024-01-11,FDS,2,ANTM HRB,True,-22.8,-15.2,True,True
+2024-01-17,SBUX,1,MSI,False,-31.8,-17.1,True,False
+2024-01-22,NDSN,0,,False,-16.5,-34.5,True,False
+2024-01-25,DDS,1,NDSN,False,-5.6,-0.1,True,False
+2024-01-30,LII,0,,False,16.8,21.0,True,False
+2024-02-02,JXN,0,,False,49.8,60.1,True,False
+2024-02-02,MPWR,0,,True,14.2,-19.4,True,False
+2024-02-02,SIRI,0,,False,-44.7,-58.3,True,False
+2024-02-12,FISV,1,ORLY,False,3.1,30.1,True,False
+2024-02-12,HLI,0,,False,11.4,18.0,True,False
+2024-02-12,ORLY,0,,False,0.4,5.6,True,False
+2024-02-15,FICO,0,,False,17.1,10.1,True,False
+2024-02-15,LVS,2,SBUX FIX,False,-32.9,-36.9,True,True
+2024-02-26,AZO,1,ORLY,False,6.6,7.3,True,False
+2024-02-26,TPR,0,,False,-13.7,75.1,True,False
+2024-02-29,AWI,1,SPG,False,-7.9,8.9,True,False
+2024-02-29,EME,1,FIX,False,2.7,10.7,True,False
+2024-03-05,RL,0,,False,-11.0,36.0,True,False
+2024-03-13,BWXT,1,EME,False,-10.7,-10.5,True,False
+2024-03-13,CBT,1,SGMS,False,5.8,-13.4,True,False
+2024-03-13,CSL,2,AZEK SAIA,False,6.6,-14.9,True,True
+2024-03-13,CELH,0,,False,-66.4,-70.5,True,False
+2024-03-13,SAIA,0,,False,-35.8,-47.4,True,False
+2024-03-13,THC,0,,False,51.2,22.9,True,False
+2024-03-13,TTD,0,,True,13.7,-36.9,True,False
+2024-03-13,ZM,1,NTAP,True,-11.6,-6.9,True,False
+2024-03-13,ESGR,1,GRMN,False,-4.7,-2.2,True,False
+2024-03-13,LIN,1,SBUX,False,-11.3,-13.7,True,False
+2024-03-13,GRMN,1,ESGR,False,13.9,28.8,True,False
+2024-03-26,CHX,0,,False,-18.8,-19.1,True,False
+2024-03-26,TXRH,1,WM,False,7.0,9.1,True,False
+2024-03-26,WM,1,ORLY,False,-12.2,-0.7,True,False
+2024-04-04,BMI,0,,False,24.1,22.0,True,False
+2024-04-04,CVLT,0,,False,34.7,43.0,True,False
+2024-04-04,FAST,3,WM ORLY AZO,False,-14.9,4.0,True,True
+2024-04-09,HES,0,,False,-23.6,-20.2,True,False
+2024-04-09,ISRG,2,THC FISV,False,14.3,33.3,True,True
+2024-04-12,DKS,1,DDS,False,-10.8,-10.5,True,False
+2024-04-12,EXP,1,CVLT,False,0.9,-17.3,True,False
+2024-04-12,JBL,0,,True,-20.1,-10.0,True,False
+2024-04-12,NXT,1,TPR,False,-34.6,-19.0,True,False
+2024-04-12,SM,0,,False,-23.9,-54.6,True,False
+2024-04-12,TRGP,0,,False,17.5,40.5,True,False
+2024-04-12,ULTA,0,,False,-27.8,-24.0,True,False
+2024-04-17,DVA,1,THC,False,6.0,-2.3,True,False
+2024-04-17,HALO,1,EME,False,17.3,50.3,True,False
+2024-04-17,LEN,0,,False,-0.4,-36.7,True,False
+2024-04-17,WSM,1,DKS,False,-16.0,-13.1,True,False
+2024-04-17,YUMC,0,,False,-1.7,5.5,True,False
+2024-04-22,MO,1,AZO,False,6.6,38.1,True,False
+2024-04-22,KBH,1,LEN,False,12.2,-19.8,True,False
+2024-04-22,ODFL,1,SAIA,False,-19.3,-31.6,True,False
+2024-04-25,CAT,0,,False,-0.3,-17.2,True,False
+2024-04-25,SYK,1,FISV,False,-4.8,-2.0,True,False
+2024-05-03,CACC,0,,False,-15.9,-9.4,True,False
+2024-05-03,NUE,0,,False,-26.9,-38.6,True,False
+2024-05-08,AYI,0,,False,5.8,-5.9,True,False
+2024-05-13,AMZN,0,,False,-4.9,-4.9,True,False
+2024-05-13,APH,0,,True,2.0,20.5,True,False
+2024-05-13,FSLR,0,,True,-10.3,-11.3,True,False
+2024-05-13,LRCX,0,,False,-22.3,-21.7,True,False
+2024-05-13,PHM,2,KBH LEN,False,-0.8,-19.9,True,True
+2024-05-13,VRT,0,,True,15.0,0.1,True,False
+2024-05-13,FN,0,,False,6.6,-11.4,True,False
+2024-05-16,APPF,0,,False,-17.3,-25.1,True,False
+2024-05-16,RMD,0,,False,-0.4,-0.1,True,False
+2024-05-21,KLAC,1,LRCX,True,-27.8,-6.0,True,False
+2024-05-21,SFM,1,ESGR,False,64.6,92.7,True,False
+2024-05-21,SQSP,1,FSLR,False,-5.3,-4.1,True,False
+2024-05-21,VVV,2,TXRH FSLR,False,-8.6,-25.2,True,True
+2024-05-30,BURL,0,,False,5.6,-11.5,True,False
+2024-05-30,NKE,0,,False,-25.8,-41.8,True,False
+2024-05-30,WTS,0,,False,-9.9,3.4,True,False
+2024-05-30,RCL,2,PHM KBH,False,43.8,56.7,True,True
+2024-06-04,IDXX,1,BURL,False,-27.3,-12.0,True,False
+2024-06-04,VRSK,0,,True,1.9,11.3,True,False
+2024-06-07,EA,0,,True,6.9,-4.7,True,False
+2024-06-07,MLM,0,,False,-10.1,-14.5,True,False
+2024-06-07,TJX,0,,False,3.9,8.1,True,False
+2024-06-12,AA,1,SQSP,False,-9.1,-37.1,True,False
+2024-06-12,CRUS,2,KLAC FN,False,-18.2,-23.2,True,True
+2024-06-12,MSA,0,,False,-16.1,-21.5,True,False
+2024-06-12,NRG,1,GRMN,False,9.6,64.9,True,False
+2024-06-17,EXPD,0,,False,-8.5,-11.5,True,False
+2024-06-21,UTHR,1,HALO,False,4.8,-19.8,True,False
+2024-06-26,ZTS,2,IDXX BMI,False,-13.1,-20.4,True,True
+2024-07-05,PINS,0,,True,-34.6,-28.0,True,False
+2024-07-05,SKX,1,RCL,False,-4.7,-17.8,True,False
+2024-07-05,TSCO,1,VRT,False,-8.0,-5.2,True,False
+2024-07-10,CSWI,1,TJX,False,25.1,-0.4,True,False
+2024-07-15,DPZ,2,APH RCL,False,-18.2,-14.4,True,True
+2024-07-15,INCY,0,,False,7.9,-6.0,True,False
+2024-07-15,OLLI,1,TJX,False,-7.7,8.7,True,False
+2024-07-18,TREX,0,,False,-21.0,-35.6,True,False
+2024-07-23,OGE,0,,False,3.6,6.7,True,False
+2024-07-23,LOGI,0,,True,-7.6,-7.1,True,False
+2024-07-26,KMI,0,,False,19.5,17.9,True,False
+2024-07-31,UHS,1,BURL,False,-4.3,-20.3,True,False
+2024-08-08,BAH,1,APPF,False,-22.3,-36.7,True,False
+2024-08-08,VRTX,3,CSWI TJX INCY,False,-14.1,-36.0,True,True
+2024-08-13,CHTR,2,PM KMI,False,-12.4,-38.7,True,True
+2024-08-13,LII,1,LRCX,False,-4.7,-4.1,True,False
+2024-08-13,OXY,0,,False,-26.4,-35.4,True,False
+2024-08-13,PM,1,OGE,False,16.0,26.6,True,False
+2024-08-13,RGLD,2,OGE KMI,False,-0.1,12.2,True,True
+2024-08-13,SHW,0,,False,-5.7,-10.0,True,False
+2024-08-13,MMM,1,PM,False,7.7,5.7,True,False
+2024-08-13,PNR,0,,False,8.1,1.9,True,False
+2024-08-16,DOCS,0,,False,92.7,56.3,True,False
+2024-08-16,JEF,1,PM,False,11.8,-9.3,True,False
+2024-08-16,JNJ,1,PM,False,-12.0,-4.9,True,False
+2024-08-16,LLY,2,TJX BAH,False,-17.5,-34.2,True,True
+2024-08-16,MPWR,1,KLAC,True,-31.7,-21.9,True,False
+2024-08-21,HPQ,1,LOGI,True,-8.5,-30.9,True,False
+2024-08-21,ONTO,2,MPWR KLAC,False,-1.8,-58.0,True,True
+2024-08-26,FTNT,1,DOCS,True,39.4,-9.1,True,False
+2024-08-26,FOX,1,PM,False,33.0,22.3,True,False
+2024-08-26,LPX,1,PNR,False,0.8,-8.4,True,False
+2024-08-26,PPC,0,,False,13.3,-6.3,True,False
+2024-08-26,ACN,0,,False,2.6,-35.6,True,False
+2024-08-29,ALNY,0,,False,-16.3,38.5,True,False
+2024-09-04,PYPL,2,FOX UHS,False,-8.5,-20.8,True,True
+2024-09-04,R,0,,False,3.5,14.5,True,False
+2024-09-04,UGI,0,,False,28.7,24.8,True,False
+2024-09-09,IT,0,,False,-4.8,-59.5,True,False
+2024-09-09,TW,0,,False,9.9,-16.7,True,False
+2024-09-12,APD,1,CHRW,False,4.1,-12.1,True,False
+2024-09-12,CBOE,0,,False,0.3,-5.8,True,False
+2024-09-12,CHRW,3,CHTR APD PM,False,-8.3,5.1,True,True
+2024-09-12,DUOL,1,MPWR,True,38.4,23.7,True,False
+2024-09-12,ECL,0,,False,4.0,-6.7,True,False
+2024-09-12,MORN,0,,False,-2.0,-29.7,True,False
+2024-09-12,NYT,2,FOX CHRW,False,-8.1,-5.1,True,True
+2024-09-12,SPGI,2,IT ACN,False,-6.9,-11.6,True,True
+2024-09-17,ANSS,0,,True,3.5,1.3,True,False
+2024-09-25,GOOGL,0,,True,-2.5,28.6,True,False
+2024-09-25,NBIX,2,PPC ANSS,False,-1.0,2.6,True,True
+2024-09-25,LIN,0,,False,-1.3,-13.6,True,False
+2024-09-30,MTG,1,MMM,False,2.7,-5.2,True,False
+2024-10-03,ADMA,1,DOCS,False,16.4,-35.1,True,False
+2024-10-03,ACIW,1,HRB,False,27.8,-10.2,True,False
+2024-10-03,HRB,2,ACIW ADMA,False,-1.9,-31.1,True,True
+2024-10-03,MATX,3,ANSS GOOGL FOX,False,-11.0,-42.4,True,True
+2024-10-11,SCCO,1,GOOGL,False,-19.1,-1.1,True,False
+2024-10-16,BSY,2,GOOGL MPWR,True,-1.2,-10.6,True,True
+2024-10-16,KMB,1,PM,False,11.9,-25.7,True,False
+2024-10-16,PLTR,2,MPWR TT,True,151.8,271.2,True,True
+2024-10-16,TT,1,PLTR,False,-10.0,-11.3,True,False
+2024-10-21,GWW,1,IT,False,-3.7,-25.4,True,False
+2024-10-21,VEEV,0,,True,9.1,13.1,True,False
+2024-10-24,JHG,1,PNR,False,-12.3,0.2,True,False
+2024-10-29,EXEL,0,,False,36.9,14.2,True,False
+2024-10-29,NEU,0,,False,18.0,19.3,True,False
+2024-10-29,SBAC,0,,False,0.1,-33.7,True,False
+2024-11-01,CALM,0,,False,10.2,-15.2,True,False
+2024-11-01,CORT,2,LPX JHG,False,49.6,28.5,True,True
+2024-11-06,EXPO,0,,False,-25.3,-41.1,True,False
+2024-11-06,IESC,0,,False,51.1,111.4,True,False
+2024-11-11,MO,1,PM,False,12.4,2.1,True,False
+2024-11-11,ITW,0,,False,-7.9,-19.4,True,False
+2024-11-11,GEN,1,IESC,True,-3.0,-20.3,True,False
+2024-11-11,RMBS,0,,False,-9.5,67.7,True,False
+2024-11-11,TWLO,1,EXEL,True,13.2,20.2,True,False
+2024-11-11,VST,0,,False,13.3,11.9,True,False
+2024-11-11,ZBRA,2,CORT JHG,False,-25.4,-43.6,True,True
+2024-11-11,ALKS,2,FTNT SHW,False,1.8,-8.1,True,True
+2024-11-14,DOCU,1,TWLO,True,14.4,-19.2,True,False
+2024-11-14,EXLS,2,EXEL TWLO,False,-1.6,-26.6,True,True
+2024-11-19,ETSY,0,,False,-2.1,-5.3,True,False
+2024-11-19,QLYS,1,TWLO,False,-12.2,-12.3,True,False
+2024-11-22,CTSH,2,ACN ACIW,True,3.1,-14.0,True,True
+2024-11-27,GNRC,0,,False,-36.0,-32.3,True,False
+2024-11-27,PAYC,2,QLYS TWLO,True,10.6,-40.0,True,True
+2024-11-27,VMI,0,,False,-7.9,1.8,True,False
+2024-12-03,HLI,1,MATX,False,-5.9,-18.3,True,False
+2024-12-06,A,0,,False,-17.6,-10.5,True,False
+2024-12-11,CPRT,0,,False,-19.1,-44.4,True,False
+2024-12-11,DDS,0,,False,-9.7,38.3,True,False
+2024-12-11,PODD,1,UI,False,14.1,-3.6,True,False
+2024-12-11,KTB,3,UI IESC CORT,False,-30.3,-34.3,True,True
+2024-12-11,TPX,2,ADMA UI,False,17.8,49.4,True,True
+2024-12-11,UI,4,KTB GEN IESC MATX,True,11.9,38.0,True,True
+2024-12-11,WAT,2,A PAYC,False,-8.2,-9.0,True,True
+2024-12-16,PTC,0,,True,-13.9,-24.1,True,False
+2024-12-19,EAT,2,CORT CPRT,False,32.7,-1.5,True,True
+2024-12-19,ORCL,1,PODD,True,16.8,-9.7,True,False
+2024-12-24,KEX,2,KTB IESC,False,3.8,-9.3,True,True
+2024-12-24,SEIC,0,,False,3.5,-12.7,True,False
+2024-12-30,NTNX,0,,True,11.5,-27.0,True,False
+2024-12-30,ZBH,2,NEU SEIC,False,-18.7,-26.7,True,True
+2025-01-08,TEAM,3,RMBS QLYS DOCU,True,-19.0,-51.0,True,True
+2025-01-14,BMY,0,,False,-18.2,-10.1,True,False
+2025-01-14,EXPE,0,,False,-6.1,34.1,True,False
+2025-01-14,PJC,2,GNRC QLYS,False,-5.8,7.3,True,True
+2025-01-14,VRSK,1,VMI,True,2.5,-32.1,True,False
+2025-01-17,CNX,0,,False,6.0,2.2,True,False
+2025-01-17,EPAM,2,QLYS EXEL,True,-32.2,-18.5,True,True
+2025-01-17,YUM,0,,False,13.2,10.6,True,False
+2025-01-23,STRL,0,,False,40.6,85.0,True,False
+2025-01-23,SYK,0,,False,3.0,-12.7,True,False
+2025-01-28,DLB,1,DDS,False,-11.0,-32.5,True,False
+2025-01-31,CTAS,0,,False,7.5,-16.5,True,False
+2025-02-05,MSCI,1,CALM,False,-8.5,-14.9,True,False
+2025-02-10,FB,1,ALKS,True,0.0,-19.2,True,False
+2025-02-10,VNT,1,RMBS,False,-0.7,-7.4,True,False
+2025-02-13,BRBR,2,TWLO IDCC,False,-33.2,-77.6,True,True
+2025-02-13,DBX,1,TWLO,False,-19.3,-33.4,True,False
+2025-02-13,LOPE,0,,False,9.2,-9.4,True,False
+2025-02-13,HLT,1,EXPE,False,-4.6,3.2,True,False
+2025-02-13,IDCC,1,TMUS,False,18.2,54.9,True,False
+2025-02-13,TMUS,2,YUM IDCC,False,-8.1,-24.0,True,True
+2025-02-19,HIMS,0,,False,-19.7,-73.4,True,False
+2025-02-19,QCOM,0,,True,-14.9,-28.3,True,False
+2025-03-04,MA,0,,False,-4.6,-20.8,True,False
+2025-03-07,MAT,1,YUM,False,-23.0,-35.0,True,False
+2025-03-17,BYD,1,EPAM,False,1.6,0.3,True,False
+2025-03-17,CVNA,0,,False,70.6,47.2,True,False
+2025-03-17,CART,0,,False,4.2,-14.9,True,False
+2025-03-17,MEDP,1,DBX,False,29.9,22.2,True,False
+2025-03-17,MNST,0,,False,-4.2,16.2,True,False
+2025-03-17,TPR,0,,False,26.0,65.5,True,False
+2025-03-17,CRH,1,G,False,-3.8,-8.2,True,False
+2025-03-17,G,1,TPX,False,-26.3,-33.9,True,False
+2025-03-20,ABNB,2,EXPE CART,False,-13.9,-9.5,True,True
+2025-03-20,FDS,1,MNST,True,-43.0,-58.1,True,False
+2025-03-25,CHH,3,HLT BYD EXPE,False,-26.7,-31.2,True,True
+2025-03-28,MSA,1,LOPE,False,-5.9,0.1,True,False
+2025-03-28,ORLY,2,MA BMY,False,-5.6,-15.0,True,True
+2025-04-02,HSY,0,,False,-3.9,11.3,True,False
+2025-04-07,CVCO,0,,False,-16.3,-36.0,True,False
+2025-04-07,FISV,0,,False,-49.9,-79.1,True,False
+2025-04-07,HAS,0,,False,-5.0,10.3,True,False
+2025-04-07,MWA,3,IDCC G CVNA,False,-27.2,-21.9,True,True
+2025-04-07,MTN,1,BMY,False,-14.5,-26.5,True,False
+2025-04-10,ECL,0,,False,-7.9,-13.3,True,False
+2025-04-10,LULU,1,BYD,False,-51.5,-57.1,True,False
+2025-04-10,PANW,0,,True,11.7,-20.9,True,False
+2025-04-15,GOLF,1,JAZZ,False,4.6,21.0,True,False
+2025-04-15,CHE,0,,False,-40.2,-51.1,True,False
+2025-04-15,DXCM,1,TPR,False,-21.3,-30.8,True,False
+2025-04-15,FOXA,1,MA,False,-7.1,-1.7,True,False
+2025-04-15,MCO,1,MA,False,-12.0,-24.7,True,False
+2025-04-15,RMD,0,,False,1.7,-18.8,True,False
+2025-04-15,ROL,0,,False,-13.9,-21.6,True,False
+2025-04-15,TXRH,2,LOPE BRBR,False,-14.6,-25.5,True,True
+2025-04-15,UGI,0,,False,-18.5,-8.3,True,False
+2025-04-15,JAZZ,2,MTN GOLF,False,-1.4,38.3,True,True
+2025-04-21,MTD,0,,False,-1.3,-4.3,True,False
+2025-04-21,VCTR,0,,False,-5.3,-2.6,True,False
+2025-04-24,BOX,1,TMUS,False,-11.9,-41.7,True,False
+2025-04-24,BR,1,ORLY,False,-20.6,-47.5,True,False
+2025-05-07,GRND,1,PANW,False,-53.5,-55.6,True,False
+2025-05-07,MELI,1,TMUS,False,-16.2,-38.5,True,False
+2025-05-07,PBH,0,,False,-36.8,-49.6,True,False
+2025-05-12,IDXX,0,,False,24.6,-16.0,True,False
+2025-05-12,INTU,2,PANW GRND,True,-14.9,-55.6,True,True
+2025-05-15,ACT,0,,False,-9.6,-4.0,True,False
+2025-05-15,PEGA,0,,False,3.2,-43.9,True,False
+2025-05-15,RDN,1,ULS,False,-11.9,-15.1,True,False
+2025-05-15,RHP,1,IDCC,False,-14.0,-14.2,True,False
+2025-05-15,ULS,1,RDN,False,1.0,2.0,True,False
+2025-05-15,RPRX,0,,False,4.8,18.1,True,False
+2025-05-20,FFIV,1,PEGA,True,-23.7,12.8,True,False
+2025-05-29,BMRN,0,,False,-20.1,-24.7,True,False
+2025-05-29,EBAY,0,,False,-3.4,20.1,True,False
+2025-05-29,CRM,0,,True,-29.1,-41.4,True,False
+2025-05-29,WH,1,BYD,False,-31.5,-29.1,True,False
+2025-06-03,ESTC,1,PANW,False,-25.4,-38.0,True,False
+2025-06-06,ATGE,1,NXT,False,-38.0,-25.7,True,False
+2025-06-06,NXT,1,ATGE,False,32.7,98.5,True,False
+2025-06-06,PINS,1,ABNB,True,-32.0,-48.5,True,False
+2025-06-06,TT,0,,False,-14.3,-12.4,True,False
+2025-06-11,TTD,0,,True,-52.9,-78.6,True,False
+2025-06-16,ADBE,2,PATH PANW,True,-25.1,-61.8,True,True
+2025-06-16,GOOGL,2,AVGO ULTA,True,53.8,66.0,True,True
+2025-06-16,AVGO,1,GOOGL,True,27.8,27.9,True,False
+2025-06-16,GPS,3,NRG LULU ULS,False,7.1,-18.3,True,True
+2025-06-16,INFA,1,ULTA,False,-9.6,-17.5,True,False
+2025-06-16,NRG,0,,False,-1.2,-33.0,True,False
+2025-06-16,PATH,1,ADBE,False,16.2,-29.1,True,False
+2025-06-16,ULTA,2,INFA GOOGL,False,14.8,-21.6,True,True
+2025-06-20,FIZZ,1,ROL,False,-30.9,-34.5,True,False
+2025-07-09,ANF,1,TTD,False,24.6,-16.9,True,False
+2025-07-09,SEZL,0,,False,-58.9,-11.7,True,False
+2025-07-17,FSS,0,,False,-7.8,-6.5,True,False
+2025-07-17,FTDR,0,,False,-8.8,9.3,True,False
+2025-07-17,NYT,0,,False,18.0,19.1,True,False
+2025-07-17,WDC,0,,True,185.7,496.7,True,False
+2025-07-17,PNR,0,,False,-10.9,-49.8,True,False
+2025-07-25,ZWS,0,,False,14.8,8.8,True,False
+2025-07-30,CF,0,,False,-7.4,14.9,True,False
+2025-07-30,MPWR,1,AVGO,True,46.2,66.2,True,False
+2025-08-04,CW,2,INFA INTU,False,22.5,19.1,True,True
+2025-08-04,EA,0,,True,16.7,6.9,True,False
+2025-08-07,PI,3,ZWS TT TTD,False,-34.0,-7.3,True,True
+2025-08-07,PTC,2,TTD ZWS,True,-22.9,-50.0,True,True
+2025-08-07,RRC,0,,False,-2.3,-6.1,True,False
+2025-08-07,LRN,0,,False,-44.5,-53.7,True,False
+2025-08-12,AMAT,1,MU,True,70.4,125.7,True,False
+2025-08-12,MU,1,WDC,True,178.9,528.3,True,False
+2025-08-15,APH,1,NRG,True,23.6,21.7,True,False
+2025-08-15,BSX,1,RPRX,False,-35.0,-60.2,True,False
+2025-08-15,CLS,1,RDDT,True,37.4,44.4,True,False
+2025-08-15,FAST,1,FIZZ,False,-8.2,-9.5,True,False
+2025-08-15,ITT,3,NRG ZWS PI,False,14.2,9.9,True,True
+2025-08-15,INCY,1,VNT,False,18.1,28.6,True,False
+2025-08-15,LECO,0,,False,14.2,-1.2,True,False
+2025-08-15,RDDT,3,CLS FFIV SHOP,True,-46.9,-40.1,True,True
+2025-08-15,RGLD,0,,False,56.5,12.4,True,False
+2025-08-15,SHOP,0,,True,-24.8,-9.5,True,False
+2025-08-15,VNT,2,INCY CLS,False,-6.9,-34.7,True,True
+2025-08-15,WTS,0,,False,12.9,8.9,True,False
+2025-08-15,WING,0,,False,-37.6,-71.6,True,False
+2025-08-15,STX,1,WDC,True,157.1,422.3,True,False
+2025-08-15,RCL,0,,False,-4.3,-19.5,True,False
+2025-08-20,APPF,0,,False,-49.5,-42.4,True,False
+2025-08-20,PPC,0,,False,-17.7,-44.1,True,False
+2025-08-28,CGNX,0,,False,26.8,22.3,True,False
+2025-09-03,PEN,2,PPC LRN,False,18.7,-1.9,True,True
+2025-09-03,TRGP,0,,False,32.9,42.1,True,False
+2025-09-08,KAR,0,,False,-6.6,1.5,True,False
+2025-09-08,NBIX,0,,False,-7.8,-1.7,True,False
+2025-09-11,SKYW,0,,False,-15.8,-18.8,True,False
+2025-09-11,TRMB,1,TTD,False,-18.0,-37.3,True,False
+2025-09-16,ALAB,2,AVGO PI,True,-45.3,8.6,True,True
+2025-09-16,CHRW,3,ZWS NYT PI,False,34.6,-1.1,True,True
+2025-09-16,ETSY,1,ULTA,False,-5.7,6.0,True,False
+2025-09-16,HUBB,0,,True,7.9,-12.4,True,False
+2025-09-16,KTB,1,CGNX,False,-12.9,-27.9,True,False
+2025-09-16,OTEX,0,,False,-36.6,-42.7,True,False
+2025-09-16,CRDO,2,RDDT CLS,True,-29.3,-15.7,True,True
+2025-10-07,VVV,1,NYT,False,-1.6,-23.8,True,False
+2025-10-15,LRCX,4,MU WDC AMAT MPWR,False,72.6,57.8,True,True
+2025-10-15,LAUR,1,EA,False,9.1,15.4,True,False
+2025-10-15,MAS,1,CHRW,False,-7.5,-3.4,True,False
+2025-10-23,HALO,0,,False,-7.8,70.1,True,False
+2025-11-05,MTCH,1,RDDT,False,4.5,14.8,True,False
+2025-11-10,GILD,0,,False,0.6,25.8,True,False
+2025-11-13,AA,0,,False,57.7,-4.7,True,False
+2025-11-13,AAPL,0,,True,-1.1,16.6,True,False
+2025-11-13,FTV,1,TRMB,False,5.4,17.5,True,False
+2025-11-13,GMED,0,,False,15.7,5.3,True,False
+2025-11-13,MPC,0,,False,16.4,89.0,True,False
+2025-11-13,NKE,0,,False,-40.8,-46.5,True,False
+2025-11-13,UTHR,1,HALO,False,13.1,17.1,True,False
+2025-11-13,IVZ,0,,False,6.0,11.3,True,False
+2025-11-18,ILMN,1,HUBB,False,6.6,52.4,True,False
+2025-11-18,LVS,1,TRMB,False,-21.8,-43.2,True,False
+2025-11-18,TPL,0,,False,10.2,-16.1,True,False
+2025-11-21,FSLR,0,,True,-4.4,-46.3,True,False
+2025-11-21,TER,1,AAPL,True,86.2,15.2,True,False
+2025-11-21,WSM,1,TRMB,False,-6.4,7.1,True,False
+2025-11-21,STE,0,,False,-29.1,-10.9,True,False
+2025-12-02,SCCO,0,,False,34.9,,True,False
+2025-12-05,WYNN,2,NKE LVS,False,-26.6,,True,True
+2025-12-10,H,1,ILMN,False,21.1,,True,False
+2025-12-10,SGMS,1,NKE,False,-19.5,,True,False
+2025-12-15,WMS,0,,False,-15.5,,True,False
+2025-12-15,AIT,0,,False,7.1,,True,False
+2025-12-15,BMY,0,,False,0.8,,True,False
+2025-12-15,CRUS,1,SCCO,False,24.4,,True,False
+2025-12-15,EXPE,2,TER AAPL,False,-21.3,,True,True
+2025-12-15,KRYS,1,VRTX,False,30.2,,True,False
+2025-12-15,VRTX,1,KRYS,False,-8.9,,True,False
+2025-12-15,LOGI,2,MPC TER,True,-14.2,,True,True
+2025-12-18,LLY,2,VRTX KRYS,False,-4.8,,True,True
+2025-12-29,CSCO,1,GILD,True,38.2,,True,False
+2026-01-02,TNL,2,IVZ SGMS,False,-4.7,,True,True
+2026-01-02,G,0,,False,-45.6,,True,False
+2026-01-07,HCA,2,STE CSCO,False,-24.4,,True,True
+2026-01-12,COG,0,,False,20.7,,True,False
+2026-01-15,DOCN,0,,False,105.3,,True,False
+2026-01-15,XOM,1,COG,False,2.8,,True,False
+2026-01-15,HL,0,,False,-46.6,,True,False
+2026-01-15,UI,0,,True,-9.2,,True,False
+2026-01-21,INDV,0,,False,-10.4,,True,False
+2026-01-26,ENS,1,DOCN,False,-2.2,,True,False
+2026-01-26,FDX,2,ILMN SGMS,False,-4.1,,True,True
+2026-01-29,GPN,0,,False,11.3,,True,False
+2026-02-03,CF,1,XOM,False,11.6,,True,False
+2026-02-03,ALKS,2,GILD ENS,False,33.5,,True,True
+2026-02-03,ALLE,0,,False,-9.4,,True,False
+2026-02-06,MAR,2,H TNL,False,-3.3,,True,True
+2026-02-17,AKAM,0,,False,-8.8,,True,False
+2026-02-17,ARWR,0,,False,22.1,,True,False
+2026-02-17,CRS,1,LVS,False,38.3,,True,False
+2026-02-17,HLT,2,MAR H,False,-9.3,,True,True
+2026-02-17,QLYS,1,STE,False,35.6,,True,False
+2026-02-17,ZM,1,ENS,True,0.1,,True,False
+2026-02-20,AFL,0,,False,-9.0,,True,False
+2026-02-20,VRT,0,,True,-2.7,,True,False
+2026-02-20,WFRD,1,TER,False,-19.3,,True,False
+2026-02-25,BCPC,0,,False,-7.1,,True,False
+2026-02-25,EXEL,1,OTIS,False,9.7,,True,False
+2026-02-25,OTIS,0,,False,-28.9,,True,False
+2026-03-02,NVDA,1,VRT,True,6.1,,True,False
+2026-03-05,MTN,0,,False,-8.3,,True,False
+2026-03-10,PR,0,,False,11.6,,True,False
+2026-03-10,VICR,0,,False,-5.2,,True,False
+2026-03-18,AR,2,CF EQT,False,-16.2,,True,True
+2026-03-18,CBOE,0,,False,-7.3,,True,False
+2026-03-18,DELL,0,,True,233.0,,True,False
+2026-03-18,DBX,0,,False,27.0,,True,False
+2026-03-18,EQT,2,COG CF,False,-32.1,,True,True
+2026-03-18,PODD,0,,False,-41.9,,True,False
+2026-03-18,KVUE,1,CBOE,False,-13.2,,True,False
+2026-03-18,LULU,1,MAR,False,-46.2,,True,False
+2026-03-18,NDSN,1,VICR,False,-6.8,,True,False
+2026-03-18,TTC,0,,False,-15.0,,True,False
+2026-03-18,VG,1,CF,False,-7.6,,True,False
+2026-03-18,JHG,1,NVDA,False,-10.5,,True,False
+2026-03-23,ATMU,0,,False,-33.6,,True,False
+2026-03-23,CDE,1,HL,False,-5.8,,True,False
+2026-03-23,ROST,0,,False,-7.7,,True,False
+2026-03-26,CIEN,2,DOCN VRT,True,-39.2,,True,True
+2026-03-26,CRK,2,EQT AR,False,-48.5,,True,True
+2026-03-26,CCK,1,CRS,False,-4.7,,True,False
+2026-03-26,JNJ,0,,False,-5.9,,True,False
+2026-03-31,T,1,AKAM,False,-25.7,,True,False
+2026-03-31,LNG,1,COG,False,-22.9,,True,False
+2026-03-31,CW,0,,False,-27.5,,True,False
+2026-03-31,TXT,0,,False,-28.7,,True,False
+2026-04-06,VRSN,1,AR,True,-5.9,,True,False
+2026-04-14,FTNT,1,CF,True,113.4,,True,False
+2026-04-14,POWL,0,,False,-27.2,,True,False
+2026-04-17,AGX,0,,False,-43.1,,True,False
+2026-04-17,GGG,1,ITW,False,-13.9,,True,False
+2026-04-17,ITW,1,PEP,False,-8.8,,True,False
+2026-04-17,IR,0,,False,-16.2,,True,False
+2026-04-17,LEVI,0,,False,-16.3,,True,False
+2026-04-17,MUSA,1,DOCN,False,-1.2,,True,False
+2026-04-17,PEP,2,JNJ ITW,False,-22.1,,True,True
+2026-04-17,RPRX,0,,False,7.3,,True,False
+2026-04-22,BMI,2,CRK CRS,False,-5.7,,True,True
+2026-04-22,DPZ,1,ROST,False,-23.1,,True,False
+2026-04-22,KEX,1,CRS,False,-10.2,,True,False
+2026-04-27,MCD,0,,False,-21.7,,True,False
+2026-04-27,TRGP,1,T,False,13.5,,True,False
+2026-04-30,ALGN,2,KEX TXT,False,-28.2,,True,True
+2026-04-30,HAS,2,CCK ITW,False,16.9,,True,True
+2026-04-30,KEYS,2,AR PR,False,3.6,,True,True
+2026-05-05,FAST,1,TTC,False,10.7,,True,False
+2026-05-05,MSI,1,LNG,True,5.5,,True,False
+2026-05-05,VNT,1,HAS,False,1.4,,True,False
+2026-05-08,FCFS,0,,False,-16.4,,True,False
+2026-05-08,MYRG,0,,False,-32.9,,True,False
+2026-05-13,RSI,0,,False,-55.7,,True,False
+2026-05-18,MO,0,,False,9.1,,True,False
+2026-05-18,GTX,0,,False,-32.5,,True,False
+2026-05-18,KMB,0,,False,18.1,,True,False
+2026-05-18,LAMR,1,FTNT,False,8.9,,True,False
+2026-05-18,PSTG,1,SNDK,True,32.1,,True,False
+2026-05-18,SSRM,1,CDE,False,-14.1,,True,False
+2026-05-18,SNDK,1,PSTG,True,-34.1,,True,False
+2026-05-18,TXN,1,NXPI,True,-1.8,,True,False
+2026-05-18,TXRH,0,,False,5.1,,True,False
+2026-05-18,NXPI,1,TXN,True,-12.7,,True,False
+2026-05-21,ADI,2,TXN NXPI,True,6.7,,True,True
+2026-05-21,CHK,3,EQT CRK AR,False,-12.0,,True,True
+2026-05-21,RELY,1,VICR,False,-4.0,,True,False
+2026-05-21,TGTX,1,FTNT,False,67.6,,True,False
+2026-05-27,DINO,0,,False,33.2,,True,False
+2026-05-27,MLI,0,,False,-24.9,,True,False
+2026-06-01,APH,0,,True,,,True,False
+2026-06-01,DT,1,FTNT,False,,,True,False
+2026-06-01,WST,1,MYRG,False,,,True,False
+2026-06-09,BB,1,DELL,False,,,True,False
+2026-06-12,EOG,1,TRGP,False,,,True,False
+2026-06-17,AMAT,0,,True,,,True,False
+2026-06-17,FICO,0,,False,,,True,False
+2026-06-17,MSA,1,ITW,False,,,True,False
+2026-06-17,MNST,0,,False,,,True,False
+2026-06-17,GEN,0,,True,,,True,False
+2026-06-23,MAS,1,HAS,False,,,True,False
+2026-06-23,RL,1,AMAT,False,,,True,False
+2026-07-01,CDNS,1,BB,True,,,True,False
+2026-07-01,FIVE,0,,False,,,True,False
+2026-07-10,JBHT,0,,False,,,True,False
+2026-07-20,MSM,1,DINO,False,,,True,False
+2026-07-28,URBN,0,,False,,,True,False
+2026-08-10,ABBV,0,,False,,,True,False
+2026-08-10,APPF,0,,False,,,True,False
+2026-08-13,PINS,0,,False,,,True,False
+2026-08-13,CRM,0,,True,,,True,False
+2026-08-18,ABNB,0,,False,,,True,False
+2026-08-18,DXCM,1,GEN,False,,,True,False
+2026-08-18,DOCU,0,,False,,,True,False
+2026-08-18,ENS,2,MTSI SNDK,False,,,True,True
+2026-08-18,HALO,1,PSTG,False,,,True,False
+2026-08-18,KLAC,2,AMAT SNDK,True,,,True,True
+2026-08-18,MTSI,1,ENS,True,,,True,False
+2026-08-18,MPC,2,EOG VLO,False,,,True,True
+2026-08-18,VLO,2,DINO MPC,False,,,True,True
+2026-08-21,AYI,0,,False,,,True,False
+2026-08-21,SPGI,0,,False,,,True,False
+2026-08-26,COP,1,EOG,False,,,True,False
+2026-08-26,GMED,1,URBN,False,,,True,False
+2026-08-26,MA,0,,False,,,True,False
+2026-08-26,VRTX,1,ABBV,False,,,True,False
+2026-08-31,CHE,1,MSA,False,,,True,False
+2026-08-31,EHC,1,DT,False,,,True,False
+2026-08-31,EXPD,1,GMED,False,,,True,False
+2026-08-31,CHRD,2,COP EOG,False,,,True,True
+2026-08-31,SHOP,1,ABNB,True,,,True,False
+2026-09-03,HQY,0,,False,,,True,False
+2026-09-03,OXY,2,EOG COP,False,,,True,True
+2026-09-09,URI,1,MAS,False,,,True,False
+2026-09-14,R,0,,False,,,True,False
+2026-09-17,AMZN,1,UBER,False,,,True,False
+2026-09-17,BGNE,1,HALO,False,,,True,False
+2026-09-17,NTNX,3,DOCU APPF VEEV,True,,,True,True
+2026-09-17,UBER,2,AMZN ABNB,False,,,True,True
+2026-09-17,VEEV,1,DOCU,True,,,True,False
+2026-09-22,ALAB,0,,True,,,True,False
+2026-09-22,LB,1,MPC,False,,,True,False
+2026-09-30,APP,1,CDNS,True,,,True,False
+2026-09-30,GRMN,1,DXCM,False,,,True,False
+2026-10-05,NVDA,1,AMZN,True,,,True,False
+2026-10-08,STLD,1,JBHT,False,,,True,False
+2026-10-08,TENB,0,,False,,,True,False
+2026-10-16,PCTY,1,DXCM,False,,,True,False
+2026-10-16,QLYS,2,TENB HALO,False,,,True,True
+2026-10-16,ZBRA,0,,False,,,True,False
+2026-10-21,IDXX,0,,False,,,True,False
+2026-10-21,INSW,1,VLO,False,,,True,False
+2026-10-29,CORT,1,CHE,False,,,True,False
+2026-10-29,PR,1,CHRD,False,,,True,False
+2026-11-06,EXLS,1,MSFT,False,,,True,False
+2026-11-06,HUBS,2,HQY DOCU,False,,,True,True
+2026-11-06,INCY,0,,False,,,True,False
+2026-11-06,MSFT,2,AMZN DOCU,True,,,True,True
+2026-11-06,TOST,1,APPF,True,,,True,False
+2026-11-11,ALLE,0,,False,,,True,False
+2026-11-16,ADSK,0,,True,,,True,False
+2026-11-16,BKNG,2,ABNB SHOP,False,,,True,True
+2026-11-16,GDDY,3,DOCU MA ADSK,True,,,True,True
+2026-11-16,HCA,0,,False,,,True,False
+2026-11-16,MSCI,2,MCO IDXX,False,,,True,True
+2026-11-16,MEDP,0,,False,,,True,False
+2026-11-16,MCO,2,SPGI MSCI,False,,,True,True
+2026-11-16,PAYC,1,DOCU,False,,,True,False
+2026-11-16,SYK,0,,False,,,True,False
+2026-11-19,ANF,1,CART,False,,,True,False
+2026-11-19,CART,1,ANF,False,,,True,False
+2026-11-19,THC,1,HCA,False,,,True,False
+2026-11-24,BBWI,0,,False,,,True,False
+2026-11-24,BOX,3,ADSK MA CCCS,False,,,True,True
+2026-11-24,CCCS,2,BOX MCO,False,,,True,True
+2026-11-24,RNG,1,MSFT,False,,,True,False
