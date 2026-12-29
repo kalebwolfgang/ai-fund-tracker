@@ -13,7 +13,7 @@ KITCHENS: tech = the 100 biggest tech companies of that day, 10 stocks (kept to 
   A valve is kept only if it lifts the score in both halves."""
 import itertools
 import sys
-AR = sys.argv[1:]; src3 = open("kaleb_recipe.py").read(); exec(src3[:src3.index("def table(CH_)")].replace("AR = sys.argv[1:]; ", "")); exec(src3[src3.index("P_ = {"):src3.index("s0 = rec()")])
+AR = sys.argv[1:]; SRC9 = open("kaleb_recipe.py").read(); exec(SRC9[:SRC9.index("def table(CH_)")].replace("AR = sys.argv[1:]; ", "")); exec(SRC9[SRC9.index("P_ = {"):SRC9.index("s0 = rec()")])
 rel = lambda n: full("results", n); wild = np.stack([R[max(t - 251, 0):t + 1].std(0) for t in D]); wild = np.where(ON, np.take_along_axis(wild, cj, 1), np.nan)
 ING = {"trend": CH["trend"]["above 200"], "climb": S, "speeding": rel("sales speeding up"), "reaction": rel("how the stock took its newest report"), "profit": rel("operating profit up, against assets"), "research": RS, "funds": P_["funds"], "news": CH["news"]["often named"], "talk": BL["talk"], "shares": BL["shares"], "insiders": full("insiders", "officers buying, year"), "calm": pct(-wild)}
 KIT = {"tech": (TT, 10, 25), "big": (ON, 30, 90)}
