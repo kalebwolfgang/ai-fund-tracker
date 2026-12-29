@@ -613,6 +613,27 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## The hunt outside tech: five helpers (Dec 29, 2026, Kaleb's idea to swarm it)
+
+Five helpers, one area each, saw only 2012 to 2019 and had 20 looks each (94 used, all saved in `swarm/*_looks.csv`). Each handed in one rule. Plan, last test and rules were saved to GitHub before the last test on 2020 to 2026, which ran once. 10 stocks an area, 0.15% a trade, against the area's own ETFs.
+
+| Area and rule | 2012-19, seen | 2020-26, not seen | Beats random teams there | Passed? |
+|---|---|---|---|---|
+| **Industry:** lasting cash returns, free cash for the price, buybacks, fewer shares | +6.9 | **+3.5** | 98% | **yes** |
+| **Finance:** return on owners' money that lasts, cheap for its profit, fewer shares, inside its kind | +2.6 | +2.2 | 91% | just short (95% needed) |
+| Energy: assets, spending and shares grow least | +4.1 | -0.4 | 58% | no |
+| Consumer: cash, profit and margin up, report well taken, insiders | +6.2 | -2.2 | 66% | no |
+| Health: new sales and profit dollars, report well taken | +13.3 | -6.6 | 22% | no |
+| All five, equal money | +6.9 | -0.2 | | no edge |
+
+- **None is "useful" by the saved rule** (a higher score next to our tech accounts in both periods). Industry against SPY itself is only +1.2 a year in 2020-26, finance -1.9.
+- **They do soften the ride a little.** After the test, for information (`swarm_after.py`), 2012-26 against SPY: tech accounts alone +9.6, score 4.1, worst 12 months 14 behind | a quarter in industry and finance, half each: +8.1, 4.0, **8 behind** | the same quarter just left in SPY: +7.3, 4.1, 10 behind.
+- **What the two that held have in common:** good, not dear, and buying back their own shares. The three that failed leaned on what was growing, on the newest report, or on holding back. It fits the older finding that buybacks were the one number that worked outside tech.
+- **The biggest result in the seen years (health, +13.3, better than all random teams) was the worst afterwards.** That is what luck from many looks looks like.
+- Careful: with five rules, about 1 in 4 that a useless one beats 95% of random teams. About 40% of the industry picks are business services and software (SIC 73), hardly any utilities. Single years swing from -13 to +27.
+
+Scripts: `swarm_bench.py` (plan, bench, last test), `swarm/` (the five rules, `judge.csv`), `swarm_after.py`.
+
 ## The other 144 tech companies: only the three numbers (Dec 29, 2026, 4pm, Kaleb's idea)
 
 Question: is it worth doing for everybody what we did for the first 96 tech companies? Rule and plan saved before any reading, numbers saved before any test. 144 companies, 5,565 reports, read by script and spot-checked by eye (no words, no scores). With them, 99% of the 100 biggest tech companies of a usual day are read (65% before).
