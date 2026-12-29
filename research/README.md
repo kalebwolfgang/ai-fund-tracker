@@ -613,6 +613,38 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## The shock absorber: when do we fall behind, and can we brake? (Dec 29, 2026, 4pm)
+
+Kaleb: "keep trying different combos". Start: our tech mix (half third account's rules, half Kaleb's recipe) has the lead (+9.6) and the score (4.1) of the dream, only the worst 12 months (14 behind) are too deep. Plans saved before every run. In all 756 + 1,440 + 48 versions, so everything here is seen with hindsight.
+
+**When (`when_behind.py`).** Seven big falls against SPY since 2012 (-10 to -29), each after a hot half year (+7 to +34, 16 on average). Banks, utilities, food, health and calm companies led in them. The newest, June 22 to Nov 25, 2026, is the deepest: the mix lost 25% against SPY from its high, the recipe alone 39%, the third account's rules 8%. "Worst 12 months" hides that, because the half year before was so good.
+
+**The brake (`shock.py`, 756 versions).** Best kind: when the mix is more than 10 points ahead of SPY over 126 days, part of its money waits in the bank and industry rules of the hunt. 50%: +11.2, score 4.6, worst 11 behind (without: +9.6, 4.1, 14). Other brakes (big swings, tech stretched, trend cracked, weak market) help in one half only.
+
+**Trying to break it (`shock_break.py`), rule saved before: it passed 2 of 4.**
+
+| Test | Result | |
+|---|---|---|
+| Each year left out | score better by 0.3 to 0.6 every time. Up to May 2026: +0.6 score, but only +0.4 points a year | held |
+| 1,440 neighbours (needed two thirds better) | 20%. Near ones (8 to 12 ahead, 3 to 6 months back, looked at every 2 to 4 weeks) 77%, but that cut was made afterwards | **failed** |
+| 300 other tech mixes | 2012-18 better in 45%, 2019 to May 2026 in 79% (needed two thirds in both) | **failed** |
+| Climbing stocks 1928 to 2011, never looked at before | after a half year of 10+ ahead, the next half year was -0.6 to -3.7, otherwise +1.4 to +3.7. Score a little better in at least 3 of 4 periods. With research next to it: no clear help | held, small |
+
+So it is a real but small safety belt. It takes off risk; most of the extra points come from the summer of 2026.
+
+**Stacking what held (`shock_stack.py`, 48 versions).** Always a little in banks and industry, plus the brake:
+
+| 2012 to 2026 against SPY | Points | Score | Worst 12 months | Deepest fall from a high |
+|---|---|---|---|---|
+| Tech mix alone | +9.6 | 4.1 | 14 behind | 29 |
+| **15% always in banks + industry, brake 50%** | **+10.0** | **4.4** | **9 behind** | 14 |
+| the same up to May 2026 (tech mix then: +11.7, 3.8, 14) | +10.4 | 4.2 | 9 behind | |
+| 25% always, brake 75% | +9.6 | 4.0 | 8 behind | 13 |
+| K2 (three teams), brake 75% | +13.2 | 4.8 | 11 behind | 15 |
+
+- 25% always, brake 75% was ahead of SPY in every one of the 15 calendar years (closest: 2015, +1). Random bank and industry teams in its place: +6.4, 3.1, 9 behind.
+- Fairer: chosen on 2012-18 only, then 2019-26: +11.6, 2.8, 11 behind. Chosen on 2019-26, then 2012-18: +9.1, 3.4, 11 behind. So expect worst years of 11 rather than 9, and less if the recipe itself was lucky (see the 144 companies).
+
 ## The hunt outside tech: five helpers (Dec 29, 2026, Kaleb's idea to swarm it)
 
 Five helpers, one area each, saw only 2012 to 2019 and had 20 looks each (94 used, all saved in `swarm/*_looks.csv`). Each handed in one rule. Plan, last test and rules were saved to GitHub before the last test on 2020 to 2026, which ran once. 10 stocks an area, 0.15% a trade, against the area's own ETFs.
