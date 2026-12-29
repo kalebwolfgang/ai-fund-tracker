@@ -55,6 +55,15 @@ def etf_team(score, by=None, **k):
         all_in.R = R0
 
 
+def in_sector(score, e, n=10, keep=30, **k):
+    """Picks inside one industry; money without a pick sits in that industry's ETF, not in SPY (fixed Dec 28, 9pm: before, research at banks and utilities was mostly SPY)."""
+    all_in.SPY = er[e].values.astype(np.float64)
+    try:
+        return team(np.where((SEC[cj] == e) & ON, score, np.nan), n=n, keep=keep, **k)
+    finally:
+        all_in.SPY = SPY0
+
+
 def against(p, b, a, z):
     i, j = max(day(a) - 1 - A0, 0), min(day(z) - 1 - A0, len(p) - 1); q = 252 / (j - i); d = np.diff(np.log(p[i:j + 1])) - np.diff(np.log(b[i:j + 1])); k = len(d) // 63; y = d[:k * 63].reshape(k, 63).sum(1)
     return ((p[j] / p[i]) ** q - (b[j] / b[i]) ** q) * 100, y.mean() * 4 / (y.std() * 2) * (len(d) / 252) ** .5
@@ -68,8 +77,8 @@ for n, s2 in (("combo", (S, RS)), ("combo + news + managers", tuple(np.where(k20
     print(f"  {n:26} against SPY  {line(g6(two(*a), SP))}\n  {'':26} against own ETFs {line(g6(two(*a), two(*b)))} | narrower {line(g6(two(*a), two(*f)))}"); print(f"  {'':10} climb against own ETFs {line(g6(a[0], b[0]))}\n  {'':10} research against own ETFs {line(g6(a[1], b[1]))}")
 # 2
 X = {"research": RS, **N_}; OUT = [e for e in E_ if e != "XLK"]; ETF = {e: np.r_[1, np.cumprod(1 + er[e].values[A0 + 1:N])] for e in E_}; mean = lambda ps, w=None: np.r_[1, np.cumprod(1 + (np.array([p[1:] / p[:-1] - 1 for p in ps]) if w is None else np.array([p[1:] / p[:-1] - 1 for p in ps]) * w).__getattribute__("mean" if w is None else "sum")(0))]
-inn = lambda x, e: np.where((sec == e) & ON, x, np.nan); TM = {(k, e): team(inn(x, e), n=10, keep=30) for k, x in X.items() for e in E_}; B10 = mean([ETF[e] for e in OUT]); pool = lambda k: mean([TM[(k, e)] for e in OUT])
-RND = [{e: team(inn(np.random.default_rng(i).random(M)[cj], e), n=10, keep=30) for e in E_} for i in range(200)]; rp = np.array([g6(mean([q[e] for e in OUT]), B10) for q in RND]); print(f"2 POOLED, ten industries outside tech against their ten ETFs. Random picks: 2012-18 middle {np.median(rp[:, 0]):+.1f}, best 5% {np.quantile(rp[:, 0], .95):+.1f} | 2019-26 {np.median(rp[:, 2]):+.1f}, {np.quantile(rp[:, 2], .95):+.1f}"); rows = []
+inn = lambda x, e: np.where((sec == e) & ON, x, np.nan); TM = {(k, e): in_sector(x, e) for k, x in X.items() for e in E_}; B10 = mean([ETF[e] for e in OUT]); pool = lambda k: mean([TM[(k, e)] for e in OUT])
+RND = [{e: in_sector(np.random.default_rng(i).random(M)[cj], e) for e in E_} for i in range(200)]; rp = np.array([g6(mean([q[e] for e in OUT]), B10) for q in RND]); print(f"2 POOLED, ten industries outside tech against their ten ETFs. Random picks: 2012-18 middle {np.median(rp[:, 0]):+.1f}, best 5% {np.quantile(rp[:, 0], .95):+.1f} | 2019-26 {np.median(rp[:, 2]):+.1f}, {np.quantile(rp[:, 2], .95):+.1f}"); rows = []
 for k in X:
     g = g6(pool(k), B10); s_ = g6(pool(k), SP); per = [g6(TM[(k, e)], ETF[e]) for e in OUT]; rows.append((k, *g, (rp[:, 0] < g[0]).mean() * 100, (rp[:, 2] < g[2]).mean() * 100, sum(p[0] > 0 for p in per), sum(p[2] > 0 for p in per), s_[0], s_[2], g6(TM[(k, "XLK")], ETF["XLK"])[0], g6(TM[(k, "XLK")], ETF["XLK"])[2]))
 o = pd.DataFrame(rows, columns=["number", "old", "old_score", "new", "new_score", "all", "all_score", "old_beats", "new_beats", "industries_ahead_old", "industries_ahead_new", "spy_old", "spy_new", "tech_old", "tech_new"]).round(1).sort_values("old_score", ascending=False); o.to_csv(os.path.join(HERE_, "own_etf_pooled.csv"), index=False); print(o.to_string(index=False))
