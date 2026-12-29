@@ -5,6 +5,7 @@ import csv
 import lzma
 import os
 import sys
+import time
 import zipfile
 
 import pandas as pd
@@ -18,16 +19,32 @@ OUT = os.path.join(ROOT, "data", "long", ""); MAIN = ["federal_action_obligation
 names = pd.read_csv(OUT + "companies.csv", dtype=str).company.fillna(""); common = set("american united national general first global international advanced us the new north south western eastern pacific central federal applied universal standard premier".split())
 words = {core_name(n.replace("&", " ")).split(" ")[0] for n in names}; mine = O.SUBSIDIARIES | {w for w in words if len(w) > 2 and w not in common} | {"general", "united", "applied", "advanced", "american", "national"}
 
-if __name__ == "__main__":
+
+
+def fetch(url):
+    """A big file that often breaks off: goes on where it stopped."""
+    size = int(requests.head(url, headers=O.UA, timeout=60).headers["Content-Length"]); open("a.zip", "wb").close()
+    for n in range(60):
+        have = os.path.getsize("a.zip")
+        if have >= size:
+            return
+        try:
+            with requests.get(url, headers={**O.UA, "Range": f"bytes={have}-"}, stream=True, timeout=120) as r, open("a.zip", "ab") as f:
+                assert r.status_code == 206 or have == 0
+                for b in r.iter_content(1 << 22):
+                    f.write(b)
+        except (requests.RequestException, OSError) as e:
+            print("  broke off at", os.path.getsize("a.zip"), "of", size, type(e).__name__, flush=True); time.sleep(10)
+    raise RuntimeError("never complete")
+
+
+def one(year):
     import duckdb
-    for year in sys.argv[1:]:
+    if True:
         db = duckdb.connect(); db.execute("create table t (usd double, ceiling double, day varchar, mod varchar, agency varchar, name varchar, parent varchar)")
         for x in O.archive(int(year), "contracts"):
             print(x["file_name"], flush=True)
-            with requests.get(x["url"], headers=O.UA, stream=True, timeout=300) as r, open("a.zip", "wb") as f:
-                r.raise_for_status()
-                for b in r.iter_content(1 << 22):
-                    f.write(b)
+            fetch(x["url"])
             z = zipfile.ZipFile("a.zip")
             for n in z.namelist():
                 z.extract(n)
@@ -41,3 +58,11 @@ if __name__ == "__main__":
         w = {n: core_name(str(n)).split(" ")[0] for n in d.who.dropna().unique()}; d = d[d.who.map(w).isin(mine)]
         big = d.groupby("who").usd.apply(lambda s: s.abs().sum()); d = d[d.who.isin(big[big >= 1e6].index)].sort_values(["who", "month"])
         d.to_csv(OUT + f"contracts_{year}.csv.xz", index=False); print(year, d.shape, d.who.nunique(), d.usd.sum() / 1e9, os.path.getsize(OUT + f"contracts_{year}.csv.xz") / 1e6, "MB", flush=True); db.close()
+
+
+if __name__ == "__main__":
+    for y in sys.argv[1:]:                           # one bad year must not cost the others
+        try:
+            one(y)
+        except Exception as e:
+            print("FAILED", y, repr(e), flush=True)
