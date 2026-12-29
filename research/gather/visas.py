@@ -62,7 +62,7 @@ def one(url, mine, core_name):
 if __name__ == "__main__":
     lca, every = links(); print(len(every), "files on the page,", len(lca), "of them H-1B"); [print(" ", x) for x in (lca if sys.argv[1] == "get" else every)]
     if sys.argv[1] == "get":
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "python-calamine"], check=True); from collector.headlines import core_name; from contracts_long import mine; k = sys.argv[2]; out = []
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "python-calamine", "openpyxl"], check=True); from collector.headlines import core_name; from contracts_long import mine; k = sys.argv[2]; out = []
         for u in (lca[int(k)::4] if k.isdigit() else [x for x in lca if k in x]):
             print(u, flush=True)
             try:

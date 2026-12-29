@@ -22,20 +22,26 @@ words = {core_name(n.replace("&", " ")).split(" ")[0] for n in names}; mine = O.
 
 
 def fetch(url):
-    """A big file that often breaks off: goes on where it stopped. When the site sends something else (too busy), it waits."""
-    open("a.zip", "wb").close(); size = None
-    for n in range(90):
+    """A big file that often breaks off: goes on where it stopped. When the site sends something else (too busy), it waits. Some files can't be asked for in pieces (answer 416): those are asked for whole."""
+    open("a.zip", "wb").close(); size, whole, t = None, False, time.time()
+    for n in range(60):
         have = os.path.getsize("a.zip")
         if size and have >= size:
-            return
+            return print("  got", have, "bytes in", round(time.time() - t), "seconds", flush=True)
+        if whole:
+            open("a.zip", "wb").close(); have = 0
         try:
-            with requests.get(url, headers={**O.UA, "Range": f"bytes={have}-"}, stream=True, timeout=120) as r:
-                if r.status_code != 206:
+            with requests.get(url, headers={**O.UA, "Accept-Encoding": "identity", **({} if whole else {"Range": f"bytes={have}-"})}, stream=True, timeout=120) as r:
+                if r.status_code == 416:
+                    print("  answer 416 at", have, "of", size, r.headers.get("Content-Range"), "-> whole", flush=True); whole = True; time.sleep(5); continue
+                if r.status_code not in (200, 206):
                     print("  answer", r.status_code, r.headers.get("Content-Type"), flush=True); time.sleep(60); continue
-                size = int(r.headers["Content-Range"].split("/")[-1])
-                with open("a.zip", "ab") as f:
+                size = int(r.headers["Content-Range"].split("/")[-1]) if r.status_code == 206 else int(r.headers.get("Content-Length", 0)) or None
+                with open("a.zip", "ab" if r.status_code == 206 else "wb") as f:
                     for b in r.iter_content(1 << 22):
                         f.write(b)
+                if size is None and zipfile.is_zipfile("a.zip"):
+                    return
         except (requests.RequestException, OSError) as e:
             print("  broke off at", os.path.getsize("a.zip"), "of", size, type(e).__name__, flush=True); time.sleep(20)
     raise RuntimeError("never complete")
