@@ -41,4 +41,8 @@ def cards():
 
 
 if __name__ == "__main__":
-    c = cards(); pd.set_option("display.width", 250); print(c.drop(columns=["quotes", "margin_said_ago"]).round(1).to_string())
+    c = cards(); r = returns("GOOGL", c.filed.tolist()).round(1); x = pd.concat([c, r], axis=1); os.makedirs(ROOT + "/data/labels/report_cards", exist_ok=True); x.drop(columns=["quotes"]).round(2).to_csv(ROOT + "/data/labels/report_cards/GOOGL.csv", index=False)
+    R = ["jump_vs_spy", "3m_vs_spy", "1y_vs_spy"]; k = lambda v: v < 0; w = (x.tone_change < 0).where(x.tone_change.notna()); era = np.where(x.filed < "2010", "2004-09", np.where(x.filed < "2015-06", "2010-15", np.where(x.filed < "2020", "2015-19", "2020-26")))
+    for n, m in (("thrift", x.thrift > 0), ("spend", x.spend > 0), ("tone weaker", w), ("cushion", x.cushion > 0), ("margin down", (x.margin_change <= -1).where(x.margin_change.notna())), ("slower", (x.slower <= -5).where(x.slower.notna()))):
+        print(n); print(x.groupby(m)[R].agg(["count", "mean"]).round(1).to_string())
+    print(x.groupby([era, w])["1y_vs_spy"].agg(["count", "mean"]).round(1).to_string())
