@@ -613,6 +613,32 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Kaleb's recipe: trend + news + funds + report scores (Dec 29, 2026, 3pm)
+No visas, no contracts. Kaleb doesn't trust the visa edge: it won't last, it is mostly big tech, and it is a link, not a cause. Our own test agrees in part: filings a year old work as well, so it says what kind of company it is, not what is happening. Every plan was saved before its run.
+
+**1. In the 1,000 biggest companies: no (`trend_news_funds.py`, 354 versions).** The best made +5.1 a year (score 1.9 at most); none came near the third account's rules.
+**2. Inside the hand-read tech companies: +20 a year, but not believable:** random tens of them make +6.6, because they were chosen as the biggest of 16 years.
+**3. In a fair tech list, the 100 biggest tech companies of THAT day, living and gone (`tech_today.py`, 354 versions, decided after 1 and 2):** 38 beat 95 of 100 random tens in both halves.
+**4. His recipe word for word, one version (`kaleb_recipe.py`):** equal say for four things: how far above the 200-day average | how often named in the news | what managers own and are buying (more buying than selling) | the report mix (last beat, growth speeding up, what the forecast asks for; it only decides which read company gets a read company's place). 10 stocks.
+
+| Points a year over SPY (score) | 2012-18 | 2019-26 | All | Ahead in | Worst 12 months |
+|---|---|---|---|---|---|
+| Third account's rules | +5.8 (2.4) | +10.4 (2.9) | +8.2 (3.3) | 14 of 15 | -13 |
+| **All four** | +10.0 (2.5) | +11.4 (2.4) | **+10.7 (3.7)** | 12 | -15 |
+| without the moving average | +4.4 | +11.4 | +8.0 (2.9) | 11 | -19 |
+| without news | +12.8 | +8.7 | +10.7 (3.0) | 12 | -31 |
+| without funds | +11.1 | +9.9 | +10.5 (3.2) | 13 | -24 |
+| without reports | +7.3 | +12.5 | +10.0 (2.9) | 12 | -30 |
+| **Half third account, half all four** | +8.0 (2.9) | +11.2 (3.0) | **+9.6 (4.1)** | 14 | -14 |
+| The tech ETF XLK | +3.0 | +8.0 | +5.6 (2.7) | | |
+
+- **Every part earns its place:** the moving average brings the return, the other three mostly take away the worst stretches (-30 becomes -15).
+- **The half and half is the first thing that beat the third account's rules in both halves by points and score.** But the list was built after seeing 1 to 3, so it doesn't count as passed.
+- **Luck:** the whole search of 354 with made-up trend, news and funds numbers, 18 times: best score 2.3 to 3.5, best points 7.9 to 10.6, and 0 to 2 versions with a score above 3 and above 2 in both halves (real search: 16). Beats 98 of 100 random tens by points, 100 by score. Reports of another company: +9.0 (2.8), beaten 100 of 100 by score, 87 by points.
+- **Main weakness, a few huge winners** (Nvidia, Micron, Block, Palantir, AMD): without its best 5 stocks +2.8 (1.4), without 10 +1.4. The half and half without its best 5: +4.7 (2.3); the third account's rules without their own best 5: +6.3 (2.6).
+- **Still a bet on tech**, now on purpose. 20 stocks +8.0 (3.1), 30 stocks +6.8 (3.0). 0.4% a trade +9.6 (3.4), half and half +8.6 (3.7). Start days +9.4 to +11.3. 2026 so far: 7 behind SPY alone, the half and half 6 ahead.
+- What didn't help: "more news than usual", the 50-day average, asking that everything says yes at once.
+
 ## The first bucket test: does a bucket move together? (Dec 29, 2026, Kaleb's idea)
 `bucket_test.py`, plan in `two_part_score.md`; the small open choices were saved before the first run. 8 versions, all here. 96 tech companies; only buckets with 4 or more companies at the time.
 
