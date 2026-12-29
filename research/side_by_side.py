@@ -40,7 +40,7 @@ if __name__ == "__main__":
     t = n[n.tone.notna() & n[Y].notna()]; print(t.groupby(t.tone.round())[[Y, "own"]].agg(["count", "mean", "median"]).round(1).to_string())
     # is each company its own case? 1) do the gaps differ between companies more than luck would make them? 2) does a company's gap before mid 2015 tell its gap after?
     for c in ("words weaker", "slower"):
-        g = x[x[c].notna() & x[Y].notna()]; P = [(t, v[c].to_numpy(), v.own.to_numpy()) for t, v in g.groupby("ticker")]; gp = lambda f, y: y[f == 1].mean() - y[f == 0].mean(); sp = lambda k: np.mean([(gp(np.roll(f, rng.integers(len(f))) if k else f, y) / y.std()) ** 2 for _, f, y in P]) ** .5
+        g = x[x[c].notna() & x[Y].notna()]; P = [(t, v[c].to_numpy(), v.own.to_numpy()) for t, v in g.groupby("ticker") if 4 <= v[c].sum() <= len(v) - 4]; gp = lambda f, y: y[f == 1].mean() - y[f == 0].mean(); sp = lambda k: np.mean([(gp(np.roll(f, rng.integers(len(f))) if k else f, y) / y.std()) ** 2 for _, f, y in P]) ** .5
         r0 = sp(0); print(f"\n{c}: spread between companies {r0:.2f}, luck alone gives more {100 * np.mean([sp(1) >= r0 for _ in range(1000)]):.0f}% of the time")
         for t, v in g.groupby("ticker"): a, b = v[v.filed < "2015-06"], v[v.filed >= "2015-06"]; print(f"   {t:6s} before {gp(a[c].to_numpy(), a.own.to_numpy()):+6.1f}   since {gp(b[c].to_numpy(), b.own.to_numpy()):+6.1f}")
     z = x[(x.tone == 0) & x[Y].notna()]; print("\nno praise at all, by company"); print(pd.DataFrame({"reports": z.groupby("ticker")[Y].count(), "next year": z.groupby("ticker")[Y].mean(), "against its own average": z.groupby("ticker").own.mean(), "ahead %": z.groupby("ticker")[Y].apply(lambda s: 100 * (s > 0).mean())}).round(0).to_string())

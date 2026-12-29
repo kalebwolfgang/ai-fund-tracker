@@ -540,6 +540,15 @@ Adobe, Qualcomm, Salesforce, HP, EMC, ServiceNow, VMware, ADP, Intuit, Yahoo (57
 - **Fixed on the way:** in texts with straight quotes the machine sometimes took the words between two quotes for the quote. It only touched the "trouble mentioned" clue; all tech cards were rebuilt.
 - Berkshire: only about 15 scattered releases before 2018 exist in the open copy, so its page stays at 2018 to 2026.
 
+## Tech by hand, batch 3 (Dec 29, 2026)
+Dell (before 2013), AppLovin, the old Broadcom, HP Enterprise, Shopify, NetApp, Cognizant, Block, Activision, Zoom (380 reports). 36 of the 246 are read. Moods, forecasts and voice notes were saved before looking at returns.
+- **Weaker words, all companies but Apple and Alphabet:** next year +13 with, +14 without (850 of 2,100 reports); luck does better 82% of the time. "Every company its own language": luck spreads them that far 35% of the time.
+- **The forecast drop** still holds: -12 against the company's own average (150 of 1,063 reports), luck 8%. Nearly all of it is since 2015 (-18; before: -1).
+- **Computers and storage look different (seen afterwards, NOT proof).** For HP, NetApp, HP Enterprise, EMC and the old Dell, weaker words came before bad years: -9 with (81 reports), +5 without (106); ahead of SPY 27% against 56% of the time. For Alphabet, Intel, Adobe and Intuit it is the other way around. The group was chosen after looking, so it needs companies not read yet.
+  **Written down before reading them:** Western Digital, SanDisk, Seagate, Pure Storage and the new Dell (those that are in `tech.csv`) should also do worse after weaker words than after normal ones.
+- Shopify has only 8 reports here (a foreign company until 2025). HP Enterprise misses November 2017. Block's sales jump with bitcoin, so its sales growth says little.
+- `own_promise()` now also reads the forecasts of NetApp, Cognizant, old Broadcom, AppLovin, Activision and Zoom.
+
 ## How well can we call the next earnings report? (Dec 29, 2026, Kaleb's idea)
 `predict_report.py`, plan saved before the run, only facts from before each report. No Wall Street estimates: beat = sales against the company's own forecast from three months earlier.
 - **Beating the forecast:** 14 companies, 536 reports. They beat it 88% of the time, usually by 2.4%. So "will it beat" is answered best by always saying yes (91% in the test years; our formula 87%).
@@ -548,6 +557,15 @@ Adobe, Qualcomm, Salesforce, HP, EMC, ServiceNow, VMware, ADP, Intuit, Yahoo (57
 - **The first day's jump:** right 49% of the time (2,828 reports): nothing. Reports that really beat by more than usual jumped +2.5, the others -1.0, but our guess of the beat has no link with the jump (+0.02): what we can see coming, the price already knows.
 - How BIG the jump will be can be called a little (link +0.45 with the size of its last 8), not which way.
 - Three months after the best quarter of our guesses +10, after the worst +4. Seen afterwards, not planned, not tested for luck.
-- **The first real test, on companies it was not built on (batch 2, `predict_new_companies.py`): it FAILED.** Learning only from the first 14 companies and guessing Salesforce, Qualcomm, ServiceNow, Adobe and Intuit: right 52% of the time (173 reports), a coin flip, and off by 2.6 points against 2.4 for "the same as usual". Its surest quarter: 66% of 44. So the 67% above belongs to those 14 companies, not to earnings in general. Still true everywhere: they beat their own forecast 87% of the time (19 companies, 733 reports), usually by 2.2%.
+- **Tested on companies it was not built on (`predict_new_companies.py`: learns only from the companies read before a batch): weak in one batch, good in the next.** This replaces what batch 2 alone said ("failed").
+
+| | More or less than usual, right | Luck does as well | Its surest quarter | Off by | "Same as usual" is off by |
+|---|---|---|---|---|---|
+| Batch 2 (5 companies, 173 reports) | 52% | 36% of the time | 70% of 44 | 2.6 points | 2.4 |
+| Batch 3 (7 companies, 164 reports) | 66% | never in 500 | 80% of 41 | 2.4 | 2.7 |
+| Both (12 companies, 337 reports) | 59% | never in 500 | 75% of 85 | 2.5 | 2.55 |
+
+  So there is something real in the direction, most of all when it is sure, but it barely helps to say by HOW MUCH. And a bigger beat than usual has only a small link (+0.21) with the first day's move, while the direction of that move stays a coin flip.
+- All 26 companies that give forecasts: they beat them 85% of the time (928 reports), usually by 2.0%.
 - Missing: the estimates of Wall Street, the usual meaning of "beat". That would be a new source.
 
