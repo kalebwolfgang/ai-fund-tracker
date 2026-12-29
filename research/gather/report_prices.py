@@ -9,8 +9,10 @@ if __name__ == "__main__":
     L = pd.read_csv(os.path.join(ROOT, "data", "labels", "largest50.csv"), dtype=str).ticker.tolist() + ["SPY"]; rows = []
     TECH = "tech" in sys.argv[1:]          # python report_prices.py tech: the tech companies of tech.csv that still trade -> prices_tech.csv.xz
     if TECH: x = pd.read_csv(os.path.join(ROOT, "data", "labels", "tech.csv"), dtype=str); L = [t for t in x.ticker[x.still_here == "True"] if t not in L and "_" not in t]
+    MORE = "more" in sys.argv[1:]          # python report_prices.py more TEL XRX: companies the SEC files lose when their share number changed, though they still trade -> prices_more.csv.xz
+    if MORE: L = [t for t in sys.argv[1:] if t != "more"]
     for t in L:
-        s = {"BRK": "BRK-B", "SQ": "XYZ"}.get(t, t); start = int(datetime.datetime(1999, 12, 1).timestamp())
+        s = {"BRK": "BRK-B", "SQ": "XYZ", "JDSU": "VIAV"}.get(t, t); start = int(datetime.datetime(1999, 12, 1).timestamp())
         for n in range(4):
             r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?period1={start}&period2={int(time.time())}&interval=1d&events=div%2Csplit", headers={"User-Agent": "Mozilla/5.0 (ai-fund-tracker research)"}, timeout=60)
             if r.ok: break
@@ -22,4 +24,4 @@ if __name__ == "__main__":
         d = d.drop_duplicates("day", keep="last").dropna(subset=["whole"])
         if len(d) < 100: print(t, "too few prices", len(d)); continue
         rows.append(d); print(t, len(d), d.day.iloc[0], d.day.iloc[-1], round(d.close.iloc[-1], 2), "biggest day", round((d.whole.pct_change().abs().max()) * 100), "%", flush=True); time.sleep(1)
-    p = pd.concat(rows); p[["open", "close", "whole"]] = p[["open", "close", "whole"]].astype(float).map(lambda x: float(f"{x:.6g}")); p.to_csv(OUT + ("prices_tech.csv.xz" if TECH else "prices.csv.xz"), index=False); print(len(p))
+    p = pd.concat(rows); p[["open", "close", "whole"]] = p[["open", "close", "whole"]].astype(float).map(lambda x: float(f"{x:.6g}")); p.to_csv(OUT + ("prices_more.csv.xz" if MORE else "prices_tech.csv.xz" if TECH else "prices.csv.xz"), index=False); print(len(p))

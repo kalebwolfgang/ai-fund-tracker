@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); D = os.path.join(ROOT, "data", "long", "reports", "")
-P = pd.concat([pd.read_csv(D + f, usecols=["day", "ticker", "whole"]) for f in ("prices.csv.xz", "prices_tech.csv.xz", "prices_gone.csv.xz") if os.path.exists(D + f)]).drop_duplicates(["day", "ticker"]).pivot(index="day", columns="ticker", values="whole"); P = P[P.SPY.notna()] if "SPY" in P else P; DAYS = P.index.values
+P = pd.concat([pd.read_csv(D + f, usecols=["day", "ticker", "whole"]) for f in ("prices.csv.xz", "prices_tech.csv.xz", "prices_more.csv.xz", "prices_gone.csv.xz") if os.path.exists(D + f)]).drop_duplicates(["day", "ticker"]).pivot(index="day", columns="ticker", values="whole"); P = P[P.SPY.notna()] if "SPY" in P else P; DAYS = P.index.values
 
 
 KEPT = None

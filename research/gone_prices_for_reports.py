@@ -3,6 +3,7 @@ Good to about a day: between two of its prices the lab stands still, so the firs
 from lab import *
 from lab import _col
 t = pd.read_csv(os.path.join(HERE, "..", "data", "labels", "tech.csv"), dtype=str); D_ = os.path.join(HERE, "..", "data", "long", "reports", ""); have = set(pd.read_csv(D_ + "prices.csv.xz").ticker) | (set(pd.read_csv(D_ + "prices_tech.csv.xz").ticker) if os.path.exists(D_ + "prices_tech.csv.xz") else set()); R_ = returns(); out = []
+have |= set(pd.read_csv(D_ + "prices_more.csv.xz").ticker) if os.path.exists(D_ + "prices_more.csv.xz") else set()
 for r in t.itertuples():
     if r.ticker in have or r.ticker in ("FB", "GOOG", "AVGO_1730168", "AVGO_1441634"): continue
     for c in r.ciks.split():
