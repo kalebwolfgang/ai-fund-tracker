@@ -418,3 +418,33 @@ Random winners on the same picks: middle -0.5 / +2.3, best 5% +0.2 / +4.2. So th
 - Best mix of 2012-18 (managers, pull-back): 61st of 160 in 2019-26, still +11.1 (2.6). The order of the mixes in the two halves agrees by 0.5.
 - The push beats 40 random "winners" in 2019-26 (+11.7, best 5% +10.2) and loses to most of them in 2012-18 (+5.1, middle +5.4). The pull-back is no better than with random ones.
 - At 0.4% a trade: third account's rules +7.2 (2.9), with a quarter in the split +6.1 (2.9).
+
+### 50 years instead of 15 (`gather/osap.py`, `sixty_years.py`, `more_teams.py`, Dec 28, 2026, 10:45pm)
+
+**New data:** monthly returns of the best tenth of US stocks by 179 published signals, 1926 to 2025, big companies counting most. Open Source Asset Pricing, Andrew Y. Chen and Tom Zimmermann (2022), "Open Source Cross-Sectional Asset Pricing", Critical Finance Review 11(2), 207-264, licence CC BY 4.0 (`data/long/osap_vw.csv.xz`: only tenths 1, 9 and 10 kept, reshaped, rounded). Measured against the S&P 500 with dividends, before trading costs. Plans saved before the runs.
+
+**1. Our two teams were ahead in all three stretches nobody had looked at.** Points a year over the S&P 500 (edge / swing):
+
+| | 1976-89 | 1990-99 | 2000-11 | 2012-25 | All 50 years | Score | Worst 12 months |
+|---|---|---|---|---|---|---|---|
+| climb + research | +4.4 (0.41) | +9.8 (0.51) | +6.8 (0.33) | +3.3 (0.18) | +5.7 (0.33) | 2.3 | -42 |
+| **+ shares** (companies shrinking their number of shares) | +5.1 (0.63) | +6.5 (0.52) | +7.2 (0.54) | +2.9 (0.23) | +5.3 (**0.45**) | **3.2** | -27 |
+| + shares + profit | +4.0 (0.60) | +6.2 (0.63) | +6.4 (0.65) | +2.9 (0.29) | +4.7 (0.52) | 3.7 | -18 |
+| + shares + profit + cheap | +4.2 (0.72) | +5.2 (0.63) | +7.2 (0.84) | +2.7 (0.29) | +4.8 (0.59) | 4.2 | -16 |
+
+**So our own account's edge / swing of about 0.6 to 0.85 in 2012-26 is higher than the 0.33 of 50 years: part of it is luck or picking.** The teams there are the same idea, not the same rule (link of the monthly edges with ours: climb 0.72, research 0.43).
+
+**2. Shares is the best third team of the 50 years:** hardly alike with climb (-0.15) or research (0.03). Third team in the search: 22 of 151 signals lifted the pair in 1976-99, 2000-11 and 2012-25, a third of them about fewer shares. It is also the number that held outside tech in `own_etf.py`.
+
+**3. A mix built only from the best of 1976-99 fell apart:** score 5.3 then, 3.3 in 2000-11, -1.1 in 2012-25. High scores in the years you choose on mean little, ours included.
+
+**4. In our own account 2012-26, after costs:**
+
+| | 2012-18 | 2019-26 | All | Score | Ahead in | Worst 12 months |
+|---|---|---|---|---|---|---|
+| climb + research | +6.5 | +7.7 | +7.1 | 2.4 | 12 of 15 | -31 |
+| climb + research + shares | +4.8 | +6.1 | +5.5 | 2.2 | 13 | -16 |
+| climb + research, news + managers (third account) | +5.8 | +10.4 | +8.2 | 3.3 | 14 | -13 |
+| climb + research + shares, news + managers | +4.1 | +7.9 | +6.0 | 2.9 | 13 | -12 |
+
+It did not pass the bar set beforehand (a higher score in both halves here as well): 2012-26 is the one stretch where more teams didn't help, in the 50-year data too the gain was smallest then. Profit and cheap cost a lot in 2012-26.
