@@ -371,3 +371,25 @@ SPY stays the last test, but picking is now judged against the ETF of each stock
 | Half third account's rules, half SPY's split | +3.1 | +6.9 | +5.0 | 2.9 | -10 |
 
 So the idea works, but small: it follows SPY closely and adds 1 to 2 points. What makes the combo earn more is that it may own much more of what is working. Its cost is the rougher ride.
+
+### An extra bet on the winning industry, with a pull-back (`gather/winner_bet.py`, `winner_bet_etfs.py`, `combo_split.py`, Dec 28, 2026, 9:15pm; Kaleb's idea)
+
+The market's split, but the industry that did best gets 1.5 or 2 times its share; after 4 quarters in a row as the winner it goes back to normal. Plans saved before the runs. 100 years come from Kenneth French's data library (only our results are saved, his data may not be passed on).
+
+- **Kaleb's rule holds over 100 years when "winner" means best over the last 12 months:** 2x, back to 1x after 4 quarters in a row: +0.24 a year (1927-1969), +0.58 (1970-1999), +0.82 (2000-now), all +0.50, score 3.2, worst 12 months -3. Better than 95 of 100 random winners in both judged spans (+0.28, +0.45). It passes the bar set beforehand. With 12 or 10 industries; with 17 the last span is a hair below zero, with 30 and 49 there is next to nothing.
+- **The pull-back is the good part.** Without it: about the same return (+0.47) but the worst 12 months are -8 instead of -3. An industry that had been the 12-month winner for 4 or more quarters trailed the market by 5.1% over the next year, behind it in 63 of 100 cases (60 quarters, many next to each other); after 1 quarter as winner it was 3.1% ahead.
+- **Best over the last quarter only: no use** (-0.17 a year), and 4 in a row then happened 2 times in 100 years, never since 2012. Keeping the bet until it falls out of the best 30%: no use either (-0.06).
+- With real ETFs since 2012 the same rule adds about 0.6 a year to the plain split (-0.2 in 2012-18, +1.4 in 2019-26).
+
+**With the two-team combo picking inside SPY's split (`combo_split.py`), points a year over SPY:**
+
+| | 2012-18 | 2019-26 | All | Score | Worst 12 months |
+|---|---|---|---|---|---|
+| Combo inside the split | -1.2 | +0.4 | -0.3 | 0.0 | -23 |
+| + bet on the winner with pull-back (12 months, 2x) | -1.8 | +2.8 | +0.6 | 0.4 | -22 |
+| Combo with news and managers inside the split | -0.4 | +2.2 | +0.9 | 0.8 | -15 |
+| + the bet with pull-back | -1.0 | +5.1 | +2.2 | 1.4 | -14 |
+| Half that, half the third account's rules | +2.4 | +7.8 | +5.2 | 2.7 | -14 |
+| Third account's rules alone | +5.8 | +10.4 | **+8.2** | 3.3 | -13 |
+
+Random winners on the same picks: middle -0.5 / +2.3, best 5% +0.2 / +4.2. So the bet helped lately and not before 2019. Holding the combo to SPY's split takes away more than the bet gives back, because the combo's climb only works in tech.
