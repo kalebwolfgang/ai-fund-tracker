@@ -613,7 +613,38 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Margin jumps, and waiting for the whole group (Dec 29, 2026, 7:30pm, Kaleb's idea)
+
+Kaleb: add big jumps of the profit margin (18% to 50%) to forecasts and real sales, and wait until a chunk of the sector (memory, chips, software) shows it instead of buying the first signal.
+
+### Corrections first
+Two mistakes were found because the first run looked odd (Nvidia "outside tech", Micron's forecasts missing). That run was thrown out.
+1. **Cut industry codes.** Several scripts of today used 2 digits of the SIC code where 4 were meant, so every company fell into one big area. Fixed and run again: `neighbors.py`, `autopsy.py`, `autopsy2.py`, `fresh_combos.py`, `two_scores.py`. No conclusion changed (many of one industry is still no repeating problem; one rule for everything outside tech still doesn't help, +9.2 / 4.2 against +9.8 / 4.5; real neighbors still beat 40 of 40 random ones of their own area in tech).
+2. **The script couldn't read some forecasts** (amounts with "plus or minus", tables with low, mid, high; Micron, NXP, Motorola, part of Qualcomm). Now 2,157 of 2,678 of the forecasts read by hand come out the same (before about 1,940). Snowflake and others that only forecast a part of their sales are still missing.
+   - Good: the recipe by script goes from +9.5 / 3.3 to **+10.1 / 3.5**.
+   - **Bad: K6 (K5 + forecast jumps at good companies) shrinks from score 5.3 and 10 behind to +12.4, 4.8, 13 behind, deepest fall 24.** It now has 78 cases, among them bad ones it had missed; 53% ahead of SPY. K5 stays +10.4, 4.8, 12 behind. The table in "Sales jumps crossed with everything" is from before the fix.
+
+### Results (`margins.py`, plan saved before; all 1,000 companies, numbers of the SEC; lead over the average company of the same place, next 6 months, 2012-18 / 2019-26)
+
+| In tech | No waiting | A third of its industry too |
+|---|---|---|
+| Sales jump | +4.5 / +4.4 | **+9.5 / +9.4** |
+| Margin up 5 points or more | -1.0 / +3.7 | +0.2 / +6.4 |
+| Margin up 15 points or more | +0.3 / +15.6 | too few |
+| Sales and margin | +5.1 / +8.0 | too few |
+| Forecast jump | +2.0 / +16.8 | too few |
+
+- **Margin jumps:** alone no rule. Big ones (15 points) did very well in 2019-26 (+15.6) and nothing in 2012-18 (+0.3). Next to a sales jump the margin helps a little (+4.5 / +4.4 becomes +5.1 / +8.0). Outside tech nothing.
+- **Margin forecasts (`margin_forecast.py`):** 49 tech companies give one. Micron: 41% (June 2025), 67% (December), 81%, 86%. Jumps of 5 points or more: 32 in all years, 8 of them Micron. Too few to test.
+- **Waiting for the group, in tech: better in 9 of 9 mixes in both halves** (+2.7, +3.5), when the group is the companies with the same 3 SIC digits. A company alone with its jump is the weak case. For memory the group signal came on May 29 (Micron) and June 3, 2025 (Western Digital, Seagate), before the big run.
+- But not proven (`group_final.py`): a fifth or a quarter of the industry instead of a third gives less in 2012-18 (+2.6, +4.0), two fifths too (+2.7). In 2019-26 it is clean: any jump +1.6 below a third, +6.9 at a fifth, +11.3 at a third, +12.8 at a half. Dealt to other industries, 3% are as good in both halves.
+- **Outside tech waiting hurts** (2012-18: -1.7 to -8.2, never better in both halves). There, when everybody shows it, it is late in the cycle (oil, metals). And no jump outside tech beats its own area: the hoped for second winner is not here.
+- **In the plate:** none of the 204 mixes makes K6 clearly better. Group waiting in place of "good money": +10.7 / 4.7 / 11 behind.
+- **What does help K6 is the brake we had: no new jump bought while the recipe's ten stocks are hot.** +13.1, score 4.9, **10 behind, deepest fall 14** (3.6 / 3.5 in the halves; up to May 2026 4.7). In the slightly different version of `jumps_final.py`: +11.7, 5.1, 10 behind, 13. Best so far next to K5, picked with all years known.
+
 ## Sales jumps crossed with everything we have (Dec 29, 2026, 6:30pm, Kaleb's idea)
+
+**The numbers of part 4 are from before the forecast reader was fixed: now K6 is +12.4, score 4.8, 13 behind. See the section above.**
 
 Kaleb: "What if they had to hit other metrics as well? ... find where the best of it overlaps with existing stuff." Plans saved before every run. Reports of 240 tech companies, all read by the script. Jump = growth of sales (or the growth its own forecast means) at least 10 points above the growth before, and 15% or more. Takeovers out (assets up more than 60% in a year).
 
