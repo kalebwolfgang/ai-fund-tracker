@@ -1,6 +1,6 @@
 # Berkshire Hathaway: how it talks, and what came next
 
-35 quarterly reports, February 2018 to November 2026; the test plan was fixed before looking at returns (`research/profile_berkshire.py`). Cards: `data/labels/report_cards/BRK.csv`. **Shorter than the other nine:** most reports before 2018, and August 2022, are missing from the open copy; a download is looking for them. Returns against SPY, from Monday's close, because it reports on Saturdays.
+35 quarterly reports, February 2018 to November 2026; the test plan was fixed before looking at returns (`research/profile_berkshire.py`). Cards: `data/labels/report_cards/BRK.csv`. **Shorter than the other nine:** a second download (Dec 29) found only about 15 scattered releases from 2003 to 2017, too few in a row to compare a quarter with the ones before it, and August 2022 is missing for good. So it stays at 2018 to 2026. Returns against SPY, from Monday's close, because it reports on Saturdays.
 
 ## Its normal voice
 - **It has none, on purpose.** Not one word about how the quarter went. Every release says it is "not adequate for making an informed investment judgment" and that its investment gains or losses in a quarter are "usually meaningless".

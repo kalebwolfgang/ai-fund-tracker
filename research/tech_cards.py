@@ -54,7 +54,7 @@ def results(ticker):
 
 def said(x):
     """The first real quote. Texts with straight quotes (") need care: there the machine used to take the words BETWEEN two quotes."""
-    q = [a or b or c for a, b, c in re.findall(r'“([^“”]{40,1500})”|(?:said|added|stated)[:,] ?"([^"“”]{40,1500})"|"([^"“”]{40,1500}?)[,.]?" ?(?:said|commented|stated|added|noted)', x[:16000])]; q = [z for z in q if not re.search(r"Discussion and Analysis|Risk Factors|forward-looking|Reconciliation|Safe Harbor|Form 10", z)]; return q[0] if q else quotes(x, 0, 16000, 1) if "“" in x else ""
+    q = [a or b or c for a, b, c in re.findall(r'“([^“”]{40,1500})”|(?:said|added|stated)[:,] ?"([^"“”]{40,1500})"|"([^"“”]{40,1500}?)[,.]?" ?(?:said|commented|stated|added|noted)', x[:16000])]; q = [z for z in q if not re.search(r"Discussion and Analysis|Risk Factors|forward-looking|Reconciliation|Safe Harbor|Form 10", z)]; return q[0] if q else quotes(x, 0, 16000, 1) if "“" in x or "following comments" in x else ""
 
 
 def pick(t, tone):
