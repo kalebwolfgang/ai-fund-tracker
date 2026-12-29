@@ -336,3 +336,17 @@ From January 2012, like the table above: combo +7.1 (2.4), + news +7.9 (3.0), + 
 - **One number passed the saved rule: how MUCH developers talk about a company, not how fast it grows.** Link with the next 3 months +0.036, sure 3.0 and 2.0 in the two halves (1 of 56 tests of stocks that points up in both). `talk_level.py`, April 2014 on: the 30 most talked about +6.6 a year (+5.7 / +4.3 / +11.0 in 2014-17, 2018-22, 2023-26), score 2.8, worst 12 months -20; as a third team next to the combo +6.5, score 2.6 (combo alone +6.1, 2.0); the fund QQQ +4.9, 2.1; 100 random teams of talked-about companies: best 5% +3.1. Without tech it is -1.7 a year, so it is another tech bet, and mostly the famous names (Apple, Microsoft, Amazon, Facebook, Nvidia, Tesla).
 - Nvidia: always among the most talked about (top 10% from 2013 on), but the growth numbers were usual before its best years. They would not have singled it out.
 - A weak spot: which names were looked up in papers was decided by their total over all years, so companies that became known later are in. That helps the team, and it still failed.
+
+### Four ideas to improve the combo (Dec 28, 2026, 8pm)
+
+**1. Outside tech (`non_tech.py`, `balanced.py`): no team found, but the "tech bet" is only half true.** Plans saved before the runs.
+- 58 teams from the big companies outside SIC 35, 36, 73: 29 numbers, against all or against their own industry. None beat SPY in both halves (2012-18, 2019-26). Even random ones trail SPY by 2.2 and 4.7 a year, because SPY itself holds a lot of tech (22% of the money in 2012, 50% now). The climb inside its industry: -2.6 / -4.1. Profit growth for the price: -7.8 / -1.3.
+- **The combo is not just tech.** With every pick swapped for a company of the same industry and size (200 times) it makes -2.9 a year against SPY instead of +7.1; the real one beats all 200. It picks well, but its picking pays off mostly among tech companies.
+- Spread over 13 industries like the whole market's money, the combo still beats SPY in both halves, with less: +4.8 and +3.3 (score 1.4 against 2.4); with the managers rule +4.6 and +5.0 (1.9). As a third team no balanced team helps the combo in both halves.
+
+**2. Managers rule and news on pretend money:** the third account, `collector/trio.py`.
+
+**3. What the government knows first (`gov_fda.py`).** Contracts were NOT new: 28 versions were tested on Dec 27 (2018 on, only companies on our lists), without success. Now again from fiscal 2009 and with gone companies: results below when they are in.
+- **FDA decisions: no.** 58,629 devices cleared, 42,799 decisions on high-risk devices and 82,566 on drugs since 2008, matched by `who_is_it.py`. Only about 47 of the 1,000 biggest have regular decisions. All seven teams: +2.4 to +5.6 a year in 2012-18, -0.9 to -4.2 in 2019-26, no better than random ones of the same companies (+4.5, -3.1). As a third team or helper no better either; same for the 1,001st to 2,000th biggest.
+
+**4. Choose on some years, judge on others:** used for all of the above.
