@@ -613,6 +613,15 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Report card of K6: good at, bad at (Dec 29, 2026, 8:15pm, Kaleb's question)
+
+`report_card_k6.py`, only looking. K6 with no new jumps while hot: +13.1, 4.9, 10 behind. Lead over SPY a quarter: +2.9, ahead in 78%.
+
+- **Good:** rising markets (SPY up 6% or more in the quarter: +4.9, ahead 86%), tech ahead of SPY by 2 or more (+5.0, ahead 91%). Big winners: jumps that work make +42 on average, the others lose 12; ten stocks make 64% of the lead of the rest (Nvidia, Micron, Palantir, AMD, AppLovin first), only 45% of all stocks help.
+- **Bad:** tech 2 or more behind SPY (-0.5, ahead 55%). No shelter in falls: late 2018 -24% (SPY -19%), 2022 -26% (-24%), spring 2025 -26% (-19%), summer 2026 -16% (-3%). In 2022 the third account lost 15%, recipe and votes 33 to 36%. Up to 584 trading days below an old high against SPY.
+- **Why:** 62% tech; recipe and votes are largely one bet (alike 0.73, 6 of 10 stocks the same). When the recipe is hot its ten stocks make +0.2 against SPY in the next month (otherwise +1.0), the waiting room +0.8 (otherwise -0.2): the brake does its job.
+- **Ideas, not tested:** tech trailing SPY moves recipe and vote money to the third account | cash (short government bonds) as a waiting room when the whole market falls; so far every waiting room was stocks | votes that may not hold what the recipe holds | jumps: sell losers early, keep winners past 6 months | 10% in place of 5% when a third of the industry confirms.
+
 ## Margin jumps, and waiting for the whole group (Dec 29, 2026, 7:30pm, Kaleb's idea)
 
 Kaleb: add big jumps of the profit margin (18% to 50%) to forecasts and real sales, and wait until a chunk of the sector (memory, chips, software) shows it instead of buying the first signal.
