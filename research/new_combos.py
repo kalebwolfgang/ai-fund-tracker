@@ -41,7 +41,7 @@ line = lambda g: f"2012-18 {g[0]:+5.1f} ({g[1]:+.1f}) | 2019-26 {g[2]:+5.1f} ({g
 def reports():
     """Report numbers of the companies read by hand, on every deciding day; and which stocks they are."""
     from side_by_side import load
-    x = load(); lab = pd.read_csv(os.path.join(HERE0, "..", "data", "labels", "tech_buckets.csv")).ticker; x = x[x.ticker.isin(lab)].sort_values(["ticker", "filed"]); t = pd.read_csv(os.path.join(HERE0, "..", "data", "labels", "tech.csv"), dtype=str).set_index("ticker").ciks; g = x.groupby("ticker"); x["beat_"] = x.beat.where(x.beat.abs() <= 30)
+    x = load(); lab = pd.read_csv(os.path.join(HERE0, "..", "data", "labels", "tech_buckets.csv")).ticker; x = x[x.ticker.isin(lab)].sort_values(["ticker", "filed"]); t = pd.read_csv(os.path.join(HERE0, "..", "data", "labels", "tech.csv"), dtype=str).set_index("ticker").ciks; t["META"], t["AVGO"] = "1326801", "1730168 1441634"; g = x.groupby("ticker"); x["beat_"] = x.beat.where(x.beat.abs() <= 30)
     x["beat"] = x.beat_ - g.beat_.transform(lambda s: s.shift(1).rolling(8, min_periods=4).median()); x["speed"] = x.growth - g.growth.shift(1); x["asks"] = x.promised_growth - x.growth; x["words"] = x.tone - x.tone_usual; ck = np.array(CIK_); out = {k: np.full((N, M), np.nan, np.float32) for k in ("beat", "speed", "asks", "words")}; read = np.zeros(M, bool); miss = []
     for n, z in x.groupby("ticker"):
         js = np.flatnonzero(np.isin(ck, [q.lstrip("0") for q in t.get(n, "").split()]))
@@ -57,7 +57,7 @@ def reports():
 RP, READ = reports(); HR = c(RP["report mix"])
 if STEP == "reports":
     r2 = lambda x: np.where(READ, c(pct(np.where(READ, x, np.nan))), np.nan); X = {**{k: BL[k] for k in BL}, "talk": BL["talk"], "managers' weight": np.where(READ, aw, np.nan), "news": np.where(READ, Hn, np.nan), "officers buying": full("insiders", "officers buying, year")}
-    ten = lambda x: team(x, n=10, keep=25); every = team(np.where(READ, 1., np.nan), n=150, keep=400); E = g6(every); print("known on a usual day", int(np.median(READ.sum(1)))); print("all of them, equal parts", line(E))
+    ten = lambda x: team(x, n=10, keep=25); every = team(np.where(READ, 1., np.nan), n=45, keep=400)          # 45: never more than are known, or money sits in SPY (first run had 150 and showed +3.7; fixed right after); E = g6(every); print("known on a usual day", int(np.median(READ.sum(1)))); print("all of them, equal parts", line(E))
     rn = np.array([g6(ten(np.where(READ, np.random.default_rng(i).random(M)[cj], np.nan))) for i in range(200)]); print("random tens: middle", line(np.median(rn, 0)), "| best 5%", line(np.quantile(rn, .95, 0))); beats = lambda g: [100 * (rn[:, k] < g[k]).mean() for k in (0, 2, 4)]
 
     def all_(R_, show=True):
