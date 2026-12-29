@@ -22,6 +22,46 @@ All results are on the Combos page. Single-stock rules are in `collector/dips.py
 
 **Read this first (Dec 24, 2026).** Every "first look" below comes from December, and almost all of the gains came from baskets bought Dec 9 to 15, just before a rally. Baskets bought Dec 17 or later mostly trailed SPY through Dec 23. On two years of fund prices the snap-back effect is there but far smaller: about 0.4 points a week, not 3 or 4.
 
+## Potential ideas (saved Dec 28, 2026, nothing started)
+
+Kaleb: put them here first, start none of them yet. Numbers are from `research/README.md`, points a year over SPY 2012 to 2026 unless it says otherwise. All were picked on years already seen, so expect less.
+
+### Ready to run on pretend money
+
+| Idea | What the test said | Weak spot |
+|---|---|---|
+| **A. Third account's rules + visa team** (a third of the money each: climb, research, the 30 big companies asking for the most H-1B workers; news and managers as helpers for the first two) | +7.5, score 3.7, worst 12 months 9 points behind SPY. Third account's rules alone: +8.2, 3.3, 13 behind | Test has to be run again with the missing 2019 filings. Leans on tech |
+| **B. The calm mix** (half the third account's rules, half SPY's own split with the best stocks of each industry, double bet on the industry that led for 12 months, back to normal after 4 quarters in a row) | +5.8, score 3.2, worst 12 months 9 behind | Earns less. The double bet only helped since 2019 |
+| **C. Climb + research + companies shrinking their number of shares** | Best of 50 years (1976 to 2025, before costs): +5.3, score 3.2, ahead in all four stretches. In our own account +5.5, score 2.2 | Did not beat the plain combo in 2012 to 2026 |
+
+### Messy data to try next
+
+| Source | Why it could work | To check first |
+|---|---|---|
+| **D. Report card for every quarterly report** (below) | Says how the business is doing, not only what it earned | Whether months later is early enough: studies find the price takes in the press release within the first day |
+| **E. Patents** | Does the money for research turn into anything? Could sort the good spenders from the bad ones | Free, but the government's site needs a login now |
+| **F. Customer complaints** (banks: consumer bureau; cars: road safety agency) | Outside tech, where we are weakest | Big companies always get more: count against size |
+| **G. Wording changes in yearly and quarterly reports** | Companies that suddenly rewrite their report did worse later in a well-known study | Part of D |
+| **H. Government contracts since 2008** | Tested once on 2018 to 2026 without success | Download keeps breaking off |
+
+### D. Report card for every quarterly report (Kaleb's idea)
+
+**What is read:** the press release every US company files with the SEC on the day it reports (form 8-K, item 2.02, exhibit 99), and the quarterly report itself (10-Q, 10-K). Public, back to 2004. Not call transcripts: they belong to the companies that write them down.
+
+**The card, 0 to 100, five parts:**
+
+| Part | Example | How |
+|---|---|---|
+| 1. The beat | sales +12%, profit +20% on a year ago, faster than the last four quarters | From the numbers. No free history of analysts' forecasts, so the beat is against the company's own trend |
+| 2. The tone | 90% good words | Good words against worried and careful ones ("headwinds", "may", "softness"), **against its own last four reports**, because nearly every company always sounds upbeat |
+| 3. The areas | 4 of 5 parts of the business growing, one slowing | Companies must report each part's sales in a form a computer can read |
+| 4. The outlook | raised, kept, cut, or no word | Fixed phrases next to numbers |
+| 5. What is new | first time "backlog", "shortage" or "price cuts" shows up | Words that weren't in the last four reports |
+
+**Questions, in this order:** does the card say something about sales a year later? About the stock over the next 3 and 12 months, against similar stocks? Which of the five parts carries it? Do words and numbers that disagree (great numbers, worried words) mean something? Then as a team or helper.
+**Rules:** card fixed before any test; picked on 2012 to 2018, judged on 2019 to 2026; buys at the earliest the close after the report; living and gone companies; plain Python and our own word list (the best-known one, Loughran-McDonald, is free for academic research only).
+**First step, small:** 50 companies, all their reports since 2012, read 40 cards by eye against the text. Only if the cards are right: all of the 1,000 biggest.
+
 ## 1. Snap-back (paper trading)
 
 **Idea:** a stock that falls behind others in its category for 5 days tends to catch up over the next 5. One that sprints ahead tends to give some back.
