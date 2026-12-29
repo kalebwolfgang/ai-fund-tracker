@@ -16,11 +16,11 @@ Kaleb's idea, December 29, 2026. **Written down before any test.** To be run whe
 
 
 ## The first bucket test: the plan (written December 29, 2026, before any test)
-**When:** once about 100 tech companies are read (66 after batch 6). Kaleb said yes to planning it.
+**When:** once about 100 tech companies are read (76 after batch 7). Kaleb said yes to planning it.
 
 **The idea.** Companies in one bucket don't report on the same day. If Micron says orders are falling, that may tell us about Western Digital, which reports three weeks later. One company's report can't call its own stock, but the first ones in a bucket might call the rest.
 
-**The buckets** are in `data/labels/tech_buckets.csv`: 11 of them, one per company, by what it mostly sells. New companies get theirs when they are read, before their returns are shown. A bucket needs at least 4 companies that were around at the time; smaller ones (games, payments, security, parts) sit out until they have them.
+**The buckets** are in `data/labels/tech_buckets.csv`: 13 of them, one per company, by what it mostly sells. New companies get theirs when they are read, before their returns are shown. A bucket needs at least 4 companies that were around at the time; smaller ones (games, payments, security, parts) sit out until they have them.
 
 **The signals (2),** from the companies in the bucket that reported in the 45 days before:
 1. how far they beat their own forecast, compared with their own usual beat;

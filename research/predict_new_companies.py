@@ -1,7 +1,7 @@
 """Does the earnings prediction (predict_report.py) work on companies it was not built on? Learns from the companies read before a batch, guesses the batch's own.   PYTHONPATH=. python predict_new_companies.py"""
 s = open("predict_report.py").read(); exec(s[:s.index('    print("A BEATS')])
 B = {"batch 2": "QCOM NOW ADBE INTU CRM".split(), "batch 3": "BRCM APP HPE NTAP CTSH ATVI ZM".split(), "batch 4": "WDC STX PSTG ADI LNKD MSI JNPR APH".split(), "batch 5": "TEL WDAY SNOW ANET KLAC SNAP EA ADSK CERN".split(),
-     "batch 6": "SNPS ALTR CDNS GEN CRWD CTXS NXPI MRVL TWTR".split()}; seen = []
+     "batch 6": "SNPS ALTR CDNS GEN CRWD CTXS NXPI MRVL TWTR".split(), "batch 7": "VEEV TWLO SWKS XLNX TEAM FFIV FTNT".split()}; seen = []
 for name, N in B.items():
     later = [t for k, v in B.items() if list(B).index(k) > list(B).index(name) for t in v]; old = a[~a.ticker.isin(N + later)]; new = a[a.ticker.isin(N)]; out = []
     for y in range(2014, 2027):

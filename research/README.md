@@ -573,6 +573,13 @@ Red Hat, Synopsys, Altera, Cadence, Gen Digital (Norton, once Symantec), CrowdSt
 - **Marvell since June 2021 was read on its own investor site** (it got a new SEC number, and searching the big daily files for its 23 reports ran for about an hour and then failed). Its terms allow reading but not republishing, so only numbers and scores are kept: `data/labels/hand_facts.csv`. **From now on, when a company's reports are missing: its own investor site first, the daily files last.**
 - Holes: NXP reported to the SEC as a foreign company until 2019, so it starts in 2020. Red Hat gave too few forecasts in its releases to use. Twitter gave no sales forecast from 2016 to 2018. Corrected by hand: Marvell's sales in 2016 and early 2017 (it sold parts and restated), Red Hat's March 2010.
 
+## Tech by hand, batch 7 (Dec 29, 2026)
+CA, Twilio, First Solar, IHS Markit, Veeva, Skyworks, Atlassian, Xilinx, F5, Fortinet (513 reports). 76 of the 243 are read. Moods, forecasts, voice notes and buckets were saved before looking at returns, with one small exception (see Atlassian).
+- **Weaker words, all companies but Apple and Alphabet:** next year +10 with, +12 without (1,571 of 3,897 reports), luck 49%. "Every company its own language": luck 36%. Forecast drop: -2.5 (369 of 2,152 reports), luck 51%. "No praise": -1, luck 75%. Still nothing in the words for the next year of one stock.
+- **The earnings call held for the fifth time in a row** on companies it had not seen: 62%, and 70% when it is surest (table below). This time it also guessed the size a little better than "the same as usual" (off by 1.7 against 1.8).
+- **Atlassian from October 2016 to August 2022 was read outside our copy** (24 reports; it reported to the SEC as a foreign company then): its own files, Business Wire and GlobeNewswire. The January 2019 forecast comes from a news article, and the mood of October 2018 and October 2019 from the first words of the call. Only numbers and scores are kept (`data/labels/hand_facts.csv`). Its first three reports as a listed company (February to July 2016) are missing. While searching, news lines showed how the stock moved that day for three reports (October 2017, April and October 2019), so those three moods were not fully blind; they follow the wording.
+- Holes: IHS Markit starts with the merger of 2016. CA, IHS Markit and First Solar only forecast whole years, so their beats can't be measured. Fortinet puts forecasts in its release only since 2018. Veeva's March 2016 report is missing. Skyworks also warned on March 4, 2020, which is not in our copy.
+
 ## How well can we call the next earnings report? (Dec 29, 2026, Kaleb's idea)
 `predict_report.py`, plan saved before the run, only facts from before each report. No Wall Street estimates: beat = sales against the company's own forecast from three months earlier.
 - **Beating the forecast:** 14 companies, 536 reports. They beat it 88% of the time, usually by 2.4%. So "will it beat" is answered best by always saying yes (91% in the test years; our formula 87%).
@@ -585,12 +592,13 @@ Red Hat, Synopsys, Altera, Cadence, Gen Digital (Norton, once Symantec), CrowdSt
 
 | | More or less than usual, right | Luck does as well | Its surest quarter | Off by | "Same as usual" is off by |
 |---|---|---|---|---|---|
-| Batch 2 (5 companies, 173 reports) | 51% | 41% of the time | 68% of 44 | 2.6 points | 2.4 |
-| Batch 3 (7 companies, 164 reports) | 65% | never in 500 | 85% of 41 | 2.3 | 2.7 |
-| Batch 4 (8 companies, 237 reports) | 66% | never in 500 | 85% of 60 | 2.4 | 2.6 |
+| Batch 2 (5 companies, 173 reports) | 53% | 26% of the time | 70% of 44 | 2.6 points | 2.4 |
+| Batch 3 (7 companies, 164 reports) | 65% | never in 500 | 78% of 41 | 2.4 | 2.7 |
+| Batch 4 (8 companies, 237 reports) | 67% | never in 500 | 85% of 60 | 2.4 | 2.6 |
 | Batch 5 (9 companies, 295 reports) | 58% | never in 500 | 68% of 74 | 2.0 | 2.0 |
-| Batch 6 (9 companies, 274 reports) | 59% | never in 500 | 70% of 69 | 1.8 | 1.7 |
-| **All 38 new companies (1,143 reports)** | **60%** | never in 500 | **73% of 286** | 2.2 | 2.2 |
+| Batch 6 (9 companies, 274 reports) | 61% | never in 500 | 71% of 69 | 1.7 | 1.7 |
+| Batch 7 (7 companies, 274 reports) | 62% | never in 500 | 70% of 69 | 1.7 | 1.8 |
+| **All 45 new companies (1,417 reports)** | **61%** | never in 500 | **73% of 355** | 2.1 | 2.1 |
 
   (The older batches move a little each time, because more companies now report just before each of them.) So the direction is real, most of all when it is sure, and it held three times in a row on companies it had never seen. It hardly helps to say by HOW MUCH. A bigger beat than usual has a small link (+0.2) with the first day's move, and the direction of that move stays a coin flip.
 - All 43 companies that give forecasts: they beat them 85% of the time (1,515 reports), usually by 2.1%.
