@@ -18,6 +18,7 @@ from huggingface_hub import HfApi
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); OUT = os.path.join(ROOT, "data", "long", "reports", ""); N = "lfqian/sec-edgar-feed"
 TECH = len(sys.argv) > 1 and sys.argv[1] == "tech"
 L = pd.read_csv(os.path.join(ROOT, "data", "labels", "tech.csv" if TECH else "largest50.csv"), dtype=str); WHO = {c.zfill(10): t for t, cs in zip(L.ticker, L.ciks) for c in cs.split()}
+if len(sys.argv) > 2 and sys.argv[1] == "more": M = pd.read_csv(os.path.join(ROOT, "data", "labels", "tech.csv"), dtype=str); WHO.update({c.zfill(10): t for t, cs in zip(M.ticker, M.ciks) for c in cs.split() if t == sys.argv[2]})
 files = sorted(x for x in HfApi().list_repo_files(N, repo_type="dataset") if re.search(r"/\d{8}\.parquet$", x)); days = [x[-16:-8] for x in files]; at = dict(zip(days, files))
 
 
