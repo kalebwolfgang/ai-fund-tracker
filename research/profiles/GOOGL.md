@@ -30,7 +30,7 @@ The guess was that weaker words mean trouble. **It was the other way round.**
 | **Weaker** | 30 | -0.9 | +2.3 | **+17.4** | 26 of 30 |
 | Same or stronger | 52 | +1.8 | +0.7 | +5.1 | 30 of 52 |
 
-- True in all four eras: 2004-09 (+17 against +4), 2010-15 (+14, +3), 2015-19 (+4, +2), 2020-26 (+36, +8).
+- True in all four eras: 2004-09 (+17 against +6), 2010-15 (+14, +3), 2015-19 (+4, +2), 2020-26 (+36, +8).
 - Not only because the stock had already fallen: after a good year for the stock weaker words were still followed by +17 against +0.5.
 - Luck? Sliding the signal around in time, none of the other positions did as well. But yearly windows overlap: it is more like 13 separate cases than 30, and it is a surprise found on the way, not a guess that came true.
 - Why it could be: sales growth picked up again by 2 points over the next year after weaker words, and slowed by 3 points after the others. By the time Google sounds modest, the bad part is mostly over.
