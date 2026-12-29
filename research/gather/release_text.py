@@ -7,6 +7,7 @@ huggingface.co/datasets/lfqian/sec-edgar-feed (one file a day, 1993 to now, ever
   python release_text.py get AAPL        every results release of one company               -> data/long/reports/AAPL.csv.xz
   python release_text.py more BRK 20030101 20271231    one company's other 8-K filings with a results release in them, whatever the item number  -> data/long/reports/text_more_BRK.csv.xz
   python release_text.py tech 2010 2012  the same for the tech companies of data/labels/tech.csv, only the press release itself, first 30,000 letters   -> data/long/reports/tech_2010_2012.csv.xz
+  python release_text.py other 2012 2014  the same for the companies outside tech of data/labels/other.csv   -> data/long/reports/other_2012_2014.csv.xz
   python release_text.py all 2010 2013   every results release of all 50 in those years      -> data/long/reports/text_2010_2013.csv.xz
 """
 import html, os, re, sys, time
@@ -16,8 +17,8 @@ import pandas as pd
 from huggingface_hub import HfApi
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); OUT = os.path.join(ROOT, "data", "long", "reports", ""); N = "lfqian/sec-edgar-feed"
-TECH = len(sys.argv) > 1 and sys.argv[1] == "tech"
-L = pd.read_csv(os.path.join(ROOT, "data", "labels", "tech.csv" if TECH else "largest50.csv"), dtype=str); WHO = {c.zfill(10): t for t, cs in zip(L.ticker, L.ciks) for c in cs.split()}
+TECH = len(sys.argv) > 1 and sys.argv[1] in ("tech", "other"); KIND = sys.argv[1] if TECH else "text"
+L = pd.read_csv(os.path.join(ROOT, "data", "labels", KIND + ".csv" if TECH else "largest50.csv"), dtype=str); WHO = {c.zfill(10): t for t, cs in zip(L.ticker, L.ciks) for c in cs.split()}
 if len(sys.argv) > 2 and sys.argv[1] == "more": M = pd.read_csv(os.path.join(ROOT, "data", "labels", "tech.csv"), dtype=str); WHO.update({c.zfill(10): t for t, cs in zip(M.ticker, M.ciks) for c in cs.split() if t == sys.argv[2]})
 files = sorted(x for x in HfApi().list_repo_files(N, repo_type="dataset") if re.search(r"/\d{8}\.parquet$", x)); days = [x[-16:-8] for x in files]; at = dict(zip(days, files))
 
@@ -72,7 +73,7 @@ if __name__ == "__main__":
         print(len(near), "days read,", len(seen), "filings,", len(want), "wanted,", round(time.time() - t0), "seconds"); d["chars"] = d.text.str.len()
         res = d[d["items"].str.contains(r"2\.02|\b12\b") | ((d.filed < "2004-09-01") & d.type.str.upper().str.startswith("EX-99"))]; keep = d[d.accession.isin(res.accession)]; keep.to_csv(OUT + f"{T}.csv.xz", index=False)
         print(keep[keep.type.str.upper().str.startswith("EX-99")][["filed", "period", "items", "type", "description", "chars"]].to_string())
-    if sys.argv[1] in ("all", "tech"):
+    if sys.argv[1] in ("all", "tech", "other"):
         import pyarrow.parquet as pq
         from huggingface_hub import HfFileSystem
         fs = HfFileSystem(); y0, y1 = sys.argv[2], sys.argv[3]; t0 = time.time(); mine = [d for d in days if y0 <= d[:4] <= y1]; done = [0]
@@ -101,8 +102,8 @@ if __name__ == "__main__":
             rows = [z for x in ex.map(one, mine) for z in x]
         d = pd.DataFrame(rows, columns=["ticker", "accession", "form", "filed", "period", "feed_day", "items", "type", "description", "filename", "text"]).drop_duplicates(["accession", "type", "filename"]).sort_values(["ticker", "feed_day", "accession", "type"])
         if TECH: d = d[d.type.str.upper().str.startswith("EX-99")].copy(); d["letters"] = d.text.str.len(); d["text"] = d.text.str[:30000]
-        d.to_csv(OUT + f"{'tech' if TECH else 'text'}_{y0}_{y1}.csv.xz", index=False); e = d[d.type.str.upper().str.startswith("EX-99")]
-        print(len(d), round(os.path.getsize(OUT + f"{'tech' if TECH else 'text'}_{y0}_{y1}.csv.xz") / 1e6, 1), "MB"); print(e.groupby("ticker").agg(releases=("accession", "nunique"), first=("filed", "min"), last=("filed", "max"), letters=("text", lambda s: int(s.str.len().median()))).to_string())
+        d.to_csv(OUT + f"{KIND}_{y0}_{y1}.csv.xz", index=False); e = d[d.type.str.upper().str.startswith("EX-99")]
+        print(len(d), round(os.path.getsize(OUT + f"{KIND}_{y0}_{y1}.csv.xz") / 1e6, 1), "MB"); print(e.groupby("ticker").agg(releases=("accession", "nunique"), first=("filed", "min"), last=("filed", "max"), letters=("text", lambda s: int(s.str.len().median()))).to_string())
     if sys.argv[1] == "more":
         T, d0, d1 = sys.argv[2:5]; ck = ", ".join(f"'{c}'" for c, t in WHO.items() if t == T); a = pd.read_csv(OUT + "list.csv", dtype=str); a = a[(a.ticker == T) & a.day.between(d0, d1)]; b = pd.read_csv(OUT + "recent.csv", dtype=str); b = b[(b.ticker == T) & b.feed_day.between(d0, d1)]; near = set(b.feed_day)
         if len(sys.argv) > 5 and sys.argv[5] == "season": near |= set(x for x in days if d0 <= x <= d1 and any(lo <= x[4:] <= hi for lo, hi in (z.split("-") for z in sys.argv[6:])))      # only the weeks in which it reports: "season 0225-0312 0520-0610"
