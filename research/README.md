@@ -346,8 +346,10 @@ From January 2012, like the table above: combo +7.1 (2.4), + news +7.9 (3.0), + 
 
 **2. Managers rule and news on pretend money:** the third account, `collector/trio.py`.
 
-**3. What the government knows first (`gov_fda.py`).** Contracts were NOT new: 28 versions were tested on Dec 27 (2018 on, only companies on our lists), without success. Now again from fiscal 2009 and with gone companies: results below when they are in.
+**3. What the government knows first (`gov_fda.py`).** Contracts were NOT new: 28 versions were tested on Dec 27 (2018 on, only companies on our lists), without success. Now again from fiscal 2009 and with gone companies: results below.
 - **FDA decisions: no.** 58,629 devices cleared, 42,799 decisions on high-risk devices and 82,566 on drugs since 2008, matched by `who_is_it.py`. Only about 47 of the 1,000 biggest have regular decisions. All seven teams: +2.4 to +5.6 a year in 2012-18, -0.9 to -4.2 in 2019-26, no better than random ones of the same companies (+4.5, -3.1). As a third team or helper no better either; same for the 1,001st to 2,000th biggest.
+
+- **Government contracts: no** (run Dec 29, 2026, once all years 2010 to 2026 were in; 7 numbers, plan saved before). About 171 to 229 companies with $5 million or more a year in contracts. Against SPY, 30 stocks: -4.9 to +1.3 points a year in 2012-18 and -2.0 to +1.7 in 2019-26. Nothing beat 95 of 100 random teams of the same companies in both halves. The closest was the mix of all three (+0.1 and +1.7 a year; better than 80 and 99.5 of 100). As a third team or a helper it also misses the bar in the older half. Table: `gov_fda_contracts.csv`.
 
 **4. Choose on some years, judge on others:** used for all of the above.
 
