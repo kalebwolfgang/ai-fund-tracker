@@ -60,6 +60,7 @@ Kaleb: put them here first, start none of them yet. Numbers are from `research/R
 
 **Questions, in this order:** does the card say something about sales a year later? About the stock over the next 3 and 12 months, against similar stocks? Which of the five parts carries it? Do words and numbers that disagree (great numbers, worried words) mean something? Then as a team or helper.
 **Rules:** card fixed before any test; picked on 2012 to 2018, judged on 2019 to 2026; buys at the earliest the close after the report; living and gone companies; plain Python and our own word list (the best-known one, Loughran-McDonald, is free for academic research only).
+**To check first:** the SEC's site seems to refuse our GitHub computers (the share counts in `collector/sec_shares.py` never arrived). If so, only through open copies of the filings, not around the block.
 **First step, small:** 50 companies, all their reports since 2012, read 40 cards by eye against the text. Only if the cards are right: all of the 1,000 biggest.
 
 ## 1. Snap-back (paper trading)
