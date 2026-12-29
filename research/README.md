@@ -613,6 +613,38 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Autopsy: where do our strategies break, and what repairs them? (Dec 29, 2026, 4:30pm, Kaleb's idea)
+
+"Do a couple rounds of reviews to see exactly where our strategies have been breaking." `autopsy.py` rebuilds every stock held on every day (day by day alike with the real accounts: 0.997+). New: **recipe by script** = Kaleb's recipe with the first 96 companies' reports read by the script, the way it would really run without anybody reading: +9.5, score 3.3, worst 12 months 21 behind, deepest fall 43 (by hand: +10.7, 3.7, 15, 51; falls in log points, 43 = 35% behind the high).
+
+**Round 1, every fall of 10+ against SPY (39 in 4 strategies).**
+- Three stocks make half of a usual fall of the recipe (10 stocks); 4 to 17 in the third account (60 stocks). 70 to 80% of all stocks held lose.
+- Only a small part is the tech area. Most is the stocks' own small industry (2014, 2015-16, 2021-22) or the stocks themselves (2012-13, 2024, 2025, 2026).
+- Summer 2026: Intel, SanDisk, Western Digital, Seagate and Micron made about 34 of the recipe's 51 points. In May its ten stocks had been 127 points ahead of SPY over 6 months.
+
+**Round 2, 15 warning signs, every stock in every month (`autopsy2.py`, `autopsy_traits.csv`).** In falls against normal months, both halves, all four strategies:
+- **Wild stocks** (biggest daily swings): 2 to 4% a month worse in falls, 1.4 to 2.1% better in other months, over all hardly anything (+0.2 to +0.8). Three times as many months of -15% as the calm ones. The most shorted look alike.
+- No repeating sign: many stocks of one industry, held long, expensive, just jumped, debt.
+
+**Round 3, the account as a whole.** The third account: no sign works in both halves. The recipe: when its own ten stocks are far ahead of SPY over 6 months (hottest fifth, from about 26 to 29 points), the next 3 months were -0.4 and -0.5 (by script +0.1 and -0.5), otherwise mostly +2 to +5; its worst tenth -10 and -11.
+
+**Round 4, ten repairs, plan saved before (`repair.py`, `repair.csv`).** Against SPY 2012 to 2026, points / score / worst 12 months / deepest fall:
+
+| | Recipe by script | Half and half with the third account | The same, recipe read by hand |
+|---|---|---|---|
+| as it is | +9.5 / 3.3 / 21 / 43 | +9.0 / 3.9 / 16 / 25 | +9.6 / 4.1 / 14 / 29 |
+| **hot stocks brake: half of the recipe's money waits in banks + industry while its ten stocks are 25+ ahead over 6 months** | **+10.6 / 4.0 / 16 / 22** | **+9.5 / 4.4 / 12 / 16** | **+10.2 / 4.7 / 11 / 16** |
+| all of it waits | +11.0 / 3.5 / 16 / 22 | +9.8 / 4.4 / 12 / 16 | +10.7 / 4.9 / 11 / 15 |
+| smaller stakes in wild stocks | +6.8 / 3.1 / 16 / 35 | +7.7 / 3.7 / 13 / 21 | +8.1 / 4.0 / 11 / 24 |
+| 15 stocks instead of 10 | +8.0 / 2.9 / 21 / 33 | +8.3 / 3.5 / 15 / 21 | +8.5 / 3.7 / 15 / 20 |
+| brake + 15% always in banks + industry | | +8.6 / 4.2 / 10 / 14 | +9.2 / 4.6 / 9 / 14 |
+
+- **The hot stocks brake is much sturdier than the first brake** (which watched the account's own lead). By the saved rule it is kept for the recipe by script and misses by 0.1 point (worst 12 months 2012-18) by hand; two relatives (waiting in the third account; with calm stakes) are kept for both. Up to May 2026, so without the summer: score 3.0 -> 3.8, but points +12.5 -> +11.7. Moved to other dates it is beaten by the real one in 99 to 100% (points and score).
+- Neighbours (`repair_near.py`): at 20 to 30 points the score is better in both halves in about 9 of 10; at 35 and 40 rarely. All 144 have a shallower deepest fall. Two weeks late: the same.
+- 300 other tech mixes that had no say: score better in 66% (2012-18), 61% (2019-26), 73% (2019 to May 2026); needed two thirds in both, so a near miss. Deepest fall shallower in 83%.
+- **Smaller stakes in wild stocks and more stocks: no.** They cost as much as they save. The wild ones are also the big winners.
+- It is on about a third of the time. The last look, Nov 24, 2026: 31 ahead, so on.
+
 ## The shock absorber: when do we fall behind, and can we brake? (Dec 29, 2026, 4pm)
 
 Kaleb: "keep trying different combos". Start: our tech mix (half third account's rules, half Kaleb's recipe) has the lead (+9.6) and the score (4.1) of the dream, only the worst 12 months (14 behind) are too deep. Plans saved before every run. In all 756 + 1,440 + 48 versions, so everything here is seen with hindsight.
