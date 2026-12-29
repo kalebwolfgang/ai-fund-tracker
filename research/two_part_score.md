@@ -13,3 +13,31 @@ Kaleb's idea, December 29, 2026. **Written down before any test.** To be run whe
 **Not to be tested before enough of tech is read.** "Tech" is too wide: a chip maker and a payroll company don't move together. Two steps:
 1. **Every tech company in a bucket**, fixed by what it sells and not by how it did, for example: chips; machines that make chips; computers and storage; network gear; business software; security software; consumer internet and ads; games; payments; IT services; parts and connectors. The area part of the score then becomes the bucket, not all of tech.
 2. **The businesses inside one company.** Google's search ads and its cloud are two different businesses, and so are Amazon's shop and AWS, or Microsoft's Windows, Office and Azure. Most releases give the sales of each part, so each part can be put in its own bucket: Google Cloud next to AWS and Azure, Google's ads next to Meta's. A company's score is then its parts, weighted by their size.
+
+
+## The first bucket test: the plan (written December 29, 2026, before any test)
+**When:** once about 100 tech companies are read (66 after batch 6). Kaleb said yes to planning it.
+
+**The idea.** Companies in one bucket don't report on the same day. If Micron says orders are falling, that may tell us about Western Digital, which reports three weeks later. One company's report can't call its own stock, but the first ones in a bucket might call the rest.
+
+**The buckets** are in `data/labels/tech_buckets.csv`: 11 of them, one per company, by what it mostly sells. New companies get theirs when they are read, before their returns are shown. A bucket needs at least 4 companies that were around at the time; smaller ones (games, payments, security, parts) sit out until they have them.
+
+**The signals (2),** from the companies in the bucket that reported in the 45 days before:
+1. how far they beat their own forecast, compared with their own usual beat;
+2. how much their sales growth sped up or slowed down.
+
+**What they should call (4),** always for a company that has not reported yet:
+1. whether it beats its own forecast by more or less than usual;
+2. whether its sales growth speeds up or slows down;
+3. its stock against the tech ETF, from the close after the others reported to the close after its own report;
+4. the whole bucket against the tech ETF over the next 3 months.
+
+That is **2 x 4 = 8 versions and no more.** All 8 are reported, good or bad.
+
+**What counts as real:**
+- right more often than the same signal taken from companies OUTSIDE the bucket (else it is just "all of tech", not the bucket);
+- better than 95 of 100 when the companies are dealt into random buckets of the same size, 200 times;
+- the same direction before and after mid 2015;
+- with 8 tries, one lucky "1 in 20" is expected, so a single pass is a lead, not a find. It must then hold on the next 50 companies, untouched.
+
+**The parts inside one company** (Google's ads and its cloud) come after this: it needs the sales of each part, which most releases give but which have to be read out by hand.
