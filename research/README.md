@@ -558,6 +558,13 @@ Western Digital, SanDisk, Seagate, Pure Storage, Dell Technologies (first, to te
 - The list went from 246 to 243: Vocus, Skillsoft and Micropac are tiny companies whose share count the lab had misread as huge. They could also have slipped into the lab's 1,000 biggest in those years (2012, 2017, 2025); to be fixed there.
 - The buckets inside tech, and the businesses inside one company (Google's ads next to its cloud), are written down in `two_part_score.md`. Kaleb's idea, not started.
 
+## Tech by hand, batch 5 (Dec 29, 2026)
+TE Connectivity, Workday, Snowflake, Arista, KLA, Snap, Electronic Arts, Xerox, Autodesk, Cerner (559 reports). 56 of the 243 are read. Moods, forecasts and voice notes were saved before looking at returns.
+- **Weaker words, all companies but Apple and Alphabet:** next year +12 with, +13 without (1,252 of 3,046 reports), luck 75%. "Every company its own language": luck 44%. Forecast drop: -3 (267 of 1,795 reports), luck 52%. "No praise": -1, luck 76%. Nothing in the words helps with the next year of one stock.
+- **The earnings call held for the third time in a row** on companies it had not seen, a little weaker: 60%, and 69% when it is surest (table below).
+- Prices: TE Connectivity, Xerox, Marvell and Viavi (JDSU) still trade, but the lab loses them when their share number changes. `gather/report_prices.py more ...` fetched them -> `data/long/reports/prices_more.csv.xz`.
+- Holes: Xerox 2019 to 2023 sales were looked up by eye (its new holding company has another SEC number). Snap stopped giving a dollar forecast in most releases after 2022. EA had left the market by the end (last report May 2026).
+
 ## How well can we call the next earnings report? (Dec 29, 2026, Kaleb's idea)
 `predict_report.py`, plan saved before the run, only facts from before each report. No Wall Street estimates: beat = sales against the company's own forecast from three months earlier.
 - **Beating the forecast:** 14 companies, 536 reports. They beat it 88% of the time, usually by 2.4%. So "will it beat" is answered best by always saying yes (91% in the test years; our formula 87%).
@@ -570,12 +577,13 @@ Western Digital, SanDisk, Seagate, Pure Storage, Dell Technologies (first, to te
 
 | | More or less than usual, right | Luck does as well | Its surest quarter | Off by | "Same as usual" is off by |
 |---|---|---|---|---|---|
-| Batch 2 (5 companies, 173 reports) | 53% | 25% of the time | 70% of 44 | 2.6 points | 2.4 |
-| Batch 3 (7 companies, 164 reports) | 64% | never in 500 | 80% of 41 | 2.3 | 2.7 |
-| Batch 4 (8 companies, 237 reports) | 64% | never in 500 | 83% of 60 | 2.4 | 2.6 |
-| **All 20 new companies (574 reports)** | **61%** | never in 500 | **79% of 144** | 2.4 | 2.6 |
+| Batch 2 (5 companies, 173 reports) | 51% | 42% of the time | 68% of 44 | 2.6 points | 2.4 |
+| Batch 3 (7 companies, 164 reports) | 65% | never in 500 | 80% of 41 | 2.4 | 2.7 |
+| Batch 4 (8 companies, 237 reports) | 66% | never in 500 | 85% of 60 | 2.4 | 2.6 |
+| Batch 5 (9 companies, 295 reports) | 60% | never in 500 | 69% of 74 | 2.0 | 2.0 |
+| **All 29 new companies (869 reports)** | **61%** | never in 500 | **77% of 218** | 2.3 | 2.4 |
 
-  (Small changes in batches 2 and 3 against earlier: more companies now report just before each of them.) So the direction is real, most of all when it is sure, and it held twice in a row on companies it had never seen. It helps only a little to say by HOW MUCH. A bigger beat than usual has a small link (+0.2) with the first day's move, and the direction of that move stays a coin flip.
-- All 34 companies that give forecasts: they beat them 86% of the time (1,188 reports), usually by 2.1%.
+  (The older batches move a little each time, because more companies now report just before each of them.) So the direction is real, most of all when it is sure, and it held three times in a row on companies it had never seen. It hardly helps to say by HOW MUCH. A bigger beat than usual has a small link (+0.2) with the first day's move, and the direction of that move stays a coin flip.
+- All 43 companies that give forecasts: they beat them 85% of the time (1,515 reports), usually by 2.1%.
 - Missing: the estimates of Wall Street, the usual meaning of "beat". That would be a new source.
 
