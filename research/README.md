@@ -530,6 +530,16 @@ Kaleb wants all 246 tech companies read by hand, in batches. Batch 1: Micron, Or
 - Only the forecast drop keeps its direction: next year -17 against the company's own average when its forecast means 10+ points less growth (luck 7%).
 - **The two-part score** (stock + area) is written down in `two_part_score.md`, to be tested when enough of tech is read.
 
+## Tech by hand, batch 2 (Dec 29, 2026)
+Adobe, Qualcomm, Salesforce, HP, EMC, ServiceNow, VMware, ADP, Intuit, Yahoo (576 reports from 2010 on; three were bought since). 26 of the 246 are read. Moods and voice notes were saved before looking at returns.
+- **Weaker words, all companies but Apple and Alphabet:** next year +15 with, +14 without (711 of 1,789 reports); luck does better 63% of the time. In these ten alone: +2 with (198 reports), +1 without (311).
+- **"Every company its own language":** luck spreads them that far 31% of the time (40% after batch 1, 7% after ten companies). Still nothing to lean on.
+- **The forecast drop** keeps its direction but shrank: -11 against the company's own average (-17 before), luck 11%. In the five new companies that give forecasts only ServiceNow showed it (4 reports).
+- "No praise at all": +2, luck 58%.
+- New tools: `own_promise()` in `tech_cards.py` reads the forecasts of Qualcomm, Intuit, ServiceNow and Adobe (ServiceNow only forecasts subscriptions, scaled up to all sales). `gather/report_prices.py tech` brought the prices of 122 tech companies that still trade; `gone_prices_for_reports.py` builds those of 105 that are gone, from the 17-year lab (good to about a day; a big one-time dividend, like VMware's, is spread over the year).
+- **Fixed on the way:** in texts with straight quotes the machine sometimes took the words between two quotes for the quote. It only touched the "trouble mentioned" clue; all tech cards were rebuilt.
+- Berkshire: only about 15 scattered releases before 2018 exist in the open copy, so its page stays at 2018 to 2026.
+
 ## How well can we call the next earnings report? (Dec 29, 2026, Kaleb's idea)
 `predict_report.py`, plan saved before the run, only facts from before each report. No Wall Street estimates: beat = sales against the company's own forecast from three months earlier.
 - **Beating the forecast:** 14 companies, 536 reports. They beat it 88% of the time, usually by 2.4%. So "will it beat" is answered best by always saying yes (91% in the test years; our formula 87%).
@@ -538,5 +548,6 @@ Kaleb wants all 246 tech companies read by hand, in batches. Batch 1: Micron, Or
 - **The first day's jump:** right 49% of the time (2,828 reports): nothing. Reports that really beat by more than usual jumped +2.5, the others -1.0, but our guess of the beat has no link with the jump (+0.02): what we can see coming, the price already knows.
 - How BIG the jump will be can be called a little (link +0.45 with the size of its last 8), not which way.
 - Three months after the best quarter of our guesses +10, after the worst +4. Seen afterwards, not planned, not tested for luck.
+- **The first real test, on companies it was not built on (batch 2, `predict_new_companies.py`): it FAILED.** Learning only from the first 14 companies and guessing Salesforce, Qualcomm, ServiceNow, Adobe and Intuit: right 52% of the time (173 reports), a coin flip, and off by 2.6 points against 2.4 for "the same as usual". Its surest quarter: 66% of 44. So the 67% above belongs to those 14 companies, not to earnings in general. Still true everywhere: they beat their own forecast 87% of the time (19 companies, 733 reports), usually by 2.2%.
 - Missing: the estimates of Wall Street, the usual meaning of "beat". That would be a new source.
 

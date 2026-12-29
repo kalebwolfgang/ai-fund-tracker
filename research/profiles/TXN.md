@@ -11,7 +11,7 @@
 | Clue | With it, next year | Without | Ahead of SPY | Reports |
 |---|---|---|---|---|
 | Words weaker than its own last 4 | +5 | +6 | 59% / 64% | 27 of 77 |
-| Trouble mentioned after a quiet stretch | +9 | +5 | 67% / 61% | 9 of 78 |
+| Trouble mentioned after a quiet stretch | +6 | +5 | 56% / 62% | 9 of 78 |
 | Beats its forecast by much less than usual | +2 | +8 | 60% / 67% | 30 of 72 |
 | Forecast means 10+ points less growth | +6 | +5 | 64% / 62% | 11 of 74 |
 | Sales growth 5+ points slower | +2 | +8 | 48% / 72% | 29 of 76 |
