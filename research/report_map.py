@@ -35,8 +35,11 @@ def after(t, i, a, b):
     return np.array([100 * (g(k + b) / g(k + a) - 1) for k in i])
 
 
+EARLY = {("GOOGL", "2012-10-18"): 0}          # sent out by accident at lunchtime, "PENDING LARRY QUOTE" and all: the same day's close already knew
+
+
 def returns(t, filed):
-    i = reaction(t, filed); r = {"first_close": [DAYS[k] if k < len(DAYS) else "" for k in i]}
+    i = reaction(t, filed); i = np.array([np.searchsorted(DAYS, f) + EARLY[(t, f)] if (t, f) in EARLY else k for k, f in zip(i, filed)]); r = {"first_close": [DAYS[k] if k < len(DAYS) else "" for k in i]}
     for n, (a, b) in {"year_before": (-253, -1), "3m_before": (-64, -1), "jump": (-1, 0), "1m": (0, 21), "3m": (0, 63), "1y": (0, 252)}.items():
         r[n] = after(t, i, a, b); r[n + "_vs_spy"] = r[n] - after("SPY", i, a, b)
     return pd.DataFrame(r)
