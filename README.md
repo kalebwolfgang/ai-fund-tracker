@@ -143,6 +143,8 @@ News comes from `collector/company_news.py`, manager numbers from `collector/man
 
 **A second account for comparison** (`collector/pair.py`, since Dec 28, 2026): two teams with half of $12,000 each, evened out every 63 trading days. One owns the 30 stocks climbing most, the other the 30 big companies that spend the most on research for what they cost. In the test it was the best of many tries (7.2 points a year ahead of SPY in 2012 to 2026, ahead in 12 of 15 years), so only what happens from here counts. It doesn't touch the account above. `research/spend_list.py` has to be run about every three months with new company reports; after 8 months without, the account stops deciding and the check turns red.
 
+**A third account** (`collector/trio.py`, since Dec 28, 2026): the same two teams with two helpers. Companies that big outlets write about a lot get a small boost, and the fifth of stocks that take the least place in managers' funds are left out. In the 2012 to 2026 test that gave 8.2 points a year ahead of SPY instead of about 7.1, and the worst 12 months were 13 points behind SPY instead of 31. The helpers were found by looking at those same years. Their list (`data/labels/company_fame.csv`) is made by `research/fame_list.py` about every three months, after new manager reports come in (mid February, May, August, November).
+
 The testing tool, the price history behind it, and a record of everything tried are in [`research/`](research/README.md). Nothing there runs on a schedule or touches the pretend account.
 
 ## Trends

@@ -119,21 +119,22 @@ def replay(rows, days, val, spy, upto):
     return own, path, waiting, line
 
 
-def build():
-    """Records the checks that are due, then plays the account. Returns docs/data/pair.json."""
-    rows, w, days, spy, qqq, ready, drops, _ = votes.load(market._read(LEDGER))
+def build(ledger=LEDGER, score=None, first=START, check=None):
+    """Records the checks that are due, then plays the account. Returns docs/data/pair.json. The third account (collector/trio.py) uses it with its own ledger, scores and check."""
+    score, check = score or scores, check or problem
+    rows, w, days, spy, qqq, ready, drops, _ = votes.load(market._read(ledger))
     raw = votes._raw(set(w["symbols"]))
-    q, n = scores(w, ready, raw)
-    why, day = problem(w, ready, n), days[ready]
+    q, n = score(w, ready, raw)
+    why, day = check(w, ready, n), days[ready]
     begin, last = min((r["date"] for r in rows), default=None), max((r["date"] for r in rows), default="")
-    if not why and day >= max(last, START):
+    if not why and day >= max(last, first):
         new = []
         for v in VERSIONS:
             mine = sorted((r for r in rows if r["version"] == v["key"]), key=lambda r: r["date"])
             if votes.due(v, [r["date"] for r in mine], begin or day, day):
                 held = {w["index"][s] for s in (mine[-1]["stocks"].split() if mine else []) if s in w["index"]}
                 new.append({"date": day, "known_at": common.COLLECTED_AT, "team": v["team"], "version": v["key"], "stocks": " ".join(w["symbols"][i] for i in choose(q[v["team"]], held))})
-        market._append(LEDGER, COLUMNS, new)
+        market._append(ledger, COLUMNS, new)
         rows += new
     val = {s: w["val"][:, j] for s, j in w["index"].items()}
     own, path, waiting, line = replay(rows, days, val, spy, day)

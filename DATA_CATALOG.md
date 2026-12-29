@@ -55,6 +55,8 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | **The three-team pretend account, the one being tested (since Dec 27, 2026)**: one row per mini-account and check, with its stocks | `data/paper/teams.csv` |
 | The second pretend account, two teams side by side, for comparison (since Dec 28, 2026): one row per small account and check, with its stocks | `data/paper/pair.csv` |
 | Shares and research spending of each owned US stock, from SEC reports. Made by hand about every three months: `research/spend_list.py` | `data/labels/company_size.csv` |
+| The third pretend account, the two teams with news and managers as helpers (since Dec 28, 2026): one row per small account and check, with its stocks | `data/paper/trio.csv` |
+| How often big outlets name each owned US stock, and its place in the funds of managers who pick. Made by hand about every three months: `research/fame_list.py` | `data/labels/company_fame.csv` |
 | How its money was split between the teams, one row each time | `data/paper/team_money.csv` |
 | The 24-vote account it grew out of: first orders, replaced before they filled | `data/paper/votes_never_filled.csv` |
 | How often each company is named inside big outlets' articles, per day (from Nov 1, 2026). The row with no ticker is the day's number of stories | `data/headlines/companies/{month}.csv` |
