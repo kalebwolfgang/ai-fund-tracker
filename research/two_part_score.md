@@ -40,4 +40,6 @@ That is **2 x 4 = 8 versions and no more.** All 8 are reported, good or bad.
 - the same direction before and after mid 2015;
 - with 8 tries, one lucky "1 in 20" is expected, so a single pass is a lead, not a find. It must then hold on the next 50 companies, untouched.
 
+**The result (December 29, 2026, 96 companies, `bucket_test.py`, table in the README):** the three business versions passed (growth speeds up together; a faster bucket means a bigger beat), about 58% to 59% right. One business version and all four stock versions failed: coin flips. The own bucket adds only about one point to what all of tech already says. So the area part can help to call a company's RESULTS, not its stock.
+
 **The parts inside one company** (Google's ads and its cloud) come after this: it needs the sales of each part, which most releases give but which have to be read out by hand.

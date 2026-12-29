@@ -580,6 +580,32 @@ CA, Twilio, First Solar, IHS Markit, Veeva, Skyworks, Atlassian, Xilinx, F5, For
 - **Atlassian from October 2016 to August 2022 was read outside our copy** (24 reports; it reported to the SEC as a foreign company then): its own files, Business Wire and GlobeNewswire. The January 2019 forecast comes from a news article, and the mood of October 2018 and October 2019 from the first words of the call. Only numbers and scores are kept (`data/labels/hand_facts.csv`). Its first three reports as a listed company (February to July 2016) are missing. While searching, news lines showed how the stock moved that day for three reports (October 2017, April and October 2019), so those three moods were not fully blind; they follow the wording.
 - Holes: IHS Markit starts with the merger of 2016. CA, IHS Markit and First Solar only forecast whole years, so their beats can't be measured. Fortinet puts forecasts in its release only since 2018. Veeva's March 2016 report is missing. Skyworks also warned on March 4, 2020, which is not in our copy.
 
+## Tech by hand, batches 8 and 9 (Dec 29, 2026)
+Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, Verisk, The Trade Desk, Verisign, Pinterest (463 reports). Batch 9: Rackspace, BMC, Datadog, Enphase, Splunk, Tripadvisor, Maxim, Roblox, CSC, Nuance (386 reports). **100 companies are read now, 96 of them tech, out of 243 on the tech list.** Moods, forecasts and buckets were saved before looking at returns; the voice notes were written after.
+- **Words still say nothing about a stock's next year:** +10 with weaker words, +12 without (1,852 of 4,607 reports; all companies but Apple and Alphabet), luck 56%. "Every company its own language": luck 35%. Forecast drop: -3.7 (452 of 2,955 reports), luck 33%. "No praise": +1, luck 78%.
+- **The earnings call held again, twice** (65% and 66%; 77% and 78% when it is surest, table below).
+- An early note with the results counts as the news day, good or bad (Microchip 10 times, Nuance 7, Vertiv, Teradata and Splunk once). The full report weeks later is then skipped, and so is the forecast in it.
+- Holes: Linear's October 2016 and Microchip's January 2010 reports are missing. No usable sales forecast for the quarter in the releases of Teradata, Verisk, Verisign, Rackspace, BMC, Tripadvisor, Roblox, CSC and Nuance. Enphase has no quote on the quarter since 2018, so its words are all zero. Pinterest forecast in rough percents until 2023. Microchip's 2012 to 2019 sales are the adjusted ones its forecasts were about.
+
+## The first bucket test: does a bucket move together? (Dec 29, 2026, Kaleb's idea)
+`bucket_test.py`, plan in `two_part_score.md`; the small open choices were saved before the first run. 8 versions, all here. 96 tech companies; only buckets with 4 or more companies at the time.
+
+| Signal from the bucket's others in the 45 days before | What it should call | Right | Same signal from outside the bucket | Better than random buckets | Before mid 2015 / since | Real? |
+|---|---|---|---|---|---|---|
+| they beat by more than usual | it beats by more than usual | 58.3% of 1,204 | 60.9% | 90 of 100 | 59.0 / 58.2 | no |
+| they beat by more than usual | its growth speeds up | 58.7% of 2,108 | 57.8% | 100 of 100 | 56.0 / 59.4 | **passed** |
+| they beat by more than usual | its stock until its own report | 49.1% of 2,051 | 47.8% | 43 of 100 | 50.2 / 48.9 | no |
+| they beat by more than usual | the bucket's next 3 months | 52.0% of 690 | 53.4% | 16 of 100 | 47.5 / 53.2 | no |
+| their growth speeds up | it beats by more than usual | 57.4% of 1,672 | 56.7% | 98 of 100 | 60.6 / 56.7 | **passed** |
+| their growth speeds up | its growth speeds up | 59.1% of 3,263 | 57.7% | 100 of 100 | 57.9 / 59.7 | **passed** |
+| their growth speeds up | its stock until its own report | 49.6% of 3,114 | 49.1% | 44 of 100 | 50.5 / 49.1 | no |
+| their growth speeds up | the bucket's next 3 months | 50.0% of 1,068 | 52.0% | 6 of 100 | 51.4 / 49.4 | no |
+
+- **Yes, tech moves together as a business.** When the first ones to report speed up, the next one does too, 59 times out of 100. Most of that is ALL of tech: companies from outside the bucket call it nearly as well (58). The own bucket adds about one point.
+- **No, it does not call the stock.** All four stock questions are coin flips, for one company and for the whole bucket. By the time the others have reported, the price has it.
+- Seen afterwards, not tested: the growth link is strongest in consumer internet (64%), storage and computers (63%) and chips (62%), and weakest in network gear (54%), business software (57%) and chip machines (45%).
+- By the plan the three passes are leads until they hold on the next 50 companies.
+
 ## How well can we call the next earnings report? (Dec 29, 2026, Kaleb's idea)
 `predict_report.py`, plan saved before the run, only facts from before each report. No Wall Street estimates: beat = sales against the company's own forecast from three months earlier.
 - **Beating the forecast:** 14 companies, 536 reports. They beat it 88% of the time, usually by 2.4%. So "will it beat" is answered best by always saying yes (91% in the test years; our formula 87%).
@@ -592,15 +618,17 @@ CA, Twilio, First Solar, IHS Markit, Veeva, Skyworks, Atlassian, Xilinx, F5, For
 
 | | More or less than usual, right | Luck does as well | Its surest quarter | Off by | "Same as usual" is off by |
 |---|---|---|---|---|---|
-| Batch 2 (5 companies, 173 reports) | 53% | 26% of the time | 70% of 44 | 2.6 points | 2.4 |
-| Batch 3 (7 companies, 164 reports) | 65% | never in 500 | 78% of 41 | 2.4 | 2.7 |
-| Batch 4 (8 companies, 237 reports) | 67% | never in 500 | 85% of 60 | 2.4 | 2.6 |
-| Batch 5 (9 companies, 295 reports) | 58% | never in 500 | 68% of 74 | 2.0 | 2.0 |
-| Batch 6 (9 companies, 274 reports) | 61% | never in 500 | 71% of 69 | 1.7 | 1.7 |
-| Batch 7 (7 companies, 274 reports) | 62% | never in 500 | 70% of 69 | 1.7 | 1.8 |
-| **All 45 new companies (1,417 reports)** | **61%** | never in 500 | **73% of 355** | 2.1 | 2.1 |
+| Batch 2 (5 companies, 173 reports) | 55% | 9% of the time | 68% of 44 | 2.6 points | 2.4 |
+| Batch 3 (7 companies, 164 reports) | 69% | never in 500 | 78% of 41 | 2.4 | 2.7 |
+| Batch 4 (8 companies, 237 reports) | 63% | never in 500 | 83% of 60 | 2.4 | 2.6 |
+| Batch 5 (9 companies, 295 reports) | 60% | never in 500 | 64% of 74 | 2.0 | 2.0 |
+| Batch 6 (9 companies, 274 reports) | 62% | never in 500 | 72% of 69 | 1.7 | 1.7 |
+| Batch 7 (7 companies, 274 reports) | 62% | never in 500 | 71% of 69 | 1.7 | 1.8 |
+| Batch 8 (7 companies, 186 reports) | 65% | never in 500 | 77% of 47 | 2.2 | 2.4 |
+| Batch 9 (4 companies, 142 reports) | 66% | never in 500 | 78% of 36 | 2.6 | 2.8 |
+| **All 56 new companies (1,745 reports)** | **62%** | never in 500 | **75% of 437** | 2.1 | 2.2 |
 
-  (The older batches move a little each time, because more companies now report just before each of them.) So the direction is real, most of all when it is sure, and it held three times in a row on companies it had never seen. It hardly helps to say by HOW MUCH. A bigger beat than usual has a small link (+0.2) with the first day's move, and the direction of that move stays a coin flip.
-- All 43 companies that give forecasts: they beat them 85% of the time (1,515 reports), usually by 2.1%.
+  (The older batches move a little each time, because more companies now report just before each of them.) So the direction is real, most of all when it is sure, and it held on seven of the eight batches it had never seen (batch 2 is the weak one). It hardly helps to say by HOW MUCH. A bigger beat than usual has a small link (+0.2) with the first day's move, and the direction of that move stays a coin flip.
+- All 70 companies that give forecasts: they beat them 85% of the time (2,502 reports), usually by 1.9%. Fitted on all of them, year by year from the past only: right 64% of 2,137 reports (61% before 2020, 66% since), 78% in its surest quarter.
 - Missing: the estimates of Wall Street, the usual meaning of "beat". That would be a new source.
 
