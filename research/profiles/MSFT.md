@@ -14,10 +14,10 @@
 ## What came before its slowdowns
 | Slowdown | First sign | How early (before the bottom) | Stock, next year vs SPY |
 |---|---|---|---|
-| Sales +19% to -17%, 2008-09 | October 2008: forecast cut, "likelihood of a continued economic slowdown" | 3 reports. In July 2008 it still said "outstanding" | see card |
-| PC slump, 2012 | January 2012: "soft PC market", "solid" instead of "strong" | 3 reports | among its 15 worst |
-| 2015-16, sales fall | January 2015: no word for the quarter at all | 3 reports | among its 15 best |
-| 18% to 2%, 2022-23 | April 2022 "do more with less", July 2022 "today's challenges" | 3 and 2 reports | |
+| Sales +19% to -17%, 2008-09 | October 2008: forecast cut, "likelihood of a continued economic slowdown" | 3 reports. In July 2008 it still said "outstanding" | +8 |
+| PC slump, 2012 | January 2012: "soft PC market", "solid" instead of "strong" | 3 reports | -20 |
+| 2015-16, sales fall | January 2015: no word for the quarter at all | 3 reports | +29 |
+| 18% to 2%, 2022-23 | April 2022 "do more with less", July 2022 "today's challenges" | 3 and 2 reports | +8 and +11 |
 
 ## The clues
 | Clue | With it, next year | Without | Reports |
