@@ -62,7 +62,7 @@ if MODE == "run":
     o = everything(); o.round(3).to_csv("trend_news_funds.csv", index=False); print(len(o), "versions | third account", line(tg))
     rn = np.array([g6(team(np.where(READ, np.random.default_rng(i).random(M)[cj], np.nan), n=10, keep=25)) for i in range(200)]); print("random tens of the read companies: middle", line(np.median(rn, 0)), "| best 5%", line(np.quantile(rn, .95, 0)))
     for w, z in o.groupby("where"):
-        a, b = z.loc[z.old_score.idxmax()], z.loc[z.new_score.idxmax()]; print(f"\n== {w}, {len(z)} versions, usual", line(z[["old", "old_score", "new", "new_score", "all", "all_score"]].median())); print("(1) best of 2012-18:", say(a), "| place later", int((z.new_score > a.new_score).sum()) + 1); print("    best of 2019-26:", say(b), "| place before", int((z.old_score > b.old_score).sum()) + 1, "| halves agree", round(z.old_score.corr(z.new_score, method="spearman"), 2))
+        a, b = z.loc[z.old_score.idxmax()], z.loc[z.new_score.idxmax()]; print(f"\n== {w}, {len(z)} versions, usual", line(z[["old", "old_score", "new", "new_score", "all", "all_score"]].median().tolist())); print("(1) best of 2012-18:", say(a), "| place later", int((z.new_score > a.new_score).sum()) + 1); print("    best of 2019-26:", say(b), "| place before", int((z.old_score > b.old_score).sum()) + 1, "| halves agree", round(z.old_score.corr(z.new_score, method="spearman"), 2))
         for k in ("trend", "news", "funds", "reports", "shape"):
             base = z[z[k] == ("-" if k != "shape" else "list")]; on = [q for q in ("shape", "trend", "news", "funds", "reports") if q != k]
             for v in [q for q in z[k].unique() if q not in ("-", "list")]:
