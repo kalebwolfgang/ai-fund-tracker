@@ -1,0 +1,12 @@
+block,on,against,pairs,points_old,score_old,points_new,score_new,worst12
+helpers,news,none,40,-0.32,0.05,1.85,0.63,9.87
+helpers,managers,none,40,0.37,0.16,2.76,0.74,6.53
+helpers,both,none,40,0.14,0.18,2.46,1.02,12.71
+winner,push,nothing,36,-0.81,-0.34,0.82,0.25,1.53
+winner,pull,nothing,36,0.08,0.06,-0.33,-0.1,-1.15
+winner,both,nothing,36,-0.82,-0.28,0.1,0.01,0.03
+split_picks,what works where,combo,72,0.62,0.28,0.47,0.23,3.89
+split_bet,winner,none,72,-0.1,-0.09,1.17,0.23,0.39
+split,0.25,0,16,-1.27,-0.22,-1.27,-0.02,3.35
+split,0.5,0,16,-2.55,-0.57,-2.58,-0.11,6.54
+split,1.0,0,4,-5.72,-2.12,-5.09,-0.68,11.58

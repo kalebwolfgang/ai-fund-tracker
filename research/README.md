@@ -393,3 +393,28 @@ The market's split, but the industry that did best gets 1.5 or 2 times its share
 | Third account's rules alone | +5.8 | +10.4 | **+8.2** | 3.3 | -13 |
 
 Random winners on the same picks: middle -0.5 / +2.3, best 5% +0.2 / +4.2. So the bet helped lately and not before 2019. Holding the combo to SPY's split takes away more than the bet gives back, because the combo's climb only works in tech.
+
+### All the ideas in one strategy (`all_together.py`, Dec 28, 2026, 9:50pm)
+
+160 mixes of the blocks found so far, always around the two-team combo. Plan saved before the run (it said 208; mixes that would have been the same twice were left out).
+
+| Average change when a block is switched on | Points 2012-18 | Score | Points 2019-26 | Score | Worst 12 months | Kept? |
+|---|---|---|---|---|---|---|
+| News and managers as helpers | +0.1 | +0.2 | +2.5 | +1.0 | 13 better | yes |
+| In SPY's split: climb only in tech, buybacks elsewhere | +0.6 | +0.3 | +0.5 | +0.2 | 4 better | yes |
+| Double bet on the 12-month winner, in the split part | -0.1 | -0.1 | +1.2 | +0.2 | same | lately only |
+| Push for the winner's stocks, in the combo | -0.8 | -0.3 | +0.8 | +0.3 | 2 better | lately only |
+| Pull-back after 4 quarters, in the combo | +0.1 | +0.1 | -0.3 | -0.1 | 1 worse | no difference |
+| Half the money in SPY's split | -2.6 | -0.6 | -2.6 | -0.1 | 7 better | a trade: calmer for less |
+
+| Points a year over SPY | 2012-18 | 2019-26 | All | Score | Ahead in | Worst 12 months |
+|---|---|---|---|---|---|---|
+| Two-team combo | +6.5 | +7.7 | +7.1 | 2.4 | 12 of 15 | -31 |
+| **Third account's rules** (combo + news + managers) | +5.8 | +10.4 | +8.2 | 3.3 | 14 | -13 |
+| Third account's rules + push for the winner | +5.1 | +11.7 | +8.5 | 3.5 | 13 | -15 |
+| 3/4 third account's rules, 1/4 split with the bet | +4.4 | +9.4 | +7.0 | 3.3 | 13 | -11 |
+| 1/2 and 1/2 | +3.1 | +8.3 | +5.8 | 3.2 | 13 | **-9** |
+
+- Best mix of 2012-18 (managers, pull-back): 61st of 160 in 2019-26, still +11.1 (2.6). The order of the mixes in the two halves agrees by 0.5.
+- The push beats 40 random "winners" in 2019-26 (+11.7, best 5% +10.2) and loses to most of them in 2012-18 (+5.1, middle +5.4). The pull-back is no better than with random ones.
+- At 0.4% a trade: third account's rules +7.2 (2.9), with a quarter in the split +6.1 (2.9).
