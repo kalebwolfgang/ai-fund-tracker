@@ -1,0 +1,69 @@
+"""The full text of the quarterly results press releases, one company at a time.
+
+The SEC's own site turned our requests away, so this reads an open copy of its daily public feed:
+huggingface.co/datasets/lfqian/sec-edgar-feed (one file a day, 1993 to now, every attachment included; public filings).
+
+  python release_text.py recent          who of our 50 filed what since the other list ends  -> data/long/reports/recent.csv
+  python release_text.py get AAPL        every results release of one company               -> data/long/reports/AAPL.csv.xz
+"""
+import html, os, re, sys, time
+from concurrent.futures import ThreadPoolExecutor
+import duckdb
+import pandas as pd
+from huggingface_hub import HfApi
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); OUT = os.path.join(ROOT, "data", "long", "reports", ""); N = "lfqian/sec-edgar-feed"
+L = pd.read_csv(os.path.join(ROOT, "data", "labels", "largest50.csv"), dtype=str); WHO = {c.zfill(10): t for t, cs in zip(L.ticker, L.ciks) for c in cs.split()}
+files = sorted(x for x in HfApi().list_repo_files(N, repo_type="dataset") if re.search(r"/\d{8}\.parquet$", x)); days = [x[-16:-8] for x in files]; at = dict(zip(days, files))
+
+
+def ask(q, tries=6):
+    for n in range(tries):
+        try:
+            db = duckdb.connect(); db.execute("install httpfs; load httpfs; set threads=4"); return db.execute(q).fetchall()
+        except Exception as e:
+            err = repr(e)[:200]; time.sleep(10 * (n + 1))
+    print("gave up", q[:160], err, flush=True); return []
+
+
+def words(t):
+    """Plain text out of a web page or typed document, table rows kept on one line."""
+    if re.search(r"<(html|div|p|table|font)\b", t, re.I):
+        t = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", " ", t); t = re.sub(r"\s+", " ", t); t = re.sub(r"(?i)</t[dh]>", " | ", t); t = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|h\d|li|table|center)>", "\n", t); t = re.sub(r"<[^>]+>", "", t)
+    t = html.unescape(t).replace("\xa0", " ").replace("\u200b", ""); t = re.sub(r"[ \t]+", " ", t); t = re.sub(r"(?:\| )+\|?", "| ", t)
+    return re.sub(r"\n\s*\n+", "\n", "\n".join(x.strip(" |") for x in t.split("\n"))).strip()
+
+
+def day_rows(day, cik):
+    q = lambda d: ask(f"""select accession, form_type, cast(filed_date as varchar), period, feed_day, documents from read_parquet('hf://datasets/{N}/{at[d]}') where form_type in ('8-K', '8-K/A') and (cik in ({cik}) or list_has_any(ciks, [{cik}]))""")
+    return q(day) if day in at else []
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True); ks = ", ".join(f"'{c}'" for c in WHO); print(len(files), "days,", days[0], "to", days[-1], flush=True)
+    if sys.argv[1] == "recent":
+        since = [d for d in days if d >= "20250701"]
+        f = lambda d: [(d, *r) for r in ask(f"select accession, cik, form_type, cast(filed_date as varchar), period from read_parquet('hf://datasets/{N}/{at[d]}') where form_type in ('8-K', '8-K/A') and (cik in ({ks}) or list_has_any(ciks, [{ks}]))")]
+        with ThreadPoolExecutor(6) as ex:
+            r = [z for x in ex.map(f, since) for z in x]
+        d = pd.DataFrame(r, columns=["feed_day", "accession", "cik", "form", "filed", "period"]); d["ticker"] = d.cik.map(WHO); d.to_csv(OUT + "recent.csv", index=False); print(len(since), len(d)); print(d.groupby("ticker").feed_day.agg(["size", "min", "max"]).to_string())
+    if sys.argv[1] == "get":
+        T = sys.argv[2]; mine = [c for c, t in WHO.items() if t == T]; ck = ", ".join(f"'{c}'" for c in mine)
+        a = pd.read_csv(OUT + "list.csv", dtype=str); a = a[a.ticker == T]; b = pd.read_csv(OUT + "recent.csv", dtype=str); b = b[b.ticker == T]
+        want = set(a.accession) | set(b.accession); near = set(b.feed_day)
+        for d in set(a.day):                       # a filing sent in the evening is in the next day's file
+            i = next((n for n, x in enumerate(days) if x >= d), None)
+            if i is not None and d >= "20010101": near |= set(days[i:i + 2])
+        t0 = time.time(); rows, seen = [], set()
+        with ThreadPoolExecutor(6) as ex:
+            got = [z for x in ex.map(lambda d: day_rows(d, ck), sorted(near)) for z in x]
+        for acc, form, filed, period, feed, docs in got:
+            if acc in seen: continue
+            seen.add(acc); docs = docs or []; cover = " ".join(words(x["text"]) for x in docs if x["text"] and str(x["type"]).upper().startswith("8-K")); items = sorted(set(re.findall(r"(?i)\bitem\s+(\d{1,2}(?:\.\d\d)?)", cover)))
+            for x in docs:
+                if x["text"] and not x["is_binary"] and (str(x["type"]).upper().startswith(("EX-99", "8-K"))):
+                    rows.append((T, acc, form, filed, period, feed, " ".join(items), x["type"], x["description"], x["filename"], words(x["text"])))
+        d = pd.DataFrame(rows, columns=["ticker", "accession", "form", "filed", "period", "feed_day", "items", "type", "description", "filename", "text"]).sort_values(["feed_day", "accession", "type"]); old = {w for w in want if any(w == s for s in seen)}
+        print(len(near), "days read,", len(seen), "filings,", len(want), "wanted,", round(time.time() - t0), "seconds"); d["chars"] = d.text.str.len()
+        res = d[d["items"].str.contains(r"2\.02|\b12\b") | ((d.filed < "2004-09-01") & d.type.str.upper().str.startswith("EX-99"))]; keep = d[d.accession.isin(res.accession)]; keep.to_csv(OUT + f"{T}.csv.xz", index=False)
+        print(keep[keep.type.str.upper().str.startswith("EX-99")][["filed", "period", "items", "type", "description", "chars"]].to_string())
