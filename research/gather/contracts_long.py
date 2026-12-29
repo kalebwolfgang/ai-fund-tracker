@@ -22,19 +22,22 @@ words = {core_name(n.replace("&", " ")).split(" ")[0] for n in names}; mine = O.
 
 
 def fetch(url):
-    """A big file that often breaks off: goes on where it stopped."""
-    size = int(requests.head(url, headers=O.UA, timeout=60).headers["Content-Length"]); open("a.zip", "wb").close()
-    for n in range(60):
+    """A big file that often breaks off: goes on where it stopped. When the site sends something else (too busy), it waits."""
+    open("a.zip", "wb").close(); size = None
+    for n in range(90):
         have = os.path.getsize("a.zip")
-        if have >= size:
+        if size and have >= size:
             return
         try:
-            with requests.get(url, headers={**O.UA, "Range": f"bytes={have}-"}, stream=True, timeout=120) as r, open("a.zip", "ab") as f:
-                assert r.status_code == 206 or have == 0
-                for b in r.iter_content(1 << 22):
-                    f.write(b)
+            with requests.get(url, headers={**O.UA, "Range": f"bytes={have}-"}, stream=True, timeout=120) as r:
+                if r.status_code != 206:
+                    print("  answer", r.status_code, r.headers.get("Content-Type"), flush=True); time.sleep(60); continue
+                size = int(r.headers["Content-Range"].split("/")[-1])
+                with open("a.zip", "ab") as f:
+                    for b in r.iter_content(1 << 22):
+                        f.write(b)
         except (requests.RequestException, OSError) as e:
-            print("  broke off at", os.path.getsize("a.zip"), "of", size, type(e).__name__, flush=True); time.sleep(10)
+            print("  broke off at", os.path.getsize("a.zip"), "of", size, type(e).__name__, flush=True); time.sleep(20)
     raise RuntimeError("never complete")
 
 
