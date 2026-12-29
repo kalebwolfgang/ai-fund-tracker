@@ -1,4 +1,4 @@
-"""Messy company names in government files -> SEC company numbers, for living and gone companies alike (Dec 28, 2026). match(names, sic=None) returns {name: (cik, ...)}; sic = only companies of these industries.
+"""Messy company names in government files -> SEC company numbers, for living and gone companies alike (Dec 28, 2026). match(names, sic=None) returns {name: (cik, ...)}; sic = only companies of these industries; loose = a first word like Amazon is enough.
 Clean the name (core_name), try it whole, then ever shorter beginnings, then without any spaces (the FDA writes Wrightmedicaltechnologyinc). Divisions that don't carry the owner's name are in HAND."""
 import os
 import re
@@ -17,7 +17,12 @@ HAND = {"200406": "ethicon|depuy|janssen|biosense webster|cordis|codman|lifescan
 GENERIC = set("american united national general first global international advanced us the new north south western eastern pacific central federal applied universal standard premier medical health healthcare systems technology technologies pharma pharmaceuticals laboratories labs scientific surgical dental bio services group solutions energy power electric engineering construction industries products design data info network communications security research associates partners management".split())
 
 
-def match(names, sic=None):
+LOOSE = set('''amazon oracle comcast cognizant visa marvell fedex citigroup citibank blackrock dell cvs aetna virtusa mastech syntel igate sapient ciber microsoft google facebook meta apple intel qualcomm nvidia paypal salesforce cisco vmware netflix adobe intuit linkedin twitter uber lyft airbnb tesla boeing honeywell caterpillar cummins deere pfizer merck amgen gilead genentech biogen regeneron
+    moderna walmart walgreens lowes nike starbucks mcdonalds verizon tmobile sprint broadcom micron sandisk symantec autodesk citrix akamai expedia priceline ebay yahoo zillow doordash instacart robinhood coinbase snowflake databricks palantir servicenow workday splunk twilio okta zoom roku spotify medtronic danaher humana cigna anthem kforce hubspot wayfair chewy carvana schlumberger halliburton
+    exxonmobil chevron conocophillips monsanto dupont corning xerox nasdaq equinix fiserv mastercard schwab barclays'''.split())
+
+
+def match(names, sic=None, loose=False):
     c = pd.read_csv(os.path.join(HERE, "..", "data", "long", "companies.csv"), dtype=str); ind = {k.lstrip("0"): int(float(s)) // 100 for k, s in zip(c.cik, c.sic.fillna("0"))}
     t = {k: tuple(x.lstrip("0") for x in v if sic is None or ind.get(x.lstrip("0"), 0) in sic) for k, v in nn.table().items()}; t = {k: v for k, v in t.items() if v}
     full = lambda q: nn.short(" ".join(nn.LONGER.get(w, w) for w in q.split())); hand = {n: (k,) for k, v in HAND.items() for n in v.split("|")}; joined = defaultdict(tuple)
@@ -36,6 +41,8 @@ def match(names, sic=None):
                     hit = t[z]; break
             if hit:
                 break
+        if not hit and loose and w and w[0] in LOOSE:                              # AMAZON DEVELOPMENT CENTER U.S. is Amazon; only for names nobody else has
+            hit = t.get(w[0], ()) or hand.get(w[0], ())
         if not hit and len(w) <= 2:
             j = "".join(w)
             for i in range(len(j), 8, -1):
