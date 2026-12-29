@@ -52,6 +52,11 @@ def results(ticker):
     return out
 
 
+def said(x):
+    """The first real quote. Texts with straight quotes (") need care: there the machine used to take the words BETWEEN two quotes."""
+    q = [a or b or c for a, b, c in re.findall(r'“([^“”]{40,1500})”|(?:said|added|stated)[:,] ?"([^"“”]{40,1500})"|"([^"“”]{40,1500}?)[,.]?" ?(?:said|commented|stated|added|noted)', x[:16000])]; q = [z for z in q if not re.search(r"Discussion and Analysis|Risk Factors|forward-looking|Reconciliation|Safe Harbor|Form 10", z)]; return q[0] if q else quotes(x, 0, 16000, 1) if "“" in x else ""
+
+
 def pick(t, tone):
     """{key: tone} -> {day: (tone, text)}; a month means its first release."""
     out = {}
@@ -115,7 +120,7 @@ def own_promise(ticker, x, past):
 def cards(ticker):
     t = pick(ibm() if ticker == "IBM" else texts(ticker, 4000) if ticker in OLD else results(ticker), table(T[ticker])); s = sec(ticker); rows = []; past = []
     for f, (tone, x) in t.items():
-        e = [q for q in s if 5 <= (pd.Timestamp(f) - q).days <= 80]; r = s[max(e)] if e else None; have = REVENUE.get((ticker, f[:7]), r[0] / 1e9 if r else money(x)); past.append(have); q = quotes(x, 0, 16000, 1); h = x[:2500]
+        e = [q for q in s if 5 <= (pd.Timestamp(f) - q).days <= 80]; r = s[max(e)] if e else None; have = REVENUE.get((ticker, f[:7]), r[0] / 1e9 if r else money(x)); past.append(have); q = said(x); h = x[:2500]
         rows.append(dict(filed=f, tone=tone, revenue=have, text_revenue=money(x), growth=100 * (r[0] / r[1] - 1) if r else np.nan, promise=own_promise(ticker, x, past) if ticker in ("QCOM", "INTU", "NOW", "ADBE") else promise(x), hard=len(re.findall(HARD, q, re.I)), headline=False, quotes=q))
     c = pd.DataFrame(rows); d = pd.to_datetime(c.filed)
     for i in c.index[c.growth.isna()]:
