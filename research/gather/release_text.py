@@ -10,7 +10,7 @@ huggingface.co/datasets/lfqian/sec-edgar-feed (one file a day, 1993 to now, ever
   python release_text.py other 2012 2014  the same for the companies outside tech of data/labels/other.csv   -> data/long/reports/other_2012_2014.csv.xz
   python release_text.py all 2010 2013   every results release of all 50 in those years      -> data/long/reports/text_2010_2013.csv.xz
 """
-import html, os, re, sys, time
+import html, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import duckdb
 import pandas as pd
@@ -18,7 +18,7 @@ from huggingface_hub import HfApi
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); OUT = os.path.join(ROOT, "data", "long", "reports", ""); N = "lfqian/sec-edgar-feed"
 TECH = len(sys.argv) > 1 and sys.argv[1] in ("tech", "other"); KIND = sys.argv[1] if TECH else "text"
-L = pd.read_csv(os.path.join(ROOT, "data", "labels", KIND + ".csv" if TECH else "largest50.csv"), dtype=str); WHO = {c.zfill(10): t for t, cs in zip(L.ticker, L.ciks) for c in cs.split()}
+L = pd.read_csv(os.path.join(ROOT, "data", "labels", KIND + ".csv" if TECH else "largest50.csv"), dtype=str); L = L[L["read"] == "1"] if TECH and "read" in L else L; WHO = {c.zfill(10): t for t, cs in zip(L.ticker, L.ciks) for c in cs.split()}
 if len(sys.argv) > 2 and sys.argv[1] == "more": M = pd.read_csv(os.path.join(ROOT, "data", "labels", "tech.csv"), dtype=str); WHO.update({c.zfill(10): t for t, cs in zip(M.ticker, M.ciks) for c in cs.split() if t == sys.argv[2]})
 files = sorted(x for x in HfApi().list_repo_files(N, repo_type="dataset") if re.search(r"/\d{8}\.parquet$", x)); days = [x[-16:-8] for x in files]; at = dict(zip(days, files))
 
@@ -74,36 +74,46 @@ if __name__ == "__main__":
         res = d[d["items"].str.contains(r"2\.02|\b12\b") | ((d.filed < "2004-09-01") & d.type.str.upper().str.startswith("EX-99"))]; keep = d[d.accession.isin(res.accession)]; keep.to_csv(OUT + f"{T}.csv.xz", index=False)
         print(keep[keep.type.str.upper().str.startswith("EX-99")][["filed", "period", "items", "type", "description", "chars"]].to_string())
     if sys.argv[1] in ("all", "tech", "other"):
-        import pyarrow.parquet as pq
+        import pyarrow as pa, pyarrow.parquet as pq
         from huggingface_hub import HfFileSystem
-        fs = HfFileSystem(); y0, y1 = sys.argv[2], sys.argv[3]; t0 = time.time(); mine = [d for d in days if y0 <= d[:4] <= y1]; done = [0]
+        fs = HfFileSystem(); y0, y1 = sys.argv[2], sys.argv[3]; t0 = time.time(); mine = [d for d in days if y0 <= d[:4] <= y1]; done = [0]; SEA = os.environ.get("SEASON", "")          # SEASON=1: only the four busy stretches of the year, SEASON=2: the other days
+        busy = lambda d: any(lo <= d[4:] <= hi for lo, hi in (("0118", "0305"), ("0414", "0512"), ("0714", "0812"), ("1014", "1112"))); mine = [d for d in mine if not SEA or busy(d) == (SEA == "1")]; TAG = {"": "", "1": "_busy", "2": "_quiet"}[SEA]
 
         def one(day):
             """Look at who filed first (small), then open only the pieces of the day's file with our companies in them."""
+            keep_ = f"/tmp/feed_{KIND}/{day}.json"; os.makedirs(os.path.dirname(keep_), exist_ok=True)          # every finished day is kept, so a stopped run goes on where it was
+            if os.path.exists(keep_): return [tuple(x) for x in json.load(open(keep_))]
             for n in range(6):
                 try:
                     out = []
                     with fs.open(f"datasets/{N}/{at[day]}", block_size=2 ** 20, cache_type="readahead") as h:
-                        f = pq.ParquetFile(h); who = f.read(columns=["cik", "ciks", "form_type"]).to_pylist(); hit = [i for i, r in enumerate(who) if r["form_type"] in ("8-K", "8-K/A") and (r["cik"] in WHO or any(c in WHO for c in r["ciks"] or []))]; lo = 0
+                        f = pq.ParquetFile(h, pre_buffer=False); who = f.read(columns=["cik", "ciks", "form_type"]).to_pylist(); hit = [i for i, r in enumerate(who) if r["form_type"] in ("8-K", "8-K/A") and (r["cik"] in WHO or any(c in WHO for c in r["ciks"] or []))]; lo = 0
                         for g in range(f.num_row_groups):
                             hi = lo + f.metadata.row_group(g).num_rows; own = [i - lo for i in hit if lo <= i < hi]; lo = hi
                             if not own: continue
-                            for r in f.read_row_group(g, columns=["accession", "form_type", "cik", "ciks", "filed_date", "period", "documents"]).take(own).to_pylist():
-                                t = WHO.get(r["cik"]) or next(WHO[c] for c in r["ciks"] if c in WHO); docs = [x for x in r["documents"] or [] if x["text"] and not x["is_binary"]]; cover = " ".join(words(x["text"]) for x in docs if str(x["type"]).upper().startswith("8-K")); items = sorted(set(re.findall(r"(?i)\bitem\s+(\d{1,2}(?:\.\d\d)?)", cover))); filed = str(r["filed_date"])
-                                if not ("2.02" in items or (filed < "2004-09-01" and set(items) & {"12", "9", "5", "7"})): continue
-                                out += [(t, r["accession"], r["form_type"], filed, r["period"], day, " ".join(items), x["type"], x["description"], x["filename"], words(x["text"])) for x in docs if str(x["type"]).upper().startswith(("EX-99", "8-K"))]
+                            need, at0 = set(own), 0
+                            for bt in f.iter_batches(batch_size=8, row_groups=[g], columns=["accession", "form_type", "cik", "ciks", "filed_date", "period", "documents"], use_threads=False):
+                                k = [i - at0 for i in range(at0, at0 + bt.num_rows) if i in need]; at0 += bt.num_rows
+                                for i in k:
+                                    b1 = bt.slice(i, 1); D1 = b1.column("documents").flatten(); ty = [str(x).upper() for x in D1.field("type").to_pylist()]; bi = D1.field("is_binary").to_pylist(); docs = [dict(type=D1.field("type")[n].as_py(), description=D1.field("description")[n].as_py(), filename=D1.field("filename")[n].as_py(), text=D1.field("text")[n].as_py()) for n in range(len(ty)) if ty[n].startswith(("EX-99", "8-K")) and not bi[n]]; docs = [x for x in docs if x["text"]]
+                                    r = {n: b1.column(n)[0].as_py() for n in ("accession", "form_type", "cik", "ciks", "filed_date", "period")}; t = WHO.get(r["cik"]) or next(WHO[c] for c in r["ciks"] if c in WHO); cover = " ".join(words(x["text"]) for x in docs if str(x["type"]).upper().startswith("8-K")); items = sorted(set(re.findall(r"(?i)\bitem\s+(\d{1,2}(?:\.\d\d)?)", cover))); filed = str(r["filed_date"])
+                                    if not ("2.02" in items or (filed < "2004-09-01" and set(items) & {"12", "9", "5", "7"})): continue
+                                    out += [(t, r["accession"], r["form_type"], filed, r["period"], day, " ".join(items), x["type"], x["description"], x["filename"], words(x["text"])) for x in docs]
+                                del bt
+                                if at0 > max(own): break
+                    json.dump(out, open(keep_ + '.part', 'w'), default=str); os.replace(keep_ + '.part', keep_)
                     done[0] += 1
                     if done[0] % 50 == 0: print(done[0], "of", len(mine), day, round(time.time() - t0), "seconds", flush=True)
                     return out
                 except Exception as e:
                     err = repr(e)[:200]; time.sleep(15 * (n + 1))
             print("gave up", day, err, flush=True); return []
-        with ThreadPoolExecutor(5) as ex:
+        with ThreadPoolExecutor(int(os.environ.get("HANDS", 5))) as ex:
             rows = [z for x in ex.map(one, mine) for z in x]
         d = pd.DataFrame(rows, columns=["ticker", "accession", "form", "filed", "period", "feed_day", "items", "type", "description", "filename", "text"]).drop_duplicates(["accession", "type", "filename"]).sort_values(["ticker", "feed_day", "accession", "type"])
         if TECH: d = d[d.type.str.upper().str.startswith("EX-99")].copy(); d["letters"] = d.text.str.len(); d["text"] = d.text.str[:30000]
-        d.to_csv(OUT + f"{KIND}_{y0}_{y1}.csv.xz", index=False); e = d[d.type.str.upper().str.startswith("EX-99")]
-        print(len(d), round(os.path.getsize(OUT + f"{KIND}_{y0}_{y1}.csv.xz") / 1e6, 1), "MB"); print(e.groupby("ticker").agg(releases=("accession", "nunique"), first=("filed", "min"), last=("filed", "max"), letters=("text", lambda s: int(s.str.len().median()))).to_string())
+        d.to_csv(OUT + f"{KIND}_{y0}_{y1}{TAG}.csv.xz", index=False); e = d[d.type.str.upper().str.startswith("EX-99")]
+        print(len(d), round(os.path.getsize(OUT + f"{KIND}_{y0}_{y1}{TAG}.csv.xz") / 1e6, 1), "MB"); print(e.groupby("ticker").agg(releases=("accession", "nunique"), first=("filed", "min"), last=("filed", "max"), letters=("text", lambda s: int(s.str.len().median()))).to_string())
     if sys.argv[1] == "more":
         T, d0, d1 = sys.argv[2:5]; ck = ", ".join(f"'{c}'" for c, t in WHO.items() if t == T); a = pd.read_csv(OUT + "list.csv", dtype=str); a = a[(a.ticker == T) & a.day.between(d0, d1)]; b = pd.read_csv(OUT + "recent.csv", dtype=str); b = b[(b.ticker == T) & b.feed_day.between(d0, d1)]; near = set(b.feed_day)
         if len(sys.argv) > 5 and sys.argv[5] == "season": near |= set(x for x in days if d0 <= x <= d1 and any(lo <= x[4:] <= hi for lo, hi in (z.split("-") for z in sys.argv[6:])))      # only the weeks in which it reports: "season 0225-0312 0520-0610"
