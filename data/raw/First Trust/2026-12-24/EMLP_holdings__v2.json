@@ -1,0 +1,569 @@
+{
+ "label": "12/24/2026",
+ "holdings": [
+  {
+   "Security Name": "Enterprise Products Partners L.P.",
+   "Identifier": "EPD",
+   "CUSIP": "293792107",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "10,000,488",
+   "Market Value": "$381,718,626.96",
+   "Weighting": "9.10%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "340,254,705",
+   "Market Value": "$340,254,705.35",
+   "Weighting": "8.11%"
+  },
+  {
+   "Security Name": "Energy Transfer LP",
+   "Identifier": "ET",
+   "CUSIP": "29273V100",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "16,864,039",
+   "Market Value": "$331,041,085.56",
+   "Weighting": "7.89%"
+  },
+  {
+   "Security Name": "MPLX LP",
+   "Identifier": "MPLX",
+   "CUSIP": "55336V100",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "3,631,671",
+   "Market Value": "$215,503,357.14",
+   "Weighting": "5.14%"
+  },
+  {
+   "Security Name": "Kinder Morgan, Inc.",
+   "Identifier": "KMI",
+   "CUSIP": "49456B101",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "4,912,233",
+   "Market Value": "$167,310,655.98",
+   "Weighting": "3.99%"
+  },
+  {
+   "Security Name": "Plains GP Holdings, L.P. (Class A)",
+   "Identifier": "PAGP",
+   "CUSIP": "72651A207",
+   "Classification": "Crude Oil Transmission",
+   "Shares / Quantity": "5,640,345",
+   "Market Value": "$148,341,073.50",
+   "Weighting": "3.54%"
+  },
+  {
+   "Security Name": "ONEOK, Inc.",
+   "Identifier": "OKE",
+   "CUSIP": "30609A109",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "1,402,837",
+   "Market Value": "$133,129,231.30",
+   "Weighting": "3.17%"
+  },
+  {
+   "Security Name": "National Fuel Gas Company",
+   "Identifier": "NFG",
+   "CUSIP": "636180101",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "1,767,487",
+   "Market Value": "$125,579,951.35",
+   "Weighting": "2.99%"
+  },
+  {
+   "Security Name": "PPL Corporation",
+   "Identifier": "PPL",
+   "CUSIP": "69351T106",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "3,401,018",
+   "Market Value": "$113,798,062.28",
+   "Weighting": "2.71%"
+  },
+  {
+   "Security Name": "Entergy Corporation",
+   "Identifier": "ETR",
+   "CUSIP": "29364G103",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "911,207",
+   "Market Value": "$97,253,123.11",
+   "Weighting": "2.32%"
+  },
+  {
+   "Security Name": "Duke Energy Corporation",
+   "Identifier": "DUK",
+   "CUSIP": "26441C204",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "702,397",
+   "Market Value": "$90,707,548.58",
+   "Weighting": "2.16%"
+  },
+  {
+   "Security Name": "CMS Energy Corporation",
+   "Identifier": "CMS",
+   "CUSIP": "125896100",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,169,589",
+   "Market Value": "$82,982,339.55",
+   "Weighting": "1.98%"
+  },
+  {
+   "Security Name": "American Electric Power Company, Inc.",
+   "Identifier": "AEP",
+   "CUSIP": "025537101",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "650,580",
+   "Market Value": "$82,448,003.40",
+   "Weighting": "1.97%"
+  },
+  {
+   "Security Name": "Sempra",
+   "Identifier": "SRE",
+   "CUSIP": "816851109",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "1,009,472",
+   "Market Value": "$80,091,508.48",
+   "Weighting": "1.91%"
+  },
+  {
+   "Security Name": "Public Service Enterprise Group Incorporated",
+   "Identifier": "PEG",
+   "CUSIP": "744573106",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,033,081",
+   "Market Value": "$78,080,261.98",
+   "Weighting": "1.86%"
+  },
+  {
+   "Security Name": "ONE Gas, Inc.",
+   "Identifier": "OGS",
+   "CUSIP": "68235P108",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "889,185",
+   "Market Value": "$76,149,803.40",
+   "Weighting": "1.81%"
+  },
+  {
+   "Security Name": "The Southern Company",
+   "Identifier": "SO",
+   "CUSIP": "842587107",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "769,604",
+   "Market Value": "$72,635,225.52",
+   "Weighting": "1.73%"
+  },
+  {
+   "Security Name": "DTE Energy Company",
+   "Identifier": "DTE",
+   "CUSIP": "233331107",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "486,897",
+   "Market Value": "$67,089,537.63",
+   "Weighting": "1.60%"
+  },
+  {
+   "Security Name": "CenterPoint Energy, Inc.",
+   "Identifier": "CNP",
+   "CUSIP": "15189T107",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,597,364",
+   "Market Value": "$65,236,345.76",
+   "Weighting": "1.55%"
+  },
+  {
+   "Security Name": "OGE Energy Corp.",
+   "Identifier": "OGE",
+   "CUSIP": "670837103",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,283,585",
+   "Market Value": "$65,116,267.05",
+   "Weighting": "1.55%"
+  },
+  {
+   "Security Name": "WEC Energy Group, Inc.",
+   "Identifier": "WEC",
+   "CUSIP": "92939U106",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "549,772",
+   "Market Value": "$64,796,127.92",
+   "Weighting": "1.54%"
+  },
+  {
+   "Security Name": "Dominion Energy, Inc.",
+   "Identifier": "D",
+   "CUSIP": "25746U109",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "943,121",
+   "Market Value": "$63,170,244.58",
+   "Weighting": "1.51%"
+  },
+  {
+   "Security Name": "Evergy, Inc.",
+   "Identifier": "EVRG",
+   "CUSIP": "30034W106",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "743,204",
+   "Market Value": "$62,889,922.48",
+   "Weighting": "1.50%"
+  },
+  {
+   "Security Name": "FirstEnergy Corp.",
+   "Identifier": "FE",
+   "CUSIP": "337932107",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,377,389",
+   "Market Value": "$63,084,416.20",
+   "Weighting": "1.50%"
+  },
+  {
+   "Security Name": "NextEra Energy, Inc.",
+   "Identifier": "NEE",
+   "CUSIP": "65339F101",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "750,467",
+   "Market Value": "$63,001,704.65",
+   "Weighting": "1.50%"
+  },
+  {
+   "Security Name": "Xcel Energy Inc.",
+   "Identifier": "XEL",
+   "CUSIP": "98389B100",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "768,385",
+   "Market Value": "$61,639,844.70",
+   "Weighting": "1.47%"
+  },
+  {
+   "Security Name": "Targa Resources Corp.",
+   "Identifier": "TRGP",
+   "CUSIP": "87612G101",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "184,073",
+   "Market Value": "$58,262,785.96",
+   "Weighting": "1.39%"
+  },
+  {
+   "Security Name": "Cheniere Energy Partners, L.P.",
+   "Identifier": "CQP",
+   "CUSIP": "16411Q101",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "904,773",
+   "Market Value": "$56,077,830.54",
+   "Weighting": "1.34%"
+  },
+  {
+   "Security Name": "SunocoCorp LLC",
+   "Identifier": "SUNC",
+   "CUSIP": "86765Q106",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "780,507",
+   "Market Value": "$52,254,943.65",
+   "Weighting": "1.25%"
+  },
+  {
+   "Security Name": "New Jersey Resources Corporation",
+   "Identifier": "NJR",
+   "CUSIP": "646025106",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "986,827",
+   "Market Value": "$51,364,345.35",
+   "Weighting": "1.22%"
+  },
+  {
+   "Security Name": "Atmos Energy Corporation",
+   "Identifier": "ATO",
+   "CUSIP": "049560105",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "292,959",
+   "Market Value": "$48,909,505.05",
+   "Weighting": "1.17%"
+  },
+  {
+   "Security Name": "IDACORP, Inc.",
+   "Identifier": "IDA",
+   "CUSIP": "451107106",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "349,740",
+   "Market Value": "$48,418,005.60",
+   "Weighting": "1.15%"
+  },
+  {
+   "Security Name": "Clearway Energy, Inc. (Class C)",
+   "Identifier": "CWEN",
+   "CUSIP": "18539C204",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,385,934",
+   "Market Value": "$46,345,632.96",
+   "Weighting": "1.10%"
+  },
+  {
+   "Security Name": "Alliant Energy Corporation",
+   "Identifier": "LNT",
+   "CUSIP": "018802108",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "628,757",
+   "Market Value": "$44,836,661.67",
+   "Weighting": "1.07%"
+  },
+  {
+   "Security Name": "Ameren Corporation",
+   "Identifier": "AEE",
+   "CUSIP": "023608102",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "402,638",
+   "Market Value": "$44,181,467.74",
+   "Weighting": "1.05%"
+  },
+  {
+   "Security Name": "Jacobs Solutions Inc.",
+   "Identifier": "J",
+   "CUSIP": "46982L108",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "279,902",
+   "Market Value": "$41,305,138.14",
+   "Weighting": "0.98%"
+  },
+  {
+   "Security Name": "Tetra Tech, Inc.",
+   "Identifier": "TTEK",
+   "CUSIP": "88162G103",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,179,646",
+   "Market Value": "$41,299,406.46",
+   "Weighting": "0.98%"
+  },
+  {
+   "Security Name": "AltaGas Ltd.",
+   "Identifier": "ALA.CN",
+   "CUSIP": "021361100",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "930,755",
+   "Market Value": "$38,091,974.16",
+   "Weighting": "0.91%"
+  },
+  {
+   "Security Name": "Sunoco LP",
+   "Identifier": "SUN",
+   "CUSIP": "86765K109",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "564,222",
+   "Market Value": "$37,769,020.68",
+   "Weighting": "0.90%"
+  },
+  {
+   "Security Name": "DT Midstream, Inc.",
+   "Identifier": "DTM",
+   "CUSIP": "23345M107",
+   "Classification": "Nat. Gas Gathering & Processing",
+   "Shares / Quantity": "283,124",
+   "Market Value": "$36,183,247.20",
+   "Weighting": "0.86%"
+  },
+  {
+   "Security Name": "Generac Holdings Inc.",
+   "Identifier": "GNRC",
+   "CUSIP": "368736104",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "130,109",
+   "Market Value": "$31,167,610.95",
+   "Weighting": "0.74%"
+  },
+  {
+   "Security Name": "Keyera Corp.",
+   "Identifier": "KEY.CN",
+   "CUSIP": "493271100",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "757,956",
+   "Market Value": "$30,031,820.03",
+   "Weighting": "0.72%"
+  },
+  {
+   "Security Name": "MasTec, Inc.",
+   "Identifier": "MTZ",
+   "CUSIP": "576323109",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "139,733",
+   "Market Value": "$26,554,859.32",
+   "Weighting": "0.63%"
+  },
+  {
+   "Security Name": "Chesapeake Utilities Corporation",
+   "Identifier": "CPK",
+   "CUSIP": "165303108",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "171,436",
+   "Market Value": "$23,040,998.40",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Cummins Inc.",
+   "Identifier": "CMI",
+   "CUSIP": "231021106",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "50,894",
+   "Market Value": "$23,234,128.88",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "PG&E Corporation",
+   "Identifier": "PCG",
+   "CUSIP": "69331C108",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "1,534,935",
+   "Market Value": "$23,039,374.35",
+   "Weighting": "0.55%"
+  },
+  {
+   "Security Name": "Archrock, Inc.",
+   "Identifier": "AROC",
+   "CUSIP": "03957W106",
+   "Classification": "Nat. Gas Gathering & Processing",
+   "Shares / Quantity": "774,026",
+   "Market Value": "$21,897,195.54",
+   "Weighting": "0.52%"
+  },
+  {
+   "Security Name": "UGI Corporation",
+   "Identifier": "UGI",
+   "CUSIP": "902681105",
+   "Classification": "Propane",
+   "Shares / Quantity": "642,179",
+   "Market Value": "$21,069,892.99",
+   "Weighting": "0.50%"
+  },
+  {
+   "Security Name": "Westlake Chemical Partners LP",
+   "Identifier": "WLKP",
+   "CUSIP": "960417103",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "1,050,812",
+   "Market Value": "$20,785,061.36",
+   "Weighting": "0.50%"
+  },
+  {
+   "Security Name": "The Williams Companies, Inc.",
+   "Identifier": "WMB",
+   "CUSIP": "969457100",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "277,559",
+   "Market Value": "$20,764,188.79",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "Cheniere Energy, Inc.",
+   "Identifier": "LNG",
+   "CUSIP": "16411R208",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "60,136",
+   "Market Value": "$18,918,785.60",
+   "Weighting": "0.45%"
+  },
+  {
+   "Security Name": "NiSource Inc.",
+   "Identifier": "NI",
+   "CUSIP": "65473P105",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "434,055",
+   "Market Value": "$18,946,500.75",
+   "Weighting": "0.45%"
+  },
+  {
+   "Security Name": "Caterpillar Inc.",
+   "Identifier": "CAT",
+   "CUSIP": "149123101",
+   "Classification": "Petroleum Product Transmission",
+   "Shares / Quantity": "19,970",
+   "Market Value": "$11,757,936.60",
+   "Weighting": "0.28%"
+  },
+  {
+   "Security Name": "Constellation Energy Corporation",
+   "Identifier": "CEG",
+   "CUSIP": "21037T109",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "38,627",
+   "Market Value": "$10,840,860.60",
+   "Weighting": "0.26%"
+  },
+  {
+   "Security Name": "Exelon Corporation",
+   "Identifier": "EXC",
+   "CUSIP": "30161N101",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "241,027",
+   "Market Value": "$10,617,239.35",
+   "Weighting": "0.25%"
+  },
+  {
+   "Security Name": "Hubbell Incorporated",
+   "Identifier": "HUBB",
+   "CUSIP": "443510607",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "23,961",
+   "Market Value": "$10,658,332.02",
+   "Weighting": "0.25%"
+  },
+  {
+   "Security Name": "Hess Midstream LP (Class A)",
+   "Identifier": "HESM",
+   "CUSIP": "428103105",
+   "Classification": "Natural Gas Transmission",
+   "Shares / Quantity": "328,974",
+   "Market Value": "$10,267,278.54",
+   "Weighting": "0.24%"
+  },
+  {
+   "Security Name": "Vistra Corp.",
+   "Identifier": "VST",
+   "CUSIP": "92840M102",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "67,009",
+   "Market Value": "$9,966,918.66",
+   "Weighting": "0.24%"
+  },
+  {
+   "Security Name": "Vertiv Holdings Co (Class A)",
+   "Identifier": "VRT",
+   "CUSIP": "92537N108",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "34,946",
+   "Market Value": "$6,484,230.30",
+   "Weighting": "0.15%"
+  },
+  {
+   "Security Name": "Quanta Services, Inc.",
+   "Identifier": "PWR",
+   "CUSIP": "74762E102",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "6,423",
+   "Market Value": "$4,289,600.55",
+   "Weighting": "0.10%"
+  },
+  {
+   "Security Name": "Iberdrola, S.A. (ADR)",
+   "Identifier": "IBDRY",
+   "CUSIP": "450737101",
+   "Classification": "Electric Power & Transmission",
+   "Shares / Quantity": "25,090",
+   "Market Value": "$2,570,470.50",
+   "Weighting": "0.06%"
+  },
+  {
+   "Security Name": "Canadian Dollar",
+   "Identifier": "$CAD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "822,115",
+   "Market Value": "$573,022.36",
+   "Weighting": "0.01%"
+  }
+ ],
+ "fund": {
+  "date": "12/28/2026",
+  "nav": 43.88,
+  "net_assets": 4188667665.0,
+  "shares": 95455000.0
+ }
+}
