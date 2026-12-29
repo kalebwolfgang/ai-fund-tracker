@@ -1,0 +1,34 @@
+name,old,old_score,new,new_score,all,all_score,won,worst12
+0 workers,4.91,2.3,6.81,2.31,5.9,3.08,12,-15.27
+0 for the price,3.96,1.14,6.4,1.24,5.23,1.63,11,-22.41
+2 the biggest companies with filings,-0.46,-0.6,-0.42,-0.26,-0.44,-0.5,6,-12.58
+"3 workers, 6 months late",4.15,1.91,7.43,2.45,5.85,2.98,12,-14.89
+"3 workers, 12 months late",2.43,1.53,6.63,2.31,4.61,2.5,11,-14.17
+"3 workers, 24 months late",2.24,1.46,7.54,2.58,4.98,2.86,11,-9.4
+"4 workers, without its 1 best stocks",3.89,1.9,5.21,1.84,4.58,2.57,12,-14.29
+"4 workers, without its 5 best stocks",3.09,1.33,4.04,1.51,3.59,2.05,11,-12.87
+"4 workers, without its 10 best stocks",1.82,0.77,2.2,0.95,2.02,1.22,10,-13.68
+"4 workers, without the 20 biggest",3.86,1.49,5.32,1.55,4.62,1.96,11,-15.69
+"4 workers, without tech",3.06,1.43,1.34,0.05,2.16,0.74,9,-16.91
+"4 workers, without staffing companies",4.98,2.12,7.14,2.38,6.1,3.09,10,-13.04
+"4 workers, SPY held in 2020",4.91,2.3,5.36,1.87,5.15,2.82,12,-15.27
+"3 for the price, 6 months late",2.21,0.7,4.35,0.84,3.32,1.0,10,-19.08
+"3 for the price, 12 months late",4.11,1.27,5.47,1.01,4.82,1.45,11,-20.8
+"3 for the price, 24 months late",3.68,1.5,5.55,1.23,4.66,1.66,8,-15.76
+"4 for the price, without its 1 best stocks",3.09,0.83,4.87,0.94,4.02,1.24,10,-21.19
+"4 for the price, without its 5 best stocks",2.35,0.62,4.12,0.77,3.27,1.0,9,-22.74
+"4 for the price, without its 10 best stocks",1.04,0.3,3.86,0.69,2.51,0.74,9,-22.77
+"4 for the price, without the 20 biggest",4.02,1.12,5.18,0.99,4.62,1.41,9,-18.66
+"4 for the price, without tech",3.42,0.92,6.09,0.9,4.81,1.2,12,-26.49
+"4 for the price, without staffing companies",3.91,1.02,7.82,1.47,5.94,1.76,11,-22.51
+"4 for the price, SPY held in 2020",3.96,1.14,3.14,0.65,3.53,1.17,11,-22.41
+"6 workers, strict names only",4.46,1.79,6.57,2.19,5.56,2.72,12,-15.22
+"6 for the price, strict names only",4.57,1.24,6.52,1.25,5.59,1.68,12,-21.94
+7 combo,6.51,2.22,7.71,1.92,7.13,2.4,12,-30.62
+7 third account's rules,5.77,2.36,10.44,2.92,8.19,3.33,14,-13.32
+7 combo + workers,6.04,2.53,7.6,2.36,6.85,2.93,12,-20.14
+7 third account's rules + workers (plain),5.52,2.63,9.36,3.36,7.52,3.75,13,-8.98
+7 third account's rules + workers (with helpers),5.38,2.53,8.91,3.32,7.21,3.69,13,-9.25
+7 combo + for the price,5.75,2.12,7.5,1.97,6.66,2.5,12,-21.94
+7 third account's rules + for the price (plain),5.24,2.11,9.27,2.78,7.33,3.11,12,-10.75
+7 third account's rules + for the price (with helpers),5.52,2.05,9.68,3.16,7.68,3.37,13,-11.65

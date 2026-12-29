@@ -448,3 +448,36 @@ Random winners on the same picks: middle -0.5 / +2.3, best 5% +0.2 / +4.2. So th
 | climb + research + shares, news + managers | +4.1 | +7.9 | +6.0 | 2.9 | 13 | -12 |
 
 It did not pass the bar set beforehand (a higher score in both halves here as well): 2012-26 is the one stretch where more teams didn't help, in the 50-year data too the gain was smallest then. Profit and cheap cost a lot in 2012-26.
+
+### Dirty data that held: who asks for H-1B workers (`gather/visas.py`, `who_is_it.py`, `gov_fda.py visas`, `break_visas.py`, Dec 28, 2026, 11pm)
+
+Kaleb's idea: messy data Wall Street overlooks or doesn't quite believe. The Labor Department publishes every company's H-1B filings (public, free, fiscal 2008 to 2026): 40 files, another layout nearly every year, 153,715 spellings of employer names, 60% or more of the workers matched to companies, living and gone. A study (Jiang, Parsons, Sun, Titman, "Undervaluing Skilled Immigrants", 2026) found such companies' stocks did better, which is why it was tried first. Plan saved before the run; known 75 days after a quarter ends.
+
+**First new source to pass the bar set beforehand.** The 30 of the 1,000 biggest companies that ask for the most workers: +4.9 a year over SPY (2012-18) and +6.8 (2019-26), score 3.1, better than 97 of 100 random teams of companies with filings in both halves; as a third team next to the combo better than 98 and 99 of 100. Two of 8 numbers were ahead of the 95 in one half or both; growth in filings was useless (-5 in 2019-26).
+
+**Attacks (list saved before the run):**
+
+| | 2012-18 | 2019-26 | All | Score |
+|---|---|---|---|---|
+| Most workers | +4.9 | +6.8 | +5.9 | 3.1 |
+| Swapped for a company of the same industry and size, 200 times: middle | +1.5 | +1.7 | +1.7 | beats 100% |
+| Against each stock's own industry ETF | +2.8 | +2.7 | +2.7 | 1.8 |
+| The biggest companies with filings instead | -0.5 | -0.4 | -0.4 | -0.5 |
+| Filings 6 / 12 / 24 months later | +4.2 / +2.4 / +2.2 | +7.4 / +6.6 / +7.5 | +5.9 / +4.6 / +5.0 | 2.5 to 3.0 |
+| Without its best 1 / 5 / 10 stocks | +3.9 / +3.1 / +1.8 | +5.2 / +4.0 / +2.2 | +4.6 / +3.6 / +2.0 | 2.6 / 2.0 / 1.2 |
+| Without tech | +3.1 | +1.3 | +2.2 | 0.7 |
+| Without staffing companies | +5.0 | +7.1 | +6.1 | 3.1 |
+| Workers for the price, without tech | +3.4 | +6.1 | +4.8 | 1.2 |
+
+Seven start days +5.6 to +6.1; one in five companies left out, 50 times: ahead in both halves every time. Alike with climb 0.12, with research 0.61.
+
+**With the rest (points a year over SPY, score):**
+
+| | 2012-18 | 2019-26 | All | Ahead in | Worst 12 months |
+|---|---|---|---|---|---|
+| Third account's rules | +5.8 (2.4) | +10.4 (2.9) | +8.2 (3.3) | 14 of 15 | -13 |
+| **+ visa team, a third of the money** | +5.5 (2.6) | +9.4 (3.4) | **+7.5 (3.7)** | 13 | **-9** |
+
+The first thing that lifts the score of the third account's rules in both halves (random companies with filings: 2.0 and 2.6).
+
+**Weak spots:** a slow number, more "what kind of company" than news, like fame; half tech; fiscal 2019 is still missing (its file is too wide for the fast reader, refetched), the test has to be run again with it; visa rules can change; the study's authors saw the years up to its end too.
