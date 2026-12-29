@@ -105,7 +105,8 @@ if __name__ == "__main__":
         print(len(d), round(os.path.getsize(OUT + f"{'tech' if TECH else 'text'}_{y0}_{y1}.csv.xz") / 1e6, 1), "MB"); print(e.groupby("ticker").agg(releases=("accession", "nunique"), first=("filed", "min"), last=("filed", "max"), letters=("text", lambda s: int(s.str.len().median()))).to_string())
     if sys.argv[1] == "more":
         T, d0, d1 = sys.argv[2:5]; ck = ", ".join(f"'{c}'" for c, t in WHO.items() if t == T); a = pd.read_csv(OUT + "list.csv", dtype=str); a = a[(a.ticker == T) & a.day.between(d0, d1)]; b = pd.read_csv(OUT + "recent.csv", dtype=str); b = b[(b.ticker == T) & b.feed_day.between(d0, d1)]; near = set(b.feed_day)
-        if len(sys.argv) > 5: near |= set(x for x in days if d0 <= x <= d1)
+        if len(sys.argv) > 5 and sys.argv[5] == "season": near |= set(x for x in days if d0 <= x <= d1 and any(lo <= x[4:] <= hi for lo, hi in (z.split("-") for z in sys.argv[6:])))      # only the weeks in which it reports: "season 0225-0312 0520-0610"
+        elif len(sys.argv) > 5: near |= set(x for x in days if d0 <= x <= d1)
         for d in set(a.day):
             i = next((n for n, x in enumerate(days) if x >= d), None); near |= set(days[i:i + 2]) if i is not None else set()
         with ThreadPoolExecutor(5) as ex:
