@@ -566,11 +566,12 @@ TE Connectivity, Workday, Snowflake, Arista, KLA, Snap, Electronic Arts, Xerox, 
 - Holes: Xerox 2019 to 2023 sales were looked up by eye (its new holding company has another SEC number). Snap stopped giving a dollar forecast in most releases after 2022. EA had left the market by the end (last report May 2026).
 
 ## Tech by hand, batch 6 (Dec 29, 2026)
-Red Hat, Synopsys, Altera, Cadence, Gen Digital (Norton, once Symantec), CrowdStrike, Citrix, NXP, Marvell, Twitter (450 reports). 66 of the 243 are read. Moods, forecasts and voice notes were saved before looking at returns.
-- **Weaker words, all companies but Apple and Alphabet:** next year +11 with, +12 without (1,396 of 3,434 reports), luck 59%. "Every company its own language": luck 42%. Forecast drop: -3 (322 of 1,837 reports), luck 46%. "No praise": -1, luck 80%. Same answer as before: nothing in the words helps with the next year of one stock.
+Red Hat, Synopsys, Altera, Cadence, Gen Digital (Norton, once Symantec), CrowdStrike, Citrix, NXP, Marvell, Twitter (473 reports). 66 of the 243 are read. Moods, forecasts and voice notes were saved before looking at returns.
+- **Weaker words, all companies but Apple and Alphabet:** next year +11 with, +12 without (1,404 of 3,453 reports), luck 54%. "Every company its own language": luck 44%. Forecast drop: -2.5 (329 of 1,855 reports), luck 54%. "No praise": -1, luck 74%. Same answer as before: nothing in the words helps with the next year of one stock.
 - **The earnings call held for the fourth time in a row** on companies it had not seen: 59%, and 70% when it is surest (table below). But the size of the beat is guessed no better than "the same as usual" in the last two batches.
 - **Every company read so far now has a bucket** (`data/labels/tech_buckets.csv`, 11 of them), and the plan for the first bucket test is written in `two_part_score.md`: 2 signals x 4 questions = 8 versions, to be run at about 100 companies, not before.
-- Holes: **Marvell is read only to March 2021.** It got a new SEC number that year; the later reports are being fetched (`release_text.py more MRVL`) and will be added. NXP reported to the SEC as a foreign company until 2019, so it starts in 2020. Red Hat gave too few forecasts in its releases to use. Twitter gave no sales forecast from 2016 to 2018. Corrected by hand: Marvell's sales in 2016 and early 2017 (it sold parts and restated), Red Hat's March 2010.
+- **Marvell since June 2021 was read on its own investor site** (it got a new SEC number, and finding 23 reports in the big daily files took over an hour). Its terms allow reading but not republishing, so only numbers and scores are kept: `data/labels/hand_facts.csv`. **From now on, when a company's reports are missing: its own investor site first, the daily files last.**
+- Holes: NXP reported to the SEC as a foreign company until 2019, so it starts in 2020. Red Hat gave too few forecasts in its releases to use. Twitter gave no sales forecast from 2016 to 2018. Corrected by hand: Marvell's sales in 2016 and early 2017 (it sold parts and restated), Red Hat's March 2010.
 
 ## How well can we call the next earnings report? (Dec 29, 2026, Kaleb's idea)
 `predict_report.py`, plan saved before the run, only facts from before each report. No Wall Street estimates: beat = sales against the company's own forecast from three months earlier.
@@ -588,8 +589,8 @@ Red Hat, Synopsys, Altera, Cadence, Gen Digital (Norton, once Symantec), CrowdSt
 | Batch 3 (7 companies, 164 reports) | 65% | never in 500 | 85% of 41 | 2.3 | 2.7 |
 | Batch 4 (8 companies, 237 reports) | 66% | never in 500 | 85% of 60 | 2.4 | 2.6 |
 | Batch 5 (9 companies, 295 reports) | 58% | never in 500 | 68% of 74 | 2.0 | 2.0 |
-| Batch 6 (9 companies, 252 reports) | 59% | never in 500 | 70% of 63 | 1.8 | 1.7 |
-| **All 38 new companies (1,121 reports)** | **60%** | never in 500 | **74% of 281** | 2.2 | 2.2 |
+| Batch 6 (9 companies, 274 reports) | 59% | never in 500 | 70% of 69 | 1.8 | 1.7 |
+| **All 38 new companies (1,143 reports)** | **60%** | never in 500 | **73% of 286** | 2.2 | 2.2 |
 
   (The older batches move a little each time, because more companies now report just before each of them.) So the direction is real, most of all when it is sure, and it held three times in a row on companies it had never seen. It hardly helps to say by HOW MUCH. A bigger beat than usual has a small link (+0.2) with the first day's move, and the direction of that move stays a coin flip.
 - All 43 companies that give forecasts: they beat them 85% of the time (1,515 reports), usually by 2.1%.
