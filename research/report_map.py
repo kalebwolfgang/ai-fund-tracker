@@ -40,3 +40,22 @@ def returns(t, filed):
     for n, (a, b) in {"year_before": (-253, -1), "3m_before": (-64, -1), "jump": (-1, 0), "1m": (0, 21), "3m": (0, 63), "1y": (0, 252)}.items():
         r[n] = after(t, i, a, b); r[n + "_vs_spy"] = r[n] - after("SPY", i, a, b)
     return pd.DataFrame(r)
+
+
+def quarterly(e):
+    """One row a results release: the attachment that announces the quarter; warnings and corrections in between are left out."""
+    x = e.copy(); h = x.text.str[:2500]; x["ok"] = h.str.contains(r"(?i)quarter|three months|fiscal year|full.year") & h.str.contains(r"(?i)results|earnings|net income|revenue|sales|profit") & (x.n > 3000) & ~x.text.str[:300].str.contains(r"(?i)slide|presentation materials|supplement(?:al)? (?:information|data|financial)|non-gaap reconciliation|restate")
+    x = x[x.ok].sort_values(["ticker", "filed", "type"]).drop_duplicates("accession"); keep = []
+    for t, g in x.groupby("ticker"):
+        last = None
+        for i, f in zip(g.index, pd.to_datetime(g.filed)):
+            if last is None or (f - last).days > 45: keep.append(i); last = f
+    return x.loc[keep]
+
+
+if __name__ == "__main__":
+    d, e = releases(); e = e.reset_index(drop=True); q = quarterly(e); out = []
+    for t, g in q.groupby("ticker"):
+        g = g.sort_values("filed"); r = returns(t, g.filed.tolist()); r.insert(0, "filed", g.filed.values); r.insert(0, "ticker", t); out.append(r)
+    m = pd.concat(out).round(1); m = m[m.jump.notna()]; m.to_csv(os.path.join(ROOT, "data", "labels", "report_returns.csv"), index=False)
+    print(len(m), "reports"); print(m.groupby("ticker").agg(n=("filed", "size"), first=("filed", "min"), last=("filed", "max"), typical_jump=("jump_vs_spy", lambda s: round(s.abs().median(), 1)), up=("jump_vs_spy", lambda s: round(100 * (s > 0).mean()))).to_string())

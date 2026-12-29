@@ -481,3 +481,12 @@ Seven start days +5.6 to +6.1; one in five companies left out, 50 times: ahead i
 The first thing that lifts the score of the third account's rules in both halves (random companies with filings: 2.0 and 2.6).
 
 **Weak spots:** a slow number, more "what kind of company" than news, like fame; half tech; fiscal 2019 is still missing (its file is too wide for the fast reader, refetched), the test has to be run again with it; visa rules can change; the study's authors saw the years up to its end too.
+
+## Company report profiles (started Dec 29, 2026)
+Kaleb's idea: every company gets its own profile, how it talks in good, normal and bad quarters and what came before its turns, with a % return next to every report. One company at a time, from the largest down.
+
+- **The texts:** the SEC's own site turned our requests away, so they come from an open copy of its public daily feed (huggingface.co/datasets/lfqian/sec-edgar-feed; its page names no licence, the filings themselves are public). `gather/release_text.py all 2010 2013` reads some years at a time; everything from 2002 to December 2026 is in `data/long/reports/text_*.csv.xz`. Two other copies only had the cover pages.
+- **Who:** the 50 largest companies that file US-style quarterly releases (`data/labels/largest50.csv`). Not possible: Saudi Aramco, Samsung, TSMC, Tencent, ASML, Roche and other foreign ones (other forms or none), SpaceX and Anthropic (too new).
+- **The return map:** `report_map.py` -> `data/labels/report_returns.csv`: 4,240 reports with the first reaction, and 1, 3 and 12 months after it, plain and against SPY, plus the run-up before. Gaps still to fix when their turn comes: Netflix, Costco, Berkshire, Tesla, Oracle, Linde.
+- **First look at the map:** after a big first rise a stock went on to do about 1 to 2 points better than its own average over 3 months, in both 2002-14 and 2015-26. After a big drop: nothing clear. Descriptive only: these 50 are today's winners, so every return in the map looks rosy, and the averages use the whole history.
+- **Apple is done** (`profiles/AAPL.md`, 95 reports read by eye). It never says a quarter was bad: in all 11 quarters with shrinking sales the headline moved to a piece that was doing well. Its four slumps in business showed 1 or 2 reports early, each time through another clue, with many false alarms. Its best and worst reports to own read almost the same. Four clues were written down to test on the other 49; Apple itself doesn't count as proof.
