@@ -436,7 +436,7 @@ Random winners on the same picks: middle -0.5 / +2.3, best 5% +0.2 / +4.2. So th
 
 **2. Shares is the best third team of the 50 years:** hardly alike with climb (-0.15) or research (0.03). Third team in the search: 22 of 151 signals lifted the pair in 1976-99, 2000-11 and 2012-25, a third of them about fewer shares. It is also the number that held outside tech in `own_etf.py`.
 
-**3. A mix built only from the best of 1976-99 fell apart:** score 5.3 then, 3.3 in 2000-11, -1.1 in 2012-25. High scores in the years you choose on mean little, ours included.
+**3. A mix built only from the best of 1976-99 fell apart:** score 6.3 in 1976-89 and 3.0 in 1990-99, still 3.3 in 2000-11, then -1.1 in 2012-25. High scores in the years you choose on mean little, ours included.
 
 **4. In our own account 2012-26, after costs:**
 
