@@ -9,5 +9,6 @@ for y in range(2011, 2027):
 out = []
 for c, z in rows.items():
     j = z[-1][2]; s = str(CO.symbol.iloc[j]); alive = CO["last"].iloc[j] >= "2026-06-01"; out.append(dict(ticker=s, name=str(CO.company.iloc[j])[:40].title(), ciks=str(int(c)), years=" ".join(str(q[0]) for q in z), best_place=min(q[1] for q in z), still_here=alive))
-d = pd.DataFrame(out).sort_values(["best_place", "ticker"]); d = d[~d.name.str.contains("Collaborative Invt")]; dup = d.ticker.duplicated(keep=False); d.loc[dup, "ticker"] = d.ticker[dup] + "_" + d.ciks[dup]
+d = pd.DataFrame(out).sort_values(["best_place", "ticker"]); d = d[~d.name.str.contains("Collaborative Invt")]; d = d[~d.ticker.isin(["VOCS", "SKIL", "MPAD"])]; dup = d.ticker.duplicated(keep=False)          # three tiny companies whose share count the lab misread as huge (found while reading, Dec 29, 2026)
+d["ticker"] = d.ticker; dup = d.ticker.duplicated(keep=False); d.loc[dup, "ticker"] = d.ticker[dup] + "_" + d.ciks[dup]
 d.to_csv(os.path.join(HERE, "..", "data", "labels", "tech.csv"), index=False); print(len(d), "companies,", (~d.still_here).sum(), "gone,", d.years.str.split().str.len().sum(), "company-years")
