@@ -613,6 +613,16 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Everything in one pot: 803,812 mixes (Dec 29, 2026, 9:20pm, Kaleb: "any other combo of all the ideas we've tried?")
+
+`everything.py`, plan saved before the run. 25 pieces (all our teams, with and without brakes, and the area rules), every set of 1 to 6 with equal money, with 4 things on top (nothing, forecast jumps, the same run longer, sales jumps with the group). List of the 500 best: `everything_best.csv`.
+
+- **280 of 803,812 (0.03%) beat K6 in points and score in both halves**, 131 of them with no deeper worst year. That is with all years known. The best: about +11 to +13, score 5.1 to 5.3 (K6: +13.1, 4.9). Pieces that come back: third account, developers' talk, news, recipe, banks.
+- **Could we have found them in advance? No.** A mix's score in 2012-18 says nothing about its score in 2019-26 (correlation -0.03). The 20 best of 2012-18 made +7.1, score 2.0 later, worse than the average of all mixes (+10.3, 2.4) and K6 (+16.8, 3.5).
+- **Walking forward:** every January from 2016 the 20 best mixes of all years before, for the next year: +8.1 a year. The average of ALL mixes: +8.0. K6: +11.9 (but K6 was found with these years known). Picking the best combo by its past is worth nothing.
+- **So what to expect:** the usual mix of our pieces made +8.8, score 3.5, 12 behind. New days will more likely look like +8 than like +13, and even the pieces were found with these years known.
+- **The pieces are the value, not the mixing.** More can only come from new information, not from new combos of the same.
+
 ## Five fixes for K6 (Dec 29, 2026, 8:50pm, Kaleb: "lets try all 5")
 
 `five_fixes.py`, plan saved before the run; one version each, all 32 mixes, luck, neighbors. Base: K6, no new jumps while hot (+13.1, 4.9, 10 behind, deepest fall 14; deepest loss of money -31%, SPY -34%).
