@@ -58,6 +58,14 @@ Kaleb: put them here first, start none of them yet. Numbers are from `research/R
 | 4. The outlook | raised, kept, cut, or no word | Fixed phrases next to numbers |
 | 5. What is new | first time "backlog", "shortage" or "price cuts" shows up | Words that weren't in the last four reports |
 
+**Every company its own profile (Kaleb, Dec 28, 2026: this is where the edge would be).** Companies don't talk alike, so nothing is compared across an industry. For each company:
+- **Its normal:** how it sounds in an ordinary quarter: good, worried and careful words, length, what it opens with, which numbers it always gives. From its own reports so far, never later ones.
+- **How it talks in good, expected and bad quarters:** its past reports sorted by what the numbers did, so "solid" can be a warning at one company and praise at another.
+- **What came before its turns:** the 1 to 4 reports before its sales or profit turned down or up.
+- **Today:** how far, and in which way, the newest report is from its normal.
+
+**The hard part:** one company has about 60 reports since 2012 and only a few real turns, too few to learn from alone. So the *normal* is each company's own, but what a *move away from normal* means is learned from all companies together (say: a number it always gave is gone, the outlook paragraph gets shorter, careful words double). A company's own past turns only count extra once it has several. A new company needs about 8 reports before it gets a profile.
+
 **Questions, in this order:** does the card say something about sales a year later? About the stock over the next 3 and 12 months, against similar stocks? Which of the five parts carries it? Do words and numbers that disagree (great numbers, worried words) mean something? Then as a team or helper.
 **Rules:** card fixed before any test; picked on 2012 to 2018, judged on 2019 to 2026; buys at the earliest the close after the report; living and gone companies; plain Python and our own word list (the best-known one, Loughran-McDonald, is free for academic research only).
 **To check first:** the SEC's site seems to refuse our GitHub computers (the share counts in `collector/sec_shares.py` never arrived). If so, only through open copies of the filings, not around the block.
