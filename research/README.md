@@ -613,6 +613,27 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Five fixes for K6 (Dec 29, 2026, 8:50pm, Kaleb: "lets try all 5")
+
+`five_fixes.py`, plan saved before the run; one version each, all 32 mixes, luck, neighbors. Base: K6, no new jumps while hot (+13.1, 4.9, 10 behind, deepest fall 14; deepest loss of money -31%, SPY -34%).
+
+| Fix | Points | Score (2012-18 / 2019-26) | Worst 12 months | Verdict |
+|---|---|---|---|---|
+| none | +13.1 | 4.9 (3.6 / 3.5) | 10 | |
+| 1 tech trailing SPY: recipe and votes money to the third account | +12.1 | 4.4 (3.7 / 3.1) | 12 | no |
+| 2 half in cash while SPY is below its 200-day average | +9.8 | 4.1 (3.1 / 2.4) | 12 | no |
+| 3 votes may not hold the recipe's ten | +12.0 | 4.3 (2.8 / 3.5) | 9 | no |
+| 4 jumps: sold 15 behind, kept past 6 months while climbing | +13.0 | 5.0 (3.6 / 3.6) | 9 | passes by a hair, no real gain |
+| 5 10% when a third of the industry confirms | +12.7 | 4.7 (3.6 / 3.3) | 12 | no |
+
+- No mix of the five beats fix 4 alone. All five together: +8.1, 3.3. Best of 2012-18 (1+4+5) made 3.1 in 2019-26, less than the base (3.5).
+- **1:** softens 2022 (-22% for -26%) but comes too late and too often: it was on 31% of the time. The same switch on other dates did as well.
+- **2:** the deepest loss of money shrinks from -31% to -25%, for 3.3 points a year. Markets turn up while it is still in cash. All in cash: +6.4, 2.5.
+- **3:** the overlap is not a flaw. Where both agree are the best picks; banning ten random stocks costs nothing (4.9), banning the shared ones does (4.3).
+- **4:** all of it comes from letting winners run; the early sale adds nothing (never cut: 5.0). Better than 84% of dealt holding times: could be luck. The deepest fall gets deeper (18 for 14).
+- **5:** only 18 of 66 jumps had the group behind them; doubling 18 others did as well (54%). 15% gives 5.0, 7.5% gives 4.7, a quarter of the industry 4.6: noise.
+- **So: K6 stays as it is.** With today's ingredients it can hardly be tuned further. The weak spot (falls together with the market) is what being fully in stocks costs.
+
 ## Report card of K6: good at, bad at (Dec 29, 2026, 8:15pm, Kaleb's question)
 
 `report_card_k6.py`, only looking. K6 with no new jumps while hot: +13.1, 4.9, 10 behind. Lead over SPY a quarter: +2.9, ahead in 78%.

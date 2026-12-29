@@ -194,3 +194,4 @@ All first looks for ideas 4 to 6 use mid-December ownership for the whole month,
 
 - **Read the reports of all 3,000+ companies** (checked on 144 more tech companies): Didn't pass: score 3.7 with all of them, same as with the first 96; the new ones alone 3.0 against 2.9 without reports. The recipe rarely buys them. Not worth it.
 - **One stock-picking rule for each area outside tech** (five helpers): health, energy and consumer failed on 2020-26. Industry held (+3.5 against its ETFs), finance nearly (+2.2). Kept as a possible shock absorber: a quarter in those two next to the tech accounts gives +8.1, score 4.0, worst 12 months 8 behind (tech alone +9.6, 4.1, 14 behind).
+- **Five fixes for K6** (tech switch, cash in weak markets, votes without the recipe's stocks, letting jumps run, double size when the industry confirms): none makes it clearly better, together they hurt (+8.1, 3.3). K6 stays as it is.
