@@ -613,6 +613,32 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Eleven new combos from what we learned (Dec 29, 2026, 4:45pm, Kaleb's idea)
+
+One version each, plan saved before the run (`fresh_combos.py`, `fresh_combos.csv`). Base = K4: half third account's rules, half Kaleb's recipe (reports read by script) with the hot stocks brake. Against SPY 2012 to 2026, points / score / worst 12 months / deepest fall (log points).
+
+| Combo | Result | |
+|---|---|---|
+| Base (K4) | +9.5 / 4.4 / 12 / 16 | |
+| **Votes: a quarter in the ten tech stocks most of our ten lists hold at once** (climb, research, recipe, seven small teams), own brake | **+10.4 / 4.8 / 12 / 15** | **kept**, better in both halves, by script and by hand |
+| Brake that slides: nothing at 15 ahead, all at 45 | +9.6 / 4.4 / 11 / 14 | a little smoother, both halves; no better score by hand |
+| Every tech team with its own brake (K2) | +9.6 / 4.4 / 12 / 15 | same |
+| Fresh reports as fifth ingredient | +9.7 / 4.2 / 12 / 17 | no |
+| Brake also in a narrow market | +9.3 / 4.3 / 13 / 16 | no |
+| Brake only once it turns | +9.2 / 3.9 / 15 / 21 | no, too late |
+| Waiting in one rule for everything outside tech | +8.9 / 4.0 / 12 / 16 | no |
+| Waiting in cheap tech (cash, buybacks) | +8.9 / 3.9 / 12 / 16 | no |
+| Waiting in cooler stocks of the same list | +8.1 / 3.7 / 14 / 18 | no: when the leaders fall the next in line fall too |
+| Cheap tech always | +7.7 / 3.4 / 17 / 20 | no: alone -1.7 a year in 2012-18 |
+| Equal risk among the teams | +6.5 / 3.0 / 12 / 17 | no |
+
+**Breaking the votes (`votes_break.py`, plan saved before).**
+- Alone with brake +13.8, score 4.5, worst 21 behind. 63% the same stocks as the recipe. Usually 4 of 10 lists agree.
+- Held: each of the ten lists left out in turn, score 4.7 to 4.9 every time; every year left out, always better than the base; brake at 20 or 30: 4.7, 4.8; the seven small lists handed to other companies: ours beats all 60 in score.
+- **Did not hold: voting by itself is no magic.** Ten random lists out of the kitchen's 4,095: the stocks with the most votes had a better score than simply holding all ten lists in 53% (2012-18) and 7% (2019-26). So the gain comes from THESE lists, which were picked with all years known, or from each list being one different ingredient. That can't be told apart on these years.
+- 15 stocks 4.5, 20 stocks 4.3. Without its five best stocks (Nvidia, Micron, AMD, AppLovin, Square) the plate is +8.8, 4.1.
+- Votes + sliding brake: +10.2 / 4.6 / 11 / 13. The fair stack (only what helped in 2012-18 goes in: votes, sliding brake, equal risk, braked small teams): 2019-26 +8.7, 2.5, worse than the base (+10.9, 3.2). Piling up more pieces doesn't help.
+
 ## Autopsy: where do our strategies break, and what repairs them? (Dec 29, 2026, 4:30pm, Kaleb's idea)
 
 "Do a couple rounds of reviews to see exactly where our strategies have been breaking." `autopsy.py` rebuilds every stock held on every day (day by day alike with the real accounts: 0.997+). New: **recipe by script** = Kaleb's recipe with the first 96 companies' reports read by the script, the way it would really run without anybody reading: +9.5, score 3.3, worst 12 months 21 behind, deepest fall 43 (by hand: +10.7, 3.7, 15, 51; falls in log points, 43 = 35% behind the high).
