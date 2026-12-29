@@ -512,3 +512,12 @@ Kaleb's idea: every company gets its own profile, how it talks in good, normal a
   - Five clues were tried, so one at 5% is close to what luck gives. Found while looking, not planned: reports with no praise at all, +16 against the company's own average (60 reports, luck 11%).
   - Berkshire's own two: the year after big buying of its own stock +5, after it stopped -14, each on 5 reports in a row.
   - Limits: these ten are today's winners, next-year returns overlap from report to report (roughly a dozen separate cases per company, not 90), and the mood was scored by one reader.
+
+## Group movements: do whole areas warn before they fall behind SPY? (Dec 29, 2026, Kaleb's idea)
+`sector_moves.py` (plan saved before the run), second look `sector_check.py`. The 1,000 biggest companies of each day, 2012 to 2026, gone ones included, in 11 areas; what is predicted is the area's ETF against SPY.
+- **Groups are steadier:** a year later an area is usually 8 points away from SPY, a single stock 19.
+- **The main test failed:** all eleven signs together (sales, profits, margins, prices, investment, new shares), the 3 worst areas against the rest: -0.5 over 12 months (luck does as well 66% of the time), -1.0 over 6 months (21%).
+- **One of 11 signs looked strong and isn't:** many new shares, -6.7. Real estate and utilities were always among its 3 worst, so it mostly says "those two trailed SPY". With each area's own average taken out: -3.7, and only -1.2 in 2012-18.
+- **Alone or all of them:** companies whose sales growth slowed by 5+ points did -2.7 against SPY in the next year when they were alone, -7.1 when most of their area slowed too (2012-18: -3.9 and -8.4; 2019-26: -1.6 and -6.1). The average company: about -4. Same direction in both halves, but not yet checked for luck.
+- **Tech by itself** was behind SPY in only 20% of the 12-month stretches, so there are few bad spells to learn from. After its weakest signs it did better (+15), not worse (+6): the same direction as "weaker words" at Google.
+- **Next: many more tech reports.** `tech_list.py` -> `data/labels/tech.csv`: the 100 biggest tech companies at the start of every year 2011 to 2026, 246 in all, 100 of them gone since. Texts: `gather/release_text.py tech 2010 2012` and so on -> `data/long/reports/tech_*.csv.xz`.
