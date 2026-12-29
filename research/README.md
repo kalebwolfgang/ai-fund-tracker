@@ -480,7 +480,19 @@ Seven start days +5.6 to +6.1; one in five companies left out, 50 times: ahead i
 
 The first thing that lifts the score of the third account's rules in both halves (random companies with filings: 2.0 and 2.6).
 
-**Weak spots:** a slow number, more "what kind of company" than news, like fame; half tech; fiscal 2019 is still missing (its file is too wide for the fast reader, refetched), the test has to be run again with it; visa rules can change; the study's authors saw the years up to its end too.
+**Weak spots:** a slow number, more "what kind of company" than news, like fame; half tech; fiscal 2019 was missing at first (see the rerun below); visa rules can change; the study's authors saw the years up to its end too.
+
+**Rerun with fiscal 2019 (Dec 29, 2026, nothing else changed):** it holds. The tables above are the first run; the full one gives:
+
+| | 2012-18 | 2019-26 | All (score) | Ahead in | Worst 12 months |
+|---|---|---|---|---|---|
+| Most workers | +4.9 | +7.0 | +6.0 (3.2) | 12 of 15 | -16 |
+| Against each stock's own industry ETF | +2.8 | +2.5 | +2.6 (1.8) | | |
+| Without its best 5 / 10 stocks | +2.4 / +1.6 | +3.9 / +2.8 | +3.2 (1.7) / +2.2 (1.3) | 11 / 10 | -16 / -18 |
+| Without tech | +3.1 | +0.9 | +1.9 (0.7) | 9 | -16 |
+| Third account's rules + visa team | +5.5 | +9.4 | **+7.5 (3.7)** | 13 of 15 | -10 |
+
+Same-industry-and-size swaps: middle +1.9, beaten 100% of the time. Third account's rules + random companies with filings: score 2.7 (best 5%: 3.2). A little weaker without its best five stocks and without tech than in the first run: it leans on tech.
 
 ## Company report profiles (started Dec 29, 2026)
 Kaleb's idea: every company gets its own profile, how it talks in good, normal and bad quarters and what came before its turns, with a % return next to every report. One company at a time, from the largest down.
