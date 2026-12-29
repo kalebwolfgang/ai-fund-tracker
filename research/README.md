@@ -613,6 +613,54 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## The kitchen: every data bucket as an ingredient (Dec 29, 2026, 3:30pm, Kaleb's idea)
+The dream: +10 points a year over SPY, score above 3.5, never more than 5 points behind over 12 months. `kitchen.py` (plan saved before any run), `kitchen2.py` and `kitchen_more.py` (written after the searches). No visas, no contracts. 8,190 mixes. Tech = the 100 biggest tech companies of that day, 10 stocks; big = the 1,000 biggest, 30 stocks.
+
+**1. Are the hand-read reports worth it? In tech yes, for all 3,000 no.**
+- Kaleb's recipe without reports +10.0 (2.9), worst 12 months -30; with a quarter of the read companies +10.0 (2.9), -27; half +9.6 (3.1), -23; three quarters +10.3 (3.4), -19; all +10.7 (3.7), -15. More reading, better every step.
+- It is the three NUMBERS together (last beat, growth speeding up, what the forecast asks for). Each alone: 2.7 to 3.1. The words alone: 2.7. So the mood reading can be dropped.
+- Numbers a script has for everyone (sales speeding up, sales growth, profit up, how the stock took the report) don't replace them: 2.3 to 2.8. The difference is the company's own forecast, which is only in the release.
+- In the 1,000 biggest the script's report numbers add nothing (2.1 without, 1.1 to 2.2 with). Not tested outside tech: numbers from the releases themselves.
+- 35% of the fair tech list is still unread.
+
+**2. The cusp: no edge in being early.** A tech stock above its 200-day average for under a month, 1 to 3, 3 to 6, 6 to 12 months or over a year: next 3 months against XLK between -2 and +1 in every group. Young trends with sales speeding up, funds buying, a well-taken report or more news than usual did no better in both halves. What helped in both halves: old trends (over 6 months) whose neighbours are up too (+0.5 / +2.6 over the next year against -3.2 / -2.5 without).
+
+**3. Which ingredients earn their place (average change in score, 2012-18 / 2019-26):**
+
+| | Tech | Big |
+|---|---|---|
+| trend (200-day average) | +0.47 / +0.20 | +0.26 / +0.15 |
+| climb | +0.40 / +0.08 | +0.18 / +0.25 |
+| sales speeding up | +0.50 / +0.13 | +0.47 / +0.31 |
+| operating profit up | +0.54 / +0.09 | +0.33 / +0.43 |
+| research spending | +0.37 / +0.12 | +0.77 / +0.14 |
+| news | +0.24 / +0.30 | +0.32 / +0.51 |
+| developers talking | +0.45 / +0.19 | +0.76 / +0.14 |
+| funds | +0.08 / -0.03 | +0.30 / +0.27 |
+| how it took its report | -0.03 / -0.09 | +0.17 / -0.43 |
+| shares, buybacks | -0.42 / +0.03 | -0.20 / -0.13 |
+| insiders | -0.09 / +0.02 | -0.60 / -0.22 |
+| calm stocks | -0.72 / -0.58 | -0.08 / -1.87 |
+
+- Seven of twelve help in both kitchens and both halves. Picking the single best mix is worth little: the best 20 of 2012-18 made +10.1 later (all mixes +6.7), the best 20 of 2019-26 had made +4.6 (all +5.3).
+- Highest of 4,095: trend + speeding + profit + research + shares + insiders, +15.5, score 3.9, worst -11. That is the winner of 4,095 tries, so not a forecast. Made-up ingredients (4 full searches): best score 2.8 to 3.4, best points 11.9 to 13.0. High points alone come easily by luck, a high score doesn't.
+
+**4. Dishes (points, score, worst 12 months):**
+
+| | No valve | Swing limit 8% |
+|---|---|---|
+| Third account's rules | +8.2 (3.3), -13 | +6.4 (3.6), -10 |
+| Kaleb's recipe | +10.7 (3.7), -15 | +7.6 (3.8), -11 |
+| Third + Kaleb's | +9.6 (4.1), -14 | +7.6 (4.1), -11 |
+| **Third + Kaleb's + seven small tech teams, one per ingredient** | **+10.2 (4.1), -16** | +7.9 (4.0), -10 |
+| Third + Kaleb's + 50 mixes chosen on the other half | +9.2 (4.0), -12 | +7.6 (4.1), -8 |
+| Third + 50 mixes chosen on the other half | +8.3 (3.6), -11 | +6.8 (3.7), **-7** |
+| Pure hindsight: third + the best 50 mixes | +10.4 (4.3), -11 | +8.3 (4.4), -8 |
+
+- **Two of the three wishes are met on paper, all three at once are not,** not even with hindsight. +10 a year with a score of 3.5 normally means a worst 12 months of about -17; for -5 the score has to be about 6.
+- Swing limit (put part in SPY when the dish swings more than 8% a year around it): takes 3 to 6 points off the worst year and 2 to 3 off the return, score about the same. It did not lift the score in both halves, so by the saved rule it is a trade, not an improvement. Leaving when the dish itself trails: worse.
+- To get closer: an ingredient that works OUTSIDE tech or at other times. Everything good so far fails together.
+
 ## Kaleb's recipe: trend + news + funds + report scores (Dec 29, 2026, 3pm)
 No visas, no contracts. Kaleb doesn't trust the visa edge: it won't last, it is mostly big tech, and it is a link, not a cause. Our own test agrees in part: filings a year old work as well, so it says what kind of company it is, not what is happening. Every plan was saved before its run.
 
