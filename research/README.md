@@ -613,6 +613,26 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Looking back: could we see memory chips coming? (Dec 29, 2026, 5pm, Kaleb's question)
+
+Kaleb: the best stocks are companies that are great at something, and then the world changes so that it is suddenly worth far more. Can our data show that? `lookback_memory.py`; one case picked because it went up, so it teaches, it proves nothing.
+
+Times SPY since January 2025: Micron 1.4 in June 2025, 2.3 in October, 10.6 at the top in June 2026, 6.1 in November. Western Digital 1.3, 2.8, 10.6, 5.0. Seagate 1.6, 2.6, 8.2, 4.4.
+
+| When | What our data said |
+|---|---|
+| 2024 to mid 2025 | Business getting better every quarter: place in profit on assets among the 1,000 biggest, Western Digital 8 -> 28 -> 62, Seagate 18 -> 73 -> 92, Micron 7 -> 18 -> 52 (June 2024, December 2024, June 2025). Quiet, nobody in the news |
+| June, July 2025 | All three among the strongest against their own 200-day line, together |
+| August, September 2025 | Our climb list buys Western Digital, then Micron |
+| October 2025 | News about all three far above their usual (96 to 99 of 100) |
+| Nov, Dec 2025 | People on Hacker News talk about RAM and DRAM about twice as much. Micron forecasts +132% sales after +57% (Dec 17): from the next day it still did 4.2 times SPY to the top. Kaleb's recipe buys Micron |
+| 2026 | Big managers pile in. Other companies' reports complain of memory being short or dear: 2% of them until the end of 2025, 9% at the end of 2026. Too late |
+
+- **What came early: the business getting better, then several companies of one kind climbing together. Late: managers, other companies' complaints. Never: funds (they were cutting), company insiders (they sold).**
+- **"Great company" by today's numbers would have missed it:** in 2024 Micron and Western Digital were among the worst tenth in profit on assets and margins. The change counts more than the level.
+- **SanDisk was missed for a year:** our list wants a year of prices after a spin-off (Feb 2025), so it came in February 2026, after 11 times SPY.
+- **How common is such a take-off?** A company's own forecast of +30% or more, at least 20 points above the growth just reported: 66 times in all read tech reports since 2010, 38 companies (`lookback_takeoffs.csv`). Next 12 months against SPY: ahead in 61%, middle +9, average +33, 7 of 54 more than doubled against it, all from four companies (AMD and Nvidia late 2019, Nvidia three times in 2023, Lumentum May 2025, Credo June 2025). Some are only takeovers (Synopsys, Synnex). The bars were set after looking at Micron, so this is a lead, not a test. The five since June 2026 all fell: late in a boom it does not help.
+
 ## Eleven new combos from what we learned (Dec 29, 2026, 4:45pm, Kaleb's idea)
 
 One version each, plan saved before the run (`fresh_combos.py`, `fresh_combos.csv`). Base = K4: half third account's rules, half Kaleb's recipe (reports read by script) with the hot stocks brake. Against SPY 2012 to 2026, points / score / worst 12 months / deepest fall (log points).

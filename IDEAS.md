@@ -40,6 +40,11 @@ Kaleb: put them here first, start none of them yet. Numbers are from `research/R
 | **B. The calm mix** (half the third account's rules, half SPY's own split with the best stocks of each industry, double bet on the industry that led for 12 months, back to normal after 4 quarters in a row) | +5.8, score 3.2, worst 12 months 9 behind | Earns less. The double bet only helped since 2019 |
 | **C. Climb + research + companies shrinking their number of shares** | Best of 50 years (1976 to 2025, before costs): +5.3, score 3.2, ahead in all four stretches. In our own account +5.5, score 2.2 | Did not beat the plain combo in 2012 to 2026 |
 
+### Good company meets a changing world (Kaleb's idea, Dec 29, 2026, not started)
+
+"The best returns are a company that is really good at something, and then the world changes so that it is worth far more."
+Two scores: **how good, and getting better** (profit on assets, margins against its own kind, growth without new shares, keeps its own forecasts, cash; the change counts at least as much as the level) and **tailwind** of a small business area (several companies of one kind speeding up and climbing at once, forecasts jumping, news above usual). Buy where both are high, leave with the hot stocks brake. Needs finer areas than SIC codes (memory, storage, optics, power) and new companies let in sooner than after a year. See "Looking back: could we see memory chips coming?" in `research/README.md`.
+
 ### Messy data to try next
 
 | Source | Why it could work | To check first |
