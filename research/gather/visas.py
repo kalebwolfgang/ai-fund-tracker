@@ -29,8 +29,20 @@ def pick(cols, *pats, no=None):
 def one(url, mine, core_name):
     from python_calamine import CalamineWorkbook
     f = "a" + os.path.splitext(url)[1]; r = requests.get(url, headers=UA, timeout=900); r.raise_for_status(); open(f, "wb").write(r.content); parts = []
-    for s in CalamineWorkbook.from_path(f).sheet_names:
-        rows = CalamineWorkbook.from_path(f).get_sheet_by_name(s).to_python()
+    def sheets():
+        try:
+            for s in CalamineWorkbook.from_path(f).sheet_names:
+                yield s, CalamineWorkbook.from_path(f).get_sheet_by_name(s).to_python()
+        except Exception as e:                                   # fiscal 2019 says it has 172 million cells: read it row by row
+            print("   slow way:", repr(e)[:120], flush=True); import openpyxl
+            for w in openpyxl.load_workbook(f, read_only=True).worksheets:
+                w.reset_dimensions(); rows = []
+                for r in w.iter_rows(values_only=True):
+                    if not any(x is not None for x in r[:12]):
+                        break
+                    rows.append(["" if x is None else x for x in r])
+                n = len(rows[0]) if rows else 0; yield w.title, [(r + [""] * n)[:n] for r in rows]
+    for s, rows in sheets():
         if len(rows) < 1000:
             continue
         head = [re.sub(r"\W+", "_", str(x)).strip("_") for x in rows[0]]; d = pd.DataFrame(rows[1:], columns=head); del rows; c = list(d.columns)
@@ -50,8 +62,8 @@ def one(url, mine, core_name):
 if __name__ == "__main__":
     lca, every = links(); print(len(every), "files on the page,", len(lca), "of them H-1B"); [print(" ", x) for x in (lca if sys.argv[1] == "get" else every)]
     if sys.argv[1] == "get":
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "python-calamine"], check=True); from collector.headlines import core_name; from contracts_long import mine; k = int(sys.argv[2]); out = []
-        for u in lca[k::4]:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "python-calamine"], check=True); from collector.headlines import core_name; from contracts_long import mine; k = sys.argv[2]; out = []
+        for u in (lca[int(k)::4] if k.isdigit() else [x for x in lca if k in x]):
             print(u, flush=True)
             try:
                 x = one(u, mine, core_name)
