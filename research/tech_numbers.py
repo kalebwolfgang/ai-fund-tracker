@@ -18,12 +18,22 @@ def num(q):
 OUT = ROOT + "/data/labels/report_numbers/"; os.makedirs(OUT, exist_ok=True)
 AM = r"\$ ?(\d[\d,.]*\d|\d) ?(billion|million|B\b|M\b|bn\b|mm\b)?"; LOOK = r"(?i)outlook|guidance|expect|anticipat|forecast|estimat|project|target|in the range|to be between|will be|looking (?:ahead|forward)|currently see|goal"; YEAR = r"(?i)full[- ]?(?:fiscal )?year|fiscal year 20|fiscal 20\d\d (?:revenue|net|sales|to)|for (?:the )?(?:fiscal |calendar )?(?:year )?20\d\d\b|annual|for the year|fiscal year(?! 20\d\d (?:first|second|third|fourth))|twelve months|FY ?20?\d\d(?! ?Q)"
 QTR = r"(?i)(?:first|second|third|fourth|next|current|march|june|september|december|coming|january|april|july|october|november|february|may|august)[- ](?:fiscal )?(?:20\d\d )?quarter|Q[1-4]|[1-4]Q|quarter (?:of|ending|ended)|three months ending"; OLD_ = r"(?i)previous|prior|compared (?:to|with)|versus|exceed|above (?:the|our)|within (?:the|our)|met |midpoint of (?:our|the)|high[- ]end|low[- ]end|was (?:between|in)|our guidance of|guidance range of|issued on|provided (?:on|in)"
-EXTRA = {"AVT": lambda x, past: avnet(x)}           # special ways of one company: {ticker: function(text, past)}; filled below after reading
+EXTRA = {"AVT": lambda x, past: avnet(x), "QCOM": lambda x, past: qualcomm(x), "MSI": lambda x, past: motorola(x, past)}           # special ways of one company: {ticker: function(text, past)}; filled below after reading
 
 
 def avnet(x):
     """Avnet gives its two halves (EM and TS), and only sometimes the whole."""
     x = re.sub(r"\s+", " ", x); g = lambda p: (lambda m: (num(m[1]) + num(m[2])) / 2 if m else np.nan)(re.search(p + r"[^$]{0,60}\$ ?([\d.]+) billion (?:to|and|-) \$ ?([\d.]+) billion", x)); t = g(r"(?i)(?:Avnet|consolidated|total|enterprise) (?:consolidated )?sales are"); e, s_ = g(r"EM sales are"), g(r"TS sales are"); return t if t == t else e + s_ if e == e and s_ == s_ else None
+
+
+def qualcomm(x):
+    """Its table shows the old quarter first and then the range it expects."""
+    m = re.search(r"Estimates ?(?:\(?\d\)?)? ?Revenues? (?:\$ ?[\d.]+ ?B )?\$ ?([\d.]+) ?B? ?(?:-|–|to) ?\$ ?([\d.]+) ?B", re.sub(r"\s+", " ", x.replace("|", " "))); return (num(m[1]) + num(m[2])) / 2 if m else None
+
+
+def motorola(x, past):
+    """It only gives growth against the same quarter a year ago."""
+    m = re.search(r"(?i)(?:first|second|third|fourth)[- ]quarter 20\d\d[^.]{0,140}?(?:revenue|sales)[^.]{0,60}?(growth|increase|up|decline|decrease|down)[^.\d]{0,40}(\d+(?:\.\d+)?)(?: ?(?:to|-|–|and) ?(\d+(?:\.\d+)?))? ?(?:percent|%)", re.sub(r"\s+", " ", x)); return past[-4] * (1 + (float(m[2]) + float(m[3] or m[2])) / 200 * (-1 if re.match("(?i)decl|decr|down", m[1]) else 1)) if m and len(past) >= 4 and past[-4] == past[-4] else None
 
 
 def forecast(ticker, x, past, last):
@@ -35,20 +45,22 @@ def forecast(ticker, x, past, last):
     if not now == now or not now > 0: return np.nan
     x = re.sub(r"\s+", " ", x.replace("|", " ")); best = []
     for m in re.finditer(r"(?i)\b(?:net )?(?:revenues?|sales)\b", x):
-        back, fwd = x[max(0, m.start() - 330):m.start()], x[m.end():m.end() + 190]; k = re.search(AM + r"(?:(?:,? ?(?:to|and|-|–|—|through) ?(?:approximately |about )?\$? ?| \$ ?)(\d[\d,.]*\d|\d) ?(billion|million|B\b|M\b|bn\b|mm\b|percent|%)?)?(?:,? ?(?:plus or minus|\+ ?/ ?-|±|\+ or -))?", fwd)
+        back, fwd = x[max(0, m.start() - 330):m.start()], x[m.end():m.end() + 190]; k = re.search(AM + r"(?:(?:,? ?(?:to|and|-|–|—|through) ?(?:approximately |about )?\$? ?| ?\$ ?)(\d[\d,.]*\d|\d) ?(billion|million|B\b|M\b|bn\b|mm\b|percent|%)?)?(?:,? ?(?:plus or minus|\+ ?/ ?-|±|\+ or -))?", fwd)
         if not k: continue
-        if re.search(r"(?i)\b(?:earnings|EPS|margin|expenses?|income|EBITDA|tax|cash)\b", fwd[:k.start()]): continue
-        near = back[-330:] + m[0] + fwd[:k.end() + 60]; look = re.search(LOOK, back[-230:] + m[0] + fwd[:k.start()])
+        if not k[3] and re.search(r"(?:plus or minus|\+ ?/ ?-|±|\+ or -)\s*$", k[0]) or not k[3] and re.search(r"(?i)(?:guidance|outlook|target) (?:is |of |for )|(?:is|are) expected to be|we expect", fwd[:k.start()]): k = [k[0], k[1], k[2], k[1], k[2]]; st = fwd.index(k[0]); en = st + len(k[0])
+        else: st, en = k.start(), k.end(); k = [k[i] for i in range(5)]
+        if re.search(r"(?i)\b(?:earnings|EPS|margin|expenses?|income|EBITDA|tax|cash)\b", fwd[:st]): continue
+        near = back[-330:] + m[0] + fwd[:en + 60]; look = re.search(LOOK, back[-230:] + m[0] + fwd[:st])
         if not look: continue
-        unit = (k[2] or k[4] or ("b" if re.search(r"(?i)in billions|\$B\b", back[-120:] + fwd[:k.start()]) else "")).lower(); a, b = num(k[1]), num(k[3]) if k[3] else np.nan; sc = 1 if unit[:1] == "b" else .001; a_ = a * (1 if (k[2] or "").lower()[:1] == "b" else sc); 
+        unit = (k[2] or k[4] or ("b" if re.search(r"(?i)in billions|\$B\b", back[-120:] + fwd[:st]) else "")).lower(); a, b = num(k[1]), num(k[3]) if k[3] else np.nan; sc = 1 if unit[:1] == "b" else .001; a_ = a * (1 if (k[2] or "").lower()[:1] == "b" else sc); 
         if (k[4] or "") in ("percent", "%"): b = np.nan
         v = (a_ + b * sc) / 2 if b == b and .7 < b * sc / max(a_, 1e-9) < 1.5 else a_
         if not .6 < v / now < 1.6: continue
         if abs(v / now - 1) < .0006 and b != b: continue          # that is this quarter's own number
-        if b != b and (abs(v / now - 1) < .02 or not re.search(LOOK, back[-75:] + m[0] + fwd[:k.start()])): continue          # a single amount must be a forecast in so many words
-        s = 0; w3 = back[-26:].lower(); s += 4 if re.search(r"total\s*(?:gaap |net )?$", w3) else 1 if re.search(r"total|consolidated|enterprise|company", w3) else 0; s -= 2 if last == last and abs(v / last - 1) < .002 and re.search(OLD_, near) else 0; s -= 6 if re.search(r"subscription|recurring|dayforce|strategic|asc 605|non-gaap|product|licen[sc]e|services?|segment|cloud|software|components|solutions|hardware|maintenance|support|royalt\w*|international|wireless|core|float\w*|\bEM|\bTS|devices|systems|materials|excluding float", w3) and not re.search(r"total|consolidated", w3) else 0; s += 3 if b == b else 0; s += 2 if re.search(QTR, near[-420:]) else 0; s -= 4 if re.search(YEAR, back[-90:] + m[0] + fwd[:k.start()]) and not re.search(QTR, back[-90:] + m[0] + fwd[:k.start()]) else 0; s -= 3 if re.search(OLD_, back[-60:] + m[0] + fwd[:k.start()]) else 0; s += 1 if m.start() > len(x) * .03 else 0; s -= 3 if re.search(r"(?i)\b(?:was|were|totaled|increased|decreased|grew|declined|reported)\b", fwd[:k.start()]) else 0; s += 1 if re.search(r"(?i)outlook|guidance", back) else 0; best.append((s, -m.start(), v))
+        if b != b and (abs(v / now - 1) < .02 or not re.search(LOOK, back[-75:] + m[0] + fwd[:st])): continue          # a single amount must be a forecast in so many words
+        s = 0; w3 = back[-26:].lower(); s += 4 if re.search(r"total\s*(?:gaap |net )?$", w3) else 1 if re.search(r"total|consolidated|enterprise|company", w3) else 0; s -= 2 if last == last and abs(v / last - 1) < .002 and re.search(OLD_, near) else 0; s -= 6 if re.search(r"subscription|recurring|dayforce|strategic|asc 605|non-gaap\s*$|product|licen[sc]e|services?|segment|cloud|software|components|solutions|hardware|maintenance|support|royalt\w*|international|wireless|core|float\w*|\bEM|\bTS|devices|systems|materials|excluding float", w3) and not re.search(r"total|consolidated", w3) else 0; s += 3 if b == b else 0; s += 2 if re.search(QTR, near[-420:]) else 0; s -= 4 if re.search(YEAR, back[-90:] + m[0] + fwd[:st]) and not re.search(QTR, back[-90:] + m[0] + fwd[:st]) else 0; s -= 3 if re.search(OLD_, back[-60:] + m[0] + fwd[:st]) else 0; s += 1 if m.start() > len(x) * .03 else 0; s -= 3 if re.search(r"(?i)\b(?:was|were|totaled|increased|decreased|grew|declined|reported)\b", fwd[:st]) else 0; s += 1 if re.search(r"(?i)outlook|guidance", back) else 0; best.append((s, -m.start(), v))
     best = [z for z in best if z[0] >= 2]
-    if best: return max(best)[2]
+    if best and max(best)[0] > 3: return max(best)[2]
     for m in re.finditer(r"(?i)\b(?:net )?(?:revenues?|sales)\b[^.$]{0,110}?(?:(up|increase|grow\w*|down|decrease|decline)[^.$%]{0,40})?(-?\d+(?:\.\d+)?) ?(?:%|percent)?(?: ?(?:to|and|-|–) ?(-?\d+(?:\.\d+)?))? ?(?:%|percent)[^.]{0,80}", x):
         z = x[max(0, m.start() - 160):m.end()]
         if not re.search(LOOK, x[max(0, m.start() - 160):m.start(2)]) or re.search(YEAR, x[max(0, m.start() - 90):m.end()]) or not re.search(QTR + "|(?i)sequential".replace("(?i)", ""), z): continue
@@ -57,7 +69,7 @@ def forecast(ticker, x, past, last):
         elif re.search(r"(?i)year[- ]over[- ]year|from (?:a|the) (?:same|year)|prior[- ]year|year[- ]ago|last year|compared (?:to|with)", z) and len(past) >= 4 and past[-4] == past[-4]: v = past[-4] * (1 + g / 100)
         else: continue
         if .6 < v / now < 1.6: return v
-    return np.nan
+    return max(best)[2] if best else np.nan
 
 
 HEAD = r"(?i)\b(?:reports?|announces?|delivers?|posts?|achieves?|results|releases?|reported)\b"

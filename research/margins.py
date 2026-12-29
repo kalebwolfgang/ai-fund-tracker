@@ -4,7 +4,9 @@ STATES of a company, from its newest quarter in the SEC's numbers (all 1,000 big
   S   sales growth at least 10 points above the quarter before, and 15% or more
   M   operating margin at least 5 points above the same quarter a year ago, and 10% or more now       MM  at least 15 points above, and 20% or more now
   F   its own forecast means growth at least 10 points above what it just had (only tech companies whose reports we read)
-KINDS (7)    S | M | MM | S+M | F | F+M | S+MM
+  G   it forecasts a gross margin at least 4 points above its forecast of the quarter before (margin_forecast.py; rare, 49 companies give one; added Dec 29, 5:45pm, after the first run was thrown out)
+KINDS (8)    S | M | MM | S+M | F | F+M | S+MM | G
+  SECOND RUN: the first one had cut industry codes (everything counted as one area) and a reader that missed Micron's forecasts. Thrown out; same plan.
 GROUP (5)    no waiting | at least 2 of its 8 neighbors show S, M or F too | at least 4 of 8 | at least a third of the companies with its 3 SIC digits (4 or more) | ALONE: none of the neighbors (to compare)
   Bought on the first look where the company's own state AND the group's hold; 5 trading days later; held 126 trading days; not again within them.
 CLUES (5)    none | makes good money | above its 200-day average | ahead of SPY over 6 months | on 2 or more of our lists (tech) or neighbors climbing (outside tech)
@@ -15,7 +17,7 @@ TEST 3  the best honest one: random companies of the same place on the same days
 KEPT = better score than K6 in both halves, worst 12 months no more than 1 deeper, beats 95 of 100 random ones."""
 import pickle, sys
 SRC5 = open("jumps2.py").read(); exec(SRC5[:SRC5.index("rows = []; P = {}")]); SY = np.array([str(q) for q in meta["SYM"]]); import swarm_bench as sb; big_ = np.load("/tmp/lab_v1_numbers.npy", mmap_mode="r"); IT = lambda n: np.where(ON, np.stack([big_[sb.ITEMS.index(n)][q][cj[i]] for i, q in enumerate(D)]), np.nan)
-o9 = open("own_etf.py").read(); SECJ = np.array([sector(int(q)) for q in SIC])[cj]; REST = ON & (SECJ != "XLK"); rv, rva, rb0, rba, oi, oia, ta, taa = (IT(n) for n in ("q_revenue", "q_revenue_ago", "q_revenue_before", "q_revenue_before_ago", "q_operating_income", "q_operating_income_ago", "total_assets", "total_assets_ago")); pos = lambda x: np.where(x > 0, x, np.nan)
+o9 = open("own_etf.py").read(); SECJ = np.array([sector(int(q)) for q in np.array(meta['SIC'])])[cj]; REST = ON & (SECJ != "XLK"); rv, rva, rb0, rba, oi, oia, ta, taa = (IT(n) for n in ("q_revenue", "q_revenue_ago", "q_revenue_before", "q_revenue_before_ago", "q_operating_income", "q_operating_income_ago", "total_assets", "total_assets_ago")); pos = lambda x: np.where(x > 0, x, np.nan)
 G1, G0 = (rv / pos(rva) - 1) * 100, (rb0 / pos(rba) - 1) * 100; M1, M0 = oi / pos(rv) * 100, oia / pos(rva) * 100; age = IT("q_revenue") * 0; SINCE = np.where(ON, np.stack([np.load(F_[("results", "days since its newest report")], mmap_mode="r")[MONTH_[i]][np.maximum(IX[cj[i]], 0)] for i in range(len(D))]), np.nan)
 OKT = ~(ta / pos(taa) > 1.6); ok_ = OKT & ON; SS = ok_ & (G1 - G0 >= 10) & (G1 >= 15); MS = ok_ & (M1 - M0 >= 5) & (M1 >= 10) & (M1 < 100); MM = ok_ & (M1 - M0 >= 15) & (M1 >= 20) & (M1 < 100)
 # a state lasts 126 trading days from the day its quarter became known
@@ -30,10 +32,17 @@ for r in T9.itertuples():
     for i in range(int(r.k), len(D)):
         if D[i] > e: break
         FS_[i][COL[i] == r.j] = True
-FS_ &= ON; ANY = SS | MS | FS_; nb = lambda x: np.where(NB >= 0, np.take_along_axis(x, np.maximum(NB, 0).reshape(len(D), -1), 1).reshape(NB.shape), False).sum(2); NN = nb(ANY); S3 = (SIC // 10)[cj]; SH = np.zeros(ON.shape)
+MG = pd.read_csv("../data/labels/margin_forecasts.csv"); MG["step"] = MG.groupby("ticker").margin.diff(); GS_ = np.zeros_like(SS); MGC = []
+for r in MG[MG.step >= 4].itertuples():
+    if r.ticker not in REP or r.filed < "2012": continue
+    t_, _ = REP[r.ticker]; a_ = int(np.searchsorted(DATES, r.filed)); later = [t for t in t_ if t > a_ + 5]; e = min(a_ + 126, later[0] if later else N); i0 = int(np.searchsorted(D, a_ + 1)); js_ = set(E[E.who == r.ticker].j) or set(np.flatnonzero(SY == r.ticker))
+    for i in range(i0, len(D)):
+        if D[i] > e: break
+        GS_[i] |= np.isin(COL[i], list(js_))
+GS_ &= ON; FS_ &= ON; ANY = SS | MS | FS_; nb = lambda x: np.where(NB >= 0, np.take_along_axis(x, np.maximum(NB, 0).reshape(len(D), -1), 1).reshape(NB.shape), False).sum(2); NN = nb(ANY); S3 = (np.array(meta['SIC']) // 10)[cj]; SH = np.zeros(ON.shape)
 for i in range(len(D)):
     k = S3[i][ON[i]]; a = ANY[i][ON[i]]; u, inv = np.unique(k, return_inverse=True); n = np.bincount(inv); z = np.bincount(inv, a) ; SH[i][ON[i]] = np.where(n[inv] >= 4, z[inv] / n[inv], 0)
-KIND = {"S": SS, "M": MS, "MM": MM, "S+M": SS & MS, "F": FS_, "F+M": FS_ & MS, "S+MM": SS & MM}; GROUP = {"no waiting": ON, "2 of 8 neighbors": NN >= 2, "4 of 8 neighbors": NN >= 4, "third of its industry": SH >= 1 / 3, "ALONE": NN == 0}; L2 = np.stack([CL[q] - CL[q - 199:q + 1].mean(0) for q in D]); CLU = {"none": ON, "good money": rel("operating profit on assets") > .5, "above 200 days": np.take_along_axis(L2, cj, 1) > 0, "ahead of SPY": np.take_along_axis(UP, cj, 1) > 0, "lists or neighbors climbing": np.where(TT, vv_ >= 2, near(S) > .5)}; WHERE = {"tech": TT, "rest": REST}
+KIND = {"S": SS, "M": MS, "MM": MM, "S+M": SS & MS, "F": FS_, "F+M": FS_ & MS, "S+MM": SS & MM, "G": GS_}; GROUP = {"no waiting": ON, "2 of 8 neighbors": NN >= 2, "4 of 8 neighbors": NN >= 4, "third of its industry": SH >= 1 / 3, "ALONE": NN == 0}; L2 = np.stack([CL[q] - CL[q - 199:q + 1].mean(0) for q in D]); CLU = {"none": ON, "good money": rel("operating profit on assets") > .5, "above 200 days": np.take_along_axis(L2, cj, 1) > 0, "ahead of SPY": np.take_along_axis(UP, cj, 1) > 0, "lists or neighbors climbing": np.where(TT, vv_ >= 2, near(S) > .5)}; WHERE = {"tech": TT, "rest": REST}
 
 
 def cases(st, late=5, hold=126):

@@ -42,7 +42,7 @@ def holdings(s, n, keep):
     return out
 
 
-H = {}; CL = np.cumsum(np.log1p(np.nan_to_num(R)), 0, dtype=np.float64); LS = np.cumsum(np.log1p(SPY)); etf = np.load("/tmp/etf_curves.npz")["XLK"]; LX = np.full(N, np.nan); LX[A0:] = np.log(etf); S3 = SIC // 10
+H = {}; CL = np.cumsum(np.log1p(np.nan_to_num(R)), 0, dtype=np.float64); LS = np.cumsum(np.log1p(SPY)); etf = np.load("/tmp/etf_curves.npz")["XLK"]; LX = np.full(N, np.nan); LX[A0:] = np.log(etf); S3 = np.array(meta['SIC']) // 10
 for k, tm in SC.items():
     H[k] = pd.concat([pd.DataFrame(holdings(*q), columns=["a", "e", "j", "held", "r"]).assign(team=i, w=1 / (7 * len(tm) * q[1])) for i, q in enumerate(tm)], ignore_index=True); p = together([team0(*q) for q in tm]) if len(tm) > 1 else team0(*tm[0]); H[k].attrs["p"] = p; d = np.zeros(N)
     for a, e, j, w in H[k][["a", "e", "j", "w"]].itertuples(index=False): a, e, j = int(a), int(e), int(j); d[a + 1:e + 1] += w * (R[a + 1:e + 1, j] - SPY[a + 1:e + 1])

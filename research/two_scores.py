@@ -27,7 +27,7 @@ if __name__ == "__main__":
     for k, (ok, n, kp) in KT.items():
         for m, x in SC9.items(): x = np.where(ok, x, np.nan); P9[k, m] = stakes(pct(x), n, kp); note(f"{k}: {m}", P9[k, m])
     rn = np.array([g6(stakes(np.where(TT, np.random.default_rng(i).random(M)[cj], np.nan))) for i in range(200)]); print("random tech tens, best 5%:", line(np.quantile(rn, .95, 0)))
-    print("TEST 2"); a = []; m9 = [np.array([sector(int(s)) for s in SIC])[cj]][0]
+    print("TEST 2"); a = []; m9 = [np.array([sector(int(s)) for s in np.array(meta['SIC'])])[cj]][0]
     for q in range(40):
         g = np.random.default_rng(q); nb = np.full_like(NB, -1)
         for i in range(len(D)):

@@ -19,7 +19,7 @@ KEPT = better score than the base in 2012-18 AND 2019-26, worst 12 months and de
 STACK: (1) everything kept, together (rooms share the waiting money, teams share the recipe's half). (2) Fair: only what is better in 2012-18 goes in, judged on 2019-26. With eleven tries about one or two look good by luck."""
 import pickle, sys
 SRC8 = open("repair.py").read(); exec(SRC8[:SRC8.index('tt = lambda size=ONE')]); T_ = together([stakes(*q) for q in Q9["third account"]]); up = np.where(ON, np.take_along_axis(UP, cj, 1), np.nan); UP21 = np.stack([(CL[q] - CL[q - 21] - LS[q] + LS[q - 21]) * 100 for q in D]); av4 = lambda xs: np.where(np.isfinite(np.stack(xs)).mean(0) >= .5, c(np.stack(xs)).mean(0), np.nan)
-o9 = open("own_etf.py").read(); exec(o9[o9.index("def sector(s):"):o9.index("def finer(")]); SECN = np.array([sector(int(s)) for s in SIC])[cj]; FOUR = (rel("cash on assets"), rel("free cash against price"), rel("buybacks against price"), 1 - rel("more shares than a year ago"))
+o9 = open("own_etf.py").read(); exec(o9[o9.index("def sector(s):"):o9.index("def finer(")]); SECN = np.array([sector(int(s)) for s in np.array(meta['SIC'])])[cj]; FOUR = (rel("cash on assets"), rel("free cash against price"), rel("buybacks against price"), 1 - rel("more shares than a year ago"))
 CHEAP = stakes(av4([pct(np.where(TT, x, np.nan)) for x in FOUR])); out_ = np.full(ON.shape, np.nan)
 for e in set(SECN[ON]) - {"XLK"}: m = ON & (SECN == e); out_ = np.where(m, av4([pct(np.where(m, x, np.nan)) for x in FOUR]), out_)
 OUTS = stakes(out_, 30, 90); RD = ready("tech"); SMALL = {k: dish("tech", (k,), RD) for k in "trend climb speeding profit research news talk".split()}

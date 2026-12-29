@@ -21,7 +21,7 @@ b = note("K5", plate(vt([], s), s)); keep = []
 for k, f in five(TW).items():
     r = note(k, f()); ok = r[1] > b[1] and r[5] > b[5] and r[10] > b[10] - 1 and r[11] > b[11] - 1; print("      KEPT" if ok else "      no"); keep += [(k, r)] if ok else []
 note("recipe alone, brake", br(s)); note("recipe with tailwind alone, brake", br(ing(TW)))
-pd.DataFrame(rows, columns=["what"] + [a + b for a in ("old_", "new_", "all_") for b in ("points", "score", "worst", "fall")] + ["may_points", "may_score", "may_fall"]).round(2).to_csv("two_scores_more.csv", index=False); m9 = np.array([sector(int(q)) for q in SIC])[cj]
+pd.DataFrame(rows, columns=["what"] + [a + b for a in ("old_", "new_", "all_") for b in ("points", "score", "worst", "fall")] + ["may_points", "may_score", "may_fall"]).round(2).to_csv("two_scores_more.csv", index=False); m9 = np.array([sector(int(q)) for q in np.array(meta['SIC'])])[cj]
 if keep:
     a = {k: [] for k, _ in keep}
     for q in range(40):
