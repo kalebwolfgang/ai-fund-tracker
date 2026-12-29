@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); D = os.path.join(ROOT, "data", "long", "reports", "")
-P = pd.read_csv(D + "prices.csv.xz").pivot(index="day", columns="ticker", values="whole"); DAYS = P.index.values
+P = pd.concat([pd.read_csv(D + f, usecols=["day", "ticker", "whole"]) for f in ("prices.csv.xz", "prices_tech.csv.xz", "prices_gone.csv.xz") if os.path.exists(D + f)]).drop_duplicates(["day", "ticker"]).pivot(index="day", columns="ticker", values="whole"); P = P[P.SPY.notna()] if "SPY" in P else P; DAYS = P.index.values
 
 
 KEPT = None
@@ -44,6 +44,7 @@ EARLY = {("GOOGL", "2012-10-18"): 0}          # sent out by accident at lunchtim
 
 
 def returns(t, filed):
+    if t not in P: P[t] = np.nan          # no prices (yet): the card stays, its returns are empty
     i = reaction(t, filed); i = np.array([np.searchsorted(DAYS, f) + EARLY[(t, f)] if (t, f) in EARLY else k for k, f in zip(i, filed)]); r = {"first_close": [DAYS[k] if k < len(DAYS) else "" for k in i]}
     for n, (a, b) in {"year_before": (-253, -1), "3m_before": (-64, -1), "jump": (-1, 0), "1m": (0, 21), "3m": (0, 63), "1y": (0, 252)}.items():
         r[n] = after(t, i, a, b); r[n + "_vs_spy"] = r[n] - after("SPY", i, a, b)

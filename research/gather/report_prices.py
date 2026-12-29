@@ -16,7 +16,9 @@ if __name__ == "__main__":
             if r.ok: break
             time.sleep(20)
         if not r.ok: print(t, r.status_code); continue
-        c = r.json()["chart"]["result"][0]; q = c["indicators"]["quote"][0]; d = pd.DataFrame({"day": pd.to_datetime(c["timestamp"], unit="s").tz_localize("UTC").tz_convert("America/New_York").strftime("%Y-%m-%d"), "ticker": t, "open": q["open"], "close": q["close"], "whole": c["indicators"]["adjclose"][0]["adjclose"]}).dropna()
+        c = (r.json()["chart"]["result"] or [{}])[0]
+        if "timestamp" not in c: print(t, "no prices"); continue
+        q = c["indicators"]["quote"][0]; d = pd.DataFrame({"day": pd.to_datetime(c["timestamp"], unit="s").tz_localize("UTC").tz_convert("America/New_York").strftime("%Y-%m-%d"), "ticker": t, "open": q["open"], "close": q["close"], "whole": c["indicators"]["adjclose"][0]["adjclose"]}).dropna()
         d = d.drop_duplicates("day", keep="last").dropna(subset=["whole"])
         if len(d) < 100: print(t, "too few prices", len(d)); continue
         rows.append(d); print(t, len(d), d.day.iloc[0], d.day.iloc[-1], round(d.close.iloc[-1], 2), "biggest day", round((d.whole.pct_change().abs().max()) * 100), "%", flush=True); time.sleep(1)
