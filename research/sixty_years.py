@@ -1,7 +1,7 @@
 """Our teams and 179 other known signals over 60 years (Dec 28, 2026, 10:30pm). SAVED TO GITHUB BEFORE ANY RUN.      python sixty_years.py      results: sixty_years_*.csv
 DATA: data/long/osap_vw.csv.xz (Open Source Asset Pricing, Chen & Zimmermann 2022, CC BY 4.0): each month's return of the best tenth of all US stocks by one signal, big companies counting most. Against the S&P 500 with dividends. BEFORE trading costs: a signal that changes fast (momentum) really costs 1 to 2 points a year more, slow ones 0.2 or so.
 WHY. Everything so far was judged on 2012-26, seen many times. 1976 to 2011 has never been looked at for our teams.
- 1 OUR TEAMS. climb = average of Mom12m, Mom6m, High52 (12 months, 6 months, near its high); research = RD (research spending / company value); buybacks = ShareRepurchase, NetPayoutYield, ShareIss1Y (fewer shares). Points a year over the S&P 500 and score in 1976-89, 1990-99, 2000-11 (all unseen) and 2012-25. Two teams = half climb, half research, evened out every quarter.
+ 1 OUR TEAMS. climb = average of Mom12m, Mom6m, High52 (12 months, 6 months, near its high); research = RD (research spending / company value); buybacks = NetPayoutYield, ShareIss1Y (fewer shares). Points a year over the S&P 500 and score in 1976-89, 1990-99, 2000-11 (all unseen) and 2012-25. Two teams = half climb, half research, evened out every quarter.
  2 A NEW TEAM. Every signal with data from 1976 on, as third team (a third each). Chosen by the score of 1976-1999, judged on 2000-2011 and 2012-2025. FIND = lifts the two teams' score in ALL of 1976-99, 2000-11, 2012-25.
  3 FROM SCRATCH. The best mix of 2 to 6 signals, added one by one by the score of 1976-1999, then judged on 2000-11 and 2012-25. LUCK: 500 mixes of the same size drawn at random from all signals, and from those that were ahead in 1976-99.
 Score as always: yearly edge / yearly swing x root of years, from quarters. 3.0 means more here than in 15 years only if years are the same, so the YEARLY RATIO (edge / swing) is given too."""
@@ -33,9 +33,9 @@ def mix(cols, t=T):
 
 
 if __name__ == "__main__":
-    X = T.copy(); X["CLIMB"] = mix(["Mom12m", "Mom6m", "High52"]); X["RESEARCH"] = X["RD"]; X["BUYBACKS"] = mix(["ShareRepurchase", "NetPayoutYield", "ShareIss1Y"]); two = mix(["CLIMB", "RESEARCH"], X)
+    X = T.copy(); X["CLIMB"] = mix(["Mom12m", "Mom6m", "High52"]); X["RESEARCH"] = X["RD"]; X["BUYBACKS"] = mix(["NetPayoutYield", "ShareIss1Y"]); two = mix(["CLIMB", "RESEARCH"], X)
     show = lambda n, r, s=("1976-89", "1990-99", "2000-11", "2012-25", "all"): print(f"{n:44} " + " | ".join(f"{k} {g[0]:+5.1f} ({g[1]:+.1f})" for k in s for g in [grade(r, k)]) + f" | yearly ratio {grade(r, 'all')[2]:.2f}, worst 12 months {grade(r, 'all')[3]:+.0f}")
-    print("1 OUR TEAMS"); [show(n, X[n]) for n in ("CLIMB", "Mom12m", "Mom6m", "High52", "RESEARCH", "BUYBACKS", "ShareRepurchase", "NetPayoutYield", "ShareIss1Y")]; show("TWO TEAMS", two); show("two teams + buybacks", mix(["CLIMB", "RESEARCH", "BUYBACKS"], X))
+    print("1 OUR TEAMS"); [show(n, X[n]) for n in ("CLIMB", "Mom12m", "Mom6m", "High52", "RESEARCH", "BUYBACKS", "NetPayoutYield", "ShareIss1Y")]; show("TWO TEAMS", two); show("two teams + buybacks", mix(["CLIMB", "RESEARCH", "BUYBACKS"], X))
     try:                                                       # is this the same thing as our own teams? link of the monthly edges 2012-25
         import contextlib, io
         with contextlib.redirect_stdout(io.StringIO()):
