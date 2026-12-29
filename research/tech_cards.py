@@ -28,7 +28,8 @@ T["NOW"] = """2012-08 2|2012-10 1|2013-01 2|2013-04 2|2013-07 1|2013-10 1|2014-0
 T["VMW"] = """2010-01 2|2010-04 2|2010-07 2|2010-10 2|2011-01 1|2011-04 2|2011-07 2|2011-10 1|2012-01 2|2012-04-18 1|2012-07 2|2012-10 0|2013-01 1|2013-04 1|2013-07 2|2013-10 1|2014-01 2|2014-04 2|2014-07 2|2014-10 0|2015-01 0|2015-04 1|2015-07-21 1|2015-10 1|2016-01 1|2016-04 1|2016-07 1|2016-10 2|2017-01 2|2017-06 2|2017-08 2|2017-11 1|2018-03 3|2018-05 2|2018-08 2|2018-11 2|2019-02 3|2019-05 1|2019-08 1|2019-11 1|2020-02 1|2020-05 1|2020-08 1|2020-11 1|2021-02 1|2021-05 1|2021-08 0|2021-11 2|2022-02 0|2022-05 0|2022-08 1|2022-11 0|2023-03 1|2023-08 1"""
 T["ADP"] = """2010-02 0|2010-04 1|2010-07 0|2010-10 1|2011-01 1|2011-05 1|2011-07 2|2011-10 1|2012-01 1|2012-05 1|2012-08 1|2012-11 1|2013-02 1|2013-05 1|2013-08 0|2013-10 1|2014-02 1|2014-04 1|2014-07 1|2014-10 1|2015-02 1|2015-04 1|2015-07 1|2015-10 1|2016-02 0|2016-04 0|2016-07 0|2016-11 1|2017-02 1|2017-05 0|2017-07 1|2017-11 1|2018-01 0|2018-05 1|2018-08 1|2018-10 2|2019-01 0|2019-05 0|2019-07 1|2019-10 1|2020-01 1|2020-04 0|2020-07 0|2020-10 1|2021-01 1|2021-04 1|2021-07 2|2021-10 2|2022-01 2|2022-04 1|2022-07 2|2022-10 1|2023-01 2|2023-04 1|2023-07 2|2023-10 1|2024-01 1|2024-05 1|2024-07 2|2024-10 1|2025-01 2|2025-04 1|2025-07 2|2025-10 1|2026-01 2|2026-04 1|2026-07 2|2026-10 1"""
 T["INTU"] = """2010-02 1|2010-05 2|2010-08 2|2010-11 2|2011-02 2|2011-05 0|2011-08 2|2011-11 2|2012-02 2|2012-05 1|2012-08 2|2012-11 2|2013-02-21 0|2013-05 1|2013-08 0|2013-11 2|2014-02-20 0|2014-05 1|2014-08 2|2014-11 2|2015-02 2|2015-05 2|2015-08 2|2015-11 2|2016-02 2|2016-05 3|2016-08 2|2016-11 2|2017-02-23 2|2017-05 2|2017-08 3|2017-11 2|2018-02-22 2|2018-05 2|2018-08 2|2018-11 2|2019-02 2|2019-05 1|2019-08 2|2019-11 1|2020-02 2|2020-05-21 0|2020-08 2|2020-11 2|2021-02-23 2|2021-05-25 3|2021-08 3|2021-11 2|2022-02-24 2|2022-05 1|2022-08 2|2022-11-29 2|2023-02 2|2023-05 1|2023-08 2|2023-11 2|2024-02 2|2024-05 2|2024-08 2|2024-11 2|2025-02 2|2025-05 3|2025-08 3|2025-11 3|2026-02 3|2026-05 2|2026-08 1|2026-11 1"""
-FIX = {(t, a): v for t, z in dict(MU="2004-06 52|2005-09 6|2005-12 8|2006-12 12|2007-04 17|2007-10 5|2007-12 0|2008-04 -5|2008-06 16|2008-10 1|2008-12 -9|2009-04 -27|2026-09 379", TXN="2003-04 20|2003-10 13|2004-01 29|2004-10 28|2005-01 14|2005-07 0|2006-01 14|2006-07 24|2008-07 -2|2008-10 -8|2009-01 -30", AMAT="2007-11 -6|2008-11 -14|2026-11 53", INTC="2003-01 3|2004-04 20|2008-01 10.5|2009-01 -23", AMD="2005-01 5|2006-01 45|2006-04 71|2006-07 53|2006-10 32", IBM="2009-04 -11|2020-01 0|2022-01 6.5", CSCO="2005-11 9.7").items() for a, v in table(z).items()}      # sales growth where the machine read it wrong, looked up in the release by eye
+FIX = {(t, a): v for t, z in dict(MU="2004-06 52|2005-09 6|2005-12 8|2006-12 12|2007-04 17|2007-10 5|2007-12 0|2008-04 -5|2008-06 16|2008-10 1|2008-12 -9|2009-04 -27|2026-09 379", TXN="2003-04 20|2003-10 13|2004-01 29|2004-10 28|2005-01 14|2005-07 0|2006-01 14|2006-07 24|2008-07 -2|2008-10 -8|2009-01 -30", AMAT="2007-11 -6|2008-11 -14|2026-11 53", INTC="2003-01 3|2004-04 20|2008-01 10.5|2009-01 -23", AMD="2005-01 5|2006-01 45|2006-04 71|2006-07 53|2006-10 32", IBM="2009-04 -11|2020-01 0|2022-01 6.5", CSCO="2005-11 9.7", HPQ="2016-08 -4|2016-11 2", VMW="2010-01 18|2010-04 35|2017-06 9|2018-03 14", ADP="2010-04 3", QCOM="2019-07 -13|2020-07 0|2026-11 -8.4", CRM="2026-12 13.4").items() for a, v in table(z).items()}      # sales growth where the machine read it wrong, looked up in the release by eye
+REVENUE = {("INTU", "2016-08"): .754, ("INTU", "2024-08"): 3.184, ("NOW", "2026-10"): 4.106, ("QCOM", "2026-11"): 10.322, ("CRM", "2026-12"): 11.63}      # the quarter's own sales in billions where the machine took the year's
 SEC_ = None
 OLD = "MU ORCL AMD INTC CSCO PLTR IBM TXN AMAT PANW".split()      # batch 1 was read before the texts were chosen this way
 
@@ -85,11 +86,37 @@ def promise(x):
     m = re.search(r"(?i)(?:revenue|sales)[^.$]{0,60}(?:approximately|be about|be around) \$ ?([\d,.]+\d) (billion|million),? (?:plus or minus|\+/-|±)", x); return num(m[1]) / (1 if m[2].lower() == "billion" else 1000) if m else np.nan
 
 
+def own_promise(ticker, x, past):
+    """Companies that write next quarter's forecast their own way (batch 2). past = sales of the quarters so far in billions, this one last."""
+    x = re.sub(r"(?<=\d) (?=B\b)", "", re.sub(r"\s+", " ", x.replace("|", " "))); R = r"\$ ?([\d,.]*\d) ?(B|billion|million)?,? ?(?:to|and|-|–|—) ?(?:approximately )?\$? ?([\d,.]*\d) ?(B\b|billion|million)?"; w = {"b": 1, "m": 1000}
+    def middle(m, unit=1000):
+        return (num(m[1]) / w.get((m[2] or m[4] or " ")[0].lower(), unit) + num(m[3]) / w.get((m[4] or m[2] or " ")[0].lower(), unit)) / 2
+    if ticker == "QCOM":                                                    # a table: "Current Guidance Q3 FY12 Estimates Revenues $3.62B $4.45B - $4.85B"
+        m = re.search(r"Q\d (?:FY ?|Fiscal )\d\d Estimates?", x); m = re.search(R, x[m.end():m.end() + 130]) if m else None; return middle(m) if m else np.nan
+    if ticker == "INTU":                                                    # "guidance for the second quarter ... expects: Revenue of $1.045 billion to $1.065 billion" or "Revenue to grow 11 to 12 percent"
+        for m in re.finditer(r"(?i)(?:first|second|third|fourth)[- ]quarter[^$%]{0,330}?expects:?[^$%]{0,40}?revenue (?:of|to grow|growth of)", x):
+            if re.search(r"(?i)full (?:fiscal )?year", m[0][-150:]): continue
+            y = x[m.end():m.end() + 110]; r = re.match(r" ?(?:approximately |between )?" + R, y); g = re.match(r" ?(?:of )?(?:approximately )?(\d+)(?: percent)?(?: to (\d+))? percent", y)
+            if r: return middle(r)
+            if g and len(past) >= 4: return past[-4] * (1 + (int(g[1]) + int(g[2] or g[1])) / 200)
+    if ticker == "NOW":                                                     # total sales until early 2016; since then only subscriptions, scaled up by this quarter's share of all sales
+        q = re.search(r"(?i)guidance for (?:the )?\w+ quarter|for the \w+ quarter (?:of )?20\d\d, we expect", x)
+        if not q: return np.nan
+        y = x[q.start():q.start() + 1000]; m = re.search(r"(?i)total revenues (?:to be )?(?:between|in the range of) " + R, y)
+        if m: return middle(m)
+        a = re.search(r"(?i)subscription revenues (?:of|were) \$ ?([\d,.]+\d) (million|billion)", x) or re.search(r"(?i)Subscriptions? (?:revenues? )?\$ ?([\d,.]+\d)( )", x); m = re.search(r"(?i)subscription revenues[^$]{0,25}" + R, y)
+        if m and a:
+            share = num(a[1]) / w.get(a[2][0].lower(), 1000) / past[-1]; print("   NOW share", round(share, 3)) if not .75 < share < 1 else None; return middle(m) / share
+    if ticker == "ADBE":                                                    # only from the end of 2022 inside the release
+        m = re.search(r"(?i)(?:first|second|third|fourth) quarter[^:]{0,110}targets[^:]{0,70}:? ?Total revenue " + R, x); return middle(m) if m else np.nan
+    return np.nan
+
+
 def cards(ticker):
-    t = pick(ibm() if ticker == "IBM" else texts(ticker, 4000) if ticker in OLD else results(ticker), table(T[ticker])); s = sec(ticker); rows = []
+    t = pick(ibm() if ticker == "IBM" else texts(ticker, 4000) if ticker in OLD else results(ticker), table(T[ticker])); s = sec(ticker); rows = []; past = []
     for f, (tone, x) in t.items():
-        e = [q for q in s if 5 <= (pd.Timestamp(f) - q).days <= 80]; r = s[max(e)] if e else None; q = quotes(x, 0, 16000, 1); h = x[:2500]
-        rows.append(dict(filed=f, tone=tone, revenue=r[0] / 1e9 if r else money(x), text_revenue=money(x), growth=100 * (r[0] / r[1] - 1) if r else np.nan, promise=promise(x), hard=len(re.findall(HARD, q, re.I)), headline=False, quotes=q))
+        e = [q for q in s if 5 <= (pd.Timestamp(f) - q).days <= 80]; r = s[max(e)] if e else None; have = REVENUE.get((ticker, f[:7]), r[0] / 1e9 if r else money(x)); past.append(have); q = quotes(x, 0, 16000, 1); h = x[:2500]
+        rows.append(dict(filed=f, tone=tone, revenue=have, text_revenue=money(x), growth=100 * (r[0] / r[1] - 1) if r else np.nan, promise=own_promise(ticker, x, past) if ticker in ("QCOM", "INTU", "NOW", "ADBE") else promise(x), hard=len(re.findall(HARD, q, re.I)), headline=False, quotes=q))
     c = pd.DataFrame(rows); d = pd.to_datetime(c.filed)
     for i in c.index[c.growth.isna()]:
         a = [j for j in c.index if 330 <= (d[i] - d[j]).days <= 400]
@@ -97,7 +124,7 @@ def cards(ticker):
     for i in c.index:
         k = (ticker, c.filed[i][:7])
         if k in FIX: c.loc[i, "growth"] = FIX[k]
-    c["growth"] = c.growth.round(1); ok = (c.promise / c.revenue).between(.55, 1.6); c["promise"] = c.promise.where(ok)
+    c["growth"] = c.growth.round(1); base = c.revenue.shift(3) if ticker == "INTU" else c.revenue; ok = (c.promise / base).between(.55, 1.6); c["promise"] = c.promise.where(ok)      # Intuit lives by the tax season: compared with the same quarter a year before
     if c.promise.notna().sum() < 12: c = c.drop(columns="promise")
     return finish(ticker, c)
 
