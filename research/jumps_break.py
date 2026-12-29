@@ -18,7 +18,7 @@ b = note("K5", K5); best = ("sales", ("profit up",), "126 days"); ld = lambda L:
 note("as found", plate(cases(*best))[0]); note("1 only in the list that day", plate(cases(*best, tt=True))[0])
 for d in (1, 3, 5, 10, 21): note(f"2 bought {d} days later", plate(cases(*best, late=d))[0])
 for d in (0, 1, 3, 5, 10, 21): L = cases(*best, tt=True, late=d); note(f"3 in the list that day, {d} days later ({len(L)} cases, {ld(L).mean():+.1f} each)", plate(L)[0])
-print("jump on the first 10 days after buying, average against SPY by day:", np.round([np.mean([np.expm1(np.log1p(R[q + i, j]) - np.log1p(SPY[q + i])) * 100 for q, e, j in cases(*best, tt=True)]) for i in range(1, 11)], 2))
+print("jump on the first 10 days after buying, average against SPY by day:", np.round([np.mean([np.expm1(np.log1p(R[q + i, j]) - np.log1p(SPY[q + i])) * 100 for q, e, j in cases(*best, tt=True) if q + 10 < N]) for i in range(1, 11)], 2))
 print("\nALL 44, honest"); res = []; PP = {}
 for kd, cl in SETS.items():
     for cs in [()] + [(a,) for a in cl] + ([tuple(cl)] if cl else []):
