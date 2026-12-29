@@ -521,3 +521,22 @@ Kaleb's idea: every company gets its own profile, how it talks in good, normal a
 - **Alone or all of them:** companies whose sales growth slowed by 5+ points did -2.7 against SPY in the next year when they were alone, -7.1 when most of their area slowed too (2012-18: -3.9 and -8.4; 2019-26: -1.6 and -6.1). The average company: about -4. Same direction in both halves, but not yet checked for luck.
 - **Tech by itself** was behind SPY in only 20% of the 12-month stretches, so there are few bad spells to learn from. After its weakest signs it did better (+15), not worse (+6): the same direction as "weaker words" at Google.
 - **Next: many more tech reports.** `tech_list.py` -> `data/labels/tech.csv`: the 100 biggest tech companies at the start of every year 2011 to 2026, 246 in all, 100 of them gone since. Texts: `gather/release_text.py tech 2010 2012` and so on -> `data/long/reports/tech_*.csv.xz`.
+
+## Tech by hand, batch 1 (Dec 29, 2026)
+Kaleb wants all 246 tech companies read by hand, in batches. Batch 1: Micron, Oracle, AMD, Intel, Cisco, Palantir, IBM, Texas Instruments, Applied Materials, Palo Alto (828 reports). Moods and cards: `tech_cards.py`; pages: `write_pages.py` -> `profiles/`; the comparison of all 20: `side_by_side.py`. With Apple, Microsoft, Nvidia, Alphabet, Broadcom and Meta that makes 16 of the 246.
+- **Weaker words, all companies but Apple and Alphabet:** next year +20 with, +19 without (513 of 1,280 reports); luck does better 75% of the time.
+- **"Every company its own language" got weaker.** After ten companies the differences between them were rarely luck (6 to 7%); after twenty, luck spreads them that far 40% of the time. Intel (+21), Cisco (+6) and Eli Lilly (+4) point the way Alphabet does, most of batch 1 shows nothing.
+- "No praise at all" fell from +16 to +2: that one was luck.
+- Only the forecast drop keeps its direction: next year -17 against the company's own average when its forecast means 10+ points less growth (luck 7%).
+- **The two-part score** (stock + area) is written down in `two_part_score.md`, to be tested when enough of tech is read.
+
+## How well can we call the next earnings report? (Dec 29, 2026, Kaleb's idea)
+`predict_report.py`, plan saved before the run, only facts from before each report. No Wall Street estimates: beat = sales against the company's own forecast from three months earlier.
+- **Beating the forecast:** 14 companies, 536 reports. They beat it 88% of the time, usually by 2.4%. So "will it beat" is answered best by always saying yes (91% in the test years; our formula 87%).
+- **By how much:** off by 2.6 points on average, against 2.9 for "the same as usual".
+- **More or less than its usual:** right 67% of the time (392 reports, 2014 to 2026; 60% before 2020, 70% since; 500 shuffles never did as well). In the surest quarter of the guesses: 80%. The best facts: how it did last time, the stock's last year and last 3 months, what the forecast asks for, and how the companies that reported just before it did.
+- **The first day's jump:** right 49% of the time (2,828 reports): nothing. Reports that really beat by more than usual jumped +2.5, the others -1.0, but our guess of the beat has no link with the jump (+0.02): what we can see coming, the price already knows.
+- How BIG the jump will be can be called a little (link +0.45 with the size of its last 8), not which way.
+- Three months after the best quarter of our guesses +10, after the worst +4. Seen afterwards, not planned, not tested for luck.
+- Missing: the estimates of Wall Street, the usual meaning of "beat". That would be a new source.
+
