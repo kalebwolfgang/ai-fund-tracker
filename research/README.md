@@ -589,6 +589,30 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 - An early note with the results counts as the news day, good or bad (Microchip 10 times, Nuance 7, Vertiv, Teradata and Splunk once). The full report weeks later is then skipped, and so is the forecast in it.
 - Holes: Linear's October 2016 and Microchip's January 2010 reports are missing. No usable sales forecast for the quarter in the releases of Teradata, Verisk, Verisign, Rackspace, BMC, Tripadvisor, Roblox, CSC and Nuance. Enphase has no quote on the quarter since 2018, so its words are all zero. Pinterest forecast in rough percents until 2023. Microchip's 2012 to 2019 sales are the adjusted ones its forecasts were about.
 
+## New combos: visas, contracts, report numbers (Dec 29, 2026, 2:30pm, Kaleb's idea)
+`new_combos.py` (plan saved before any run), `break_combos.py` (attacks saved before running), `combo_visa_contracts.py` (looked at AFTER the results). 509 versions in all: 59 inside the hand-read tech companies, 450 mixes of six blocks (climb, research, visas, shares, developers talking, contracts) with three kinds of help.
+
+**What came out: a second list that is hardly like the third account.** One list of 30 stocks: the average rank of H-1B workers asked for and government contracts, with news, managers and the report mix (last beat, growth speeding up, what the forecast asks for) as helpers. Points a year over SPY (score):
+
+| | 2012-18 | 2019-26 | All | Ahead in | Worst 12 months |
+|---|---|---|---|---|---|
+| Third account's rules | +5.8 (2.4) | +10.4 (2.9) | +8.2 (3.3) | 14 of 15 | -13 |
+| Third account's rules + visa team (idea A) | +5.5 (2.6) | +9.4 (3.3) | +7.5 (3.7) | 13 | -10 |
+| Visa and contract list alone | +4.8 (2.5) | +9.8 (5.2) | +7.4 (4.6) | 13 | -7 |
+| the same without the report numbers | +2.6 (1.7) | +6.3 (3.8) | +4.5 (3.1) | 13 | -10 |
+| **Half third account's rules, half this list** | +5.3 (2.8) | +10.3 (4.2) | **+7.9 (4.5)** | 13 | **-6** |
+| the same without the report numbers | +4.2 (2.4) | +8.5 (3.9) | +6.4 (3.9) | 13 | -8 |
+
+- **By the bar set beforehand nothing passed:** none of 450 mixes beat the third account's rules in both halves by points AND score. This one wins on score and calm, not on points.
+- **Luck:** 30 times the whole search with made-up numbers in place of visas, shares, talk and contracts: best score 3.4 as a rule, 4.2 at most (this list: 4.6). Visas and contracts of another company of the same industry and size: +3.9 (2.3), beaten 100 of 100.
+- **The report numbers help here:** with those of another read company +5.7 (3.7), beaten 100 of 100 by points and 98 by score. The first version let hindsight in, because the read companies are the biggest of 16 years; in the table the reports only decide WHICH read company gets a place, not how many. On climb and research they did not help (+7.6, 3.1).
+- **Weak spots of the half and half:** picked after seeing 450 results, so expect less. Without its best 5 stocks +5.5 (3.3), without the best 10 +4.8 (2.9). Without tech +1.7 (0.6), and nothing since 2019. At 0.4% a trade +7.1 (4.1). Without the 20 biggest +7.5 (3.8). With numbers a year old the list alone still makes +6.5 (3.9): it says what kind of company this is, it is not news.
+- **Contracts alone failed the same day** (see `gov_fda.py`); they only did something together with visas.
+- The best of 2012-18 (climb + visas + talk + contracts in one list, +10.4 there) made +5.3 later: place 164 of 450. The best of 2019-26 was this list: place 191 in 2012-18.
+- What each block added on average (score, 2012-18 / 2019-26, side by side): research +0.5 / +0.4, visas +0.4 / +0.7, talk +0.7 / +0.5, shares and contracts nothing. Four teams (climb, research, visas, talk) +7.4, score 4.0, worst -10.
+
+**Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
+
 ## The first bucket test: does a bucket move together? (Dec 29, 2026, Kaleb's idea)
 `bucket_test.py`, plan in `two_part_score.md`; the small open choices were saved before the first run. 8 versions, all here. 96 tech companies; only buckets with 4 or more companies at the time.
 

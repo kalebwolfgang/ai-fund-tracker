@@ -31,6 +31,7 @@ Kaleb: put them here first, start none of them yet. Numbers are from `research/R
 | Idea | What the test said | Weak spot |
 |---|---|---|
 | **A. Third account's rules + visa team** (a third of the money each: climb, research, the 30 big companies asking for the most H-1B workers; news and managers as helpers for the first two) | +7.5, score 3.7, worst 12 months 9 points behind SPY. Third account's rules alone: +8.2, 3.3, 13 behind | Test has to be run again with the missing 2019 filings. Leans on tech |
+| **A2. Half third account's rules, half the visa and contract list** (Dec 29, 2026; one list of 30: H-1B workers + government contracts, helped by news, managers and the last report's beat, growth and forecast) | +7.9, score 4.5, worst 12 months 6 behind, ahead in 13 of 15 years. Without the report numbers +6.4, 3.9 | Picked after seeing 450 mixes. Leans on tech: without it +1.7. The report numbers exist for 96 tech companies only |
 | **B. The calm mix** (half the third account's rules, half SPY's own split with the best stocks of each industry, double bet on the industry that led for 12 months, back to normal after 4 quarters in a row) | +5.8, score 3.2, worst 12 months 9 behind | Earns less. The double bet only helped since 2019 |
 | **C. Climb + research + companies shrinking their number of shares** | Best of 50 years (1976 to 2025, before costs): +5.3, score 3.2, ahead in all four stretches. In our own account +5.5, score 2.2 | Did not beat the plain combo in 2012 to 2026 |
 
