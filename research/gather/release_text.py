@@ -5,6 +5,7 @@ huggingface.co/datasets/lfqian/sec-edgar-feed (one file a day, 1993 to now, ever
 
   python release_text.py recent          who of our 50 filed what since the other list ends  -> data/long/reports/recent.csv
   python release_text.py get AAPL        every results release of one company               -> data/long/reports/AAPL.csv.xz
+  python release_text.py all 2010 2013   every results release of all 50 in those years      -> data/long/reports/text_2010_2013.csv.xz
 """
 import html, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -67,3 +68,32 @@ if __name__ == "__main__":
         print(len(near), "days read,", len(seen), "filings,", len(want), "wanted,", round(time.time() - t0), "seconds"); d["chars"] = d.text.str.len()
         res = d[d["items"].str.contains(r"2\.02|\b12\b") | ((d.filed < "2004-09-01") & d.type.str.upper().str.startswith("EX-99"))]; keep = d[d.accession.isin(res.accession)]; keep.to_csv(OUT + f"{T}.csv.xz", index=False)
         print(keep[keep.type.str.upper().str.startswith("EX-99")][["filed", "period", "items", "type", "description", "chars"]].to_string())
+    if sys.argv[1] == "all":
+        import pyarrow.parquet as pq
+        from huggingface_hub import HfFileSystem
+        fs = HfFileSystem(); y0, y1 = sys.argv[2], sys.argv[3]; t0 = time.time(); mine = [d for d in days if y0 <= d[:4] <= y1]; done = [0]
+
+        def one(day):
+            """Look at who filed first (small), then open only the pieces of the day's file with our companies in them."""
+            for n in range(6):
+                try:
+                    out = []
+                    with fs.open(f"datasets/{N}/{at[day]}", block_size=2 ** 20, cache_type="readahead") as h:
+                        f = pq.ParquetFile(h); who = f.read(columns=["cik", "ciks", "form_type"]).to_pylist(); hit = [i for i, r in enumerate(who) if r["form_type"] in ("8-K", "8-K/A") and (r["cik"] in WHO or any(c in WHO for c in r["ciks"] or []))]; lo = 0
+                        for g in range(f.num_row_groups):
+                            hi = lo + f.metadata.row_group(g).num_rows; own = [i - lo for i in hit if lo <= i < hi]; lo = hi
+                            if not own: continue
+                            for r in f.read_row_group(g, columns=["accession", "form_type", "cik", "ciks", "filed_date", "period", "documents"]).take(own).to_pylist():
+                                t = WHO.get(r["cik"]) or next(WHO[c] for c in r["ciks"] if c in WHO); docs = [x for x in r["documents"] or [] if x["text"] and not x["is_binary"]]; cover = " ".join(words(x["text"]) for x in docs if str(x["type"]).upper().startswith("8-K")); items = sorted(set(re.findall(r"(?i)\bitem\s+(\d{1,2}(?:\.\d\d)?)", cover))); filed = str(r["filed_date"])
+                                if not ("2.02" in items or (filed < "2004-09-01" and set(items) & {"12", "9", "5", "7"})): continue
+                                out += [(t, r["accession"], r["form_type"], filed, r["period"], day, " ".join(items), x["type"], x["description"], x["filename"], words(x["text"])) for x in docs if str(x["type"]).upper().startswith(("EX-99", "8-K"))]
+                    done[0] += 1
+                    if done[0] % 50 == 0: print(done[0], "of", len(mine), day, round(time.time() - t0), "seconds", flush=True)
+                    return out
+                except Exception as e:
+                    err = repr(e)[:200]; time.sleep(15 * (n + 1))
+            print("gave up", day, err, flush=True); return []
+        with ThreadPoolExecutor(5) as ex:
+            rows = [z for x in ex.map(one, mine) for z in x]
+        d = pd.DataFrame(rows, columns=["ticker", "accession", "form", "filed", "period", "feed_day", "items", "type", "description", "filename", "text"]).drop_duplicates(["accession", "type", "filename"]).sort_values(["ticker", "feed_day", "accession", "type"]); d.to_csv(OUT + f"text_{y0}_{y1}.csv.xz", index=False); e = d[d.type.str.upper().str.startswith("EX-99")]
+        print(len(d), round(os.path.getsize(OUT + f"text_{y0}_{y1}.csv.xz") / 1e6, 1), "MB"); print(e.groupby("ticker").agg(releases=("accession", "nunique"), first=("filed", "min"), last=("filed", "max"), letters=("text", lambda s: int(s.str.len().median()))).to_string())
