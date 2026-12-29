@@ -15,8 +15,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..
 P = pd.read_csv(D + "prices.csv.xz").pivot(index="day", columns="ticker", values="whole"); DAYS = P.index.values
 
 
+KEPT = None
+
+
 def releases():
-    d = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False) for f in sorted(glob.glob(D + "text_*.csv.xz"))]).drop_duplicates(["accession", "filename"])
+    global KEPT
+    if KEPT is None: KEPT = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False) for p in ("text_*", "tech_*") for f in sorted(glob.glob(D + p + ".csv.xz"))]).drop_duplicates(["accession", "filename"])      # the 50 largest first, so their full texts stay
+    d = KEPT
     e = d[d.type.str.upper().str.startswith("EX-99")].copy(); e["n"] = e.text.str.len(); return d, e
 
 
