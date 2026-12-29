@@ -613,6 +613,25 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## The other 144 tech companies: only the three numbers (Dec 29, 2026, 4pm, Kaleb's idea)
+
+Question: is it worth doing for everybody what we did for the first 96 tech companies? Rule and plan saved before any reading, numbers saved before any test. 144 companies, 5,565 reports, read by script and spot-checked by eye (no words, no scores). With them, 99% of the 100 biggest tech companies of a usual day are read (65% before).
+
+| Kaleb's recipe with | Lead a year | Score | 2012-18 / 2019-26 score | Worst 12 months |
+|---|---|---|---|---|
+| no reports | +10.0 | 2.9 | 2.0 / 2.1 | 30 behind |
+| the first 96 (by hand) | +10.7 | 3.7 | 2.5 / 2.4 | 15 behind |
+| **all 240** | **+9.8** | **3.7** | 2.3 / 2.4 | 17 behind |
+| **only the new 144** (the fair test) | **+10.1** | **3.0** | 2.2 / 2.1 | 30 behind |
+
+- **Verdict by the saved rule: not passed.** All together: 3.66, needed above 3.7, and 2012-18 is lower than before. Only the new ones: 2.98 against 2.90, but 2019-26 is a hair lower (2.09 against 2.13). They do beat 96 of 100 shuffles of the same numbers, so there is a small real signal, too small to matter.
+- **Why:** the recipe hardly ever buys the new ones. They get 8% of the ten places; trend, news and fund money already pick the big names, and those were read by hand. (With all 240, 11%.)
+- **The first result was probably a bit lucky.** The same first 96 read by the script instead of by hand: +9.5, score 3.3, worst 21 behind (83% of the forecasts the same within 1%, 97% of the growth numbers). Expect about 3.3 from the recipe, not 3.7.
+- With the third account, half and half: all 240 +9.2, 4.1, 15 behind; first 96 +9.6, 4.1, 14 behind. No change.
+- **So: don't read all 3,000+ companies.** More companies is not what is missing.
+
+Scripts: `tech_numbers.py` (`read`, `test`), `tech_numbers_why.py` (the checks after the test, only to understand). Results: `tech_numbers_test.csv`, `../data/labels/report_numbers/`.
+
 ## The kitchen: every data bucket as an ingredient (Dec 29, 2026, 3:30pm, Kaleb's idea)
 The dream: +10 points a year over SPY, score above 3.5, never more than 5 points behind over 12 months. `kitchen.py` (plan saved before any run), `kitchen2.py` and `kitchen_more.py` (written after the searches). No visas, no contracts. 8,190 mixes. Tech = the 100 biggest tech companies of that day, 10 stocks; big = the 1,000 biggest, 30 stocks.
 
