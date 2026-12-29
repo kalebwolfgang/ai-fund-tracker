@@ -125,4 +125,20 @@ def prep():
         print(area, m, "companies ever,", int(np.median(ok[D].sum(1))), "on a usual day", {e: int(np.median((ok[D] & (SEC[js] == e)).sum(1))) for e in es}, flush=True)
 
 
+def judge():
+    """The last test. Written before any helper handed in. ALL FIVE = a fifth of the money each, whether passed or not: no choosing, so the fairest single answer."""
+    import importlib.util
+    LATE = ("2020-01-02", "2099"); EARLY = ("2012-01-03", "2020-01-01"); out = []; ps, bs = [], []
+    for area in AREAS:
+        sp = importlib.util.spec_from_file_location("r_" + area, os.path.join(HERE_S, "swarm", area + ".py")); r = importlib.util.module_from_spec(sp); sp.loader.exec_module(r); n, keep = getattr(r, "N", 10), getattr(r, "KEEP", 25)
+        A, P = Pack(area), Pack(area, full=True); a, b = r.score(A), r.score(P); k = len(A.D); top = lambda x, q: [set(np.argsort(-np.where(np.isfinite(z) & o, z, -9e9), kind="stable")[:10]) for z, o in zip(x[:k], q[:k])]; same = np.mean([len(u & v) / 10 for u, v in zip(top(a, A.OKD), top(b, P.OKD))])
+        p = P.team(b, n=n, keep=keep); B, S = P.curve(P.bench), P.curve(P.spy); rn = randoms(P, (EARLY, LATE)); e, l = against(P, p, B, *EARLY), against(P, p, B, *LATE); beat = (rn[:, 1] < l[0]).mean(); mix = side([P.tech, p], [.75, .25]); m = [against(P, mix, S, *z) for z in (EARLY, LATE)]; t = [against(P, P.tech, S, *z) for z in (EARLY, LATE)]; ok = l[0] > 0 and beat > .95; use = ok and m[0][1] > t[0][1] and m[1][1] > t[1][1]; ps.append(p); bs.append(B)
+        yr = [round(float((p[j] / p[i] - B[j] / B[i]) * 100)) for y in range(2020, 2027) for i, j in [(int(np.searchsorted(P.dates, f"{y}-01-01")) - 1 - P.A0, min(int(np.searchsorted(P.dates, f"{y + 1}-01-01")) - 1 - P.A0, len(p) - 1))]]
+        out.append(dict(area=area, n=n, same_picks=round(float(same), 3), etf_12_19=e[0], score_12_19=e[1], etf_20_26=l[0], score_20_26=l[1], beats_random=beat, worst_etf_late=worst(P, p, B, *LATE), spy_20_26=against(P, p, S, *LATE)[0], mix_early=m[0][0], mix_early_score=m[0][1], mix_late=m[1][0], mix_late_score=m[1][1], mix_worst=worst(P, mix, S), PASS=ok, USEFUL=use)); print(area, {k_: (round(float(v), 2) if not isinstance(v, (str, bool, np.bool_)) else v) for k_, v in out[-1].items() if k_ != "area"}, "| years 2020-26 against its ETFs", yr, flush=True)
+    five, fb = side(ps, [.2] * 5), side(bs, [.2] * 5); print("ALL FIVE against their ETFs", [tuple(round(float(v), 1) for v in against(P, five, fb, *z)) for z in (EARLY, LATE)], "| against SPY", [tuple(round(float(v), 1) for v in against(P, five, S, *z)) for z in (EARLY, LATE)]); print("tech accounts alone", [tuple(round(float(v), 1) for v in q) for q in t], "worst", round(worst(P, P.tech, S)))
+    for w in (.25, .5): x = side([P.tech, five], [1 - w, w]); print(f"with {w:.0%} in all five", [tuple(round(float(v), 1) for v in against(P, x, S, *z)) for z in (EARLY, LATE, ("2012-01-03", "2099"))], "worst", round(worst(P, x, S)))
+    pd.DataFrame(out).round(2).to_csv(os.path.join(HERE_S, "swarm", "judge.csv"), index=False)
+
+
 if __name__ == "__main__" and sys.argv[1:] == ["prep"]: prep()
+if __name__ == "__main__" and sys.argv[1:] == ["judge"]: judge()
