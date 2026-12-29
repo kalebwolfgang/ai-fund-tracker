@@ -350,3 +350,24 @@ From January 2012, like the table above: combo +7.1 (2.4), + news +7.9 (3.0), + 
 - **FDA decisions: no.** 58,629 devices cleared, 42,799 decisions on high-risk devices and 82,566 on drugs since 2008, matched by `who_is_it.py`. Only about 47 of the 1,000 biggest have regular decisions. All seven teams: +2.4 to +5.6 a year in 2012-18, -0.9 to -4.2 in 2019-26, no better than random ones of the same companies (+4.5, -3.1). As a third team or helper no better either; same for the 1,001st to 2,000th biggest.
 
 **4. Choose on some years, judge on others:** used for all of the above.
+
+### Every stock against its own industry's ETF, and SPY's split with the best of each area (`own_etf.py`, `match_split.py`, Dec 28, 2026, 9pm; Kaleb's ideas)
+
+SPY stays the last test, but picking is now judged against the ETF of each stock's own industry (11: XLK, XLF, XLV, XLE, XLI, XLP, XLY, XLU, XLB, VNQ, VOX), with dividends and without costs. Plans saved before the runs. One flaw found after the first run and fixed: money without a pick sat in SPY, which made research at banks and utilities look good; now it sits in that industry's ETF.
+
+- **The combo does pick better than its industries:** +4.4 points a year ahead of the same money in each stock's own ETF (+4.6 in 2012-18, +4.3 in 2019-26), so about 4.4 of its 7.1 come from picking and the rest from which industries it is in. With news and managers: +5.8 (+4.2, +7.3).
+- **Nearly all of it in tech.** The climb inside tech, 10 stocks: +11.9 and +7.3 against XLK, better than 99% of random picks. In the ten other industries together the climb trails their ETFs (-1.3, -2.5).
+- **Outside tech one number held in both halves:** companies buying back the most stock for their price, +1.1 and +0.9 a year against their ETFs (random -0.7, -2.1), ahead in 6 and 7 of 10 industries. Fewer shares than a year ago: +0.7, +1.5, just short of the bar. Choosing the best number for each industry apart is mostly luck: ahead in the other half in about half of them.
+
+| SPY's split, best stocks of each area; points a year over SPY | 2012-18 | 2019-26 | All | Score | Worst 12 months |
+|---|---|---|---|---|---|
+| Rules chosen on 2012-18 only (tech: 6-month climb, rest: buybacks) | +0.8 | **+1.8** (unseen) | +1.3 | 0.9 | -13 |
+| Rules chosen on 2019-26 only (tech: research, rest: fewer shares) | **-0.3** (unseen) | +4.5 | +2.2 | 1.0 | -10 |
+| Tech climb + research, rest research + buybacks | +0.3 | +2.0 | +1.2 | 0.8 | -12 |
+| The same with managers and news | +0.3 | +3.2 | +1.8 | 1.4 | -7 |
+| Random stocks, same split | -1.9 | -2.1 | | | |
+| The combo | +6.5 | +7.7 | +7.1 | 2.4 | -31 |
+| Third account's rules | +5.8 | +10.4 | +8.2 | 3.3 | -13 |
+| Half third account's rules, half SPY's split | +3.1 | +6.9 | +5.0 | 2.9 | -10 |
+
+So the idea works, but small: it follows SPY closely and adds 1 to 2 points. What makes the combo earn more is that it may own much more of what is working. Its cost is the rougher ride.
