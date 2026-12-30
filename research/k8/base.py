@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, ".")
 S0 = open("double_down.py").read(); exec(S0[:S0.index("if __name__")])
 import pickle
-B1 = int(np.searchsorted(DATES[A0:N], "2019-01-01")); K7P = k6h(True)[0]; TC_ = {f: CHECK[f] for f in OFF}
+B1 = int(np.searchsorted(DATES[A0:N], "2019-01-01")); K7P = k6h(True, **K_)[0]; TC_ = {f: CHECK[f] for f in OFF}
 CRV = COUNT["C+R+V"]; SM = np.array([str(x) for x in SY]); o9_ = open("own_etf.py").read(); exec(o9_[o9_.index("def sector(s):"):o9_.index("def finer(")]); IND = np.array([sector(int(q)) for q in np.array(meta["SIC"])])
 def ok_list(d, k=2, cnt=None): c = (cnt or CRV)[d]; return sorted((j for j, v in c.items() if v >= k and not FAR[d, j]), key=lambda j: (-c[j], RV[d].get(j, 999)))
 def plan(rule, checks=None, late=0):

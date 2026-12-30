@@ -54,6 +54,7 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | Paper trades, single stocks and areas. Some signals from before Dec 25, 2026 are in here two or three times (a late file changed their wording): count only the first per signal and stock or area in 20 days | `data/paper/signals.csv` |
 | **The three-team pretend account, the one being tested (since Dec 27, 2026)**: one row per mini-account and check, with its stocks | `data/paper/teams.csv` |
 | The second pretend account, two teams side by side, for comparison (since Dec 28, 2026): one row per small account and check, with its stocks | `data/paper/pair.csv` |
+| K8's extra stakes (since Dec 30, 2026), one row per small extra account and check: the stocks doubled and all that agreed. Everything else of K8 is in K7's ledgers | `data/paper/k8.csv`, `data/paper/k8_continued.csv` |
 | Shares and research spending of each owned US stock, from SEC reports. Made by itself every Saturday: `collector/slow.py` | `data/labels/company_size.csv` |
 | The third pretend account, the two teams with news and managers as helpers (since Dec 28, 2026): one row per small account and check, with its stocks | `data/paper/trio.csv` |
 | How often big outlets name each owned US stock, and its place in the funds of managers who pick. Made by itself every Saturday: `collector/slow.py` | `data/labels/company_fame.csv` |

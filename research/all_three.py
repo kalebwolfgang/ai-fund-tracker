@@ -6,7 +6,7 @@ WRITTEN AND SAVED TO GITHUB BEFORE THE FIRST RUN. The lists are the tested K7's 
 MONEY: all of it in the companies that qualify, however few; SPY when there is none. Second way: 10% each at most, the rest in SPY.
 FAIR COMPARISON: (1) K7 itself and each list alone. (2) The same number of stocks taken from the best of Votes alone. (3) 200 times the same number of stocks drawn by chance from the best 25 of Votes: does agreeing add anything to being a good tech stock? (4) Every stock on 1, 2 or 3 of the strict lists: its lead over SPY in the next 21, 63 and 252 trading days.
 IT IS BETTER THAN K7 ONLY IF it is ahead of K7 in 2012-18 AND in 2019-26, with a score at least as high. Score = lead a year over its luck (t-value of daily lead), the one used for K7."""
-"""RESULT (Dec 30, 2026, 11:15am): 33.0% a year against 28.0% for K7 and 14.4% for SPY, but score 2.7 against 5.1, deepest loss -49%, worst 12 months -35%. It owns about ONE stock on average, none on 30% of days. Without Micron no lead in 2012-18, without Intel 4 points instead of 17.5 since 2019.
+"""RESULT (Dec 30, 2026, 11:15am): 33.0% a year against 29.0% for K7 and 14.4% for SPY, but score 2.7 against 5.3, deepest loss -49%, worst 12 months -35%. It owns about ONE stock on average, none on 30% of days. Without Micron no lead in 2012-18, without Intel 4 points instead of 17.5 since 2019.
 Not better than K7 (score lower in both halves). WORTH A TEST OF ITS OWN: the more lists a stock is on, the better: +7, +16, +30 points over SPY in 12 months on 1, 2, 3 lists (1,087, 193 and 32 different companies). Idea: more money in stocks on 2 or 3 lists, inside K7. """
 SRCF = open("k7_today.py").read(); exec(SRCF[:SRCF.index("K6_, K7_ = k6h(False)[0]")])
 import collections
@@ -57,7 +57,7 @@ if __name__ == "__main__":
             tot = tot + np.array(out)
         return tot / len(OFF)
     print("my code against the tested code (votes, 10 of 25, equal): growth", round(play2(PV, 10, 25)[-1], 2), "and", round(acc(sv, 10, 25, FAR)[-1], 2))
-    note3("K7", k6h(True)[0]); note3("SPY", SP)
+    note3("K7", k6h(True, **K_)[0]); note3("SPY", SP)
     for n, p in (("Climb alone", acc(C1[0], 30, 90, FAR)), ("Research alone", acc(C2[0], 30, 90, NO)), ("Votes alone (equal money)", acc(sv, 10, 25, FAR))): note3(n, p)
     keepc = {}
     for n, (x, y) in WAYS.items():

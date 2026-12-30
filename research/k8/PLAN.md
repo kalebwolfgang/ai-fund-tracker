@@ -48,12 +48,16 @@ Seen so far: extras on Research + Votes without Climb earned nothing in 15 years
 
 | 2012 to Nov 2026 | a year | score | worst 12 months vs SPY | worst loss | 2012-18 / 2019-26 ahead of K7 |
 |---|---|---|---|---|---|
-| K7 | 28.0% | 5.1 | -8.6 | -31% | |
-| K7 + plain double down | 30.9% | 5.1 | -14.4 | -31% | +3.0 / +2.8 |
-| half by the last 6 months, 5% | 31.8% | 5.7 | -10.0 | -31% | +3.0 / +4.4 |
-| half by 6 months and sales growth, 5% | 31.9% | 5.7 | -9.1 | -30% | +3.0 / +4.7 |
-| the same, 7.5% (finalist by the rule) | 33.8% | 5.8 | -10.2 | -30% | +4.5 / +7.0 |
+| K7 | 29.0% | 5.25 | -7.9 | -31% | |
+| K7 + plain double down | 31.6% | 5.2 | -13.4 | -31% | +2.8 / +2.3 |
+| **half by the last 6 months, 5% = K8** | 32.6% | 5.8 | -8.5 | -31% | +2.9 / +4.2 |
+| half by 6 months and sales growth, 5% | 32.8% | 5.8 | -8.6 | -30% | +2.9 / +4.5 |
+| the same, 7.5% (finalist by the rule) | 34.6% | 5.9 | -9.0 | -30% | +4.4 / +6.7 |
+
+**CORRECTED Dec 30, 2026, 12:25pm.** The first run compared with K7 WITHOUT its rule that winners may grow (28.0% a year), because `k6h(True)` was called without `**K_`. The table above and all csv files are against the real K7 (29.0%). Every conclusion stayed: K8 passes, no wave filter passes, 24 (before: 22) of the 80 versions of D and E do. Texts elsewhere in this file still have the first numbers where they say so in points against K7; they moved by 0.1 to 0.5.
 
 All three pass the K8 rule and beat 100 of 100 draws of as many of the same agreeing stocks. Without its best 5 stocks still +0.5 to +1.2 a year.
 **THE LIMIT: the unseen years 2001 to 2012.** Smaller K7, Climb and Votes only: plain extras +0.4 a year, the stronger half by 6 months +0.2 (beats 82% of draws), by sales growth -0.3 (beats 0%). The score didn't get better. Hurt in 2001-02 and 2009-11, helped in 2003-04 and 2007. So most of the gain since 2012 belongs to a time with giant tech winners. It did no real harm in the other time.
 **So:** the simplest one, **half by the last 6 months, 5%**, is the K8 candidate to try on pretend money: sales growth looks good since 2012 but failed the exam. Fair hope: 0 to 2 points a year over K7, more only if new giants come.
+
+**Live since Dec 30, 2026** (Kaleb's yes at 12:11pm): K8 Fresh and K8 Continuation next to K7 Fresh and K7 Continuation, until Mar 30, 2027 without any change of rules (`collector/k8.py`, `../k8_live.py`). On 52 start days of the past K8 was after 3 months 0.5 points ahead of K7 on average, usually between 0.2 behind and 1.2 ahead, at the extremes 2 behind and 8 ahead: three months can't decide which one is better, only whether both do what they should.

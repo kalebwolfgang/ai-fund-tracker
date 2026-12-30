@@ -1,4 +1,4 @@
-# Where we are (night of Dec 29 to 30, 2026)
+# Where we are (Dec 30, 2026)
 
 **Start here.** One page on what we have, what we learned, what is open and how to go on. Details and every number: [`research/README.md`](research/README.md). Ideas and what was dropped: [`IDEAS.md`](IDEAS.md). Nothing here is investment advice, and all money is pretend money.
 
@@ -13,9 +13,12 @@ Made official by Kaleb on Dec 29, 2026, 9:45pm. As an equation: [`K7_FORMULA.md`
 
 **Two accounts since Dec 30, 2026 (Kaleb, 12:16am), $12,000 each from the same close:** **K7 Fresh** buys everything new. **K7 Continuation** takes over what the tested K7 owned on Nov 11, 2026 (the last day the test's data is complete, `research/k7_continue.py`), brought up to the start with the live code. The question: does a fresh start do what we predicted? On 52 past start days, points ahead of SPY after 3, 6 and 12 months: fresh +2.2, +5.1, +13.3; kept running +3.0, +6.3, +14.4 (`research/k7_fresh.py`, without the forecast jumps). Found on the years the rules were made on, so real numbers should be lower. The site puts real next to predicted. About 74% of the money is in the same stocks; the biggest gaps are Micron and AMD, only in Continuation.
 
+**And K8 since the same close (Kaleb, Dec 30, 12:11pm: "lets run 4 versions at the same time"), until Mar 30, 2027, no rule changes before that.** K8 = K7 + 5% extra on stocks that are on Climb's 30 AND on Research's 30 or Votes' 10, only the half that beat SPY most over 6 months, eight at most (`collector/k8.py`, ledgers `data/paper/k8.csv`, `k8_continued.csv`; test and limits `research/k8/PLAN.md`). K8 Fresh and K8 Continuation use K7's own ledgers for everything else, so K8 less K7 is what the rule is worth. On 52 past start days K8 was only 0.5 points ahead of K7 after 3 months (from 2 behind to 8 ahead): three months show whether all four do what they should, not which is better. On 2001 to 2012 the rule added almost nothing.
+
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
 | **K7** | **+14.6** | **5.3** | **8 behind** |
+| **K8** (K7 + doubling down) | +18.2 | 5.8 | 9 behind |
 | K6 (before) | +13.3 | 5.0 | 10 behind |
 | Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
 | **What to honestly expect of K7 on new days** | **about +5** (was +8 until the test on 2001 to 2012) | about 2 | 30 behind is possible |
@@ -54,7 +57,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 ## What runs, what doesn't
 
-- **K7 Fresh and K7 Continuation** (`collector/k7.py`): on pretend money since Dec 30, 2026, on the website.
+- **K7 Fresh, K7 Continuation, K8 Fresh, K8 Continuation** (`collector/k7.py`, `collector/k8.py`): on pretend money since Dec 30, 2026, on the website, first review Mar 30, 2027.
 - The first account (`collector/votes.py`), the second (`pair.py`) and the third (`trio.py`) still run on pretend money, but no page shows them anymore.
 - The daily fund holdings keep being collected (Kaleb, Dec 29: not to be stopped; idea: our own manager reports from them).
 
@@ -66,7 +69,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 3. The group signal next to it, only watched.
 4. On hold: Wall Street estimates (a new source, needs Kaleb's yes). Pinned: YouTube headlines. On the shelf: H-1B visas (Kaleb: won't last, a bet on big tech).
 5. Small repairs: misread share counts (Vocus, Skillsoft, Micropac). Done Dec 30: Disney, BlackRock, Marvell, Coherent, Cigna, Chubb, Johnson Controls and about 55 more are found again (they had a new number at the SEC after a merger); the past test still misses them. Still missing: Visa, Berkshire, Constellation Brands (their reports give no single share count).
-6. **K8 candidate: K7 + doubling down** (Kaleb's blackjack idea, Dec 30; `research/double_down.py`, taken apart in `research/k8/PLAN.md`, 294 versions). 5% extra on stocks that are on Climb AND on Research or Votes, only the half that ran most over the last 6 months. 31.8% a year against 28.0% for K7, score 5.7 against 5.1, worst 12 months 10 behind SPY (K7 9), passes the rule. **But on 2001 to 2012, never looked at before, it added only 0.2 a year:** it lives on giant winners (NVIDIA, AppLovin, Micron). No market-state switch helps. Not live, waits for Kaleb's yes. Owning ONLY stocks on all three lists (`research/all_three.py`): 33.0% a year, but one stock on average, score 2.7, worst loss -49%.
+6. **K8 is live** (above). Not taken: owning ONLY stocks on Climb, Research and Votes (`research/all_three.py`: 33.0% a year against 29.0% for K7, but one stock on average, score 2.7, worst loss -49%); sales growth as a helper (good since 2012, failed on 2001 to 2012); 128 on/off switches by market state (none passes).
 
 ## How Kaleb wants it done
 

@@ -1,5 +1,5 @@
 "use strict";
-/* The K7 website. Small files in data/: k7.json (K7 Fresh), k7_continued.json (K7 Continuation), moves.json (fund buys and sales), past.json (the test on the past). */
+/* The K7 and K8 website. Small files in data/: k7.json, k8.json (Fresh), k7_continued.json, k8_continued.json (Continuation), moves.json (fund buys and sales), past.json (the test on the past). */
 const main = document.getElementById("main"), cache = {};
 const get = n => cache[n] ||= fetch(`data/${n}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw Error(n); return r.json(); });
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -18,7 +18,7 @@ const short = n => {
     .replace(/\s+(Common( Stock)?|Com|Ordinary( Shares)?|Ord|Shs|H Shares?|Adr|Ads|Sponsored.*)$/i, "").replace(/[,]?\s+(Inc|Corp|Corporation|Ltd|Limited|PLC|Co|Company|Holdings?|N\.?V|S\.?A|LLC|Pbc)\b\.?/gi, "").replace(/[\s,&-]+$/, "").trim();
   return /[a-z]/.test(n) ? n : n.replace(/[^\s-]+/g, w => KEEP.test(w) ? w : w[0] + w.slice(1).toLowerCase());
 };
-const PART = { climb: "Climb", research: "Research", recipe: "Recipe", votes: "Votes", jump: "Forecast jump", waiting: "Safe while tech is hot" };
+const PART = { climb: "Climb", research: "Research", recipe: "Recipe", votes: "Votes", jump: "Forecast jump", waiting: "Safe while tech is hot", double: "Double down" };
 const seg = (name, now, opts) => `<div class="seg" role="group">${opts.map(([k, t]) => `<button type="button" data-set="${name}" data-to="${k}" aria-pressed="${k == now}">${t}</button>`).join("")}</div>`;
 
 const pick = (name, now, label, opts) => `<select data-pick="${name}" aria-label="${label}">${opts.map(([k, t]) => `<option value="${k}" ${k == now ? "selected" : ""}>${t}</option>`).join("")}</select>`;
@@ -47,7 +47,7 @@ function chart(el, series, { log = false, fmt = pct } = {}) {
   if (hi - lo < 1 && !log) { lo -= .5; hi += .5; }
   const X = i => L + (W - L - R) * (n > 1 ? i / (n - 1) : 0), Y = v => T + (H - T - B) * (1 - (f(v) - lo) / (hi - lo || 1));
   let ticks = [];
-  if (log) ticks = [1, 2, 5, 10, 20, 40].filter(v => f(v) >= lo && f(v) <= hi);
+  if (log) ticks = [1, 2, 5, 10, 20, 50].filter(v => f(v) >= lo && f(v) <= hi);
   else { const s = [.5, 1, 2, 5, 10, 20, 50].find(s => (hi - lo) / s <= 5) || 100; for (let v = Math.ceil(lo / s) * s; v <= hi + 1e-9; v += s) ticks.push(+v.toFixed(4)); }
   const at = [...new Set([0, Math.round((n - 1) / 2), n - 1])], label = d => log ? d.slice(0, 4) : day(d);
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map(s => `${s.name} ${fmt(s.pts[n - 1][1])}`).join(", "))}">
@@ -77,7 +77,7 @@ function moveRow(m, x, showName = true) {
 }
 
 /* ---------- fund moves added up per stock ---------- */
-const UI = { days: 5, who: "picked", by: "stocks", find: "", mine: false, open: null, fund: "", which: "all", part: "", sort: "new", acc: "fresh", gaps: false, many: 40, held: false, side: "buy" };
+const UI = { days: 5, who: "picked", by: "stocks", find: "", mine: false, open: null, fund: "", which: "all", part: "", sort: "new", ver: "k8", acc: "fresh", gaps: false, many: 40, held: false, side: "buy" };
 function tally(m, { days = UI.days, who = UI.who } = {}) {
   const all = [...new Set(m.moves.map(x => x[0]))].sort(), from = all[Math.max(0, all.length - days)], out = {};
   for (const [d, f, k, s, w, u] of m.moves) {
@@ -93,67 +93,69 @@ const DID = ["new buy", "bought more", "sold all", "sold some"];
 const fundList = (m, o) => o.list.slice().reverse().slice(0, 14).map(([d, f, k, w, u]) => `<p class="small"><b>${esc(f)}</b> <span class="${k < 2 ? "up" : "down"}">${DID[k]}</span>${u ? ", " + big(u) : ""} on ${day(d)}<br><span class="quiet">${esc(m.funds[f][1] || m.funds[f][0])}</span></p>`).join("") + (o.list.length > 14 ? `<p class="small quiet">and ${o.list.length - 14} more</p>` : "");
 
 /* ---------- pages ---------- */
-const WHO = { fresh: "Fresh", cont: "Continuation" };
-const both = () => Promise.all([get("k7"), get("k7_continued")]).then(([fresh, cont]) => ({ fresh, cont }));
-const swap = () => `<div class="picks">${seg("acc", UI.acc, [["fresh", "Fresh"], ["cont", "Continuation"]])}</div>`;
+/* color = the rules (K7 blue, K8 pink), dashes = Continuation */
+const FOUR = [["k7", "fresh", "K7 Fresh"], ["k7", "cont", "K7 Continuation"], ["k8", "fresh", "K8 Fresh"], ["k8", "cont", "K8 Continuation"]];
+const css = (v, a) => v + (a === "cont" ? " dash" : ""), called = () => FOUR.find(f => f[0] === UI.ver && f[1] === UI.acc)[2];
+const both = () => Promise.all(["k7", "k7_continued", "k8", "k8_continued"].map(get)).then(([a, b, c, d]) => ({ k7: { fresh: a, cont: b }, k8: { fresh: c, cont: d } }));
+const swap = () => `<div class="picks">${seg("ver", UI.ver, [["k7", "K7"], ["k8", "K8"]])}${seg("acc", UI.acc, [["fresh", "Fresh"], ["cont", "Continuation"]])}</div>`;
 const last = (k, s) => k.lines[s] && k.lines[s].length ? k.lines[s][k.lines[s].length - 1][1] : 0;
 const plus = v => (v > .05 ? "+" : "") + num(v);
 const owns = k => k.start ? k.held : k.orders;
 
-function differ(A) {
-  const at = {}, add = (k, who) => owns(k).forEach(o => (at[o.t] ||= { t: o.t, n: o.n, fresh: 0, cont: 0 })[who] = o.share);
-  add(A.fresh, "fresh"); add(A.cont, "cont");
-  const all = Object.values(at), same = all.reduce((x, o) => x + Math.min(o.fresh, o.cont), 0), r = all.sort((x, y) => Math.abs(y.fresh - y.cont) - Math.abs(x.fresh - x.cont)).slice(0, UI.gaps ? 30 : 8), top = Math.max(...r.map(o => Math.max(o.fresh, o.cont)));
-  return `<h2>Where they differ</h2><p class="quiet">${num(same, 0)}% of the money is in the same stocks. The biggest gaps:</p><p class="legend"><span><i class="key k7"></i>Fresh</span><span><i class="key cont"></i>Continuation</span></p>
-    <ul class="rows">${r.map(o => `<li><div class="row"><span class="who"><b>${esc(o.t)}</b><span class="name">${esc(short(o.n))}</span></span><span class="cols"><span>${num(o.fresh)}%</span><span>${num(o.cont)}%</span></span><span class="pair2" aria-hidden="true"><i class="k7" style="width:${o.fresh / top * 100}%"></i><i class="cont" style="width:${o.cont / top * 100}%"></i></span></div></li>`).join("")}</ul>${UI.gaps ? "" : `<button class="all" data-set="gaps" data-to="1">Show more</button>`}`;
+function doubles(A) {
+  const at = {}; for (const v of ["k7", "k8"]) owns(A[v][UI.acc]).forEach(o => (at[o.t] ||= { t: o.t, n: o.n, k7: 0, k8: 0 })[v] = o.share);
+  const has = o => Array.isArray(o.parts) ? o.parts.includes("double") : o.parts.double, r = owns(A.k8[UI.acc]).filter(has).map(o => at[o.t]).sort((a, b) => (b.k8 - b.k7) - (a.k8 - a.k7)), top = Math.max(...r.map(o => Math.max(o.k7, o.k8)), 1);
+  return `<h2>Where K8 doubles down</h2><p class="quiet">Stocks that Climb and a second list agree on, only the stronger half. Everything else in K8 is the same as in K7, a little smaller.</p><div class="picks">${seg("acc", UI.acc, [["fresh", "Fresh"], ["cont", "Continuation"]])}</div>
+    ${r.length ? `<p class="legend"><span><i class="key k7"></i>share of K7</span><span><i class="key k8"></i>share of K8</span></p>
+    <ul class="rows">${r.map(o => `<li><div class="row"><span class="who"><b>${esc(o.t)}</b><span class="name">${esc(short(o.n))}</span></span><span class="cols"><span>${num(o.k7)}%</span><span>${num(o.k8)}%</span></span><span class="pair2" aria-hidden="true"><i class="k7" style="width:${o.k7 / top * 100}%"></i><i class="k8" style="width:${o.k8 / top * 100}%"></i></span></div></li>`).join("")}</ul>` : `<p>None right now: the lists don't agree on any stock.</p>`}`;
 }
 function promise(A) {
-  const L = A.fresh.lines, n = (L.k7 || []).length - 1, real = (k, i) => k.lines.k7[i][1] - k.lines.spy[i][1];
-  const cell = (k, who, p) => `<td>${plus(p[who])}${n >= p.days ? `<br><b class="${tone(real(k, p.days))}">${plus(real(k, p.days))} real</b>` : ""}</td>`;
-  return `<h2>What we predicted</h2><p class="quiet">Points ahead of SPY. The average of 52 start days in the past, so any single start can land far from it.</p>
-    <table><tr><th>After</th><th>Fresh</th><th>Continuation</th></tr>${A.fresh.predicted.map(p => `<tr><td>${p.label}</td>${cell(A.fresh, "fresh", p)}${cell(A.cont, "continued", p)}</tr>`).join("")}
-    ${n > 0 ? `<tr><td>Real so far, ${plural(n, "day")}</td>${[A.fresh, A.cont].map(k => `<td><b class="${tone(real(k, n))}">${plus(real(k, n))}</b></td>`).join("")}</tr>` : ""}</table>`;
+  const n = (A.k7.fresh.lines.k7 || []).length - 1, real = (k, i) => k.lines.k7[i][1] - k.lines.spy[i][1], K = FOUR.map(([v, a]) => [A[v][a], a === "cont" ? "continued" : "fresh"]);
+  return `<h2>What the past says</h2><p class="quiet">Points ahead of SPY, the average of 52 start days. A single start can land far from it. After 3 months K8 was usually within 2 points of K7, so 3 months can show if it works as planned, not which one is better.</p>
+    <table class="tight"><tr><th>After</th>${FOUR.map(f => `<th>${f[2].replace("Continuation", "Cont.")}</th>`).join("")}</tr>${A.k7.fresh.predicted.map((p, i) => `<tr><td>${p.label}</td>${K.map(([k, who]) => `<td>${plus(k.predicted[i][who])}${n >= p.days ? `<br><b class="${tone(real(k, p.days))}">${plus(real(k, p.days))} real</b>` : ""}</td>`).join("")}</tr>`).join("")}
+    ${n > 0 ? `<tr><td>Real, ${plural(n, "day")}</td>${K.map(([k]) => `<td><b class="${tone(real(k, n))}">${plus(real(k, n))}</b></td>`).join("")}</tr>` : ""}</table>`;
 }
 
 async function account() {
-  const [A, m] = await Promise.all([both(), get("moves").catch(() => null)]), k = A[UI.acc], F = A.fresh, C = A.cont, note = k.problem ? `<p class="notice">K7 is not deciding anything right now: ${esc(k.problem)}.</p>` : "";
-  main.className = "act-" + UI.acc;
+  const [A, m] = await Promise.all([both(), get("moves").catch(() => null)]), k = A[UI.ver][UI.acc], F = A.k7.fresh, note = k.problem ? `<p class="notice">The accounts are not deciding anything right now: ${esc(k.problem)}.</p>` : "";
+  main.className = "act-" + UI.ver;
   if (!F.start) {
     const top = Math.max(...k.orders.map(o => o.share), 1), show = UI.held ? k.orders : k.orders.slice(0, 15);
-    main.innerHTML = `<h1>Two K7 accounts start at the next market close</h1><p>Same rules, ${usd(F.money)} of pretend money each. <b>Fresh</b> buys everything new. <b>Continuation</b> takes over what the tested K7 already owned. Both run against SPY and QQQ.</p>${note}
-      ${promise(A)}${differ(A)}
+    main.innerHTML = `<h1>Four accounts start at the next market close</h1><p>${usd(F.money)} of pretend money each, for three months, against SPY and QQQ. <b>K8</b> is K7 plus doubling down where its lists agree. <b>Fresh</b> buys everything new, <b>Continuation</b> takes over what the tested version already owned.</p>${note}
+      ${doubles(A)}${promise(A)}
       <h2>What each will own</h2>${swap()}
       <ul class="rows">${show.map(o => `<li><div class="row"><span class="who"><b>${esc(o.t)}</b><span class="name">${esc(short(o.n))}</span></span><span class="num">${num(o.share)}%</span><span class="sub">${o.parts.map(p => PART[p]).join(", ")}</span><span></span><span class="share"><i style="width:${o.share / top * 100}%"></i></span></div></li>`).join("")}</ul>
       ${show.length < k.orders.length ? `<button class="all" data-set="held" data-to="1">Show all ${k.orders.length}</button>` : ""}`;
     return;
   }
-  const s = last(F, "spy"), q = last(F, "qqq"), f = last(F, "k7"), c = last(C, "k7"), n = F.lines.k7.length;
-  const head = n < 2 ? "Both K7 accounts bought their first stocks" : `Fresh is ${gap(f - s, "SPY")}, Continuation ${gap(c - s, "SPY")}`;
+  const s = last(F, "spy"), q = last(F, "qqq"), n = F.lines.k7.length, V = FOUR.map(([v, a, name]) => ({ v, a, name, k: A[v][a], r: last(A[v][a], "k7") })), best = V.slice().sort((a, b) => b.r - a.r)[0];
+  const head = n < 2 ? "All four accounts bought their first stocks" : `${best.name} leads, ${gap(best.r - s, "SPY")}`;
   const x = scale(k.held), held = UI.held ? k.held : k.held.slice(0, 12), t = m ? tally(m, { days: 10 }) : null, by = {};
   if (t) t.rows.forEach(o => by[o.id] = o);
   const tech = k.heat && Math.max(k.heat.recipe, k.heat.votes) > k.hot, box = (key, name, v) => `<div><span><i class="key ${key}"></i>${name}</span><b>${pct(v)}</b></div>`;
-  main.innerHTML = `<h1>${head}</h1><p class="quiet">Since ${day(F.start, 1)}, ${usd(F.money)} each. Fresh now has ${usd(F.value)}, Continuation ${usd(C.value)}. Prices to ${day(F.through)}.</p>${note}
-    <div class="score four">${box("k7", "Fresh", f)}${box("cont", "Continuation", c)}${box("spy", "SPY", s)}${box("qqq", "QQQ", q)}</div>
+  main.innerHTML = `<h1>${head}</h1><p class="quiet">Since ${day(F.start, 1)}, ${usd(F.money)} each. Prices to ${day(F.through)}.</p>${note}
+    <div class="score six">${V.map(o => box(css(o.v, o.a), o.name, o.r)).join("")}${box("spy", "SPY", s)}${box("qqq", "QQQ", q)}</div>
     ${n > 2 ? `<div class="chart" id="c"></div>` : `<p class="quiet small">The chart starts after three days.</p>`}
-    ${promise(A)}${differ(A)}
+    ${doubles(A)}${promise(A)}
     <h2>What each owns</h2>${swap()}<p class="quiet">${plural(k.held.length, "stock")}, biggest first. Tap one for its story.${tech ? " Tech is hot, so part of the money waits in banks and industry." : ""}</p>${farNote(k.held)}
     <ul class="rows">${held.map(h => { const open = UI.open === h.t, g = by[h.id];
       return `<li><button type="button" class="row" data-set="open" data-to="${open ? "" : esc(h.t)}" aria-expanded="${open}"><span class="who"><b>${esc(h.t)}</b><span class="name">${esc(short(h.n))}</span></span><span class="num ${tone(h.ret)}">${pct(h.ret)}</span><span class="sub">${num(h.share)}% of the money</span><span class="sub r">${gap(h.ret - h.spy, "SPY")}</span>${track(h, x)}</button>
         ${open ? `<div class="more"><p>${usd(h.usd)} in it since ${day(h.since)}. ${gap(h.ret - h.qqq, "QQQ").replace(/^e/, "E")}. Last day ${pct(h.day)}.</p><p class="small quiet">Picked by ${Object.entries(h.parts).map(([p, v]) => `${PART[p]} (${num(v)}%)`).join(", ")}.</p>
-          <h3>K7 ${WHO[UI.acc]}'s moves in ${esc(h.t)}</h3><ul class="rows">${k.moves.filter(v => v.t === h.t).slice(0, 8).map(v => moveRow(v, x, false)).join("")}</ul>
+          <h3>${called()}'s moves in ${esc(h.t)}</h3><ul class="rows">${k.moves.filter(v => v.t === h.t).slice(0, 8).map(v => moveRow(v, x, false)).join("")}</ul>
           <h3>What fund managers did, last 10 days</h3>${g ? fundList(m, g) : `<p class="quiet small">Nobody we track bought or sold it.</p>`}</div>` : ""}</li>`; }).join("")}</ul>
     ${held.length < k.held.length ? `<button class="all" data-set="held" data-to="1">Show all ${k.held.length}</button>` : ""}
-    ${k.orders.length ? `<h3>${WHO[UI.acc]}'s orders for the next close</h3><p>${k.orders.map(o => `${o.parts.every(p => p.startsWith("sell")) ? "Sell" : "Buy"} <b>${esc(o.t)}</b>`).join(", ")}.</p>` : ""}
-    <h2>Which part earns it</h2><p class="quiet">Points ahead of SPY. Each part gets a quarter of the money, forecast jumps come on top.</p>
-    <table><tr><th>Part</th><th>Fresh</th><th>Continuation</th></tr>${Object.keys(F.parts).map(p => `<tr><td>${F.parts[p]}</td>${[F, C].map(a => `<td class="${tone(last(a, p) - s)}">${plus(last(a, p) - s)}</td>`).join("")}</tr>`).join("")}</table>
-    ${k.jumps.length ? `<h3>Forecast jumps, the same in both</h3>${k.jumps.map(j => `<p class="small"><b>${esc(j.t)}</b> said sales will grow ${num(j.meant, 0)}%, up from ${num(j.before, 0)}%. Held until ${day(j.until, 1)}.</p>`).join("")}` : ""}
-    <p class="quiet">Next check: Fresh ${day(F.next)}, Continuation ${day(C.next)}. <a href="#/moves">See every move</a></p>`;
-  if (n > 2) chart(document.getElementById("c"), [["k7", "Fresh", F.lines.k7], ["cont", "Continuation", C.lines.k7], ["spy", "SPY", F.lines.spy], ["qqq", "QQQ", F.lines.qqq]].map(([key, name, pts]) => ({ key, name, pts })));
+    ${k.orders.length ? `<h3>${called()}'s orders for the next close</h3><p>${k.orders.map(o => `${o.parts.every(p => p.startsWith("sell")) ? "Sell" : "Buy"} <b>${esc(o.t)}</b>`).join(", ")}.</p>` : ""}
+    <h2>Which part earns it</h2><p class="quiet">Points ahead of SPY. Each part gets a quarter of the money, forecast jumps come on top. The same in K7 and K8.</p>
+    <table><tr><th>Part</th><th>Fresh</th><th>Continuation</th></tr>${Object.keys(F.parts).map(p => `<tr><td>${F.parts[p]}</td>${[F, A.k7.cont].map(a => `<td class="${tone(last(a, p) - s)}">${plus(last(a, p) - s)}</td>`).join("")}</tr>`).join("")}
+      <tr><td>Doubling down<br><span class="quiet small">K8 less K7</span></td>${["fresh", "cont"].map(a => { const v = last(A.k8[a], "k7") - last(A.k7[a], "k7"); return `<td class="${tone(v)}">${plus(v)}</td>`; }).join("")}</tr></table>
+    ${k.jumps.length ? `<h3>Forecast jumps, the same in all four</h3>${k.jumps.map(j => `<p class="small"><b>${esc(j.t)}</b> said sales will grow ${num(j.meant, 0)}%, up from ${num(j.before, 0)}%. Held until ${day(j.until, 1)}.</p>`).join("")}` : ""}
+    <p class="quiet">Next check: Fresh ${day(A.k8.fresh.next)}, Continuation ${day(A.k8.cont.next)}. <a href="#/moves">See every move</a></p>`;
+  if (n > 2) chart(document.getElementById("c"), [...V.map(o => [css(o.v, o.a), o.name, o.k.lines.k7]).reverse(), ["spy", "SPY", F.lines.spy], ["qqq", "QQQ", F.lines.qqq]].map(([key, name, pts]) => ({ key, name, pts })));
 }
 
 async function moves() {
-  const k = (await both())[UI.acc];
-  main.className = "act-" + UI.acc;
+  const k = (await both())[UI.ver][UI.acc];
+  main.className = "act-" + UI.ver;
   if (!k.moves.length) { main.innerHTML = `<h1>No moves yet</h1><p>The first orders fill at the next market close. Every buy and sale will be listed here with its own return, next to SPY and QQQ over the same days.</p>`; return; }
   let r = k.moves.filter(m => (UI.which === "all" || (UI.which === "sold") === !!m.sold) && (!UI.part || m.part === UI.part));
   const lead = m => m.ret - m.spy, sorts = { new: (a, b) => (b.sold || b.bought).localeCompare(a.sold || a.bought), best: (a, b) => lead(b) - lead(a), worst: (a, b) => lead(a) - lead(b) };
@@ -161,16 +163,16 @@ async function moves() {
   const n = r.length, w = f => n ? Math.round(r.filter(f).length / n * 100) : 0, tot = r.reduce((a, m) => a + m.usd, 0) || 1, avg = f => r.reduce((a, m) => a + m.usd * f(m), 0) / tot, x = scale(k.moves);
   main.innerHTML = `<h1>${w(m => m.ret > m.spy)}% of these moves beat SPY</h1>${swap()}<p>${plural(n, "move")}. For the average dollar: ${pct(avg(m => m.ret))}, ${gap(avg(m => m.ret - m.spy), "SPY")} and ${gap(avg(m => m.ret - m.qqq), "QQQ")}.</p>
     <div class="picks">${seg("which", UI.which, [["all", "All"], ["open", "Still owned"], ["sold", "Sold"]])}
-      <select data-pick="part" aria-label="Part of K7"><option value="">Every part</option>${Object.entries(PART).map(([p, t]) => `<option value="${p}" ${p === UI.part ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <select data-pick="part" aria-label="Part"><option value="">Every part</option>${Object.entries(PART).map(([p, t]) => `<option value="${p}" ${p === UI.part ? "selected" : ""}>${t}</option>`).join("")}</select>
       <select data-pick="sort" aria-label="Order">${[["new", "Newest first"], ["best", "Best against SPY"], ["worst", "Worst against SPY"]].map(([p, t]) => `<option value="${p}" ${p === UI.sort ? "selected" : ""}>${t}</option>`).join("")}</select></div>
     ${farNote(k.moves)}<ul class="rows">${r.slice(0, UI.many).map(m => moveRow(m, x)).join("")}</ul>${n > UI.many ? `<button class="all" data-set="many" data-to="${UI.many + 80}">Show more</button>` : ""}
-    <p class="quiet small">Returns are before the 0.15% K7 pays on every trade. The totals on the first page have that taken off. What Continuation took over counts from the start day.</p>`;
+    <p class="quiet small">Returns are before the 0.15% paid on every trade. The totals on the first page have that taken off. What Continuation took over counts from the start day.</p>`;
 }
 
 async function funds() {
   const [m, k] = await Promise.all([get("moves"), both().catch(() => null)]);
   main.className = "";
-  const ids = a => new Set(k ? owns(k[a]).map(h => h.id) : []), fr = ids("fresh"), co = ids("cont"), own = new Set([...fr, ...co]), t = tally(m), tag = id => !own.has(id) ? "" : `<span class="tag">${fr.has(id) && co.has(id) ? "both own it" : fr.has(id) ? "Fresh owns it" : "Continuation owns it"}</span>`, mineTag = o => tag(o.id);
+  const ids = v => new Set(k ? [...owns(k[v].fresh), ...owns(k[v].cont)].map(h => h.id) : []), fr = ids("k7"), co = ids("k8"), own = new Set([...fr, ...co]), t = tally(m), tag = id => !own.has(id) ? "" : `<span class="tag">${fr.has(id) && co.has(id) ? "K7 and K8 own it" : fr.has(id) ? "K7 owns it" : "K8 owns it"}</span>`, mineTag = o => tag(o.id);
   let r = t.rows;
   if (UI.mine) r = r.filter(o => own.has(o.id));
   const q = UI.find.trim().toLowerCase();
@@ -186,7 +188,7 @@ async function funds() {
   main.innerHTML = `<h1>${UI.by === "stocks" && lead && !q ? `${buying ? "Most bought" : "Most sold"} by funds: ${esc(short(lead.n))}` : "What the funds are doing"}</h1>
     <p class="quiet">${day(t.from)} to ${day(t.to)}. Only real buys and sales count, not money flowing in and out of a fund.</p>
     <div class="picks">${seg("by", UI.by, [["stocks", "By stock"], ["funds", "By fund"]])}${pick("days", UI.days, "Time", [[1, "Last day"], [5, "Last 5 days"], [22, "Last month"]])}</div>
-    ${UI.by === "funds" ? fundRows() : `<div class="picks">${seg("side", UI.side, [["buy", "Buying"], ["sell", "Selling"]])}${pick("group", UI.mine ? "mine" : UI.who, "Which", [["picked", "Managers' picks"], ["mine", "K7's stocks"], ["all", "Index funds too"]])}</div><div class="picks"><input type="search" data-find placeholder="Find a stock" aria-label="Find a stock" value="${esc(UI.find)}"></div>
+    ${UI.by === "funds" ? fundRows() : `<div class="picks">${seg("side", UI.side, [["buy", "Buying"], ["sell", "Selling"]])}${pick("group", UI.mine ? "mine" : UI.who, "Which", [["picked", "Managers' picks"], ["mine", "Our stocks"], ["all", "Index funds too"]])}</div><div class="picks"><input type="search" data-find placeholder="Find a stock" aria-label="Find a stock" value="${esc(UI.find)}"></div>
     ${r.length ? `<ul class="rows">${r.slice(0, UI.many).map(o => { const open = UI.open === o.id;
       return `<li><button type="button" class="row" data-set="open" data-to="${open ? "" : esc(o.id)}" aria-expanded="${open}"><span class="who"><b>${esc(o.t || "?")}</b><span class="name">${esc(short(o.n))}</span></span><span class="num ${tone(o.net)}">${o.net < 0 ? "\u2212" : "+"}${big(o.net)}</span><span class="sub">${plural(o.buy.size, "fund")} bought, ${o.sell.size} sold${mineTag(o)}</span><span></span><span class="duel" aria-hidden="true"><i class="s" style="width:${o.sell.size / most * 100}%"></i><i class="b" style="width:${o.buy.size / most * 100}%"></i></span></button>${open ? `<div class="more">${fundList(m, o)}</div>` : ""}</li>`; }).join("")}</ul>${r.length > UI.many ? `<button class="all" data-set="many" data-to="${UI.many + 80}">Show more</button>` : ""}` : `<p>Nothing here for these choices.</p>`}`}`;
 }
@@ -194,23 +196,24 @@ async function funds() {
 async function rules() {
   main.className = "";
   const [k, p] = await Promise.all([get("k7"), get("past")]), f = k.fresh;
-  main.innerHTML = `<h1>K7 follows fixed rules and nobody steps in</h1><p>Four ways of picking stocks get a quarter of the money each. A computer runs them every day. There is no AI in it.</p>
+  main.innerHTML = `<h1>Fixed rules, and nobody steps in</h1><p>Four ways of picking stocks get a quarter of the money each. A computer runs them every day. There is no AI in it.</p>
     <ul class="rules">
       <li><b>Climb</b>30 of the 1,000 biggest US companies: the ones climbing most against SPY over the last half year and year. Being in the news helps a little.</li>
       <li><b>Research</b>30 of the same 1,000: the ones that spend the most on research for what their stock costs. Being in the news helps a little.</li>
       <li><b>Recipe</b>The 10 best of the 100 biggest tech companies by trend, news, what big managers own, and the last company report.</li>
       <li><b>Votes</b>The 10 big tech companies that most of our ten lists agree on.</li>
       <li><b>Forecast jumps</b>Up to six big tech companies that already make good money and just told investors sales will speed up a lot. 5% of the money each, held for six months.</li></ul>
-    <h2>Two accounts</h2><p>Same rules, same start day, same money. <b>Fresh</b> buys everything new. <b>Continuation</b> takes over what the tested K7 owned on Nov 11, 2026, carried on with live prices since. The gap between them shows what a late start costs.</p>
+    <h2>K8 is K7 plus doubling down</h2><p>When Climb and also Research or Votes have the same stock near the top, K8 puts 5% more of the money on it. Only the half of those stocks that beat SPY most over the last half year, checked once a month. The money comes evenly from everything else, nothing is borrowed.</p>
+    <h2>Four accounts, three months</h2><p>K7 and K8 each run twice, all from the same day with the same money. <b>Fresh</b> buys everything new. <b>Continuation</b> takes over what the tested version owned on Nov 11, 2026, carried on with live prices since. The rules stay as they are until Mar 30, 2027.</p>
     <h2>When it buys and sells</h2><p>Each part is split into small accounts that check the list once a month, on different days. A stock stays while it is still near the top. Orders fill at the next close and cost 0.15%.</p>
     <h2>The brakes</h2><p>When the tech picks have run more than 25 points past SPY in half a year, half of that money waits in banks and industry. A stock that already did 4.5 times as well as SPY over three years is not bought anymore.</p>
-    <h2>The same rules on the past</h2><p>One dollar from 2012 to November 2026. K7 made between 14 and 15 points a year more than SPY, and in its worst 12 months it was 8 behind.</p>
-    <p class="legend"><span><i class="key k7"></i>K7</span><span><i class="key spy"></i>SPY</span></p><div class="chart" id="c"></div>
-    <p>Don't expect that again. The rules were found by looking at those same years. A smaller version on 2001 to 2012 beat SPY by only 4 a year and once fell 31 behind. About 5 a year is a fair hope, with bad years in between.</p>
+    <h2>The same rules on the past</h2><p>One dollar from 2012 to November 2026. K7 made about 15 points a year more than SPY, K8 about 18. In their worst 12 months they were 8 and 9 behind.</p>
+    <p class="legend"><span><i class="key k8"></i>K8</span><span><i class="key k7"></i>K7</span><span><i class="key spy"></i>SPY</span></p><div class="chart" id="c"></div>
+    <p>Don't expect that again. The rules were found by looking at those same years. A smaller version on 2001 to 2012 beat SPY by only 4 a year and once fell 31 behind. About 5 a year is a fair hope, with bad years in between. In those older years doubling down added almost nothing: it needs giant winners like Nvidia.</p>
     <h2>How fresh the data is</h2><table>${[["Prices", f.prices, "every day"], ["Fund buys and sales", null, "every day"], ["Company reports", f.reports, "every day, usually a day after they come out"], ["News counts", f.news, "every week"], ["Big managers' reports", f.managers, "every quarter, about 45 days after it ends"], ["Company size and profit signs", f.clues, "every week"]].map(([a, d, c]) => `<tr><td>${a}<br><span class="quiet small">${c}</span></td><td>${d ? "to " + day(d, 1) : ""}</td></tr>`).join("")}</table>
     <p><a href="https://github.com/kalebwolfgang/ai-fund-tracker/blob/main/K7_FORMULA.md">K7 as an equation</a></p>`;
   const past = i => p.map(r => [r[0], r[i]]);
-  chart(document.getElementById("c"), [{ key: "k7", name: "K7", pts: past(1) }, { key: "spy", name: "SPY", pts: past(2) }], { log: true, fmt: v => "$" + v.toFixed(2) });
+  chart(document.getElementById("c"), [{ key: "k8", name: "K8", pts: past(3) }, { key: "k7", name: "K7", pts: past(1) }, { key: "spy", name: "SPY", pts: past(2) }], { log: true, fmt: v => "$" + v.toFixed(2) });
   const m = await get("moves").catch(() => null), cell = main.querySelectorAll("table tr")[1];
   if (m && cell) cell.lastElementChild.textContent = "to " + day(m.moves[m.moves.length - 1][0], 1);
 }
