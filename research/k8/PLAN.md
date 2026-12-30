@@ -29,3 +29,10 @@ At most three things from C, D, E, only those that passed. Chosen on one half of
 
 ## When is it a K8?
 Ahead of DD in both halves, score not lower in either, and beats 95 of 100 of its own luck test. Then against K7: ahead in both halves, score not lower in either, worst 12 months not more than 2 points worse. All versions are counted and told, also the bad ones.
+
+## After A to E, before F (Dec 30, 2026, written before the run)
+Seen so far: extras on Research + Votes without Climb earned nothing in 15 years (Intel). On 2001 to 2012 plain extras on Climb + Votes added 0.4 points a year against 4.4 since 2012. No wave filter passed (0 of 128). 22 of 80 versions of D and E passed; the pattern is "among the stocks that agree, the faster growing or stronger running half".
+**F, 18 versions:** Climb has to be one of the lists, better half by (1) sales growth in the newest quarter, (2) the last 6 months against SPY, (3) the average place of both; extra 5%, 7.5%, 10%; flat, or winners may grow to three times their start.
+**The exam for them on 2001 to 2012:** the same three halves (sales growth only where a report was read, from 2004 on), 5% flat, against plain extras and against 100 draws of as many of the same agreeing stocks.
+**Cross-check:** of all 98 versions of D, E, F the best by score of one half of the years, judged on the other half.
+**Finalist** = passes the K8 rule and has the best weaker half by score. It then goes through all of B again.
