@@ -7,6 +7,9 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 **24 real crashes had been read as stock splits and wiped out** (`research/lab.py`), in stocks K7 could buy: GameStop, BlackBerry, Lumentum, Credo, Lattice, Rigetti, Oklo, Hims, Strategy, Cloudflare, MongoDB and others. When a fall was checked against the second price source, the day before was counted too, so a crash right after a jump looked like no fall. Also fixed: one real split that was missed (Cintas, 4 for 1, September 2024) and one wrong price (Five9, October 2022). Checked again afterwards: none of the 24 is left.
 **Effect:** K7 +14.4 -> +14.3 a year, score 5.2, worst 12 months 8 behind (same). K6 +13.1 -> +13.0.
 
+- **Five companies looked up under a dead ID number** (Atlassian, Aptiv, Labcorp, Rocket Lab, TE Connectivity moved their legal home), so it seemed no manager owned them and the third account and K7 couldn't buy them. Fixed in `research/fame_list.py` (Dec 30, 2026).
+- **The last days of the test's prices are not complete:** each stock's prices end on a different day, on Nov 24, 2026 only 721 of the 1,000 biggest were left, on Nov 11 still 989. The live clues are now taken from the last complete day. The test's last two weeks are a little off for the same reason; no effect on 15 years.
+
 ## Fine
 
 - Prices 2010 to 2026: no doubles, no zero or empty prices. Missing days are only bank holidays.

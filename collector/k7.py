@@ -31,7 +31,7 @@ PARTS = {"climb": "Climb", "research": "Research", "recipe": "Recipe", "votes": 
 BIG = {"climb": (30, 90), "research": (30, 90), "recipe": (10, 25), "votes": (10, 25)}
 TECH = ("recipe", "votes")
 VERSIONS = [{"key": f"{p} {o}", "part": p, "first": o, "every": 21} for p in PARTS for o in (7, 14, 21)]
-MONEY, COST, START = 12000.0, 0.0015, "2026-12-29"
+MONEY, COST, START = 12000.0, 0.0015, "2026-12-28"
 HOT, FAR, CAP, EVEN = 25.0, 150.0, 0.25, 63
 JUMP, MOST, HOLD, LATE = 0.05, 6, 126, 5           # a forecast jump: 5% of the money, six at most, 126 trading days, bought 5 days after the first close with the report
 FRESH, OLD_DAYS, OLD_REPORTS = 84, 240, 150        # a report counts for 84 trading days
@@ -139,7 +139,7 @@ def look(w, t, raw, rep):
     i0 = max((i for i, d in enumerate(w["days"]) if d <= to), default=0)
     gone = round((t - i0) / 21)
     far3 = np.array([(sorted(old[s])[min(gone, len(old[s]) - 1)][1] + (c[t, j] - c[i0, j]) * 100) if s in old else (c[t, j] - c[max(0, t - 500), j]) * 100 for j, s in enumerate(syms)])
-    return {"day": day, "score": score, "heat": heat, "far": far3 >= FAR, "far3": far3, "tech": tech, "on": on, "lists": lists, "votes": got, "good": ranks(col("good_money"), on) > 0.5, "reports": now, "count": count, "blocks": dict(blocks, report=np.where(read, mix, np.nan)), "lead": lead}
+    return {"day": day, "score": score, "heat": heat, "far": far3 >= FAR, "far3": far3, "tech": tech, "on": on, "lists": lists, "votes": got, "good": (ranks(col("good_money"), on) > 0.5) & (col("took_over") != 1), "reports": now, "count": count, "blocks": dict(blocks, report=np.where(read, mix, np.nan)), "lead": lead}
 
 
 def choose(q, held, no, n, keep):
@@ -283,14 +283,14 @@ def test_curve():
     return [[x["day"], round(float(x["K7"]), 3), round(float(x["SPY"]), 3)] for x in r[::5] + [r[-1]]]
 
 
-def build():
-    """Records the checks that are due, plays the account, and returns docs/data/k7.json."""
-    rows, w, days, spy, qqq, ready, _, _ = votes.load(market._read(LEDGER))
-    jumps, raw, rep = market._read(JUMPS), votes._raw(set(w["symbols"])), reports()
+def build(example=None):
+    """Records the checks that are due, plays the account, and returns docs/data/k7.json. example = (rows, jumps): only plays those, records nothing (for checks)."""
+    rows, w, days, spy, qqq, ready, _, _ = votes.load(example[0] if example else market._read(LEDGER))
+    jumps, raw, rep = example[1] if example else market._read(JUMPS), votes._raw(set(w["symbols"])), reports()
     x = look(w, ready, raw, rep)
     why, day, r2 = problem(w, ready, x), days[ready], lambda v: round(float(v), 2)
     begin, last = min((r["date"] for r in rows), default=None), max((r["date"] for r in rows), default="")
-    if not why and day >= max(last, START):
+    if not example and not why and day >= max(last, START):
         new, room = [], waiting_room(w, ready)
         for v in VERSIONS:
             mine = sorted((r for r in rows if r["version"] == v["key"]), key=lambda r: r["date"])

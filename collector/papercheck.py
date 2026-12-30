@@ -15,7 +15,7 @@ import datetime as dt
 import json
 import os
 
-from collector import baskets, common, company_news, managers, market, niches, pair, paused, trends, trio, votes
+from collector import baskets, common, company_news, managers, market, niches, pair, paused, trends, k7, trio, votes
 from collector.health import trading_days
 
 CRASH_LOG = os.path.join(common.DATA, "status", "paper_crash.txt")
@@ -31,7 +31,7 @@ def _rows(path):
 
 
 def _page(name):
-    path = os.path.join(common.ROOT, "docs", "data", name)
+    path = next((p for p in (os.path.join(common.DATA, "workings", name), os.path.join(common.ROOT, "docs", "data", name)) if os.path.exists(p)), "")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
@@ -105,6 +105,33 @@ def pair_problems(due, page=None, ledger=None, name="pair.json", word="SECOND AC
         for (_, a), (d, b) in zip(line, line[1:]):
             if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
                 out.append(f"{word}: {k} moved from {a}% to {b}% in one day, {d}")
+    return out
+
+
+def k7_problems(due, page=None, rows=None):
+    """[text] about K7, the account on the website (collector/k7.py)."""
+    out, rows, seen, by = [], _rows(k7.LEDGER) if rows is None else rows, set(), {}
+    for r in rows:
+        picks, key = r["stocks"].split(), (r["version"], r["date"])
+        if key in seen:
+            out.append(f"K7: {r['version']} checked twice on {r['date']}")
+        seen.add(key)
+        by.setdefault(r["version"], []).append(r["date"])
+        if dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"])):
+            out.append(f"K7: {r['version']} for {r['date']} was recorded before that day was over")
+        if len(set(picks)) != k7.BIG[r["part"]][0] or len(set(picks)) < len(picks):
+            out.append(f"K7: {r['version']} for {r['date']} can't be right: {len(picks)} stocks")
+    page = page if page is not None else _page("k7.json") or {}
+    start, why = min((r["date"] for r in rows), default=k7.START), page.get("problem")
+    for v in k7.VERSIONS:
+        done = by.get(v["key"], [])
+        since = votes.next_check(v, done, start, start) if done else start
+        if due >= since and len(trading_days(since, due)) > STALLED:
+            out.append(f"K7: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
+            break
+    for (_, a), (d, b) in zip((page.get("lines") or {}).get("k7", []), (page.get("lines") or {}).get("k7", [])[1:]):
+        if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
+            out.append(f"K7: moved from {a}% to {b}% in one day, {d}")
     return out
 
 
@@ -185,4 +212,4 @@ def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START)
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due)

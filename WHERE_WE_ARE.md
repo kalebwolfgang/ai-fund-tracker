@@ -1,4 +1,4 @@
-# Where we are (evening of Dec 29, 2026)
+# Where we are (night of Dec 29 to 30, 2026)
 
 **Start here.** One page on what we have, what we learned, what is open and how to go on. Details and every number: [`research/README.md`](research/README.md). Ideas and what was dropped: [`IDEAS.md`](IDEAS.md). Nothing here is investment advice, and all money is pretend money.
 
@@ -9,7 +9,7 @@
 
 Made official by Kaleb on Dec 29, 2026, 9:45pm. As an equation: [`K7_FORMULA.md`](K7_FORMULA.md). K7 = K6 + two rules: never buy what already ran too far, and let winners grow.
 
-Only tested on the past, **not running anywhere**, not even on pretend money.
+**Runs on $12,000 of pretend money since Dec 30, 2026** (`collector/k7.py`, ledger `data/paper/k7.csv` and `k7_jumps.csv`), and is what the website shows. First orders decided on the Dec 28 closes, filled at the Dec 30 close. Checked against the test on Nov 11, 2026 (`python -m collector.k7 check`): 9 of the recipe's 10, 8 of the votes' 10, 24 of 30 research and 20 of 30 climbing stocks are the same. The rest differ because the live list only knows stocks our funds own and gets prices elsewhere. It took over the six forecast jumps the test held since Nov 10 (until about May 13, 2027). Three start days a part, not seven.
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
@@ -57,7 +57,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 ## Open
 
-1. K7 on pretend money, if Kaleb wants it. It is the only clean test left. To build: daily reading of new reports by the script, the ten lists, the brake.
+1. **Before Jan 7, 2027** (K7's next check): read new company reports by themselves. Now they end Dec 3, 2026 (`tech_numbers.py`, by hand), so Broadcom, Oracle, Adobe and Micron's December reports are missing. Then refresh `research/k7_clues.py` (slow clues) after new company numbers, about every three months. If anything gets too old K7 stops deciding and says so on the site.
 2. Older years: done for a smaller K7 (above). News, managers and company numbers before 2009 are still missing.
 3. The group signal next to it, only watched.
 4. On hold: Wall Street estimates (a new source, needs Kaleb's yes). Pinned: YouTube headlines. On the shelf: H-1B visas (Kaleb: won't last, a bet on big tech).

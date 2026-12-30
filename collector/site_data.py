@@ -3,15 +3,13 @@
 Run with:  python -m collector.site_data
 
 Plain Python, no AI. It reads what the collector saved (data/holdings,
-data/fund_stats.csv, funds.csv) and writes:
+data/fund_stats.csv, funds.csv) and writes, for the website:
 
-    docs/data/summary.json   dates, counts, companies and buckets
-    docs/data/alerts.json    stocks several fund companies moved into (or out of) lately
-    docs/data/changes.json   each fund's adds, sales and big changes, for recent days
-    docs/data/stocks.json    every stock held today, with every fund that holds it
-    docs/data/funds.json     the fund list with size and money in or out
-    docs/data/funds/{FUND}.json   one fund: holdings, history, changes
-    docs/data/signals/buildups.json   positions and themes managers are building (collector/buildup.py)
+    docs/data/k7.json        the K7 account (collector/k7.py)
+    docs/data/moves.json     every buy and sale by every fund over about a month
+    docs/data/summary.json   dates and counts
+
+and to data/workings/ what the next run, the checks and the older accounts need.
 
 How a change is decided (stock lines only, compared with the fund's own
 previous file):
@@ -40,9 +38,12 @@ import traceback
 from collections import defaultdict
 
 from collector import paper
-from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, labels, niches, pair, paused, trend_list, trends, trio, votes
+from collector import baskets, buildup, combos, dips, market, mergers, papercheck, prices, common, health, insights, k7, labels, niches, pair, paused, trend_list, trends, trio, votes
 
-DOCS = os.path.join(common.ROOT, "docs", "data")
+DOCS = os.path.join(common.ROOT, "docs", "data")                # what the website shows, since Dec 30, 2026 only K7 and the funds' moves
+WORKINGS = os.path.join(common.DATA, "workings")                  # what other steps need from the last run and no page shows
+SITE = {"k7.json", "moves.json", "summary.json"}
+KEPT = {"stocks.json", "trend_list.json", "baskets.json", "trends.json", "niches.json", "votes.json", "pair.json", "trio.json"}
 WINDOW = 5            # collection days counted for overlap
 ALERT_AT = 5          # companies
 WATCH_AT = 3          # companies
@@ -464,8 +465,10 @@ def load_benchmarks():
 def write(name, obj, ignore=()):
     """Write a file only if its content really changed (keys in `ignore`,
     like the build time, don't count). Unchanged files are left alone, so a
-    run with no new data saves nothing."""
-    path = os.path.join(DOCS, name)
+    run with no new data saves nothing. A page nobody looks at anymore (not in SITE or KEPT) isn't written."""
+    if name not in SITE | KEPT:
+        return False
+    path = os.path.join(DOCS if name in SITE else WORKINGS, name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     text = dumps(obj)
     if os.path.exists(path):
@@ -512,7 +515,7 @@ def build_moves(recs, stock_list, funds):
                 moves.append([c["date"], f, k, sid, round(w, 2) if w is not None else None, it.get("usd")])
     moves.sort()
     return {"kinds": list(kinds), "areas": areas, "stocks": stocks,
-            "funds": {f: [funds[f]["company"], funds[f]["bucket"]] for f in sorted({m[1] for m in moves})},
+            "funds": {f: [funds[f]["company"], funds[f].get("name") or "", int(funds[f].get("style") == "active")] for f in sorted({m[1] for m in moves})},
             "moves": moves}
 
 def build():
@@ -877,8 +880,8 @@ def build():
     paper_page("trends.json", lambda: trends.build(t_funds, t_dates))
     # Every owned stock under its trend, with what was added and sold out (collector/trend_list.py).
     paper_page("trend_list.json", lambda: trend_list.audit(
-        stock_list, trend_list.previous(os.path.join(DOCS, "stocks.json")), funds, fund_dates,
-        trend_list.previous(os.path.join(DOCS, "trend_list.json"))))
+        stock_list, trend_list.previous(os.path.join(WORKINGS, "stocks.json")), funds, fund_dates,
+        trend_list.previous(os.path.join(WORKINGS, "trend_list.json"))))
     # The second pretend account, on those trends (collector/niches.py). After the list, so it uses today's.
     paper_page("niches.json", lambda: trends.build(t_funds, t_dates, niches))
     # The three-team account: the one being tested, everything above is paused (collector/votes.py, collector/paused.py).
@@ -887,6 +890,8 @@ def build():
     paper_page("pair.json", pair.build)
     # A third one, since Dec 28, 2026: the same two teams with two helpers, news and managers (collector/trio.py).
     paper_page("trio.json", trio.build)
+    # K7, the account on the website (collector/k7.py).
+    paper_page("k7.json", k7.build)
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")
