@@ -45,3 +45,20 @@ FIRST LOOK, only looking: the trend rider (10 best climbing tech stocks, kept wh
 A clue counts only if it points the same way in both halves.
 THEN K6, with a new plan here BEFORE its run: at most 8 changes, each from something found above. Kept only if score and worst 12 months are both better in 2012-18 and in 2019-26, neighbors of the setting agree, and it beats the same change done to random stocks or dates.
 Already tried and not to be repeated: smaller stakes in wild stocks, 15 or 20 stocks, leaving out dangerous stocks, cash in falling markets, tech switch, selling jumps early (see autopsy.py, five_fixes.py).
+
+## What round 5 found (trend rider, about 377 stays, 36 big losers, 55 big winners; before anything was tried on K6)
+- 55% of the big losers lost it in ONE bad day (36% of those a report day, where we know the days). Nothing in our numbers warned of it. After a day of -15% the stock did no worse than the others (+1.6 in 63 days, both halves), after 20 to 40% below its high neither. So stop losses don't help, and report days as a whole MADE money.
+- What marks winners also marks losers: far above the line, fast climb, wild. Leaving those out loses both.
+- ONE thing pointed the same way in both halves and is new: OLD climbs. Over a year above the 200-day line when bought: -3.5 and +0.6 a stay, big losers 9 and 22%; younger ones +6 to +18, 0 to 14%. 3-year climb more than 150 log points (4.5 times SPY): -13.5 and +0.1, big losers 28 and 29%.
+- Hardly named in the news: -2.2 and -0.8 a stay, often named +20 and +13. (K6 has news already.)
+- The big losers came in clusters: 2021 (8 of 36), 2024 to 2026.
+Against it: older note "no edge in being early" (kitchen.py: age of the trend against XLK says nothing among the 100 biggest tech companies). So it may be nothing in K6.
+
+# Round 6: K6 without old climbs. Written before K6 was rebuilt or run (Dec 29, 2026, 9:22pm)
+RULE A  a stock that has been above its 200-day line for more than 252 days without a break can't be BOUGHT (one that is held may stay)
+RULE B  a stock 150 log points or more ahead of SPY over 3 years can't be bought
+WHERE  t = recipe and votes | all = also the climbing team of the third account
+8 VERSIONS  A t, B t, A+B t, A all, B all, A+B all, and B with SELLING too (t, all). Jumps stay as they are.
+KEPT  score AND worst 12 months better than K6 in 2012-18 AND in 2019-26.
+NEIGHBORS of the best one, whatever it is: 189, 315, 378 days; 100, 125, 200 points. LUCK: the same number of stocks of each list and day banned at random, 40 times.
+FIRST, only looking: do old climbs do worse among K6's own stocks (recipe, votes, climbing team)?
