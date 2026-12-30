@@ -186,10 +186,11 @@ def owned(c, day):
     late = c[c["last"] >= (dt.date.fromisoformat(day) - dt.timedelta(120)).isoformat()].sort_values("last")
     symbol = {plain(s): k for s, k in zip(late.symbol, late.cik)}
     alive = set(late.k)
+    today = dict(zip(*[pd.read_csv(L("tickers_now.csv"), dtype=str)[q] for q in ("symbol", "cik")])) if os.path.exists(L("tickers_now.csv")) else {}          # the SEC's own list, for a stock with few prices yet (Liberty Live A)
     out = {}
     for t in own:
         k = number.get(t)
-        out[t] = by_k.get(k) if k in alive else symbol.get(plain(t)) or by_k.get(k)
+        out[t] = by_k.get(k) if k in alive else symbol.get(plain(t)) or today.get(plain(t)) or by_k.get(k)
     return {t: k for t, k in out.items() if k}, number, alive
 
 

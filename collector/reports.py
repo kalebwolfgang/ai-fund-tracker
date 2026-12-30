@@ -163,10 +163,15 @@ def clean(t):
     return re.sub(r"[ \t]+", " ", (t or "").replace("\u200b", "").replace("\xa0", " "))
 
 
+def whole(x):
+    """The full report of a quarter. In other words than most (Micron "4th Qtr.", Pure Storage "Third Quarter of Fiscal", added Dec 30, 2026) only when it is long and no early hint of the numbers."""
+    return re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months", x) or len(x) > 12000 and not re.search(r"(?i)preliminary|business update", x[:1500]) and re.search(r"(?i)(?:1st|2nd|3rd|4th) Qtr|(?:first|second|third|fourth) (?:fiscal )?quarters? of (?:the )?(?:fiscal|20\d\d)|(?:first|second|third|fourth) quarter (?:fiscal )?20\d\d", x)
+
+
 def is_results(x):
     """A quarterly results release, not a warning or some other news (the test's own rule, and Micron's "4th Qtr.")."""
     h = x[:1800]
-    return len(x) >= 5000 and re.search(HEAD, h) and re.search(r"(?i)quarter|three months|fiscal year|full year|\bQ[1-4]\b", h) and re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) and re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months|(?:1st|2nd|3rd|4th) Qtr|(?:first|second|third|fourth) (?:fiscal )?quarters? of (?:the )?(?:fiscal|20\d\d)|(?:first|second|third|fourth) quarter (?:fiscal )?20\d\d", x)
+    return len(x) >= 5000 and re.search(HEAD, h) and re.search(r"(?i)quarter|three months|fiscal year|full year|\bQ[1-4]\b", h) and re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) and whole(x)
 
 
 def companies():
@@ -220,9 +225,10 @@ def read(name, texts, published, url, rows):
     rows = [r for r in rows if days(r) > 0]
     past, year = holes(rows, at.date()), [r for r in rows if 330 <= days(r) <= 400 and f_(r["revenue"]) > 0]
     ago, before = f_(year[0]["revenue"]) if year else np.nan, past[-1] if past and days(rows[-1]) <= 125 else np.nan          # an old number would point at the wrong column
-    got = [table_sales(t, ago, before) for t in texts]
-    v, w, sure = next((g for g in got if g[2]), next((g for g in got if g[0] == g[0]), (np.nan, np.nan, False)))
+    got = [table_sales(t, ago, before) for t in [main] + [t for t in texts if t is not main]]          # the release itself first, then the extra tables
     said = quarter_sales(main[:30000], past)
+    good = sorted((g for g in got if g[2]), key=lambda g: abs(g[1] / ago - 1) if ago == ago else 0) or [g for g in got if g[0] == g[0]] or [(np.nan, np.nan, False)]
+    v, w, sure = next((g for g in good if said == said and abs(said / g[0] - 1) < .01), good[0])          # several tables fit: the one that says what the text says, else the one with the most exact number for a year ago (Cadence, Oct 2026)
     if not sure and not (v == v and said == said and abs(said / v - 1) < 0.03):
         v = np.nan
     told = [f_(r["promise"]) for r in rows]

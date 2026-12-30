@@ -57,15 +57,19 @@ def prices():
                   and cik in (select cik from read_parquet('w1/data/filings/*/*.parquet') where form in ('10-K', '10-Q'))""")
     sic = db.execute("select cik, value sic from (select cik, value, row_number() over (partition by cik order by valid_to desc) r from read_parquet('w2/data/identifiers/*.parquet') where kind = 'sic') where r = 1").df().set_index("cik").sic
     c = db.execute("select k, cik, s as symbol, newest, symbols, company, by_cusip, a as first, b as last, n as prices, round(p, 2) as usual_price from c where not fund order by k").df()
-    if SINCE > 2009:
-        # Only in the weekly job, not in the test's files: the open map names the FIRST company behind a stock, but after a merger the new company has a new number at the SEC (Disney 2019, Marvell 2021, BlackRock 2024, Chubb, Cigna, Johnson Controls), so its reports were missing. The SEC's own list of today's tickers decides for stocks that still trade.
+    if True:
+        # In the weekly job the new number takes the old one's place; in the test's files it comes next to it (column "later", since Dec 30, 2026; research/lab.py puts the two companies' reports one after the other). The open map names the FIRST company behind a stock, but after a merger the new company has a new number at the SEC (Disney 2019, Marvell 2021, BlackRock 2024, Chubb, Cigna, Johnson Controls), so its reports were missing. The SEC's own list of today's tickers decides for stocks that still trade.
         now = dict(db.execute("""select regexp_replace(upper(value), '[^A-Z0-9]', '', 'g'), any_value(cik) from read_parquet('w2/data/identifiers/*.parquet') where kind = 'ticker' and is_current and sources like '%company_tickers%' and cik in (select cik from rep) group by 1 having count(distinct cik) = 1""").fetchall())
         alive = pd.to_datetime(c["last"]) >= pd.to_datetime(c["last"]).max() - pd.Timedelta(days=60)
+        save(pd.DataFrame(sorted(now.items()), columns=["symbol", "cik"]), "tickers_now.csv")
         new = c.newest.map(now).where(alive & c.by_cusip)          # by the ticker it has NOW: RBC was Regal Beloit's before it was RBC Bearings', SATS was EchoStar's (fixed Dec 30, 2026)
-        c["was"] = c.cik.where(new.notna() & (new != c.cik))
-        c["cik"] = new.where(new.notna(), c.cik)
-        c.loc[alive, "symbol"] = c.newest[alive]
-        print("companies with a new number:", c[c.was.notna()][["symbol", "was", "cik"]].values.tolist())
+        if SINCE > 2009:
+            c["was"] = c.cik.where(new.notna() & (new != c.cik))
+            c["cik"] = new.where(new.notna(), c.cik)
+            c.loc[alive, "symbol"] = c.newest[alive]
+            print("companies with a new number:", c[c.was.notna()][["symbol", "was", "cik"]].values.tolist())
+        else:
+            c["later"] = new.where(new.notna() & (new != c.cik))
     c = c.drop(columns="newest")
     c["sic"] = c.cik.map(sic)
     save(c, "companies.csv")
@@ -99,6 +103,9 @@ def by_class():
         for rep, g in x.groupby("rep"):
             got = {}
             for (tag, e, n), z in g.sort_values("n").drop_duplicates(["tag", "e", "n", "cls"]).groupby(["tag", "e", "n"]):
+                z = z[~z.cls.str.contains("(?i)non.?voting|preferred|convertible|restricted|warrant")]          # side classes that some banks list on their own (Flagstar's 15 shares)
+                if not len(z):
+                    continue
                 names, v = list(z.cls), list(z.v)
                 if tag == avg:
                     k = max(v) if any("quivalent" in q for q in names) else sum(v)
@@ -116,7 +123,7 @@ def numbers():
     snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/fundamentals_wide/*"])
     classes = by_class()
     c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
-    db.register("cc", c[["cik"]].drop_duplicates())
+    db.register("cc", pd.DataFrame({"cik": sorted(set(c.cik) | (set(c.later.dropna()) if "later" in c else set()))}))
     have = {d[0] for d in db.execute("describe select * from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true)").fetchall()}
     EPS = [k for k in ("eps_diluted", "eps_basic") if k in have]; print("profit per share:", EPS, [k for k in have if "share" in k or "eps" in k])
     cols = FLOWS + STOCKS_ + ["shares_diluted_weighted", "shares_basic_weighted", "shares_outstanding"] + EPS
@@ -183,10 +190,6 @@ def numbers():
                 o[item + "_ago"] = next((q for q in z if q == q), np.nan) if item == "total_assets" else np.nan
             sh = r.shares_outstanding.dropna()
             o["shares_out"] = float(sh.iloc[-1]) if len(sh) else np.nan
-            for kind in ("quarter", "year", "nine_months", "half_year"):
-                for item in ("shares_diluted_weighted", "shares_basic_weighted"):
-                    if not o.get("shares", np.nan) == o.get("shares", np.nan):
-                        o["shares"], o["shares_ago"] = at(item, kind, e), at(item, kind, e - 365)
             # About 1 in 6 big companies (Exxon, Bristol-Myers) give no average share count here. Profit / profit per share is the same number (added Dec 28, 2026).
             # The newest quarter if profit per share is big enough to be exact to 3% or so, else a longer part of the year.
             def by_eps(e):
@@ -197,11 +200,16 @@ def numbers():
                             if a == a and b == b and abs(b) >= least and a / b > 1e5 and a / b < 6e10:
                                 return a / b
                 return np.nan
+            for kind in ("quarter", "year", "nine_months", "half_year"):
+                for item in ("shares_diluted_weighted", "shares_basic_weighted"):
+                    if not o.get("shares", np.nan) == o.get("shares", np.nan):
+                        o["shares"], o["shares_ago"] = at(item, kind, e), at(item, kind, e - 365)
             o["shares_by"] = ""
             if not o.get("shares", np.nan) == o.get("shares", np.nan) and rep in classes:
                 near = lambda day: next((classes[rep][q] for q in sorted(classes[rep], key=lambda q: abs(q - day)) if abs(q - day) <= 12), np.nan)
-                o["shares"], o["shares_ago"] = near(e), near(e - 365)
-                o["shares_by"] = "classes" if o["shares"] == o["shares"] else ""
+                a, b = near(e), by_eps(e)
+                if a == a and not (o["shares_out"] == o["shares_out"] and a < .5 * o["shares_out"]) and not (b == b and a < .5 * b):          # less than half of what the front page or the profit per share says: only some of the classes
+                    o["shares"], o["shares_ago"], o["shares_by"] = a, near(e - 365), "classes"
             if not o.get("shares", np.nan) == o.get("shares", np.nan):
                 o["shares"], o["shares_ago"] = by_eps(e), by_eps(e - 365)
                 o["shares_by"] = "profit per share" if o["shares"] == o["shares"] else ""

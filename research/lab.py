@@ -62,6 +62,14 @@ def build():
     n = len(dates)
     co = pd.read_csv(LONG + "companies.csv", dtype={"cik": str})
     num = pd.concat([pd.read_csv(f, dtype={"cik": str}) for f in sorted(glob.glob(LONG + "numbers_*.csv.xz"))])
+    if "later" in co:          # added Dec 30, 2026: a company with a new number at the SEC after a merger (Disney 2019, Marvell 2021, BlackRock 2024) keeps having reports: the new number's follow the old one's. A stock that is younger than the old company's last report has always been the new one's.
+        end_, other = num.groupby("cik").end.max(), co.groupby("cik").k.nunique(); more = []
+        for i in co.index[co.later.notna()]:
+            old, new_ = co.cik[i], str(co.later[i]).split(".")[0].zfill(10); stop = end_.get(old, -1)
+            if stop < 0 or (pd.Timestamp("2000-01-01") + pd.Timedelta(days=int(stop))).strftime("%Y-%m-%d") < co["first"][i] or other.get(old, 1) > 1: co.loc[i, "cik"] = new_
+            else: more.append(num[(num.cik == new_) & (num.end > stop)].assign(cik=old))
+        print("companies that went on under a new number:", len(more), "| under the new one from the start:", int(co.later.notna().sum()) - len(more))
+        num = pd.concat([num] + more)
     us = set(num[num.form.isin(["10-K", "10-Q"])].cik)
     num = num[num.cik.isin(us)].sort_values(["cik", "public"]).reset_index(drop=True)
     num["row"] = known_from(num.public, dates)
@@ -239,6 +247,14 @@ def right_shares(cik, own, cover, by_eps, ago=None, end=None):
     return out
 
 
+def _adr(cik, public):
+    """How many shares are in one paper traded here, for the few foreign companies with 10-K reports (data/labels/adr_ratio.csv, kept by hand)."""
+    t = pd.read_csv(os.path.join(HERE, "..", "data", "labels", "adr_ratio.csv"), dtype={"cik": str}); out = np.ones(len(cik)); c = pd.Series(cik).str.zfill(10).values; p = pd.Series(public).str[:10].values
+    for r in t.itertuples():
+        out[(c == r.cik) & (p >= r.since)] = r.shares_in_one
+    return out
+
+
 def _fix_share_counts():
     """NUM["shares_out"] = the number for the company's value; NUM["shares"] stays the report's own average, without typing errors, for "fewer shares than a year ago"."""
     by = (NUM.shares_by == "profit per share").values if "shares_by" in NUM else np.zeros(len(NUM), bool)
@@ -250,7 +266,7 @@ def _fix_share_counts():
     for f in (1e3, 1e6):
         ago = np.where((ago < 1e6) & (np.abs(np.log(ago * f / v)) < .7), ago * f, ago)
     NUM["shares_ago"] = ago
-    NUM["shares_out"] = v
+    NUM["shares_out"] = v / _adr(NUM.cik.values, NUM.public.values)
     NUM["shares"] = np.where((b > v / 3) & (b < v * 3), b, np.nan)
 
 

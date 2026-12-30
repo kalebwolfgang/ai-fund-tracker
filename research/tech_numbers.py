@@ -84,12 +84,17 @@ def forecast(ticker, x, past, last):
 
 
 HEAD = r"(?i)\b(?:reports?|announces?|delivers?|posts?|achieves?|results|releases?|reported)\b"
+def whole(x):
+    """The full report of a quarter. In other words than most (Micron "4th Qtr.", Pure Storage "Third Quarter of Fiscal", added Dec 30, 2026) only when it is long and no early hint of the numbers."""
+    return re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months", x) or len(x) > 12000 and not re.search(r"(?i)preliminary|business update", x[:1500]) and re.search(r"(?i)(?:1st|2nd|3rd|4th) Qtr|(?:first|second|third|fourth) (?:fiscal )?quarters? of (?:the )?(?:fiscal|20\d\d)|(?:first|second|third|fourth) quarter (?:fiscal )?20\d\d", x)
+
+
 def quarters(ticker):
     """The first results release of every quarter: {day: (text, quarter's sales, a year ago)}."""
     t, s = results(ticker), sec(ticker); out = {}; used = set(); ends = sorted(s); prev = None
     for f in sorted(t):
         x = t[f]; h = x[:1800]
-        if len(x) < 5000 or not re.search(HEAD, h) or not re.search(r"(?i)quarter|three months|fiscal year|full year|\bQ[1-4]\b", h) or not re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) or not re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months|(?:1st|2nd|3rd|4th) Qtr|(?:first|second|third|fourth) (?:fiscal )?quarters? of (?:the )?(?:fiscal|20\d\d)|(?:first|second|third|fourth) quarter (?:fiscal )?20\d\d", x): continue
+        if len(x) < 5000 or not re.search(HEAD, h) or not re.search(r"(?i)quarter|three months|fiscal year|full year|\bQ[1-4]\b", h) or not re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) or not whole(x): continue
         e = [q for q in ends if 8 <= (pd.Timestamp(f) - q).days <= 95]; k = max(e) if e else None
         if k is not None and k in used or prev is not None and (pd.Timestamp(f) - pd.Timestamp(prev)).days < 45: continue
         used.add(k) if k is not None else None; prev = f; out[f] = (x, *(s[k] if k is not None else (np.nan, np.nan)))

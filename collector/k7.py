@@ -86,7 +86,7 @@ def reports():
     away = lambda a, b: abs((dt.date.fromisoformat(a["filed"]) - dt.date.fromisoformat(b["filed"])).days)
     files = [(p, folder == "report_numbers_script") for folder in ("report_numbers_script", "report_numbers") for p in sorted(glob.glob(P("labels", folder, "*.csv")))]
     old = {os.path.basename(p)[:-4] for p, _ in files}
-    files += [(n + ".csv", True) for n in sorted(live) if n not in old]          # tech companies that grew into the biggest 100 since (collector/slow.py adds them)
+    files += [(n + ".csv", False) for n in sorted(live) if n not in old]          # tech companies that grew into the biggest 100 since (collector/slow.py adds them). For the forecast jumps only: in the recipe's report part, as in the test, only the companies read first (report_numbers_script) trade places
     for p, read in files:
         name = os.path.basename(p)[:-4]
         ticker = next((size[c.zfill(10)] for c in who.get(name, ()) if c.zfill(10) in size), None)

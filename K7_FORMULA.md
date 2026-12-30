@@ -58,9 +58,14 @@ buy 5% for 126 trading days if   forecast growth >= 15%
                            and   operating profit / assets is in the better half of the 1,000
                            and   the company is one of the 100 biggest in tech, assets grew 60% or less in a year
                            and   Heat of the Recipe <= 25
+
+bought 5 trading days after the first close with the report. While the Recipe is hot it waits, and is bought 5 days after it cooled off.
+It is over when the company reports again (or after 126 days) before it was bought. Six at most; a seventh is let go.
 ```
 
 ## When
+
+**K8** = K7 + 5% extra on each stock that is on Climb's 30 and also on Research's 30 or Votes' 10, only the half of them furthest ahead of SPY over 6 months, eight at most, none that is "too far". The money comes evenly from everything else (`collector/k8.py`).
 
 Decided every 21 trading days, bought one day later, the four parts evened out every 63 days, 0.15% on whatever is traded.
 
