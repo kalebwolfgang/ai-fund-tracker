@@ -136,8 +136,8 @@ def numbers():
 
 
 def known(n, day):
-    """The newest report of every company known on `day`, not older than 200 days."""
-    first = (dt.date.fromisoformat(day) - dt.timedelta(FRESH)).isoformat()
+    """The newest report of every company known on `day`, not older than 200 days. The open copy gets a whole quarter at once, days or weeks after it is over: while it waits for the next one, the 200 days count back from its last day (else Costco and Micron would drop out every winter)."""
+    first = (dt.date.fromisoformat(min(day, n.day.max())) - dt.timedelta(FRESH)).isoformat()
     x = n[n.day <= day]
     x = x[x.end >= x.groupby("cik").end.cummax()]              # a late paper about an older quarter doesn't count
     x = x.drop_duplicates("cik", keep="last")
@@ -365,7 +365,7 @@ def _tool(name):
     """A script of research/gather, without running it."""
     import importlib.util
     at = importlib.util.spec_from_file_location(name, os.path.join(os.path.dirname(common.DATA), "research", "gather", name + ".py"))
-    m = importlib.util.module_from_spec(at)
+    m = sys.modules[name] = importlib.util.module_from_spec(at)          # known by its name, so that two processes can share the work
     at.loader.exec_module(m)
     return m
 
@@ -467,6 +467,8 @@ def main():
         for name, table in out.items():
             table.to_csv(os.path.join("/tmp", "slow_" + name), index=False)
         return
+    have = set(pd.read_csv(LABELS("company_size.csv")).ticker) | set(pd.read_csv(LABELS("k7_more.csv")).ticker)
+    print("owned by an account, but size not known:", sorted({t for f in ("k7.csv", "k7_continued.csv") for r in market._read(P("paper", f)) for t in r["stocks"].split()} - have))
     if joined and not refused:
         t = pd.read_csv(LABELS("tech.csv"), dtype=str)
         pd.concat([t, pd.DataFrame(joined).astype(str)]).to_csv(LABELS("tech.csv"), index=False, lineterminator="\n")

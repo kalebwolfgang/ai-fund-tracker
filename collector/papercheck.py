@@ -167,6 +167,8 @@ def slow_problems():
     out = [f"SLOW DATA: not made since {s['ran'][:10]}"] if age(s["ran"]) > 16 else []
     if age(s["news_to"]) > 30:
         out.append(f"SLOW DATA: the news counts end on {s['news_to']}")
+    if age(s["company_reports_to"]) > 150:
+        out.append(f"SLOW DATA: the open copy of company reports ends on {s['company_reports_to']}")
     return out + [f"SLOW DATA: refused, {x}" for x in s["refused"]]
 
 
