@@ -65,7 +65,7 @@ Everything is looked at every 21 trading days, bought a day later, 0.15% on what
 
 ## Building it all again in a new chat
 
-The scripts use big working files in `/tmp` that are not in the repo (about 15 GB) and are gone when a session ends. Everything they are made from is here. Run in `research/`, with `PYTHONWARNINGS=ignore`, gcc installed, in this order (not yet tried from an empty machine; `lab.py` needs about 7 GB of memory):
+The scripts use big working files in `/tmp` that are not in the repo (about 19 GB) and are gone when a session ends. Everything they are made from is here. Run in `research/`, with `PYTHONWARNINGS=ignore`, gcc installed, in this order (not yet tried from an empty machine; `lab.py` needs about 7 GB of memory):
 
 | Step | Makes |
 |---|---|
