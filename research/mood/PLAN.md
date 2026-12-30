@@ -74,3 +74,21 @@ k to p daily and every 21 days, q and r at their own times: 4 x (6 x 2 + 2) = 56
 **Bars:** the same five. **And a fair rival for m, n, o:** always having the same average share of money at work. More money at work earns more by itself, that isn't a signal. Counted there: return for the swing (year's return over cash / yearly swing), both halves.
 **Luck:** the same 300 moves to other dates, best of all versions.
 **Older years:** the money rules with the VIX on SPY and on QQQ (from 1999), 1993 to 2011, with 2000-02 and 2008 in it. High VIX in a long fall is where this idea can hurt.
+
+## Round 4, results (Dec 30, 2026, 10:35am): still no K8, one weak hint
+**0 of 56 pass bar 1** (`round4.csv`). Best: jumps 7.5/5/2.5% by the VIX against the 3-month VIX, score +0.09, luck does as well 26 times in 100. Money rules against always having the same share in: none gives more return for the swing in both halves.
+
+**Which half does what (`round4b.py`, split afterwards):**
+- **Low VIX = caution costs.** 75% in while low: 12.3 points a year in place of 14.6. A quarter in tech while low: 13.6. K7 does fine when it's quiet, and quiet is common (27% of all days).
+- **High VIX = confidence is the better half.** More TECH then doesn't help (14.6, worst 12 months 9 behind). More MONEY then does: 125% in while the VIX is high = 16.6 points, but most of that is just more money at work. Against always having the same 104% in: +0.84 a year.
+
+**Is the +0.84 real? (`round4c.py`)** Probably not enough:
+- 2012-18 it is -0.46, all of it comes from 2019-26 (+2.12), and more than half of it from 2020.
+- Beats luck 96 in 100 alone, 88 in 100 as the best of four measures (bar: 95). Seen first, then checked, so it needs more, not less.
+- Looked at every day in place of every 21 days it is gone (-0.21).
+- It needs borrowed money, and the deepest loss is 34% in place of 31%.
+- Same with the 3-month VIX: +0.64, of it +0.05 in the old half.
+
+**Older years, SPY over the next 3 months:** after a high VIX better than after a low one in 2000-02 (+1.0% against -9.8%), 2003-07 (+5.5 against +2.5) and 2009-11 (+13.1 against -0.9). But in 2008 a high VIX was followed by another -6.5%, 73% of the days lost. 125/100/75 on SPY 2000 to 2011: +0.5% a year, deepest loss 64%; always the same share: +0.8%, 54%.
+
+**Left over, not a rule:** new money put in during a scare did a little better than on other days. A scare is no reason to sell.
