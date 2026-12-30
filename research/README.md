@@ -640,7 +640,7 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 - **It lives from big winners.** Without its 3 or 5 best stocks (Nvidia, Micron, Broadcom, Meta, Western Digital) no trimming still adds 0.3 to 0.6 points, without the 10 best nothing (-0.1 to -0.3).
 - One stock is usually 8% of all money at most, once 14% (Nvidia, August 2017), before the forecast jumps. Deepest loss of money unchanged: -31% (SPY -34%). Ahead in 14 of 15 years.
 - Careful: chosen after many tries on the same years. On new days expect about +8, as before.
-- **Not official:** K6 in `WHERE_WE_ARE.md` is unchanged until Kaleb says yes.
+- **Official since Dec 29, 2026, 9:45pm (Kaleb): K6 with both changes is K7.** Rules in `../WHERE_WE_ARE.md`, equation in `../K7_FORMULA.md`, `k7_today.py` makes `k7_holdings.csv` and `k7_curves.csv.xz`.
 
 ## The trend rider, and why big losers come up (Dec 29, 2026, 9:30pm, Kaleb's questions)
 

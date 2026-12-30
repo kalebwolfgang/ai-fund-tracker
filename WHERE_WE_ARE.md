@@ -5,17 +5,20 @@
 **The dream:** 10 points a year ahead of SPY, a score above 3.5, never more than 5 behind over 12 months.
 (Score = the average quarterly lead against how much it jumps around, times the years. Above 3 is rarely luck for ONE try. After thousands of tries it can be.)
 
-## The best strategy so far: K6
+## The best strategy so far: K7
+
+Made official by Kaleb on Dec 29, 2026, 9:45pm. As an equation: [`K7_FORMULA.md`](K7_FORMULA.md). K7 = K6 + two rules: never buy what already ran too far, and let winners grow.
 
 Only tested on the past, **not running anywhere**, not even on pretend money.
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
-| K6 | +13.1 | 4.9 | 10 behind |
+| **K7** | **+14.4** | **5.2** | **8 behind** |
+| K6 (before) | +13.1 | 4.9 | 10 behind |
 | Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
-| **What to honestly expect of K6 on new days** | **about +8, or less** | about 3.5 | 12 behind or more |
+| **What to honestly expect of K7 on new days** | **about +8, or less** | about 3.5 | 12 behind or more |
 
-Ahead in 14 of 15 calendar years (2022: 2 behind). Money day by day: `research/k6_curves.csv.xz`. What it held on the last day of our data: `research/k6_holdings.csv`. Both are made by `research/k6_today.py`.
+Ahead in 14 of 15 calendar years (2022: 3 behind). Money day by day: `research/k7_curves.csv.xz`. What it held on the last day of our data: `research/k7_holdings.csv`. Both are made by `research/k7_today.py`.
 
 ### The rules, exactly
 
@@ -26,6 +29,8 @@ Everything is looked at every 21 trading days, bought a day later, 0.15% on what
 3. **A quarter: the votes.** The 10 big tech companies that most of our ten lists hold at once: climbing 30, research 30, the recipe's 10, and the best 10 by each of trend, climb, sales speeding up, profit going up, research, news, developers talking. Ties by the recipe's place. Kept while in the best 25.
 4. **The brake, for 2 and for 3 apart.** When its own ten stocks are on average more than 25 points ahead of SPY over 126 trading days, half of its money waits in the bank rule and the industry rule (`research/swarm/finance.py`, `industry.py`: money earned year after year, cheap for it, fewer shares or buybacks), until they no longer are.
 5. **Extra bets.** A company among the 100 biggest tech companies whose operating profit on assets is in the better half of the 1,000 and whose own forecast means growth of 15% or more, at least 10 points above what it just had, gets 5% of all money for 126 trading days, bought 5 days after the first close with the report. Not if its assets grew more than 60% in a year (a takeover). At most 6 at a time, the money comes evenly from everything else. None is bought while the recipe is hot (rule 4); one whose report is still the newest is then bought when it has cooled off.
+6. **Not what already ran too far (new in K7).** A stock that did 4.5 times SPY or more over 3 years can't be bought by the climbing team, the recipe or the votes. One already held may stay. (Not for the research team and the forecast jumps: not tested there.)
+7. **Winners may grow (new in K7).** In the recipe and the votes the ten stocks are no longer set back to equal money every month. Stakes run with the price, new stocks share what sales bring, none over 25% of its ten.
 
 ## What we learned
 
@@ -35,20 +40,20 @@ Everything is looked at every 21 trading days, bought a day later, 0.15% on what
 
 **To be watched on new days, not proven:** waiting until a third of a company's industry shows a jump too (Kaleb's idea; the lead of a sales jump in tech doubled, and for memory chips it said so around June 1, 2025, before the big run).
 
-Second one: **never buy a stock that already did 4.5 times SPY over 3 years** (`no_old.py`). K6 with it: +13.4, 5.0, 8 behind. It missed the bar by a hair (score 2012-18), which is noise. Third one: **don't trim winners**: stakes run, 25% of the ten at most (`winners.py`). K6 with both: **+14.4, 5.2, 8 behind**. Waiting for Kaleb's yes; the rules above are still K6 without them.
+What came of studying losers and winners: buying what already ran 4.5 times SPY brings big losers (`no_old.py`), and trimming winners every month costs (`winners.py`). Both are in K7.
 
-**Weak spots of K6:** about 62% tech. No shelter: it falls with the market or more (2022: -26%, SPY -24%; spring 2025: -26%, SPY -19%). Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
+**Weak spots of K7** (stock counts measured on K6): about 62% tech. No shelter: it falls with the market or more (2022: -27%, SPY -24%; spring 2025: -27%, SPY -19%; summer and fall 2026: -15%, SPY -3%). One stock can grow to about 14% of all money, and without the 10 best stocks of all years letting winners grow brings nothing. Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
 
 **Mistakes found on Dec 29 and put right:** companies in the reading list only because they grew later (now only those among the 100 biggest that day count); cut industry codes in several scripts; a reader that missed forecasts (Micron, NXP and others), which had made K6 look better (5.3 instead of 4.8 before the "none while hot" rule). Older sections of the notes say so where it matters.
 
 ## What runs, what doesn't
 
 - Running on pretend money, unchanged by all of this: the first account (`collector/votes.py`), the second (`pair.py`), the third (`trio.py`).
-- K6 was offered as a fourth pretend account several times on Dec 29. Kaleb has not said yes, so **nothing was started.**
+- K7 is the official best strategy on paper, but it runs nowhere. It needs Kaleb's clear yes to start as a fourth pretend account.
 
 ## Open
 
-1. K6 on pretend money, if Kaleb wants it. It is the only clean test left. To build: daily reading of new reports by the script, the ten lists, the brake.
+1. K7 on pretend money, if Kaleb wants it. It is the only clean test left. To build: daily reading of new reports by the script, the ten lists, the brake.
 2. Older years (2000, 2008) for these rules: no free data found yet, not looked for hard.
 3. The group signal next to it, only watched.
 4. On hold: Wall Street estimates (a new source, needs Kaleb's yes). Pinned: YouTube headlines. On the shelf: H-1B visas (Kaleb: won't last, a bet on big tech).
@@ -79,10 +84,11 @@ The scripts use big working files in `/tmp` that are not in the repo (about 19 G
 | `python autopsy.py` | the lists of the third account and the recipe |
 | `python neighbors.py` | the 8 neighbors of every company |
 | `python jumps.py` | all sales and forecast jumps |
-| `python k6_today.py` | **K6: holdings and curve** (should say +13.1, 4.9, 10 behind) |
+| `python k6_today.py` | K6: holdings and curve (should say +13.1, 4.9, 10 behind) |
+| `python k7_today.py` | **K7: holdings and curve** (should say +14.4, 5.2, 8 behind) |
 
 Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_break.py`, `two_scores.py`, `jumps_final.py`, `margins.py`, `five_fixes.py`, `everything.py`, `jumps_other.py test`. New release texts: `gather/release_text.py` (huggingface.co, `*.huggingface.co` and `*.hf.co` must be allowed in the Claude settings under Capabilities).
 
 ## The day in order (Dec 29, 2026)
 
-Reports of 96 tech companies read by hand; Kaleb's recipe; the kitchen (8,190 mixes); 144 more tech companies by script; five helpers outside tech; the shock absorber; the autopsy of every fall and the hot stocks brake; eleven new combos and the votes; looking back at memory chips; two scores and the neighbors; sales jumps crossed with everything (K6); margin jumps and the group, with two mistakes put right; the report card; five fixes; everything in one pot; forecasts outside tech; the trend rider, why big losers come up, K6 without old climbs, and K6 without trimming. Each has its own section in `research/README.md`.
+Reports of 96 tech companies read by hand; Kaleb's recipe; the kitchen (8,190 mixes); 144 more tech companies by script; five helpers outside tech; the shock absorber; the autopsy of every fall and the hot stocks brake; eleven new combos and the votes; looking back at memory chips; two scores and the neighbors; sales jumps crossed with everything (K6); margin jumps and the group, with two mistakes put right; the report card; five fixes; everything in one pot; forecasts outside tech; the trend rider, why big losers come up, K6 without old climbs, and K6 without trimming; K7. Each has its own section in `research/README.md`.
