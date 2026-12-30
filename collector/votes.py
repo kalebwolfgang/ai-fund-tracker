@@ -169,7 +169,7 @@ def split(plan, t, w):
 
 
 # ---------------------------------------------------------------- what goes in
-def _raw(symbols):
+def _raw(symbols, files=None):
     """symbol -> {day: (close, dollars traded)}."""
     out = defaultdict(dict)
 
@@ -177,7 +177,7 @@ def _raw(symbols):
         for r in rows:
             if r["symbol"] in symbols and r["close"] and float(r["close"]) > 0:
                 out[r["symbol"]][r["date"]] = (float(r["close"]), float(r["close"]) * float(r["volume"] or 0))
-    for p in HISTORY:
+    for p in (HISTORY[0], *files) if files else HISTORY:
         if os.path.exists(p):
             with lzma.open(p, "rt", newline="", encoding="utf-8") as f:
                 take(csv.DictReader(f))
@@ -391,13 +391,14 @@ def carried(names):
     return was
 
 
-def load(rows):
-    """(rows, world, days, SPY, QQQ, ready, drops, newest month of the manager counts)."""
-    names = {s: r["name"] for s, r in listed().items()}
+def load(rows, more=None, files=None):
+    """more: {ticker: name} of stocks to know besides those funds own, files: where their older prices are (collector/k7.py).
+    (rows, world, days, SPY, QQQ, ready, drops, newest month of the manager counts)."""
+    names = {**(more or {}), **{s: r["name"] for s, r in listed().items()}}
     rows = today_names(rows, names)
     extra = {s for r in rows for s in r["stocks"].split()}
     bench = market.total_returns({"SPY", "QQQ"})
-    lv = trends.levels(set(names) | extra, HISTORY[1])
+    lv = trends.levels(set(names) | extra, files or HISTORY[1])
     first = min(min(by) for by in lv.values())
     days = [d for d in sorted(bench.get("SPY", {})) if d >= first and common.is_trading_day(dt.date.fromisoformat(d))]
     hole = next((d for d in trading_days(days[-15], days[-1]) if d not in set(days)), None)       # SPY is missing a day: wait there
@@ -412,7 +413,7 @@ def load(rows):
             drops[d][s] = drops[d].get(s, 0) + n
     for old, new in was.items():
         held_by[new] = max((held_by.get(x, {}) for x in (new, old)), key=lambda v: v.get("managers", 0))
-    raw = _raw(set(names) | extra | set(was))
+    raw = _raw(set(names) | extra | set(was), files)
     for old, new in was.items():
         raw[new] = {**raw.get(old, {}), **raw.get(new, {})}
     w = world(days, names, lv, raw, b["SPY"], drops, held_by, extra)

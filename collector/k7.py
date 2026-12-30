@@ -5,7 +5,7 @@ THREE START DAYS. Every part is three small accounts that all buy on the first d
 SAFETY. Recipe and votes: half the money waits in 10 bank and 10 industry stocks while the part's ten best are on average more than 25 points ahead of SPY over 126 days. No new buy of a stock that did 4.5 times SPY over 3 years. Recipe and votes let winners grow, up to 25% of the ten.
 
 WHAT IS DAILY: prices, SPY, QQQ. WHAT IS SLOW and made by hand from the research files, about every three months: company_size.csv, company_fame.csv, k7_clues.csv, k7_three_years.csv, k7_safe.csv (research/k7_clues.py) and the report numbers. If they get too old it stops deciding and says so.
-SMALL DIFFERENCES TO THE TEST. The 1,000 biggest come only from stocks tracked funds own. Three start days in place of seven. A forecast jump runs with its price in place of being set back to 5% every day. News and managers are as old as company_fame.csv.
+SMALL DIFFERENCES TO THE TEST. Three start days in place of seven. A forecast jump runs with its price in place of being set back to 5% every day. News and managers are as old as company_fame.csv.
 
   data/paper/k7.csv          one row per small account and check, never changed afterwards
   data/paper/k7_jumps.csv    one row per forecast jump
@@ -23,6 +23,8 @@ from collector import common, market, pair, prices, trio, votes
 from collector.health import trading_days
 
 P = lambda *a: os.path.join(common.DATA, *a)
+MORE = P("labels", "k7_more.csv")                 # companies among the 1,000 biggest that no tracked fund owns: size, research spending, news, managers (research/k7_clues.py)
+FILES = (votes.HISTORY[1], P("market", "history", "us_stocks_2y_k7.csv.xz"))
 LEDGER, JUMPS = P("paper", "k7.csv"), P("paper", "k7_jumps.csv")
 CLUES, YEARS3, SAFE = P("labels", "k7_clues.csv"), P("labels", "k7_three_years.csv"), P("labels", "k7_safe.csv")
 COLUMNS = ["date", "known_at", "part", "version", "stocks", "safe", "heat"]
@@ -57,10 +59,16 @@ def filled(x, ok):
     return np.where(ok, np.nan_to_num(r, nan=0.5), np.nan) if np.isfinite(r[ok]).any() else None
 
 
+def load(rows):
+    """votes.load and the raw prices, with K7's extra companies in it."""
+    out = votes.load(rows, {r["ticker"]: r["name"] for r in market._read(MORE)}, FILES)
+    return out, votes._raw(set(out[1]["symbols"]), FILES)
+
+
 # ---------------------------------------------------------------- reports
 def reports():
     """ticker -> [{filed, first_close, beat (against its usual), speed, asks, growth, meant, read}], oldest first."""
-    size = {r["cik"].zfill(10): r["ticker"] for r in market._read(pair.SIZE)}
+    size = {r["cik"].zfill(10): r["ticker"] for r in market._read(pair.SIZE) + market._read(MORE)}
     who = {r["ticker"]: r["ciks"].split() for r in market._read(P("labels", "tech.csv"))}
     who.update({"META": ["1326801"], "AVGO": ["1730168", "1441634"]})
     out = defaultdict(list)
@@ -93,9 +101,10 @@ def look(w, t, raw, rep):
     """Everything K7 thinks of on the close of day t."""
     day, syms = w["days"][t], w["symbols"]
     n, c = len(syms), w["beat"]
-    size, clue = pair.sizes(day), {r["ticker"]: r for r in market._read(CLUES)}
-    fame = {r["ticker"]: r for r in market._read(trio.FAME)}
-    plain, count = pair.scores(w, t, raw)
+    more = market._read(MORE)
+    size, clue = pair.sizes(day, more), {r["ticker"]: r for r in market._read(CLUES)}
+    fame = {r["ticker"]: r for r in more + market._read(trio.FAME)}
+    plain, count = pair.scores(w, t, raw, more)
     third = trio.helped(plain, w, fame)
     on = np.maximum(plain["climb"], plain["research"]) > 0
     on |= plain["climb"] > 0
@@ -285,8 +294,8 @@ def test_curve():
 
 def build(example=None):
     """Records the checks that are due, plays the account, and returns docs/data/k7.json. example = (rows, jumps): only plays those, records nothing (for checks)."""
-    rows, w, days, spy, qqq, ready, _, _ = votes.load(example[0] if example else market._read(LEDGER))
-    jumps, raw, rep = example[1] if example else market._read(JUMPS), votes._raw(set(w["symbols"])), reports()
+    (rows, w, days, spy, qqq, ready, _, _), raw = load(example[0] if example else market._read(LEDGER))
+    jumps, rep = example[1] if example else market._read(JUMPS), reports()
     x = look(w, ready, raw, rep)
     why, day, r2 = problem(w, ready, x), days[ready], lambda v: round(float(v), 2)
     begin, last = min((r["date"] for r in rows), default=None), max((r["date"] for r in rows), default="")
@@ -312,7 +321,7 @@ def build(example=None):
         jumps += fresh
     val = {s: w["val"][:, j] for s, j in w["index"].items()}
     a = replay(rows, jumps, days, val, spy, day)
-    about, ix = votes.listed(), w["index"]
+    about, ix = {**{r["ticker"]: {"name": r["name"], "id": "K7:" + r["ticker"]} for r in market._read(MORE)}, **votes.listed()}, w["index"]
     name = lambda s: {"t": s, "n": about.get(s, {}).get("name", ""), "id": about.get(s, {}).get("id", "")}
     total, start = (a["path"][-1][1], a["path"][0][0]) if a["path"] else (MONEY, None)
     ret = lambda arr, i, k: (arr[k] / arr[i] - 1) * 100
@@ -387,9 +396,9 @@ def build(example=None):
 def check():
     """The live code against the test on the last day the research files know: how many of the picks are the same?"""
     want = {r["part"]: r for r in market._read(P("labels", "k7_test_lists.csv"))}
-    _, w, days, *_ = votes.load([])
+    (_, w, days, *_), raw = load([])
     t, new = days.index(want["climb"]["day"]), {"FB": "META", "SQ": "XYZ"}
-    x = look(w, t, votes._raw(set(w["symbols"])), reports())
+    x = look(w, t, raw, reports())
     for p, r in want.items():
         b, n = [new.get(s, s) for s in r["stocks"].split()], BIG[p][0]
         a = [w["symbols"][i] for i in np.argsort(-x["score"][p], kind="stable")[:len(b)]]

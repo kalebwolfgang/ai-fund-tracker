@@ -78,6 +78,11 @@ jobs:
         continue-on-error: true
         run: python -m collector.prices
 
+      - name: Older prices for companies K7 may buy that no fund owns (only when one is new)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -m collector.price_history k7
+
       - name: Market prices and volume (funds, gauges, and a share of the stocks each run)
         continue-on-error: true
         timeout-minutes: 20

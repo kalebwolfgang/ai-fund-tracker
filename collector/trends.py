@@ -177,14 +177,15 @@ def _join(old, new):
 
 def levels(symbols, more=None):
     """symbol -> {day: value of $1}. The two-year file first, then the prices saved every day.
-    more: a second two-year file, for stocks that aren't in the first. With it, a company that changed its ticker also
+    more: a second two-year file (or several), for stocks that aren't in the first. With it, a company that changed its ticker also
     keeps the prices from before under its new one (the first account's list always has the old one)."""
     symbols = set(symbols)
     other = _renamed(symbols)
     daily = market.total_returns(symbols | {x for v in other.values() for x in v}, "stocks")
     past, out = _history(symbols | {x for v in other.values() for x in v} if more else symbols), {}
     if more:
-        past.update(_history((symbols | {x for v in other.values() for x in v}) - set(past), more))
+        for path in [more] if isinstance(more, str) else more:
+            past.update(_history((symbols | {x for v in other.values() for x in v}) - set(past), path))
     for s in symbols:
         by = _join(past.get(s, {}), daily.get(s, {}))
         for x in sorted(other.get(s, ()), key=lambda x: max(daily.get(x) or [""])):

@@ -32,13 +32,13 @@ MONEY, COST, STOCKS, KEEP, BIGGEST, EVEN = 12000.0, 0.0015, 30, 90, 1000, 63
 START, OLD_DAYS = "2026-12-24", 240
 
 
-def sizes(day):
+def sizes(day, more=()):
     """ticker -> (shares, research spending or None), both in today's shares and dollars."""
     out, splits = {}, defaultdict(list)
     for r in market._read(os.path.join(market.ROOT, "events.csv")):
         if r["kind"] == "split":
             splits[r["symbol"]].append((r["date"], float(r["value"])))
-    for r in market._read(SIZE):
+    for r in [*market._read(SIZE), *more]:
         n = float(r["shares"])
         for d, x in splits.get(r["ticker"], ()):
             if r["counted"] < d <= day:
@@ -47,9 +47,9 @@ def sizes(day):
     return out
 
 
-def scores(w, t, raw):
+def scores(w, t, raw, more=()):
     """{team: every stock's place at the close of day t, 0 to 1; -1 = can't be bought}"""
-    day, size = w["days"][t], sizes(w["days"][t])
+    day, size = w["days"][t], sizes(w["days"][t], more)
     n, worth, spend = len(w["symbols"]), None, None
     worth, spend = np.full(n, np.nan), np.full(n, np.nan)
     for j, s in enumerate(w["symbols"]):

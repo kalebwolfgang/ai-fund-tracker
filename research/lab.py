@@ -116,7 +116,8 @@ def build():
                 if y is not None:
                     d0, d1 = i[a], i[a + 1]
                     m_ = np.nansum(y[d0 + 1:d1 + 1])          # FIXED Dec 29, 2026, 10:30pm: only the days between the two prices. It also took the day before and after, so a crash right after a jump looked like no fall at all and was wiped out as a split (GameStop June 7, 2024, 24 cases in stocks that could be bought)
-                    if y[max(d0 - 5, 0):d1 + 5].any():
+                    # FIXED Dec 30, 2026: the second source leaves out the wildest days (0.0), so a real jump looked like a reverse split (Moderna, Aug 19, 2026, +171%). No number is no proof.
+                    if y[max(d0 - 5, 0):d1 + 5].any() and not (best < 1 and (y[d0 + 1:d1 + 1] == 0).any()):
                         agree, why = bool(abs(m_ - e[a]) > abs(m_ - e[a] - np.log(best))), "yahoo"
             # FIXED Dec 28, 2026, 3pm: with no proof either way, a fall of a third used to be taken for a 3 for 2 split (ServiceNow, Oct 30, 2026), which wiped out real crashes. Now it needs a whole split of 2 or more, or a reverse one, that fits to 2%.
             if agree or (agree is None and off < .02 and (best >= 2 and best != 2.5 and np.exp(x[a]) > 20 or best < 1 and np.exp(x[a]) < 12)):
@@ -311,11 +312,19 @@ def universe():
     mv = np.where(ok, value(), np.nan)
     out = np.zeros((N, M), bool)
     seen = np.cumsum(LR != 0, 0)
+    # FIXED Dec 30, 2026: the class with the most prices was taken, sometimes a preferred share or a bond of the same company (Citigroup, Ford, AT&T, Prudential: 1 in 100 of all looks). Out now: other funds under the same number, warrants, and a class
+    # that costs about its face value of 25 or 100 and swings less than 0.6 of what another class does.
+    other = CO.company.astype(str).str.contains(r"EXCHANGE? TRADED|\bEXCH TRADED|\bWTS?\b|\bWARRANTS?\b|CONTINGENT VALUE", regex=True).values
+    swing = lambda t, j: np.std(LR[max(t - 250, 0):t, j])
     for t in range(245, N, 21):                         # who is in is settled once a month
         x = mv[t].copy()
         for c in {CIK[j] for j in np.where(np.isfinite(x))[0]}:
             js = [j for j in _col[c] if np.isfinite(x[j])]
             if len(js) > 1:
+                x[[j for j in js if other[j]]] = np.nan; js = [j for j in js if not other[j]] or js
+                sw = {j: swing(t, j) for j in js}; most = max(sw.values())
+                par = [j for j in js if sw[j] < .6 * most and str(KS[j])[6:8] != "10" and (14 < PRICE[t, j] < 31 or 90 < PRICE[t, j] < 112)]
+                x[par] = np.nan; js = [j for j in js if j not in par]
                 b = max(js, key=lambda j: seen[t, j] - seen[t - 200, j])
                 for j in js:
                     if j != b:

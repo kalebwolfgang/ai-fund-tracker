@@ -8,6 +8,9 @@ Run by hand only:  python -m collector.price_history     (GitHub: Actions > Pric
 stores, utilities and so on were added) into us_stocks_2y_more.csv.xz. The first file is never changed, because
 the first pretend account's scores rest on it.
 
+"python -m collector.price_history k7" gets the companies among the 1,000 biggest that no tracked fund owns
+(data/labels/k7_more.csv) into us_stocks_2y_k7.csv.xz. It runs every day and does nothing when none is new.
+
 Prices are the source's own (Yahoo Finance), already adjusted for splits; dividends are separate. The
 daily files in data/market/stocks/ go on as before: this only fills in the time before them.
 WATCH OUT when testing: these are the stocks funds own NOW, so past winners are over-represented and
@@ -24,6 +27,7 @@ from collector import market
 
 OUT = os.path.join(market.ROOT, "history", "us_stocks_2y.csv.xz")
 MORE = os.path.join(market.ROOT, "history", "us_stocks_2y_more.csv.xz")
+K7 = os.path.join(market.ROOT, "history", "us_stocks_2y_k7.csv.xz")
 COLUMNS = ["date", "symbol", "open", "high", "low", "close", "volume", "dividend"]
 SECONDS = 50 * 60
 
@@ -82,5 +86,38 @@ def main(out=OUT):
     print(f"saved {done} stocks, {len(rows)} rows, {os.path.getsize(out) / 1e6:.1f} MB; waited {waits} times; missed {len(missed)}: {missed[:40]}")
 
 
+def k7():
+    """The two years of prices of K7's extra companies. A ticker whose price is far from the SEC's own on the same day is another company."""
+    rows = []
+    if os.path.exists(K7):
+        with lzma.open(K7, "rt", newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    have = {r["symbol"] for r in rows} | saved(OUT) | saved(MORE)
+    want = [r for r in market._read(os.path.join(market.common.DATA, "labels", "k7_more.csv")) if r["ticker"] not in have]
+    new, missed = set(), []
+    for r in want:
+        s = r["ticker"]
+        try:
+            got, events, currency = market.fetch(s, "2y")
+            if currency != "USD" or not market.right_company(got, currency, {r["price_day"]: float(r["price"])} if r["price"] else {}):
+                raise LookupError
+            paid = {d: v for d, kind, v in events if kind == "dividend"}
+            rows += [dict(x, symbol=s, dividend=paid.get(x["date"], "")) for x in got]
+            new.add(s)
+        except market.SlowDown:
+            print("asked to slow down, the rest next time")
+            break
+        except Exception as e:
+            missed.append(f"{s} ({type(e).__name__})")
+        time.sleep(market.PAUSE)
+    if new:
+        rows.sort(key=lambda r: (r["symbol"], r["date"]))
+        with lzma.open(K7, "wt", newline="", encoding="utf-8", preset=9 | lzma.PRESET_EXTREME) as f:
+            w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore", lineterminator="\n")
+            w.writeheader()
+            w.writerows({k: "" if r.get(k) is None else r.get(k) for k in COLUMNS} for r in rows)
+    print(f"K7's extra companies: {len(want)} without prices, {len(new)} fetched, missed: {missed}")
+
+
 if __name__ == "__main__":
-    main(MORE if sys.argv[1:] == ["more"] else OUT)
+    k7() if sys.argv[1:] == ["k7"] else main(MORE if sys.argv[1:] == ["more"] else OUT)
