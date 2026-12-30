@@ -9,12 +9,14 @@
 
 Made official by Kaleb on Dec 29, 2026, 9:45pm. As an equation: [`K7_FORMULA.md`](K7_FORMULA.md). K7 = K6 + two rules: never buy what already ran too far, and let winners grow.
 
-**Runs on $12,000 of pretend money since Dec 30, 2026** (`collector/k7.py`, ledger `data/paper/k7.csv` and `k7_jumps.csv`), and is what the website shows. First orders decided on the Dec 28 closes, filled at the Dec 30 close. Checked against the test on Nov 11, 2026 (`python -m collector.k7 check`): 9 of the recipe's 10, 8 of the votes' 10, 24 of 30 research and 20 of 30 climbing stocks are the same. The rest differ because the live list only knows stocks our funds own and gets prices elsewhere. It took over the six forecast jumps the test held since Nov 10 (until about May 13, 2027). Three start days a part, not seven.
+**Runs on $12,000 of pretend money since Dec 30, 2026** (`collector/k7.py`, ledger `data/paper/k7.csv` and `k7_jumps.csv`), and is what the website shows. First orders decided on the Dec 28 closes, filled at the Dec 30 close (decided again that morning with the full list of companies). Checked against the test on Nov 11, 2026, both with the news and manager reports of that day: 25 of 30 climbing, 27 of 30 research, 9 of the recipe's 10 and 8 of the votes' 10 are the same; most of the rest are close calls. Since Dec 30 it also knows the about 95 of the 1,000 biggest companies that no tracked fund owns (`data/labels/k7_more.csv`). It took over the six forecast jumps the test held since Nov 10 (until about May 13, 2027). Three start days a part, not seven.
+
+**It starts from zero (Kaleb's choice, Dec 30, 2026, 12:01am), so it doesn't own what the tested K7 owns:** about 64% of the money is in the same stocks. The tested one has held Micron (7%) and AMD (4%) for long; Micron has run too far to be bought new. On 52 past start days a fresh K7 made 13.3 points more than SPY in its first year, one that kept running 14.4 (`research/k7_fresh.py`).
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
-| **K7** | **+14.3** | **5.2** | **8 behind** |
-| K6 (before) | +13.0 | 4.9 | 10 behind |
+| **K7** | **+14.6** | **5.3** | **8 behind** |
+| K6 (before) | +13.3 | 5.0 | 10 behind |
 | Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
 | **What to honestly expect of K7 on new days** | **about +5** (was +8 until the test on 2001 to 2012) | about 2 | 30 behind is possible |
 
@@ -89,8 +91,8 @@ The scripts use big working files in `/tmp` that are not in the repo (about 19 G
 | `python autopsy.py` | the lists of the third account and the recipe |
 | `python neighbors.py` | the 8 neighbors of every company |
 | `python jumps.py` | all sales and forecast jumps |
-| `python k6_today.py` | K6: holdings and curve (should say +13.0, 4.9, 10 behind) |
-| `python k7_today.py` | **K7: holdings and curve** (should say +14.3, 5.2, 8 behind) |
+| `python k6_today.py` | K6: holdings and curve (should say +13.3, 5.0, 10 behind) |
+| `python k7_today.py` | **K7: holdings and curve** (should say +14.6, 5.3, 8 behind) |
 
 Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_break.py`, `two_scores.py`, `jumps_final.py`, `margins.py`, `five_fixes.py`, `everything.py`, `jumps_other.py test`. New release texts: `gather/release_text.py` (huggingface.co, `*.huggingface.co` and `*.hf.co` must be allowed in the Claude settings under Capabilities).
 

@@ -10,6 +10,10 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 - **Five companies looked up under a dead ID number** (Atlassian, Aptiv, Labcorp, Rocket Lab, TE Connectivity moved their legal home), so it seemed no manager owned them and the third account and K7 couldn't buy them. Fixed in `research/fame_list.py` (Dec 30, 2026).
 - **The last days of the test's prices are not complete:** each stock's prices end on a different day, on Nov 24, 2026 only 721 of the 1,000 biggest were left, on Nov 11 still 989. The live clues are now taken from the last complete day. The test's last two weeks are a little off for the same reason; no effect on 15 years.
 
+- **Preferred shares and bonds in place of the common stock** (Dec 30, 2026): when a company had several, the test took the one with the most prices, in 1 of 100 looks the wrong one (Citigroup, Ford, AT&T, Prudential in some years). Fixed in `lab.py`.
+- **Moderna's jump of 171% on Aug 19, 2026** had been taken for a reverse split. The only such case among stocks that could be bought. Fixed. Together: K7 +14.3 to +14.6, score 5.2 to 5.3, worst 12 months still 8 behind.
+- **Prices of stocks K7 owns** would have stopped if every fund sold them. Fixed in `collector/market.py`.
+
 ## Fine
 
 - Prices 2010 to 2026: no doubles, no zero or empty prices. Missing days are only bank holidays.
