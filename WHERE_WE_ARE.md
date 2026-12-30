@@ -66,7 +66,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 3. The group signal next to it, only watched.
 4. On hold: Wall Street estimates (a new source, needs Kaleb's yes). Pinned: YouTube headlines. On the shelf: H-1B visas (Kaleb: won't last, a bet on big tech).
 5. Small repairs: misread share counts (Vocus, Skillsoft, Micropac). V, DIS, BLK, MRVL and a few more big ones are still missing, their company numbers don't match in the open copy.
-6. **Idea, not tested yet: more money in stocks that are on 2 or 3 of K7's lists.** From Kaleb's question of Dec 30 (`research/all_three.py`): only owning what is on Climb, Research AND Votes made 33.0% a year against 28.0% for K7, but with one stock on average, score 2.7 against 5.1, worst loss -49%, and Micron and Intel made most of it. Still, stocks on 1, 2, 3 lists beat SPY by 7, 16, 30 points in the next 12 months.
+6. **Doubling down on stocks several of K7's lists agree on** (Kaleb's blackjack idea, Dec 30; `research/double_down.py`, 60 versions). Stocks on 1, 2, 3 of Climb, Research, Votes beat SPY by 7, 16, 30 points in the next 12 months (`research/all_three.py`). An extra 5% on every stock that is on 2 or more: 30.9% a year against 28.0% for K7, same score, same worst loss, but up to 14 behind SPY over 12 months (K7 9), and NVIDIA and Micron bring most of the gain. Only 1 of 60 versions (a small extra) passes the rule, so no K8. Better than luck in every draw, so worth running on pretend money if Kaleb wants. Owning ONLY stocks on all three: 33.0% a year, but one stock on average, score 2.7, worst loss -49%.
 
 ## How Kaleb wants it done
 
