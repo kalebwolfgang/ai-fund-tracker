@@ -92,7 +92,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 Started over on Dec 30, 2026 (the 16 old pages are in the project's history). `docs/` is plain HTML, CSS and JavaScript with no libraries, served by GitHub Pages from `main`. When `app.js` or `style.css` changes, bump the `?v=` number in `docs/index.html`.
 
-- **Account:** K7 and K8, each Fresh and Continuation, on pretend money (`collector/k7.py`, `collector/k8.py`) against SPY and QQQ and against what we predicted, what each owns, which part earns it. Tap a stock for K7's own moves in it and what fund managers did.
+- **Account:** K7 and K8, each Fresh and Continuation, on pretend money (`collector/k7.py`, `collector/k8.py`) against SPY and QQQ and against what we predicted, what each owns (a circle for why the money is there, a size chart for every stock), which part earns it. Tap a stock for K7's own moves in it and what fund managers did.
 - **Moves:** every buy and sale of the four accounts with its own return, next to SPY and QQQ over the same days.
 - **Funds:** what the tracked funds add and sell, by stock or by fund.
 - **Rules:** how K7 and K8 decide, the test on the past, how fresh the data is.

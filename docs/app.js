@@ -77,7 +77,7 @@ function moveRow(m, x, showName = true) {
 }
 
 /* ---------- fund moves added up per stock ---------- */
-const UI = { days: 5, who: "picked", by: "stocks", find: "", mine: false, open: null, fund: "", which: "all", part: "", sort: "new", ver: "k8", acc: "fresh", gaps: false, many: 40, held: false, side: "buy" };
+const UI = { days: 5, who: "picked", by: "stocks", find: "", mine: false, open: null, fund: "", which: "all", part: "", sort: "new", ver: "k8", acc: "fresh", gaps: false, many: 40, held: false, side: "buy", why: "", stock: "" };
 function tally(m, { days = UI.days, who = UI.who } = {}) {
   const all = [...new Set(m.moves.map(x => x[0]))].sort(), from = all[Math.max(0, all.length - days)], out = {};
   for (const [d, f, k, s, w, u] of m.moves) {
@@ -102,6 +102,47 @@ const last = (k, s) => k.lines[s] && k.lines[s].length ? k.lines[s][k.lines[s].l
 const plus = v => (v > .05 ? "+" : "") + num(v);
 const owns = k => k.start ? k.held : k.orders;
 
+/* Where the money is: a circle by reason, and every stock as big as its share. The same five reasons and colors in both; a tap on one shows only its stocks. Works on the orders before the start and on what is owned after. */
+const WHY = { jump: "Forecast jumps", double: "Doubled down", many: "On two or more lists", one: "On one list", safe: "Safe while tech is hot" };
+const partsOf = o => Array.isArray(o.parts) ? o.parts : Object.keys(o.parts);
+function whyOf(o) { const p = partsOf(o), n = p.filter(k => ["climb", "research", "recipe", "votes"].includes(k)).length; return p.includes("jump") ? "jump" : p.includes("double") ? "double" : n > 1 ? "many" : n ? "one" : "safe"; }
+const pen = document.createElement("canvas").getContext("2d"), wideOf = (t, size) => { pen.font = `700 ${size < 12 ? "extra-condensed " : ""}${size}px Archivo, system-ui, sans-serif`; return pen.measureText(t).width; };
+const money = (k, o) => usd(o.usd ?? o.share / 100 * k.money);
+/* Rectangles as square as possible, biggest first. */
+function squares(v, x, y, w, h) {
+  const out = []; let i = 0, left = v.reduce((a, b) => a + b, 0);
+  while (i < v.length) {
+    const side = Math.min(w, h), k = w * h / left, row = []; let sum = 0, worst = Infinity;
+    while (i + row.length < v.length) {
+      const c = v[i + row.length] * k, t = (sum + c) / side, bad = Math.max(...[...row, c].map(a => Math.max(t * t / a, a / t / t)));
+      if (bad > worst) break;
+      row.push(c); sum += c; worst = bad;
+    }
+    const t = sum / side; let at = 0;
+    for (const a of row) { out.push(w >= h ? [x, y + at, t, a / t] : [x + at, y, a / t, t]); at += a / t; }
+    left -= sum / k; i += row.length;
+    if (w >= h) { x += t; w -= t; } else { y += t; h -= t; }
+  }
+  return out;
+}
+function spread(A) {
+  const k = A[UI.ver][UI.acc], all = owns(k).filter(o => o.share > 0).sort((a, b) => b.share - a.share), sum = all.reduce((a, o) => a + o.share, 0) || 1, by = {};
+  all.forEach(o => { const g = by[whyOf(o)] ||= { v: 0, n: 0 }; g.v += o.share; g.n++; });
+  const now = by[UI.why] ? UI.why : "", keys = Object.keys(WHY).filter(g => by[g]), one = all.find(o => o.t === UI.stock), mid = now ? by[now] : { v: sum, n: all.length };
+  let turn = 0;
+  const slice = g => { const a = turn, b = turn += by[g].v / sum, pad = keys.length > 1 ? .004 : 0, P = (t, q) => `${(100 + q * Math.sin(2 * Math.PI * t)).toFixed(2)} ${(100 - q * Math.cos(2 * Math.PI * t)).toFixed(2)}`, e = Math.max(a + .002, Math.min(b - pad, a + .9999)), big = e - a > .5 ? 1 : 0;
+    return `<path class="w-${g} ${now && now !== g ? "off" : ""}" data-set="why" data-to="${now === g ? "" : g}" d="M${P(a, 96)}A96 96 0 ${big} 1 ${P(e, 96)}L${P(e, 58)}A58 58 0 ${big} 0 ${P(a, 58)}Z"/>`; };
+  const W = Math.min(724, main.clientWidth - 36), H = W < 520 ? 440 : 400, box = squares(all.map(o => o.share), 0, 0, W, H);
+  const card = o => { const g = whyOf(o), top = Math.max(...FOUR.map(([v, a]) => (owns(A[v][a]).find(q => q.t === o.t) || { share: 0 }).share));
+    return `<div class="card" aria-live="polite"><p><b>${esc(short(o.n))}</b> <span class="quiet">${esc(o.t)}</span></p><p class="small quiet">Picked by: ${partsOf(o).map(p => PART[p] || p).join(", ")}.</p>
+      ${FOUR.map(([v, a, name]) => { const q = owns(A[v][a]).find(q => q.t === o.t); return `<div class="four"><span>${name}</span><span><i class="${q ? "w-" + whyOf(q) : ""}" style="width:${q ? Math.max(1, q.share / top * 100) : 0}%"></i></span><b>${q ? money(A[v][a], q) : "none"}</b></div>`; }).join("")}</div>`; };
+  return `<h2>Where the money ${k.start ? "is" : "goes"}</h2><p class="quiet">The circle shows why ${called()} ${k.start ? "owns" : "buys"} its stocks. Below it every stock is as big as its share. Tap a color or a stock.</p>${swap()}
+    <div class="round"><svg viewBox="0 0 200 200" role="img" aria-label="${esc(keys.map(g => `${WHY[g]} ${num(by[g].v / sum * 100, 0)}%`).join(", "))}">${keys.map(slice).join("")}<text class="n" x="100" y="100">${num(mid.v / sum * 100, 0)}%</text><text x="100" y="119">${plural(mid.n, "stock")}</text></svg>
+      <div class="whys">${keys.map(g => `<button type="button" data-set="why" data-to="${now === g ? "" : g}" aria-pressed="${now === g}"><i class="w-${g}"></i><span>${WHY[g]}</span><b>${num(by[g].v / sum * 100, 0)}%</b></button>`).join("")}</div></div>
+    <div class="tiles" style="height:${H}px">${all.map((o, i) => { const [x, y, w, h] = box[i], g = whyOf(o), full = wideOf(o.t, 13) + 10 < w && h > 21, t = full || wideOf(o.t, 11) + 5 < w && h > 15; return `<button type="button" class="w-${g} ${now && now !== g && one !== o ? "off" : ""} ${full ? "" : "sm"}" data-set="stock" data-to="${one === o ? "" : esc(o.t)}" aria-pressed="${one === o}" aria-label="${esc(short(o.n))}, ${money(k, o)}" title="${esc(short(o.n))}, ${money(k, o)}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(1, w - 2).toFixed(1)}px;height:${Math.max(1, h - 2).toFixed(1)}px">${t ? `<b>${esc(o.t)}</b>` : ""}${full && h > 38 && w > 44 ? `<span>${money(k, o)}</span>` : ""}</button>`; }).join("")}</div>
+    ${one ? card(one) : ""}`;
+}
+
 function doubles(A) {
   const at = {}; for (const v of ["k7", "k8"]) owns(A[v][UI.acc]).forEach(o => (at[o.t] ||= { t: o.t, n: o.n, k7: 0, k8: 0 })[v] = o.share);
   const has = o => Array.isArray(o.parts) ? o.parts.includes("double") : o.parts.double, r = owns(A.k8[UI.acc]).filter(has).map(o => at[o.t]).sort((a, b) => (b.k8 - b.k7) - (a.k8 - a.k7)), top = Math.max(...r.map(o => Math.max(o.k7, o.k8)), 1);
@@ -122,7 +163,7 @@ async function account() {
   if (!F.start) {
     const top = Math.max(...k.orders.map(o => o.share), 1), show = UI.held ? k.orders : k.orders.slice(0, 15);
     main.innerHTML = `<h1>Four accounts start at the next market close</h1><p>${usd(F.money)} of pretend money each, for three months, against SPY and QQQ. <b>K8</b> is K7 plus doubling down where its lists agree. <b>Fresh</b> buys everything new, <b>Continuation</b> takes over what the tested version already owned.</p>${note}
-      ${doubles(A)}${promise(A)}
+      ${spread(A)}${doubles(A)}${promise(A)}
       <h2>What each will own</h2>${swap()}
       <ul class="rows">${show.map(o => `<li><div class="row"><span class="who"><b>${esc(o.t)}</b><span class="name">${esc(short(o.n))}</span></span><span class="num">${num(o.share)}%</span><span class="sub">${o.parts.map(p => PART[p]).join(", ")}</span><span></span><span class="share"><i style="width:${o.share / top * 100}%"></i></span></div></li>`).join("")}</ul>
       ${show.length < k.orders.length ? `<button class="all" data-set="held" data-to="1">Show all ${k.orders.length}</button>` : ""}`;
@@ -136,7 +177,7 @@ async function account() {
   main.innerHTML = `<h1>${head}</h1><p class="quiet">Since ${day(F.start, 1)}, ${usd(F.money)} each. Prices to ${day(F.through)}.</p>${note}
     <div class="score six">${V.map(o => box(css(o.v, o.a), o.name, o.r)).join("")}${box("spy", "SPY", s)}${box("qqq", "QQQ", q)}</div>
     ${n > 2 ? `<div class="chart" id="c"></div>` : `<p class="quiet small">The chart starts after three days.</p>`}
-    ${doubles(A)}${promise(A)}
+    ${spread(A)}${doubles(A)}${promise(A)}
     <h2>What each owns</h2>${swap()}<p class="quiet">${plural(k.held.length, "stock")}, biggest first. Tap one for its story.${tech ? " Tech is hot, so part of the money waits in banks and industry." : ""}</p>${farNote(k.held)}
     <ul class="rows">${held.map(h => { const open = UI.open === h.t, g = by[h.id];
       return `<li><button type="button" class="row" data-set="open" data-to="${open ? "" : esc(h.t)}" aria-expanded="${open}"><span class="who"><b>${esc(h.t)}</b><span class="name">${esc(short(h.n))}</span></span><span class="num ${tone(h.ret)}">${pct(h.ret)}</span><span class="sub">${num(h.share)}% of the money</span><span class="sub r">${gap(h.ret - h.spy, "SPY")}</span>${track(h, x)}</button>
@@ -235,7 +276,7 @@ main.addEventListener("click", e => {
   if (!b) return;
   const { set, to } = b.dataset;
   UI[set] = ["days", "many"].includes(set) ? +to : ["held", "mine", "gaps"].includes(set) ? !!to : to || null;
-  if (!["open", "many", "held", "gaps"].includes(set)) Object.assign(UI, { open: null, many: 40 });
+  if (!["open", "many", "held", "gaps", "why", "stock"].includes(set)) Object.assign(UI, { open: null, many: 40 });
   const y = scrollY, sel = `[data-set="${set}"][data-to="${set === "open" ? (to ? "" : CSS.escape(b.dataset.was || "")) : CSS.escape(to)}"]`;
   draw().then(() => { scrollTo(0, y); main.querySelector(sel)?.focus({ preventScroll: true }); });
 });

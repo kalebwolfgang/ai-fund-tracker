@@ -3,10 +3,12 @@
   color-scheme:light dark;
   --ground:#F1F4F9; --raised:#FFFFFF; --ink:#17203A; --soft:#56617A; --line:#D5DCE8;
   --k7:#2447D8; --k8:#C2338B; --spy:#6B7689; --qqq:#C46A00; --up:#08734F; --down:#B2323B; --wash:#E3E9F6;
+  --w-jump:#B85C00; --w-double:#8F1D66; --w-many:#2B6BD0; --w-one:#007F66; --w-safe:#5E697E; --on:#FFFFFF;
 }
 @media (prefers-color-scheme:dark){:root{
   --ground:#141B2B; --raised:#1C2539; --ink:#E9EDF7; --soft:#A3AEC6; --line:#2E3A54;
   --k7:#7D9BFF; --k8:#D65BA8; --spy:#9AA6BF; --qqq:#E09A35; --up:#4CC596; --down:#F0868C; --wash:#24304B;
+  --w-jump:#D9822B; --w-double:#B23A86; --w-many:#4F86E8; --w-one:#24B391; --w-safe:#8C98B2; --on:#0E1422;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -92,6 +94,28 @@ button.row{cursor:pointer}
 .more p{margin:4px 0}
 .share{grid-column:1/-1;height:6px;margin-top:7px;background:var(--wash)}
 .share i{display:block;height:100%;background:var(--k7)}
+
+/* where the money is: the circle and the size chart. Colors tested for color blindness in both modes */
+.w-jump{--c:var(--w-jump)}.w-double{--c:var(--w-double);--on:#FFFFFF}.w-many{--c:var(--w-many)}.w-one{--c:var(--w-one)}.w-safe{--c:var(--w-safe)}
+.round{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}
+.round svg{display:block;width:100%;height:auto}
+.round path{fill:var(--c);cursor:pointer}
+.round .off,.tiles .off{opacity:.25}
+.round text{dominant-baseline:auto;fill:var(--soft);font:400 14px Archivo,system-ui,sans-serif;text-anchor:middle}
+.round text.n{fill:var(--ink);font-size:30px;font-weight:750}
+.whys button{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;min-height:44px;padding:5px 6px;font:inherit;font-size:15px;line-height:1.25;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.whys button[aria-pressed=true]{background:var(--wash)}
+@media(max-width:560px){.round{grid-template-columns:128px minmax(0,1fr);gap:14px}.round text{font-size:19px}.round text.n{font-size:34px}.whys button{padding-inline:2px}}
+.whys i{width:12px;height:12px;border-radius:2px;background:var(--c)}
+.tiles{position:relative;margin:14px 0 10px}
+.tiles button{position:absolute;margin:0;padding:3px 0 0 5px;overflow:hidden;border:0;border-radius:2px;background:var(--c);color:var(--on);font:inherit;font-size:13px;line-height:1.25;text-align:left;vertical-align:top;white-space:nowrap;display:flex;flex-direction:column;cursor:pointer}
+.tiles .sm{font-size:11px;font-stretch:62.5%;padding:1px 0 0 2px}
+.tiles button[aria-pressed=true]{outline:3px solid var(--ink);z-index:2}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0}
+.card p{margin:0 0 4px}
+.four{display:grid;grid-template-columns:116px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.four i{display:block;height:9px;background:var(--c)}
+.four b{text-align:right}
 
 /* bought against sold */
 .duel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px;height:8px;margin-top:7px}
