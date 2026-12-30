@@ -1,0 +1,65 @@
+name: Slow data
+
+# K7's slow data, made by itself every Saturday: news counts, managers' funds, company sizes, research spending, sales speeding up,
+# developers' talk, and where money waits (see collector/slow.py). Plain Python, no AI. Only a few small files are saved. If a new
+# file looks wrong the old one stays, this run turns red, and GitHub sends an email.
+on:
+  schedule:
+    # 14:17 UTC on Saturday = 9:17am Eastern in winter. The market is closed, so nothing changes under a running check.
+    - cron: "17 14 * * 6"
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: 'Only compare, save nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slow-data
+  cancel-in-progress: false
+
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            collector
+            research
+            data/labels
+            data/long
+            data/market
+            data/paper
+            data/status
+            data/workings
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt duckdb pandas numpy huggingface_hub pyarrow
+      - name: Companies and SEC prices
+        run: SINCE=$(($(date +%Y) - 1)) python -u research/gather/long_history.py prices
+      - name: Company reports
+        run: python -u research/gather/long_history.py numbers
+      - name: Managers' holdings
+        run: SINCE=$(($(date +%Y) - 1)) python -u research/gather/long_history.py holders
+      - name: News and talk since the last run
+        run: python -u -m collector.slow gather
+      - name: Work it out and compare with the files that are there
+        run: python -u -m collector.slow ${{ inputs.trial && 'check' || '' }}
+      - name: Save the small files
+        if: ${{ !inputs.trial }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          for f in data/labels/company_size.csv data/labels/company_fame.csv data/labels/k7_more.csv data/labels/k7_clues.csv data/labels/k7_safe.csv data/status/slow.json data/workings/news_named_year.csv.xz data/workings/talk_year.csv.xz; do if [ -f "$f" ]; then git add --sparse "$f"; fi; done
+          git checkout -q -- . ; git commit -m "K7's slow data, made by itself" || exit 0
+          ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi
+      - name: Turn red if a file was refused
+        if: ${{ !inputs.trial }}
+        run: python -c "import json,sys; r=json.load(open('data/status/slow.json'))['refused']; print(r); sys.exit(1 if r else 0)"

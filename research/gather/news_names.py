@@ -32,7 +32,7 @@ def table():
     for r in n[n.ok].itertuples():
         t[short(r.name)].add(r.cik); t[full(r.name)].add(r.cik)
     c = pd.read_csv(LONGD + "companies.csv", dtype=str); L = pd.read_csv(os.path.join(LONGD, "..", "labels", "company_names.csv"), dtype=str).fillna(""); L = L[L.inside == "yes"]
-    now = c[c["last"] >= "2026-06-01"].drop_duplicates("symbol").set_index("symbol").cik.to_dict(); free = set(L[L.tickers == ""].name)
+    now = c[c["last"] >= (pd.Timestamp.now() - pd.Timedelta(days=210)).strftime("%Y-%m-%d")].drop_duplicates("symbol").set_index("symbol").cik.to_dict(); free = set(L[L.tickers == ""].name)
     for r in L[L.tickers != ""].itertuples():
         for k in r.tickers.split():
             if k in now:

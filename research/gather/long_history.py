@@ -9,6 +9,7 @@ insiders  Officers and directors who bought or sold on the open market, per repo
 holders   Per quarter and stock, from 13F reports: how many managers held it, first bought it, added, cut, sold out, and when the typical report was public. 2013 on
           SAVES data/long/holders.csv.xz
 """
+import datetime
 import glob
 import os
 import sys
@@ -24,6 +25,10 @@ os.makedirs(OUT, exist_ok=True)
 db = duckdb.connect("x.db")
 db.execute("set timezone='America/New_York'; set memory_limit='11GB'; set preserve_insertion_order=false")
 xz = {"method": "xz", "preset": 9}
+
+
+THIS_YEAR = datetime.date.today().year
+SINCE = int(os.environ.get("SINCE", "2009"))          # the weekly job (collector/slow.py) only needs the last years of prices and managers
 
 
 def save(x, name):
@@ -56,7 +61,7 @@ def prices():
     x = db.execute("select d, k, median(p) price from f where p > 0 and k in (select k from c where not fund) group by 1, 2").df()
     x["day"] = pd.to_datetime(x.d).dt.strftime("%Y-%m-%d").map(before)
     x = x.dropna(subset=["day"]).sort_values(["k", "day"])
-    for y in range(2010, 2027):
+    for y in range(max(2010, SINCE), THIS_YEAR + 1):
         save(x[x.day.str[:4] == str(y)][["day", "k", "price"]], f"prices_{y}.csv.xz")
     print("companies", len(c), "CIKs", c.cik.nunique(), "matched by CUSIP", int(c.by_cusip.sum()))
 
@@ -155,11 +160,11 @@ def numbers():
     out["y"] = out.public.str[:4].astype(int)
     print(out.groupby("y").agg(reports=("cik", "size"), companies=("cik", "nunique"), revenue=("revenue", lambda v: v.notna().mean()), profit=("net_income", lambda v: v.notna().mean()), cash=("operating_cash_flow", lambda v: v.notna().mean()), shares=("shares", lambda v: v.notna().mean()), ago=("net_income_ago", lambda v: v.notna().mean())).round(2).to_string())
     for a, b in ((2009, 2013), (2014, 2017), (2018, 2021), (2022, 2026)):
-        save(out[(out.y >= a) & (out.y <= b)].drop(columns="y"), f"numbers_{a}_{b}.csv.xz")
+        save(out[(out.y >= a) & (out.y <= (b if b < 2026 else 9999))].drop(columns="y"), f"numbers_{a}_{b}.csv.xz")
 
 
 def insiders():
-    snapshot_download("ZipLime/insider-trading", repo_type="dataset", local_dir="w4", allow_patterns=[f"data/transactions/knowledge_year={y}/*" for y in range(2009, 2027)])
+    snapshot_download("ZipLime/insider-trading", repo_type="dataset", local_dir="w4", allow_patterns=[f"data/transactions/knowledge_year={y}/*" for y in range(2009, THIS_YEAR + 1)])
     c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
     db.register("cc", c[["cik"]].drop_duplicates())
     x = db.execute("""select strftime(knowledge_date, '%Y-%m-%d %H:%M') public, issuer_cik cik, insider_cik person, transaction_code code, coalesce(is_10b5_1, false)::int plan, bool_or(is_officer)::int officer, sum(transaction_value) usd
@@ -173,8 +178,10 @@ def holders():
     c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
     db.register("cc", c[["k"]].drop_duplicates())
     db.execute("create table h (q date, m varchar, k varchar, sh double, usd double, pub timestamp)")
-    for y in range(2013, 2027):
+    for y in range(max(2013, SINCE), THIS_YEAR + 1):
         snapshot_download("ZipLime/institutional-portfolio-13f", repo_type="dataset", local_dir="t", allow_patterns=[f"data/{k}/knowledge_year={y}/*" for k in ("holdings", "filings")])
+        if not glob.glob(f"t/data/holdings/knowledge_year={y}/*.parquet"):
+            print(y, "nothing there yet"); continue          # early January
         db.execute(f"""insert into h select h.period_of_report, h.manager_cik, upper(h.cusip), sum(h.shares_or_principal), sum(h.value_usd), max(h.accepted_at::timestamp) from read_parquet('t/data/holdings/knowledge_year={y}/*.parquet', union_by_name=true) h
                        join (select distinct accession_number from read_parquet('t/data/filings/knowledge_year={y}/*.parquet', union_by_name=true) where not coalesce(is_amendment, false)) using (accession_number)
                        where (h.put_call is null or h.put_call = '') and upper(h.cusip) in (select k from cc) and date_diff('day', h.period_of_report, h.accepted_at::date) between 1 and 60 group by 1, 2, 3""")

@@ -130,11 +130,44 @@ def k7_problems(due, page=None, rows=None, second=False):
         if due >= since and len(trading_days(since, due)) > STALLED:
             out.append(f"{word}: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
             break
+    # did it really buy? Every list known two closes ago or longer has to be filled, and what it owns has to add up to its value
+    through, ready = page.get("through") or "", None
+    if rows and through:
+        first = min(r["known_at"] for r in rows)
+        ready = [d for d in trading_days(min(r["date"] for r in rows), through) if common.closes_at(dt.date.fromisoformat(d)) > dt.datetime.fromisoformat(first.replace("Z", "+00:00"))]
+        if len(ready) >= 2 and not page.get("held"):
+            out.append(f"{word}: DID NOT BUY, its first list was known before the close of {ready[0]} but it owns nothing")
+    if page.get("held"):
+        total = sum(h["usd"] for h in page["held"])
+        if not 0.97 < total / page["value"] < 1.03:
+            out.append(f"{word}: what it owns adds up to {total:,.0f} dollars, not to its value of {page['value']:,.0f}")
+        newest = {}
+        for r in rows:
+            if common.closes_at(dt.date.fromisoformat(through)) > dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) + dt.timedelta(days=4):
+                newest[r["version"]] = max(r, newest.get(r["version"], r), key=lambda q: q["date"])
+        have = {h["t"] for h in page["held"]}
+        gone = sorted({s for k, r in newest.items() if r["date"] == max(by[k]) for s in r["stocks"].split()} - have)
+        if gone:
+            out.append(f"{word}: DID NOT BUY {', '.join(gone[:8])}, on its list for days")
     line = (page.get("lines") or {}).get("k7", [])
     for (_, a), (d, b) in zip(line, line[1:]):
         if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
             out.append(f"{word}: moved from {a}% to {b}% in one day, {d}")
     return out
+
+
+def slow_problems():
+    """[text] about the weekly data (collector/slow.py; not imported here, it needs more programs than the daily run has)."""
+    try:
+        with open(os.path.join(common.DATA, "status", "slow.json"), encoding="utf-8") as f:
+            s = json.load(f)
+    except (OSError, ValueError):
+        return []
+    age = lambda d: (dt.date.fromisoformat(common.COLLECTED_AT[:10]) - dt.date.fromisoformat(d[:10])).days
+    out = [f"SLOW DATA: not made since {s['ran'][:10]}"] if age(s["ran"]) > 16 else []
+    if age(s["news_to"]) > 30:
+        out.append(f"SLOW DATA: the news counts end on {s['news_to']}")
+    return out + [f"SLOW DATA: refused, {x}" for x in s["refused"]]
 
 
 def vote_problems(due, page=None):
@@ -214,4 +247,4 @@ def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True) + reports.problems()
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True) + reports.problems() + slow_problems()

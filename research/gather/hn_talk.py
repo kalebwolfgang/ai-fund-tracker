@@ -9,6 +9,9 @@ OUT = os.path.join("data", "long", "")
 REPO = "open-index/hacker-news"
 files = sorted(f for f in HfApi().list_repo_files(REPO, repo_type="dataset") if f.startswith("data/") and f.endswith(".parquet"))
 files = [f for f in files if os.path.basename(f)[:4].isdigit() and os.path.basename(f)[:7] >= "2010-01"]
+SINCE = os.environ.get("SINCE")                         # "2026-10": only these months, for the weekly job (collector/slow.py): one small file, *all* = everybody
+if SINCE:
+    files = [f for f in files if os.path.basename(f)[:7] >= SINCE]
 print(len(files), files[:2], files[-2:])
 names = pd.read_csv(OUT + "names.csv", dtype=str)[["name", "words"]]
 db = duckdb.connect(); db.execute("set threads=4"); db.execute("set memory_limit='11GB'"); db.register("nm", names); db.execute("create table n as select name, words::int w from nm")
@@ -31,6 +34,9 @@ for f in files:
     b.insert(0, "month", m); W.append(b)
     os.remove(p)
     if m.endswith("-01") or m.endswith("-07"): print(m, T[-1], len(a), len(b), round(time.time() - t0), "s", flush=True)
+if SINCE:
+    pd.concat([*N, pd.DataFrame([(m, "*all*", "", a, b) for m, a, b in T], columns=["month", "name", "form", "people", "posts"])]).to_csv("talk_new.csv", index=False)
+    sys.exit()
 pd.concat(N).to_csv(OUT + "hn_names.csv.xz", index=False)
 w = pd.concat(W); w["y"] = w.month.str[:4].astype(int)
 for lo, hi in ((2010, 2013), (2014, 2017), (2018, 2020), (2021, 2023), (2024, 2026)):
