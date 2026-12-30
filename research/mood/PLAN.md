@@ -38,3 +38,17 @@ The three best of Round 1 with each other (and / or), with the best of Round 2, 
 5. Not one event: still better without March 2020 and without 2026.
 All five = K8 can be proposed. Four = told, not proposed. Everything is told, also what fails.
 Also reported, because brakes are for that: how much money was lost at worst, not only against SPY.
+
+# Results (Dec 30, 2026, about 1:10am): no K8 from this
+**141 versions, none passes the first of the five bars.** So bars 3 to 5 were never needed. K7 stays as it is.
+
+- **Look 1.** K7's lead over SPY is about the same whether the VIX is high or low. Its own return is HIGHER after a high VIX: 25% a year against 20% (2012-18), 54% against 25% (2019-26); SPY the same, 17 against 11 and 32 against 10. Only 14 separate scares, so no rule on its own, but holding back in a scare is the wrong way round.
+- **Round 1 (100 versions, `round1.csv`).** Best gain in score 0.02 (greed: half of tech waits). Best of all versions with the signals moved to other dates: usually 0.04. The real ones are not better than luck. On average half to cash costs 4 points a year, half to SPY 2.5, tech half waiting 1.2.
+- **As insurance:** the most it saves is a deepest loss of 26% in place of 31%, for 4 points a year (cheap fear, half to cash).
+- **Round 2 (24, `round2.csv`).** Stocks that react most to the VIX or to fear/greed: leaving them out costs 1 to 3 points, preferring calm ones too, preferring nervous ones brings 1 point and makes the worst 12 months 10 to 14 behind.
+- **Round 3 (17, `round3.csv`).** Combinations with each other, with the stock rule, with the forecast jumps: best gain 0.03.
+- **Controls.** A signal that knows the future passes (+0.71 in score), one that knows it 60% of the time too (+0.45). K7's own hot-stocks brake is worth +0.37. So the test can see a good signal; these are not.
+
+**Why, most likely:** the brake K7 has looks at its own stocks. The VIX and fear/greed look at the whole market, and are high after the fall, when it is too late to step aside.
+
+Sources: VIX github.com/datasets/finance-vix, fear/greed github.com/whit3rabbit/fear-greed-data (both read into /tmp/mood, not saved here), 3-month VIX `data/outside/vix3m.csv` (Cboe, `research/gather/vix3m.py`).

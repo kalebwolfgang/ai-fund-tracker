@@ -1,0 +1,101 @@
+signal,does,speed,old points,old score,old worst,new points,new score,new worst,points,score,worst,money lost at worst,passes 1,gain
+V1 high,half to cash,daily,6.55,2.37,-13.64,10.96,2.27,-16.5,8.8,3.33,-16.5,-31.0,False,-1.9
+V1 high,half to cash,21 days,8.24,3.09,-10.47,11.36,2.53,-12.81,9.9,3.91,-12.8,-28.9,False,-1.65
+V1 high,half to SPY,daily,8.39,3.29,-9.38,16.92,4.02,-4.61,12.8,5.04,-9.4,-32.1,False,-0.5
+V1 high,half to SPY,21 days,9.66,3.9,-5.44,16.6,4.0,-8.59,13.2,5.3,-8.6,-31.6,False,-0.17
+V1 high,tech half waits,daily,8.53,3.53,-8.33,16.08,3.68,-9.5,12.4,4.51,-9.5,-34.3,False,-0.5
+V1 high,tech half waits,21 days,9.83,3.93,-5.86,18.32,4.14,-8.85,14.2,5.23,-8.9,-32.6,False,-0.03
+V1 high,tech three quarters,daily,9.13,3.58,-7.84,18.4,3.91,-11.56,13.9,4.93,-11.6,-30.7,False,-0.26
+V1 high,tech three quarters,21 days,9.58,3.76,-6.89,19.43,4.12,-8.87,14.6,5.15,-9.4,-30.7,False,-0.05
+V1 high,brake only while on,daily,10.1,3.59,-6.53,18.11,3.64,-8.7,14.2,4.88,-8.7,-30.8,False,-0.53
+V1 high,brake only while on,21 days,10.11,3.57,-6.59,18.95,3.82,-8.64,14.7,5.04,-8.6,-30.6,False,-0.35
+V2 jump,half to cash,daily,5.0,1.94,-10.81,17.36,3.54,-9.88,11.3,3.91,-10.8,-29.0,False,-1.85
+V2 jump,half to cash,21 days,8.02,3.49,-6.13,17.32,3.77,-10.41,12.8,4.82,-10.4,-28.6,False,-0.4
+V2 jump,half to SPY,daily,6.33,2.54,-11.43,17.67,4.0,-5.94,12.1,4.54,-11.4,-32.1,False,-1.25
+V2 jump,half to SPY,21 days,9.08,3.72,-6.32,18.28,4.11,-8.38,13.8,5.17,-8.4,-31.6,False,-0.08
+V2 jump,tech half waits,daily,7.37,3.1,-9.35,15.43,3.62,-8.66,11.5,4.24,-9.4,-34.3,False,-0.7
+V2 jump,tech half waits,21 days,9.43,3.77,-6.67,18.55,4.12,-7.7,14.1,5.17,-7.7,-32.6,False,-0.05
+V2 jump,tech three quarters,daily,8.67,3.38,-7.15,18.63,4.0,-9.16,13.8,4.92,-9.2,-30.5,False,-0.41
+V2 jump,tech three quarters,21 days,9.7,3.76,-6.86,18.91,4.08,-9.15,14.4,5.13,-9.1,-30.7,False,-0.09
+V2 jump,brake only while on,daily,9.23,3.3,-7.73,18.45,3.73,-8.71,14.0,4.78,-8.7,-30.3,False,-0.5
+V2 jump,brake only while on,21 days,9.97,3.52,-7.01,19.53,3.77,-8.64,14.9,4.99,-8.6,-30.6,False,-0.4
+V3 scared now,half to cash,daily,4.66,2.08,-12.82,15.42,3.16,-14.66,10.2,3.58,-14.8,-32.4,False,-1.72
+V3 scared now,half to cash,21 days,8.69,3.54,-5.68,15.94,3.54,-10.14,12.4,4.94,-10.1,-28.8,False,-0.63
+V3 scared now,half to SPY,daily,7.04,2.85,-11.6,17.63,4.06,-7.06,12.5,4.58,-12.6,-32.1,False,-0.95
+V3 scared now,half to SPY,21 days,9.34,3.74,-6.05,17.76,4.14,-7.93,13.7,5.29,-7.9,-31.6,False,-0.06
+V3 scared now,tech half waits,daily,7.8,3.28,-8.92,16.14,3.75,-8.67,12.1,4.38,-10.6,-34.3,False,-0.51
+V3 scared now,tech half waits,21 days,9.5,3.78,-6.25,18.31,4.14,-8.03,14.0,5.18,-8.0,-32.6,False,-0.03
+V3 scared now,tech three quarters,daily,9.04,3.52,-7.87,18.77,4.02,-9.66,14.0,4.98,-9.7,-30.5,False,-0.28
+V3 scared now,tech three quarters,21 days,9.59,3.74,-7.01,19.19,4.1,-9.0,14.5,5.13,-9.0,-30.7,False,-0.07
+V3 scared now,brake only while on,daily,9.55,3.34,-7.81,18.7,3.62,-9.48,14.3,4.71,-9.5,-31.3,False,-0.55
+V3 scared now,brake only while on,21 days,9.92,3.47,-7.01,19.29,3.8,-9.29,14.7,4.98,-9.3,-30.3,False,-0.37
+V4 sleepy,half to cash,daily,1.6,1.17,-10.18,14.29,3.31,-8.06,8.1,3.16,-10.2,-30.6,False,-2.62
+V4 sleepy,half to cash,21 days,3.33,1.92,-7.08,15.9,3.77,-7.72,9.7,3.83,-7.9,-30.6,False,-1.88
+V4 sleepy,half to SPY,daily,3.07,1.77,-8.95,15.45,3.69,-7.72,9.4,3.74,-8.9,-30.6,False,-2.03
+V4 sleepy,half to SPY,21 days,6.08,3.22,-6.95,17.0,4.06,-7.72,11.7,4.68,-7.9,-30.6,False,-0.58
+V4 sleepy,tech half waits,daily,7.42,3.19,-7.88,18.1,4.11,-7.72,12.9,4.81,-7.9,-30.6,False,-0.6
+V4 sleepy,tech half waits,21 days,8.0,3.6,-6.94,18.21,4.13,-7.72,13.2,5.0,-7.9,-30.6,False,-0.2
+V4 sleepy,tech three quarters,daily,7.96,3.03,-8.27,19.31,4.04,-7.81,13.8,4.8,-8.4,-30.5,False,-0.77
+V4 sleepy,tech three quarters,21 days,10.27,3.74,-6.68,20.07,4.2,-7.81,15.3,5.31,-7.9,-30.5,False,-0.05
+V4 sleepy,brake only while on,daily,9.17,3.52,-7.4,18.55,3.64,-9.29,14.0,4.82,-9.3,-30.9,False,-0.54
+V4 sleepy,brake only while on,21 days,9.77,3.6,-7.4,19.07,3.72,-9.29,14.6,4.95,-9.3,-30.9,False,-0.46
+V5 calming down,half to cash,daily,5.08,2.13,-9.46,6.88,1.75,-12.78,6.0,2.56,-13.2,-30.7,False,-2.42
+V5 calming down,half to cash,21 days,8.03,3.35,-5.98,13.45,3.14,-7.27,10.8,4.51,-13.0,-26.3,False,-1.03
+V5 calming down,half to SPY,daily,5.97,2.78,-10.65,11.87,2.9,-14.43,9.0,3.67,-14.4,-30.7,False,-1.27
+V5 calming down,half to SPY,21 days,8.21,3.66,-6.48,15.52,3.89,-6.71,12.0,4.98,-10.3,-30.5,False,-0.28
+V5 calming down,tech half waits,daily,8.61,3.47,-9.22,18.52,4.19,-7.01,13.7,5.02,-9.2,-30.6,False,-0.32
+V5 calming down,tech half waits,21 days,9.1,3.72,-6.86,18.72,4.4,-6.82,14.0,5.22,-8.0,-31.5,False,-0.07
+V5 calming down,tech three quarters,daily,9.52,3.7,-7.66,17.99,3.83,-11.6,13.9,4.9,-11.6,-30.6,False,-0.35
+V5 calming down,tech three quarters,21 days,10.18,3.9,-6.69,18.92,4.02,-10.71,14.7,5.21,-10.7,-30.7,False,-0.15
+V5 calming down,brake only while on,daily,9.91,3.52,-7.29,19.55,4.05,-8.41,14.9,5.16,-8.4,-30.4,False,-0.27
+V5 calming down,brake only while on,21 days,9.98,3.48,-7.48,19.09,4.0,-8.55,14.7,5.06,-8.6,-30.2,False,-0.31
+V6 cheap fear,half to cash,daily,4.77,2.13,-10.12,9.2,2.38,-10.74,7.1,3.03,-13.1,-28.8,False,-1.79
+V6 cheap fear,half to cash,21 days,5.74,2.35,-11.14,14.68,3.41,-3.21,10.3,4.4,-11.1,-26.1,False,-1.44
+V6 cheap fear,half to SPY,daily,5.78,2.74,-8.54,12.3,3.1,-13.89,9.1,3.79,-13.9,-33.2,False,-1.07
+V6 cheap fear,half to SPY,21 days,7.18,3.36,-6.14,16.57,4.09,-5.56,12.0,4.95,-9.7,-30.8,False,-0.43
+V6 cheap fear,tech half waits,daily,8.89,3.63,-7.42,17.59,3.97,-7.34,13.4,5.01,-7.4,-31.8,False,-0.2
+V6 cheap fear,tech half waits,21 days,8.71,3.7,-6.62,18.66,4.34,-5.62,13.8,5.2,-7.9,-31.6,False,-0.1
+V6 cheap fear,tech three quarters,daily,7.98,3.11,-9.55,17.91,3.85,-8.83,13.1,4.6,-11.3,-31.2,False,-0.68
+V6 cheap fear,tech three quarters,21 days,9.85,3.73,-6.86,19.42,4.13,-8.52,14.8,5.19,-8.5,-30.7,False,-0.06
+V6 cheap fear,brake only while on,daily,9.54,3.52,-6.67,18.25,3.58,-9.35,14.0,4.81,-9.4,-30.1,False,-0.6
+V6 cheap fear,brake only while on,21 days,9.62,3.39,-7.24,18.56,3.79,-9.29,14.2,4.88,-9.3,-30.2,False,-0.4
+F1 extreme fear,half to cash,daily,7.82,2.86,-9.86,14.5,3.07,-16.41,11.3,4.22,-16.4,-32.8,False,-1.1
+F1 extreme fear,half to cash,21 days,8.23,2.94,-6.92,15.23,3.56,-11.26,11.8,4.7,-11.3,-27.7,False,-0.85
+F1 extreme fear,half to SPY,daily,9.16,3.82,-7.69,17.17,3.92,-6.53,13.3,5.15,-7.9,-32.2,False,-0.25
+F1 extreme fear,half to SPY,21 days,9.23,3.63,-6.81,17.5,4.08,-9.84,13.5,5.25,-9.8,-31.4,False,-0.17
+F1 extreme fear,tech half waits,daily,9.04,3.77,-6.67,16.02,3.62,-10.54,12.6,4.62,-10.5,-34.2,False,-0.55
+F1 extreme fear,tech half waits,21 days,9.97,3.94,-6.23,18.26,4.17,-8.63,14.2,5.25,-8.6,-32.9,False,0.0
+F1 extreme fear,tech three quarters,daily,8.89,3.39,-8.75,18.54,3.99,-9.94,13.8,4.91,-10.3,-30.6,False,-0.41
+F1 extreme fear,tech three quarters,21 days,9.32,3.65,-7.38,19.35,4.11,-9.01,14.5,5.12,-9.1,-30.5,False,-0.14
+F1 extreme fear,brake only while on,daily,9.79,3.43,-7.67,18.45,3.67,-8.99,14.2,4.8,-9.0,-30.6,False,-0.5
+F1 extreme fear,brake only while on,21 days,10.11,3.58,-6.86,19.09,3.84,-9.1,14.7,5.01,-9.1,-30.0,False,-0.33
+F2 extreme greed,half to cash,daily,5.38,2.68,-6.88,15.71,3.86,-7.72,10.7,4.31,-8.5,-30.6,False,-1.12
+F2 extreme greed,half to cash,21 days,7.42,3.28,-6.73,17.17,4.17,-7.72,12.4,4.88,-7.9,-30.6,False,-0.51
+F2 extreme greed,half to SPY,daily,6.86,3.17,-7.56,16.08,3.87,-7.72,11.6,4.58,-8.3,-30.6,False,-0.63
+F2 extreme greed,half to SPY,21 days,8.34,3.74,-6.73,17.76,4.17,-7.72,13.2,5.1,-7.9,-30.6,False,-0.06
+F2 extreme greed,tech half waits,daily,8.56,3.52,-7.13,17.96,4.12,-7.72,13.4,5.02,-8.4,-30.6,False,-0.28
+F2 extreme greed,tech half waits,21 days,9.01,3.81,-6.73,18.45,4.2,-7.72,13.9,5.2,-7.9,-30.6,False,0.02
+F2 extreme greed,tech three quarters,daily,8.8,3.42,-7.64,18.91,4.06,-7.81,14.0,5.0,-8.1,-30.5,False,-0.38
+F2 extreme greed,tech three quarters,21 days,9.85,3.69,-6.68,19.38,4.11,-7.81,14.7,5.19,-7.9,-30.5,False,-0.1
+F2 extreme greed,brake only while on,daily,9.55,3.45,-7.4,18.83,3.65,-9.24,14.3,4.85,-9.2,-30.9,False,-0.52
+F2 extreme greed,brake only while on,21 days,9.81,3.52,-7.4,19.52,3.74,-9.29,14.8,4.95,-9.3,-30.9,False,-0.43
+F3 fear is fading,half to cash,daily,6.3,2.44,-9.33,14.08,3.29,-12.01,10.3,3.86,-12.8,-30.6,False,-1.36
+F3 fear is fading,half to cash,21 days,6.77,2.9,-5.44,14.63,3.8,-4.42,10.8,4.62,-11.0,-30.6,False,-0.89
+F3 fear is fading,half to SPY,daily,7.68,3.13,-8.58,15.66,3.65,-11.46,11.8,4.47,-11.5,-30.6,False,-0.66
+F3 fear is fading,half to SPY,21 days,8.04,3.5,-6.24,16.0,3.93,-7.13,12.1,4.93,-9.6,-30.6,False,-0.3
+F3 fear is fading,tech half waits,daily,9.39,3.73,-7.45,18.94,4.21,-8.2,14.3,5.17,-8.5,-30.6,False,-0.07
+F3 fear is fading,tech half waits,21 days,8.55,3.46,-7.24,18.72,4.3,-7.07,13.8,5.12,-8.4,-30.6,False,-0.34
+F3 fear is fading,tech three quarters,daily,9.41,3.72,-6.93,18.85,4.0,-8.58,14.3,5.08,-8.6,-30.5,False,-0.17
+F3 fear is fading,tech three quarters,21 days,10.49,4.01,-6.49,19.07,4.08,-9.0,14.9,5.31,-9.0,-30.5,False,-0.09
+F3 fear is fading,brake only while on,daily,10.21,3.63,-7.24,19.2,3.87,-9.55,14.8,4.98,-9.6,-30.9,False,-0.3
+F3 fear is fading,brake only while on,21 days,9.77,3.4,-7.48,18.66,3.87,-9.52,14.3,4.95,-9.5,-30.0,False,-0.4
+F4 mood falls,half to cash,daily,6.78,2.67,-10.47,14.08,3.39,-11.23,10.5,4.12,-11.2,-30.9,False,-1.12
+F4 mood falls,half to cash,21 days,8.33,3.78,-4.35,17.37,3.74,-10.27,13.0,4.89,-10.3,-28.5,False,-0.44
+F4 mood falls,half to SPY,daily,6.83,2.91,-8.65,16.3,3.83,-10.48,11.7,4.46,-10.5,-32.3,False,-0.88
+F4 mood falls,half to SPY,21 days,9.46,3.95,-5.41,18.03,4.05,-9.29,13.9,5.2,-9.3,-30.9,False,-0.13
+F4 mood falls,tech half waits,daily,7.66,3.22,-8.8,15.91,3.75,-7.81,11.9,4.49,-8.8,-32.1,False,-0.57
+F4 mood falls,tech half waits,21 days,9.68,3.96,-5.95,18.64,4.13,-7.72,14.3,5.21,-7.8,-32.5,False,-0.04
+F4 mood falls,tech three quarters,daily,8.59,3.43,-6.94,18.57,3.88,-10.8,13.7,4.81,-10.8,-30.3,False,-0.36
+F4 mood falls,tech three quarters,21 days,9.4,3.62,-7.09,18.84,4.05,-9.01,14.2,5.07,-9.0,-30.7,False,-0.18
+F4 mood falls,brake only while on,daily,9.4,3.34,-8.07,18.45,3.87,-7.69,14.1,4.88,-8.1,-30.2,False,-0.45
+F4 mood falls,brake only while on,21 days,9.96,3.56,-7.01,19.67,3.76,-8.64,15.0,4.97,-8.6,-30.6,False,-0.41

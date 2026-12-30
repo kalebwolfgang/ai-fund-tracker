@@ -97,3 +97,5 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | `holders.csv.xz` | managers in and out of each stock by quarter, usable from mid-2013 | SEC 13F |
 | `etfs.csv` | 12 big funds by day with dividends, 2009 on | Yahoo |
 | `reports/old_tech_2003_2012.csv.xz` | results releases of 123 tech companies in the busy weeks, 2003 to 2012; numbers read from them in `data/labels/old_reports.csv.gz` | open copy of the SEC's feed |
+
+3-month VIX (VIX3M), daily close since Sep 18, 2009: `data/outside/vix3m.csv`, one-time download from Cboe on Dec 30, 2026 (`research/gather/vix3m.py`). Only used in `research/mood`.

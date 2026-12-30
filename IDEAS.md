@@ -207,3 +207,4 @@ All first looks for ideas 4 to 6 use mid-December ownership for the whole month,
 ### Tested: the companies' own forecasts outside tech (Dec 29, 2026)
 
 Not a find (see `research/README.md`): 9,026 releases read, jumps ahead of SPY in neither half for sure (+4.9 and -3.1 at best). Left out so far: companies that report outside the four busy stretches, and companies below the 100 biggest.
+- **VIX and fear/greed in K7** (Dec 30, 2026): dropped, 0 of 141 versions pass. `research/mood/PLAN.md`
