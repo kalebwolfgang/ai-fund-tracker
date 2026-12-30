@@ -1,7 +1,7 @@
 """What the tested K7 owned after its checks up to Nov 11, 2026, the last day the test's data is complete: the start of K7 Continuation, which the live code then carries on with live prices (collector/k7.py; Kaleb, Dec 30, 2026).      python k7_continue.py      after k7_today.py
 Saves data/labels/k7_continue.csv: part, account (0 to 6, the seven start days), check (the day of its last check), stock, share of that account at the end of `asof`."""
 SRCN_ = open("k7_today.py").read(); exec(SRCN_[:SRCN_.index("K6_, K7_ = k6h(False)[0]")])
-END = int([x for i, x in enumerate(D) if ON[i].sum() >= 985][-1]); CK = [str(c).zfill(10) for c in np.array(meta["CIK"])]; lab_ = "../data/labels/"
+END = int([x for i, x in enumerate(D) if ON[i].sum() >= 985][-1]); LATER_ = pd.read_csv("../data/long/companies.csv", dtype=str).dropna(subset=["later"]).drop_duplicates("k").set_index("k").later.to_dict(); CK = [str(LATER_.get(k, c)).split(".")[0].zfill(10) for k, c in zip(list(meta["KS"]), np.array(meta["CIK"]))]; lab_ = "../data/labels/"
 name = {**dict(zip(*[pd.read_csv(lab_ + "k7_more.csv", dtype=str)[c] for c in ("cik", "ticker")])), **{c.zfill(10): t for t, c in zip(*[pd.read_csv(lab_ + "company_size.csv", dtype=str)[c] for c in ("ticker", "cik")])}}; rows, lost = [], []
 for part, score, n, keep, ban, run, cap in (("climb", C1[0], 30, 90, FAR, 0, 1.), ("research", C2[0], 30, 90, NO, 0, 1.), ("recipe", s, 10, 25, FAR, 1, .25), ("votes", sv, 10, 25, FAR, 1, .25)):
     p = order(score)

@@ -78,6 +78,8 @@ def prices():
     x = db.execute("select d, k, median(p) price from f where p > 0 and k in (select k from c where not fund) group by 1, 2").df()
     x["day"] = pd.to_datetime(x.d).dt.strftime("%Y-%m-%d").map(before)
     x = x.dropna(subset=["day"]).sort_values(["k", "day"])
+    by = x.groupby("k").price; n, b = by.shift(-1), by.shift(1)          # a stock with a new number often starts with a made-up price of one cent (Sirius, Sept 2024: 0.01, then 27.38), which looked like a rise of 270,000% (found Dec 30, 2026)
+    x = x[~((x.price < .05 * n) & (b.isna() | (x.price < .05 * b)))]
     for y in range(max(2010, SINCE), THIS_YEAR + 1):
         save(x[x.day.str[:4] == str(y)][["day", "k", "price"]], f"prices_{y}.csv.xz")
     print("companies", len(c), "CIKs", c.cik.nunique(), "matched by CUSIP", int(c.by_cusip.sum()))

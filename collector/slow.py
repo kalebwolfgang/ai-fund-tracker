@@ -35,7 +35,7 @@ BIGGEST, LOWEST, FRESH = 1000, 5.0, 200                       # a report counts 
 WAS = {}                                                      # {a company's number at the SEC now: the one before its last merger}; its names in the news and in talk are still filed under the old one
 SPELL = {"BFA": "BF-A", "BFB": "BF-B", "MOGA": "MOG-A", "HEIA": "HEI-A", "GEFB": "GEF-B", "LENB": "LEN-B", "UHALB": "UHAL-B", "ORCC": "OBDC", "BRKB": "BRK-B", "BRKA": "BRK-A"}
 ADR = {r["ticker"]: float(r["shares_in_one"]) for r in market._read(LABELS("adr_ratio.csv"))}          # foreign companies with 10-K reports whose stock here is a paper for several shares (BeOne: 13). Kept by hand
-RATIO = [1, 1.25, 4 / 3, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50] + [1 / z for z in (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50)]
+RATIO = [1, 1.25, 4 / 3, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50] + [1 / z for z in (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 75, 80, 100, 125, 150, 200, 250)]
 PAPERS = {"0001120193", "0000071691"}                          # Nasdaq and the New York Times: nearly every story that "names" them means the index or quotes the paper
 NOT_COMMON = r"PFD|PREF|NON.?CUM|FANNIE|FREDDIE|FEDERAL (?:NATIONAL|HOME)|EXCHANGE? TRADED|\bEXCH TRADED|\bWTS?\b|\bWARRANTS?\b|CONTINGENT VALUE"
 plain = lambda s: re.sub(r"[^A-Z0-9]", "", str(s).upper())
@@ -304,7 +304,7 @@ def make(day=None):
             return float(np.prod([v for s, d, v in splits if s == t and d > since]))
         m = float(np.median(q))
         best = min(RATIO, key=lambda z: abs(np.log(m / z)))
-        return best if abs(np.log(m / best)) < (.06 if m < 1 else .015) else -1. if m > 1.08 else 1.          # a split fits to the cent (SanDisk 8.00, Amphenol 2.00). A part of the company given away as a new stock also makes old prices look too high, but by an odd number (Corteva 6.67, Oct 1, 2026): the count stays, and the report still has the other half's research in it (-1)
+        return best if abs(np.log(m / best)) < (.06 if m < 1 else .003) else -1. if m > 1.08 else 1.          # a split fits to the cent (SanDisk 8.00, Amphenol 2.00). A part of the company given away as a new stock also makes old prices look too high, but by an odd number (Corteva 6.67, Oct 1, 2026): the count stays, and the report still has the other half's research in it (-1)
 
     old_enough = set(one.index[pd.to_numeric(c.set_index("k").prices).reindex(one.k).values >= 200])          # about a year on the market
     rows = {}

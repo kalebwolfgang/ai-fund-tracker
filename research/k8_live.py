@@ -4,7 +4,7 @@ K8 = K7 + 5% extra on every stock among Climb's best 30 AND among Research's bes
 S2 = open("k8/f.py").read(); exec(S2[:S2.index('if __name__ == "__main__":')])
 EXTRA = lambda d: half("last 6 months", d, g_(d))[:8]; rule8 = lambda d, t, f, b: {j: .05 for j in EXTRA(d)}; P8 = pay(plan(rule8)); tell("K8", P8)
 pd.DataFrame({"day": DATES[A0:N], "K8": P8.round(5)}).to_csv("k8_curve.csv.xz", index=False)
-END = int([x for i, x in enumerate(D) if ON[i].sum() >= 985][-1]); CK = [str(c).zfill(10) for c in np.array(meta["CIK"])]; lab_ = "../data/labels/"
+END = int([x for i, x in enumerate(D) if ON[i].sum() >= 985][-1]); LATER_ = pd.read_csv("../data/long/companies.csv", dtype=str).dropna(subset=["later"]).drop_duplicates("k").set_index("k").later.to_dict(); CK = [str(LATER_.get(k, c)).split(".")[0].zfill(10) for k, c in zip(list(meta["KS"]), np.array(meta["CIK"]))]; lab_ = "../data/labels/"
 name = {**dict(zip(*[pd.read_csv(lab_ + "k7_more.csv", dtype=str)[c] for c in ("cik", "ticker")])), **{c.zfill(10): t for t, c in zip(*[pd.read_csv(lab_ + "company_size.csv", dtype=str)[c] for c in ("ticker", "cik")])}}
 rows = []; [rows.append((a, DATES[t], name.get(CK[j], "?" + SM[j]), DATES[END])) for a, f in enumerate(OFF) for t in [[t for t in CHECK[f] if t <= END][-1]] for j in EXTRA(ROW[f][t])]
 o = pd.DataFrame(rows, columns=["account", "check", "stock", "asof"]); o.to_csv(lab_ + "k8_continue.csv", index=False); print(o.groupby(["account", "check"]).stock.apply(list).to_string())

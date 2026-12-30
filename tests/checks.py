@@ -2,6 +2,7 @@
 Run with:  python tests/checks.py      Nothing here touches the real data folder."""
 import csv
 import datetime as dt
+import numpy as np
 import os
 import sys
 import tempfile
@@ -329,6 +330,23 @@ for d_ in days_[1:]:
     if d_ != days_[v_["first"]] and votes.due(v_, done_, days_[0], d_):          # the first planned day is missed: the next run catches up
         done_.append(d_)
 check([days_.index(d_) for d_ in done_] == [0, v_["first"] + 1] + list(range(v_["first"] + 21, len(days_), 21)), "a missed check is caught up once, and the plan stays")
+
+# what the deep audit of Dec 30, 2026 found, so that it can't come back
+from collector import k7, reports
+said_ = lambda n, x, past, last=float("nan"): round(reports.forecast(n, x, past, last), 4)
+check(said_("AMD", "First quarter outlook. GAAP Quarterly Financial Results Revenue ($M) $13,377 $9,246 . For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%.", [13.377]) == 17, "forecast: this quarter's own sales next to last year's are no forecast (AMD)")
+check(said_("NTAP", "raised guidance. GAAP Results Q2 FY27 Q2 FY26 Net revenues $ 2,300 $ 1,705 . The Company provided the following guidance for the third quarter of fiscal year 2027: Net revenues are expected to be in the range of: $2.250 billion - $2.400 billion", [2.3]) == 2.325, "forecast: ... NetApp")
+check(said_("NXPI", "Guidance for the Fourth Quarter 2026: ($ millions) GAAP Low Mid High Total Revenue $3,750 $3,850 $3,950", [3.786]) == 3.85, "forecast: low, middle and high (NXP)")
+check(said_("ATVI", "Company Outlook: GAAP Outlook Non-GAAP Outlook Q3 2018 Net Revenues $ 1,490 $ 1,490 $ 125", [1.641]) == 1.49, "forecast: the same number twice (Activision)")
+check(bool(reports.whole("Third Quarter of Fiscal 2027 " + "x" * 13000)) and not reports.whole("announces preliminary results for the third quarter of fiscal 2027 " + "x" * 13000), "a full report in other words counts, an early hint doesn't")
+D_ = health.trading_days("2027-01-04", "2027-06-30")
+w_ = {"symbols": ["AAA"], "days": D_}
+r_ = {"AAA": [{"filed": D_[2], "first_close": D_[3], "growth": 20.0, "meant": 40.0, "asks": 20.0}]}
+x_ = lambda h: {"heat": {"recipe": h}, "tech": np.array([True]), "good": np.array([True])}
+check(k7.new_jumps(x_(30), w_, 10, r_, set(), lambda k: True) == [], "forecast jump: none while the recipe is hot")
+check([k7.new_jumps(x_(5), w_, 4, r_, set(), lambda k: False)[0]["buy_from"], k7.new_jumps(x_(5), w_, 40, r_, set(), lambda k: k < 40)[0]["buy_from"]] == [D_[8], D_[45]], "forecast jump: bought 5 days after the report, or 5 days after the recipe cooled off")
+r_["AAA"].append({"filed": D_[38], "first_close": D_[39], "growth": 20.0, "meant": 21.0, "asks": 1.0})
+check(k7.new_jumps(x_(5), w_, 41, r_, set(), lambda k: k < 40) == [], "forecast jump: over when the company reports again")
 
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

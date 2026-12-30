@@ -16,6 +16,19 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 
 - **Sales read wrong in the reports of Oct 1 to Dec 3, 2026** (Dec 30, 2026): for those weeks the SEC's own figures weren't in yet, so the first amount in the text was taken. Wrong for about 20 of 132 (Palantir US sales 1.94 in place of 2.31 billion, IonQ, Hubbell, Qualcomm's full year). K7's live accounts now use `data/labels/k7_reports.csv` from Oct 1 on. The test still has the old numbers for its last two months, one of its 180 months of deciding; no effect on what it says. Micron's September report was missing ("4th Qtr."), filled in too.
 - **Palantir was never a forecast jump** (Dec 30, 2026, found in the deep audit, swapped before the first buy, Kaleb said yes): a leftover of the wrong US sales above. Right numbers: growth 95.9%, forecast 88.4%, so it asked for less, not more. Western Digital is next in the test's own line (Oct 22 report: growth 55.5%, forecast 69.0%, checked in its release) and takes its place in all four accounts (`data/paper/k7_jumps.csv`). Seagate came after it in that line and misses by a hair (61.0 to 69.9, 10 points are needed); Vertiv's July jump ended with its October report, before the brake let go.
+### The deep audit of Dec 30, 2026 (Kaleb: "i want you to work on all 1-8 right now")
+
+Put right in the live accounts AND in the past test, so that both still follow the same rules:
+
+- **Forecast jumps waiting for the brake were lost** (live only): the code let go of them after 10 days, the test keeps them until the company's next report (126 days at most). Live now does the same (`collector/k7.py`, `new_jumps`).
+- **Misread forecasts:** two amounts next to each other in a table were taken for a range (AMD Nov 3, 2026: 13.4 in place of 17 billion; NetApp Dec 1; NXP, Cadence), some weren't found (Celestica). Against 2,678 forecasts once read by hand: same 2,158 to 2,213, wrong 202 to 164.
+- **Missing reports:** the reader didn't know the words of Micron ("4th Qtr."), Oracle ("Q3"), Pure Storage ("Third Quarter of Fiscal"): 116 missing quarters became 52. Marvell's growth numbers came from its old company number and were empty; filled in for 2026.
+- **Ten big tech companies had no reports read** (SanDisk, Coherent, CoreWeave, Veralto, Lattice, Qnity, Netskope, SailPoint, CACI, and Pure Storage under its new name): 2026 and part of 2025 looked up and saved. They only count for forecast jumps, like every company not read for the test. New ones from now on: their forecasts are written down at once and count after three came true.
+- **Companies nobody could pick:** everything with "Trust" in its name was taken for a fund (Digital Realty, Northern Trust, Essex, Vornado, about 80 more); Visa, Berkshire, Constellation and others only say how many shares of each class there are (now added up); in the test, companies with a new number at the SEC after a merger (Disney, Marvell, BlackRock, about 60) had no reports anymore. Still left out: partnerships (Energy Transfer, Enterprise, MPLX).
+- **No profit figure:** KLA, IBM, ADP, Coherent and about 80 of the 1,000 biggest leave out the line "operating income". Now worked out as profit before tax and interest. Banks, insurers and real estate still have none, on purpose.
+- **Wrong company values:** a spin-off was read as a stock split (Corteva 7 times too big), foreign shares counted one for one (BeOne 13, Zai Lab 10; `data/labels/adr_ratio.csv`), an old count kept too long (Carvana, Brookfield Asset Management, DraftKings). Regal Rexnord and EchoStar were tied to other companies that once had their ticker.
+- **News counts:** Nasdaq and the New York Times now count as unknown (their names stand in nearly every story), and so does a giant without one story in a year (AT&T, 3M: the source can't read the name). Not solved: Apple and Amazon count too low, the source often doesn't see that a company is meant.
+
 - **The open copy of the filings used for the test stopped on Dec 4, 2026.** The daily reader uses another one.
 
 ## Fine
@@ -31,7 +44,7 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 | Prices for the tests end Nov 27, 2026, company numbers Sep 30, 2026, developers' talk August 2026 | Only the test. The live accounts get theirs by themselves: company reports every day, everything slow every Saturday |
 | No news at all June 14 to July 1, 2025 (18 days), and 6 single days before | Small, it hits all companies alike |
 | About 10 old sales numbers misread (DST, 3D Systems, Match 2010 to 2011, and a few more) | Small |
-| 116 gaps where a company's quarterly report is missing, in 53 companies | Small to middle |
+| 52 gaps where a company's quarterly report is missing, in 38 companies (116 before Dec 30, 2026) | Small |
 | Doximity, November 2022: our jump is +46%, the second source says +10% | One stock |
 | Second price source starts 2018 and has no dead companies: older splits rest on share counts alone | Can't be checked for free |
 
