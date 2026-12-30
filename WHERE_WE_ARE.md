@@ -1,0 +1,86 @@
+# Where we are (evening of Dec 29, 2026)
+
+**Start here.** One page on what we have, what we learned, what is open and how to go on. Details and every number: [`research/README.md`](research/README.md). Ideas and what was dropped: [`IDEAS.md`](IDEAS.md). Nothing here is investment advice, and all money is pretend money.
+
+**The dream:** 10 points a year ahead of SPY, a score above 3.5, never more than 5 behind over 12 months.
+(Score = the average quarterly lead against how much it jumps around, times the years. Above 3 is rarely luck for ONE try. After thousands of tries it can be.)
+
+## The best strategy so far: K6
+
+Only tested on the past, **not running anywhere**, not even on pretend money.
+
+| 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
+|---|---|---|---|
+| K6 | +13.1 | 4.9 | 10 behind |
+| Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
+| **What to honestly expect of K6 on new days** | **about +8, or less** | about 3.5 | 12 behind or more |
+
+Ahead in 14 of 15 calendar years (2022: 2 behind). Money day by day: `research/k6_curves.csv.xz`. What it held on the last day of our data: `research/k6_holdings.csv`. Both are made by `research/k6_today.py`.
+
+### The rules, exactly
+
+Everything is looked at every 21 trading days, bought a day later, 0.15% on whatever is traded. The parts are evened out every 63 trading days.
+
+1. **Half: the third account's rules** (`collector/trio.py`). From the 1,000 biggest US companies: 30 climbing most against SPY (last year and half year, above the 200-day average) and 30 spending most on research for their price, half each. A stock stays while it is in the best 90. Being named often by big outlets counts a quarter as much. The fifth that takes the least place in the funds of managers who pick is not allowed.
+2. **A quarter: Kaleb's recipe.** 10 of the 100 biggest tech companies of that day, kept while in the best 25. Average of four places: trend (how far above the 200-day average), news (how often named), funds (money in it, and more managers buying than selling), report (last beat of its own forecast against its usual, growth less the growth before, growth its forecast means less growth now). Reports are read by a script (`tech_numbers.py`), no AI.
+3. **A quarter: the votes.** The 10 big tech companies that most of our ten lists hold at once: climbing 30, research 30, the recipe's 10, and the best 10 by each of trend, climb, sales speeding up, profit going up, research, news, developers talking. Ties by the recipe's place. Kept while in the best 25.
+4. **The brake, for 2 and for 3 apart.** When its own ten stocks are on average more than 25 points ahead of SPY over 126 trading days, half of its money waits in the bank rule and the industry rule (`research/swarm/finance.py`, `industry.py`: money earned year after year, cheap for it, fewer shares or buybacks), until they no longer are.
+5. **Extra bets.** A company among the 100 biggest tech companies whose operating profit on assets is in the better half of the 1,000 and whose own forecast means growth of 15% or more, at least 10 points above what it just had, gets 5% of all money for 126 trading days, bought 5 days after the first close with the report. Not if its assets grew more than 60% in a year (a takeover). At most 6 at a time, the money comes evenly from everything else. None is bought while the recipe is hot (rule 4); one whose report is still the newest is then bought when it has cooled off.
+
+## What we learned
+
+**Works (in our tests):** climbing stocks with research behind them; tech picked by trend, news, funds and reports together; a brake when the own ten stocks run hot; a forecast jump at a company that already makes good money; the stocks where several lists agree; outside tech only "earns well, is cheap, buys back its shares", and only a little.
+
+**Doesn't:** reading the reports of all 3,000 companies; one rule for each area outside tech (3 of 5 failed on unseen years); jumps of sales, margins or forecasts outside tech (9,026 releases read); "good company" by the level of its numbers (getting better counts, not being good); smaller stakes in wild stocks; cash when the market falls; a switch when tech trails; more pieces piled up; **choosing the best mix by its past: worth nothing** (803,812 mixes, `everything.py`).
+
+**To be watched on new days, not proven:** waiting until a third of a company's industry shows a jump too (Kaleb's idea; the lead of a sales jump in tech doubled, and for memory chips it said so around June 1, 2025, before the big run).
+
+**Weak spots of K6:** about 62% tech. No shelter: it falls with the market or more (2022: -26%, SPY -24%; spring 2025: -26%, SPY -19%). Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
+
+**Mistakes found on Dec 29 and put right:** companies in the reading list only because they grew later (now only those among the 100 biggest that day count); cut industry codes in several scripts; a reader that missed forecasts (Micron, NXP and others), which had made K6 look better (5.3 instead of 4.8 before the "none while hot" rule). Older sections of the notes say so where it matters.
+
+## What runs, what doesn't
+
+- Running on pretend money, unchanged by all of this: the first account (`collector/votes.py`), the second (`pair.py`), the third (`trio.py`).
+- K6 was offered as a fourth pretend account several times on Dec 29. Kaleb has not said yes, so **nothing was started.**
+
+## Open
+
+1. K6 on pretend money, if Kaleb wants it. It is the only clean test left. To build: daily reading of new reports by the script, the ten lists, the brake.
+2. Older years (2000, 2008) for these rules: no free data found yet, not looked for hard.
+3. The group signal next to it, only watched.
+4. On hold: Wall Street estimates (a new source, needs Kaleb's yes). Pinned: YouTube headlines. On the shelf: H-1B visas (Kaleb: won't last, a bet on big tech).
+5. Small repairs: misread share counts (Vocus, Skillsoft, Micropac). In January 2027 refresh the company numbers and `data/labels/company_size.csv` (add V, DIS, BLK, MRVL, CPRT, VLTO); around Feb 17, 2027 `data/labels/company_fame.csv` (without it the third account stops deciding after a while).
+
+## How Kaleb wants it done
+
+- The live accounts are not changed and no pretend account is started without a clear yes. No new data source without a yes.
+- A new idea is tested by itself **and** crossed with everything we already have.
+- Write the plan down and push it before the run. Say how many versions were tried. Tell bad results as plainly as good ones. An idea has to work in the older and the newer years and beat random picks.
+- Only what was public that day. Plain Python, no AI in anything that runs daily.
+- Don't sit waiting on long downloads; find a faster way.
+- Short answers in plain words. Everything important goes into this repo, nothing lives only in a chat.
+
+**Limits of the data:** never go around a block (the SEC's own site refused us; release texts come from an open copy on huggingface.co). FINRA's numbers may not be passed on: nothing for single stocks here, they stay in Kaleb's private repo. Trades of members of Congress: no commercial use. Kenneth French's data: only our own results. Open Source Asset Pricing: keep the credit (CC BY 4.0).
+
+## Building it all again in a new chat
+
+The scripts use big working files in `/tmp` that are not in the repo (about 15 GB) and are gone when a session ends. Everything they are made from is here. Run in `research/`, with `PYTHONWARNINGS=ignore`, gcc installed, in this order (not yet tried from an empty machine; `lab.py` needs about 7 GB of memory):
+
+| Step | Makes |
+|---|---|
+| `LAB=wide python all_buckets.py features` | the 147 numbers for every stock |
+| `python all_in.py prep`, then `LAB=wide python all_in.py line_up` | returns, sizes, the 1,000 biggest of each day |
+| `python talk.py features`; `python new_combos.py prep visas`; `python new_combos.py prep contracts` | developers' talk, visas, contracts |
+| `python swarm_bench.py prep` | the packs for the bank and industry rules |
+| `python when_behind.py` | the money curves of all building blocks |
+| `python autopsy.py` | the lists of the third account and the recipe |
+| `python neighbors.py` | the 8 neighbors of every company |
+| `python jumps.py` | all sales and forecast jumps |
+| `python k6_today.py` | **K6: holdings and curve** (should say +13.1, 4.9, 10 behind) |
+
+Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_break.py`, `two_scores.py`, `jumps_final.py`, `margins.py`, `five_fixes.py`, `everything.py`, `jumps_other.py test`. New release texts: `gather/release_text.py` (huggingface.co, `*.huggingface.co` and `*.hf.co` must be allowed in the Claude settings under Capabilities).
+
+## The day in order (Dec 29, 2026)
+
+Reports of 96 tech companies read by hand; Kaleb's recipe; the kitchen (8,190 mixes); 144 more tech companies by script; five helpers outside tech; the shock absorber; the autopsy of every fall and the hot stocks brake; eleven new combos and the votes; looking back at memory chips; two scores and the neighbors; sales jumps crossed with everything (K6); margin jumps and the group, with two mistakes put right; the report card; five fixes; everything in one pot; forecasts outside tech. Each has its own section in `research/README.md`.

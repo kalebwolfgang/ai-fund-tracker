@@ -9,7 +9,7 @@ STEP 4  IN THE PLATE: K5 (+10.4, 4.8, 12 behind) stays; every case gets 5% of al
 KEPT = K5 with it has the better score in both halves and no worse worst 12 months, and beats 95 of 100 plates that buy random companies of the 100 tech list on the same days for the same time."""
 import glob, sys
 SRCX = open("two_scores.py").read(); exec(SRCX[:SRCX.index('if __name__ == "__main__":')].replace("sys.argv = [sys.argv[0], \"none\"]", "sys.argv = ['x', 'none']")); SY = np.array([str(q) for q in meta["SYM"]]); ROOT9 = os.path.abspath("..")
-BX = "/tmp/script_numbers/"
+BX = "../data/labels/report_numbers_script/"
 if not os.path.exists(BX):
     os.makedirs(BX); G = {"__name__": "x", "__file__": os.path.abspath("tech_numbers.py")}; sv = sys.argv; sys.argv = ["x", "none"]; S0 = open("tech_numbers.py").read(); exec(S0[:S0.index('if MODE == "test":')], G); sys.argv = sv
     for t in pd.read_csv(ROOT9 + "/data/labels/tech_buckets.csv").ticker:

@@ -22,6 +22,8 @@ All results are on the Combos page. Single-stock rules are in `collector/dips.py
 
 **Read this first (Dec 24, 2026).** Every "first look" below comes from December, and almost all of the gains came from baskets bought Dec 9 to 15, just before a rally. Baskets bought Dec 17 or later mostly trailed SPY through Dec 23. On two years of fund prices the snap-back effect is there but far smaller: about 0.4 points a week, not 3 or 4.
 
+**The best rules so far, written out in full: [`WHERE_WE_ARE.md`](WHERE_WE_ARE.md).**
+
 ## Potential ideas (saved Dec 28, 2026, nothing started)
 
 Kaleb: put them here first, start none of them yet. Numbers are from `research/README.md`, points a year over SPY 2012 to 2026 unless it says otherwise. All were picked on years already seen, so expect less.

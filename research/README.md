@@ -1,5 +1,7 @@
 # Research: testing ideas against the past
 
+**New here, or back after a while? Read [`../WHERE_WE_ARE.md`](../WHERE_WE_ARE.md) first.**
+
 Everything needed to test a new idea is in this folder. Nothing here runs on a schedule or touches the live pretend account (`collector/votes.py`).
 
 | File | What it is |

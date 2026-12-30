@@ -5,6 +5,8 @@ A daily record of what AI and theme-focused ETFs are actually buying and selling
 Many fund companies post their full holdings on their websites every day. This project collects those files each day, keeps a dated copy, and shows what changed. The goal is to see when professional money is moving **into** or **out of** an area, and to spot it early.
 
 > This is a research and data project. Nothing here is investment advice.
+>
+> **Working on the strategies? Start with [`WHERE_WE_ARE.md`](WHERE_WE_ARE.md)**: the best rules so far, what we learned, what is open.
 
 ## The core idea
 
