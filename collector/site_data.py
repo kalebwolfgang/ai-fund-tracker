@@ -5,7 +5,7 @@ Run with:  python -m collector.site_data
 Plain Python, no AI. It reads what the collector saved (data/holdings,
 data/fund_stats.csv, funds.csv) and writes, for the website:
 
-    docs/data/k7.json        the K7 account (collector/k7.py)
+    docs/data/k7.json        K7 Fresh, k7_continued.json: K7 Continuation (collector/k7.py)
     docs/data/moves.json     every buy and sale by every fund over about a month
     docs/data/summary.json   dates and counts
 
@@ -42,7 +42,7 @@ from collector import baskets, buildup, combos, dips, market, mergers, paperchec
 
 DOCS = os.path.join(common.ROOT, "docs", "data")                # what the website shows, since Dec 30, 2026 only K7 and the funds' moves
 WORKINGS = os.path.join(common.DATA, "workings")                  # what other steps need from the last run and no page shows
-SITE = {"k7.json", "moves.json", "summary.json"}
+SITE = {"k7.json", "k7_continued.json", "moves.json", "summary.json"}
 KEPT = {"stocks.json", "trend_list.json", "baskets.json", "trends.json", "niches.json", "votes.json", "pair.json", "trio.json"}
 WINDOW = 5            # collection days counted for overlap
 ALERT_AT = 5          # companies
@@ -891,7 +891,10 @@ def build():
     # A third one, since Dec 28, 2026: the same two teams with two helpers, news and managers (collector/trio.py).
     paper_page("trio.json", trio.build)
     # K7, the account on the website (collector/k7.py).
-    paper_page("k7.json", k7.build)
+    pages = []
+    paper_page("k7.json", lambda: pages.extend(k7.build()) or pages[0])
+    if len(pages) > 1:
+        write("k7_continued.json", pages[1])
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")

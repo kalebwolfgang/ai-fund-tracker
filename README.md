@@ -92,12 +92,12 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 Started over on Dec 30, 2026 (the 16 old pages are in the project's history). `docs/` is plain HTML, CSS and JavaScript with no libraries, served by GitHub Pages from `main`. When `app.js` or `style.css` changes, bump the `?v=` number in `docs/index.html`.
 
-- **Account:** K7 on pretend money (`collector/k7.py`) against SPY and QQQ, what it owns, which part earns it. Tap a stock for K7's own moves in it and what fund managers did.
+- **Account:** K7 Fresh and K7 Continuation on pretend money (`collector/k7.py`) against SPY and QQQ and against what we predicted, what each owns, where they differ, which part earns it. Tap a stock for K7's own moves in it and what fund managers did.
 - **Moves:** every buy and sale of K7 with its own return, next to SPY and QQQ over the same days.
 - **Funds:** what the tracked funds add and sell, by stock or by fund.
 - **Rules:** how K7 decides, the test on the past, how fresh the data is.
 
-It reads four files in `docs/data/`: `k7.json`, `moves.json` and `summary.json`, rebuilt by `collector/site_data.py` after every run, and `past.json` (the test on the past, made once with `k7.test_curve()`). What the older accounts and checks need from the last run is in `data/workings/`. The older accounts below still run, but no page shows them.
+It reads five files in `docs/data/`: `k7.json`, `k7_continued.json`, `moves.json` and `summary.json`, rebuilt by `collector/site_data.py` after every run, and `past.json` (the test on the past, made once with `k7.test_curve()`). What the older accounts and checks need from the last run is in `data/workings/`. The older accounts below still run, but no page shows them.
 
 ## Build-ups and rotation
 

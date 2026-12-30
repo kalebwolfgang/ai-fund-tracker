@@ -234,8 +234,8 @@ def keep_topics(ids, saved):
     prices until lately, so a topic's score and a pretend trade don't lose a stock halfway.
     saved: symbol -> stock ID, from the saved prices."""
     want = {s for r in _read(os.path.join(common.DATA, "labels", "topics.csv")) for s in r["main"].split()}
-    want |= {s for n in ("trends.csv", "niches.csv", "teams.csv", "pair.csv", "trio.csv", "k7.csv") for r in _read(os.path.join(common.DATA, "paper", n)) for s in r["stocks"].split()}
-    want |= {s for r in _read(os.path.join(common.DATA, "paper", "k7.csv")) for s in r["safe"].split()} | {r["ticker"] for r in _read(os.path.join(common.DATA, "paper", "k7_jumps.csv"))}
+    want |= {s for n in ("trends.csv", "niches.csv", "teams.csv", "pair.csv", "trio.csv", "k7.csv", "k7_continued.csv") for r in _read(os.path.join(common.DATA, "paper", n)) for s in r["stocks"].split()}
+    want |= {s for n in ("k7.csv", "k7_continued.csv") for r in _read(os.path.join(common.DATA, "paper", n)) for s in r["safe"].split()} | {r["stock"] for r in _read(os.path.join(common.DATA, "labels", "k7_continue.csv"))} | {r["ticker"] for r in _read(os.path.join(common.DATA, "paper", "k7_jumps.csv"))}
     for s in want & set(saved) - set(ids):
         ids[s] = (saved[s], {})
     # The companies among the 1,000 biggest that no fund we track owns: K7 may buy them too (collector/k7.py).

@@ -9,9 +9,9 @@
 
 Made official by Kaleb on Dec 29, 2026, 9:45pm. As an equation: [`K7_FORMULA.md`](K7_FORMULA.md). K7 = K6 + two rules: never buy what already ran too far, and let winners grow.
 
-**Runs on $12,000 of pretend money since Dec 30, 2026** (`collector/k7.py`, ledger `data/paper/k7.csv` and `k7_jumps.csv`), and is what the website shows. First orders decided on the Dec 28 closes, filled at the Dec 30 close (decided again that morning with the full list of companies). Checked against the test on Nov 11, 2026, both with the news and manager reports of that day: 25 of 30 climbing, 27 of 30 research, 9 of the recipe's 10 and 8 of the votes' 10 are the same; most of the rest are close calls. Since Dec 30 it also knows the about 95 of the 1,000 biggest companies that no tracked fund owns (`data/labels/k7_more.csv`). It took over the six forecast jumps the test held since Nov 10 (until about May 13, 2027). Three start days a part, not seven.
+**Runs on $12,000 of pretend money since Dec 30, 2026** (`collector/k7.py`, ledgers `data/paper/k7.csv`, `k7_continued.csv` and `k7_jumps.csv`), and is what the website shows. First orders decided on the Dec 28 closes, filled at the Dec 30 close (decided again that morning with the full list of companies). Checked against the test on Nov 11, 2026, both with the news and manager reports of that day: 25 of 30 climbing, 27 of 30 research, 9 of the recipe's 10 and 8 of the votes' 10 are the same; most of the rest are close calls. Since Dec 30 it also knows the about 95 of the 1,000 biggest companies that no tracked fund owns (`data/labels/k7_more.csv`). It took over the six forecast jumps the test held since Nov 10 (until about May 13, 2027). Three start days a part, not seven.
 
-**It starts from zero (Kaleb's choice, Dec 30, 2026, 12:01am), so it doesn't own what the tested K7 owns:** about 64% of the money is in the same stocks. The tested one has held Micron (7%) and AMD (4%) for long; Micron has run too far to be bought new. On 52 past start days a fresh K7 made 13.3 points more than SPY in its first year, one that kept running 14.4 (`research/k7_fresh.py`).
+**Two accounts since Dec 30, 2026 (Kaleb, 12:16am), $12,000 each from the same close:** **K7 Fresh** buys everything new. **K7 Continuation** takes over what the tested K7 owned on Nov 11, 2026 (the last day the test's data is complete, `research/k7_continue.py`), brought up to the start with the live code. The question: does a fresh start do what we predicted? On 52 past start days, points ahead of SPY after 3, 6 and 12 months: fresh +2.2, +5.1, +13.3; kept running +3.0, +6.3, +14.4 (`research/k7_fresh.py`, without the forecast jumps). Found on the years the rules were made on, so real numbers should be lower. The site puts real next to predicted. About 74% of the money is in the same stocks; the biggest gaps are Micron and AMD, only in Continuation.
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
@@ -54,7 +54,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 ## What runs, what doesn't
 
-- **K7** (`collector/k7.py`): on pretend money since Dec 30, 2026, on the website.
+- **K7 Fresh and K7 Continuation** (`collector/k7.py`): on pretend money since Dec 30, 2026, on the website.
 - The first account (`collector/votes.py`), the second (`pair.py`) and the third (`trio.py`) still run on pretend money, but no page shows them anymore.
 - The daily fund holdings keep being collected (Kaleb, Dec 29: not to be stopped; idea: our own manager reports from them).
 

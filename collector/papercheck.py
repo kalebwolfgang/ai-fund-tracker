@@ -108,30 +108,32 @@ def pair_problems(due, page=None, ledger=None, name="pair.json", word="SECOND AC
     return out
 
 
-def k7_problems(due, page=None, rows=None):
-    """[text] about K7, the account on the website (collector/k7.py)."""
-    out, rows, seen, by = [], _rows(k7.LEDGER) if rows is None else rows, set(), {}
+def k7_problems(due, page=None, rows=None, second=False):
+    """[text] about K7 Fresh, or K7 Continuation (collector/k7.py)."""
+    word, versions = ("K7 CONTINUATION", k7.continued()[0]) if second else ("K7 FRESH", k7.VERSIONS)
+    out, rows, seen, by = [], _rows(k7.LEDGER2 if second else k7.LEDGER) if rows is None else rows, set(), {}
     for r in rows:
         picks, key = r["stocks"].split(), (r["version"], r["date"])
         if key in seen:
-            out.append(f"K7: {r['version']} checked twice on {r['date']}")
+            out.append(f"{word}: {r['version']} checked twice on {r['date']}")
         seen.add(key)
         by.setdefault(r["version"], []).append(r["date"])
         if dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"])):
-            out.append(f"K7: {r['version']} for {r['date']} was recorded before that day was over")
+            out.append(f"{word}: {r['version']} for {r['date']} was recorded before that day was over")
         if len(set(picks)) != k7.BIG[r["part"]][0] or len(set(picks)) < len(picks):
-            out.append(f"K7: {r['version']} for {r['date']} can't be right: {len(picks)} stocks")
-    page = page if page is not None else _page("k7.json") or {}
+            out.append(f"{word}: {r['version']} for {r['date']} can't be right: {len(picks)} stocks")
+    page = page if page is not None else _page("k7_continued.json" if second else "k7.json") or {}
     start, why = min((r["date"] for r in rows), default=k7.START), page.get("problem")
-    for v in k7.VERSIONS:
-        done = by.get(v["key"], [])
-        since = votes.next_check(v, done, start, start) if done else start
+    for v in versions:
+        done = ([v["begin"]] if "begin" in v and rows else []) + by.get(v["key"], [])
+        since = votes.next_check(v, done, v.get("begin") or start, start) if done else start
         if due >= since and len(trading_days(since, due)) > STALLED:
-            out.append(f"K7: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
+            out.append(f"{word}: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
             break
-    for (_, a), (d, b) in zip((page.get("lines") or {}).get("k7", []), (page.get("lines") or {}).get("k7", [])[1:]):
+    line = (page.get("lines") or {}).get("k7", [])
+    for (_, a), (d, b) in zip(line, line[1:]):
         if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
-            out.append(f"K7: moved from {a}% to {b}% in one day, {d}")
+            out.append(f"{word}: moved from {a}% to {b}% in one day, {d}")
     return out
 
 
@@ -212,4 +214,4 @@ def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due)
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True)
