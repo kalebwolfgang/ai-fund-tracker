@@ -36,3 +36,24 @@ Seen so far: extras on Research + Votes without Climb earned nothing in 15 years
 **The exam for them on 2001 to 2012:** the same three halves (sales growth only where a report was read, from 2004 on), 5% flat, against plain extras and against 100 draws of as many of the same agreeing stocks.
 **Cross-check:** of all 98 versions of D, E, F the best by score of one half of the years, judged on the other half.
 **Finalist** = passes the K8 rule and has the best weaker half by score. It then goes through all of B again.
+
+## RESULT (Dec 30, 2026, early afternoon; 234 versions in parts C to H, plus the 60 of `../double_down.py`)
+
+**Why it is good.** When Climb AND a second list have a stock, it is a strong stock with a reason. The middle extra earns nothing (49 of 100 beat K7 in a month); a few giants pay for all (NVIDIA, AppLovin, Micron, Square, Palantir). 68 of 181 stocks helped.
+**Why it is bad.** (1) Research + Votes without Climb: a third of all extras, no gain in 15 years, mostly Intel (150 small-account months, the biggest loser). (2) It misses in years without giants: 2013, 2021, 2022. (3) Plain version: up to 63 months without a new best lead over K7.
+**Abuse.** Fine with: 1 to 10 days late, looked at every 9 to 63 days, lists a third shorter or longer, any one year left out, each of the seven start days. Not fine with: 4 times the trading costs (gone), no extras on its best 5 stocks (gone).
+**Waves.** 128 filters by market state, none passes. Only "tech ahead of SPY over 6 months" and "tech not hot" came near. On 2001 to 2012 it helped to stop when climbing stocks lag SPY over 6 months (+1.4 / -1.8 a year), but since 2012 stopping then only costs (part H). It does not need a switch.
+**Other data.** 155 numbers: 111 point the same way in both halves, 77 by chance. The good extras grow sales fast, run already, are lively, insiders sell some; the bad ones are cheap, slow, buy back shares.
+**Better versions.** Climb has to be one of the lists, and of the agreeing stocks only the stronger half (half as many extras, 2.7 on average, 14% to 20% of the money):
+
+| 2012 to Nov 2026 | a year | score | worst 12 months vs SPY | worst loss | 2012-18 / 2019-26 ahead of K7 |
+|---|---|---|---|---|---|
+| K7 | 28.0% | 5.1 | -8.6 | -31% | |
+| K7 + plain double down | 30.9% | 5.1 | -14.4 | -31% | +3.0 / +2.8 |
+| half by the last 6 months, 5% | 31.8% | 5.7 | -10.0 | -31% | +3.0 / +4.4 |
+| half by 6 months and sales growth, 5% | 31.9% | 5.7 | -9.1 | -30% | +3.0 / +4.7 |
+| the same, 7.5% (finalist by the rule) | 33.8% | 5.8 | -10.2 | -30% | +4.5 / +7.0 |
+
+All three pass the K8 rule and beat 100 of 100 draws of as many of the same agreeing stocks. Without its best 5 stocks still +0.5 to +1.2 a year.
+**THE LIMIT: the unseen years 2001 to 2012.** Smaller K7, Climb and Votes only: plain extras +0.4 a year, the stronger half by 6 months +0.2 (beats 82% of draws), by sales growth -0.3 (beats 0%). The score didn't get better. Hurt in 2001-02 and 2009-11, helped in 2003-04 and 2007. So most of the gain since 2012 belongs to a time with giant tech winners. It did no real harm in the other time.
+**So:** the simplest one, **half by the last 6 months, 5%**, is the K8 candidate to try on pretend money: sales growth looks good since 2012 but failed the exam. Fair hope: 0 to 2 points a year over K7, more only if new giants come.
