@@ -62,6 +62,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 1. **Before Jan 7, 2027** (K7's next check): read new company reports by themselves. Now they end Dec 3, 2026 (`tech_numbers.py`, by hand), so Broadcom, Oracle, Adobe and Micron's December reports are missing. Then refresh `research/k7_clues.py` (slow clues) after new company numbers, about every three months. If anything gets too old K7 stops deciding and says so on the site.
 2. Older years: done for a smaller K7 (above). News, managers and company numbers before 2009 are still missing.
+   Kaleb's next ideas (Dec 30, 2026, 12:29am, not started): the VIX in K7 (collected daily since Dec 2024 in `data/market/etf`), and the fear/greed index, which he thinks less likely to help.
 3. The group signal next to it, only watched.
 4. On hold: Wall Street estimates (a new source, needs Kaleb's yes). Pinned: YouTube headlines. On the shelf: H-1B visas (Kaleb: won't last, a bet on big tech).
 5. Small repairs: misread share counts (Vocus, Skillsoft, Micropac). In January 2027 refresh the company numbers and `data/labels/company_size.csv` (add V, DIS, BLK, MRVL, CPRT, VLTO); around Feb 17, 2027 `data/labels/company_fame.csv` (without it the third account stops deciding after a while).
