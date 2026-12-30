@@ -52,3 +52,25 @@ Also reported, because brakes are for that: how much money was lost at worst, no
 **Why, most likely:** the brake K7 has looks at its own stocks. The VIX and fear/greed look at the whole market, and are high after the fall, when it is too late to step aside.
 
 Sources: VIX github.com/datasets/finance-vix, fear/greed github.com/whit3rabbit/fear-greed-data (both read into /tmp/mood, not saved here), 3-month VIX `data/outside/vix3m.csv` (Cboe, `research/gather/vix3m.py`).
+
+# Round 4, Kaleb's turn-around: plan, written before any run (Dec 30, 2026, 10:15am)
+"What if you try the VIX as opposite? When the VIX is high that gives us more confidence and when it's low we use that as a caution?" Rounds 1 to 3 had each side alone (more tech while high: gain -0.05; caution while low: worse). Never both at once, never with more or less money at work.
+
+**Fear, two-sided:** HIGH = confidence, LOW = caution, in between = K7 as it is. Four ways to measure: VIX (over 80% / under 20% of its last 3 years), VIX against the 3-month VIX (same places), fear/greed turned round (under 25 / over 75), and the average place of VIX and fear/greed (over 80% / under 20%).
+
+| | HIGH | in between | LOW |
+|---|---|---|---|
+| k tech share | 75% | 50% | 25% |
+| l tech share, sliding | 25% + half of the place | | |
+| m caution only in money | all in | all in | half in cash |
+| n money kept ready | all in | 80% in | 60% in |
+| o borrowed money (Fed rate + 1.5%) | 125% | 100% | 75% |
+| p the brake | off | as it is | all of it waits, not half |
+| q forecast jumps | 7.5% each | 5% | 2.5% |
+| r kind of stock | nervous ones preferred | as it is | calm ones preferred |
+
+k to p daily and every 21 days, q and r at their own times: 4 x (6 x 2 + 2) = 56 versions.
+
+**Bars:** the same five. **And a fair rival for m, n, o:** always having the same average share of money at work. More money at work earns more by itself, that isn't a signal. Counted there: return for the swing (year's return over cash / yearly swing), both halves.
+**Luck:** the same 300 moves to other dates, best of all versions.
+**Older years:** the money rules with the VIX on SPY and on QQQ (from 1999), 1993 to 2011, with 2000-02 and 2008 in it. High VIX in a long fall is where this idea can hurt.
