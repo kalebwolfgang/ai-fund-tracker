@@ -65,3 +65,16 @@ FIRST, only looking: do old climbs do worse among K6's own stocks (recipe, votes
 
 ## Result of round 6
 None of the 8 kept. Closest: B all, +13.4, 5.0, 8 behind (K6: +13.1, 4.9, 10), score of 2012-18 lower by 0.07. Numbers: ../README.md and ../no_old.csv.
+
+# Round 7: does K6 sell its big winners too early? Written before running (Dec 29, 2026, 9:40pm). Kaleb's yes.
+A note on the bar: Kaleb asked why the rule of round 6 was not kept when it is better on all three totals. He is right that the miss (score 2012-18, 0.07) is noise: drawn again from its own quarters it lies between -0.26 and +0.13. So from now on, set before this run:
+KEPT = score and worst 12 months better over all years AND no half worse than 0.15 in score or 1 point in worst 12 months AND better than 90 of 100 random versions of the same change. Everything is shown with and without the rule of round 6 ("4.5 times", recipe, votes, climbing team).
+LOOKING (recipe, votes, climbing team, research team)
+ 1 after K6 SOLD a stock: what did it do in the next 63, 126, 252 days against SPY, against what was bought in its place. Apart for big winners (sold 25+ ahead) and the rest, both halves.
+ 2 of the whole climb of a big winner (from 126 days before the buy to 252 days after the sale, low to high against SPY): how much came before we bought, while we held, after we sold.
+ 3 why sold: pushed out by better ranked ones, or no longer among the 100 biggest tech companies. And how often sold and bought back.
+ 4 trimming: every month all ten are set back to equal money. How much would the winners have made without?
+8 VERSIONS, recipe and votes only
+ 1 keep while in the best 40 (now 25)   2 in the best 60   3 keep while above its 200-day line, whatever its rank   4 no trimming: stakes run, new ones share what sales bring   5 the same, no stock over 25% of the ten   6 = 3 + 5   7 only big winners (50+ ahead of SPY since bought) are kept while above the 200-day line   8 = 7 + 5
+LUCK for the best: the same number of kept stocks, but dealt to other held stocks at random (3, 6, 7, 8); for 1, 2 a random held stock stays instead; for 4, 5 the stakes dealt to other stocks of the ten. 40 times.
+NEIGHBORS of the best: its number a step up and down.
