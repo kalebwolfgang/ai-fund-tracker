@@ -9,21 +9,21 @@
 
 Made official by Kaleb on Dec 29, 2026, 9:45pm. As an equation: [`K7_FORMULA.md`](K7_FORMULA.md). K7 = K6 + two rules: never buy what already ran too far, and let winners grow.
 
-**Runs on $12,000 of pretend money since Dec 30, 2026** (`collector/k7.py`, ledgers `data/paper/k7.csv`, `k7_continued.csv` and `k7_jumps.csv`), and is what the website shows. First orders decided on the Dec 28 closes, filled at the Dec 30 close (decided again that morning, before anything was bought, with the full list of companies and the correct reports). Checked against the test on Nov 11, 2026, both with the news and manager reports of that day: 25 of 30 climbing, 27 of 30 research, 9 of the recipe's 10 and 8 of the votes' 10 are the same; most of the rest are close calls. Since Dec 30 it also knows the about 95 of the 1,000 biggest companies that no tracked fund owns (`data/labels/k7_more.csv`). It took over the six forecast jumps the test held since Nov 10 (until about May 13, 2027). Three start days a part, not seven.
+**Runs on $12,000 of pretend money since Dec 30, 2026** (`collector/k7.py`, ledgers `data/paper/k7.csv`, `k7_continued.csv` and `k7_jumps.csv`), and is what the website shows. First orders decided on the Dec 28 closes, filled at the Dec 30 close (decided again that morning, before anything was bought, with the full list of companies and the correct reports). Checked against the test on Nov 11, 2026, both with the news and manager reports of that day: 25 of 30 climbing, 27 of 30 research, 9 of the recipe's 10 and 8 of the votes' 10 are the same; most of the rest are close calls. Since Dec 30 it also knows the about 95 of the 1,000 biggest companies that no tracked fund owns (`data/labels/k7_more.csv`). It took over the six forecast jumps the test held since Nov 10 (until about May 13, 2027): Applied Materials, Astera Labs, Dell, KLA, MACOM, Monolithic Power. The first orders were decided once more at 2:39pm on Dec 30 with everything the deep audit put right, still before anything was bought (the replaced ones: `data/paper/k7_never_filled.csv`). Three start days a part, not seven.
 
-**Two accounts since Dec 30, 2026 (Kaleb, 12:16am), $12,000 each from the same close:** **K7 Fresh** buys everything new. **K7 Continuation** takes over what the tested K7 owned on Nov 11, 2026 (the last day the test's data is complete, `research/k7_continue.py`), brought up to the start with the live code. The question: does a fresh start do what we predicted? On 52 past start days, points ahead of SPY after 3, 6 and 12 months: fresh +2.2, +5.1, +13.3; kept running +3.0, +6.3, +14.4 (`research/k7_fresh.py`, without the forecast jumps). Found on the years the rules were made on, so real numbers should be lower. The site puts real next to predicted. About 74% of the money is in the same stocks; the biggest gaps are Micron and AMD, only in Continuation.
+**Two accounts since Dec 30, 2026 (Kaleb, 12:16am), $12,000 each from the same close:** **K7 Fresh** buys everything new. **K7 Continuation** takes over what the tested K7 owned on Nov 11, 2026 (the last day the test's data is complete, `research/k7_continue.py`), brought up to the start with the live code. The question: does a fresh start do what we predicted? On 52 past start days, points ahead of SPY after 3, 6 and 12 months: fresh +2.3, +5.3, +13.6; kept running +3.0, +6.3, +14.4 (`research/k7_fresh.py`, without the forecast jumps). Found on the years the rules were made on, so real numbers should be lower. The site puts real next to predicted. About 74% of the money is in the same stocks; the biggest gaps are Micron and AMD, only in Continuation.
 
-**And K8 since the same close (Kaleb, Dec 30, 12:11pm: "lets run 4 versions at the same time"), until Mar 30, 2027, no rule changes before that.** K8 = K7 + 5% extra on stocks that are on Climb's 30 AND on Research's 30 or Votes' 10, only the half that beat SPY most over 6 months, eight at most (`collector/k8.py`, ledgers `data/paper/k8.csv`, `k8_continued.csv`; test and limits `research/k8/PLAN.md`). K8 Fresh and K8 Continuation use K7's own ledgers for everything else, so K8 less K7 is what the rule is worth. On 52 past start days K8 was only 0.5 points ahead of K7 after 3 months (from 2 behind to 8 ahead): three months show whether all four do what they should, not which is better. On 2001 to 2012 the rule added almost nothing.
+**And K8 since the same close (Kaleb, Dec 30, 12:11pm: "lets run 4 versions at the same time"), until Mar 30, 2027, no rule changes before that.** K8 = K7 + 5% extra on stocks that are on Climb's 30 AND on Research's 30 or Votes' 10, only the half that beat SPY most over 6 months, eight at most (`collector/k8.py`, ledgers `data/paper/k8.csv`, `k8_continued.csv`; test and limits `research/k8/PLAN.md`). K8 Fresh and K8 Continuation use K7's own ledgers for everything else, so K8 less K7 is what the rule is worth. On 52 past start days K8 was only 0.7 points ahead of K7 after 3 months (from 3 behind to 8 ahead): three months show whether all four do what they should, not which is better. On 2001 to 2012 the rule added almost nothing.
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
-| **K7** | **+14.6** | **5.3** | **8 behind** |
-| **K8** (K7 + doubling down) | +18.2 | 5.8 | 9 behind |
-| K6 (before) | +13.3 | 5.0 | 10 behind |
+| **K7** | **+14.1** | **5.5** | **8 behind** |
+| **K8** (K7 + doubling down) | +18.4 | 6.2 | 9 behind |
+| K6 (before) | +12.4 | 5.1 | 11 behind |
 | Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
 | **What to honestly expect of K7 on new days** | **about +5** (was +8 until the test on 2001 to 2012) | about 2 | 30 behind is possible |
 
-Ahead in 14 of 15 calendar years (2022: 3 behind). Money day by day: `research/k7_curves.csv.xz`. What it held on the last day of our data: `research/k7_holdings.csv`. Both are made by `research/k7_today.py`.
+**These numbers are from Dec 30, 2026, 2:45pm, after the deep audit** ([`DATA_AUDIT.md`](DATA_AUDIT.md)); before it K7 said +14.6 and 5.3, K8 +18.2 and 5.8. Older tables and the research notes still have the old ones. K7's last two years were also run with a second source of prices: 46.1% a year against 45.4% in the test. Ahead in 14 of 15 calendar years (2022: 1 behind). Money day by day: `research/k7_curves.csv.xz`. What it held on the last day of our data: `research/k7_holdings.csv`. Both are made by `research/k7_today.py`.
 
 ### The rules, exactly
 
@@ -47,7 +47,7 @@ Everything is looked at every 21 trading days, bought a day later, 0.15% on what
 
 What came of studying losers and winners: buying what already ran 4.5 times SPY brings big losers (`no_old.py`), and trimming winners every month costs (`winners.py`). Both are in K7.
 
-**Is K7 just recent tech? Partly** (`research/old_years.py`). A smaller K7 (no news, managers, company numbers then) made +4.3 a year on 2001 to 2012, score 1.0, 31 behind at worst, only 1.7 better than random picks; the same one on 2012 to 2026 +8.8, 6.9 better than random. Great in 2003 to 2007, bad from 2008 to 2012. The real K7 made +9.6 a year up to 2022 and +29.6 since 2023.
+**Is K7 just recent tech? Partly** (`research/old_years.py`). A smaller K7 (no news, managers, company numbers then) made +4.3 a year on 2001 to 2012, score 1.0, 31 behind at worst, only 1.7 better than random picks; the same one on 2012 to 2026 +8.8, 6.9 better than random. Great in 2003 to 2007, bad from 2008 to 2012. The real K7 made +10.2 a year up to 2022 and +26.4 since 2023.
 
 **Weak spots of K7** (stock counts measured on K6): about 62% tech. No shelter: it falls with the market or more (2022: -27%, SPY -24%; spring 2025: -27%, SPY -19%; summer and fall 2026: -15%, SPY -3%). One stock can grow to about 14% of all money, and without the 10 best stocks of all years letting winners grow brings nothing. Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
 
@@ -96,8 +96,8 @@ The scripts use big working files in `/tmp` that are not in the repo (about 19 G
 | `python autopsy.py` | the lists of the third account and the recipe |
 | `python neighbors.py` | the 8 neighbors of every company |
 | `python jumps.py` | all sales and forecast jumps |
-| `python k6_today.py` | K6: holdings and curve (should say +13.3, 5.0, 10 behind) |
-| `python k7_today.py` | **K7: holdings and curve** (should say +14.6, 5.3, 8 behind) |
+| `python k6_today.py` | K6: holdings and curve (should say +12.4, 5.1, 11 behind) |
+| `python k7_today.py` | **K7: holdings and curve** (should say +14.1, 5.5, 8 behind) |
 
 Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_break.py`, `two_scores.py`, `jumps_final.py`, `margins.py`, `five_fixes.py`, `everything.py`, `jumps_other.py test`. New release texts: `gather/release_text.py` (huggingface.co, `*.huggingface.co` and `*.hf.co` must be allowed in the Claude settings under Capabilities).
 

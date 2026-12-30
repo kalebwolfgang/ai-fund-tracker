@@ -1,810 +1,718 @@
 kind,clues,n_old,old,t_old,n_new,new,t_new,low
-sales,alone,119,5.89,2.77,248,5.52,1.87,1.87
-sales,above 200 days,106,7.09,3.15,191,6.49,1.78,1.78
-sales,ahead of SPY 6 months,86,8.29,3.15,157,6.82,1.59,1.59
-sales,NOT ahead of SPY 6 months,33,-0.34,-0.11,91,3.29,1.05,-0.11
-sales,not hot,91,2.39,1.06,181,2.99,1.24,1.06
-sales,NOT not hot,28,17.27,3.7,67,12.37,1.42,1.42
-sales,tailwind,72,6.69,2.35,151,9.01,2.06,2.06
-sales,NOT tailwind,47,4.67,1.49,97,0.09,0.03,0.03
-sales,beat more than usual,37,9.86,2.44,108,5.65,1.12,1.12
-sales,NOT beat more than usual,20,-0.9,-0.33,28,-1.4,-0.29,-0.33
-sales,well taken,39,6.91,1.83,61,9.55,1.21,1.21
-sales,NOT well taken,80,5.4,2.11,187,4.21,1.43,1.43
-sales,profit up,67,9.27,2.93,141,11.5,2.54,2.54
-sales,NOT profit up,48,2.22,0.85,104,-2.2,-0.67,-0.67
-sales,margin up,53,6.03,1.63,109,16.45,2.81,1.63
-sales,NOT margin up,61,6.6,2.61,135,-2.92,-1.23,-1.23
-sales,good money,42,8.63,2.05,131,7.49,2.12,2.05
-sales,NOT good money,72,4.99,2.06,114,3.62,0.73,0.73
-sales,fund money,68,5.02,1.78,178,4.16,1.39,1.39
-sales,NOT fund money,51,7.06,2.19,70,8.98,1.26,1.26
-sales,cheap for sales,32,5.65,1.37,40,19.61,2.5,1.37
-sales,NOT cheap for sales,85,6.43,2.57,207,2.97,0.94,0.94
-sales,big,56,10.36,3.64,183,2.7,0.96,0.96
-sales,NOT big,63,1.93,0.64,65,13.46,1.7,0.64
-sales,much research,70,7.14,2.96,105,4.65,0.97,0.97
-sales,NOT much research,29,4.0,0.74,103,5.69,1.17,0.74
-sales,few new shares,51,3.4,1.49,99,4.72,1.6,1.49
-sales,NOT few new shares,66,7.15,2.18,148,6.3,1.39,1.39
-sales,SPY above 200 days,114,6.42,2.92,209,5.0,1.5,1.5
-sales,recipe's best 25,54,10.99,3.19,103,8.51,1.85,1.85
-sales,NOT recipe's best 25,65,1.66,0.66,145,3.4,0.89,0.66
-sales,on 2+ of our lists,58,10.01,3.1,81,6.38,1.14,1.14
-sales,NOT on 2+ of our lists,61,1.98,0.74,167,5.11,1.48,0.74
-sales,wild,95,6.46,2.7,184,7.26,1.87,1.87
-sales,NOT wild,24,3.65,0.8,64,0.52,0.23,0.23
-sales,second jump,42,5.83,1.95,105,10.43,1.87,1.87
-sales,NOT second jump,77,5.93,2.08,143,1.92,0.63,0.63
-sales,above 200 days + ahead of SPY 6 months,86,8.29,3.15,147,7.35,1.62,1.62
-sales,above 200 days + NOT ahead of SPY 6 months,20,1.97,0.55,44,3.59,0.83,0.55
-sales,above 200 days + not hot,78,3.44,1.42,124,3.31,1.1,1.1
-sales,above 200 days + NOT not hot,28,17.27,3.7,67,12.37,1.42,1.42
-sales,above 200 days + tailwind,66,7.78,2.7,130,10.57,2.11,2.11
-sales,above 200 days + NOT tailwind,40,5.96,1.66,61,-2.22,-0.59,-0.59
-sales,above 200 days + beat more than usual,34,11.54,2.79,91,6.36,1.09,1.09
-sales,above 200 days + well taken,35,9.12,2.31,49,13.66,1.42,1.42
-sales,above 200 days + NOT well taken,71,6.1,2.23,142,4.01,1.12,1.12
-sales,above 200 days + profit up,59,10.31,3.03,120,11.88,2.27,2.27
-sales,above 200 days + NOT profit up,44,3.14,1.14,69,-2.79,-0.69,-0.69
-sales,above 200 days + margin up,47,7.71,1.92,92,16.89,2.51,1.92
-sales,above 200 days + NOT margin up,55,6.88,2.62,96,-3.28,-1.11,-1.11
-sales,above 200 days + good money,35,11.09,2.43,107,7.36,1.74,1.74
-sales,above 200 days + NOT good money,67,5.26,2.03,82,5.43,0.85,0.85
-sales,above 200 days + fund money,60,7.33,2.46,139,4.1,1.15,1.15
-sales,above 200 days + NOT fund money,46,6.79,1.98,52,12.88,1.38,1.38
-sales,above 200 days + cheap for sales,28,6.91,1.49,27,20.44,1.97,1.49
-sales,above 200 days + NOT cheap for sales,77,7.18,2.76,164,4.19,1.09,1.09
-sales,above 200 days + big,53,11.81,4.17,151,2.46,0.75,0.75
-sales,above 200 days + NOT big,53,2.38,0.7,40,21.68,1.82,0.7
-sales,above 200 days + much research,61,8.89,3.4,78,8.86,1.47,1.47
-sales,above 200 days + NOT much research,28,2.42,0.45,85,4.97,0.87,0.45
-sales,above 200 days + few new shares,48,4.07,1.72,82,3.11,1.02,1.02
-sales,above 200 days + NOT few new shares,57,8.72,2.46,109,9.03,1.52,1.52
-sales,above 200 days + SPY above 200 days,104,7.19,3.13,177,6.87,1.79,1.79
-sales,above 200 days + recipe's best 25,53,11.6,3.36,90,9.34,1.79,1.79
-sales,above 200 days + NOT recipe's best 25,53,2.59,0.94,101,3.95,0.78,0.78
-sales,above 200 days + on 2+ of our lists,58,10.01,3.1,74,7.68,1.28,1.28
-sales,above 200 days + NOT on 2+ of our lists,48,3.58,1.19,117,5.73,1.26,1.19
-sales,above 200 days + wild,84,7.62,2.98,141,9.66,2.0,2.0
-sales,above 200 days + NOT wild,22,5.08,1.08,50,-2.45,-1.04,-1.04
-sales,above 200 days + second jump,34,9.28,2.86,84,13.77,2.02,2.02
-sales,above 200 days + NOT second jump,72,6.06,2.07,107,0.77,0.21,0.21
-sales,ahead of SPY 6 months + not hot,58,3.95,1.31,90,2.68,0.73,0.73
-sales,ahead of SPY 6 months + NOT not hot,28,17.27,3.7,67,12.37,1.42,1.42
-sales,ahead of SPY 6 months + tailwind,57,8.9,2.75,111,11.38,2.02,2.02
-sales,ahead of SPY 6 months + NOT tailwind,29,7.07,1.58,46,-4.2,-0.84,-0.84
-sales,ahead of SPY 6 months + beat more than usual,30,11.89,2.56,77,4.43,0.67,0.67
-sales,ahead of SPY 6 months + well taken,28,8.7,1.89,44,10.96,1.06,1.06
-sales,ahead of SPY 6 months + NOT well taken,58,8.09,2.53,113,5.2,1.19,1.19
-sales,ahead of SPY 6 months + profit up,54,11.6,3.2,100,12.9,2.14,2.14
-sales,ahead of SPY 6 months + NOT profit up,31,2.81,0.82,56,-3.83,-0.76,-0.76
-sales,ahead of SPY 6 months + margin up,39,8.84,1.88,71,21.02,2.46,1.88
-sales,ahead of SPY 6 months + NOT margin up,46,8.02,2.78,84,-4.89,-1.67,-1.67
-sales,ahead of SPY 6 months + good money,32,12.02,2.45,86,7.81,1.52,1.52
-sales,ahead of SPY 6 months + NOT good money,53,6.21,2.05,70,5.77,0.8,0.8
-sales,ahead of SPY 6 months + fund money,52,8.34,2.48,111,3.98,0.95,0.95
-sales,ahead of SPY 6 months + NOT fund money,34,8.21,1.94,46,13.67,1.3,1.3
-sales,ahead of SPY 6 months + cheap for sales,21,10.7,1.9,23,18.64,1.68,1.68
-sales,ahead of SPY 6 months + NOT cheap for sales,65,7.51,2.54,134,4.79,1.03,1.03
-sales,ahead of SPY 6 months + big,46,12.87,4.27,122,2.79,0.71,0.71
-sales,ahead of SPY 6 months + NOT big,40,3.02,0.7,35,20.86,1.58,0.7
-sales,ahead of SPY 6 months + much research,49,11.64,3.79,68,6.99,1.01,1.01
-sales,ahead of SPY 6 months + NOT much research,25,2.4,0.43,68,8.22,1.18,0.43
-sales,ahead of SPY 6 months + few new shares,38,4.27,1.51,70,3.87,1.12,1.12
-sales,ahead of SPY 6 months + NOT few new shares,47,10.43,2.58,87,9.19,1.27,1.27
-sales,ahead of SPY 6 months + SPY above 200 days,84,8.43,3.14,136,7.59,1.58,1.58
-sales,ahead of SPY 6 months + recipe's best 25,49,11.69,3.26,81,9.71,1.69,1.69
-sales,ahead of SPY 6 months + NOT recipe's best 25,37,3.78,1.01,76,3.73,0.58,0.58
-sales,ahead of SPY 6 months + on 2+ of our lists,53,10.77,3.2,67,7.96,1.2,1.2
-sales,ahead of SPY 6 months + NOT on 2+ of our lists,33,4.29,1.04,90,5.96,1.06,1.04
-sales,ahead of SPY 6 months + wild,67,9.27,3.09,118,9.65,1.72,1.72
-sales,ahead of SPY 6 months + NOT wild,19,4.81,0.9,39,-1.75,-0.57,-0.57
-sales,ahead of SPY 6 months + second jump,28,11.13,2.95,73,15.99,2.06,2.06
-sales,ahead of SPY 6 months + NOT second jump,58,6.91,2.01,84,-1.15,-0.28,-0.28
-sales,NOT ahead of SPY 6 months + not hot,33,-0.34,-0.11,91,3.29,1.05,-0.11
-sales,NOT ahead of SPY 6 months + tailwind,15,-1.7,-0.32,40,2.44,0.47,-0.32
-sales,NOT ahead of SPY 6 months + NOT tailwind,18,0.8,0.22,51,3.96,1.02,0.22
-sales,NOT ahead of SPY 6 months + NOT well taken,22,-1.69,-0.48,74,2.69,0.84,-0.48
-sales,NOT ahead of SPY 6 months + NOT profit up,17,1.13,0.29,48,-0.3,-0.08,-0.08
-sales,NOT ahead of SPY 6 months + NOT margin up,15,2.25,0.44,51,0.33,0.08,0.08
-sales,NOT ahead of SPY 6 months + NOT good money,19,1.59,0.46,44,0.2,0.03,0.03
-sales,NOT ahead of SPY 6 months + fund money,16,-5.76,-1.49,67,4.47,1.14,-1.49
-sales,NOT ahead of SPY 6 months + NOT fund money,17,4.77,1.03,24,-0.01,-0.0,-0.0
-sales,NOT ahead of SPY 6 months + NOT cheap for sales,20,2.93,0.66,73,-0.36,-0.13,-0.13
-sales,NOT ahead of SPY 6 months + NOT big,23,0.03,0.01,30,4.82,0.65,0.01
-sales,NOT ahead of SPY 6 months + much research,21,-3.35,-1.38,37,0.34,0.07,-1.38
-sales,NOT ahead of SPY 6 months + NOT few new shares,19,-0.98,-0.19,61,2.17,0.57,-0.19
-sales,NOT ahead of SPY 6 months + SPY above 200 days,30,0.79,0.23,73,0.17,0.05,0.05
-sales,NOT ahead of SPY 6 months + NOT recipe's best 25,28,-1.13,-0.37,69,3.04,0.77,-0.37
-sales,NOT ahead of SPY 6 months + NOT on 2+ of our lists,28,-0.73,-0.23,77,4.11,1.15,-0.23
-sales,NOT ahead of SPY 6 months + wild,28,-0.26,-0.08,66,3.0,0.72,-0.08
-sales,NOT ahead of SPY 6 months + NOT second jump,19,2.93,0.62,59,6.3,1.47,0.62
-sales,not hot + tailwind,49,1.87,0.61,100,4.99,1.4,0.61
-sales,not hot + NOT tailwind,42,3.0,0.9,81,0.52,0.17,0.17
-sales,not hot + beat more than usual,27,5.02,1.21,67,2.26,0.59,0.59
-sales,not hot + NOT beat more than usual,18,-3.98,-2.07,24,-0.73,-0.16,-2.07
-sales,not hot + well taken,28,5.91,1.36,39,2.97,0.46,0.46
-sales,not hot + NOT well taken,63,0.83,0.32,142,2.99,1.18,0.32
-sales,not hot + profit up,46,3.94,1.08,91,6.37,1.94,1.08
-sales,not hot + NOT profit up,41,1.53,0.57,87,-0.17,-0.05,-0.05
-sales,not hot + margin up,41,1.29,0.34,78,8.54,2.02,0.34
-sales,not hot + NOT margin up,45,4.11,1.47,100,-1.02,-0.37,-0.37
-sales,not hot + good money,29,2.71,0.52,94,3.78,1.46,0.52
-sales,not hot + NOT good money,57,2.8,1.2,84,2.49,0.58,0.58
-sales,not hot + fund money,51,1.12,0.38,131,3.0,1.06,0.38
-sales,not hot + NOT fund money,40,4.02,1.16,50,2.97,0.63,0.63
-sales,not hot + cheap for sales,22,-1.07,-0.24,30,22.99,2.71,-0.24
-sales,not hot + NOT cheap for sales,67,3.99,1.52,150,-0.79,-0.36,-0.36
-sales,not hot + big,39,3.91,1.25,126,0.99,0.43,0.43
-sales,not hot + NOT big,52,1.26,0.4,55,7.57,1.27,0.4
-sales,not hot + much research,54,3.11,1.29,86,1.24,0.37,0.37
-sales,not hot + NOT much research,20,1.02,0.16,62,1.87,0.42,0.16
-sales,not hot + few new shares,43,0.94,0.4,78,4.66,1.45,0.4
-sales,not hot + NOT few new shares,46,2.63,0.71,102,2.03,0.58,0.58
-sales,not hot + SPY above 200 days,86,2.88,1.22,148,1.71,0.64,0.64
-sales,not hot + recipe's best 25,34,6.71,1.67,64,3.61,1.06,1.06
-sales,not hot + NOT recipe's best 25,57,-0.18,-0.07,117,2.65,0.82,-0.07
-sales,not hot + on 2+ of our lists,32,3.13,0.81,38,-3.25,-0.8,-0.8
-sales,not hot + NOT on 2+ of our lists,59,1.99,0.72,143,4.65,1.63,0.72
-sales,not hot + wild,69,1.85,0.74,123,3.25,0.96,0.74
-sales,not hot + NOT wild,22,4.09,0.83,58,2.44,1.08,0.83
-sales,not hot + second jump,30,0.98,0.32,72,0.75,0.21,0.21
-sales,not hot + NOT second jump,61,3.09,1.03,109,4.47,1.36,1.03
-sales,NOT not hot + tailwind,23,16.97,3.09,51,16.9,1.56,1.56
-sales,NOT not hot + NOT well taken,17,22.33,3.97,45,8.05,0.87,0.87
-sales,NOT not hot + profit up,21,20.96,3.89,50,20.84,1.86,1.86
-sales,NOT not hot + NOT margin up,16,13.58,2.64,35,-8.36,-1.84,-1.84
-sales,NOT not hot + NOT good money,15,13.32,1.88,30,6.78,0.47,0.47
-sales,NOT not hot + fund money,17,16.72,2.69,47,7.42,0.9,0.9
-sales,NOT not hot + NOT cheap for sales,18,15.53,2.51,57,12.88,1.32,1.32
-sales,NOT not hot + big,17,25.16,6.03,57,6.5,0.87,0.87
-sales,NOT not hot + much research,16,20.75,3.76,19,20.05,0.95,0.95
-sales,NOT not hot + NOT few new shares,20,17.53,2.86,46,15.76,1.29,1.29
-sales,NOT not hot + SPY above 200 days,28,17.27,3.7,61,12.98,1.39,1.39
-sales,NOT not hot + recipe's best 25,20,18.26,3.06,39,16.54,1.55,1.55
-sales,NOT not hot + on 2+ of our lists,26,18.47,3.74,43,14.89,1.54,1.54
-sales,NOT not hot + wild,26,18.69,3.81,61,15.36,1.63,1.63
-sales,NOT not hot + NOT second jump,16,16.76,2.41,34,-6.25,-0.9,-0.9
-sales,tailwind + beat more than usual,24,12.55,2.24,66,11.17,1.5,1.5
-sales,tailwind + well taken,22,3.65,0.67,38,17.67,1.49,0.67
-sales,tailwind + NOT well taken,50,8.03,2.42,113,6.1,1.43,1.43
-sales,tailwind + profit up,44,9.59,2.33,94,14.79,2.33,2.33
-sales,tailwind + NOT profit up,26,3.99,1.26,55,0.11,0.02,0.02
-sales,tailwind + margin up,31,8.08,1.59,65,21.32,2.36,1.59
-sales,tailwind + NOT margin up,38,7.09,2.18,83,0.2,0.06,0.06
-sales,tailwind + good money,25,12.75,2.26,89,10.67,2.19,2.19
-sales,tailwind + NOT good money,44,4.57,1.45,60,7.45,0.9,0.9
-sales,tailwind + fund money,37,6.55,1.59,113,6.56,1.6,1.59
-sales,tailwind + NOT fund money,35,6.84,1.75,38,16.31,1.32,1.32
-sales,tailwind + cheap for sales,16,9.8,1.79,23,21.81,1.78,1.78
-sales,tailwind + NOT cheap for sales,54,6.5,1.94,127,7.0,1.5,1.5
-sales,tailwind + big,35,11.35,3.0,120,5.24,1.36,1.36
-sales,tailwind + NOT big,37,2.29,0.56,31,23.63,1.58,0.56
-sales,tailwind + much research,43,8.81,2.76,63,10.41,1.43,1.43
-sales,tailwind + NOT much research,17,0.05,0.01,64,7.5,1.06,0.01
-sales,tailwind + few new shares,26,1.44,0.43,60,4.6,1.23,0.43
-sales,tailwind + NOT few new shares,45,8.55,2.2,90,12.39,1.8,1.8
-sales,tailwind + SPY above 200 days,69,7.09,2.4,136,8.0,1.67,1.67
-sales,tailwind + recipe's best 25,34,9.86,2.23,68,13.1,2.11,2.11
-sales,tailwind + NOT recipe's best 25,38,3.86,1.07,83,5.66,0.93,0.93
-sales,tailwind + on 2+ of our lists,39,6.86,1.68,56,7.41,1.01,1.01
-sales,tailwind + NOT on 2+ of our lists,33,6.5,1.67,95,9.96,1.82,1.67
-sales,tailwind + wild,59,7.41,2.4,112,12.82,2.21,2.21
-sales,tailwind + second jump,27,7.99,1.88,67,17.34,2.11,1.88
-sales,tailwind + NOT second jump,45,5.92,1.57,84,2.37,0.56,0.56
-sales,NOT tailwind + well taken,17,11.13,2.26,23,-3.86,-0.57,-0.57
-sales,NOT tailwind + NOT well taken,30,1.01,0.26,74,1.32,0.37,0.26
-sales,NOT tailwind + profit up,23,8.66,1.81,47,4.93,1.05,1.05
-sales,NOT tailwind + NOT profit up,22,0.12,0.03,49,-4.79,-1.14,-1.14
-sales,NOT tailwind + margin up,22,3.14,0.6,44,9.27,1.67,0.6
-sales,NOT tailwind + NOT margin up,23,5.78,1.45,52,-7.9,-2.51,-2.51
-sales,NOT tailwind + good money,17,2.58,0.43,42,0.74,0.21,0.21
-sales,NOT tailwind + NOT good money,28,5.64,1.5,54,-0.63,-0.13,-0.13
-sales,NOT tailwind + fund money,31,3.19,0.86,65,-0.0,-0.0,-0.0
-sales,NOT tailwind + NOT fund money,16,7.54,1.32,32,0.28,0.06,0.06
-sales,NOT tailwind + cheap for sales,16,1.49,0.25,17,16.62,2.07,0.25
-sales,NOT tailwind + NOT cheap for sales,31,6.31,1.76,80,-3.42,-1.04,-1.04
-sales,NOT tailwind + big,21,8.72,2.08,63,-2.12,-0.6,-0.6
-sales,NOT tailwind + NOT big,26,1.4,0.32,34,4.18,0.68,0.32
-sales,NOT tailwind + much research,27,4.49,1.25,42,-4.0,-0.88,-0.88
-sales,NOT tailwind + few new shares,25,5.43,1.8,39,4.92,1.02,1.02
-sales,NOT tailwind + NOT few new shares,21,4.15,0.69,58,-3.16,-0.77,-0.77
-sales,NOT tailwind + SPY above 200 days,45,5.39,1.67,73,-0.59,-0.18,-0.18
-sales,NOT tailwind + recipe's best 25,20,12.9,2.37,35,-0.42,-0.07,-0.07
-sales,NOT tailwind + NOT recipe's best 25,27,-1.43,-0.44,62,0.38,0.1,-0.44
-sales,NOT tailwind + on 2+ of our lists,19,16.47,3.4,25,4.06,0.54,0.54
-sales,NOT tailwind + NOT on 2+ of our lists,28,-3.34,-0.99,72,-1.29,-0.39,-0.99
-sales,NOT tailwind + wild,36,4.91,1.3,72,-1.37,-0.34,-0.34
-sales,NOT tailwind + second jump,15,1.94,0.61,38,-1.75,-0.37,-0.37
-sales,NOT tailwind + NOT second jump,32,5.95,1.37,59,1.28,0.31,0.31
-sales,beat more than usual + NOT well taken,25,11.24,2.22,80,0.68,0.17,0.17
-sales,beat more than usual + profit up,22,14.39,2.4,64,17.85,2.28,2.28
-sales,beat more than usual + margin up,17,11.37,1.58,42,18.74,1.64,1.58
-sales,beat more than usual + NOT margin up,19,8.05,1.8,66,-2.67,-0.76,-0.76
-sales,beat more than usual + good money,19,12.05,1.84,56,6.75,1.37,1.37
-sales,beat more than usual + NOT good money,17,6.9,1.44,52,4.47,0.5,0.5
-sales,beat more than usual + fund money,23,9.19,1.89,79,0.91,0.23,0.23
-sales,beat more than usual + NOT cheap for sales,33,9.46,2.42,93,3.45,0.64,0.64
-sales,beat more than usual + big,21,15.28,3.06,87,0.87,0.23,0.23
-sales,beat more than usual + NOT big,16,2.75,0.44,21,25.46,1.26,0.44
-sales,beat more than usual + much research,23,10.18,1.97,45,6.42,0.67,0.67
-sales,beat more than usual + few new shares,18,2.96,1.0,42,-0.45,-0.12,-0.12
-sales,beat more than usual + NOT few new shares,19,16.4,2.33,66,9.54,1.21,1.21
-sales,beat more than usual + SPY above 200 days,37,9.86,2.44,90,4.96,0.86,0.86
-sales,beat more than usual + recipe's best 25,21,15.99,2.81,55,7.63,1.4,1.4
-sales,beat more than usual + NOT recipe's best 25,16,1.81,0.37,53,3.6,0.42,0.37
-sales,beat more than usual + on 2+ of our lists,21,11.71,2.14,43,4.65,0.68,0.68
-sales,beat more than usual + NOT on 2+ of our lists,16,7.42,1.25,65,6.32,0.9,0.9
-sales,beat more than usual + wild,26,10.62,2.16,85,8.04,1.27,1.27
-sales,beat more than usual + second jump,18,5.24,1.05,62,8.51,1.13,1.05
-sales,beat more than usual + NOT second jump,19,14.23,2.32,46,1.81,0.3,0.3
-sales,NOT beat more than usual + SPY above 200 days,17,1.0,0.34,22,-1.44,-0.27,-0.27
-sales,NOT beat more than usual + NOT recipe's best 25,15,-0.75,-0.24,23,0.79,0.15,-0.24
-sales,NOT beat more than usual + wild,18,-0.01,-0.0,22,0.47,0.08,-0.0
-sales,NOT beat more than usual + second jump,16,-0.77,-0.26,18,7.08,1.34,-0.26
-sales,well taken + profit up,20,9.27,1.47,35,20.63,1.59,1.47
-sales,well taken + NOT profit up,18,3.65,0.9,25,-6.03,-1.15,-1.15
-sales,well taken + margin up,15,10.49,1.28,31,19.37,1.38,1.28
-sales,well taken + NOT margin up,23,4.08,1.2,29,-1.01,-0.15,-0.15
-sales,well taken + NOT good money,24,8.94,2.11,33,11.95,0.89,0.89
-sales,well taken + fund money,23,4.15,0.87,43,2.11,0.35,0.35
-sales,well taken + NOT fund money,16,10.89,1.8,18,27.32,1.24,1.24
-sales,well taken + NOT cheap for sales,26,4.32,0.85,52,5.23,0.62,0.62
-sales,well taken + big,18,17.68,4.04,46,-0.33,-0.07,-0.07
-sales,well taken + NOT big,21,-2.31,-0.45,15,39.86,1.48,-0.45
-sales,well taken + much research,24,9.89,2.32,30,18.07,1.28,1.28
-sales,well taken + few new shares,17,6.82,1.44,17,16.96,1.87,1.44
-sales,well taken + NOT few new shares,22,6.98,1.24,44,6.69,0.65,0.65
-sales,well taken + SPY above 200 days,37,7.46,1.88,50,11.93,1.26,1.26
-sales,well taken + recipe's best 25,16,16.32,2.55,28,11.51,1.52,1.52
-sales,well taken + NOT recipe's best 25,23,0.36,0.09,33,7.89,0.6,0.09
-sales,well taken + on 2+ of our lists,20,9.2,1.54,22,4.73,0.63,0.63
-sales,well taken + NOT on 2+ of our lists,19,4.51,1.01,39,12.27,1.06,1.01
-sales,well taken + wild,35,5.4,1.38,54,11.11,1.25,1.25
-sales,well taken + second jump,15,2.96,0.64,27,25.41,1.61,0.64
-sales,well taken + NOT second jump,24,9.38,1.75,34,-3.04,-0.53,-0.53
-sales,NOT well taken + profit up,47,9.28,2.56,106,8.49,2.02,2.02
-sales,NOT well taken + NOT profit up,30,1.36,0.4,79,-0.98,-0.25,-0.25
-sales,NOT well taken + margin up,38,4.26,1.08,78,15.29,2.54,1.08
-sales,NOT well taken + NOT margin up,38,8.12,2.34,106,-3.44,-1.43,-1.43
-sales,NOT well taken + good money,28,11.64,2.33,104,7.73,1.9,1.9
-sales,NOT well taken + NOT good money,48,3.02,1.04,81,0.23,0.05,0.05
-sales,NOT well taken + fund money,45,5.46,1.56,135,4.82,1.39,1.39
-sales,NOT well taken + NOT fund money,35,5.31,1.41,52,2.63,0.47,0.47
-sales,NOT well taken + cheap for sales,19,1.23,0.21,31,15.27,1.92,0.21
-sales,NOT well taken + NOT cheap for sales,59,7.36,2.62,155,2.22,0.71,0.71
-sales,NOT well taken + big,38,6.9,1.97,137,3.72,1.11,1.11
-sales,NOT well taken + NOT big,42,4.04,1.09,50,5.53,0.93,0.93
-sales,NOT well taken + much research,46,5.71,1.97,75,-0.72,-0.21,-0.21
-sales,NOT well taken + NOT much research,18,8.47,1.25,79,8.87,1.49,1.25
-sales,NOT well taken + few new shares,34,1.69,0.7,82,2.19,0.74,0.7
-sales,NOT well taken + NOT few new shares,44,7.23,1.79,104,6.13,1.3,1.3
-sales,NOT well taken + SPY above 200 days,77,5.92,2.25,159,2.82,0.88,0.88
-sales,NOT well taken + recipe's best 25,38,8.74,2.17,75,7.39,1.31,1.31
-sales,NOT well taken + NOT recipe's best 25,42,2.37,0.75,112,2.08,0.67,0.67
-sales,NOT well taken + on 2+ of our lists,38,10.44,2.75,59,6.99,0.98,0.98
-sales,NOT well taken + NOT on 2+ of our lists,42,0.84,0.25,128,2.93,1.06,0.25
-sales,NOT well taken + wild,60,7.08,2.34,130,5.67,1.39,1.39
-sales,NOT well taken + NOT wild,20,0.36,0.08,57,0.89,0.36,0.08
-sales,NOT well taken + second jump,27,7.42,1.92,78,5.24,1.04,1.04
-sales,NOT well taken + NOT second jump,53,4.37,1.31,109,3.47,0.98,0.98
-sales,profit up + margin up,42,7.5,1.74,88,18.99,2.85,1.74
-sales,profit up + NOT margin up,25,12.25,2.83,52,-0.84,-0.19,-0.19
-sales,profit up + good money,33,11.14,2.25,91,10.54,2.18,2.18
-sales,profit up + NOT good money,34,7.46,1.88,50,13.25,1.43,1.43
-sales,profit up + fund money,37,11.93,2.78,107,9.59,2.24,2.24
-sales,profit up + NOT fund money,30,5.99,1.3,34,17.53,1.34,1.3
-sales,profit up + cheap for sales,16,6.81,1.11,20,22.45,1.76,1.11
-sales,profit up + NOT cheap for sales,51,10.05,2.73,121,9.69,2.01,2.01
-sales,profit up + big,33,15.35,4.42,115,8.79,2.14,2.14
-sales,profit up + NOT big,34,3.37,0.67,26,23.5,1.43,0.67
-sales,profit up + much research,34,10.34,2.58,63,13.54,1.89,1.89
-sales,profit up + NOT much research,22,7.55,1.2,56,10.89,1.43,1.2
-sales,profit up + few new shares,25,3.78,1.07,56,5.6,1.4,1.07
-sales,profit up + NOT few new shares,40,11.76,2.57,85,15.39,2.19,2.19
-sales,profit up + SPY above 200 days,64,9.82,2.98,122,11.44,2.25,2.25
-sales,profit up + recipe's best 25,35,14.52,3.35,71,13.97,2.23,2.23
-sales,profit up + NOT recipe's best 25,32,3.53,0.8,70,9.0,1.38,0.8
-sales,profit up + on 2+ of our lists,42,12.6,3.18,58,12.64,1.73,1.73
-sales,profit up + NOT on 2+ of our lists,25,3.68,0.73,83,10.71,1.86,0.73
-sales,profit up + wild,55,8.9,2.58,104,15.59,2.59,2.58
-sales,profit up + second jump,25,11.04,2.47,69,19.38,2.41,2.41
-sales,profit up + NOT second jump,42,8.22,1.92,72,3.95,0.94,0.94
-sales,NOT profit up + NOT margin up,36,2.67,0.93,83,-4.22,-1.53,-1.53
-sales,NOT profit up + NOT good money,38,2.78,0.98,64,-3.9,-0.8,-0.8
-sales,NOT profit up + fund money,29,-2.34,-0.82,69,-4.22,-1.11,-1.11
-sales,NOT profit up + NOT fund money,19,9.16,2.05,35,1.78,0.29,0.29
-sales,NOT profit up + cheap for sales,15,3.55,0.61,19,17.03,1.79,0.61
-sales,NOT profit up + NOT cheap for sales,32,1.47,0.53,85,-6.5,-2.04,-2.04
-sales,NOT profit up + big,20,5.91,1.27,65,-7.57,-2.85,-2.85
-sales,NOT profit up + NOT big,28,-0.42,-0.15,39,6.76,0.93,-0.15
-sales,NOT profit up + much research,34,4.75,1.71,40,-9.28,-1.99,-1.99
-sales,NOT profit up + few new shares,24,2.55,0.83,42,3.8,0.85,0.83
-sales,NOT profit up + NOT few new shares,24,1.88,0.45,62,-6.26,-1.4,-1.4
-sales,NOT profit up + SPY above 200 days,46,2.82,1.06,85,-3.7,-1.05,-1.05
-sales,NOT profit up + recipe's best 25,19,4.48,0.84,31,-4.11,-0.93,-0.93
-sales,NOT profit up + NOT recipe's best 25,29,0.73,0.3,73,-1.39,-0.33,-0.33
-sales,NOT profit up + on 2+ of our lists,16,3.2,0.64,22,-10.38,-1.78,-1.78
-sales,NOT profit up + NOT on 2+ of our lists,32,1.72,0.58,82,-0.0,-0.0,-0.0
-sales,NOT profit up + wild,38,3.1,0.98,78,-3.21,-0.78,-0.78
-sales,NOT profit up + second jump,17,-1.83,-0.77,34,-6.09,-1.51,-1.51
-sales,NOT profit up + NOT second jump,31,4.43,1.18,70,-0.31,-0.07,-0.07
-sales,margin up + good money,23,5.4,0.87,64,15.78,2.43,0.87
-sales,margin up + NOT good money,30,6.51,1.45,45,17.42,1.62,1.45
-sales,margin up + fund money,32,7.29,1.48,76,12.2,2.12,1.48
-sales,margin up + NOT fund money,21,4.1,0.75,33,26.26,1.88,0.75
-sales,margin up + NOT cheap for sales,40,7.45,1.81,92,13.64,2.11,1.81
-sales,margin up + big,23,14.75,3.54,79,13.44,2.37,2.37
-sales,margin up + NOT big,30,-0.66,-0.12,30,24.4,1.61,-0.12
-sales,margin up + much research,28,8.87,1.98,45,17.8,1.84,1.84
-sales,margin up + NOT much research,15,-1.03,-0.13,50,19.04,2.07,-0.13
-sales,margin up + few new shares,20,4.88,1.06,42,10.81,1.99,1.06
-sales,margin up + NOT few new shares,31,5.33,1.01,67,19.99,2.25,1.01
-sales,margin up + SPY above 200 days,51,6.3,1.65,97,15.27,2.4,1.65
-sales,margin up + recipe's best 25,24,13.4,2.32,48,21.29,2.41,2.32
-sales,margin up + NOT recipe's best 25,29,-0.08,-0.02,61,12.65,1.62,-0.02
-sales,margin up + on 2+ of our lists,27,10.8,2.05,42,20.91,2.22,2.05
-sales,margin up + NOT on 2+ of our lists,26,1.07,0.21,67,13.66,1.83,0.21
-sales,margin up + wild,41,4.15,1.0,85,20.93,2.83,1.0
-sales,margin up + second jump,20,8.97,1.68,47,28.6,2.52,1.68
-sales,margin up + NOT second jump,33,4.24,0.86,62,7.25,1.34,0.86
-sales,NOT margin up + good money,19,12.55,2.31,66,-0.36,-0.13,-0.13
-sales,NOT margin up + NOT good money,42,3.91,1.49,69,-5.38,-1.4,-1.4
-sales,NOT margin up + fund money,34,4.13,1.39,99,-1.88,-0.64,-0.64
-sales,NOT margin up + NOT fund money,27,9.7,2.29,36,-5.78,-1.58,-1.58
-sales,NOT margin up + cheap for sales,18,7.83,1.78,21,11.42,1.17,1.17
-sales,NOT margin up + NOT cheap for sales,43,6.08,1.98,114,-5.56,-2.67,-2.67
-sales,NOT margin up + big,30,9.52,2.47,100,-5.37,-2.46,-2.46
-sales,NOT margin up + NOT big,31,3.77,1.17,35,4.08,0.62,0.62
-sales,NOT margin up + much research,40,6.61,2.4,58,-5.5,-1.47,-1.47
-sales,NOT margin up + few new shares,29,2.0,0.85,55,0.45,0.14,0.14
-sales,NOT margin up + NOT few new shares,32,10.76,2.57,80,-5.24,-1.56,-1.56
-sales,NOT margin up + SPY above 200 days,58,7.42,2.86,109,-3.63,-1.36,-1.36
-sales,NOT margin up + recipe's best 25,30,9.06,2.21,54,-2.91,-0.91,-0.91
-sales,NOT margin up + NOT recipe's best 25,31,4.22,1.44,81,-2.93,-0.87,-0.87
-sales,NOT margin up + on 2+ of our lists,31,9.32,2.36,38,-9.82,-2.23,-2.23
-sales,NOT margin up + NOT on 2+ of our lists,30,3.79,1.24,97,-0.22,-0.08,-0.08
-sales,NOT margin up + wild,52,8.41,2.97,96,-4.18,-1.36,-1.36
-sales,NOT margin up + second jump,22,2.98,1.03,56,-3.82,-1.2,-1.2
-sales,NOT margin up + NOT second jump,39,8.64,2.43,79,-2.29,-0.67,-0.67
-sales,good money + fund money,27,9.09,1.74,100,8.08,1.93,1.74
-sales,good money + NOT fund money,15,7.8,1.1,31,5.56,0.88,0.88
-sales,good money + NOT cheap for sales,35,10.04,2.11,117,5.26,1.51,1.51
-sales,good money + big,25,14.25,3.02,110,9.29,2.28,2.28
-sales,good money + NOT big,17,0.38,0.05,21,-1.96,-0.38,-0.38
-sales,good money + much research,21,6.69,1.19,46,5.25,1.23,1.19
-sales,good money + NOT much research,16,16.25,2.29,61,10.49,1.57,1.57
-sales,good money + few new shares,19,2.44,0.55,69,4.23,1.27,0.55
-sales,good money + NOT few new shares,23,13.75,2.1,62,11.1,1.72,1.72
-sales,good money + SPY above 200 days,39,10.27,2.33,108,8.11,2.01,2.01
-sales,good money + recipe's best 25,24,17.5,3.62,71,13.99,2.33,2.33
-sales,good money + NOT recipe's best 25,18,-3.19,-0.5,60,-0.21,-0.08,-0.5
-sales,good money + on 2+ of our lists,27,12.14,2.57,48,15.65,1.91,1.91
-sales,good money + NOT on 2+ of our lists,15,2.32,0.29,83,2.77,0.99,0.29
-sales,good money + wild,32,7.83,1.55,83,11.86,2.23,1.55
-sales,good money + second jump,15,2.73,0.44,55,14.46,2.02,0.44
-sales,good money + NOT second jump,27,11.91,2.17,76,2.44,0.8,0.8
-sales,NOT good money + fund money,39,3.29,1.05,76,-0.96,-0.22,-0.22
-sales,NOT good money + NOT fund money,33,7.0,1.88,38,12.79,1.06,1.06
-sales,NOT good money + cheap for sales,24,6.3,1.27,25,16.3,1.75,1.27
-sales,NOT good money + NOT cheap for sales,48,4.34,1.64,89,0.06,0.01,0.01
-sales,NOT good money + big,28,9.6,2.89,70,-7.19,-2.23,-2.23
-sales,NOT good money + NOT big,44,2.06,0.63,44,20.82,1.84,0.63
-sales,NOT good money + much research,47,7.92,3.14,57,4.22,0.52,0.52
-sales,NOT good money + few new shares,30,3.64,1.4,29,6.24,1.0,1.0
-sales,NOT good money + NOT few new shares,40,4.84,1.33,85,2.73,0.43,0.43
-sales,NOT good money + SPY above 200 days,70,5.02,2.02,99,2.07,0.38,0.38
-sales,NOT good money + recipe's best 25,30,5.78,1.24,31,-4.15,-0.68,-0.68
-sales,NOT good money + NOT recipe's best 25,42,4.43,1.78,83,6.52,1.02,1.02
-sales,NOT good money + on 2+ of our lists,31,8.15,1.85,32,-7.69,-1.25,-1.25
-sales,NOT good money + NOT on 2+ of our lists,41,2.6,1.01,82,8.03,1.26,1.01
-sales,NOT good money + wild,61,5.85,2.25,99,3.91,0.69,0.69
-sales,NOT good money + second jump,27,7.55,2.44,48,6.98,0.78,0.78
-sales,NOT good money + NOT second jump,45,3.45,1.02,66,1.18,0.21,0.21
-sales,fund money + cheap for sales,15,3.89,0.78,21,31.73,2.8,0.78
-sales,fund money + NOT cheap for sales,52,6.05,1.83,157,0.48,0.16,0.16
-sales,fund money + big,46,9.56,3.13,163,2.68,0.92,0.92
-sales,fund money + NOT big,22,-4.47,-0.83,15,20.25,1.31,-0.83
-sales,fund money + much research,44,5.35,1.76,75,3.83,0.98,0.98
-sales,fund money + few new shares,29,3.69,1.29,72,8.14,2.18,1.29
-sales,fund money + NOT few new shares,37,4.81,1.09,106,1.46,0.34,0.34
-sales,fund money + SPY above 200 days,64,5.62,1.9,149,2.86,0.87,0.87
-sales,fund money + recipe's best 25,42,9.98,2.67,99,6.19,1.4,1.4
-sales,fund money + NOT recipe's best 25,26,-2.99,-0.8,79,1.62,0.42,-0.8
-sales,fund money + on 2+ of our lists,37,10.36,2.72,72,3.87,0.69,0.69
-sales,fund money + NOT on 2+ of our lists,31,-1.36,-0.35,106,4.36,1.32,-0.35
-sales,fund money + wild,50,4.06,1.22,129,5.34,1.33,1.22
-sales,fund money + NOT wild,18,7.68,1.47,49,1.07,0.4,0.4
-sales,fund money + second jump,28,5.81,1.5,79,6.96,1.31,1.31
-sales,fund money + NOT second jump,40,4.46,1.13,99,1.93,0.58,0.58
-sales,NOT fund money + cheap for sales,17,7.19,1.13,19,6.21,0.63,0.63
-sales,NOT fund money + NOT cheap for sales,33,7.03,1.87,50,10.81,1.17,1.17
-sales,NOT fund money + NOT big,41,5.35,1.52,50,11.42,1.24,1.24
-sales,NOT fund money + much research,26,10.17,2.62,30,6.69,0.49,0.49
-sales,NOT fund money + NOT much research,15,2.97,0.41,29,12.51,1.28,0.41
-sales,NOT fund money + few new shares,22,3.02,0.81,27,-4.37,-1.19,-1.19
-sales,NOT fund money + NOT few new shares,29,10.13,2.1,42,18.49,1.62,1.62
-sales,NOT fund money + SPY above 200 days,50,7.44,2.28,60,10.31,1.25,1.25
-sales,NOT fund money + NOT recipe's best 25,39,4.77,1.46,66,5.54,0.79,0.79
-sales,NOT fund money + NOT on 2+ of our lists,30,5.44,1.52,61,6.41,0.85,0.85
-sales,NOT fund money + wild,45,9.13,2.68,55,11.78,1.32,1.32
-sales,NOT fund money + NOT second jump,37,7.52,1.83,44,1.9,0.3,0.3
-sales,cheap for sales + NOT big,23,1.8,0.35,22,22.9,2.4,0.35
-sales,cheap for sales + much research,20,13.5,2.74,21,10.99,1.18,1.18
-sales,cheap for sales + NOT few new shares,18,3.51,0.55,22,20.34,1.79,0.55
-sales,cheap for sales + SPY above 200 days,30,6.47,1.49,33,19.04,2.17,1.49
-sales,cheap for sales + NOT recipe's best 25,18,-0.92,-0.23,30,15.67,2.0,-0.23
-sales,cheap for sales + NOT on 2+ of our lists,17,-2.7,-0.56,28,24.08,2.67,-0.56
-sales,cheap for sales + wild,29,7.1,1.67,30,21.22,2.09,1.67
-sales,cheap for sales + NOT second jump,22,7.58,1.3,28,20.3,2.08,1.3
-sales,NOT cheap for sales + big,46,10.27,3.26,164,1.49,0.54,0.54
-sales,NOT cheap for sales + NOT big,39,1.9,0.49,43,8.62,0.79,0.49
-sales,NOT cheap for sales + much research,50,4.6,1.73,84,3.06,0.56,0.56
-sales,NOT cheap for sales + NOT much research,23,8.57,1.36,92,3.61,0.73,0.73
-sales,NOT cheap for sales + few new shares,38,1.38,0.56,81,1.62,0.62,0.56
-sales,NOT cheap for sales + NOT few new shares,46,9.44,2.43,126,3.85,0.78,0.78
-sales,NOT cheap for sales + SPY above 200 days,82,6.87,2.68,175,2.55,0.71,0.71
-sales,NOT cheap for sales + recipe's best 25,40,9.91,2.55,93,6.05,1.33,1.33
-sales,NOT cheap for sales + NOT recipe's best 25,45,3.34,1.06,114,0.46,0.11,0.11
-sales,NOT cheap for sales + on 2+ of our lists,43,8.23,2.18,69,5.89,0.98,0.98
-sales,NOT cheap for sales + NOT on 2+ of our lists,42,4.59,1.42,138,1.51,0.41,0.41
-sales,NOT cheap for sales + wild,66,6.18,2.13,153,4.77,1.14,1.14
-sales,NOT cheap for sales + NOT wild,19,7.29,1.51,54,-2.12,-0.94,-0.94
-sales,NOT cheap for sales + second jump,32,7.21,1.89,92,9.88,1.61,1.61
-sales,NOT cheap for sales + NOT second jump,53,5.96,1.82,115,-2.55,-0.92,-0.92
-sales,big + much research,37,10.37,3.23,73,3.57,1.02,1.02
-sales,big + few new shares,26,2.86,0.93,77,5.6,1.81,0.93
-sales,big + NOT few new shares,30,16.86,3.97,105,0.89,0.21,0.21
-sales,big + SPY above 200 days,53,11.26,3.85,155,1.97,0.63,0.63
-sales,big + recipe's best 25,42,13.33,3.98,102,7.58,1.67,1.67
-sales,big + on 2+ of our lists,39,12.94,3.84,79,5.69,1.02,1.02
-sales,big + NOT on 2+ of our lists,17,4.45,0.89,104,0.43,0.17,0.17
-sales,big + wild,41,12.66,3.83,133,3.79,1.01,1.01
-sales,big + NOT wild,15,4.07,0.78,50,-0.19,-0.09,-0.09
-sales,big + second jump,20,11.21,2.66,83,7.18,1.43,1.43
-sales,big + NOT second jump,36,9.89,2.64,100,-1.01,-0.34,-0.34
-sales,NOT big + much research,33,3.52,1.0,32,7.1,0.53,0.53
-sales,NOT big + NOT much research,19,-3.21,-0.49,20,19.78,1.66,-0.49
-sales,NOT big + few new shares,25,3.96,1.17,22,1.64,0.21,0.21
-sales,NOT big + NOT few new shares,36,-0.94,-0.21,43,19.5,1.74,-0.21
-sales,NOT big + SPY above 200 days,61,2.21,0.71,54,13.69,1.48,0.71
-sales,NOT big + NOT recipe's best 25,51,1.72,0.58,64,12.05,1.52,0.58
-sales,NOT big + NOT on 2+ of our lists,44,1.03,0.32,63,12.82,1.6,0.32
-sales,NOT big + wild,54,1.75,0.54,51,16.31,1.64,0.54
-sales,NOT big + second jump,22,0.94,0.24,22,22.68,1.22,0.24
-sales,NOT big + NOT second jump,41,2.45,0.59,43,8.74,1.2,0.59
-sales,much research + few new shares,35,5.64,2.33,45,5.16,1.11,1.11
-sales,much research + NOT few new shares,35,8.64,2.08,60,4.26,0.56,0.56
-sales,much research + SPY above 200 days,68,7.55,3.07,85,5.24,0.92,0.92
-sales,much research + recipe's best 25,35,14.19,3.77,51,4.05,0.95,0.95
-sales,much research + NOT recipe's best 25,35,0.09,0.04,54,5.2,0.62,0.04
-sales,much research + on 2+ of our lists,36,10.44,3.02,38,-1.59,-0.39,-0.39
-sales,much research + NOT on 2+ of our lists,34,3.65,1.13,67,8.18,1.16,1.13
-sales,much research + wild,60,7.32,2.8,80,5.4,0.88,0.88
-sales,much research + second jump,27,3.13,1.23,47,12.13,1.3,1.23
-sales,much research + NOT second jump,43,9.66,2.74,58,-1.42,-0.35,-0.35
-sales,NOT much research + NOT few new shares,23,7.1,1.14,73,7.03,1.09,1.09
-sales,NOT much research + SPY above 200 days,28,4.32,0.77,94,4.17,0.82,0.77
-sales,NOT much research + NOT recipe's best 25,15,0.03,0.0,59,-0.53,-0.11,-0.11
-sales,NOT much research + on 2+ of our lists,18,8.66,1.17,41,15.26,1.51,1.17
-sales,NOT much research + wild,23,4.64,0.7,84,8.51,1.44,0.7
-sales,NOT much research + NOT second jump,21,2.4,0.36,60,0.03,0.0,0.0
-sales,few new shares + SPY above 200 days,49,4.01,1.73,79,4.35,1.38,1.38
-sales,few new shares + recipe's best 25,24,2.31,0.69,48,9.95,2.2,0.69
-sales,few new shares + NOT recipe's best 25,27,4.37,1.4,51,-0.2,-0.05,-0.05
-sales,few new shares + on 2+ of our lists,28,1.83,0.53,32,4.93,0.96,0.53
-sales,few new shares + NOT on 2+ of our lists,23,5.31,1.86,67,4.62,1.28,1.28
-sales,few new shares + wild,39,4.08,1.49,55,6.21,1.32,1.32
-sales,few new shares + second jump,17,1.32,0.47,40,3.3,0.64,0.47
-sales,few new shares + NOT second jump,34,4.44,1.43,59,5.69,1.63,1.43
-sales,NOT few new shares + SPY above 200 days,63,7.6,2.22,129,5.67,1.12,1.12
-sales,NOT few new shares + recipe's best 25,30,17.93,3.4,55,7.25,0.95,0.95
-sales,NOT few new shares + NOT recipe's best 25,36,-1.84,-0.53,93,5.73,1.02,-0.53
-sales,NOT few new shares + on 2+ of our lists,30,17.64,3.54,49,7.32,0.85,0.85
-sales,NOT few new shares + NOT on 2+ of our lists,36,-1.6,-0.42,99,5.79,1.1,-0.42
-sales,NOT few new shares + wild,55,8.33,2.29,128,8.0,1.54,1.54
-sales,NOT few new shares + second jump,23,7.21,1.65,64,15.52,1.82,1.65
-sales,NOT few new shares + NOT second jump,43,7.11,1.6,84,-0.73,-0.16,-0.16
-sales,SPY above 200 days + recipe's best 25,51,11.96,3.34,86,9.48,1.81,1.81
-sales,SPY above 200 days + NOT recipe's best 25,63,1.93,0.75,123,1.87,0.43,0.43
-sales,SPY above 200 days + on 2+ of our lists,57,10.27,3.13,69,8.02,1.29,1.29
-sales,SPY above 200 days + NOT on 2+ of our lists,57,2.57,0.91,140,3.51,0.9,0.9
-sales,SPY above 200 days + wild,90,7.15,2.87,160,6.34,1.47,1.47
-sales,SPY above 200 days + NOT wild,24,3.65,0.8,49,0.63,0.29,0.29
-sales,SPY above 200 days + second jump,39,7.17,2.31,88,11.32,1.74,1.74
-sales,SPY above 200 days + NOT second jump,75,6.03,2.06,121,0.41,0.13,0.13
-sales,recipe's best 25 + on 2+ of our lists,46,11.04,3.03,63,11.07,1.61,1.61
-sales,recipe's best 25 + wild,42,11.88,2.9,77,10.6,1.77,1.77
-sales,recipe's best 25 + second jump,16,8.87,1.83,51,15.97,2.02,1.83
-sales,recipe's best 25 + NOT second jump,38,11.88,2.67,52,1.19,0.26,0.26
-sales,NOT recipe's best 25 + NOT on 2+ of our lists,53,0.67,0.25,127,5.31,1.24,0.25
-sales,NOT recipe's best 25 + wild,53,2.17,0.81,107,4.86,0.95,0.81
-sales,NOT recipe's best 25 + second jump,26,3.96,1.05,54,5.2,0.66,0.66
-sales,NOT recipe's best 25 + NOT second jump,39,0.14,0.04,91,2.34,0.59,0.04
-sales,on 2+ of our lists + wild,48,11.39,3.06,65,9.0,1.32,1.32
-sales,on 2+ of our lists + second jump,21,11.44,2.73,48,9.5,1.17,1.17
-sales,on 2+ of our lists + NOT second jump,37,9.19,2.06,33,1.84,0.27,0.27
-sales,NOT on 2+ of our lists + wild,47,1.43,0.51,119,6.32,1.34,0.51
-sales,NOT on 2+ of our lists + second jump,21,0.21,0.05,57,11.21,1.46,0.05
-sales,NOT on 2+ of our lists + NOT second jump,40,2.91,0.82,110,1.95,0.58,0.58
-sales,wild + second jump,35,4.7,1.5,82,14.02,1.99,1.5
-sales,wild + NOT second jump,60,7.49,2.26,102,1.83,0.45,0.45
-sales,NOT wild + NOT second jump,17,0.43,0.08,41,2.15,0.67,0.08
-forecast,alone,54,2.14,0.87,104,19.79,3.76,0.87
-forecast,above 200 days,44,3.55,1.28,82,20.15,3.3,1.28
-forecast,ahead of SPY 6 months,36,2.93,0.92,69,21.55,3.06,0.92
-forecast,NOT ahead of SPY 6 months,18,0.54,0.15,35,16.31,2.28,0.15
-forecast,not hot,44,1.66,0.58,73,15.33,3.05,0.58
-forecast,tailwind,33,3.66,1.23,66,19.34,2.7,1.23
-forecast,NOT tailwind,21,-0.26,-0.06,38,20.56,2.85,-0.06
-forecast,beat more than usual,32,5.94,2.15,54,11.86,2.13,2.13
-forecast,NOT well taken,41,2.1,0.78,80,18.8,3.18,0.78
-forecast,profit up,23,0.42,0.1,59,29.09,3.68,0.1
-forecast,NOT profit up,30,3.88,1.35,44,7.43,1.24,1.24
-forecast,margin up,22,-0.99,-0.22,53,31.54,3.73,-0.22
-forecast,NOT margin up,30,3.6,1.43,50,7.43,1.28,1.28
-forecast,good money,23,1.31,0.37,51,30.58,3.46,0.37
-forecast,NOT good money,29,1.94,0.58,52,9.29,1.67,0.58
-forecast,fund money,35,-1.15,-0.4,76,23.04,3.49,-0.4
-forecast,NOT fund money,19,8.19,1.96,28,10.94,1.47,1.47
-forecast,NOT cheap for sales,44,0.52,0.2,82,15.44,2.88,0.2
-forecast,big,33,0.34,0.11,83,21.57,3.52,0.11
-forecast,NOT big,21,4.97,1.22,21,12.75,1.35,1.22
-forecast,much research,29,3.47,1.12,50,16.31,2.37,1.12
-forecast,few new shares,24,-0.3,-0.1,45,17.88,2.54,-0.1
-forecast,NOT few new shares,29,5.23,1.48,59,21.24,2.81,1.48
-forecast,SPY above 200 days,52,2.13,0.84,93,18.21,3.31,0.84
-forecast,recipe's best 25,20,2.41,0.54,53,32.07,3.74,0.54
-forecast,NOT recipe's best 25,34,1.98,0.69,51,7.02,1.29,0.69
-forecast,on 2+ of our lists,16,2.78,0.63,42,26.43,2.75,0.63
-forecast,NOT on 2+ of our lists,38,1.87,0.63,62,15.28,2.6,0.63
-forecast,wild,42,1.87,0.66,85,22.59,3.66,0.66
-forecast,NOT second jump,42,1.06,0.37,69,10.77,2.37,0.37
-forecast,above 200 days + ahead of SPY 6 months,35,2.67,0.81,66,22.37,3.06,0.81
-forecast,above 200 days + not hot,34,3.35,0.99,51,14.0,2.44,0.99
-forecast,above 200 days + tailwind,29,4.1,1.24,58,22.99,2.89,1.24
-forecast,above 200 days + NOT tailwind,15,2.49,0.49,24,13.29,1.69,0.49
-forecast,above 200 days + beat more than usual,28,5.77,1.84,46,11.93,2.17,1.84
-forecast,above 200 days + NOT well taken,34,2.1,0.66,60,17.2,2.43,0.66
-forecast,above 200 days + profit up,19,2.64,0.54,48,29.64,3.18,0.54
-forecast,above 200 days + NOT profit up,24,4.86,1.49,33,6.51,1.08,1.08
-forecast,above 200 days + margin up,18,1.13,0.22,44,34.3,3.48,0.22
-forecast,above 200 days + NOT margin up,24,4.45,1.6,37,3.47,0.62,0.62
-forecast,above 200 days + good money,20,0.56,0.14,42,33.05,3.18,0.14
-forecast,above 200 days + NOT good money,22,5.27,1.41,39,6.4,1.17,1.17
-forecast,above 200 days + fund money,27,-0.57,-0.17,62,24.52,3.22,-0.17
-forecast,above 200 days + NOT fund money,17,10.1,2.29,20,6.6,0.87,0.87
-forecast,above 200 days + NOT cheap for sales,36,2.14,0.72,65,15.82,2.55,0.72
-forecast,above 200 days + big,27,2.59,0.8,70,21.3,3.07,0.8
-forecast,above 200 days + much research,24,4.22,1.16,40,17.47,2.32,1.16
-forecast,above 200 days + few new shares,21,-0.32,-0.09,36,23.13,2.8,-0.09
-forecast,above 200 days + NOT few new shares,23,7.08,1.74,46,17.81,2.04,1.74
-forecast,above 200 days + SPY above 200 days,43,3.81,1.34,76,20.37,3.18,1.34
-forecast,above 200 days + recipe's best 25,18,2.83,0.58,49,31.89,3.49,0.58
-forecast,above 200 days + NOT recipe's best 25,26,4.05,1.23,33,2.72,0.5,0.5
-forecast,above 200 days + NOT on 2+ of our lists,30,3.33,0.98,41,12.46,1.74,0.98
-forecast,above 200 days + wild,33,3.72,1.13,67,22.7,3.17,1.13
-forecast,above 200 days + NOT second jump,34,2.65,0.82,54,6.37,1.48,0.82
-forecast,ahead of SPY 6 months + not hot,26,2.43,0.59,38,14.44,2.04,0.59
-forecast,ahead of SPY 6 months + tailwind,27,4.3,1.21,54,25.26,2.99,1.21
-forecast,ahead of SPY 6 months + beat more than usual,24,5.05,1.53,39,14.25,2.2,1.53
-forecast,ahead of SPY 6 months + NOT well taken,28,1.8,0.48,48,18.8,2.22,0.48
-forecast,ahead of SPY 6 months + profit up,16,-0.03,-0.01,43,33.47,3.27,-0.01
-forecast,ahead of SPY 6 months + NOT profit up,19,6.15,1.58,25,1.32,0.2,0.2
-forecast,ahead of SPY 6 months + margin up,15,-2.02,-0.35,40,37.68,3.53,-0.35
-forecast,ahead of SPY 6 months + NOT margin up,19,5.63,1.72,28,-1.26,-0.21,-0.21
-forecast,ahead of SPY 6 months + good money,15,-0.69,-0.13,37,36.73,3.15,-0.13
-forecast,ahead of SPY 6 months + NOT good money,19,4.58,1.18,31,3.65,0.64,0.64
-forecast,ahead of SPY 6 months + fund money,21,-1.34,-0.32,51,27.74,3.12,-0.32
-forecast,ahead of SPY 6 months + NOT fund money,15,8.92,1.95,18,3.99,0.48,0.48
-forecast,ahead of SPY 6 months + NOT cheap for sales,32,2.04,0.62,55,17.8,2.44,0.62
-forecast,ahead of SPY 6 months + big,21,0.47,0.13,59,23.48,2.95,0.13
-forecast,ahead of SPY 6 months + much research,18,2.19,0.51,35,16.04,1.98,0.51
-forecast,ahead of SPY 6 months + few new shares,16,-1.15,-0.25,28,23.53,2.38,-0.25
-forecast,ahead of SPY 6 months + NOT few new shares,20,6.2,1.44,41,20.19,2.07,1.44
-forecast,ahead of SPY 6 months + SPY above 200 days,34,2.97,0.88,62,22.19,2.92,0.88
-forecast,ahead of SPY 6 months + recipe's best 25,17,1.05,0.22,43,36.02,3.51,0.22
-forecast,ahead of SPY 6 months + NOT recipe's best 25,19,4.62,1.07,26,-2.38,-0.47,-0.47
-forecast,ahead of SPY 6 months + NOT on 2+ of our lists,23,3.82,0.89,30,16.53,1.73,0.89
-forecast,ahead of SPY 6 months + wild,28,2.59,0.72,59,25.22,3.13,0.72
-forecast,ahead of SPY 6 months + NOT second jump,28,2.46,0.64,42,4.74,1.0,0.64
-forecast,NOT ahead of SPY 6 months + not hot,18,0.54,0.15,35,16.31,2.28,0.15
-forecast,NOT ahead of SPY 6 months + SPY above 200 days,18,0.54,0.15,31,10.24,1.68,0.15
-forecast,NOT ahead of SPY 6 months + NOT recipe's best 25,15,-1.37,-0.41,25,16.79,1.81,-0.41
-forecast,NOT ahead of SPY 6 months + NOT on 2+ of our lists,15,-1.12,-0.34,32,14.11,2.01,-0.34
-forecast,not hot + tailwind,25,3.03,0.85,40,8.86,1.32,0.85
-forecast,not hot + NOT tailwind,19,-0.15,-0.03,33,23.19,3.14,-0.03
-forecast,not hot + beat more than usual,25,5.18,1.59,32,4.37,0.74,0.74
-forecast,not hot + NOT well taken,35,0.9,0.3,60,13.71,3.05,0.3
-forecast,not hot + profit up,17,-1.88,-0.35,38,20.07,2.77,-0.35
-forecast,not hot + NOT profit up,26,4.45,1.4,34,10.06,1.43,1.4
-forecast,not hot + margin up,18,-1.0,-0.19,35,18.88,2.56,-0.19
-forecast,not hot + NOT margin up,24,2.58,0.91,37,11.99,1.71,0.91
-forecast,not hot + good money,20,1.29,0.32,30,18.63,2.09,0.32
-forecast,not hot + NOT good money,22,0.83,0.21,42,13.0,2.18,0.21
-forecast,not hot + fund money,33,-1.3,-0.43,55,15.45,2.53,-0.43
-forecast,not hot + NOT cheap for sales,35,-1.01,-0.32,54,9.71,2.39,-0.32
-forecast,not hot + big,27,0.28,0.08,55,16.63,2.8,0.08
-forecast,not hot + NOT big,17,3.85,0.78,18,11.37,1.24,0.78
-forecast,not hot + much research,23,3.16,0.84,42,18.73,2.47,0.84
-forecast,not hot + few new shares,20,0.13,0.03,33,20.56,2.35,0.03
-forecast,not hot + NOT few new shares,23,4.33,1.04,40,11.02,1.97,1.04
-forecast,not hot + SPY above 200 days,42,1.63,0.55,64,13.03,2.58,0.55
-forecast,not hot + recipe's best 25,16,4.09,0.75,30,23.01,2.66,0.75
-forecast,not hot + NOT recipe's best 25,28,0.27,0.09,43,9.98,1.69,0.09
-forecast,not hot + NOT on 2+ of our lists,35,1.01,0.32,53,17.1,2.75,0.32
-forecast,not hot + wild,32,1.13,0.32,56,16.58,2.71,0.32
-forecast,not hot + NOT second jump,36,0.44,0.14,52,14.32,2.72,0.14
-forecast,tailwind + beat more than usual,22,5.51,1.59,37,8.9,1.44,1.44
-forecast,tailwind + NOT well taken,26,3.83,1.05,47,17.11,2.02,1.05
-forecast,tailwind + NOT profit up,18,6.76,1.7,25,-1.72,-0.31,-0.31
-forecast,tailwind + margin up,16,0.63,0.13,37,36.25,3.17,0.13
-forecast,tailwind + NOT margin up,16,7.6,2.16,28,-2.85,-0.56,-0.56
-forecast,tailwind + NOT good money,18,3.53,0.86,28,-3.07,-0.68,-0.68
-forecast,tailwind + fund money,21,1.95,0.55,52,24.83,2.84,0.55
-forecast,tailwind + NOT cheap for sales,29,3.54,1.1,55,14.49,2.07,1.1
-forecast,tailwind + big,21,0.47,0.13,57,22.71,2.78,0.13
-forecast,tailwind + much research,18,4.49,1.28,27,16.09,1.62,1.28
-forecast,tailwind + few new shares,16,-0.4,-0.09,26,23.98,2.37,-0.09
-forecast,tailwind + NOT few new shares,17,7.49,2.04,40,16.32,1.66,1.66
-forecast,tailwind + SPY above 200 days,31,3.75,1.2,58,20.52,2.6,1.2
-forecast,tailwind + NOT recipe's best 25,20,7.34,2.25,27,-2.73,-0.57,-0.57
-forecast,tailwind + NOT on 2+ of our lists,20,7.51,1.82,36,12.1,1.48,1.48
-forecast,tailwind + wild,26,3.35,1.06,54,23.43,2.73,1.06
-forecast,tailwind + NOT second jump,26,3.38,0.97,43,1.94,0.46,0.46
-forecast,NOT tailwind + NOT well taken,15,-0.9,-0.25,33,21.22,2.76,-0.25
-forecast,NOT tailwind + NOT cheap for sales,15,-5.32,-1.27,27,17.37,2.23,-1.27
-forecast,NOT tailwind + SPY above 200 days,21,-0.26,-0.06,35,14.38,2.22,-0.06
-forecast,NOT tailwind + NOT on 2+ of our lists,18,-4.4,-1.2,26,19.7,2.4,-1.2
-forecast,NOT tailwind + wild,16,-0.53,-0.1,31,21.12,2.66,-0.1
-forecast,NOT tailwind + NOT second jump,16,-2.7,-0.56,26,25.38,2.78,-0.56
-forecast,beat more than usual + NOT well taken,25,5.01,1.57,41,13.33,2.06,1.57
-forecast,beat more than usual + NOT profit up,18,6.21,1.96,25,-3.21,-0.58,-0.58
-forecast,beat more than usual + NOT margin up,21,6.28,2.05,31,2.23,0.33,0.33
-forecast,beat more than usual + NOT good money,18,6.14,1.74,28,2.44,0.32,0.32
-forecast,beat more than usual + fund money,19,1.74,0.56,38,9.69,1.61,0.56
-forecast,beat more than usual + NOT cheap for sales,26,4.76,1.59,47,10.91,1.93,1.59
-forecast,beat more than usual + big,18,7.25,1.66,43,9.11,1.62,1.62
-forecast,beat more than usual + much research,20,7.65,2.17,28,7.71,1.01,1.01
-forecast,beat more than usual + few new shares,15,-1.77,-0.56,24,8.77,1.38,-0.56
-forecast,beat more than usual + NOT few new shares,17,12.75,3.47,30,14.34,1.67,1.67
-forecast,beat more than usual + SPY above 200 days,30,6.18,2.12,48,9.1,1.77,1.77
-forecast,beat more than usual + NOT recipe's best 25,18,6.9,2.57,26,3.2,0.42,0.42
-forecast,beat more than usual + NOT on 2+ of our lists,22,5.82,1.74,27,9.28,1.13,1.13
-forecast,beat more than usual + wild,26,7.76,2.44,46,14.86,2.35,2.35
-forecast,beat more than usual + NOT second jump,26,3.8,1.31,35,9.72,1.59,1.31
-forecast,NOT well taken + profit up,18,-3.5,-0.86,47,23.43,2.73,-0.86
-forecast,NOT well taken + NOT profit up,22,7.26,2.16,32,12.13,1.61,1.61
-forecast,NOT well taken + margin up,16,-2.15,-0.41,40,25.88,2.71,-0.41
-forecast,NOT well taken + NOT margin up,24,5.46,1.97,39,11.64,1.67,1.67
-forecast,NOT well taken + good money,20,0.17,0.04,40,28.46,2.93,0.04
-forecast,NOT well taken + NOT good money,20,4.66,1.25,39,9.0,1.37,1.25
-forecast,NOT well taken + fund money,28,-0.09,-0.03,58,22.04,2.94,-0.03
-forecast,NOT well taken + NOT cheap for sales,35,1.34,0.44,64,16.27,2.53,0.44
-forecast,NOT well taken + big,24,0.71,0.22,63,21.05,3.02,0.22
-forecast,NOT well taken + NOT big,17,4.06,0.9,17,10.47,1.04,0.9
-forecast,NOT well taken + much research,22,2.14,0.59,40,12.26,1.94,0.59
-forecast,NOT well taken + few new shares,20,0.48,0.13,34,9.97,1.57,0.13
-forecast,NOT well taken + NOT few new shares,21,3.63,0.93,46,25.33,2.81,0.93
-forecast,NOT well taken + SPY above 200 days,39,2.08,0.74,74,15.45,2.61,0.74
-forecast,NOT well taken + NOT recipe's best 25,28,4.38,1.43,43,11.66,1.92,1.43
-forecast,NOT well taken + NOT on 2+ of our lists,33,3.52,1.15,52,12.57,2.39,1.15
-forecast,NOT well taken + wild,29,1.7,0.52,63,21.35,2.98,0.52
-forecast,NOT well taken + NOT second jump,36,1.34,0.46,55,12.23,2.34,0.46
-forecast,profit up + margin up,15,-2.59,-0.47,46,33.38,3.53,-0.47
-forecast,profit up + NOT cheap for sales,18,-4.65,-1.11,47,22.57,2.86,-1.11
-forecast,profit up + SPY above 200 days,23,0.42,0.1,52,26.69,3.14,0.1
-forecast,profit up + wild,21,0.56,0.12,50,32.42,3.51,0.12
-forecast,profit up + NOT second jump,18,-4.12,-0.91,32,11.21,1.9,-0.91
-forecast,NOT profit up + NOT margin up,23,4.32,1.47,37,5.15,0.79,0.79
-forecast,NOT profit up + NOT good money,18,1.01,0.27,24,3.73,0.43,0.27
-forecast,NOT profit up + fund money,21,2.79,0.84,32,9.3,1.25,0.84
-forecast,NOT profit up + NOT cheap for sales,25,4.69,1.43,34,5.6,0.85,0.85
-forecast,NOT profit up + big,18,2.82,0.78,34,11.61,1.64,0.78
-forecast,NOT profit up + much research,17,5.82,1.76,19,10.43,1.12,1.12
-forecast,NOT profit up + NOT few new shares,17,5.85,1.81,20,7.03,0.82,0.82
-forecast,NOT profit up + SPY above 200 days,28,3.99,1.31,40,7.27,1.22,1.22
-forecast,NOT profit up + NOT recipe's best 25,21,3.84,1.19,24,1.64,0.18,0.18
-forecast,NOT profit up + NOT on 2+ of our lists,25,4.92,1.48,27,3.31,0.43,0.43
-forecast,NOT profit up + wild,20,3.88,1.17,34,8.35,1.26,1.17
-forecast,NOT profit up + NOT second jump,23,5.63,1.58,36,10.28,1.48,1.48
-forecast,margin up + fund money,17,-2.55,-0.5,38,41.83,3.84,-0.5
-forecast,margin up + NOT cheap for sales,19,-3.62,-0.8,44,25.53,3.04,-0.8
-forecast,margin up + big,16,-4.21,-1.02,45,33.16,3.41,-1.02
-forecast,margin up + SPY above 200 days,22,-0.99,-0.22,47,32.28,3.49,-0.22
-forecast,margin up + wild,18,-3.55,-0.76,43,37.06,3.64,-0.76
-forecast,margin up + NOT second jump,17,-3.06,-0.6,31,9.59,1.83,-0.6
-forecast,NOT margin up + NOT good money,17,1.11,0.35,32,4.84,0.65,0.35
-forecast,NOT margin up + fund money,17,0.82,0.28,37,3.97,0.63,0.28
-forecast,NOT margin up + NOT cheap for sales,24,4.26,1.41,37,3.45,0.6,0.6
-forecast,NOT margin up + big,16,5.57,1.3,37,7.65,1.21,1.21
-forecast,NOT margin up + much research,17,5.84,1.75,25,9.61,1.04,1.04
-forecast,NOT margin up + NOT few new shares,16,8.54,2.36,25,4.64,0.56,0.56
-forecast,NOT margin up + SPY above 200 days,28,3.69,1.39,45,3.59,0.7,0.7
-forecast,NOT margin up + NOT recipe's best 25,23,2.73,1.11,28,9.52,1.02,1.02
-forecast,NOT margin up + NOT on 2+ of our lists,25,2.95,1.06,32,5.73,0.79,0.79
-forecast,NOT margin up + wild,22,5.16,1.62,41,7.6,1.21,1.21
-forecast,NOT margin up + NOT second jump,23,2.94,0.97,37,11.66,1.61,0.97
-forecast,good money + fund money,20,-1.31,-0.39,42,35.47,3.4,-0.39
-forecast,good money + NOT cheap for sales,22,0.91,0.25,42,24.53,2.78,0.25
-forecast,good money + big,18,3.91,1.07,47,32.63,3.42,1.07
-forecast,good money + SPY above 200 days,22,0.81,0.22,45,30.68,3.21,0.22
-forecast,good money + NOT on 2+ of our lists,17,2.56,0.55,28,24.5,2.45,0.55
-forecast,good money + wild,17,1.4,0.3,39,39.68,3.59,0.3
-forecast,good money + NOT second jump,20,0.75,0.19,33,8.3,1.46,0.19
-forecast,NOT good money + NOT fund money,15,3.97,1.0,19,12.45,1.22,1.0
-forecast,NOT good money + NOT cheap for sales,21,0.64,0.16,39,5.67,1.01,0.16
-forecast,NOT good money + NOT big,15,7.0,1.76,17,14.22,1.23,1.23
-forecast,NOT good money + much research,15,1.65,0.44,29,10.85,1.4,0.44
-forecast,NOT good money + SPY above 200 days,28,2.28,0.66,47,6.34,1.19,0.66
-forecast,NOT good money + NOT recipe's best 25,22,3.02,0.81,32,4.69,0.64,0.64
-forecast,NOT good money + NOT on 2+ of our lists,20,1.9,0.49,33,7.48,1.1,0.49
-forecast,NOT good money + wild,23,1.12,0.32,45,7.95,1.36,0.32
-forecast,NOT good money + NOT second jump,20,0.03,0.01,35,12.99,1.82,0.01
-forecast,fund money + NOT cheap for sales,31,-2.57,-0.84,60,19.3,2.84,-0.84
-forecast,fund money + big,25,-2.6,-0.96,74,24.92,3.74,-0.96
-forecast,fund money + much research,19,0.31,0.1,37,15.76,1.85,0.1
-forecast,fund money + few new shares,17,0.76,0.18,32,25.45,2.83,0.18
-forecast,fund money + NOT few new shares,17,-1.41,-0.38,44,21.29,2.28,-0.38
-forecast,fund money + SPY above 200 days,34,-1.54,-0.52,70,21.29,3.08,-0.52
-forecast,fund money + NOT recipe's best 25,21,0.05,0.01,25,6.38,0.78,0.01
-forecast,fund money + NOT on 2+ of our lists,28,-0.42,-0.12,39,18.24,2.26,-0.12
-forecast,fund money + wild,24,-3.51,-1.04,64,25.14,3.32,-1.04
-forecast,fund money + NOT second jump,29,-1.71,-0.51,47,12.59,2.36,-0.51
-forecast,NOT fund money + SPY above 200 days,18,9.06,2.09,23,8.83,1.32,1.32
-forecast,NOT fund money + wild,18,9.06,2.09,21,14.79,1.55,1.55
-forecast,NOT cheap for sales + big,30,-0.72,-0.24,67,17.86,2.89,-0.24
-forecast,NOT cheap for sales + much research,26,2.36,0.75,33,6.99,1.28,0.75
-forecast,NOT cheap for sales + few new shares,17,-0.43,-0.11,36,10.76,2.04,-0.11
-forecast,NOT cheap for sales + NOT few new shares,26,2.27,0.67,46,19.1,2.23,0.67
-forecast,NOT cheap for sales + SPY above 200 days,42,0.43,0.16,74,13.9,2.49,0.16
-forecast,NOT cheap for sales + recipe's best 25,17,-0.83,-0.2,42,27.55,3.07,-0.2
-forecast,NOT cheap for sales + NOT recipe's best 25,27,1.37,0.4,40,2.72,0.56,0.4
-forecast,NOT cheap for sales + NOT on 2+ of our lists,31,1.31,0.38,51,8.74,1.8,0.38
-forecast,NOT cheap for sales + wild,32,-0.43,-0.14,67,18.54,2.89,-0.14
-forecast,NOT cheap for sales + NOT second jump,35,-0.98,-0.31,55,9.23,2.06,-0.31
-forecast,big + much research,19,6.29,1.7,39,15.85,1.99,1.7
-forecast,big + NOT few new shares,18,6.21,1.43,47,18.79,2.12,1.43
-forecast,big + SPY above 200 days,32,-0.03,-0.01,76,20.44,3.18,-0.01
-forecast,big + recipe's best 25,18,1.1,0.25,52,30.7,3.56,0.25
-forecast,big + NOT recipe's best 25,15,-0.58,-0.15,31,6.24,0.91,-0.15
-forecast,big + NOT on 2+ of our lists,20,0.64,0.16,42,18.65,2.47,0.16
-forecast,big + wild,24,0.39,0.1,68,25.08,3.52,0.1
-forecast,big + NOT second jump,26,-2.03,-0.65,54,10.58,2.14,-0.65
-forecast,NOT big + SPY above 200 days,20,5.59,1.32,17,8.22,0.97,0.97
-forecast,NOT big + NOT recipe's best 25,19,3.99,0.99,20,8.22,0.94,0.94
-forecast,NOT big + NOT on 2+ of our lists,18,3.23,0.75,20,8.22,0.94,0.75
-forecast,NOT big + wild,18,3.85,0.99,17,12.6,1.08,0.99
-forecast,NOT big + NOT second jump,16,6.09,1.16,15,11.46,1.06,1.06
-forecast,much research + NOT few new shares,15,6.83,1.25,27,8.35,1.1,1.1
-forecast,much research + SPY above 200 days,27,3.55,1.08,48,13.99,2.1,1.08
-forecast,much research + NOT recipe's best 25,17,1.01,0.3,23,9.73,1.06,0.3
-forecast,much research + NOT on 2+ of our lists,21,4.51,1.23,27,24.83,2.29,1.23
-forecast,much research + wild,23,3.72,0.98,42,15.92,2.07,0.98
-forecast,much research + NOT second jump,22,1.93,0.53,33,14.28,2.17,0.53
-forecast,few new shares + SPY above 200 days,23,0.01,0.0,41,18.67,2.48,0.0
-forecast,few new shares + NOT recipe's best 25,15,4.81,1.24,21,3.32,0.38,0.38
-forecast,few new shares + NOT on 2+ of our lists,17,1.72,0.42,25,17.52,1.64,0.42
-forecast,few new shares + wild,17,-3.22,-1.09,35,20.38,2.49,-1.09
-forecast,few new shares + NOT second jump,20,0.25,0.07,33,9.54,1.54,0.07
-forecast,NOT few new shares + SPY above 200 days,28,4.98,1.37,52,17.85,2.28,1.37
-forecast,NOT few new shares + NOT recipe's best 25,18,1.33,0.34,30,9.61,1.41,0.34
-forecast,NOT few new shares + NOT on 2+ of our lists,20,3.53,0.87,37,13.77,2.06,0.87
-forecast,NOT few new shares + wild,24,6.77,1.64,50,24.13,2.74,1.64
-forecast,NOT few new shares + NOT second jump,21,3.27,0.76,36,11.91,1.81,0.76
-forecast,SPY above 200 days + recipe's best 25,19,1.9,0.41,50,31.28,3.52,0.41
-forecast,SPY above 200 days + NOT recipe's best 25,33,2.26,0.77,43,3.0,0.61,0.61
-forecast,SPY above 200 days + on 2+ of our lists,16,2.78,0.63,40,25.79,2.62,0.63
-forecast,SPY above 200 days + NOT on 2+ of our lists,36,1.84,0.6,53,12.49,2.07,0.6
-forecast,SPY above 200 days + wild,41,1.62,0.56,77,19.6,3.06,0.56
-forecast,SPY above 200 days + NOT second jump,40,1.0,0.33,60,8.12,1.91,0.33
-forecast,recipe's best 25 + wild,17,3.22,0.63,46,35.92,3.69,0.63
-forecast,recipe's best 25 + NOT second jump,15,1.2,0.23,30,13.48,2.37,0.23
-forecast,NOT recipe's best 25 + NOT on 2+ of our lists,29,1.18,0.37,42,7.72,1.34,0.37
-forecast,NOT recipe's best 25 + wild,25,0.96,0.29,39,6.86,1.11,0.29
-forecast,NOT recipe's best 25 + NOT second jump,27,0.99,0.29,39,8.69,1.29,0.29
-forecast,on 2+ of our lists + wild,16,2.78,0.63,37,28.04,2.71,0.63
-forecast,NOT on 2+ of our lists + wild,26,1.31,0.35,48,18.38,2.47,0.35
-forecast,NOT on 2+ of our lists + NOT second jump,32,1.4,0.41,45,9.61,1.69,0.41
-forecast,wild + NOT second jump,31,0.36,0.11,52,12.21,2.27,0.11
+sales,alone,118,6.25,2.97,250,5.26,1.8,1.8
+sales,above 200 days,106,7.07,3.13,199,5.76,1.64,1.64
+sales,ahead of SPY 6 months,86,8.27,3.14,161,5.75,1.37,1.37
+sales,NOT ahead of SPY 6 months,32,0.84,0.28,89,4.38,1.38,0.28
+sales,not hot,90,2.83,1.27,177,3.21,1.31,1.27
+sales,NOT not hot,28,17.25,3.69,73,10.25,1.27,1.27
+sales,tailwind,68,7.55,2.66,158,7.75,1.83,1.83
+sales,NOT tailwind,50,4.49,1.43,92,0.99,0.31,0.31
+sales,beat more than usual,33,9.96,2.49,109,8.91,1.56,1.56
+sales,NOT beat more than usual,21,-0.07,-0.02,30,-2.69,-0.59,-0.59
+sales,well taken,38,8.11,2.2,66,8.07,1.09,1.09
+sales,NOT well taken,80,5.37,2.09,184,4.26,1.44,1.44
+sales,profit up,67,9.83,3.18,146,10.84,2.47,2.47
+sales,NOT profit up,50,2.22,0.88,103,-2.29,-0.7,-0.7
+sales,margin up,54,6.38,1.8,113,15.95,2.81,1.8
+sales,NOT margin up,62,6.76,2.71,135,-3.33,-1.42,-1.42
+sales,good money,43,9.03,2.26,133,7.46,2.15,2.15
+sales,NOT good money,73,5.14,2.15,116,3.06,0.63,0.63
+sales,fund money,66,5.94,2.11,172,2.0,0.69,0.69
+sales,NOT fund money,52,6.65,2.09,78,12.46,1.84,1.84
+sales,cheap for sales,32,5.61,1.36,40,18.55,2.36,1.36
+sales,NOT cheap for sales,84,6.95,2.82,209,2.89,0.93,0.93
+sales,big,56,10.35,3.64,180,2.2,0.82,0.82
+sales,NOT big,62,2.55,0.85,70,13.15,1.7,0.85
+sales,much research,68,7.33,3.13,106,4.64,0.98,0.98
+sales,NOT much research,30,5.15,0.96,107,5.4,1.15,0.96
+sales,few new shares,51,2.43,1.12,95,3.76,1.25,1.12
+sales,NOT few new shares,65,8.58,2.61,152,6.65,1.51,1.51
+sales,SPY above 200 days,113,6.8,3.12,214,4.89,1.5,1.5
+sales,recipe's best 25,52,11.28,3.18,106,7.62,1.69,1.69
+sales,NOT recipe's best 25,66,2.29,0.95,144,3.53,0.92,0.92
+sales,on 2+ of our lists,57,9.36,2.9,87,6.59,1.24,1.24
+sales,NOT on 2+ of our lists,61,3.35,1.24,163,4.56,1.31,1.24
+sales,wild,94,6.92,2.92,189,7.24,1.91,1.91
+sales,NOT wild,24,3.65,0.8,61,-0.85,-0.39,-0.39
+sales,second jump,41,6.93,2.43,106,6.22,1.3,1.3
+sales,NOT second jump,77,5.89,2.07,144,4.56,1.25,1.25
+sales,above 200 days + ahead of SPY 6 months,86,8.27,3.14,153,6.41,1.46,1.46
+sales,above 200 days + NOT ahead of SPY 6 months,20,1.9,0.53,46,3.6,0.86,0.53
+sales,above 200 days + not hot,78,3.41,1.4,126,3.16,1.06,1.06
+sales,above 200 days + NOT not hot,28,17.25,3.69,73,10.25,1.27,1.27
+sales,above 200 days + tailwind,62,8.03,2.72,141,8.28,1.76,1.76
+sales,above 200 days + NOT tailwind,44,5.7,1.64,58,-0.36,-0.09,-0.09
+sales,above 200 days + beat more than usual,31,10.23,2.41,95,9.02,1.4,1.4
+sales,above 200 days + well taken,35,9.1,2.3,55,11.53,1.33,1.33
+sales,above 200 days + NOT well taken,71,6.06,2.22,144,3.56,1.01,1.01
+sales,above 200 days + profit up,60,10.1,3.01,127,10.91,2.2,2.2
+sales,above 200 days + NOT profit up,46,3.1,1.16,72,-3.32,-0.83,-0.83
+sales,above 200 days + margin up,49,7.1,1.83,98,16.31,2.58,1.83
+sales,above 200 days + NOT margin up,56,7.05,2.73,100,-4.46,-1.55,-1.55
+sales,above 200 days + good money,37,10.12,2.31,110,7.5,1.82,1.82
+sales,above 200 days + NOT good money,68,5.42,2.12,89,3.61,0.6,0.6
+sales,above 200 days + fund money,59,7.64,2.53,138,2.0,0.58,0.58
+sales,above 200 days + NOT fund money,47,6.34,1.87,61,14.26,1.71,1.71
+sales,above 200 days + cheap for sales,28,6.88,1.48,28,20.03,1.98,1.48
+sales,above 200 days + NOT cheap for sales,77,7.15,2.75,171,3.42,0.92,0.92
+sales,above 200 days + big,53,11.79,4.17,149,1.31,0.42,0.42
+sales,above 200 days + NOT big,53,2.34,0.69,50,19.03,1.86,0.69
+sales,above 200 days + much research,60,8.35,3.2,83,7.31,1.28,1.28
+sales,above 200 days + NOT much research,29,3.67,0.69,89,4.7,0.86,0.69
+sales,above 200 days + few new shares,48,3.04,1.35,80,2.84,0.91,0.91
+sales,above 200 days + NOT few new shares,57,9.53,2.66,117,8.03,1.44,1.44
+sales,above 200 days + SPY above 200 days,104,7.16,3.12,185,6.07,1.64,1.64
+sales,above 200 days + recipe's best 25,51,11.92,3.35,92,7.99,1.55,1.55
+sales,above 200 days + NOT recipe's best 25,55,2.56,0.95,107,3.84,0.8,0.8
+sales,above 200 days + on 2+ of our lists,57,9.36,2.9,78,6.04,1.05,1.05
+sales,above 200 days + NOT on 2+ of our lists,49,4.4,1.43,121,5.58,1.26,1.26
+sales,above 200 days + wild,84,7.59,2.96,150,8.47,1.85,1.85
+sales,above 200 days + NOT wild,22,5.06,1.08,49,-2.53,-1.06,-1.06
+sales,above 200 days + second jump,34,9.29,2.87,89,7.53,1.35,1.35
+sales,above 200 days + NOT second jump,72,6.02,2.05,110,4.32,0.97,0.97
+sales,ahead of SPY 6 months + not hot,58,3.93,1.3,88,2.01,0.54,0.54
+sales,ahead of SPY 6 months + NOT not hot,28,17.25,3.69,73,10.25,1.27,1.27
+sales,ahead of SPY 6 months + tailwind,53,9.19,2.74,119,8.96,1.67,1.67
+sales,ahead of SPY 6 months + NOT tailwind,33,6.78,1.6,42,-3.34,-0.66,-0.66
+sales,ahead of SPY 6 months + beat more than usual,27,10.42,2.16,78,8.29,1.09,1.09
+sales,ahead of SPY 6 months + well taken,28,8.69,1.88,49,9.44,1.01,1.01
+sales,ahead of SPY 6 months + NOT well taken,58,8.06,2.52,112,4.13,0.94,0.94
+sales,ahead of SPY 6 months + profit up,55,11.35,3.18,105,11.82,2.05,2.05
+sales,ahead of SPY 6 months + NOT profit up,31,2.8,0.82,56,-5.64,-1.13,-1.13
+sales,ahead of SPY 6 months + margin up,40,8.58,1.87,74,20.22,2.46,1.87
+sales,ahead of SPY 6 months + NOT margin up,46,7.99,2.78,86,-6.55,-2.34,-2.34
+sales,ahead of SPY 6 months + good money,33,11.62,2.43,89,7.91,1.59,1.59
+sales,ahead of SPY 6 months + NOT good money,53,6.18,2.04,72,3.08,0.44,0.44
+sales,ahead of SPY 6 months + fund money,52,8.33,2.48,109,1.29,0.32,0.32
+sales,ahead of SPY 6 months + NOT fund money,34,8.18,1.93,52,15.1,1.56,1.56
+sales,ahead of SPY 6 months + cheap for sales,21,10.67,1.89,23,16.4,1.48,1.48
+sales,ahead of SPY 6 months + NOT cheap for sales,65,7.49,2.53,138,3.97,0.88,0.88
+sales,ahead of SPY 6 months + big,46,12.86,4.27,119,1.79,0.47,0.47
+sales,ahead of SPY 6 months + NOT big,40,2.99,0.69,42,16.98,1.44,0.69
+sales,ahead of SPY 6 months + much research,48,11.05,3.59,70,5.74,0.85,0.85
+sales,ahead of SPY 6 months + NOT much research,26,3.79,0.68,72,7.67,1.16,0.68
+sales,ahead of SPY 6 months + few new shares,38,2.98,1.12,67,2.73,0.77,0.77
+sales,ahead of SPY 6 months + NOT few new shares,47,11.44,2.81,92,8.31,1.21,1.21
+sales,ahead of SPY 6 months + SPY above 200 days,84,8.41,3.13,142,6.57,1.41,1.41
+sales,ahead of SPY 6 months + recipe's best 25,48,12.21,3.37,81,9.25,1.62,1.62
+sales,ahead of SPY 6 months + NOT recipe's best 25,38,3.29,0.9,80,2.2,0.36,0.36
+sales,ahead of SPY 6 months + on 2+ of our lists,52,10.08,2.99,70,6.44,1.01,1.01
+sales,ahead of SPY 6 months + NOT on 2+ of our lists,34,5.5,1.32,91,5.21,0.94,0.94
+sales,ahead of SPY 6 months + wild,67,9.25,3.08,124,8.53,1.59,1.59
+sales,ahead of SPY 6 months + NOT wild,19,4.79,0.89,37,-3.55,-1.3,-1.3
+sales,ahead of SPY 6 months + second jump,28,11.14,2.96,77,9.54,1.5,1.5
+sales,ahead of SPY 6 months + NOT second jump,58,6.88,2.0,84,2.28,0.41,0.41
+sales,NOT ahead of SPY 6 months + not hot,32,0.84,0.28,89,4.38,1.38,0.28
+sales,NOT ahead of SPY 6 months + tailwind,15,1.75,0.37,39,4.06,0.79,0.37
+sales,NOT ahead of SPY 6 months + NOT tailwind,17,0.04,0.01,50,4.64,1.17,0.01
+sales,NOT ahead of SPY 6 months + NOT well taken,22,-1.72,-0.48,72,4.45,1.37,-0.48
+sales,NOT ahead of SPY 6 months + NOT profit up,19,1.27,0.35,47,1.69,0.44,0.35
+sales,NOT ahead of SPY 6 months + NOT margin up,16,3.21,0.66,49,2.33,0.58,0.58
+sales,NOT ahead of SPY 6 months + NOT good money,20,2.38,0.71,44,3.02,0.54,0.54
+sales,NOT ahead of SPY 6 months + NOT fund money,18,3.78,0.84,26,7.17,1.2,0.84
+sales,NOT ahead of SPY 6 months + NOT cheap for sales,19,5.1,1.26,71,0.8,0.29,0.29
+sales,NOT ahead of SPY 6 months + NOT big,22,1.76,0.56,28,7.4,0.96,0.56
+sales,NOT ahead of SPY 6 months + much research,20,-1.61,-0.91,36,2.51,0.54,-0.91
+sales,NOT ahead of SPY 6 months + NOT few new shares,18,1.1,0.23,60,4.12,1.08,0.23
+sales,NOT ahead of SPY 6 months + SPY above 200 days,29,2.13,0.66,72,1.58,0.49,0.49
+sales,NOT ahead of SPY 6 months + NOT recipe's best 25,28,0.94,0.33,64,5.19,1.28,0.33
+sales,NOT ahead of SPY 6 months + NOT on 2+ of our lists,27,0.65,0.22,72,3.73,1.04,0.22
+sales,NOT ahead of SPY 6 months + wild,27,1.13,0.34,65,4.78,1.15,0.34
+sales,NOT ahead of SPY 6 months + NOT second jump,19,2.87,0.6,60,7.75,1.85,0.6
+sales,not hot + tailwind,45,2.75,0.92,102,5.03,1.45,0.92
+sales,not hot + NOT tailwind,45,2.92,0.88,75,0.73,0.22,0.22
+sales,not hot + beat more than usual,25,5.47,1.51,66,4.52,1.17,1.17
+sales,not hot + NOT beat more than usual,18,-4.76,-2.41,26,-2.25,-0.52,-2.41
+sales,not hot + well taken,27,7.56,1.81,39,2.09,0.33,0.33
+sales,not hot + NOT well taken,63,0.8,0.31,138,3.52,1.38,0.31
+sales,not hot + profit up,46,4.76,1.35,92,6.51,2.01,1.35
+sales,not hot + NOT profit up,43,1.57,0.6,84,-0.01,-0.0,-0.0
+sales,not hot + margin up,42,1.87,0.52,79,8.61,2.05,0.52
+sales,not hot + NOT margin up,46,4.39,1.59,97,-0.84,-0.31,-0.31
+sales,not hot + good money,30,3.47,0.71,94,3.45,1.35,0.71
+sales,not hot + NOT good money,58,3.04,1.32,82,3.34,0.77,0.77
+sales,not hot + fund money,49,2.21,0.75,124,1.02,0.39,0.39
+sales,not hot + NOT fund money,41,3.58,1.05,53,8.32,1.57,1.05
+sales,not hot + cheap for sales,22,-1.11,-0.25,29,22.02,2.54,-0.25
+sales,not hot + NOT cheap for sales,66,4.62,1.79,147,-0.28,-0.12,-0.12
+sales,not hot + big,39,3.91,1.25,124,1.4,0.61,0.61
+sales,not hot + NOT big,51,2.01,0.64,53,7.42,1.23,0.64
+sales,not hot + much research,53,3.87,1.67,85,1.9,0.56,0.56
+sales,not hot + NOT much research,20,1.02,0.16,61,2.18,0.48,0.16
+sales,not hot + few new shares,43,-0.21,-0.1,74,3.95,1.21,-0.1
+sales,not hot + NOT few new shares,45,4.61,1.24,101,3.01,0.85,0.85
+sales,not hot + SPY above 200 days,85,3.35,1.44,147,2.27,0.85,0.85
+sales,not hot + recipe's best 25,32,6.93,1.65,65,3.36,0.96,0.96
+sales,not hot + NOT recipe's best 25,58,0.57,0.23,112,3.12,0.95,0.23
+sales,not hot + on 2+ of our lists,31,1.73,0.46,40,-0.07,-0.01,-0.01
+sales,not hot + NOT on 2+ of our lists,59,3.41,1.23,137,4.16,1.46,1.23
+sales,not hot + wild,68,2.43,0.98,122,4.2,1.23,0.98
+sales,not hot + NOT wild,22,4.08,0.82,55,0.99,0.47,0.47
+sales,not hot + second jump,29,2.37,0.83,69,0.46,0.13,0.13
+sales,not hot + NOT second jump,61,3.05,1.02,108,4.96,1.52,1.02
+sales,NOT not hot + tailwind,23,16.95,3.09,56,12.71,1.26,1.26
+sales,NOT not hot + NOT well taken,17,22.3,3.96,46,6.46,0.71,0.71
+sales,NOT not hot + profit up,21,20.93,3.88,54,18.22,1.75,1.75
+sales,NOT not hot + NOT margin up,16,13.56,2.64,38,-9.67,-2.25,-2.25
+sales,NOT not hot + NOT good money,15,13.27,1.87,34,2.38,0.18,0.18
+sales,NOT not hot + fund money,17,16.69,2.68,48,4.53,0.57,0.57
+sales,NOT not hot + NOT cheap for sales,18,15.5,2.51,62,10.41,1.15,1.15
+sales,NOT not hot + big,17,25.14,6.01,56,3.95,0.57,0.57
+sales,NOT not hot + much research,15,19.52,3.39,21,15.73,0.81,0.81
+sales,NOT not hot + NOT few new shares,20,17.5,2.85,51,13.86,1.25,1.25
+sales,NOT not hot + SPY above 200 days,28,17.25,3.69,67,10.62,1.24,1.24
+sales,NOT not hot + recipe's best 25,20,18.24,3.05,41,14.37,1.41,1.41
+sales,NOT not hot + on 2+ of our lists,26,18.46,3.73,47,12.25,1.37,1.37
+sales,NOT not hot + wild,26,18.66,3.8,67,12.76,1.47,1.47
+sales,NOT not hot + NOT second jump,16,16.72,2.41,36,3.36,0.31,0.31
+sales,tailwind + beat more than usual,20,16.18,3.02,71,13.83,1.69,1.69
+sales,tailwind + well taken,18,3.67,0.67,43,13.59,1.27,0.67
+sales,tailwind + NOT well taken,50,8.95,2.72,115,5.57,1.32,1.32
+sales,tailwind + profit up,43,10.69,2.74,103,12.58,2.15,2.15
+sales,tailwind + NOT profit up,24,3.55,1.05,54,-0.75,-0.15,-0.15
+sales,tailwind + margin up,31,8.14,1.73,76,16.93,2.14,1.73
+sales,tailwind + NOT margin up,35,8.19,2.4,80,-0.3,-0.09,-0.09
+sales,tailwind + good money,26,12.56,2.54,96,10.03,2.21,2.21
+sales,tailwind + NOT good money,40,5.31,1.57,61,4.8,0.58,0.58
+sales,tailwind + fund money,34,8.14,2.01,114,4.43,1.12,1.12
+sales,tailwind + NOT fund money,34,6.96,1.75,44,16.35,1.48,1.48
+sales,tailwind + NOT cheap for sales,53,7.34,2.31,131,5.93,1.3,1.3
+sales,tailwind + big,36,10.82,3.13,123,2.89,0.82,0.82
+sales,tailwind + NOT big,32,3.87,0.86,35,24.83,1.76,0.86
+sales,tailwind + much research,39,9.81,3.37,67,10.3,1.52,1.52
+sales,tailwind + NOT much research,17,2.81,0.37,70,4.7,0.71,0.37
+sales,tailwind + few new shares,27,1.96,0.6,61,3.72,1.01,0.6
+sales,tailwind + NOT few new shares,40,10.01,2.51,94,11.16,1.68,1.68
+sales,tailwind + SPY above 200 days,65,8.01,2.72,142,6.91,1.49,1.49
+sales,tailwind + recipe's best 25,31,10.32,2.27,73,9.75,1.64,1.64
+sales,tailwind + NOT recipe's best 25,37,5.23,1.49,85,6.03,1.01,1.01
+sales,tailwind + on 2+ of our lists,39,7.94,1.95,61,5.76,0.85,0.85
+sales,tailwind + NOT on 2+ of our lists,29,7.03,1.87,97,9.0,1.66,1.66
+sales,tailwind + wild,56,8.24,2.63,118,11.21,2.02,2.02
+sales,tailwind + second jump,26,10.56,2.61,72,10.24,1.56,1.56
+sales,tailwind + NOT second jump,42,5.69,1.49,86,5.66,1.03,1.03
+sales,NOT tailwind + well taken,20,12.1,2.53,23,-2.24,-0.33,-0.33
+sales,NOT tailwind + NOT well taken,30,-0.59,-0.15,69,2.07,0.58,-0.15
+sales,NOT tailwind + profit up,24,8.28,1.65,43,6.67,1.32,1.32
+sales,NOT tailwind + NOT profit up,26,0.99,0.27,49,-3.99,-1.04,-1.04
+sales,NOT tailwind + margin up,23,4.01,0.75,37,13.95,2.31,0.75
+sales,NOT tailwind + NOT margin up,27,4.9,1.36,55,-7.72,-2.67,-2.67
+sales,NOT tailwind + good money,17,3.62,0.56,37,0.8,0.2,0.2
+sales,NOT tailwind + NOT good money,33,4.94,1.47,55,1.12,0.24,0.24
+sales,NOT tailwind + fund money,32,3.59,0.93,58,-2.78,-0.77,-0.77
+sales,NOT tailwind + NOT fund money,18,6.08,1.14,34,7.42,1.27,1.14
+sales,NOT tailwind + NOT cheap for sales,31,6.28,1.61,78,-2.21,-0.67,-0.67
+sales,NOT tailwind + big,20,9.5,1.92,57,0.7,0.19,0.19
+sales,NOT tailwind + NOT big,30,1.14,0.29,35,1.46,0.25,0.25
+sales,NOT tailwind + much research,29,3.99,1.06,39,-5.07,-1.01,-1.01
+sales,NOT tailwind + few new shares,24,2.95,1.07,34,3.81,0.73,0.73
+sales,NOT tailwind + NOT few new shares,25,6.28,1.11,58,-0.66,-0.17,-0.17
+sales,NOT tailwind + SPY above 200 days,48,5.16,1.61,72,0.91,0.28,0.28
+sales,NOT tailwind + recipe's best 25,21,12.7,2.24,33,2.89,0.49,0.49
+sales,NOT tailwind + NOT recipe's best 25,29,-1.46,-0.47,59,-0.07,-0.02,-0.47
+sales,NOT tailwind + on 2+ of our lists,18,12.43,2.45,26,8.53,1.05,1.05
+sales,NOT tailwind + NOT on 2+ of our lists,32,0.02,0.01,66,-1.98,-0.66,-0.66
+sales,NOT tailwind + wild,38,4.97,1.38,71,0.63,0.16,0.16
+sales,NOT tailwind + second jump,15,0.63,0.23,34,-2.28,-0.43,-0.43
+sales,NOT tailwind + NOT second jump,35,6.14,1.43,58,2.91,0.74,0.74
+sales,beat more than usual + NOT well taken,23,11.18,2.09,81,4.59,0.85,0.85
+sales,beat more than usual + profit up,19,14.04,2.34,68,20.79,2.44,2.34
+sales,beat more than usual + NOT margin up,19,8.14,1.93,65,-2.4,-0.66,-0.66
+sales,beat more than usual + good money,16,13.11,1.98,58,11.25,1.61,1.61
+sales,beat more than usual + NOT good money,17,7.0,1.56,51,6.24,0.68,0.68
+sales,beat more than usual + fund money,20,10.31,2.31,80,4.83,0.88,0.88
+sales,beat more than usual + NOT cheap for sales,29,9.54,2.57,96,6.81,1.12,1.12
+sales,beat more than usual + big,18,13.67,2.64,85,3.33,0.68,0.68
+sales,beat more than usual + NOT big,15,5.51,0.92,24,28.66,1.54,0.92
+sales,beat more than usual + much research,21,11.21,2.42,44,9.16,0.94,0.94
+sales,beat more than usual + few new shares,19,2.82,1.01,42,0.41,0.11,0.11
+sales,beat more than usual + SPY above 200 days,33,9.96,2.49,92,8.59,1.32,1.32
+sales,beat more than usual + recipe's best 25,18,15.09,2.45,59,12.05,1.67,1.67
+sales,beat more than usual + NOT recipe's best 25,15,3.8,0.9,50,5.19,0.57,0.57
+sales,beat more than usual + on 2+ of our lists,19,11.72,2.01,46,14.06,1.52,1.52
+sales,beat more than usual + wild,24,12.45,2.62,86,12.13,1.7,1.7
+sales,beat more than usual + NOT second jump,19,11.5,1.97,48,10.25,1.2,1.2
+sales,NOT beat more than usual + SPY above 200 days,18,1.86,0.57,24,-3.04,-0.6,-0.6
+sales,NOT beat more than usual + NOT recipe's best 25,17,0.32,0.1,25,0.15,0.03,0.03
+sales,NOT beat more than usual + wild,19,0.86,0.26,25,-1.23,-0.24,-0.24
+sales,NOT beat more than usual + second jump,18,0.24,0.07,21,2.32,0.44,0.07
+sales,well taken + profit up,19,11.81,1.93,38,17.45,1.45,1.45
+sales,well taken + NOT profit up,19,4.41,1.12,28,-4.66,-0.92,-0.92
+sales,well taken + NOT margin up,24,4.64,1.41,33,-1.65,-0.27,-0.27
+sales,well taken + NOT good money,25,9.29,2.27,37,8.27,0.68,0.68
+sales,well taken + fund money,21,6.96,1.49,45,1.08,0.19,0.19
+sales,well taken + NOT fund money,17,9.52,1.63,21,23.06,1.2,1.2
+sales,well taken + NOT cheap for sales,25,6.04,1.21,55,3.77,0.47,0.47
+sales,well taken + big,18,17.68,4.04,47,-0.6,-0.13,-0.13
+sales,well taken + NOT big,20,-0.51,-0.1,19,29.51,1.34,-0.1
+sales,well taken + much research,22,10.79,2.79,31,15.63,1.14,1.14
+sales,well taken + few new shares,16,4.64,1.03,17,16.77,1.86,1.03
+sales,well taken + NOT few new shares,22,10.63,1.97,48,5.64,0.59,0.59
+sales,well taken + SPY above 200 days,36,8.74,2.26,56,9.99,1.17,1.17
+sales,well taken + recipe's best 25,15,16.08,2.36,29,10.13,1.37,1.37
+sales,well taken + NOT recipe's best 25,23,2.9,0.77,37,6.46,0.55,0.55
+sales,well taken + on 2+ of our lists,20,9.2,1.54,25,3.14,0.47,0.47
+sales,well taken + NOT on 2+ of our lists,18,6.9,1.72,41,11.08,0.99,0.99
+sales,well taken + wild,34,6.7,1.76,59,9.3,1.13,1.13
+sales,well taken + NOT second jump,24,9.36,1.74,37,-0.88,-0.16,-0.16
+sales,NOT well taken + profit up,48,9.04,2.54,108,8.52,2.07,2.07
+sales,NOT well taken + NOT profit up,31,0.88,0.27,75,-1.41,-0.35,-0.35
+sales,NOT well taken + margin up,40,3.69,0.98,80,15.19,2.6,0.98
+sales,NOT well taken + NOT margin up,38,8.09,2.33,102,-3.87,-1.61,-1.61
+sales,NOT well taken + good money,30,10.41,2.19,104,7.36,1.82,1.82
+sales,NOT well taken + NOT good money,48,2.98,1.03,79,0.62,0.14,0.14
+sales,NOT well taken + fund money,45,5.46,1.56,127,2.33,0.69,0.69
+sales,NOT well taken + NOT fund money,35,5.26,1.4,57,8.56,1.45,1.4
+sales,NOT well taken + cheap for sales,19,1.19,0.2,29,14.37,1.72,0.2
+sales,NOT well taken + NOT cheap for sales,59,7.33,2.61,154,2.58,0.82,0.82
+sales,NOT well taken + big,38,6.88,1.96,133,3.18,0.99,0.99
+sales,NOT well taken + NOT big,42,4.01,1.08,51,7.05,1.07,1.07
+sales,NOT well taken + much research,46,5.67,1.96,75,0.1,0.03,0.03
+sales,NOT well taken + NOT much research,18,8.47,1.25,79,8.68,1.46,1.25
+sales,NOT well taken + few new shares,35,1.42,0.6,78,0.92,0.31,0.31
+sales,NOT well taken + NOT few new shares,43,7.53,1.83,104,7.12,1.52,1.52
+sales,NOT well taken + SPY above 200 days,77,5.89,2.24,158,3.08,0.96,0.96
+sales,NOT well taken + recipe's best 25,37,9.33,2.28,77,6.67,1.2,1.2
+sales,NOT well taken + NOT recipe's best 25,43,1.96,0.63,107,2.52,0.8,0.63
+sales,NOT well taken + on 2+ of our lists,37,9.45,2.51,62,7.98,1.15,1.15
+sales,NOT well taken + NOT on 2+ of our lists,43,1.87,0.55,122,2.37,0.87,0.55
+sales,NOT well taken + wild,60,7.05,2.33,130,6.3,1.55,1.55
+sales,NOT well taken + NOT wild,20,0.35,0.08,54,-0.66,-0.29,-0.29
+sales,NOT well taken + second jump,27,7.43,1.93,77,1.23,0.38,0.38
+sales,NOT well taken + NOT second jump,53,4.32,1.3,107,6.44,1.42,1.3
+sales,profit up + margin up,42,8.4,2.01,92,18.1,2.83,2.01
+sales,profit up + NOT margin up,25,12.23,2.82,53,-1.43,-0.34,-0.34
+sales,profit up + good money,33,12.3,2.61,94,10.2,2.19,2.19
+sales,profit up + NOT good money,34,7.43,1.87,52,12.0,1.34,1.34
+sales,profit up + fund money,37,12.96,3.18,107,8.27,1.96,1.96
+sales,profit up + NOT fund money,30,5.97,1.29,39,17.89,1.54,1.29
+sales,profit up + cheap for sales,16,6.76,1.1,21,20.21,1.64,1.1
+sales,profit up + NOT cheap for sales,51,10.79,3.03,125,9.27,1.98,1.98
+sales,profit up + big,34,14.86,4.36,115,7.61,2.0,2.0
+sales,profit up + NOT big,33,4.64,0.92,31,22.84,1.54,0.92
+sales,profit up + much research,33,10.62,2.81,66,12.35,1.8,1.8
+sales,profit up + NOT much research,23,8.9,1.44,59,10.06,1.39,1.39
+sales,profit up + few new shares,27,3.19,0.96,56,5.7,1.44,0.96
+sales,profit up + NOT few new shares,38,13.57,2.96,88,14.6,2.15,2.15
+sales,profit up + SPY above 200 days,64,10.4,3.24,128,10.68,2.2,2.2
+sales,profit up + recipe's best 25,35,14.51,3.34,72,12.71,2.04,2.04
+sales,profit up + NOT recipe's best 25,32,4.7,1.12,74,9.03,1.46,1.12
+sales,profit up + on 2+ of our lists,41,11.76,2.96,62,12.79,1.83,1.83
+sales,profit up + NOT on 2+ of our lists,26,6.77,1.4,84,9.41,1.67,1.4
+sales,profit up + wild,54,9.78,2.87,108,14.65,2.52,2.52
+sales,profit up + second jump,24,13.14,3.18,72,12.87,1.93,1.93
+sales,profit up + NOT second jump,43,7.98,1.9,74,8.87,1.55,1.55
+sales,NOT profit up + NOT margin up,37,3.06,1.09,82,-4.55,-1.68,-1.68
+sales,NOT profit up + NOT good money,39,3.15,1.12,64,-4.21,-0.88,-0.88
+sales,NOT profit up + fund money,28,-2.0,-0.68,65,-8.33,-2.84,-2.84
+sales,NOT profit up + NOT fund money,22,7.59,1.85,38,8.03,1.15,1.15
+sales,NOT profit up + cheap for sales,16,4.46,0.81,19,16.71,1.79,0.81
+sales,NOT profit up + NOT cheap for sales,33,1.02,0.37,84,-6.59,-2.05,-2.05
+sales,NOT profit up + big,21,5.04,1.12,64,-7.01,-2.49,-2.49
+sales,NOT profit up + NOT big,29,0.18,0.06,39,5.44,0.77,0.06
+sales,NOT profit up + much research,35,4.22,1.54,40,-8.08,-1.72,-1.72
+sales,NOT profit up + few new shares,24,1.57,0.58,39,0.97,0.21,0.21
+sales,NOT profit up + NOT few new shares,26,2.82,0.67,64,-4.28,-0.97,-0.97
+sales,NOT profit up + SPY above 200 days,48,2.79,1.08,85,-3.41,-0.96,-0.96
+sales,NOT profit up + recipe's best 25,17,4.63,0.8,34,-3.16,-0.74,-0.74
+sales,NOT profit up + NOT recipe's best 25,33,0.98,0.41,69,-1.87,-0.42,-0.42
+sales,NOT profit up + on 2+ of our lists,16,3.2,0.64,25,-8.79,-1.61,-1.61
+sales,NOT profit up + NOT on 2+ of our lists,34,1.76,0.61,78,-0.21,-0.05,-0.05
+sales,NOT profit up + wild,40,3.06,1.0,80,-2.29,-0.56,-0.56
+sales,NOT profit up + second jump,17,-1.83,-0.77,33,-7.15,-1.77,-1.77
+sales,NOT profit up + NOT second jump,33,4.31,1.2,70,-0.0,-0.0,-0.0
+sales,margin up + good money,24,6.24,1.1,67,15.38,2.48,1.1
+sales,margin up + NOT good money,30,6.49,1.45,46,16.79,1.58,1.45
+sales,margin up + fund money,32,8.48,1.79,75,9.43,1.69,1.69
+sales,margin up + NOT fund money,22,3.32,0.63,38,28.83,2.3,0.63
+sales,margin up + NOT cheap for sales,41,7.9,2.03,95,13.38,2.14,2.03
+sales,margin up + big,25,13.03,3.24,81,10.97,2.11,2.11
+sales,margin up + NOT big,29,0.64,0.12,32,28.57,1.92,0.12
+sales,margin up + much research,28,8.4,2.05,48,16.07,1.76,1.76
+sales,margin up + NOT much research,16,1.46,0.18,51,19.38,2.15,0.18
+sales,margin up + few new shares,21,2.28,0.56,41,11.42,2.07,0.56
+sales,margin up + NOT few new shares,31,7.74,1.49,70,19.36,2.27,1.49
+sales,margin up + SPY above 200 days,52,6.66,1.82,102,14.71,2.42,1.82
+sales,margin up + recipe's best 25,23,13.11,2.17,48,20.63,2.32,2.17
+sales,margin up + NOT recipe's best 25,31,1.39,0.34,65,12.5,1.71,0.34
+sales,margin up + on 2+ of our lists,26,9.42,1.78,43,22.38,2.4,1.78
+sales,margin up + NOT on 2+ of our lists,28,3.56,0.76,70,12.01,1.69,0.76
+sales,margin up + wild,41,4.79,1.18,89,20.02,2.83,1.18
+sales,margin up + second jump,19,11.51,2.31,48,20.34,2.14,2.14
+sales,margin up + NOT second jump,35,3.59,0.77,65,12.72,1.85,0.77
+sales,NOT margin up + good money,19,12.55,2.31,65,-0.49,-0.18,-0.18
+sales,NOT margin up + NOT good money,43,4.2,1.62,70,-5.97,-1.61,-1.61
+sales,NOT margin up + fund money,33,4.6,1.53,96,-3.71,-1.37,-1.37
+sales,NOT margin up + NOT fund money,29,9.21,2.29,39,-2.38,-0.52,-0.52
+sales,NOT margin up + cheap for sales,19,8.37,1.98,21,10.36,1.08,1.08
+sales,NOT margin up + NOT cheap for sales,43,6.05,1.97,114,-5.85,-2.85,-2.85
+sales,NOT margin up + big,30,9.51,2.47,97,-4.69,-2.13,-2.13
+sales,NOT margin up + NOT big,32,4.18,1.33,38,0.16,0.03,0.03
+sales,NOT margin up + much research,40,6.57,2.38,58,-4.82,-1.3,-1.3
+sales,NOT margin up + few new shares,30,2.53,1.08,53,-1.97,-0.64,-0.64
+sales,NOT margin up + NOT few new shares,32,10.72,2.56,82,-4.2,-1.27,-1.27
+sales,NOT margin up + SPY above 200 days,59,7.58,2.96,110,-3.79,-1.43,-1.43
+sales,NOT margin up + recipe's best 25,29,9.83,2.36,58,-3.15,-1.03,-1.03
+sales,NOT margin up + NOT recipe's best 25,33,4.06,1.43,77,-3.46,-1.02,-1.02
+sales,NOT margin up + on 2+ of our lists,31,9.31,2.36,44,-8.84,-2.2,-2.2
+sales,NOT margin up + NOT on 2+ of our lists,31,4.21,1.41,91,-0.66,-0.23,-0.23
+sales,NOT margin up + wild,53,8.56,3.07,98,-3.84,-1.26,-1.26
+sales,NOT margin up + second jump,22,2.97,1.03,57,-5.01,-1.6,-1.6
+sales,NOT margin up + NOT second jump,40,8.84,2.54,78,-2.1,-0.63,-0.63
+sales,good money + fund money,27,10.52,2.14,99,7.73,1.84,1.84
+sales,good money + NOT fund money,16,6.51,0.96,34,6.68,1.13,0.96
+sales,good money + NOT cheap for sales,36,10.49,2.34,119,5.15,1.51,1.51
+sales,good money + big,27,12.71,2.82,108,7.56,1.96,1.96
+sales,good money + NOT big,16,2.81,0.38,25,7.04,0.89,0.38
+sales,good money + much research,21,6.09,1.2,46,4.55,1.08,1.08
+sales,good money + NOT much research,17,17.58,2.59,63,10.82,1.68,1.68
+sales,good money + few new shares,21,1.83,0.45,68,3.75,1.12,0.45
+sales,good money + NOT few new shares,22,15.9,2.46,64,11.49,1.84,1.84
+sales,good money + SPY above 200 days,40,10.66,2.55,110,8.06,2.03,2.03
+sales,good money + recipe's best 25,24,17.51,3.63,70,14.17,2.34,2.34
+sales,good money + NOT recipe's best 25,19,-1.69,-0.29,63,-0.0,-0.0,-0.29
+sales,good money + on 2+ of our lists,26,10.83,2.29,49,15.38,1.92,1.92
+sales,good money + NOT on 2+ of our lists,17,6.27,0.89,84,2.84,1.02,0.89
+sales,good money + wild,32,8.68,1.78,86,11.84,2.32,1.78
+sales,good money + NOT second jump,29,10.61,2.05,77,6.91,1.4,1.4
+sales,NOT good money + fund money,38,3.66,1.15,73,-5.77,-1.59,-1.59
+sales,NOT good money + NOT fund money,35,6.74,1.89,43,18.04,1.6,1.6
+sales,NOT good money + cheap for sales,25,6.76,1.42,26,13.94,1.56,1.42
+sales,NOT good money + NOT cheap for sales,48,4.3,1.62,90,-0.09,-0.02,-0.02
+sales,NOT good money + big,28,9.57,2.88,71,-5.49,-1.71,-1.71
+sales,NOT good money + NOT big,45,2.38,0.74,45,16.54,1.48,0.74
+sales,NOT good money + much research,47,7.88,3.12,60,4.71,0.61,0.61
+sales,NOT good money + few new shares,30,2.85,1.23,27,3.77,0.59,0.59
+sales,NOT good money + NOT few new shares,41,5.69,1.56,88,3.13,0.51,0.51
+sales,NOT good money + SPY above 200 days,71,5.17,2.11,103,1.85,0.35,0.35
+sales,NOT good money + recipe's best 25,28,5.94,1.21,36,-5.13,-0.92,-0.92
+sales,NOT good money + NOT recipe's best 25,45,4.64,1.94,80,6.74,1.03,1.03
+sales,NOT good money + on 2+ of our lists,31,8.12,1.85,38,-4.75,-0.8,-0.8
+sales,NOT good money + NOT on 2+ of our lists,42,2.94,1.16,78,6.86,1.04,1.04
+sales,NOT good money + wild,62,6.01,2.34,102,3.73,0.68,0.68
+sales,NOT good money + second jump,27,7.55,2.44,49,4.71,0.53,0.53
+sales,NOT good money + NOT second jump,46,3.73,1.12,67,1.85,0.34,0.34
+sales,fund money + NOT cheap for sales,51,6.93,2.13,153,-0.1,-0.03,-0.03
+sales,fund money + big,46,9.55,3.13,162,2.06,0.71,0.71
+sales,fund money + much research,41,6.02,2.05,75,1.59,0.45,0.45
+sales,fund money + NOT much research,15,7.37,0.93,70,0.57,0.1,0.1
+sales,fund money + few new shares,30,3.32,1.2,67,5.11,1.5,1.2
+sales,fund money + NOT few new shares,34,6.94,1.51,103,0.22,0.05,0.05
+sales,fund money + SPY above 200 days,62,6.62,2.24,145,1.38,0.43,0.43
+sales,fund money + recipe's best 25,40,10.31,2.67,101,4.62,1.07,1.07
+sales,fund money + NOT recipe's best 25,26,-0.78,-0.22,71,-1.73,-0.51,-0.51
+sales,fund money + on 2+ of our lists,36,9.34,2.47,74,3.98,0.72,0.72
+sales,fund money + NOT on 2+ of our lists,30,1.85,0.45,98,0.51,0.17,0.17
+sales,fund money + wild,48,5.28,1.59,125,2.62,0.67,0.67
+sales,fund money + NOT wild,18,7.69,1.47,47,0.36,0.15,0.15
+sales,fund money + second jump,27,7.48,2.05,81,2.23,0.61,0.61
+sales,fund money + NOT second jump,39,4.87,1.21,91,1.8,0.4,0.4
+sales,NOT fund money + cheap for sales,18,6.09,1.0,21,18.2,1.61,1.0
+sales,NOT fund money + NOT cheap for sales,33,6.99,1.86,56,11.08,1.32,1.32
+sales,NOT fund money + NOT big,42,4.89,1.41,60,15.17,1.77,1.41
+sales,NOT fund money + much research,27,9.31,2.44,31,12.03,0.88,0.88
+sales,NOT fund money + NOT much research,15,2.93,0.41,37,14.56,1.74,0.41
+sales,NOT fund money + few new shares,21,1.16,0.34,28,0.52,0.09,0.09
+sales,NOT fund money + NOT few new shares,31,10.38,2.21,49,20.17,2.01,2.01
+sales,NOT fund money + SPY above 200 days,51,7.02,2.17,69,12.25,1.64,1.64
+sales,NOT fund money + NOT recipe's best 25,40,4.29,1.33,73,8.65,1.28,1.28
+sales,NOT fund money + NOT on 2+ of our lists,31,4.81,1.36,65,10.66,1.43,1.36
+sales,NOT fund money + wild,46,8.63,2.56,64,16.26,2.01,2.01
+sales,NOT fund money + NOT second jump,38,6.95,1.72,53,9.3,1.47,1.47
+sales,cheap for sales + NOT big,23,1.75,0.34,23,23.07,1.99,0.34
+sales,cheap for sales + much research,20,13.5,2.74,22,9.74,1.08,1.08
+sales,cheap for sales + NOT few new shares,19,5.47,0.86,24,21.65,2.07,0.86
+sales,cheap for sales + SPY above 200 days,30,6.44,1.48,34,18.99,2.2,1.48
+sales,cheap for sales + NOT recipe's best 25,18,-0.98,-0.24,29,13.67,1.68,-0.24
+sales,cheap for sales + NOT on 2+ of our lists,17,-2.76,-0.58,27,22.2,2.37,-0.58
+sales,cheap for sales + wild,29,7.08,1.67,32,21.2,2.2,1.67
+sales,cheap for sales + NOT second jump,22,7.53,1.29,28,20.42,2.11,1.29
+sales,NOT cheap for sales + big,46,10.26,3.25,162,1.33,0.47,0.47
+sales,NOT cheap for sales + NOT big,38,2.95,0.78,47,8.29,0.83,0.78
+sales,NOT cheap for sales + much research,48,4.75,1.89,84,3.31,0.61,0.61
+sales,NOT cheap for sales + NOT much research,24,9.84,1.59,95,3.02,0.63,0.63
+sales,NOT cheap for sales + few new shares,39,1.14,0.47,80,1.4,0.52,0.47
+sales,NOT cheap for sales + NOT few new shares,44,10.89,2.8,128,3.84,0.8,0.8
+sales,NOT cheap for sales + SPY above 200 days,81,7.41,2.93,179,2.41,0.69,0.69
+sales,NOT cheap for sales + recipe's best 25,38,10.25,2.54,95,4.87,1.09,1.09
+sales,NOT cheap for sales + NOT recipe's best 25,46,4.23,1.42,114,1.25,0.29,0.29
+sales,NOT cheap for sales + on 2+ of our lists,42,7.31,1.95,74,5.82,1.01,1.01
+sales,NOT cheap for sales + NOT on 2+ of our lists,42,6.59,2.06,135,1.29,0.35,0.35
+sales,NOT cheap for sales + wild,65,6.85,2.4,156,4.62,1.12,1.12
+sales,NOT cheap for sales + NOT wild,19,7.3,1.51,53,-2.18,-0.95,-0.95
+sales,NOT cheap for sales + second jump,31,8.71,2.4,93,5.6,1.08,1.08
+sales,NOT cheap for sales + NOT second jump,53,5.92,1.81,116,0.73,0.19,0.19
+sales,big + much research,36,9.55,2.98,76,3.67,1.07,1.07
+sales,big + few new shares,27,2.48,0.83,73,6.13,1.89,0.83
+sales,big + NOT few new shares,29,17.68,4.1,105,-0.22,-0.05,-0.05
+sales,big + SPY above 200 days,53,11.25,3.84,153,1.26,0.43,0.43
+sales,big + recipe's best 25,40,13.83,4.01,104,5.21,1.23,1.23
+sales,big + NOT recipe's best 25,16,1.66,0.39,76,-1.93,-0.76,-0.76
+sales,big + on 2+ of our lists,39,12.92,3.83,81,5.06,0.98,0.98
+sales,big + NOT on 2+ of our lists,17,4.45,0.89,99,-0.14,-0.06,-0.06
+sales,big + wild,41,12.65,3.82,132,2.87,0.8,0.8
+sales,big + NOT wild,15,4.09,0.78,48,0.35,0.15,0.15
+sales,big + second jump,20,11.22,2.67,83,3.06,0.88,0.88
+sales,big + NOT second jump,36,9.87,2.63,97,1.46,0.36,0.36
+sales,NOT big + much research,32,4.82,1.43,30,7.11,0.5,0.5
+sales,NOT big + NOT much research,19,-3.24,-0.49,28,18.99,1.78,-0.49
+sales,NOT big + few new shares,24,2.37,0.75,22,-4.11,-0.58,-0.58
+sales,NOT big + NOT few new shares,36,1.25,0.28,47,22.0,2.03,0.28
+sales,NOT big + SPY above 200 days,60,2.86,0.92,61,13.99,1.61,0.92
+sales,NOT big + NOT recipe's best 25,50,2.49,0.86,68,9.63,1.28,0.86
+sales,NOT big + NOT on 2+ of our lists,44,2.93,0.91,64,11.83,1.5,0.91
+sales,NOT big + wild,53,2.49,0.78,57,17.35,1.85,0.78
+sales,NOT big + second jump,21,2.85,0.78,23,17.64,0.98,0.78
+sales,NOT big + NOT second jump,41,2.4,0.58,47,10.95,1.47,0.58
+sales,much research + few new shares,33,3.53,1.71,44,3.96,0.83,0.83
+sales,much research + NOT few new shares,35,10.91,2.71,60,5.65,0.75,0.75
+sales,much research + SPY above 200 days,66,7.75,3.24,88,5.04,0.92,0.92
+sales,much research + recipe's best 25,32,14.09,3.57,52,4.0,0.95,0.95
+sales,much research + NOT recipe's best 25,36,1.31,0.58,54,5.26,0.63,0.58
+sales,much research + on 2+ of our lists,35,9.61,2.77,43,0.35,0.08,0.08
+sales,much research + NOT on 2+ of our lists,33,4.9,1.6,63,7.57,1.03,1.03
+sales,much research + wild,58,7.55,2.99,82,5.65,0.94,0.94
+sales,much research + second jump,26,4.75,2.31,47,10.54,1.13,1.13
+sales,much research + NOT second jump,42,8.92,2.51,59,-0.05,-0.01,-0.01
+sales,NOT much research + NOT few new shares,23,7.08,1.13,78,6.33,1.04,1.04
+sales,NOT much research + SPY above 200 days,29,5.5,0.99,98,3.94,0.81,0.81
+sales,NOT much research + recipe's best 25,15,10.31,1.22,45,11.96,1.29,1.22
+sales,NOT much research + NOT recipe's best 25,15,-0.01,-0.0,62,0.64,0.14,-0.0
+sales,NOT much research + on 2+ of our lists,18,8.24,1.13,42,14.44,1.46,1.13
+sales,NOT much research + wild,24,6.04,0.93,89,7.93,1.41,0.93
+sales,NOT much research + NOT second jump,22,4.03,0.62,62,5.95,0.84,0.62
+sales,few new shares + SPY above 200 days,49,3.0,1.37,76,3.82,1.17,1.17
+sales,few new shares + recipe's best 25,25,1.92,0.59,45,11.03,2.33,0.59
+sales,few new shares + NOT recipe's best 25,26,2.92,1.01,50,-2.79,-0.78,-0.78
+sales,few new shares + on 2+ of our lists,29,1.51,0.45,31,4.47,0.83,0.45
+sales,few new shares + NOT on 2+ of our lists,22,3.65,1.49,64,3.41,0.94,0.94
+sales,few new shares + wild,39,2.81,1.1,54,5.92,1.23,1.1
+sales,few new shares + second jump,18,0.86,0.32,40,2.66,0.52,0.32
+sales,few new shares + NOT second jump,33,3.29,1.1,55,4.55,1.26,1.1
+sales,NOT few new shares + SPY above 200 days,62,9.11,2.66,135,5.98,1.24,1.24
+sales,NOT few new shares + recipe's best 25,27,19.95,3.53,60,5.16,0.72,0.72
+sales,NOT few new shares + NOT recipe's best 25,38,0.5,0.15,92,7.63,1.35,0.15
+sales,NOT few new shares + on 2+ of our lists,28,17.49,3.38,55,7.86,1.0,1.0
+sales,NOT few new shares + NOT on 2+ of our lists,37,1.83,0.47,97,5.96,1.12,0.47
+sales,NOT few new shares + wild,54,10.08,2.78,133,8.29,1.65,1.65
+sales,NOT few new shares + second jump,21,10.11,2.43,63,9.61,1.31,1.31
+sales,NOT few new shares + NOT second jump,44,7.85,1.77,89,4.56,0.83,0.83
+sales,SPY above 200 days + recipe's best 25,49,12.31,3.34,90,8.4,1.66,1.66
+sales,SPY above 200 days + NOT recipe's best 25,64,2.57,1.03,124,2.34,0.55,0.55
+sales,SPY above 200 days + on 2+ of our lists,56,9.61,2.94,74,6.96,1.19,1.19
+sales,SPY above 200 days + NOT on 2+ of our lists,57,4.03,1.42,140,3.79,0.97,0.97
+sales,SPY above 200 days + wild,89,7.65,3.1,167,6.24,1.51,1.51
+sales,SPY above 200 days + NOT wild,24,3.65,0.8,47,0.08,0.04,0.04
+sales,SPY above 200 days + second jump,38,8.4,2.86,91,6.14,1.14,1.14
+sales,SPY above 200 days + NOT second jump,75,5.99,2.05,123,3.96,0.98,0.98
+sales,recipe's best 25 + on 2+ of our lists,44,10.79,2.93,65,10.38,1.56,1.56
+sales,recipe's best 25 + wild,40,12.31,2.89,80,9.38,1.61,1.61
+sales,recipe's best 25 + NOT second jump,38,11.86,2.67,54,6.81,0.95,0.95
+sales,NOT recipe's best 25 + NOT on 2+ of our lists,53,1.75,0.68,122,5.0,1.15,0.68
+sales,NOT recipe's best 25 + wild,54,2.93,1.16,109,5.66,1.14,1.14
+sales,NOT recipe's best 25 + second jump,27,5.49,1.64,54,4.07,0.52,0.52
+sales,NOT recipe's best 25 + NOT second jump,39,0.08,0.02,90,3.21,0.81,0.02
+sales,on 2+ of our lists + wild,47,10.63,2.85,72,8.92,1.42,1.42
+sales,on 2+ of our lists + second jump,21,11.45,2.74,51,1.47,0.3,0.3
+sales,on 2+ of our lists + NOT second jump,36,8.14,1.82,36,13.83,1.3,1.3
+sales,NOT on 2+ of our lists + wild,47,3.21,1.13,117,6.2,1.31,1.13
+sales,NOT on 2+ of our lists + second jump,20,2.18,0.61,55,10.63,1.33,0.61
+sales,NOT on 2+ of our lists + NOT second jump,41,3.92,1.09,108,1.46,0.44,0.44
+sales,wild + second jump,34,5.99,2.03,84,8.55,1.43,1.43
+sales,wild + NOT second jump,60,7.44,2.24,105,6.19,1.27,1.27
+sales,NOT wild + NOT second jump,17,0.42,0.08,39,0.16,0.06,0.06
+forecast,alone,42,2.08,0.74,88,20.07,3.47,0.74
+forecast,above 200 days,35,2.77,0.87,71,22.61,3.38,0.87
+forecast,ahead of SPY 6 months,29,2.0,0.56,58,24.29,3.07,0.56
+forecast,not hot,35,1.35,0.42,62,14.5,2.67,0.42
+forecast,tailwind,27,4.28,1.26,59,21.52,2.81,1.26
+forecast,NOT tailwind,15,-1.88,-0.4,29,17.11,2.13,-0.4
+forecast,beat more than usual,26,4.28,1.41,51,13.69,1.83,1.41
+forecast,NOT well taken,32,1.71,0.52,67,19.8,3.1,0.52
+forecast,profit up,16,-1.64,-0.32,47,29.53,3.25,-0.32
+forecast,NOT profit up,26,4.37,1.37,41,9.22,1.46,1.37
+forecast,margin up,17,-0.4,-0.08,41,35.52,3.45,-0.08
+forecast,NOT margin up,25,3.77,1.28,47,6.59,1.25,1.25
+forecast,good money,21,0.29,0.07,46,31.77,3.38,0.07
+forecast,NOT good money,21,3.87,0.97,42,7.25,1.27,0.97
+forecast,fund money,28,-1.76,-0.54,64,24.64,3.29,-0.54
+forecast,NOT cheap for sales,35,1.54,0.5,70,16.58,2.81,0.5
+forecast,big,26,2.51,0.71,68,25.09,3.58,0.71
+forecast,NOT big,16,1.38,0.3,20,3.0,0.39,0.3
+forecast,much research,23,3.21,0.85,39,13.81,1.85,0.85
+forecast,few new shares,17,-0.71,-0.18,40,21.03,2.77,-0.18
+forecast,NOT few new shares,24,5.35,1.45,48,19.27,2.27,1.45
+forecast,SPY above 200 days,40,2.07,0.71,80,20.01,3.28,0.71
+forecast,recipe's best 25,16,1.67,0.34,43,36.39,3.68,0.34
+forecast,NOT recipe's best 25,26,2.33,0.69,45,4.47,0.86,0.69
+forecast,NOT on 2+ of our lists,28,2.45,0.67,49,12.78,2.0,0.67
+forecast,wild,33,1.53,0.49,73,24.26,3.57,0.49
+forecast,NOT second jump,31,0.05,0.01,59,15.72,2.35,0.01
+forecast,above 200 days + ahead of SPY 6 months,28,1.64,0.45,56,25.61,3.15,0.45
+forecast,above 200 days + not hot,28,2.03,0.54,45,16.41,2.58,0.54
+forecast,above 200 days + tailwind,23,4.95,1.28,53,24.31,2.91,1.28
+forecast,above 200 days + beat more than usual,23,3.55,1.05,46,16.34,2.03,1.05
+forecast,above 200 days + NOT well taken,27,1.37,0.36,52,21.1,2.77,0.36
+forecast,above 200 days + NOT profit up,21,5.3,1.49,32,8.89,1.44,1.44
+forecast,above 200 days + margin up,15,0.34,0.06,35,38.73,3.32,0.06
+forecast,above 200 days + NOT margin up,20,4.6,1.43,36,6.94,1.25,1.25
+forecast,above 200 days + good money,18,-0.7,-0.16,38,33.92,3.08,-0.16
+forecast,above 200 days + NOT good money,17,6.45,1.5,33,9.6,1.6,1.5
+forecast,above 200 days + fund money,23,-1.76,-0.47,53,26.61,3.16,-0.47
+forecast,above 200 days + NOT cheap for sales,30,2.1,0.6,57,17.15,2.59,0.6
+forecast,above 200 days + big,22,4.28,1.13,59,24.36,3.15,1.13
+forecast,above 200 days + much research,20,4.22,0.99,33,20.21,2.46,0.99
+forecast,above 200 days + few new shares,16,-0.96,-0.23,31,28.01,3.11,-0.23
+forecast,above 200 days + NOT few new shares,19,5.91,1.31,40,18.43,1.93,1.31
+forecast,above 200 days + SPY above 200 days,34,3.07,0.94,67,23.29,3.37,0.94
+forecast,above 200 days + NOT recipe's best 25,21,3.19,0.82,30,4.98,0.83,0.82
+forecast,above 200 days + NOT on 2+ of our lists,23,2.88,0.69,33,13.14,1.65,0.69
+forecast,above 200 days + wild,27,2.35,0.66,59,27.41,3.5,0.66
+forecast,above 200 days + NOT second jump,26,0.61,0.16,48,15.58,2.06,0.16
+forecast,ahead of SPY 6 months + not hot,22,0.82,0.19,32,16.94,2.08,0.19
+forecast,ahead of SPY 6 months + tailwind,22,4.99,1.24,48,27.44,3.02,1.24
+forecast,ahead of SPY 6 months + beat more than usual,19,2.2,0.62,36,21.43,2.13,0.62
+forecast,ahead of SPY 6 months + NOT well taken,23,1.16,0.26,39,23.86,2.49,0.26
+forecast,ahead of SPY 6 months + NOT profit up,17,6.88,1.67,24,4.89,0.73,0.73
+forecast,ahead of SPY 6 months + NOT margin up,16,6.11,1.64,28,3.22,0.55,0.55
+forecast,ahead of SPY 6 months + good money,15,-1.55,-0.3,34,37.7,3.11,-0.3
+forecast,ahead of SPY 6 months + fund money,19,-2.21,-0.51,42,30.36,2.98,-0.51
+forecast,ahead of SPY 6 months + NOT cheap for sales,28,2.22,0.61,46,19.36,2.39,0.61
+forecast,ahead of SPY 6 months + big,18,2.54,0.62,48,27.58,3.03,0.62
+forecast,ahead of SPY 6 months + much research,15,1.47,0.29,28,17.78,1.98,0.29
+forecast,ahead of SPY 6 months + NOT few new shares,16,4.62,0.96,34,20.85,1.87,0.96
+forecast,ahead of SPY 6 months + SPY above 200 days,27,1.98,0.52,53,25.61,3.04,0.52
+forecast,ahead of SPY 6 months + NOT recipe's best 25,15,3.59,0.69,22,-1.78,-0.3,-0.3
+forecast,ahead of SPY 6 months + NOT on 2+ of our lists,18,3.62,0.69,22,16.44,1.41,0.69
+forecast,ahead of SPY 6 months + wild,22,0.62,0.16,50,28.64,3.2,0.16
+forecast,ahead of SPY 6 months + NOT second jump,22,0.26,0.06,36,15.92,1.67,0.06
+forecast,not hot + tailwind,21,3.39,0.84,36,13.66,1.88,0.84
+forecast,not hot + beat more than usual,21,4.64,1.28,30,-0.01,-0.0,-0.0
+forecast,not hot + NOT well taken,28,0.65,0.18,51,12.73,2.81,0.18
+forecast,not hot + NOT profit up,24,4.71,1.37,32,11.21,1.5,1.37
+forecast,not hot + NOT margin up,21,3.13,0.98,36,8.88,1.42,0.98
+forecast,not hot + good money,19,0.2,0.05,28,20.99,2.24,0.05
+forecast,not hot + NOT good money,16,2.73,0.57,34,9.15,1.52,0.57
+forecast,not hot + fund money,26,-1.99,-0.57,46,16.9,2.38,-0.57
+forecast,not hot + NOT cheap for sales,29,0.34,0.1,47,10.39,2.29,0.1
+forecast,not hot + big,22,1.67,0.42,45,19.75,2.85,0.42
+forecast,not hot + much research,18,3.44,0.73,35,16.11,1.96,0.73
+forecast,not hot + NOT few new shares,20,4.69,1.14,32,6.25,1.16,1.14
+forecast,not hot + SPY above 200 days,33,1.3,0.38,56,14.5,2.56,0.38
+forecast,not hot + NOT recipe's best 25,22,0.85,0.23,39,6.23,1.13,0.23
+forecast,not hot + NOT on 2+ of our lists,27,1.87,0.5,43,15.35,2.23,0.5
+forecast,not hot + wild,26,0.4,0.11,49,17.38,2.6,0.11
+forecast,not hot + NOT second jump,27,-0.34,-0.09,44,12.32,2.33,-0.09
+forecast,tailwind + beat more than usual,17,3.9,1.03,37,14.92,1.56,1.03
+forecast,tailwind + NOT well taken,21,3.74,0.87,42,21.55,2.42,0.87
+forecast,tailwind + NOT profit up,15,9.09,2.08,25,5.35,0.89,0.89
+forecast,tailwind + NOT margin up,15,7.5,2.01,30,3.06,0.6,0.6
+forecast,tailwind + fund money,17,2.13,0.52,46,27.58,2.96,0.52
+forecast,tailwind + NOT cheap for sales,25,5.25,1.47,48,16.46,2.19,1.47
+forecast,tailwind + big,17,2.74,0.62,51,25.14,2.91,0.62
+forecast,tailwind + NOT few new shares,15,9.52,2.45,35,15.74,1.48,1.48
+forecast,tailwind + SPY above 200 days,25,4.44,1.22,53,23.41,2.84,1.22
+forecast,tailwind + NOT recipe's best 25,16,7.24,1.89,25,-0.81,-0.15,-0.15
+forecast,tailwind + NOT on 2+ of our lists,15,8.69,1.69,30,11.13,1.25,1.25
+forecast,tailwind + wild,23,2.96,0.88,49,26.07,2.9,0.88
+forecast,tailwind + NOT second jump,21,3.18,0.78,39,13.79,1.57,0.78
+forecast,NOT tailwind + SPY above 200 days,15,-1.88,-0.4,27,13.34,1.68,-0.4
+forecast,beat more than usual + NOT well taken,20,3.31,0.95,38,14.76,1.59,0.95
+forecast,beat more than usual + NOT profit up,16,6.68,2.0,26,-0.6,-0.11,-0.11
+forecast,beat more than usual + NOT margin up,17,5.75,1.75,29,0.42,0.08,0.08
+forecast,beat more than usual + fund money,15,-0.96,-0.3,36,17.11,1.76,-0.3
+forecast,beat more than usual + NOT cheap for sales,22,3.12,0.99,44,16.39,1.92,0.99
+forecast,beat more than usual + much research,16,7.25,1.76,22,0.62,0.13,0.13
+forecast,beat more than usual + SPY above 200 days,24,4.45,1.38,46,13.8,1.74,1.38
+forecast,beat more than usual + NOT recipe's best 25,15,4.12,1.77,22,-5.18,-0.9,-0.9
+forecast,beat more than usual + NOT on 2+ of our lists,17,4.77,1.22,23,-4.05,-0.73,-0.73
+forecast,beat more than usual + wild,21,5.32,1.49,44,17.24,2.04,1.49
+forecast,beat more than usual + NOT second jump,22,3.18,1.01,35,13.45,1.39,1.01
+forecast,NOT well taken + NOT profit up,19,7.42,1.94,30,15.32,1.98,1.94
+forecast,NOT well taken + NOT margin up,19,6.17,1.84,36,12.55,2.02,1.84
+forecast,NOT well taken + good money,18,-1.15,-0.26,35,30.02,2.85,-0.26
+forecast,NOT well taken + fund money,22,-1.8,-0.47,47,25.52,2.95,-0.47
+forecast,NOT well taken + NOT cheap for sales,28,1.64,0.45,54,19.24,2.72,0.45
+forecast,NOT well taken + big,19,1.49,0.37,51,25.34,3.17,0.37
+forecast,NOT well taken + much research,16,1.31,0.27,31,6.78,1.25,0.27
+forecast,NOT well taken + NOT few new shares,18,3.65,0.82,36,24.41,2.36,0.82
+forecast,NOT well taken + SPY above 200 days,30,1.67,0.48,62,17.83,2.71,0.48
+forecast,NOT well taken + NOT recipe's best 25,21,4.2,1.09,39,9.4,1.69,1.09
+forecast,NOT well taken + NOT on 2+ of our lists,24,3.58,0.9,41,10.41,2.13,0.9
+forecast,NOT well taken + wild,23,0.78,0.2,53,24.7,3.15,0.2
+forecast,NOT well taken + NOT second jump,27,0.63,0.17,48,18.49,2.36,0.17
+forecast,profit up + SPY above 200 days,16,-1.64,-0.32,42,30.58,3.09,-0.32
+forecast,profit up + wild,15,-1.24,-0.23,40,33.5,3.19,-0.23
+forecast,NOT profit up + NOT margin up,21,3.71,1.18,36,5.93,0.89,0.89
+forecast,NOT profit up + fund money,18,2.3,0.61,30,9.1,1.14,0.61
+forecast,NOT profit up + NOT cheap for sales,21,4.9,1.28,33,9.04,1.36,1.28
+forecast,NOT profit up + big,15,4.25,1.03,28,17.25,2.14,1.03
+forecast,NOT profit up + NOT few new shares,16,5.21,1.54,19,4.08,0.46,0.46
+forecast,NOT profit up + SPY above 200 days,24,4.54,1.34,38,8.32,1.34,1.34
+forecast,NOT profit up + NOT recipe's best 25,19,2.68,0.75,23,4.38,0.46,0.46
+forecast,NOT profit up + NOT on 2+ of our lists,22,4.75,1.27,25,5.85,0.73,0.73
+forecast,NOT profit up + wild,18,3.84,1.09,33,13.06,1.74,1.09
+forecast,NOT profit up + NOT second jump,20,5.54,1.37,33,13.57,1.87,1.37
+forecast,margin up + SPY above 200 days,17,-0.4,-0.08,37,36.75,3.31,-0.08
+forecast,NOT margin up + fund money,15,-0.4,-0.13,35,5.66,0.87,-0.13
+forecast,NOT margin up + NOT cheap for sales,21,3.77,1.11,37,6.89,1.22,1.11
+forecast,NOT margin up + SPY above 200 days,23,3.9,1.24,43,5.6,1.08,1.08
+forecast,NOT margin up + NOT recipe's best 25,19,1.99,0.68,27,6.1,0.74,0.68
+forecast,NOT margin up + NOT on 2+ of our lists,20,3.0,0.89,30,3.53,0.58,0.58
+forecast,NOT margin up + wild,19,4.96,1.36,39,9.49,1.55,1.36
+forecast,NOT margin up + NOT second jump,18,2.98,0.8,34,11.11,1.69,0.8
+forecast,good money + fund money,19,-2.56,-0.74,37,37.62,3.33,-0.74
+forecast,good money + NOT cheap for sales,20,-0.2,-0.05,38,24.45,2.64,-0.05
+forecast,good money + big,17,2.82,0.71,42,34.18,3.35,0.71
+forecast,good money + SPY above 200 days,20,-0.3,-0.07,40,32.01,3.11,-0.07
+forecast,good money + NOT on 2+ of our lists,15,1.33,0.25,23,26.3,2.38,0.25
+forecast,good money + wild,17,0.65,0.14,35,41.36,3.51,0.14
+forecast,good money + NOT second jump,18,-0.51,-0.12,33,19.73,1.91,-0.12
+forecast,NOT good money + NOT cheap for sales,15,3.87,0.81,32,7.23,1.14,0.81
+forecast,NOT good money + SPY above 200 days,20,4.44,1.07,40,8.0,1.34,1.07
+forecast,NOT good money + NOT recipe's best 25,16,4.11,0.93,27,0.53,0.08,0.08
+forecast,NOT good money + wild,16,2.47,0.59,38,8.51,1.37,0.59
+forecast,fund money + NOT cheap for sales,26,-1.93,-0.56,52,18.91,2.57,-0.56
+forecast,fund money + big,20,-1.77,-0.58,60,28.53,3.7,-0.58
+forecast,fund money + SPY above 200 days,27,-2.27,-0.68,59,23.28,2.97,-0.68
+forecast,fund money + NOT recipe's best 25,16,-0.72,-0.15,24,5.17,0.61,-0.15
+forecast,fund money + NOT on 2+ of our lists,21,-0.96,-0.23,30,17.51,1.83,-0.23
+forecast,fund money + wild,20,-4.68,-1.33,54,28.82,3.32,-1.33
+forecast,fund money + NOT second jump,22,-2.67,-0.67,41,21.04,2.32,-0.67
+forecast,NOT cheap for sales + big,22,1.68,0.45,55,20.17,2.92,0.45
+forecast,NOT cheap for sales + much research,18,3.03,0.72,26,5.34,1.08,0.72
+forecast,NOT cheap for sales + NOT few new shares,20,4.78,1.21,37,20.04,1.99,1.21
+forecast,NOT cheap for sales + SPY above 200 days,33,1.5,0.46,64,15.31,2.52,0.46
+forecast,NOT cheap for sales + NOT recipe's best 25,22,2.08,0.53,35,4.08,0.74,0.53
+forecast,NOT cheap for sales + NOT on 2+ of our lists,24,2.23,0.53,40,7.86,1.5,0.53
+forecast,NOT cheap for sales + wild,26,0.66,0.18,58,19.96,2.87,0.18
+forecast,NOT cheap for sales + NOT second jump,27,-0.27,-0.07,48,18.24,2.37,-0.07
+forecast,big + NOT few new shares,15,10.37,2.38,37,21.89,2.08,2.08
+forecast,big + SPY above 200 days,25,2.13,0.58,62,24.6,3.33,0.58
+forecast,big + recipe's best 25,15,2.54,0.5,42,34.77,3.48,0.5
+forecast,big + NOT on 2+ of our lists,15,2.88,0.59,31,20.61,2.24,0.59
+forecast,big + wild,20,3.17,0.71,56,30.57,3.7,0.71
+forecast,big + NOT second jump,20,-0.7,-0.18,47,18.96,2.33,-0.18
+forecast,NOT big + SPY above 200 days,15,1.97,0.4,18,4.2,0.5,0.4
+forecast,NOT big + NOT recipe's best 25,15,2.23,0.46,19,-2.35,-0.4,-0.4
+forecast,much research + SPY above 200 days,22,3.7,0.94,39,13.81,1.85,0.94
+forecast,much research + NOT on 2+ of our lists,15,4.62,0.94,17,18.0,1.27,0.94
+forecast,much research + wild,20,2.94,0.69,34,15.75,1.87,0.69
+forecast,much research + NOT second jump,16,1.02,0.21,26,10.88,1.73,0.21
+forecast,few new shares + SPY above 200 days,16,-0.29,-0.07,37,23.15,2.89,-0.07
+forecast,NOT few new shares + SPY above 200 days,23,5.06,1.31,43,17.31,1.93,1.31
+forecast,NOT few new shares + NOT recipe's best 25,16,2.57,0.65,25,2.16,0.36,0.36
+forecast,NOT few new shares + NOT on 2+ of our lists,17,4.75,1.09,26,6.44,0.97,0.97
+forecast,NOT few new shares + wild,19,7.33,1.64,41,21.46,2.18,1.64
+forecast,NOT few new shares + NOT second jump,17,2.28,0.51,30,18.1,1.57,0.51
+forecast,SPY above 200 days + recipe's best 25,15,0.98,0.19,41,36.25,3.57,0.19
+forecast,SPY above 200 days + NOT recipe's best 25,25,2.72,0.78,39,2.93,0.56,0.56
+forecast,SPY above 200 days + NOT on 2+ of our lists,26,2.46,0.63,43,12.54,1.84,0.63
+forecast,SPY above 200 days + wild,32,1.2,0.37,67,23.3,3.26,0.37
+forecast,SPY above 200 days + NOT second jump,29,-0.11,-0.03,53,16.4,2.31,-0.03
+forecast,NOT recipe's best 25 + NOT on 2+ of our lists,21,1.32,0.34,37,4.17,0.79,0.34
+forecast,NOT recipe's best 25 + wild,19,1.5,0.4,36,7.04,1.13,0.4
+forecast,NOT recipe's best 25 + NOT second jump,19,1.06,0.24,33,6.44,0.99,0.24
+forecast,NOT on 2+ of our lists + wild,19,1.67,0.37,38,15.33,1.9,0.37
+forecast,NOT on 2+ of our lists + NOT second jump,22,1.93,0.42,36,7.6,1.37,0.42
+forecast,wild + NOT second jump,23,-1.39,-0.36,46,20.91,2.52,-0.36
