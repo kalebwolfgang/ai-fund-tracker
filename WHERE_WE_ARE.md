@@ -52,8 +52,9 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 ## What runs, what doesn't
 
-- Running on pretend money, unchanged by all of this: the first account (`collector/votes.py`), the second (`pair.py`), the third (`trio.py`).
-- K7 is the official best strategy on paper, but it runs nowhere. It needs Kaleb's clear yes to start as a fourth pretend account.
+- **K7** (`collector/k7.py`): on pretend money since Dec 30, 2026, on the website.
+- The first account (`collector/votes.py`), the second (`pair.py`) and the third (`trio.py`) still run on pretend money, but no page shows them anymore.
+- The daily fund holdings keep being collected (Kaleb, Dec 29: not to be stopped; idea: our own manager reports from them).
 
 ## Open
 
