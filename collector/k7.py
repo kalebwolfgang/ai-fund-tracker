@@ -9,7 +9,7 @@ FOUR PARTS, a quarter each: climb and research (30 stocks each, the same as coll
 THREE START DAYS (Fresh). Every part is three small accounts that all buy on the first day and then check every 21 trading days, a week apart, so one lucky or unlucky day decides less. Decided from one day's closes, filled at the first close after the tracker had them, 0.15% of all that is traded.
 SAFETY. Recipe and votes: half the money waits in 10 bank and 10 industry stocks while the part's ten best are on average more than 25 points ahead of SPY over 126 days. No new buy of a stock that did 4.5 times SPY over 3 years. Recipe and votes let winners grow, up to 25% of the ten.
 
-WHAT IS DAILY: prices, SPY, QQQ, and new quarterly reports (collector/reports.py). WHAT IS SLOW and made by hand from the research files, about every three months: company_size.csv, company_fame.csv, k7_clues.csv, k7_three_years.csv, k7_safe.csv (research/k7_clues.py). If they get too old it stops deciding and says so.
+WHAT IS DAILY: prices, SPY, QQQ, and new quarterly reports (collector/reports.py). WHAT IS SLOW and made by itself every Saturday (collector/slow.py): company_size.csv, company_fame.csv, k7_more.csv, k7_clues.csv, k7_safe.csv. k7_three_years.csv is a starting point from Nov 11, 2026 that never needs a refresh. If they get too old it stops deciding and says so.
 SMALL DIFFERENCES TO THE TEST. Three start days in place of seven (Fresh). A forecast jump runs with its price in place of being set back to 5% every day. News and managers are as old as company_fame.csv.
 
   data/paper/k7.csv          one row per small account and check, never changed afterwards
@@ -30,7 +30,7 @@ from collector import reports as results
 from collector.health import trading_days
 
 P = lambda *a: os.path.join(common.DATA, *a)
-MORE = P("labels", "k7_more.csv")                 # companies among the 1,000 biggest that no tracked fund owns: size, research spending, news, managers (research/k7_clues.py)
+MORE = P("labels", "k7_more.csv")                 # companies among the 1,000 biggest that no tracked fund owns: size, research spending, news, managers (collector/slow.py)
 FILES = (votes.HISTORY[1], P("market", "history", "us_stocks_2y_k7.csv.xz"))
 LEDGER, LEDGER2, JUMPS = P("paper", "k7.csv"), P("paper", "k7_continued.csv"), P("paper", "k7_jumps.csv")
 CONTINUE = P("labels", "k7_continue.csv")
@@ -83,22 +83,24 @@ def reports():
     for r in market._read(results.OUT):                       # read by itself every day since Dec 30, 2026
         live[r["name"]].append(r)
     away = lambda a, b: abs((dt.date.fromisoformat(a["filed"]) - dt.date.fromisoformat(b["filed"])).days)
-    for folder, read in (("report_numbers_script", True), ("report_numbers", False)):
-        for p in sorted(glob.glob(P("labels", folder, "*.csv"))):
-            name = os.path.basename(p)[:-4]
-            ticker = next((size[c.zfill(10)] for c in who.get(name, ()) if c.zfill(10) in size), None)
-            if not ticker:
-                continue
-            past, before = [], np.nan
-            rows = [r for r in market._read(p) if not any(away(r, x) < 45 for x in live[name])] + live[name]
-            for r in sorted(rows, key=lambda r: r["filed"]):
-                beat, growth, meant = f_(r["beat"]), f_(r["growth"]), f_(r["promised_growth"])
-                beat = beat if abs(beat) <= 30 else np.nan
-                known = [b for b in past[-8:] if b == b]
-                usual = float(np.median(known)) if len(known) >= 4 else np.nan
-                out[ticker].append({"filed": r["filed"], "first_close": r.get("first_close") or r["filed"], "beat": beat - usual, "speed": growth - before, "asks": meant - growth, "growth": growth, "meant": meant, "read": read})
-                past.append(beat)
-                before = growth
+    files = [(p, folder == "report_numbers_script") for folder in ("report_numbers_script", "report_numbers") for p in sorted(glob.glob(P("labels", folder, "*.csv")))]
+    old = {os.path.basename(p)[:-4] for p, _ in files}
+    files += [(n + ".csv", True) for n in sorted(live) if n not in old]          # tech companies that grew into the biggest 100 since (collector/slow.py adds them)
+    for p, read in files:
+        name = os.path.basename(p)[:-4]
+        ticker = next((size[c.zfill(10)] for c in who.get(name, ()) if c.zfill(10) in size), None)
+        if not ticker:
+            continue
+        past, before = [], np.nan
+        rows = [r for r in (market._read(p) if name in old else ()) if not any(away(r, x) < 45 for x in live[name])] + live[name]
+        for r in sorted(rows, key=lambda r: r["filed"]):
+            beat, growth, meant = f_(r["beat"]), f_(r["growth"]), f_(r["promised_growth"])
+            beat = beat if abs(beat) <= 30 else np.nan
+            known = [b for b in past[-8:] if b == b]
+            usual = float(np.median(known)) if len(known) >= 4 else np.nan
+            out[ticker].append({"filed": r["filed"], "first_close": r.get("first_close") or r["filed"], "beat": beat - usual, "speed": growth - before, "asks": meant - growth, "growth": growth, "meant": meant, "read": read})
+            past.append(beat)
+            before = growth
     return {k: sorted(v, key=lambda r: r["filed"]) for k, v in out.items()}
 
 

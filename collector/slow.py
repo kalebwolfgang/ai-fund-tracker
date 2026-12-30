@@ -5,6 +5,7 @@
   data/labels/k7_more.csv        the same for companies among the 1,000 biggest that no tracked fund owns
   data/labels/k7_clues.csv       places 0 to 1 among the 1,000 biggest: sales speeding up, profit up, developers' talk, managers' money in it, managers buying, good money; tech or not; a big takeover or not
   data/labels/k7_safe.csv        the best 40 banks and industry stocks, where money waits while tech is hot
+  data/labels/tech.csv           only grows: tech companies new among the 110 biggest, so that their reports are read
   data/status/slow.json          when, from what, and what was refused
 
 HOW IT RUNS. .github/workflows/slow-data.yml every Saturday morning. It fetches open copies with the scripts in research/gather (prices, numbers, holders: SEC records from huggingface.co; news: GDELT; talk: Hacker News), then this file works out the rest. The big files are not saved, only these small ones.
@@ -29,6 +30,7 @@ L = lambda *a: P("long", *a)
 LABELS = lambda n: P("labels", n)
 STATE = P("status", "slow.json")
 NEWS_YEAR, TALK_YEAR = P("workings", "news_named_year.csv.xz"), P("workings", "talk_year.csv.xz")
+TECH_READ = 110
 BIGGEST, LOWEST, FRESH = 1000, 5.0, 200                       # a report counts for 200 days
 SPELL = {"BFA": "BF-A", "BFB": "BF-B", "MOGA": "MOG-A", "HEIA": "HEI-A", "GEFB": "GEF-B", "LENB": "LEN-B", "UHALB": "UHAL-B", "ORCC": "OBDC", "BRKB": "BRK-B", "BRKA": "BRK-A"}
 RATIO = [1, 1.25, 4 / 3, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50] + [1 / z for z in (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50)]
@@ -82,6 +84,7 @@ def right_shares(cik, own, cover, by_eps, ago=None, end=None):
         if ago is not None:                       # last year's count given again in new shares = there was a split since (CrowdStrike 4 for 1, with no new count in the report)
             was = next((by_end[e] for e in range(end[i] - 375, end[i] - 354) if e in by_end), np.nan)
             k = ago[i] / was if ago[i] > 1e5 and was == was else 1.
+            k = 1. if k > 60 or k < 1 / 150 else k             # not in the test's version: a report that got its units wrong, this year and last year alike, looked like a 1,000 for 1 split (Aeluma, May 2026)
             if (k > 1.35 or k < .7) and good == good and not near(B, good, .25) and (B != B or near(B, good * k, .25)):
                 good *= k; gaps = []; A = A if near(A, good, .3) else np.nan; A_ = A
             if B == B and not by_eps[i]:
@@ -305,7 +308,7 @@ def make(day=None):
     rest = one[~one.index.isin(have) & one.index.isin(now.index) & (one.price > LOWEST) & (one.n >= 10) & one.index.isin(old_enough)].copy()
     rest["shares"] = now.shares_out.reindex(rest.index)
     rest["value"] = rest.shares * rest.price
-    rest = rest[(rest.value > 0) & (rest.value < 7e12)]
+    rest = rest[(rest.value > 0) & (rest.value < 7e12) & ~(rest.value > 500 * now.total_assets.reindex(rest.index))]          # worth 500 times all it owns = a misread share count
     biggest = pd.concat([size.drop_duplicates("cik").set_index("cik").value, rest.value]).dropna().sort_values(ascending=False)
     top = biggest.index[:BIGGEST]
     near = set(biggest.index[:BIGGEST + 100])
@@ -344,7 +347,12 @@ def make(day=None):
         s = how(i).dropna().sort_values(ascending=False)[:40]
         safe += [dict(rule=name, place=p + 1, ticker=ticker.get(k, ""), name_then=ticker.get(k, k), score=round(v, 4), as_of=day) for p, (k, v) in enumerate(s.items())]
     out["k7_safe.csv"] = pd.DataFrame(safe)
-    return out, {"day": day, "company_reports_to": n.day.max(), "managers_to": quarter, "news_to": news_to, "talk_to": talk_to, "prices_to": px.day.max()}
+    # ------------------------------------------------ tech companies that grew into the biggest: their reports get read from now on (collector/reports.py)
+    tech = [k for k in top if area[k] == "XLK"][:TECH_READ]
+    known_ = {q.zfill(10) for r in market._read(LABELS("tech.csv")) for q in r["ciks"].split()} | {"0001326801", "0001730168", "0001441634"}
+    title = {**dict(zip(c.cik, c.company)), **one.company.to_dict()}
+    joined = [dict(ticker=ticker[k], name=str(title.get(k, "")).title(), ciks=k.lstrip("0"), years=day[:4], best_place=i + 1, still_here=True) for i, k in enumerate(tech) if k not in known_ and k in ticker]
+    return out, joined, {"day": day, "company_reports_to": n.day.max(), "managers_to": quarter, "news_to": news_to, "talk_to": talk_to, "prices_to": px.day.max()}
 
 
 def _tool(name):
@@ -439,19 +447,23 @@ def main():
                 print(f"::warning::{step.__name__}: {type(e).__name__} {e}")
         return
     check = sys.argv[1:2] == ["check"]
-    out, made = make(sys.argv[2] if len(sys.argv) > 2 else None)
+    out, joined, made = make(sys.argv[2] if len(sys.argv) > 2 else None)
     refused = []
     for name, table in out.items():
         said, bad = compare(name, table)
-        print(name, said, "REFUSED" if bad else "")
+        print(name, said, "REFUSED" if bad else "", flush=True)
         refused += bad
         if not check and not bad:
             table.to_csv(LABELS(name), index=False, lineterminator="\n")
     print(made)
+    print("tech companies to read from now on:", [r["ticker"] for r in joined])
     if check:
         for name, table in out.items():
             table.to_csv(os.path.join("/tmp", "slow_" + name), index=False)
         return
+    if joined and not refused:
+        t = pd.read_csv(LABELS("tech.csv"), dtype=str)
+        pd.concat([t, pd.DataFrame(joined).astype(str)]).to_csv(LABELS("tech.csv"), index=False, lineterminator="\n")
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump({"ran": common.COLLECTED_AT, **made, "refused": refused}, f, indent=1)
     if refused:

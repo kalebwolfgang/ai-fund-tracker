@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          for f in data/labels/company_size.csv data/labels/company_fame.csv data/labels/k7_more.csv data/labels/k7_clues.csv data/labels/k7_safe.csv data/status/slow.json data/workings/news_named_year.csv.xz data/workings/talk_year.csv.xz; do if [ -f "$f" ]; then git add --sparse "$f"; fi; done
+          for f in data/labels/company_size.csv data/labels/company_fame.csv data/labels/k7_more.csv data/labels/k7_clues.csv data/labels/k7_safe.csv data/labels/tech.csv data/status/slow.json data/workings/news_named_year.csv.xz data/workings/talk_year.csv.xz; do if [ -f "$f" ]; then git add --sparse "$f"; fi; done
           git checkout -q -- . ; git commit -m "K7's slow data, made by itself" || exit 0
           ok=""; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
           if [ -z "$ok" ]; then echo "::error::The new data could not be saved to GitHub"; exit 1; fi

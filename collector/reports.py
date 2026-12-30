@@ -162,7 +162,7 @@ def companies():
     """{company number at the SEC: name of its file}"""
     who = {r["ticker"]: r["ciks"].split() for r in market._read(P("labels", "tech.csv"))}
     who.update({"META": ["1326801"], "AVGO": ["1730168", "1441634"]})
-    return {c.zfill(10): n for n, cs in who.items() for c in cs if history(n)}
+    return {c.zfill(10): n for n, cs in who.items() for c in cs}
 
 
 def f_(x):

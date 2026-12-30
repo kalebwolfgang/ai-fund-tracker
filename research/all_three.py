@@ -6,6 +6,8 @@ WRITTEN AND SAVED TO GITHUB BEFORE THE FIRST RUN. The lists are the tested K7's 
 MONEY: all of it in the companies that qualify, however few; SPY when there is none. Second way: 10% each at most, the rest in SPY.
 FAIR COMPARISON: (1) K7 itself and each list alone. (2) The same number of stocks taken from the best of Votes alone. (3) 200 times the same number of stocks drawn by chance from the best 25 of Votes: does agreeing add anything to being a good tech stock? (4) Every stock on 1, 2 or 3 of the strict lists: its lead over SPY in the next 21, 63 and 252 trading days.
 IT IS BETTER THAN K7 ONLY IF it is ahead of K7 in 2012-18 AND in 2019-26, with a score at least as high. Score = lead a year over its luck (t-value of daily lead), the one used for K7."""
+"""RESULT (Dec 30, 2026, 11:15am): 33.0% a year against 28.0% for K7 and 14.4% for SPY, but score 2.7 against 5.1, deepest loss -49%, worst 12 months -35%. It owns about ONE stock on average, none on 30% of days. Without Micron no lead in 2012-18, without Intel 4 points instead of 17.5 since 2019.
+Not better than K7 (score lower in both halves). WORTH A TEST OF ITS OWN: the more lists a stock is on, the better: +7, +16, +30 points over SPY in 12 months on 1, 2, 3 lists (1,087, 193 and 32 different companies). Idea: more money in stocks on 2 or 3 lists, inside K7. """
 SRCF = open("k7_today.py").read(); exec(SRCF[:SRCF.index("K6_, K7_ = k6h(False)[0]")])
 import collections
 PC, PR, PV = order(C1[0]), order(C2[0]), order(sv)
@@ -39,8 +41,6 @@ if __name__ == "__main__":
     def note3(n, p, c=None):
         r = row(p)[:12]; m = [round(float(x), 2) for x in ((c.mean(), np.median(c), (c == 0).mean() * 100, (c == 1).mean() * 100) if c is not None else (np.nan,) * 4)]
         yr = (p[-1] ** (252 / (len(p) - 1)) - 1) * 100; rows.append((n, round(yr, 1), *[round(float(x), 2) for x in r], *m)); print(n.ljust(44), "a year", round(yr, 1), "|", "  ".join(f"{a} {b:.1f}" for a, b in zip(("12-18", "score", "worst", "fall", "19-26", "score", "worst", "fall", "ALL", "score", "worst", "fall"), r)), "| owns", m, flush=True)
-    a = acc(C2[0], 30, 90, FAR); b, _ = play(lambda d, L=[top_(PR, d, 400) for d in range(nD_)]: L[d], lambda d: set(), 1.) if False else (a, 0)
-    full = lambda P, n, keep: play2(P, n, keep)
     def play2(P, n, keep):                                     # one list by my own code, to check play() against the tested code
         S = [top_(P, d, keep) for d in range(nD_)]; own_ = {}
         tot = 0
@@ -63,8 +63,6 @@ if __name__ == "__main__":
     for n, (x, y) in WAYS.items():
         for most in (1., .1):
             p, c = play(lambda d: lists[x][d], lambda d: lists[y][d], most); keepc[n] = c; note3(f"{n}, " + ("all the money" if most == 1 else "10% each at most, rest SPY"), p, c)
-            if n == "STRICT" and most == 1: MINE = p
-    n_of = {f: keepc["STRICT"][i] for i, f in enumerate(OFF)}
     size = [int(round(np.mean([len(lists["best"][d])]))) for d in range(nD_)]
     first = lambda d: [j for j in top_(PV, d, 60) if not FAR[d, j]][:max(size[d], 0)]
     note3("as many, simply the best of Votes", *play(first, lambda d: set(first(d))))
