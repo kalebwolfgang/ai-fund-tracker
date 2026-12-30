@@ -78,3 +78,6 @@ LOOKING (recipe, votes, climbing team, research team)
  1 keep while in the best 40 (now 25)   2 in the best 60   3 keep while above its 200-day line, whatever its rank   4 no trimming: stakes run, new ones share what sales bring   5 the same, no stock over 25% of the ten   6 = 3 + 5   7 only big winners (50+ ahead of SPY since bought) are kept while above the 200-day line   8 = 7 + 5
 LUCK for the best: the same number of kept stocks, but dealt to other held stocks at random (3, 6, 7, 8); for 1, 2 a random held stock stays instead; for 4, 5 the stakes dealt to other stocks of the ten. 40 times.
 NEIGHBORS of the best: its number a step up and down.
+
+## Result of round 7
+Winners are not sold too early (1 to 3, 6, 7: no better). They were trimmed: version 5 passes (+14.2, 5.0, 9 behind; with the rule of round 6 +14.4, 5.2, 8). Numbers: ../README.md, ../winners.csv.

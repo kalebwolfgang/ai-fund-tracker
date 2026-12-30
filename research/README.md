@@ -615,6 +615,33 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Does K6 sell its big winners too early? (Dec 29, 2026, 9:50pm, Kaleb's question)
+
+`winners.py` (plan in `trend_rider/PLAN.md`, pushed before the run), `winners.csv`; `winners_check.py` was written after the results. 8 versions, each with and without the "4.5 times" rule of the section below.
+
+**First: why that rule was not kept, and that this was too strict (Kaleb).** It is better on all three totals. The miss (score 2012-18, 0.07 lower) is noise: drawn again from its own quarters between -0.26 and +0.13. Over all years its score is better in 89% of the draws, its points in 71%. New bar, set before this run: better score and worst 12 months over all years, no half clearly worse (0.15 in score, 1 point), better than 90 of 100 random versions.
+
+**1. No, it does not sell too early.**
+- After the sale of a big winner (sold 25+ ahead of SPY) the recipe's stocks did -3 (2012-18) and +2 (2019-26) in 3 months, what was bought in their place +3 and +5. Votes: -2 and +7 against +1 and +13. After a year it is mixed (recipe 2019-26: sold ones +14, new ones +3).
+- Of the whole climb of a big winner 32% came before we bought, 54% while held, 14% after the sale (recipe; votes the same).
+- Keeping them longer (best 40 or 60, or while above the 200-day line, all or only the big winners) gives +12.6 to +13.0, 4.8: a little worse.
+
+**2. But it trims them.** Every month all ten stocks were set back to equal money, so each winner was cut again and again. Now: stakes run, new stocks share what sales bring, no stock over 25% of its ten.
+
+| Against SPY 2012 to 2026 | Points | Score (2012-18 / 2019-26) | Worst 12 months | Deepest fall |
+|---|---|---|---|---|
+| K6 as it is | +13.1 | 4.9 (3.6 / 3.5) | 10 behind | 14 |
+| + "4.5 times" rule | +13.4 | 5.0 (3.5 / 3.7) | 8 behind | 13 |
+| + no trimming, 25% at most | +14.2 | 5.0 (3.9 / 3.6) | 9 behind | 15 |
+| **+ both** | **+14.4** | **5.2** (3.8 / 3.9) | **8 behind** | 14 |
+
+- **Passes.** The same uneven stakes dealt to other stocks of the ten, 40 times: beaten in 100% (points), 98% (score), 100% (worst 12 months); on top of the rule 100%, 100%, 55%. Limits of 15, 20 and 35% give +13.7 to +14.1, on top of the rule +14.0 to +14.3.
+- Both changes against K6 as it is: points better in 99% of draws from its own quarters, score in 94%.
+- **It lives from big winners.** Without its 3 or 5 best stocks (Nvidia, Micron, Broadcom, Meta, Western Digital) no trimming still adds 0.3 to 0.6 points, without the 10 best nothing (-0.1 to -0.3).
+- One stock is usually 8% of all money at most, once 14% (Nvidia, August 2017), before the forecast jumps. Deepest loss of money unchanged: -31% (SPY -34%). Ahead in 14 of 15 years.
+- Careful: chosen after many tries on the same years. On new days expect about +8, as before.
+- **Not official:** K6 in `WHERE_WE_ARE.md` is unchanged until Kaleb says yes.
+
 ## The trend rider, and why big losers come up (Dec 29, 2026, 9:30pm, Kaleb's questions)
 
 Kaleb: a list of about 84 big trends since 1998 (`past_scripts/hist/waves2.py`). Can a system spot them while they happen and ride a part of each? Then: why did big losers come up, and does K6 learn from it? Plans written before every round: `trend_rider/PLAN.md`. The first four rounds were run before they could be pushed; round 5 and 6 were pushed first. 318 versions, then 8 for K6. No rule knew a name of the list.
