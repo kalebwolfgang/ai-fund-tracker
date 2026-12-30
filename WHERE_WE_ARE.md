@@ -31,9 +31,11 @@ Everything is looked at every 21 trading days, bought a day later, 0.15% on what
 
 **Works (in our tests):** climbing stocks with research behind them; tech picked by trend, news, funds and reports together; a brake when the own ten stocks run hot; a forecast jump at a company that already makes good money; the stocks where several lists agree; outside tech only "earns well, is cheap, buys back its shares", and only a little.
 
-**Doesn't:** reading the reports of all 3,000 companies; one rule for each area outside tech (3 of 5 failed on unseen years); jumps of sales, margins or forecasts outside tech (9,026 releases read); "good company" by the level of its numbers (getting better counts, not being good); smaller stakes in wild stocks; cash when the market falls; a switch when tech trails; more pieces piled up; **choosing the best mix by its past: worth nothing** (803,812 mixes, `everything.py`).
+**Doesn't:** spotting the big trends as such (38 of 58 seen early enough, but only 1 alarm in 40 became one, and no clue tells them apart); stop losses and selling after a crash; reading the reports of all 3,000 companies; one rule for each area outside tech (3 of 5 failed on unseen years); jumps of sales, margins or forecasts outside tech (9,026 releases read); "good company" by the level of its numbers (getting better counts, not being good); smaller stakes in wild stocks; cash when the market falls; a switch when tech trails; more pieces piled up; **choosing the best mix by its past: worth nothing** (803,812 mixes, `everything.py`).
 
 **To be watched on new days, not proven:** waiting until a third of a company's industry shows a jump too (Kaleb's idea; the lead of a sales jump in tech doubled, and for memory chips it said so around June 1, 2025, before the big run).
+
+Second one: **never buy a stock that already did 4.5 times SPY over 3 years** (`no_old.py`). K6 with it: +13.4, 5.0, 8 behind. It missed the bar by a hair (score 2012-18), so K6 stays as it is.
 
 **Weak spots of K6:** about 62% tech. No shelter: it falls with the market or more (2022: -26%, SPY -24%; spring 2025: -26%, SPY -19%). Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
 
@@ -65,7 +67,7 @@ Everything is looked at every 21 trading days, bought a day later, 0.15% on what
 
 ## Building it all again in a new chat
 
-The scripts use big working files in `/tmp` that are not in the repo (about 19 GB) and are gone when a session ends. Everything they are made from is here. Run in `research/`, with `PYTHONWARNINGS=ignore`, gcc installed, in this order (not yet tried from an empty machine; `lab.py` needs about 7 GB of memory):
+The scripts use big working files in `/tmp` that are not in the repo (about 19 GB) and are gone when a session ends. Everything they are made from is here. Run in `research/`, with `PYTHONWARNINGS=ignore`, gcc installed, in this order (done from an empty machine on Dec 29, 2026, 9:30pm, in about 15 minutes, same numbers; `lab.py` needs about 7 GB of memory; without Kaleb's private short numbers one clue in `jumps.py` stays empty, K6 doesn't use it):
 
 | Step | Makes |
 |---|---|
@@ -83,4 +85,4 @@ Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_brea
 
 ## The day in order (Dec 29, 2026)
 
-Reports of 96 tech companies read by hand; Kaleb's recipe; the kitchen (8,190 mixes); 144 more tech companies by script; five helpers outside tech; the shock absorber; the autopsy of every fall and the hot stocks brake; eleven new combos and the votes; looking back at memory chips; two scores and the neighbors; sales jumps crossed with everything (K6); margin jumps and the group, with two mistakes put right; the report card; five fixes; everything in one pot; forecasts outside tech. Each has its own section in `research/README.md`.
+Reports of 96 tech companies read by hand; Kaleb's recipe; the kitchen (8,190 mixes); 144 more tech companies by script; five helpers outside tech; the shock absorber; the autopsy of every fall and the hot stocks brake; eleven new combos and the votes; looking back at memory chips; two scores and the neighbors; sales jumps crossed with everything (K6); margin jumps and the group, with two mistakes put right; the report card; five fixes; everything in one pot; forecasts outside tech; the trend rider, why big losers come up, and K6 without old climbs. Each has its own section in `research/README.md`.

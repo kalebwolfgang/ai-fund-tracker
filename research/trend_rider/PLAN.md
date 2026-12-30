@@ -47,7 +47,7 @@ THEN K6, with a new plan here BEFORE its run: at most 8 changes, each from somet
 Already tried and not to be repeated: smaller stakes in wild stocks, 15 or 20 stocks, leaving out dangerous stocks, cash in falling markets, tech switch, selling jumps early (see autopsy.py, five_fixes.py).
 
 ## What round 5 found (trend rider, about 377 stays, 36 big losers, 55 big winners; before anything was tried on K6)
-- 55% of the big losers lost it in ONE bad day (36% of those a report day, where we know the days). Nothing in our numbers warned of it. After a day of -15% the stock did no worse than the others (+1.6 in 63 days, both halves), after 20 to 40% below its high neither. So stop losses don't help, and report days as a whole MADE money.
+- 55% of the big losers lost it in ONE bad day (36% of those a report day, where we know the days). Nothing in our numbers warned of it. After a day of -15% the stock was still +1.6 ahead of SPY in 63 days in both halves (any held stock: +1.6 and +4.7), and about the same after 15 to 30% below its high. So stop losses don't help, and report days as a whole MADE money.
 - What marks winners also marks losers: far above the line, fast climb, wild. Leaving those out loses both.
 - ONE thing pointed the same way in both halves and is new: OLD climbs. Over a year above the 200-day line when bought: -3.5 and +0.6 a stay, big losers 9 and 22%; younger ones +6 to +18, 0 to 14%. 3-year climb more than 150 log points (4.5 times SPY): -13.5 and +0.1, big losers 28 and 29%.
 - Hardly named in the news: -2.2 and -0.8 a stay, often named +20 and +13. (K6 has news already.)
@@ -62,3 +62,6 @@ WHERE  t = recipe and votes | all = also the climbing team of the third account
 KEPT  score AND worst 12 months better than K6 in 2012-18 AND in 2019-26.
 NEIGHBORS of the best one, whatever it is: 189, 315, 378 days; 100, 125, 200 points. LUCK: the same number of stocks of each list and day banned at random, 40 times.
 FIRST, only looking: do old climbs do worse among K6's own stocks (recipe, votes, climbing team)?
+
+## Result of round 6
+None of the 8 kept. Closest: B all, +13.4, 5.0, 8 behind (K6: +13.1, 4.9, 10), score of 2012-18 lower by 0.07. Numbers: ../README.md and ../no_old.csv.

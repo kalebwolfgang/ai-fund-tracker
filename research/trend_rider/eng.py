@@ -1,5 +1,6 @@
+"""The trend rider (Dec 29, 2026): can a rule spot and ride the big trends? What was found: ../README.md. Plans: PLAN.md. Order: eng.py, groups.py, look at sim.py, grid.py, grid2.py, cases.py, clues.py, catch.py, round4.py, r4run.py, catch2.py, nw.py, losers.py, losers2.py. old.py needs github.com/QuantSoftware/QuantSoftwareToolkit in /tmp/quantsoftware/quantsoftwaretoolkit. Working files: /tmp/boom and lab.py's wide files."""
 import os,sys,pickle,numpy as np,pandas as pd,lzma
-os.environ['LAB']='wide'; sys.path.insert(0,'..'); os.chdir('..')
+os.environ['LAB']='wide'; H_=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H_,os.path.dirname(H_)]; os.chdir(H_); os.makedirs('/tmp/boom',exist_ok=True)
 import lab
 from lab import *
 B='/tmp/boom/'

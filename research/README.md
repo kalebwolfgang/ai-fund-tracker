@@ -615,6 +615,51 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## The trend rider, and why big losers come up (Dec 29, 2026, 9:30pm, Kaleb's questions)
+
+Kaleb: a list of about 84 big trends since 1998 (`past_scripts/hist/waves2.py`). Can a system spot them while they happen and ride a part of each? Then: why did big losers come up, and does K6 learn from it? Plans written before every round: `trend_rider/PLAN.md`. The first four rounds were run before they could be pushed; round 5 and 6 were pushed first. 318 versions, then 8 for K6. No rule knew a name of the list.
+
+**1. Spotting: early enough, but far too many false alarms** (`trend_rider/`, rounds 1 to 3)
+- Groups found by the stocks themselves (a stock and the 5 that move most like it). By eye they are real: memory chips, crypto miners, quantum, cybersecurity, shale.
+- Of 58 trends since 2012 it raised the alarm in 38, in the middle 6 to 7 months after the low. 30 of the 38 still had 100% or more to go.
+- But 11,263 alarms in all. A year later about 40% were ahead of SPY; about 1 in 40 was at some point 100% ahead.
+- Buying the groups: 2 of 108 versions beat SPY in both halves (bad selling rule: dull groups were kept for years), then 2 of 192 with better selling. Average behind SPY.
+- 23 clues of all our data on the day of the alarm (climb, sales, profit, news, managers, insiders, research and so on), alone and together: no useful difference between booms and duds on unseen years. The best tenth of a learner did no better than all alarms.
+
+**2. Riding the strongest single stocks: works, wild** (round 4, 18 versions). Asking for a climbing group around the stock made it worse.
+
+| 10 best climbing tech stocks of the 1,000 biggest, kept while in the best 30, monthly | |
+|---|---|
+| Against SPY 2012-18 / 2019-26 / all | +10.7 / +13.3 / +12.1 a year, ahead in 12 of 15 years |
+| Score | 1.2 |
+| Deepest fall | -64%, at worst about 55% behind SPY in 12 months |
+| Trends of the list ridden (3% of the money or more for 2 months) | 24 of 58 |
+
+- 27% of its money was in trends of the list while they climbed. That made 431 of its 454 points (hindsight: "while they climbed" is known only later). The other 73% made next to nothing.
+- 2001 to 2012, another price set, never looked at before: 10 best climbers of all stocks +18.6% a year, the average stock of that set +12.6%, SPY +3.2%. Survivors are over-represented there, so only the gap of 6 counts. (That set has made-up practice stocks called ML4T-..., take them out.)
+
+**3. Why big losers come up** (`losers.py`, `losers2.py`: 377 stays, 36 lost 25+ against SPY, 55 won 25+)
+- **55% of them lost it in one bad day.** About a third of those were report days. None of our numbers warned of it.
+- **Selling after the bad day doesn't help:** 63 days later such stocks were +1.6 against SPY, in both halves. The same after falling 15 to 30% below their high. Report days as a whole made money.
+- **Winners and losers look alike when bought:** fast, wild, far above their average. Leaving those out loses both.
+- **One thing was different: old climbs.** Over a year above the 200-day line when bought, -3.5 / +0.6 a stay (younger ones +1 to +18). 4.5 times SPY or more over 3 years: -13.5 / +0.1, and 28 to 29% became big losers (others 0 to 15%).
+- They come in bunches: 2021 most of all.
+
+**4. K6 without old climbs** (`no_old.py`, `no_old.csv`; 8 versions)
+
+| Against SPY 2012 to 2026 | Points | Score (2012-18 / 2019-26) | Worst 12 months |
+|---|---|---|---|
+| K6 as it is | +13.1 | 4.9 (3.6 / 3.5) | 10 behind |
+| **Never buy a stock that did 4.5 times SPY over 3 years** (recipe, votes, climbing team) | +13.4 | 5.0 (3.5 / 3.7) | 8 behind |
+| the same, only recipe and votes | +13.3 | 5.0 (3.6 / 3.6) | 9 behind |
+| Never buy after more than a year above the 200-day line | +12.8 | 4.7 (3.7 / 3.3) | 11 behind |
+
+- **Not kept by the rule set before:** it had to be better in score and worst 12 months in both halves; the score of 2012-18 is a hair lower. All 8 missed.
+- **But worth watching:** as many stocks banned at random, 40 times: ours is better in 98% (points) and 100% (score, worst 12 months). 100, 125 and 200 points give +12.9 to +13.4, 4.9 to 5.1, 8 to 9 behind.
+- Such stocks were 5% of the recipe's buys and 19% of its big losers, 6% and 33% in the votes, 8% and 24% in the climbing team (Super Micro 2024, SanDisk 2026, Enphase 2020 and 2021). It also skips winners: Broadcom 2020 (+337), Palantir 2025 (+58). So little is left over.
+- **Losers are not K6's problem.** Recipe: about 16 big losers cost 586, 32 big winners brought 3,236.
+- On Nov 24, 2026 the rule would block new buys of Micron, Western Digital, SanDisk and Palantir.
+
 ## Forecast jumps outside tech (Dec 29, 2026, 8:10pm)
 
 Hope: a company that suddenly forecasts far more sales is a winner outside tech too. Test planned and saved before the texts were in, run once (`jumps_other.py`, `jumps_other.csv`).
