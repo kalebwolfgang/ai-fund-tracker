@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-30 15:24 UTC",
+  "run": "2026-12-30 17:18 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -150,7 +150,7 @@
         "MKOR": "already had 52 lines for 2026-12-29 (label 12/30/2026) {'stock': 50, 'cash': 2}, weights 100.0%; estimated shares out 2,253,289 +/- 500 as of 2026-12-29",
         "MEMS": "already had 86 lines for 2026-12-29 (label 12/30/2026) {'stock': 80, 'cash': 6}, weights 100.2%; estimated shares out 720,063 +/- 400 as of 2026-12-29"
       },
-      "stats_rows_added": 4
+      "stats_rows_added": 0
     },
     "blackrock": {
       "ok": true,
@@ -158,34 +158,34 @@
       "funds": {
         "BAI": "already had 72 lines for 2026-12-29 {'stock': 65, 'cash': 5, 'other': 2}, weights 100.04%; shares out 314,640,000",
         "TEK": "already had 64 lines for 2026-12-29 {'stock': 55, 'money_market': 1, 'cash': 7, 'other': 1}, weights 99.99%; shares out 1,200,000",
-        "RBTX": "saved 52 lines for 2026-12-29 {'stock': 45, 'money_market': 1, 'cash': 6}, weights 100.02%; shares out 760,000",
+        "RBTX": "already had 52 lines for 2026-12-29 {'stock': 45, 'money_market': 1, 'cash': 6}, weights 100.02%; shares out 760,000",
         "IDEF": "already had 166 lines for 2026-12-29 {'stock': 152, 'money_market': 1, 'cash': 12, 'future': 1}, weights 100.07%; shares out 61,240,000",
         "THRO": "already had 293 lines for 2026-12-29 {'stock': 289, 'money_market': 1, 'cash': 2, 'future': 1}, weights 99.99%; shares out 272,120,000",
         "SOXX": "already had 36 lines for 2026-12-29 {'stock': 30, 'cash': 4, 'money_market': 1, 'future': 1}, weights 100.00%; shares out 262,550,000",
-        "IGV": "already had 114 lines for 2026-12-28 {'stock': 109, 'money_market': 1, 'cash': 2, 'future': 2}, weights 99.99%; shares out 122,300,000",
+        "IGV": "already had 113 lines for 2026-12-29 {'stock': 108, 'cash': 2, 'money_market': 1, 'future': 2}, weights 100.04%; shares out 123,550,000",
         "IHAK": "already had 53 lines for 2026-12-29 {'stock': 38, 'cash': 12, 'money_market': 1, 'other': 1, 'future': 1}, weights 99.99%; shares out 19,200,000",
         "ARTY": "already had 68 lines for 2026-12-29 {'stock': 51, 'cash': 14, 'money_market': 1, 'other': 1, 'future': 1}, weights 99.97%; shares out 54,925,000",
         "AIBF": "already had 103 lines for 2026-12-29 {'stock': 99, 'money_market': 1, 'cash': 2, 'future': 1}, weights 99.99%; shares out 10,880,000",
         "IDGT": "already had 35 lines for 2026-12-29 {'stock': 29, 'cash': 2, 'money_market': 1, 'future': 3}, weights 100.00%; shares out 2,300,000",
         "POWR": "already had 81 lines for 2026-12-29 {'stock': 67, 'money_market': 1, 'cash': 12, 'future': 1}, weights 100.01%; shares out 18,350,000",
-        "IDRV": "saved 81 lines for 2026-12-29 {'stock': 56, 'cash': 18, 'money_market': 1, 'other': 4, 'future': 2}, weights 100.01%; shares out 6,400,000",
+        "IDRV": "already had 81 lines for 2026-12-29 {'stock': 56, 'cash': 18, 'money_market': 1, 'other': 4, 'future': 2}, weights 100.01%; shares out 6,400,000",
         "BILT": "already had 196 lines for 2026-12-29 {'stock': 58, 'money_market': 1, 'cash': 11, 'other': 126}, weights 100.03%; shares out 4,440,000"
       },
-      "stats_rows_added": 2
+      "stats_rows_added": 0
     },
     "fidelity": {
       "ok": true,
       "source": "https://fundresearch.fidelity.com/prospectus/eproredirect?clientId=Fidelity&applicationId=ETF&securityIdType=CUSIP&critical=N&securityId={cusip}",
       "funds": {
-        "FBOT": "saved 55 lines for 2026-12-29 {'stock': 47, 'money_market': 2, 'cash': 6}, weights 100.00%, lines add to $171,804,749 vs total $171,804,749; shares out 4,905,492",
-        "FDTX": "saved 52 lines for 2026-12-29 {'stock': 43, 'money_market': 2, 'cash': 7}, weights 99.98%, lines add to $265,370,909 vs total $265,370,909; shares out 5,188,469",
-        "FDCF": "saved 39 lines for 2026-12-29 {'stock': 33, 'money_market': 2, 'cash': 4}, weights 100.03%, lines add to $83,524,376 vs total $83,524,376; shares out 1,607,063",
-        "FCLD": "saved 62 lines for 2026-12-29 {'stock': 50, 'money_market': 2, 'cash': 9, 'future': 1}, weights 100.00%, lines add to $131,613,484 vs total $131,613,484; shares out 3,400,000",
-        "FDRV": "saved 64 lines for 2026-12-29 {'money_market': 2, 'stock': 50, 'cash': 11, 'future': 1}, weights 100.02%, lines add to $20,121,819 vs total $20,121,819; shares out 1,450,000",
-        "FTEC": "saved 292 lines for 2026-12-29 {'stock': 285, 'money_market': 2, 'cash': 2, 'future': 2, 'other': 1}, weights 99.97%, lines add to $19,572,808,133 vs total $19,572,808,133; shares out 75,950,000",
-        "FRNW": "saved 67 lines for 2026-12-29 {'money_market': 2, 'stock': 50, 'future': 1, 'cash': 14}, weights 100.00%, lines add to $84,217,611 vs total $84,217,611; shares out 4,300,000"
+        "FBOT": "already had 55 lines for 2026-12-29 {'stock': 47, 'money_market': 2, 'cash': 6}, weights 100.00%, lines add to $171,804,749 vs total $171,804,749; shares out 4,905,492",
+        "FDTX": "already had 52 lines for 2026-12-29 {'stock': 43, 'money_market': 2, 'cash': 7}, weights 99.98%, lines add to $265,370,909 vs total $265,370,909; shares out 5,188,469",
+        "FDCF": "already had 39 lines for 2026-12-29 {'stock': 33, 'money_market': 2, 'cash': 4}, weights 100.03%, lines add to $83,524,376 vs total $83,524,376; shares out 1,607,063",
+        "FCLD": "already had 62 lines for 2026-12-29 {'stock': 50, 'money_market': 2, 'cash': 9, 'future': 1}, weights 100.00%, lines add to $131,613,484 vs total $131,613,484; shares out 3,400,000",
+        "FDRV": "already had 64 lines for 2026-12-29 {'money_market': 2, 'stock': 50, 'cash': 11, 'future': 1}, weights 100.02%, lines add to $20,121,819 vs total $20,121,819; shares out 1,450,000",
+        "FTEC": "already had 292 lines for 2026-12-29 {'stock': 285, 'money_market': 2, 'cash': 2, 'future': 2, 'other': 1}, weights 99.97%, lines add to $19,572,808,133 vs total $19,572,808,133; shares out 75,950,000",
+        "FRNW": "already had 67 lines for 2026-12-29 {'money_market': 2, 'stock': 50, 'future': 1, 'cash': 14}, weights 100.00%, lines add to $84,217,611 vs total $84,217,611; shares out 4,300,000"
       },
-      "stats_rows_added": 7
+      "stats_rows_added": 0
     },
     "firsttrust": {
       "ok": true,
@@ -372,7 +372,7 @@
       "ok": true,
       "source": "https://americanbeaconfunds.com/products/etfs/{slug}/",
       "funds": {
-        "MGNR": "saved 56 lines for 2026-12-29, weights 100.00%; shares out 25,525,001 as of 12/29/2026"
+        "MGNR": "already had 56 lines for 2026-12-29, weights 100.00%; shares out 25,525,001 as of 12/29/2026"
       },
       "stats_rows_added": 0
     },
@@ -414,7 +414,7 @@
       "funds": {
         "FDV": "already had 53 lines for 2026-12-29 (label 20261230, 1 day(s) in the answer), weights 100.00%; estimated shares out 37,213,639 +/- 5,600 as of 2026-12-29"
       },
-      "stats_rows_added": 1
+      "stats_rows_added": 0
     },
     "inbox": {
       "ok": true,
@@ -425,9 +425,9 @@
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 0,
-      "matched": 713,
-      "made_up_ids": 107,
+      "looked_up": 10,
+      "matched": 0,
+      "made_up_ids": 0,
       "linked": 326,
       "still_waiting": 0
     }
