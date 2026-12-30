@@ -15,6 +15,7 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 - **Prices of stocks K7 owns** would have stopped if every fund sold them. Fixed in `collector/market.py`.
 
 - **Sales read wrong in the reports of Oct 1 to Dec 3, 2026** (Dec 30, 2026): for those weeks the SEC's own figures weren't in yet, so the first amount in the text was taken. Wrong for about 20 of 132 (Palantir US sales 1.94 in place of 2.31 billion, IonQ, Hubbell, Qualcomm's full year). K7's live accounts now use `data/labels/k7_reports.csv` from Oct 1 on. The test still has the old numbers for its last two months, one of its 180 months of deciding; no effect on what it says. Micron's September report was missing ("4th Qtr."), filled in too.
+- **Palantir was never a forecast jump** (Dec 30, 2026, found in the deep audit, swapped before the first buy, Kaleb said yes): a leftover of the wrong US sales above. Right numbers: growth 95.9%, forecast 88.4%, so it asked for less, not more. Western Digital is next in the test's own line (Oct 22 report: growth 55.5%, forecast 69.0%, checked in its release) and takes its place in all four accounts (`data/paper/k7_jumps.csv`). Seagate came after it in that line and misses by a hair (61.0 to 69.9, 10 points are needed); Vertiv's July jump ended with its October report, before the brake let go.
 - **The open copy of the filings used for the test stopped on Dec 4, 2026.** The daily reader uses another one.
 
 ## Fine
