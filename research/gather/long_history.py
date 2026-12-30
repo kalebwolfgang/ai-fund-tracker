@@ -37,13 +37,22 @@ def save(x, name):
     print(name, len(x), round(os.path.getsize(p) / 1e6, 2), "MB", flush=True)
 
 
+def newest_reports():
+    """Only the weekly job: the reports the open copy doesn't have yet (collector/filings.py, Dec 30, 2026). The test's files stay as they are."""
+    if SINCE > 2009:
+        sys.path.insert(0, ROOT)
+        from collector import filings
+        filings.add_to("w1")
+
+
 def prices():
     snapshot_download("XOOMAR/sec-fails-to-deliver", repo_type="dataset", local_dir="f", allow_patterns=["*.csv"])
     snapshot_download("ZipLime/security-master", repo_type="dataset", local_dir="w2", allow_patterns=["data/issuers/*", "data/identifiers/*", "data/cusip_map/*"])
-    snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/filings/*"])
+    snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/filings/*", f"data/fundamentals_wide/period_year={THIS_YEAR}*", f"data/fundamentals_wide/period_year={THIS_YEAR - 1}*"] if SINCE > 2009 else ["data/filings/*"])
+    newest_reports()
     db.execute("""create table f as select try_cast(settlement_date as date) d, upper(cusip) k, regexp_replace(upper(symbol), '[^A-Z0-9]', '', 'g') s, description, try_cast(price as double) p
                   from read_csv('f/sec-fails-to-deliver.csv', all_varchar=true, header=true)""")
-    db.execute("create table rep as select distinct cik from read_parquet('w1/data/filings/*/*.parquet') where form in ('10-K','10-Q','20-F','40-F')")
+    db.execute("create table rep as select distinct cik from read_parquet('w1/data/filings/*/*.parquet', union_by_name=true) where form in ('10-K','10-Q','20-F','40-F')")
     # CUSIP to company: the map first, then the ticker it used at the time
     db.execute("""create table m1 as select upper(cusip) k, any_value(cik) cik, bool_or(coalesce(looks_like_fund, false)) fund from read_parquet('w2/data/cusip_map/*.parquet') where cik is not null and match_confidence in ('high', 'medium') group by 1""")
     db.execute("""create table u as select k, mode(s) s, arg_max(s, d) newest, string_agg(distinct s, ' ') symbols, mode(description) as company, min(d) a, max(d) b, count(distinct d) n, median(p) p from f where p > 0 group by 1 having count(distinct d) >= 60""")
@@ -54,7 +63,7 @@ def prices():
                   and length(s) <= 5""")
     # FIXED Dec 30, 2026: the map calls every "... TRUST" a fund, also Digital Realty, Northern Trust or Essex. A company that files 10-Ks and has a real industry number is no fund (gold, oil and coin trusts have 6221, 6799 or none)
     db.execute("""update c set fund = false where fund and cik in (select cik from (select cik, value, row_number() over (partition by cik order by valid_to desc) r from read_parquet('w2/data/identifiers/*.parquet') where kind = 'sic') where r = 1 and value not in ('6221', '6199', '6722', '6726', '6799', '8880', '8888', '0', ''))
-                  and cik in (select cik from read_parquet('w1/data/filings/*/*.parquet') where form in ('10-K', '10-Q'))""")
+                  and cik in (select cik from read_parquet('w1/data/filings/*/*.parquet', union_by_name=true) where form in ('10-K', '10-Q'))""")
     sic = db.execute("select cik, value sic from (select cik, value, row_number() over (partition by cik order by valid_to desc) r from read_parquet('w2/data/identifiers/*.parquet') where kind = 'sic') where r = 1").df().set_index("cik").sic
     c = db.execute("select k, cik, s as symbol, newest, symbols, company, by_cusip, a as first, b as last, n as prices, round(p, 2) as usual_price from c where not fund order by k").df()
     if True:
@@ -123,6 +132,8 @@ def by_class():
 
 def numbers():
     snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/fundamentals_wide/*"])
+    newest = os.path.exists("w1/data/fundamentals_wide/newest/part-0.parquet")          # made in the step before (prices)
+    db.execute("create or replace view twice as " + ("select distinct accession_number from read_parquet('w1/data/fundamentals_wide/newest/*.parquet')" if newest else "select '' accession_number"))
     classes = by_class()
     c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
     db.register("cc", pd.DataFrame({"cik": sorted(set(c.cik) | (set(c.later.dropna()) if "later" in c else set()))}))
@@ -130,7 +141,7 @@ def numbers():
     EPS = [k for k in ("eps_diluted", "eps_basic") if k in have]; print("profit per share:", EPS, [k for k in have if "share" in k or "eps" in k])
     cols = FLOWS + STOCKS_ + ["shares_diluted_weighted", "shares_basic_weighted", "shares_outstanding"] + EPS
     x = db.execute(f"""select cik, strftime(accepted_at, '%Y-%m-%d %H:%M') public, date_diff('day', date '2000-01-01', period_end) e, period_kind kind, form, currency, accession_number rep, pretax_income, interest_expense, {', '.join(cols)}
-                       from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true) where cik in (select cik from cc) and form in ('10-Q','10-K','20-F','40-F','10-KT','10-Q/A','10-K/A','20-F/A','40-F/A')
+                       from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true, filename=true) where (filename like '%/newest/%' or accession_number not in (select accession_number from twice)) and cik in (select cik from cc) and form in ('10-Q','10-K','20-F','40-F','10-KT','10-Q/A','10-K/A','20-F/A','40-F/A')
                          and period_kind in ('instant', 'quarter', 'half_year', 'nine_months', 'year') order by cik, accepted_at, accession_number, period_end""").df()
     # Some companies leave the line "operating income" out (KLA, IBM, ADP, Coherent: 1 in 8 of the biggest outside banks). Then it is the profit before taxes and interest, if the whole report has no such line. Not for banks, insurers and land (added Dec 30, 2026)
     sic = pd.to_numeric(c.drop_duplicates("cik", keep="last").set_index("cik").sic, errors="coerce")

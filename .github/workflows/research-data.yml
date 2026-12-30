@@ -22,6 +22,7 @@ jobs:
     env:
       SCRIPT: ${{ inputs.script }}
       ARGS: ${{ inputs.args }}
+      SEC_CONTACT: ${{ secrets.SEC_CONTACT }}          # who we are, for the SEC's own site
     steps:
       - uses: actions/checkout@v4
         with:

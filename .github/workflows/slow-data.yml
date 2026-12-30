@@ -25,6 +25,8 @@ jobs:
   slow:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      SEC_CONTACT: ${{ secrets.SEC_CONTACT }}          # who we are, for the SEC's own site (collector/filings.py)
     steps:
       - uses: actions/checkout@v4
         with:

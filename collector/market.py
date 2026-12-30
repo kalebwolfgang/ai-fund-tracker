@@ -46,7 +46,8 @@ GAUGES = {
 ETF_COLUMNS = ["date", "symbol", "open", "high", "low", "close", "volume", "collected_at"]
 STOCK_COLUMNS = ["date", "id", "symbol", "high", "low", "close", "volume", "currency"]
 EVENT_COLUMNS = ["date", "symbol", "kind", "value", "noticed"]
-STATE_COLUMNS = ["symbol", "fetched", "status"]
+STATE_COLUMNS = ["symbol", "fetched", "status", "exchange"]
+VENUE = {}                                      # {symbol: the exchange it trades on, as the price source names it}: only stocks of the NYSE and Nasdaq can be bought (collector/pickcheck.py)
 STOCK_EVERY = 6            # days between fetches of one stock abroad (each fetch covers a month)
 STOCK_SECONDS = 840        # enough for every US stock in one run (about 1,800 at 0.4 seconds each)
 NOT_YET = 25               # US stocks in a row without the newest day: the source doesn't have it yet
@@ -70,6 +71,8 @@ def fetch(symbol, span):
 
 def parse(js, now):
     res = js["chart"]["result"][0]
+    if res["meta"].get("symbol") and res["meta"].get("exchangeName"):
+        VENUE[res["meta"]["symbol"]] = res["meta"]["exchangeName"]
     tz = dt.timezone(dt.timedelta(seconds=res["meta"].get("gmtoffset", 0)))
     day = lambda ts: dt.datetime.fromtimestamp(ts, tz).date().isoformat()
     # Today's row keeps changing until trading is over (6pm Eastern to be safe).
@@ -302,7 +305,7 @@ def stocks(notes, seconds=STOCK_SECONDS):
             if home(s) and rows:
                 without = 0 if rows[-1]["date"] >= newest else without + 1 if without < NOT_YET else without
             notes.event(s, events)
-            state[s] = {"symbol": s, "fetched": today.isoformat(), "status": "ok"}
+            state[s] = {"symbol": s, "fetched": today.isoformat(), "status": "ok", "exchange": VENUE.get(s) or state.get(s, {}).get("exchange", "")}
             done += 1
         except SlowDown:
             print("stocks: asked to slow down, stopping for this run")
@@ -313,7 +316,7 @@ def stocks(notes, seconds=STOCK_SECONDS):
             if isinstance(e, requests.HTTPError) and e.response is not None and e.response.status_code >= 500:
                 later += 1
                 continue
-            state[s] = {"symbol": s, "fetched": today.isoformat(),
+            state[s] = {"symbol": s, "fetched": today.isoformat(), "exchange": state.get(s, {}).get("exchange", ""),
                         "status": "different company" if isinstance(e, LookupError) and not isinstance(e, (KeyError, IndexError))
                         else type(e).__name__}
             lost += 1
