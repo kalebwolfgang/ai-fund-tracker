@@ -1,0 +1,6 @@
+"""The real K7 against SPY, QQQ and the tech ETF XLK, in several spans (Dec 29, 2026).      python k7_against_funds.py"""
+import pandas as pd, numpy as np
+k = pd.read_csv("k7_curves.csv.xz"); D = k.day.values; F = pd.read_csv("../data/long/funds_1999.csv")
+def e(n): z = F[F.etf == n].set_index("day").sort_index(); r = ((z.close + z.dividend.fillna(0)) / z.close.shift(1) - 1).reindex(D).fillna(0).to_numpy(copy=True); r[0] = 0; return np.cumprod(1 + r)
+def res(p, v, a, b): i = max(np.searchsorted(D, a) - 1, 0); j = min(np.searchsorted(D, b, side="right") - 1, len(D) - 1); y = 252 / (j - i); d = np.diff(np.log(p[i:j + 1] / v[i:j + 1])); n = len(d) // 63; z = d[:n * 63].reshape(n, 63).sum(1); w = np.r_[0, np.cumsum(d)]; return round(((p[j] / p[i]) ** y - (v[j] / v[i]) ** y) * 100, 1), round(z.mean() * 4 / (z.std() * 2) * (len(d) / 252) ** .5, 1), round((w[252:] - w[:-252]).min() * 100)
+for n, v in {"SPY": k.SPY.values, "QQQ": e("QQQ"), "XLK": e("XLK")}.items(): print("K7 against", n, {f"{a[:4]}-{b[:4]}": tuple(float(x) for x in res(k.K7.values, v, a, b)) for a, b in (("2012-01-03", "2018-12-31"), ("2012-01-03", "2022-12-31"), ("2019-01-01", "2022-12-31"), ("2023-01-01", "2026-12-31"), ("2012-01-03", "2026-12-31"))})

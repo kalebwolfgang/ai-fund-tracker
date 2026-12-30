@@ -615,6 +615,32 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## K7 on 2000 to 2012: is it just recent tech? (Dec 29, 2026, 10:15pm, Kaleb's question)
+
+`old_years.py old | new` (plan `old_years_plan.md`, pushed before any run), `old_reports.py`, `trend_rider/oldpx.py`, `k7_against_funds.py`. News, managers, developers' talk and company numbers don't exist for those years, so this is **K7 small** (see the plan), and the same K7 small on 2012 to 2026 next to it. 3,565 old results releases of 118 tech companies were read (sales within 2% of the known number in 96% before 2009, 87% after). A first run on 2012 to 2026 was thrown out: prices were read in the wrong order.
+
+**Answer: partly yes.**
+
+| K7 small, points a year (score, worst 12 months) | Against SPY | Same machine with random ranks | Lead over random | Beats random (points, score) |
+|---|---|---|---|---|
+| Feb 2001 to 2002, crash | +4.2 (0.6, -2) | +1.2 | +3.1 | 82%, 98% |
+| 2003 to 2007 | **+12.9** (2.3, -20) | +5.5 | **+7.5** | 100%, 98% |
+| 2008 to Feb 2009, crash | **-10.1** (-1.7, -30) | -5.4 | -4.7 | 2%, 68% |
+| Mar 2009 to 2012 | +2.5 (0.3, -29) | +6.5 | -4.0 | 0%, 10% |
+| **Feb 2001 to 2012** | **+4.3** (1.0, -31) | +2.6 | **+1.7** | **88%, 90%** |
+| **2012 to 2026** | **+8.8** (2.8, -24) | +1.9 | **+6.9** | 100%, 100% |
+
+- By the bar set before (better than 90 of 100 in points and score): just missed.
+- **Not only a tech bet:** 2001 to 2012 QQQ was 1.3 behind SPY a year and XLK 3.0; K7 small was 5.7 and 7.3 ahead of them, 2.9 ahead of the average tech stock of the list.
+- **But the picking inside tech did nothing then:** recipe +1.0 and votes +1.4 a year against +1.4 for the average tech stock. Climb +7.4 (average stock of the list +6.1). They worked in 2003 to 2007 and failed from 2008 to 2012. The best tenth by climb of all US stocks, dead ones included, trailed SPY too from 2008 to 2012.
+- **It falls hard:** 66% of the money was gone at worst (SPY 55%), and it was 31 behind SPY in 12 months.
+- All of it is flattered: companies that died are mostly missing. Only the comparison with random ranks is fair.
+- Only 12 forecast jumps were bought before 2013, so that rule is hardly tested there.
+
+**The real K7 by span:** 2012 to 2018 +9.6 a year, 2019 to 2022 +9.7, **2023 to 2026 +29.6**. Without the last four years +9.6 (score 3.8). Against QQQ +10.0 in all, +6.1 without the last four years; against XLK +8.8 and +5.2.
+
+**So:** the edge is older than the AI boom, but the last four years make the total look far better, and a stretch like 2008 to 2012 can make it useless for five years. Expect about +5 a year rather than +8, and 30 behind in a bad year. (An estimate, not a result.)
+
 ## Does K6 sell its big winners too early? (Dec 29, 2026, 9:50pm, Kaleb's question)
 
 `winners.py` (plan in `trend_rider/PLAN.md`, pushed before the run), `winners.csv`; `winners_check.py` was written after the results. 8 versions, each with and without the "4.5 times" rule of the section below.

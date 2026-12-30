@@ -16,7 +16,7 @@ Only tested on the past, **not running anywhere**, not even on pretend money.
 | **K7** | **+14.4** | **5.2** | **8 behind** |
 | K6 (before) | +13.1 | 4.9 | 10 behind |
 | Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
-| **What to honestly expect of K7 on new days** | **about +8, or less** | about 3.5 | 12 behind or more |
+| **What to honestly expect of K7 on new days** | **about +5** (was +8 until the test on 2001 to 2012) | about 2 | 30 behind is possible |
 
 Ahead in 14 of 15 calendar years (2022: 3 behind). Money day by day: `research/k7_curves.csv.xz`. What it held on the last day of our data: `research/k7_holdings.csv`. Both are made by `research/k7_today.py`.
 
@@ -42,6 +42,8 @@ Everything is looked at every 21 trading days, bought a day later, 0.15% on what
 
 What came of studying losers and winners: buying what already ran 4.5 times SPY brings big losers (`no_old.py`), and trimming winners every month costs (`winners.py`). Both are in K7.
 
+**Is K7 just recent tech? Partly** (`research/old_years.py`). A smaller K7 (no news, managers, company numbers then) made +4.3 a year on 2001 to 2012, score 1.0, 31 behind at worst, only 1.7 better than random picks; the same one on 2012 to 2026 +8.8, 6.9 better than random. Great in 2003 to 2007, bad from 2008 to 2012. The real K7 made +9.6 a year up to 2022 and +29.6 since 2023.
+
 **Weak spots of K7** (stock counts measured on K6): about 62% tech. No shelter: it falls with the market or more (2022: -27%, SPY -24%; spring 2025: -27%, SPY -19%; summer and fall 2026: -15%, SPY -3%). One stock can grow to about 14% of all money, and without the 10 best stocks of all years letting winners grow brings nothing. Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
 
 **Mistakes found on Dec 29 and put right:** companies in the reading list only because they grew later (now only those among the 100 biggest that day count); cut industry codes in several scripts; a reader that missed forecasts (Micron, NXP and others), which had made K6 look better (5.3 instead of 4.8 before the "none while hot" rule). Older sections of the notes say so where it matters.
@@ -54,7 +56,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 ## Open
 
 1. K7 on pretend money, if Kaleb wants it. It is the only clean test left. To build: daily reading of new reports by the script, the ten lists, the brake.
-2. Older years (2000, 2008) for these rules: no free data found yet, not looked for hard.
+2. Older years: done for a smaller K7 (above). News, managers and company numbers before 2009 are still missing.
 3. The group signal next to it, only watched.
 4. On hold: Wall Street estimates (a new source, needs Kaleb's yes). Pinned: YouTube headlines. On the shelf: H-1B visas (Kaleb: won't last, a bet on big tech).
 5. Small repairs: misread share counts (Vocus, Skillsoft, Micropac). In January 2027 refresh the company numbers and `data/labels/company_size.csv` (add V, DIS, BLK, MRVL, CPRT, VLTO); around Feb 17, 2027 `data/labels/company_fame.csv` (without it the third account stops deciding after a while).
@@ -91,4 +93,4 @@ Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_brea
 
 ## The day in order (Dec 29, 2026)
 
-Reports of 96 tech companies read by hand; Kaleb's recipe; the kitchen (8,190 mixes); 144 more tech companies by script; five helpers outside tech; the shock absorber; the autopsy of every fall and the hot stocks brake; eleven new combos and the votes; looking back at memory chips; two scores and the neighbors; sales jumps crossed with everything (K6); margin jumps and the group, with two mistakes put right; the report card; five fixes; everything in one pot; forecasts outside tech; the trend rider, why big losers come up, K6 without old climbs, and K6 without trimming; K7. Each has its own section in `research/README.md`.
+Reports of 96 tech companies read by hand; Kaleb's recipe; the kitchen (8,190 mixes); 144 more tech companies by script; five helpers outside tech; the shock absorber; the autopsy of every fall and the hot stocks brake; eleven new combos and the votes; looking back at memory chips; two scores and the neighbors; sales jumps crossed with everything (K6); margin jumps and the group, with two mistakes put right; the report card; five fixes; everything in one pot; forecasts outside tech; the trend rider, why big losers come up, K6 without old climbs, and K6 without trimming; K7, and a smaller K7 on 2001 to 2012. Each has its own section in `research/README.md`.
