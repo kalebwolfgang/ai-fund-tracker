@@ -131,10 +131,10 @@ def k7_problems(due, page=None, rows=None, second=False):
             out.append(f"{word}: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
             break
     # did it really buy? Every list known two closes ago or longer has to be filled, and what it owns has to add up to its value
-    through, ready = page.get("through") or "", None
+    through = page.get("through") or ""
     if rows and through:
-        first = min(r["known_at"] for r in rows)
-        ready = [d for d in trading_days(min(r["date"] for r in rows), through) if common.closes_at(dt.date.fromisoformat(d)) > dt.datetime.fromisoformat(first.replace("Z", "+00:00"))]
+        first = min((r["known_at"] for r in _rows(k7.LEDGER)), default="9999-01-01T00:00:00Z") if second else min(r["known_at"] for r in rows)          # K7 Continuation begins together with K7 Fresh
+        ready = [d for d in trading_days(first[:10], through) if common.closes_at(dt.date.fromisoformat(d)) > dt.datetime.fromisoformat(first.replace("Z", "+00:00"))]
         if len(ready) >= 2 and not page.get("held"):
             out.append(f"{word}: DID NOT BUY, its first list was known before the close of {ready[0]} but it owns nothing")
     if page.get("held"):
