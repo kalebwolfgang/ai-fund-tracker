@@ -93,7 +93,8 @@ def build():
             r = np.exp(-e[a])                   # 2 = a 2 for 1 split, 0.1 = 1 for 10
             best = min([1.5, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50] + [1 / z for z in (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 100)] + [4 / 3, 2.5], key=lambda z: abs(np.log(r / z)))
             off = abs(np.log(r / best))
-            if off > .16 or i[a + 1] - i[a] > 15:
+            second_ = second.get((sym.get(k), None)) if k in sym else None
+            if off > .16 or i[a + 1] - i[a] > (60 if second_ is not None and second_[i[a] + 1:i[a + 1] + 1].any() else 15):          # an old price: only with the second source (Cintas, 4 for 1, September 2024)
                 continue
             agree = None
             if g is not None and len(s):        # the share count for one and the same quarter, as told before and after the split
@@ -114,7 +115,7 @@ def build():
                 y = second.get((sym.get(k), None)) if k in sym else None
                 if y is not None:
                     d0, d1 = i[a], i[a + 1]
-                    m_ = np.nansum(y[max(d0 - 1, 0):d1 + 2])
+                    m_ = np.nansum(y[d0 + 1:d1 + 1])          # FIXED Dec 29, 2026, 10:30pm: only the days between the two prices. It also took the day before and after, so a crash right after a jump looked like no fall at all and was wiped out as a split (GameStop June 7, 2024, 24 cases in stocks that could be bought)
                     if y[max(d0 - 5, 0):d1 + 5].any():
                         agree, why = bool(abs(m_ - e[a]) > abs(m_ - e[a] - np.log(best))), "yahoo"
             # FIXED Dec 28, 2026, 3pm: with no proof either way, a fall of a third used to be taken for a 3 for 2 split (ServiceNow, Oct 30, 2026), which wiped out real crashes. Now it needs a whole split of 2 or more, or a reverse one, that fits to 2%.

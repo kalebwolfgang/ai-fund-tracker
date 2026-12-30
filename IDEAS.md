@@ -51,6 +51,10 @@ Result: the scores light up on memory in summer 2025, but on far more duds. "Get
 "The best returns are a company that is really good at something, and then the world changes so that it is worth far more."
 Two scores: **how good, and getting better** (profit on assets, margins against its own kind, growth without new shares, keeps its own forecasts, cash; the change counts at least as much as the level) and **tailwind** of a small business area (several companies of one kind speeding up and climbing at once, forecasts jumping, news above usual). Buy where both are high, leave with the hot stocks brake. Needs finer areas than SIC codes (memory, storage, optics, power) and new companies let in sooner than after a year. See "Looking back: could we see memory chips coming?" in `research/README.md`.
 
+### Our own manager report from the daily files (Kaleb, Dec 29, 2026, not started)
+
+K7 learns what managers own from quarterly filings, which come out up to 45 days after the quarter ends. Our daily fund files show it the next day. First look (`DATA_AUDIT.md`): for the 100 big tech stocks our 90 manager-picked funds own 93%, and their ranking goes with the filings at 0.7 (1 = the same). For the 1,000 most owned stocks 77% and 0.56. So: a promising early signal for tech, not a replacement. Needs at least one full quarter of daily files, then compare with the filing for the same day. Until then keep collecting every day.
+
 ### Messy data to try next
 
 | Source | Why it could work | To check first |

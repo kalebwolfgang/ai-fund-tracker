@@ -68,7 +68,7 @@ Decided every 21 trading days, bought one day later, the four parts evened out e
 
 ```
 Score = (average quarterly lead over SPY x 4) / (how much it jumps around x 2) x square root of the years
-K7 2012 to Nov 2026:  +14.4 points a year,  score 5.2,  worst 12 months 8 behind
+K7 2012 to Nov 2026:  +14.3 points a year,  score 5.2,  worst 12 months 8 behind
 ```
 
 Found after many tries on these same years, and 2023 to 2026 were unusually good (+29.6 a year, before that +9.6). A smaller version made +4.3 on 2001 to 2012. On new days expect about +5.

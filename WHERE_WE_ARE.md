@@ -13,8 +13,8 @@ Only tested on the past, **not running anywhere**, not even on pretend money.
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
-| **K7** | **+14.4** | **5.2** | **8 behind** |
-| K6 (before) | +13.1 | 4.9 | 10 behind |
+| **K7** | **+14.3** | **5.2** | **8 behind** |
+| K6 (before) | +13.0 | 4.9 | 10 behind |
 | Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
 | **What to honestly expect of K7 on new days** | **about +5** (was +8 until the test on 2001 to 2012) | about 2 | 30 behind is possible |
 
@@ -46,7 +46,9 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 **Weak spots of K7** (stock counts measured on K6): about 62% tech. No shelter: it falls with the market or more (2022: -27%, SPY -24%; spring 2025: -27%, SPY -19%; summer and fall 2026: -15%, SPY -3%). One stock can grow to about 14% of all money, and without the 10 best stocks of all years letting winners grow brings nothing. Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
 
-**Mistakes found on Dec 29 and put right:** companies in the reading list only because they grew later (now only those among the 100 biggest that day count); cut industry codes in several scripts; a reader that missed forecasts (Micron, NXP and others), which had made K6 look better (5.3 instead of 4.8 before the "none while hot" rule). Older sections of the notes say so where it matters.
+**Mistake found on Dec 29, 11pm, and put right:** 24 real crashes had been wiped out as stock splits (`DATA_AUDIT.md`). K7 went from +14.4 to +14.3, K6 from +13.1 to +13.0. Tables older than that are from before the fix.
+
+**Mistakes found earlier on Dec 29 and put right:** companies in the reading list only because they grew later (now only those among the 100 biggest that day count); cut industry codes in several scripts; a reader that missed forecasts (Micron, NXP and others), which had made K6 look better (5.3 instead of 4.8 before the "none while hot" rule). Older sections of the notes say so where it matters.
 
 ## What runs, what doesn't
 
@@ -86,8 +88,8 @@ The scripts use big working files in `/tmp` that are not in the repo (about 19 G
 | `python autopsy.py` | the lists of the third account and the recipe |
 | `python neighbors.py` | the 8 neighbors of every company |
 | `python jumps.py` | all sales and forecast jumps |
-| `python k6_today.py` | K6: holdings and curve (should say +13.1, 4.9, 10 behind) |
-| `python k7_today.py` | **K7: holdings and curve** (should say +14.4, 5.2, 8 behind) |
+| `python k6_today.py` | K6: holdings and curve (should say +13.0, 4.9, 10 behind) |
+| `python k7_today.py` | **K7: holdings and curve** (should say +14.3, 5.2, 8 behind) |
 
 Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_break.py`, `two_scores.py`, `jumps_final.py`, `margins.py`, `five_fixes.py`, `everything.py`, `jumps_other.py test`. New release texts: `gather/release_text.py` (huggingface.co, `*.huggingface.co` and `*.hf.co` must be allowed in the Claude settings under Capabilities).
 
