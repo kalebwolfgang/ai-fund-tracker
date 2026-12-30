@@ -613,6 +613,23 @@ Batch 8: Linear Technology, Microchip, Cloudflare, Teradata, Vertiv, DocuSign, V
 
 **Inside the hand-read tech companies** (10 stocks out of about 67; random tens of them already make +6.6, that is the hindsight): last beat + climb +15.9 and +22.8 a year, ahead of 100 and 99 of 100 random tens, score 4.4. But climb alone does +17.4 and +19.5, so it missed the rule (better than both its halves in both spans); 0 of 45 pairs passed. Without its best 10 stocks +4.8, and at worst 35 points behind SPY in 12 months. Too wild and too much hindsight to use as it is.
 
+## Forecast jumps outside tech (Dec 29, 2026, 8:10pm)
+
+Hope: a company that suddenly forecasts far more sales is a winner outside tech too. Test planned and saved before the texts were in, run once (`jumps_other.py`, `jumps_other.csv`).
+
+- **Read:** 9,026 results releases of 228 companies, 2011 to 2026 (health, industry, everyday goods, shopping; everybody who was among the 100 biggest outside tech on any day since 2012). 3,928 with a sales forecast the script can read (`../data/labels/other_forecasts.csv`), mostly for the full year. By eye about three in four of the jumps are real. Only the four busy stretches of each year are in: companies that report in other weeks (Nike, Costco, FedEx, Accenture) are mostly missing.
+- **Cases:** 136 jumps after takeovers are out, 89 of them apart enough to be bought. Many are rebounds in 2021 from a bad 2020.
+
+| Next 6 months against SPY (against the average of the 100) | 2012-18 | 2019-26 |
+|---|---|---|
+| Year's growth 10 points above last year's (53 cases) | +4.9 (+5.7) | -3.1 (-1.0) |
+| Forecast for the same year raised by 5% or more (48) | +0.2 (+0.8) | -5.2 (-3.2) |
+| Any jump (89) | -0.2 (+0.6) | -5.0 (-2.7) |
+
+- **Not a find.** No kind is ahead in both halves, crossing with clues doesn't help, random companies of the same list do about as well (the lead beats 72%, 30% and 19% of 100 random draws for the three best mixes).
+- On top of K6 the first kind gives a smoother ride (+12.4, score 5.4, 9 behind, for +13.1, 4.9, 10), but random big companies outside tech on the same days nearly do the same. That is spreading, not the signal. Not added.
+- With real sales and margins of all 1,000 companies (section above) it was the same: **jumps work in tech and not outside.** A likely reason: outside tech a jump is more often a rebound, a takeover or a one-off (vaccines) than a new wave that goes on for years.
+
 ## Everything in one pot: 803,812 mixes (Dec 29, 2026, 9:20pm, Kaleb: "any other combo of all the ideas we've tried?")
 
 `everything.py`, plan saved before the run. 25 pieces (all our teams, with and without brakes, and the area rules), every set of 1 to 6 with equal money, with 4 things on top (nothing, forecast jumps, the same run longer, sales jumps with the group). List of the 500 best: `everything_best.csv`.

@@ -197,9 +197,6 @@ All first looks for ideas 4 to 6 use mid-December ownership for the whole month,
 - **Five fixes for K6** (tech switch, cash in weak markets, votes without the recipe's stocks, letting jumps run, double size when the industry confirms): none makes it clearly better, together they hurt (+8.1, 3.3). K6 stays as it is.
 - **More mixing of the pieces we have**: 803,812 mixes tried, choosing by the past is worth nothing (+8.1 a year walking forward, the average mix +8.0). Only new information can help: the companies' own forecasts outside tech (the reader works now), years before 2012, or new days.
 
-### Under way: the companies' own forecasts outside tech (Dec 29, 2026, 5:45pm)
+### Tested: the companies' own forecasts outside tech (Dec 29, 2026)
 
-- List by a fixed rule: `data/labels/other.csv`, 264 companies (every one among the 100 biggest outside tech, finance, real estate and utilities on any day since 2012, gone ones too). A case counts only on days on which it was among the 100.
-- Reader for full-year forecasts: `research/other_forecast.py` (outside tech most give the year, not the quarter). Tried on texts already here: reads every raise of Eli Lilly (30.6, 31.4, 33.6, 41, 43, 45.7, 59.5 billion). Still wrong now and then (Home Depot, Walmart once).
-- Waiting: the texts. `research/gather/release_text.py other 2011 2013` and so on, from the open copy at huggingface.co; since this afternoon the workspace's network settings don't allow that site.
-- Plan once they are here: jump = the full-year forecast means growth at least 10 points above last year's growth, or is raised by 5% or more; crossed with our clues, honest from the start, then inside K6.
+Not a find (see `research/README.md`): 9,026 releases read, jumps ahead of SPY in neither half for sure (+4.9 and -3.1 at best). Left out so far: companies that report outside the four busy stretches, and companies below the 100 biggest.
