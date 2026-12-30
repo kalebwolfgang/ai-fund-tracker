@@ -54,6 +54,14 @@ def prices():
                   and length(s) <= 5""")
     sic = db.execute("select cik, value sic from (select cik, value, row_number() over (partition by cik order by valid_to desc) r from read_parquet('w2/data/identifiers/*.parquet') where kind = 'sic') where r = 1").df().set_index("cik").sic
     c = db.execute("select k, cik, s as symbol, symbols, company, by_cusip, a as first, b as last, n as prices, round(p, 2) as usual_price from c where not fund order by k").df()
+    if SINCE > 2009:
+        # Only in the weekly job, not in the test's files: the open map names the FIRST company behind a stock, but after a merger the new company has a new number at the SEC (Disney 2019, Marvell 2021, BlackRock 2024, Chubb, Cigna, Johnson Controls), so its reports were missing. The SEC's own list of today's tickers decides for stocks that still trade.
+        now = dict(db.execute("""select regexp_replace(upper(value), '[^A-Z0-9]', '', 'g'), any_value(cik) from read_parquet('w2/data/identifiers/*.parquet') where kind = 'ticker' and is_current and sources like '%company_tickers%' and cik in (select cik from rep) group by 1 having count(distinct cik) = 1""").fetchall())
+        alive = pd.to_datetime(c["last"]) >= pd.to_datetime(c["last"]).max() - pd.Timedelta(days=60)
+        new = c.symbol.map(now).where(alive & c.by_cusip)
+        c["was"] = c.cik.where(new.notna() & (new != c.cik))
+        c["cik"] = new.where(new.notna(), c.cik)
+        print("companies with a new number:", c[c.was.notna()][["symbol", "was", "cik"]].values.tolist())
     c["sic"] = c.cik.map(sic)
     save(c, "companies.csv")
     days = sorted(pd.to_datetime(db.execute("select distinct d from f where d is not null").df().d).dt.strftime("%Y-%m-%d"))

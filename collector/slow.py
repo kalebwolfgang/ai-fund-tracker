@@ -32,6 +32,7 @@ STATE = P("status", "slow.json")
 NEWS_YEAR, TALK_YEAR = P("workings", "news_named_year.csv.xz"), P("workings", "talk_year.csv.xz")
 TECH_READ = 110
 BIGGEST, LOWEST, FRESH = 1000, 5.0, 200                       # a report counts for 200 days
+WAS = {}                                                      # {a company's number at the SEC now: the one before its last merger}; its names in the news and in talk are still filed under the old one
 SPELL = {"BFA": "BF-A", "BFB": "BF-B", "MOGA": "MOG-A", "HEIA": "HEI-A", "GEFB": "GEF-B", "LENB": "LEN-B", "UHALB": "UHAL-B", "ORCC": "OBDC", "BRKB": "BRK-B", "BRKA": "BRK-A"}
 RATIO = [1, 1.25, 4 / 3, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50] + [1 / z for z in (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50)]
 NOT_COMMON = r"PFD|PREF|NON.?CUM|FANNIE|FREDDIE|FEDERAL (?:NATIONAL|HOME)|EXCHANGE? TRADED|\bEXCH TRADED|\bWTS?\b|\bWARRANTS?\b|CONTINGENT VALUE"
@@ -146,6 +147,9 @@ def known(n, day):
 def companies():
     c = pd.read_csv(L("companies.csv"), dtype=str)
     c["cik"] = c.cik.str.zfill(10)
+    if "was" in c:
+        moved = c.dropna(subset=["was"])
+        WAS.update(dict(zip(moved.cik, moved.was.str.zfill(10))))
     return c
 
 
@@ -204,7 +208,8 @@ def talk(day, c):
     x = h[(h.form == "Upper") & h.month.isin(last)].groupby("name").people.sum()
     n["people"] = n.name.map(x).fillna(0)
     n = n[n.people >= 12]
-    return dict(zip(n.cik.str.zfill(10), n.people)), last[-1]
+    out = dict(zip(n.cik.str.zfill(10), n.people))
+    return {**{k: out[old] for k, old in WAS.items() if old in out}, **out}, last[-1]
 
 
 def news(day):
@@ -220,7 +225,8 @@ def news(day):
     d = d[(d.cik != "all") & d.day.isin(days[-365:])]
     d["cik"] = d.cik.str.zfill(10)
     sums = [d[d.day.isin(days[-k:])].groupby("cik").stories.sum() for k in (7, 30, 91, 365)]
-    return lambda k: [int(s.get(k, 0)) if k in names else "" for s in sums], f"{days[-1][:4]}-{days[-1][4:6]}-{days[-1][6:]}"
+    count = lambda k: [int(max(s.get(k, 0), s.get(WAS.get(k), 0))) if k in names or WAS.get(k) in names else "" for s in sums]
+    return count, f"{days[-1][:4]}-{days[-1][4:6]}-{days[-1][6:]}"
 
 
 def finance(sic, now, year, two, value):
