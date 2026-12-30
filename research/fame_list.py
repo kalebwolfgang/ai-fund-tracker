@@ -10,12 +10,13 @@ d = pd.read_csv(L + "news_named.csv.xz", dtype={"day": str, "cik": str}); days =
 for name, k in (("news_week", 7), ("news_month", 30), ("news_3_months", 91), ("news_year", 365)):
     out[name] = out.cik.map(d[d.day.isin(days[-k:])].groupby("cik").stories.sum()).fillna(0).astype(int).where(out.cik.isin(known))
 h = pd.read_csv(L + "holders.csv.xz", dtype={"k": str}); q = h.quarter.max(); h = h[h.quarter == q].set_index("k")
+dead = set(co[co["last"] < "2026-06-01"].k)          # numbers a company no longer uses since it moved its legal home (Atlassian, Aptiv, Labcorp, Rocket Lab, TE Connectivity)
 ks = co[co["last"] >= "2026-06-01"].groupby("cik").k.apply(list)
 
 
 def place(r):
     mine = cusip.get(r.ticker)
-    if mine in h.index:
+    if mine in h.index and mine not in dead:
         return h.weight[mine]
     ok = [k for k in ks.get(r.cik, []) if k in h.index]
     return h.weight[max(ok, key=lambda k: h.pickers[k])] if ok else None
