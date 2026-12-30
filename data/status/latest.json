@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-30 17:18 UTC",
+  "run": "2026-12-30 17:59 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -66,7 +66,7 @@
       "ok": true,
       "source": "https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings",
       "funds": {
-        "IQM": "already had 72 lines for 2026-12-29 {'stock': 68, 'cash': 2, 'money_market': 1, 'other': 1}; shares out 750,000 as of 12/29/2026",
+        "IQM": "already had 72 lines for 2026-12-29 {'stock': 68, 'cash': 2, 'other': 1, 'money_market': 1}; shares out 750,000 as of 12/29/2026",
         "HELX": "already had 70 lines for 2026-12-29 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/29/2026",
         "XDAT": "already had 50 lines for 2026-12-29 {'stock': 47, 'cash': 2, 'money_market': 1}; shares out 150,000 as of 12/29/2026",
         "FFOG": "already had 43 lines for 2026-12-29 {'stock': 40, 'money_market': 1, 'cash': 2}; shares out 8,598,775 as of 12/29/2026"
@@ -425,7 +425,7 @@
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 10,
+      "looked_up": 1,
       "matched": 0,
       "made_up_ids": 0,
       "linked": 326,
