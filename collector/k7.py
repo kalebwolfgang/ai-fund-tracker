@@ -9,7 +9,7 @@ FOUR PARTS, a quarter each: climb and research (30 stocks each, the same as coll
 THREE START DAYS (Fresh). Every part is three small accounts that all buy on the first day and then check every 21 trading days, a week apart, so one lucky or unlucky day decides less. Decided from one day's closes, filled at the first close after the tracker had them, 0.15% of all that is traded.
 SAFETY. Recipe and votes: half the money waits in 10 bank and 10 industry stocks while the part's ten best are on average more than 25 points ahead of SPY over 126 days. No new buy of a stock that did 4.5 times SPY over 3 years. Recipe and votes let winners grow, up to 25% of the ten.
 
-WHAT IS DAILY: prices, SPY, QQQ. WHAT IS SLOW and made by hand from the research files, about every three months: company_size.csv, company_fame.csv, k7_clues.csv, k7_three_years.csv, k7_safe.csv (research/k7_clues.py) and the report numbers. If they get too old it stops deciding and says so.
+WHAT IS DAILY: prices, SPY, QQQ, and new quarterly reports (collector/reports.py). WHAT IS SLOW and made by hand from the research files, about every three months: company_size.csv, company_fame.csv, k7_clues.csv, k7_three_years.csv, k7_safe.csv (research/k7_clues.py). If they get too old it stops deciding and says so.
 SMALL DIFFERENCES TO THE TEST. Three start days in place of seven (Fresh). A forecast jump runs with its price in place of being set back to 5% every day. News and managers are as old as company_fame.csv.
 
   data/paper/k7.csv          one row per small account and check, never changed afterwards
@@ -26,6 +26,7 @@ from collections import defaultdict
 import numpy as np
 
 from collector import common, market, pair, prices, trio, votes
+from collector import reports as results
 from collector.health import trading_days
 
 P = lambda *a: os.path.join(common.DATA, *a)
@@ -78,7 +79,10 @@ def reports():
     size = {r["cik"].zfill(10): r["ticker"] for r in market._read(pair.SIZE) + market._read(MORE)}
     who = {r["ticker"]: r["ciks"].split() for r in market._read(P("labels", "tech.csv"))}
     who.update({"META": ["1326801"], "AVGO": ["1730168", "1441634"]})
-    out = defaultdict(list)
+    out, live = defaultdict(list), defaultdict(list)
+    for r in market._read(results.OUT):                       # read by itself every day since Dec 30, 2026
+        live[r["name"]].append(r)
+    away = lambda a, b: abs((dt.date.fromisoformat(a["filed"]) - dt.date.fromisoformat(b["filed"])).days)
     for folder, read in (("report_numbers_script", True), ("report_numbers", False)):
         for p in sorted(glob.glob(P("labels", folder, "*.csv"))):
             name = os.path.basename(p)[:-4]
@@ -86,7 +90,8 @@ def reports():
             if not ticker:
                 continue
             past, before = [], np.nan
-            for r in market._read(p):
+            rows = [r for r in market._read(p) if not any(away(r, x) < 45 for x in live[name])] + live[name]
+            for r in sorted(rows, key=lambda r: r["filed"]):
                 beat, growth, meant = f_(r["beat"]), f_(r["growth"]), f_(r["promised_growth"])
                 beat = beat if abs(beat) <= 30 else np.nan
                 known = [b for b in past[-8:] if b == b]

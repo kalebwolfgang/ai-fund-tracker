@@ -14,6 +14,9 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 - **Moderna's jump of 171% on Aug 19, 2026** had been taken for a reverse split. The only such case among stocks that could be bought. Fixed. Together: K7 +14.3 to +14.6, score 5.2 to 5.3, worst 12 months still 8 behind.
 - **Prices of stocks K7 owns** would have stopped if every fund sold them. Fixed in `collector/market.py`.
 
+- **Sales read wrong in the reports of Oct 1 to Dec 3, 2026** (Dec 30, 2026): for those weeks the SEC's own figures weren't in yet, so the first amount in the text was taken. Wrong for about 20 of 132 (Palantir US sales 1.94 in place of 2.31 billion, IonQ, Hubbell, Qualcomm's full year). K7's live accounts now use `data/labels/k7_reports.csv` from Oct 1 on. The test still has the old numbers for its last two months, one of its 180 months of deciding; no effect on what it says. Micron's September report was missing ("4th Qtr."), filled in too.
+- **The open copy of the filings used for the test stopped on Dec 4, 2026.** The daily reader uses another one.
+
 ## Fine
 
 - Prices 2010 to 2026: no doubles, no zero or empty prices. Missing days are only bank holidays.

@@ -15,7 +15,7 @@ import datetime as dt
 import json
 import os
 
-from collector import baskets, common, company_news, managers, market, niches, pair, paused, trends, k7, trio, votes
+from collector import baskets, common, company_news, managers, market, niches, pair, reports, paused, trends, k7, trio, votes
 from collector.health import trading_days
 
 CRASH_LOG = os.path.join(common.DATA, "status", "paper_crash.txt")
@@ -214,4 +214,4 @@ def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True)
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True) + reports.problems()
