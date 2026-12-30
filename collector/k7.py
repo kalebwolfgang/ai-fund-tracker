@@ -47,7 +47,7 @@ HOT, FAR, CAP, EVEN = 25.0, 150.0, 0.25, 63
 JUMP, MOST, HOLD, LATE = 0.05, 6, 126, 5           # a forecast jump: 5% of the money, six at most, 126 trading days, bought 5 days after the first close with the report
 FRESH, OLD_DAYS, OLD_REPORTS = 84, 240, 150        # a report counts for 84 trading days in the recipe; a forecast jump until the next report
 # K7's forecast jumps that were running when the account began: bought by the test on Nov 10, 2026. It takes them over for the rest of their time.
-RUNNING = {"AMAT", "ALAB", "DELL", "MTSI", "MPWR", "WDC"}
+RUNNING = {"AMAT", "ALAB", "DELL", "MTSI", "MPWR", "KLAC"}
 RUNNING_SINCE = "2026-11-10"
 
 
