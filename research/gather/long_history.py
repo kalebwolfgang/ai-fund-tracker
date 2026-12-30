@@ -46,22 +46,27 @@ def prices():
     db.execute("create table rep as select distinct cik from read_parquet('w1/data/filings/*/*.parquet') where form in ('10-K','10-Q','20-F','40-F')")
     # CUSIP to company: the map first, then the ticker it used at the time
     db.execute("""create table m1 as select upper(cusip) k, any_value(cik) cik, bool_or(coalesce(looks_like_fund, false)) fund from read_parquet('w2/data/cusip_map/*.parquet') where cik is not null and match_confidence in ('high', 'medium') group by 1""")
-    db.execute("""create table u as select k, mode(s) s, string_agg(distinct s, ' ') symbols, mode(description) as company, min(d) a, max(d) b, count(distinct d) n, median(p) p from f where p > 0 group by 1 having count(distinct d) >= 60""")
+    db.execute("""create table u as select k, mode(s) s, arg_max(s, d) newest, string_agg(distinct s, ' ') symbols, mode(description) as company, min(d) a, max(d) b, count(distinct d) n, median(p) p from f where p > 0 group by 1 having count(distinct d) >= 60""")
     db.execute("""create table m2 as select k, cik from (select u.k, i.cik, row_number() over (partition by u.k order by greatest(0, date_diff('day', greatest(u.a, i.valid_from), least(u.b, i.valid_to))) desc) r
                   from u join read_parquet('w2/data/identifiers/*.parquet') i on i.kind = 'ticker' and regexp_replace(upper(i.value), '[^A-Z0-9]', '', 'g') = u.s and i.valid_from <= u.b and i.valid_to >= u.a where i.cik in (select cik from rep)) where r = 1""")
     db.execute("""create table c as select u.*, coalesce(m1.cik, m2.cik) cik, coalesce(m1.fund, false) fund, m1.cik is not null by_cusip from u left join m1 using (k) left join m2 using (k)
                   where coalesce(m1.cik, m2.cik) in (select cik from rep) and not regexp_matches(upper(company), '( ETF|WARRANT| WTS|WT EXP|RIGHTS|UNIT |UNITS| PFD|PREFERRED|PREF | NOTE|DEPOSITARY SH.*PF|ISHARES|PROSHARES|SPDR|VANGUARD|DIREXION|FUND)')
                   and length(s) <= 5""")
+    # FIXED Dec 30, 2026: the map calls every "... TRUST" a fund, also Digital Realty, Northern Trust or Essex. A company that files 10-Ks and has a real industry number is no fund (gold, oil and coin trusts have 6221, 6799 or none)
+    db.execute("""update c set fund = false where fund and cik in (select cik from (select cik, value, row_number() over (partition by cik order by valid_to desc) r from read_parquet('w2/data/identifiers/*.parquet') where kind = 'sic') where r = 1 and value not in ('6221', '6199', '6722', '6726', '6799', '8880', '8888', '0', ''))
+                  and cik in (select cik from read_parquet('w1/data/filings/*/*.parquet') where form in ('10-K', '10-Q'))""")
     sic = db.execute("select cik, value sic from (select cik, value, row_number() over (partition by cik order by valid_to desc) r from read_parquet('w2/data/identifiers/*.parquet') where kind = 'sic') where r = 1").df().set_index("cik").sic
-    c = db.execute("select k, cik, s as symbol, symbols, company, by_cusip, a as first, b as last, n as prices, round(p, 2) as usual_price from c where not fund order by k").df()
+    c = db.execute("select k, cik, s as symbol, newest, symbols, company, by_cusip, a as first, b as last, n as prices, round(p, 2) as usual_price from c where not fund order by k").df()
     if SINCE > 2009:
         # Only in the weekly job, not in the test's files: the open map names the FIRST company behind a stock, but after a merger the new company has a new number at the SEC (Disney 2019, Marvell 2021, BlackRock 2024, Chubb, Cigna, Johnson Controls), so its reports were missing. The SEC's own list of today's tickers decides for stocks that still trade.
         now = dict(db.execute("""select regexp_replace(upper(value), '[^A-Z0-9]', '', 'g'), any_value(cik) from read_parquet('w2/data/identifiers/*.parquet') where kind = 'ticker' and is_current and sources like '%company_tickers%' and cik in (select cik from rep) group by 1 having count(distinct cik) = 1""").fetchall())
         alive = pd.to_datetime(c["last"]) >= pd.to_datetime(c["last"]).max() - pd.Timedelta(days=60)
-        new = c.symbol.map(now).where(alive & c.by_cusip)
+        new = c.newest.map(now).where(alive & c.by_cusip)          # by the ticker it has NOW: RBC was Regal Beloit's before it was RBC Bearings', SATS was EchoStar's (fixed Dec 30, 2026)
         c["was"] = c.cik.where(new.notna() & (new != c.cik))
         c["cik"] = new.where(new.notna(), c.cik)
+        c.loc[alive, "symbol"] = c.newest[alive]
         print("companies with a new number:", c[c.was.notna()][["symbol", "was", "cik"]].values.tolist())
+    c = c.drop(columns="newest")
     c["sic"] = c.cik.map(sic)
     save(c, "companies.csv")
     days = sorted(pd.to_datetime(db.execute("select distinct d from f where d is not null").df().d).dt.strftime("%Y-%m-%d"))
@@ -78,17 +83,52 @@ FLOWS = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "net_
 STOCKS_ = ["total_assets", "common_equity", "total_equity", "cash_and_equivalents", "long_term_debt", "total_liabilities"]
 
 
+def by_class():
+    """{report: [(day, shares)]} for companies that only say how many shares of EACH class there are (Visa, Berkshire, Constellation; added Dec 30, 2026). The average of the quarter summed over the classes, or the biggest one where each stands for all of them ("equivalent" shares, Berkshire's B); without an average the count of the last day.
+    The weekly job only reads the last two years."""
+    import re
+    from huggingface_hub import HfApi, hf_hub_download
+    out, avg = {}, "WeightedAverageNumberOfSharesOutstandingBasic"
+    first = f"{THIS_YEAR - 2}q1" if SINCE > 2009 else "2009q1"
+    files = [f for f in HfApi().list_repo_files("ZipLime/company-fundamentals", repo_type="dataset") if f.startswith("data/facts_dimensional/") and re.search(r"=(\d{4}q\d)", f)[1] >= first]
+    for f in sorted(files):
+        p = hf_hub_download("ZipLime/company-fundamentals", f, repo_type="dataset", local_dir="w1")
+        x = db.execute(f"""select accession_number rep, tag, date_diff('day', date '2000-01-01', period_end) e, quarters n, value v, replace(replace(segments, 'ClassOfStock=', ''), ';', '') as cls from read_parquet('{p}')
+                           where tag in ('{avg}', 'CommonStockSharesOutstanding') and form in ('10-Q','10-K','10-KT') and segments like 'ClassOfStock=%' and length(segments) - length(replace(segments, ';', '')) = 1 and value > 0""").df()
+        os.remove(p)
+        for rep, g in x.groupby("rep"):
+            got = {}
+            for (tag, e, n), z in g.sort_values("n").drop_duplicates(["tag", "e", "n", "cls"]).groupby(["tag", "e", "n"]):
+                names, v = list(z.cls), list(z.v)
+                if tag == avg:
+                    k = max(v) if any("quivalent" in q for q in names) else sum(v)
+                    got.setdefault((1, e), k)                                  # the shortest stretch comes first: the quarter
+                else:
+                    both = [i for i, q in enumerate(names) if "And" not in q]          # "B1, B2 and B3" is the sum of others
+                    got.setdefault((0, e), sum(v[i] for i in both))
+            days = {e for _, e in got}
+            out[rep] = {e: got.get((1, e), got.get((0, e))) for e in days}
+    print("reports with shares by class:", len(out), flush=True)
+    return out
+
+
 def numbers():
     snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/fundamentals_wide/*"])
+    classes = by_class()
     c = pd.read_csv(os.path.join(OUT, "companies.csv"), dtype=str)
     db.register("cc", c[["cik"]].drop_duplicates())
     have = {d[0] for d in db.execute("describe select * from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true)").fetchall()}
     EPS = [k for k in ("eps_diluted", "eps_basic") if k in have]; print("profit per share:", EPS, [k for k in have if "share" in k or "eps" in k])
     cols = FLOWS + STOCKS_ + ["shares_diluted_weighted", "shares_basic_weighted", "shares_outstanding"] + EPS
-    x = db.execute(f"""select cik, strftime(accepted_at, '%Y-%m-%d %H:%M') public, date_diff('day', date '2000-01-01', period_end) e, period_kind kind, form, currency, accession_number rep, {', '.join(cols)}
+    x = db.execute(f"""select cik, strftime(accepted_at, '%Y-%m-%d %H:%M') public, date_diff('day', date '2000-01-01', period_end) e, period_kind kind, form, currency, accession_number rep, pretax_income, interest_expense, {', '.join(cols)}
                        from read_parquet('w1/data/fundamentals_wide/*/*.parquet', union_by_name=true) where cik in (select cik from cc) and form in ('10-Q','10-K','20-F','40-F','10-KT','10-Q/A','10-K/A','20-F/A','40-F/A')
                          and period_kind in ('instant', 'quarter', 'half_year', 'nine_months', 'year') order by cik, accepted_at, accession_number, period_end""").df()
-    print("rows", len(x), "companies", x.cik.nunique(), flush=True)
+    # Some companies leave the line "operating income" out (KLA, IBM, ADP, Coherent: 1 in 8 of the biggest outside banks). Then it is the profit before taxes and interest, if the whole report has no such line. Not for banks, insurers and land (added Dec 30, 2026)
+    sic = pd.to_numeric(c.drop_duplicates("cik", keep="last").set_index("cik").sic, errors="coerce")
+    none = ~x.operating_income.notna().groupby(x.rep).transform("any") & ~x.cik.map(sic).between(6000, 6799) & x.pretax_income.notna()
+    x.loc[none, "operating_income"] = (x.pretax_income + x.interest_expense.abs().fillna(0))[none]
+    x["worked_out"] = none.groupby(x.rep).transform("any")
+    print("rows", len(x), "companies", x.cik.nunique(), "| reports with operating income worked out", x[none].rep.nunique(), flush=True)
     less = {"year": ("nine_months", 91), "nine_months": ("half_year", 91), "half_year": ("quarter", 91)}
     out = []
     for cik, g in x.groupby("cik", sort=False):
@@ -158,12 +198,16 @@ def numbers():
                                 return a / b
                 return np.nan
             o["shares_by"] = ""
+            if not o.get("shares", np.nan) == o.get("shares", np.nan) and rep in classes:
+                near = lambda day: next((classes[rep][q] for q in sorted(classes[rep], key=lambda q: abs(q - day)) if abs(q - day) <= 12), np.nan)
+                o["shares"], o["shares_ago"] = near(e), near(e - 365)
+                o["shares_by"] = "classes" if o["shares"] == o["shares"] else ""
             if not o.get("shares", np.nan) == o.get("shares", np.nan):
                 o["shares"], o["shares_ago"] = by_eps(e), by_eps(e - 365)
                 o["shares_by"] = "profit per share" if o["shares"] == o["shares"] else ""
             out.append(o)
     out = pd.DataFrame(out)
-    print("share counts from profit per share:", (out.shares_by != "").mean())
+    print("share counts from profit per share:", (out.shares_by == "profit per share").mean(), "added up from classes:", (out.shares_by == "classes").mean())
     out = out.drop(columns=[k for k in out if out[k].isna().all()])
     out["y"] = out.public.str[:4].astype(int)
     print(out.groupby("y").agg(reports=("cik", "size"), companies=("cik", "nunique"), revenue=("revenue", lambda v: v.notna().mean()), profit=("net_income", lambda v: v.notna().mean()), cash=("operating_cash_flow", lambda v: v.notna().mean()), shares=("shares", lambda v: v.notna().mean()), ago=("net_income_ago", lambda v: v.notna().mean())).round(2).to_string())

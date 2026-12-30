@@ -204,6 +204,7 @@ def right_shares(cik, own, cover, by_eps, ago=None, end=None):
         if ago is not None:                       # last year's count given again in new shares = there was a split since (CrowdStrike 4 for 1, with no new count in the report)
             was = next((by_end[e] for e in range(end[i] - 375, end[i] - 354) if e in by_end), np.nan)
             k = ago[i] / was if ago[i] > 1e5 and was == was else 1.
+            k = 1. if k > 60 or k < 1 / 150 else k             # a report that got its units wrong, this year and last year alike, looked like a 1,000 for 1 split (Aeluma, May 2026)
             if (k > 1.35 or k < .7) and good == good and not near(B, good, .25) and (B != B or near(B, good * k, .25)):
                 good *= k; gaps = []; A = A if near(A, good, .3) else np.nan; A_ = A
             if B == B and not by_eps[i]:
@@ -225,6 +226,8 @@ def right_shares(cik, own, cover, by_eps, ago=None, end=None):
                 if x == x and (near(x, doubt, .15) or (x is not A_ and near(A, B, .06))):
                     v = x
                     break
+        if v != v and old >= 1 and ago is not None and not by_eps[i] and good == good and near(B, ago[i], .3) and B > 1e6 and 1 / 60 < B / good < 60:
+            v = B                                 # the last good count is old, and this report gives about the same for a year ago (added Dec 30, 2026)
         if v == v:
             good, doubt, old = v, (B if B == B and not near(B, v, .2) else np.nan), 0
         else:
@@ -238,7 +241,7 @@ def right_shares(cik, own, cover, by_eps, ago=None, end=None):
 
 def _fix_share_counts():
     """NUM["shares_out"] = the number for the company's value; NUM["shares"] stays the report's own average, without typing errors, for "fewer shares than a year ago"."""
-    by = (NUM.shares_by.fillna("") != "").values if "shares_by" in NUM else np.zeros(len(NUM), bool)
+    by = (NUM.shares_by == "profit per share").values if "shares_by" in NUM else np.zeros(len(NUM), bool)
     v = right_shares(NUM.cik.values, NUM.shares.values, NUM.shares_out.values, by, NUM.shares_ago.values, NUM.end.values.astype(int))
     b = NUM.shares.values.copy()
     for f in (1e3, 1e6):

@@ -58,7 +58,7 @@ The sweet spot to watch for: **2 or 3 Scouts plus at least 1 Picker** moving int
    - big weight changes
    - shares outstanding and total fund size (money flowing in or out of the fund)
 3. **Spot overlap.** Flag when several companies move into or out of the same stock or theme.
-4. **Show it.** A simple web page with daily trackers:
+4. **Show it.** At first a page with daily trackers (since Dec 30, 2026 the site shows the four accounts and what funds add and sell):
    - stock prices
    - new adds and no longer held
    - compare any two dates
@@ -74,7 +74,7 @@ Older history can be filled in later from the quarterly holdings reports funds f
 | Test each company's daily data source | Done: all 39 companies (see [`DATA_SOURCES.md`](DATA_SOURCES.md)) |
 | One data standard for every fund | Done (see [`DATA_STANDARD.md`](DATA_STANDARD.md)) |
 | Daily collector + GitHub Action | 39 of 39 companies live (WisdomTree, Global X, Invesco and Neuberger Berman through the Chrome add-on in Kaleb's browser; Roundhill, KraneShares, Amplify, Alger, Franklin Templeton, Janus Henderson, TCW, T. Rowe Price, Baron, Goldman Sachs, JPMorgan, Matthews, BlackRock, Fidelity, First Trust, State Street, VanEck, U.S. Global, Tema, Capital Group, Davis, Cohen & Steers, Virtus, Oakmark, MFS, Madison, Guinness Atkinson, Federated Hermes, Thrivent, Touchstone, American Beacon, Harbor, Hotchkis & Wiley, Sound Income and Dana directly). WisdomTree, Global X and Neuberger Berman block scripts with bot checks, and Invesco's feed refuses GitHub; all four are collected by the Chrome add-on. Invesco's data feed refuses requests from GitHub (reader written, paused). Per-company status in [`DATA_SOURCES.md`](DATA_SOURCES.md). |
-| Daily change reports | Done: the Buys and sells, Overlap and Changes pages |
+| Daily change reports | Done: the Funds page (the old Buys and sells, Overlap and Changes pages went with the restart on Dec 30, 2026) |
 | Web interface | Live at https://kalebwolfgang.github.io/ai-fund-tracker/ (overlap alerts, daily changes, stock lookup, fund pages) |
 
 ## The collector
@@ -92,12 +92,12 @@ Older history can be filled in later from the quarterly holdings reports funds f
 
 Started over on Dec 30, 2026 (the 16 old pages are in the project's history). `docs/` is plain HTML, CSS and JavaScript with no libraries, served by GitHub Pages from `main`. When `app.js` or `style.css` changes, bump the `?v=` number in `docs/index.html`.
 
-- **Account:** K7 Fresh and K7 Continuation on pretend money (`collector/k7.py`) against SPY and QQQ and against what we predicted, what each owns, where they differ, which part earns it. Tap a stock for K7's own moves in it and what fund managers did.
-- **Moves:** every buy and sale of K7 with its own return, next to SPY and QQQ over the same days.
+- **Account:** K7 and K8, each Fresh and Continuation, on pretend money (`collector/k7.py`, `collector/k8.py`) against SPY and QQQ and against what we predicted, what each owns, which part earns it. Tap a stock for K7's own moves in it and what fund managers did.
+- **Moves:** every buy and sale of the four accounts with its own return, next to SPY and QQQ over the same days.
 - **Funds:** what the tracked funds add and sell, by stock or by fund.
-- **Rules:** how K7 decides, the test on the past, how fresh the data is.
+- **Rules:** how K7 and K8 decide, the test on the past, how fresh the data is.
 
-It reads five files in `docs/data/`: `k7.json`, `k7_continued.json`, `moves.json` and `summary.json`, rebuilt by `collector/site_data.py` after every run, and `past.json` (the test on the past, made once with `k7.test_curve()`). What the older accounts and checks need from the last run is in `data/workings/`. The older accounts below still run, but no page shows them.
+It reads these files in `docs/data/`: `k7.json`, `k7_continued.json`, `k8.json`, `k8_continued.json`, `moves.json` and `summary.json`, rebuilt by `collector/site_data.py` after every run, and `past.json` (the test on the past, made once). What the older accounts and checks need from the last run is in `data/workings/`. The older accounts below still run, but no page shows them.
 
 ## Build-ups and rotation
 
@@ -105,9 +105,15 @@ It reads five files in `docs/data/`: `k7.json`, `k7_continued.json`, `moves.json
 
 Paper-trade signals from it: build-up paid by selling, build-up paid with cash (buying at least doubled the position and added 2%+ of the fund), trimmed down (sold half or more of a position, 2%+ of the fund), and theme build-up and theme sell-down (3+ companies each moved 1%+ of a fund the same way, at least twice as many as went the other way). They need a full 5 or 20 days of files.
 
-### The pretend account being tested: three teams (since Dec 27, 2026)
+### What is being tested now: K7 and K8 (since Dec 30, 2026)
 
-`collector/votes.py` is the one strategy being tested. **Every other pretend strategy is paused** (`collector/paused.py`): the two trend accounts, combos, baskets and signals make no new pretend trades, but everything they use is still collected and scored every day, and nothing was deleted. Trades that were already open finish. It grew out of the 24-vote account, which was replaced on its first day, before it bought anything (`data/paper/votes_never_filled.csv`).
+Four pretend accounts of $12,000 (`collector/k7.py`, `collector/k8.py`), the only ones the website shows, with fixed rules until March 30, 2027. The rules, the past test and what we learned: [`WHERE_WE_ARE.md`](WHERE_WE_ARE.md); as an equation: [`K7_FORMULA.md`](K7_FORMULA.md). What they need is made by itself: company reports every day (`collector/reports.py`), everything slow every Saturday (`collector/slow.py`).
+
+**The sections from here to "Paper trading" are older.** The three accounts votes, pair and trio still run and are saved, but no page shows them; the trend accounts, combos, baskets and signals are paused (`collector/paused.py`).
+
+### Older: three teams (since Dec 27, 2026)
+
+`collector/votes.py` was the one strategy being tested then. **Every other pretend strategy is paused** (`collector/paused.py`): the two trend accounts, combos, baskets and signals make no new pretend trades, but everything they use is still collected and scored every day, and nothing was deleted. Trades that were already open finish. It grew out of the 24-vote account, which was replaced on its first day, before it bought anything (`data/paper/votes_never_filled.csv`).
 
 Three teams buy for three different reasons, because they tend to be good at different times:
 - **Strength:** already climbing (beat SPY over a year and 6 months, above its 200-day average), plus half as much for news.
@@ -122,11 +128,11 @@ News comes from `collector/company_news.py`, manager numbers from `collector/man
 
 ### Testing new ideas
 
-**A second account for comparison** (`collector/pair.py`, since Dec 28, 2026): two teams with half of $12,000 each, evened out every 63 trading days. One owns the 30 stocks climbing most, the other the 30 big companies that spend the most on research for what they cost. In the test it was the best of many tries (7.2 points a year ahead of SPY in 2012 to 2026, ahead in 12 of 15 years), so only what happens from here counts. It doesn't touch the account above. `research/spend_list.py` has to be run about every three months with new company reports; after 8 months without, the account stops deciding and the check turns red.
+**A second account for comparison** (`collector/pair.py`, since Dec 28, 2026): two teams with half of $12,000 each, evened out every 63 trading days. One owns the 30 stocks climbing most, the other the 30 big companies that spend the most on research for what they cost. In the test it was the best of many tries (7.2 points a year ahead of SPY in 2012 to 2026, ahead in 12 of 15 years), so only what happens from here counts. It doesn't touch the account above. Company sizes and research spending come from `collector/slow.py`, every Saturday; after 8 months without new ones the account stops deciding and the check turns red.
 
-**A third account** (`collector/trio.py`, since Dec 28, 2026): the same two teams with two helpers. Companies that big outlets write about a lot get a small boost, and the fifth of stocks that take the least place in managers' funds are left out. In the 2012 to 2026 test that gave 8.2 points a year ahead of SPY instead of about 7.1, and the worst 12 months were 13 points behind SPY instead of 31. The helpers were found by looking at those same years. Their list (`data/labels/company_fame.csv`) is made by `research/fame_list.py` about every three months, after new manager reports come in (mid February, May, August, November).
+**A third account** (`collector/trio.py`, since Dec 28, 2026): the same two teams with two helpers. Companies that big outlets write about a lot get a small boost, and the fifth of stocks that take the least place in managers' funds are left out. In the 2012 to 2026 test that gave 8.2 points a year ahead of SPY instead of about 7.1, and the worst 12 months were 13 points behind SPY instead of 31. The helpers were found by looking at those same years. Their list (`data/labels/company_fame.csv`) is made by `collector/slow.py` every Saturday.
 
-The testing tool, the price history behind it, and a record of everything tried are in [`research/`](research/README.md). Nothing there runs on a schedule or touches the pretend account.
+The testing tool, the price history behind it, and a record of everything tried are in [`research/`](research/README.md). Of it only the scripts in `research/gather` run on a schedule, started by `collector/slow.py`.
 
 ## Trends
 
@@ -156,7 +162,7 @@ The ETF for each category is set ahead of time in [`category_etfs.csv`](category
 
 ## Paper trading
 
-`collector/paper.py` runs with the website build every day (plain Python, no AI, no real money). It works out which trading signals fired on each collection day, using only data up to that day, and adds them to `data/paper/signals.csv`. Old rows are never rewritten, so the file is an honest record of what fired at the time. A signal counts once per stock or area in 20 collection days, even if a late file changes its numbers. Each signal is then scored as a pretend buy at the first market close after its data was actually in hand (each holdings file's collected_at; some companies post days late, so there is no hindsight), checked 1, 5, 10 and 20 collection days later against QQQ (SPY before QQQ's prices start). A sell signal wins when the stock does worse than the benchmark. Prices come from the funds' own files; for a stock no fund holds anymore, `collector/prices.py` saves Yahoo Finance daily closes to `data/prices/outside.csv` (Yahoo's chart service answers GitHub; Stooq, Nasdaq, Google and MarketWatch don't, see `data/status/price_probe.json`), and a trade uses one source for both ends. Area signals use the area's theme funds. Index funds are left out of every signal, by each fund's `style` (until Dec 21, 2026 this went by company, and BlackRock's index funds made most of the new buys; those rows stay in the ledger but aren't scored). The Paper trades page shows the results.
+`collector/paper.py` runs with the website build every day (plain Python, no AI, no real money). It works out which trading signals fired on each collection day, using only data up to that day, and adds them to `data/paper/signals.csv`. Old rows are never rewritten, so the file is an honest record of what fired at the time. A signal counts once per stock or area in 20 collection days, even if a late file changes its numbers. Each signal is then scored as a pretend buy at the first market close after its data was actually in hand (each holdings file's collected_at; some companies post days late, so there is no hindsight), checked 1, 5, 10 and 20 collection days later against QQQ (SPY before QQQ's prices start). A sell signal wins when the stock does worse than the benchmark. Prices come from the funds' own files; for a stock no fund holds anymore, `collector/prices.py` saves Yahoo Finance daily closes to `data/prices/outside.csv` (Yahoo's chart service answers GitHub; Stooq, Nasdaq, Google and MarketWatch don't, see `data/status/price_probe.json`), and a trade uses one source for both ends. Area signals use the area's theme funds. Index funds are left out of every signal, by each fund's `style` (until Dec 21, 2026 this went by company, and BlackRock's index funds made most of the new buys; those rows stay in the ledger but aren't scored). No page shows the results anymore.
 
 Signals: five basic combos (2+ new buyers and no sellers; 3+ buying incl. a Picker; conviction money, net $ 5%+ of holdings from 2+ companies; steady buying on 2+ days; sell setup, 3+ selling and net $ down 5%+), herding (3+ companies buy new within 5 days), big new bet (new position at 2%+), buying against the flow, early before the crowd (3+ manager companies, no index fund), area turning (managers' net dollars flip to in), every new buy (scored by company), exit cluster (2+ companies sell out within 5 days), crowding (40%+ of dollars in funds losing money), and money in while managers sell (by area).
 
@@ -170,7 +176,7 @@ Things the websites overwrite every day are saved as they come, since no free so
 - **Nasdaq symbol directory:** every day's list in `data/raw/Nasdaq/` (a full copy each month, then only what changed; `collector/archive.py` rebuilds any day exactly), and ticker and name changes against the day before in `data/status/symbol_changes.csv`, so a renamed stock doesn't look like a sale and a buy.
 - **Full NAV and shares-out history** for State Street and VanEck funds, back to each fund's start, in `data/fund_stats.csv` (loaded Dec 17, 2026: years of daily money in and out right away). If a company later changes (restates) a past number by more than 0.1%, the old and new values go to `data/status/restatements.csv`.
 - **Premium or discount to NAV** (an SEC Rule 6c-11 figure every ETF site must post): State Street's full history file is saved to `data/fund_trading.csv` and shown on fund pages. Other companies' pages still need to be checked one at a time (columns for market price and 30-day median bid-ask spread are ready).
-- **Data health** (Signals page): expected days from the New York Stock Exchange calendar (worked out in `collector/health.py`, holidays included), missing days per fund, checks on each newest file (weights near 100%, shares x price vs value, NAV x shares out vs fund size, repeated lines, big jumps in the number of stocks), and each source's status. Problems are listed, never deleted.
+- **Data health** (`data/status/`, no page anymore): expected days from the New York Stock Exchange calendar (worked out in `collector/health.py`, holidays included), missing days per fund, checks on each newest file (weights near 100%, shares x price vs value, NAV x shares out vs fund size, repeated lines, big jumps in the number of stocks), and each source's status. Problems are listed, never deleted.
 - **Mergers** paid in stock are recognized from the holdings themselves ([`collector/mergers.py`](collector/mergers.py)): when a company a fund owns is bought with the buyer's stock, the shares it is handed are not a purchase, and the old company leaving is not a sale. Only shares beyond that count. First one found: Rocket Lab buying Iridium, Dec 17, 2026 (0.4 shares each). Every deal is kept in `data/status/mergers.csv`.
 - **Stock splits** are recognized (shares jump by a round ratio while the price moves the other way and the value stays put) and shown as splits, not trades.
 - **Index review weeks:** 2 trading days before to 5 after the third Friday of March, June, September and December, plus dates kept by hand in [`index_calendar.csv`](index_calendar.csv) (the Nasdaq-100 reconstitution that adds Anthropic on Dec 21, 2026 is there). Index-fund changes in those weeks are labeled and left out of herding.

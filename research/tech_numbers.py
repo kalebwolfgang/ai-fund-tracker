@@ -28,7 +28,7 @@ def avnet(x):
 
 def qualcomm(x):
     """Its table shows the old quarter first and then the range it expects."""
-    m = re.search(r"Estimates ?(?:\(?\d\)?)? ?Revenues? (?:\$ ?[\d.]+ ?B )?\$ ?([\d.]+) ?B? ?(?:-|–|to) ?\$ ?([\d.]+) ?B", re.sub(r"\s+", " ", x.replace("|", " "))); return (num(m[1]) + num(m[2])) / 2 if m else None
+    m = re.search(r"Estimates ?(?:\(?\d\)?)* ?Revenues? (?:\$ ?[\d.]+ ?B )?\$ ?([\d.]+) ?B? ?(?:-|–|to) ?\$ ?([\d.]+) ?B", re.sub(r"\s+", " ", x.replace("|", " "))); return (num(m[1]) + num(m[2])) / 2 if m else None
 
 
 def motorola(x, past):
@@ -50,10 +50,21 @@ def forecast(ticker, x, past, last):
         if not k[3] and re.search(r"(?:plus or minus|\+ ?/ ?-|±|\+ or -)\s*$", k[0]) or not k[3] and re.search(r"(?i)(?:guidance|outlook|target) (?:is |of |for )|(?:is|are) expected to be|we expect", fwd[:k.start()]): k = [k[0], k[1], k[2], k[1], k[2]]; st = fwd.index(k[0]); en = st + len(k[0])
         else: st, en = k.start(), k.end(); k = [k[i] for i in range(5)]
         if re.search(r"(?i)\b(?:earnings|EPS|margin|expenses?|income|EBITDA|tax|cash)\b", fwd[:st]): continue
+        apart = bool(k[3]) and k[0].count("$") == 2 and not re.search(r"\b(?:to|and|through)\b|[-–—]", k[0])          # FIXED Dec 30, 2026: two amounts next to each other, as in a table, are only a range when they go up and neither is this quarter's own number (AMD, NetApp, Cadence, fall 2026)
+        three = re.match(r" ?\$ ?(\d[\d,.]*\d)", fwd[en:]) if apart else None
         near = back[-330:] + m[0] + fwd[:en + 60]; look = re.search(LOOK, back[-230:] + m[0] + fwd[:st])
         if not look: continue
         unit = (k[2] or k[4] or ("b" if re.search(r"(?i)in billions|\$B\b", back[-120:] + fwd[:st]) else "")).lower(); a, b = num(k[1]), num(k[3]) if k[3] else np.nan; sc = 1 if unit[:1] == "b" else .001; a_ = a * (1 if (k[2] or "").lower()[:1] == "b" else sc); 
         if (k[4] or "") in ("percent", "%"): b = np.nan
+        if apart:
+            b1, c1 = b * sc, num(three[1]) * sc if three else np.nan
+            if a_ < b1 < c1 and abs((c1 - b1) / (b1 - a_) - 1) < .05: b = c1 / sc          # low, middle, high (NXP)
+            elif not a_ > 0: continue
+            elif abs(b1 / a_ - 1) < .0006 or a_ < b1 and re.search(r"(?i)low (?:mid\w* )?high[^$]*$", back[-60:]): pass          # the same number twice (with and without some items), or columns called low and high
+            elif min(abs(a_ / now - 1), abs(b1 / now - 1)) < .0006: continue
+            elif not a_ < b1:
+                if not re.search(r"(?:Q[1-4] 20\d\d|[a-z]+ quarter 20\d\d) *$", back): continue
+                b = a_ / sc          # "Q1 2016 Net Revenues $1,260 $800": with and without some items (Activision)
         v = (a_ + b * sc) / 2 if b == b and .7 < b * sc / max(a_, 1e-9) < 1.5 else a_
         if not .6 < v / now < 1.6: continue
         if abs(v / now - 1) < .0006 and b != b: continue          # that is this quarter's own number
@@ -78,7 +89,7 @@ def quarters(ticker):
     t, s = results(ticker), sec(ticker); out = {}; used = set(); ends = sorted(s); prev = None
     for f in sorted(t):
         x = t[f]; h = x[:1800]
-        if len(x) < 5000 or not re.search(HEAD, h) or not re.search(r"(?i)quarter|three months|fiscal year|full year", h) or not re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) or not re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months", x): continue
+        if len(x) < 5000 or not re.search(HEAD, h) or not re.search(r"(?i)quarter|three months|fiscal year|full year|\bQ[1-4]\b", h) or not re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) or not re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months|(?:1st|2nd|3rd|4th) Qtr|(?:first|second|third|fourth) (?:fiscal )?quarters? of (?:the )?(?:fiscal|20\d\d)|(?:first|second|third|fourth) quarter (?:fiscal )?20\d\d", x): continue
         e = [q for q in ends if 8 <= (pd.Timestamp(f) - q).days <= 95]; k = max(e) if e else None
         if k is not None and k in used or prev is not None and (pd.Timestamp(f) - pd.Timestamp(prev)).days < 45: continue
         used.add(k) if k is not None else None; prev = f; out[f] = (x, *(s[k] if k is not None else (np.nan, np.nan)))
@@ -100,8 +111,9 @@ def quarter_sales(x, past):
 
 
 def read(ticker):
-    rows, past, last = [], [], np.nan
+    rows, past, last, seen = [], [], np.nan, None
     for f, (x, a, b) in quarters(ticker).items():
+        far = (pd.Timestamp(f) - pd.Timestamp(seen)).days if seen else 91; past += [np.nan] * (min(8, round(far / 91.3) - 1) if far > 135 else 0); seen = f          # FIXED Dec 30, 2026: a missing quarter leaves a hole
         tx = quarter_sales(x, past); now = SALES.get((ticker, f[:7]), a / 1e9 if a == a and a > 0 else tx); now = tx if (ticker, f[:7]) not in SALES and past and past[-1] == past[-1] and tx == tx and now / past[-1] < .3 and .6 < tx / past[-1] < 1.7 else now; past.append(now); p = forecast(ticker, x, past, last); last = p if p == p else last; rows.append(dict(filed=f, revenue=now, growth=100 * (a / b - 1) if a == a and b and b > 0 else np.nan, promise=p))
     c = pd.DataFrame(rows)
     if not len(c): return c
@@ -113,7 +125,7 @@ def read(ticker):
         k = (ticker, c.filed[i][:7]); c.loc[i, "growth"] = GROWTH.get(k, c.growth[i]); c.loc[i, "promise"] = np.nan if k in NONE or ticker in NONE else c.promise[i]
     gap = (d - d.shift(1)).dt.days
     if c.promise.notna().sum() < 8: c["promise"] = np.nan
-    c["beat"] = (100 * (c.revenue / c.promise.shift(1) - 1)).where(gap.between(60, 125)); c["promised_growth"] = 100 * (c.promise / c.revenue.shift(3) - 1); r = returns(ticker, c.filed.tolist()); c["first_close"] = r.first_close.values
+    c["beat"] = (100 * (c.revenue / c.promise.shift(1) - 1)).where(gap.between(60, 125)); c["promised_growth"] = [100 * (c.promise[i] / z[0] - 1) if (z := [c.revenue[j] for j in c.index if 240 <= (d[i] - d[j]).days <= 310 and c.revenue[j] > 0]) else np.nan for i in c.index]; r = returns(ticker, c.filed.tolist()); c["first_close"] = r.first_close.values
     if ticker not in P or P[ticker].isna().all(): c["first_close"] = [DAYS[min(np.searchsorted(DAYS, f, side="right"), len(DAYS) - 1)] for f in c.filed]          # no prices here: the close of the day after
     return c
 

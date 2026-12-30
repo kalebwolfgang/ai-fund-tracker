@@ -34,7 +34,9 @@ TECH_READ = 110
 BIGGEST, LOWEST, FRESH = 1000, 5.0, 200                       # a report counts for 200 days
 WAS = {}                                                      # {a company's number at the SEC now: the one before its last merger}; its names in the news and in talk are still filed under the old one
 SPELL = {"BFA": "BF-A", "BFB": "BF-B", "MOGA": "MOG-A", "HEIA": "HEI-A", "GEFB": "GEF-B", "LENB": "LEN-B", "UHALB": "UHAL-B", "ORCC": "OBDC", "BRKB": "BRK-B", "BRKA": "BRK-A"}
+ADR = {r["ticker"]: float(r["shares_in_one"]) for r in market._read(LABELS("adr_ratio.csv"))}          # foreign companies with 10-K reports whose stock here is a paper for several shares (BeOne: 13). Kept by hand
 RATIO = [1, 1.25, 4 / 3, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50] + [1 / z for z in (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50)]
+PAPERS = {"0001120193", "0000071691"}                          # Nasdaq and the New York Times: nearly every story that "names" them means the index or quotes the paper
 NOT_COMMON = r"PFD|PREF|NON.?CUM|FANNIE|FREDDIE|FEDERAL (?:NATIONAL|HOME)|EXCHANGE? TRADED|\bEXCH TRADED|\bWTS?\b|\bWARRANTS?\b|CONTINGENT VALUE"
 plain = lambda s: re.sub(r"[^A-Z0-9]", "", str(s).upper())
 np.seterr(divide="ignore", invalid="ignore")
@@ -107,6 +109,8 @@ def right_shares(cik, own, cover, by_eps, ago=None, end=None):
                 if x == x and (near(x, doubt, .15) or (x is not A_ and near(A, B, .06))):
                     v = x
                     break
+        if v != v and old >= 1 and ago is not None and not by_eps[i] and good == good and near(B, ago[i], .3) and B > 1e6 and 1 / 60 < B / good < 60:
+            v = B                                 # the last good count is old, and this report gives about the same for a year ago (added Dec 30, 2026)
         if v == v:
             good, doubt, old = v, (B if B == B and not near(B, v, .2) else np.nan), 0
         else:
@@ -123,7 +127,7 @@ def numbers():
     files = sorted(f for f in os.listdir(L()) if re.match(r"numbers_\d+_\d+\.csv\.xz", f))
     n = pd.concat([pd.read_csv(L(f), dtype={"cik": str, "shares_by": str}) for f in files], ignore_index=True)
     n = n[n.cik.isin(set(n[n.form.isin(["10-K", "10-Q"])].cik))].sort_values(["cik", "public"], kind="stable").reset_index(drop=True)          # foreign companies count shares that are not the ones traded here
-    v = right_shares(n.cik.values, n.shares.values, n.shares_out.values, (n.shares_by.fillna("") != "").values, n.shares_ago.values, n.end.values.astype(int))
+    v = right_shares(n.cik.values, n.shares.values, n.shares_out.values, (n.shares_by == "profit per share").values, n.shares_ago.values, n.end.values.astype(int))
     b = n.shares.values.copy()
     for f in (1e3, 1e6):
         b = np.where((b < 1e6) & (np.abs(np.log(b * f / v)) < .3), b * f, b)
@@ -299,20 +303,21 @@ def make(day=None):
             return float(np.prod([v for s, d, v in splits if s == t and d > since]))
         m = float(np.median(q))
         best = min(RATIO, key=lambda z: abs(np.log(m / z)))
-        return best if abs(np.log(m / best)) < .06 else 1.
+        return best if abs(np.log(m / best)) < (.06 if m < 1 else .015) else -1. if m > 1.08 else 1.          # a split fits to the cent (SanDisk 8.00, Amphenol 2.00). A part of the company given away as a new stock also makes old prices look too high, but by an odd number (Corteva 6.67, Oct 1, 2026): the count stays, and the report still has the other half's research in it (-1)
 
     old_enough = set(one.index[pd.to_numeric(c.set_index("k").prices).reindex(one.k).values >= 200])          # about a year on the market
     rows = {}
     for t, k in own.items():
         if k in now.index and now.shares_out[k] > 0 and (k in old_enough or sum(d <= day for d in raw.get(t, ())) >= 245):
             r = now.loc[k]
-            rows[t] = dict(ticker=t, cik=k, shares=int(r.shares_out * later(t, number_of(t, k), r.day)), research=int(r.research_and_development) if r.research_and_development > 0 else "", public=r.day, counted=newest)
+            times = later(t, number_of(t, k), r.day)
+            rows[t] = dict(ticker=t, cik=k, shares=int(r.shares_out * abs(times) / ADR.get(t, 1)), research=int(r.research_and_development) if r.research_and_development > 0 and times > 0 else "", public=r.day, counted=newest)
     size = pd.DataFrame(rows.values()).sort_values("ticker")
     size["value"] = [s * close(t) for t, s in zip(size.ticker, size.shares)]
     # ------------------------------------------------ the 1,000 biggest, also those nobody we track owns
     have = set(size.cik)
     rest = one[~one.index.isin(have) & one.index.isin(now.index) & (one.price > LOWEST) & (one.n >= 10) & one.index.isin(old_enough)].copy()
-    rest["shares"] = now.shares_out.reindex(rest.index)
+    rest["shares"] = now.shares_out.reindex(rest.index) / rest.symbol.map(ADR).fillna(1)
     rest["value"] = rest.shares * rest.price
     rest = rest[(rest.value > 0) & (rest.value < 7e12) & ~(rest.value > 500 * now.total_assets.reindex(rest.index))]          # worth 500 times all it owns = a misread share count
     biggest = pd.concat([size.drop_duplicates("cik").set_index("cik").value, rest.value]).dropna().sort_values(ascending=False)
@@ -321,7 +326,9 @@ def make(day=None):
     mine = {t for f in ("k7.csv", "k7_continued.csv", "k8.csv", "k8_continued.csv") for r in market._read(P("paper", f)) for t in r.get("stocks", "").split()}          # what an account ever bought stays in, to follow its price
     near |= {k for k, t in zip(rest.index, rest.symbol) if SPELL.get(t, t) in mine}
     rest = rest[rest.index.isin(near)]
-    fame = lambda t, k: dict(zip(("news_week", "news_month", "news_3_months", "news_year"), stories(k)), managers_place=round(float(h.weight[number_of(t, k)]), 5) if number_of(t, k) else "")
+    giants = set(biggest.index[:300])          # the news source can't read some names (AT&T, 3M, Phillips 66): a giant without a single story in a year is "unknown", which counts as average, and not "never in the news" (Dec 30, 2026)
+    told = lambda k: [""] * 4 if k in PAPERS or k in giants and not stories(k)[3] else stories(k)
+    fame = lambda t, k: dict(zip(("news_week", "news_month", "news_3_months", "news_year"), told(k)), managers_place=round(float(h.weight[number_of(t, k)]), 5) if number_of(t, k) else "")
     more = pd.DataFrame([dict(ticker=SPELL.get(r.symbol, r.symbol), cik=k, name=str(r.company).title(), shares=int(r.shares), research=int(now.research_and_development[k]) if now.research_and_development[k] > 0 else "", public=now.day[k], counted=now.day[k], price_day=px.day[r.k], price=round(r.price, 2), **fame(SPELL.get(r.symbol, r.symbol), k)) for k, r in rest.iterrows()])
     more = more[~more.ticker.isin(set(size.ticker))].sort_values("ticker").drop_duplicates("ticker")
     out = {"company_size.csv": size.drop(columns="value"), "k7_more.csv": more}

@@ -56,7 +56,7 @@ def avnet(x):
 
 def qualcomm(x):
     """Its table shows the old quarter first and then the range it expects."""
-    m = re.search(r"Estimates ?(?:\(?\d\)?)? ?Revenues? (?:\$ ?[\d.]+ ?B )?\$ ?([\d.]+) ?B? ?(?:-|–|to) ?\$ ?([\d.]+) ?B", re.sub(r"\s+", " ", x.replace("|", " "))); return (num(m[1]) + num(m[2])) / 2 if m else None
+    m = re.search(r"Estimates ?(?:\(?\d\)?)* ?Revenues? (?:\$ ?[\d.]+ ?B )?\$ ?([\d.]+) ?B? ?(?:-|–|to) ?\$ ?([\d.]+) ?B", re.sub(r"\s+", " ", x.replace("|", " "))); return (num(m[1]) + num(m[2])) / 2 if m else None
 
 
 def motorola(x, past):
@@ -78,10 +78,21 @@ def forecast(ticker, x, past, last):
         if not k[3] and re.search(r"(?:plus or minus|\+ ?/ ?-|±|\+ or -)\s*$", k[0]) or not k[3] and re.search(r"(?i)(?:guidance|outlook|target) (?:is |of |for )|(?:is|are) expected to be|we expect", fwd[:k.start()]): k = [k[0], k[1], k[2], k[1], k[2]]; st = fwd.index(k[0]); en = st + len(k[0])
         else: st, en = k.start(), k.end(); k = [k[i] for i in range(5)]
         if re.search(r"(?i)\b(?:earnings|EPS|margin|expenses?|income|EBITDA|tax|cash)\b", fwd[:st]): continue
+        apart = bool(k[3]) and k[0].count("$") == 2 and not re.search(r"\b(?:to|and|through)\b|[-–—]", k[0])          # two amounts next to each other, as in a table: only a range when they go up and neither is this quarter's own number (AMD, NetApp, Cadence, fall 2026)
+        three = re.match(r" ?\$ ?(\d[\d,.]*\d)", fwd[en:]) if apart else None
         near = back[-330:] + m[0] + fwd[:en + 60]; look = re.search(LOOK, back[-230:] + m[0] + fwd[:st])
         if not look: continue
         unit = (k[2] or k[4] or ("b" if re.search(r"(?i)in billions|\$B\b", back[-120:] + fwd[:st]) else "")).lower(); a, b = num(k[1]), num(k[3]) if k[3] else np.nan; sc = 1 if unit[:1] == "b" else .001; a_ = a * (1 if (k[2] or "").lower()[:1] == "b" else sc); 
         if (k[4] or "") in ("percent", "%"): b = np.nan
+        if apart:
+            b1, c1 = b * sc, num(three[1]) * sc if three else np.nan
+            if a_ < b1 < c1 and abs((c1 - b1) / (b1 - a_) - 1) < .05: b = c1 / sc          # low, middle, high (NXP)
+            elif not a_ > 0: continue
+            elif abs(b1 / a_ - 1) < .0006 or a_ < b1 and re.search(r"(?i)low (?:mid\w* )?high[^$]*$", back[-60:]): pass          # the same number twice (with and without some items), or columns called low and high
+            elif min(abs(a_ / now - 1), abs(b1 / now - 1)) < .0006: continue
+            elif not a_ < b1:
+                if not re.search(r"(?:Q[1-4] 20\d\d|[a-z]+ quarter 20\d\d) *$", back): continue
+                b = a_ / sc          # "Q1 2016 Net Revenues $1,260 $800": with and without some items (Activision)
         v = (a_ + b * sc) / 2 if b == b and .7 < b * sc / max(a_, 1e-9) < 1.5 else a_
         if not .6 < v / now < 1.6: continue
         if abs(v / now - 1) < .0006 and b != b: continue          # that is this quarter's own number
@@ -155,7 +166,7 @@ def clean(t):
 def is_results(x):
     """A quarterly results release, not a warning or some other news (the test's own rule, and Micron's "4th Qtr.")."""
     h = x[:1800]
-    return len(x) >= 5000 and re.search(HEAD, h) and re.search(r"(?i)quarter|three months|fiscal year|full year", h) and re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) and re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months|(?:1st|2nd|3rd|4th) Qtr", x)
+    return len(x) >= 5000 and re.search(HEAD, h) and re.search(r"(?i)quarter|three months|fiscal year|full year|\bQ[1-4]\b", h) and re.search(r"(?i)per (?:diluted )?share|net (?:income|loss)|earnings|operating (?:income|loss)", x) and re.search(r"(?i)three months ended|quarter ended|quarters ended|months ended|thirteen weeks|13 weeks|fiscal quarter|Three Months|(?:1st|2nd|3rd|4th) Qtr|(?:first|second|third|fourth) (?:fiscal )?quarters? of (?:the )?(?:fiscal|20\d\d)|(?:first|second|third|fourth) quarter (?:fiscal )?20\d\d", x)
 
 
 def companies():
@@ -188,6 +199,15 @@ def first_close(at):
     return d if after[0] == d and at.time() < dt.time(16) else next(x for x in after if x > d)
 
 
+def holes(rows, day):
+    """The sales of the quarters so far, with a hole for every quarter whose report is missing (Motorola's forecast is growth on a year ago)."""
+    out, ends = [], [dt.date.fromisoformat(r["filed"]) for r in rows] + [day]
+    for i, r in enumerate(rows):
+        far = (ends[i + 1] - ends[i]).days
+        out += [f_(r["revenue"])] + [np.nan] * (min(8, round(far / 91.3) - 1) if far > 135 else 0)
+    return out
+
+
 def read(name, texts, published, url, rows):
     """One release as a row. texts: its attachments; rows: what is known of the company, oldest first."""
     texts = sorted((clean(t) for t in texts), key=len, reverse=True)
@@ -198,7 +218,7 @@ def read(name, texts, published, url, rows):
     if main is None or any(abs(days(r)) < 45 for r in rows):
         return None
     rows = [r for r in rows if days(r) > 0]
-    past, year = [f_(r["revenue"]) for r in rows], [r for r in rows if 330 <= days(r) <= 400 and f_(r["revenue"]) > 0]
+    past, year = holes(rows, at.date()), [r for r in rows if 330 <= days(r) <= 400 and f_(r["revenue"]) > 0]
     ago, before = f_(year[0]["revenue"]) if year else np.nan, past[-1] if past and days(rows[-1]) <= 125 else np.nan          # an old number would point at the wrong column
     got = [table_sales(t, ago, before) for t in texts]
     v, w, sure = next((g for g in got if g[2]), next((g for g in got if g[0] == g[0]), (np.nan, np.nan, False)))
@@ -207,13 +227,16 @@ def read(name, texts, published, url, rows):
         v = np.nan
     told = [f_(r["promise"]) for r in rows]
     known = [x for x in told if x == x]
+    new = not any(os.path.exists(P("labels", d, name + ".csv")) for d in ("report_numbers_script", "report_numbers"))          # a company nobody read for the test: its forecasts are written down, but only count once three of them came true within 15%
+    came = [abs(f_(b["revenue"]) / f_(a["promise"]) - 1) < .15 for a, b in zip(rows, rows[1:] + [{"revenue": v}]) if f_(a["promise"]) > 0 and f_(b["revenue"]) > 0]
+    trusted = not new or len(came) >= 3 and sum(came[-8:]) >= .8 * len(came[-8:])
     now = v if v == v else past[-1] if past else np.nan                         # only to know what size a forecast has
-    promise = forecast(name, main[:30000], past + [now], known[-1] if known else np.nan) if name not in NEVER and len(known) >= 7 else np.nan
+    promise = forecast(name, main[:30000], past + [now], known[-1] if known else np.nan) if name not in NEVER and (len(known) >= 7 or new) else np.nan
     row = {"name": name, "filed": filed, "first_close": first_close(at), "revenue": v, "promise": promise, "sales_sure": int(sure), "published": published.strftime("%Y-%m-%dT%H:%M:%SZ"), "url": url}
     row["growth"] = 100 * (v / w - 1) if sure and w > 0 else 100 * (v / ago - 1)
-    row["beat"] = 100 * (v / told[-1] - 1) if rows and 60 <= days(rows[-1]) <= 125 else np.nan
+    row["beat"] = 100 * (v / told[-1] - 1) if trusted and rows and 60 <= days(rows[-1]) <= 125 else np.nan
     base = [f_(r["revenue"]) for r in rows if 240 <= days(r) <= 310]          # the quarter a year before the coming one, by its date: one report can be missing in between
-    row["promised_growth"] = 100 * (promise / base[0] - 1) if base and base[0] > 0 else np.nan
+    row["promised_growth"] = 100 * (promise / base[0] - 1) if trusted and base and base[0] > 0 else np.nan
     return {k: "" if isinstance(x, float) and not np.isfinite(x) else round(x, 4) if isinstance(x, float) else x for k, x in row.items()}
 
 

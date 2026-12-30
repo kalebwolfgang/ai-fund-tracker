@@ -44,7 +44,7 @@ jobs:
       - name: Companies and SEC prices
         run: SINCE=$(($(date +%Y) - 1)) python -u research/gather/long_history.py prices
       - name: Company reports
-        run: python -u research/gather/long_history.py numbers
+        run: SINCE=$(($(date +%Y) - 1)) python -u research/gather/long_history.py numbers
       - name: Managers' holdings
         run: SINCE=$(($(date +%Y) - 1)) python -u research/gather/long_history.py holders
       - name: News and talk since the last run

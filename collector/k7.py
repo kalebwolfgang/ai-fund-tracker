@@ -45,7 +45,7 @@ VERSIONS = [{"key": f"{p} {o}", "part": p, "first": o, "every": 21} for p in PAR
 MONEY, COST, START = 12000.0, 0.0015, "2026-12-28"
 HOT, FAR, CAP, EVEN = 25.0, 150.0, 0.25, 63
 JUMP, MOST, HOLD, LATE = 0.05, 6, 126, 5           # a forecast jump: 5% of the money, six at most, 126 trading days, bought 5 days after the first close with the report
-FRESH, OLD_DAYS, OLD_REPORTS = 84, 240, 150        # a report counts for 84 trading days
+FRESH, OLD_DAYS, OLD_REPORTS = 84, 240, 150        # a report counts for 84 trading days in the recipe; a forecast jump until the next report
 # K7's forecast jumps that were running when the account began: bought by the test on Nov 10, 2026. It takes them over for the rest of their time.
 RUNNING = {"AMAT", "ALAB", "DELL", "MTSI", "MPWR", "WDC"}
 RUNNING_SINCE = "2026-11-10"
@@ -182,17 +182,23 @@ def waiting_room(w, t):
     return out
 
 
-def new_jumps(x, w, t, rep, known):
-    """Companies whose newest report has the jump, not bought for it yet."""
-    out = []
+def new_jumps(x, w, t, rep, known, hot=None):
+    """Forecast jumps not bought yet. As in the test (research/margins.py, five_fixes.py; the live code let go of a jump that had to wait, put right Dec 30, 2026): a jump counts until the company's NEXT report, for 126 trading days at most. While the recipe is hot it waits. It is bought 5 trading days after the first close with the report, or 5 after the first day the recipe is no longer hot.
+    hot(t) says if the recipe was hot on another day (left out: only today is known)."""
+    out, days = [], w["days"]
     if x["heat"]["recipe"] > HOT:
         return out
     for j in np.flatnonzero(x["tech"] & x["good"]):
         s = w["symbols"][j]
-        r = x["reports"].get(s)
-        if r and r["filed"] > RUNNING_SINCE and r["meant"] >= 15 and r["asks"] >= 10 and (s, r["filed"]) not in known:
-            after = trading_days(r["first_close"], (dt.date.fromisoformat(r["first_close"]) + dt.timedelta(20)).isoformat())
-            out.append({"ticker": s, "report": r["filed"], "growth_before": round(r["growth"], 1), "growth_meant": round(r["meant"], 1), "known_at": common.COLLECTED_AT, "buy_from": after[min(LATE, len(after) - 1)], "days": HOLD})
+        r = next((q for q in reversed(rep.get(s, ())) if q["first_close"] < days[t]), None)
+        if not r or not (r["meant"] >= 15 and r["asks"] >= 10) or (s, r["filed"]) in known or r["filed"] <= RUNNING_SINCE:
+            continue
+        first = next(k for k, d in enumerate(days) if d >= r["first_close"])
+        if t - first > HOLD:
+            continue
+        cool = next((k for k in range(first, t) if hot and not hot(k)), t if hot else first)
+        after = trading_days(days[cool], (dt.date.fromisoformat(days[cool]) + dt.timedelta(20)).isoformat())
+        out.append({"ticker": s, "report": r["filed"], "growth_before": round(r["growth"], 1), "growth_meant": round(r["meant"], 1), "known_at": common.COLLECTED_AT, "buy_from": after[min(LATE, len(after) - 1)], "days": HOLD})
     return out
 
 
@@ -336,7 +342,10 @@ def replay(rows, jumps, days, val, spy, upto, versions=VERSIONS, seed=None, asof
             scale(1 + j["usd"] * (1 - COST) / base)
         for r in jumps:
             d = prices.first_close(r["known_at"], days)
-            if not d or days[t] < d or days[t] < r["buy_from"] or r.get("done") or r["ticker"] in run or len(run) >= MOST or r["ticker"] not in val:
+            if not d or days[t] < d or days[t] < r["buy_from"] or r.get("done") or r["ticker"] not in val:
+                continue
+            if r["ticker"] in run or len(run) >= MOST:                                # six are held, or this company already: it is let go, as in the test
+                r["done"] = True
                 continue
             i = next((k for k, x in enumerate(days) if x >= r["buy_from"]), t)
             until = i + int(r["days"])
@@ -424,7 +433,7 @@ def build():
             q = next((q for q in reversed(rep.get(r["ticker"], ())) if q["filed"] == r["report"]), None)
             if q:
                 r["growth_before"], r["growth_meant"] = round(q["growth"], 1), round(q["meant"], 1)
-        fresh += new_jumps(x, w, ready, rep, {(r["ticker"], r["report"]) for r in jumps + fresh})
+        fresh += new_jumps(x, w, ready, rep, {(r["ticker"], r["report"]) for r in jumps + fresh}, lambda k: looked(k)["heat"]["recipe"] > HOT)
         market._append(JUMPS, JUMP_COLUMNS, fresh)
         jumps += fresh
     val = {s: w["val"][:, j] for s, j in w["index"].items()}

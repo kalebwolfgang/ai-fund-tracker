@@ -1,4 +1,4 @@
-# Data audit for K7 (Dec 29, 2026)
+# Data audit for K7 (begun Dec 29, 2026; deep audit Dec 30, 2026)
 
 Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 
@@ -28,7 +28,7 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 
 | What | How bad |
 |---|---|
-| Prices for the tests end Nov 27, 2026, company numbers Sep 30, 2026, developers' talk August 2026. Nothing refreshes them by itself | K7 can't run on new days without it |
+| Prices for the tests end Nov 27, 2026, company numbers Sep 30, 2026, developers' talk August 2026 | Only the test. The live accounts get theirs by themselves: company reports every day, everything slow every Saturday |
 | No news at all June 14 to July 1, 2025 (18 days), and 6 single days before | Small, it hits all companies alike |
 | About 10 old sales numbers misread (DST, 3D Systems, Match 2010 to 2011, and a few more) | Small |
 | 116 gaps where a company's quarterly report is missing, in 53 companies | Small to middle |
@@ -47,4 +47,4 @@ Nothing has been deleted. Kaleb: keep collecting the daily fund files for now.
 | `data/headlines` | 34 | nothing (K7's news counts are in `data/long`) |
 | `data/market` | 26 | nothing |
 
-28 of 488 research scripts are needed. The three pretend accounts, trends, combos, baskets and signals are not part of K7. The live accounts do use `data/market`, `data/headlines` and `data/sec_funds`.
+28 of 488 research scripts are needed. The older pretend accounts, trends, combos, baskets and signals are not part of K7. The live accounts do use `data/market`, `data/headlines` and `data/sec_funds`.
