@@ -15,7 +15,7 @@ import datetime as dt
 import json
 import os
 
-from collector import baskets, common, company_news, managers, market, niches, pair, reports, paused, trends, k7, trio, votes
+from collector import baskets, common, company_news, k8, managers, market, niches, pair, reports, paused, trends, k7, trio, votes
 from collector.health import trading_days
 
 CRASH_LOG = os.path.join(common.DATA, "status", "paper_crash.txt")
@@ -130,10 +130,15 @@ def k7_problems(due, page=None, rows=None, second=False):
         if due >= since and len(trading_days(since, due)) > STALLED:
             out.append(f"{word}: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
             break
-    # did it really buy? Every list known two closes ago or longer has to be filled, and what it owns has to add up to its value
+    return out + bought_problems(due, word, page, rows, by, _rows(k7.LEDGER) if second else rows)
+
+
+def bought_problems(due, word, page, rows, by, first_rows):
+    """Did it really buy? Every list known two closes ago or longer has to be filled, and what it owns has to add up to its value. The same for K7 and K8. first_rows: the ledger whose first list decides the day it begins."""
+    out = []
     through = page.get("through") or ""
     if rows and through:
-        first = min((r["known_at"] for r in _rows(k7.LEDGER)), default="9999-01-01T00:00:00Z") if second else min(r["known_at"] for r in rows)          # K7 Continuation begins together with K7 Fresh
+        first = min((r["known_at"] for r in first_rows), default="9999-01-01T00:00:00Z")          # Continuation begins together with Fresh
         ready = [d for d in trading_days(first[:10], through) if common.closes_at(dt.date.fromisoformat(d)) > dt.datetime.fromisoformat(first.replace("Z", "+00:00"))]
         if len(ready) >= 2 and not page.get("held"):
             out.append(f"{word}: DID NOT BUY, its first list was known before the close of {ready[0]} but it owns nothing")
@@ -154,6 +159,34 @@ def k7_problems(due, page=None, rows=None, second=False):
         if abs((1 + b / 100) / (1 + a / 100) - 1) > 0.15:
             out.append(f"{word}: moved from {a}% to {b}% in one day, {d}")
     return out
+
+
+def k8_problems(due, page=None, rows=None, second=False):
+    """[text] about K8 Fresh, or K8 Continuation: its extra stakes (collector/k8.py). The rest of it is K7's."""
+    word, versions = ("K8 CONTINUATION", k8.continued()[0]) if second else ("K8 FRESH", k8.VERSIONS)
+    rows = _rows(k8.LEDGER2 if second else k8.LEDGER) if rows is None else rows
+    page = page if page is not None else _page("k8_continued.json" if second else "k8.json") or {}
+    if not rows:
+        return [f"{word}: no list at all"] if _rows(k7.LEDGER) and page else []
+    out, seen, by = [], set(), {}
+    for r in rows:
+        picks, all_, key = r["stocks"].split(), r["agree"].split(), (r["version"], r["date"])
+        if key in seen:
+            out.append(f"{word}: {r['version']} checked twice on {r['date']}")
+        seen.add(key)
+        by.setdefault(r["version"], []).append(r["date"])
+        if dt.datetime.fromisoformat(r["known_at"].replace("Z", "+00:00")) < common.closes_at(dt.date.fromisoformat(r["date"])):
+            out.append(f"{word}: {r['version']} for {r['date']} was recorded before that day was over")
+        if len(picks) > k8.MOST or len(set(picks)) < len(picks) or set(picks) - set(all_) or (all_ and len(picks) < min(len(all_) // 2, k8.MOST)):
+            out.append(f"{word}: {r['version']} for {r['date']} can't be right: {len(picks)} of {len(all_)} stocks")
+    start, why = min(r["date"] for r in rows), page.get("problem")
+    for v in versions:
+        done = ([v["begin"]] if "begin" in v else []) + by.get(v["key"], [])
+        since = votes.next_check(v, done, v.get("begin") or start, start) if done else start
+        if due >= since and len(trading_days(since, due)) > STALLED:
+            out.append(f"{word}: STALLED, {v['key']} should have checked on {since}" + (f" ({why})" if why else ""))
+            break
+    return out + bought_problems(due, word, page, rows, by, _rows(k7.LEDGER))
 
 
 def slow_problems():
@@ -249,4 +282,4 @@ def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True) + reports.problems() + slow_problems()
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True) + k8_problems(due) + k8_problems(due, second=True) + reports.problems() + slow_problems()

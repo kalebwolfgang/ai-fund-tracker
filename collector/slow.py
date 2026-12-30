@@ -318,7 +318,7 @@ def make(day=None):
     biggest = pd.concat([size.drop_duplicates("cik").set_index("cik").value, rest.value]).dropna().sort_values(ascending=False)
     top = biggest.index[:BIGGEST]
     near = set(biggest.index[:BIGGEST + 100])
-    mine = {t for f in ("k7.csv", "k7_continued.csv") for r in market._read(P("paper", f)) for t in r.get("stocks", "").split()}          # what an account ever bought stays in, to follow its price
+    mine = {t for f in ("k7.csv", "k7_continued.csv", "k8.csv", "k8_continued.csv") for r in market._read(P("paper", f)) for t in r.get("stocks", "").split()}          # what an account ever bought stays in, to follow its price
     near |= {k for k, t in zip(rest.index, rest.symbol) if SPELL.get(t, t) in mine}
     rest = rest[rest.index.isin(near)]
     fame = lambda t, k: dict(zip(("news_week", "news_month", "news_3_months", "news_year"), stories(k)), managers_place=round(float(h.weight[number_of(t, k)]), 5) if number_of(t, k) else "")
@@ -468,7 +468,7 @@ def main():
             table.to_csv(os.path.join("/tmp", "slow_" + name), index=False)
         return
     have = set(pd.read_csv(LABELS("company_size.csv")).ticker) | set(pd.read_csv(LABELS("k7_more.csv")).ticker)
-    print("owned by an account, but size not known:", sorted({t for f in ("k7.csv", "k7_continued.csv") for r in market._read(P("paper", f)) for t in r["stocks"].split()} - have))
+    print("owned by an account, but size not known:", sorted({t for f in ("k7.csv", "k7_continued.csv", "k8.csv", "k8_continued.csv") for r in market._read(P("paper", f)) for t in r["stocks"].split()} - have))
     if joined and not refused:
         t = pd.read_csv(LABELS("tech.csv"), dtype=str)
         pd.concat([t, pd.DataFrame(joined).astype(str)]).to_csv(LABELS("tech.csv"), index=False, lineterminator="\n")

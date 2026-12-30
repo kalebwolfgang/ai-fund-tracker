@@ -279,7 +279,7 @@ def verify(w, b, page, rows, live, skipped):
     same = [len(true_picks(w, b, d) & set(r["symbols"].split("|"))) / max(len(true_picks(w, b, d)), int(r["count"])) for d, r in qb.items()]
     check(min(same) >= 0.75 and statistics.mean(same) >= 0.93, f"picks differ from the true ones: lowest {min(same):.2f}, average {statistics.mean(same):.2f}")
     alarms = papercheck.problems(live[-2], page)
-    check(not [a for a in alarms if "PRICES" not in a and "TRENDS" not in a and "ACCOUNT" not in a and not a.startswith("K7")], f"false alarm: {alarms[:3]}")
+    check(not [a for a in alarms if "PRICES" not in a and "TRENDS" not in a and "ACCOUNT" not in a and not a.startswith(("K7", "K8"))], f"false alarm: {alarms[:3]}")
     scored = 0
     for t in page["trades"]:
         r, buy = trades[(t["rule"], t["date"])]

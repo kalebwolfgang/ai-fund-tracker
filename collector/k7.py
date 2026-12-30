@@ -4,6 +4,7 @@ TWO ACCOUNTS, both $12,000 from the same close (Kaleb, Dec 30, 2026, 12:16am), t
   K7 FRESH          buys everything new
   K7 CONTINUATION   takes over what the tested K7 owned on Nov 11, 2026, the last day the test's data is complete (28 small accounts, seven start days a part), brought up to the start day with the live code and live prices. Taking over costs nothing.
 Same rules, same data, same six forecast jumps.
+AND TWO K8 ACCOUNTS (Kaleb, Dec 30, 2026, 12:11pm): the same two again, played from the same ledgers, plus doubling down on stocks the lists agree on (collector/k8.py). K8 less K7 is what that rule is worth.
 
 FOUR PARTS, a quarter each: climb and research (30 stocks each, the same as collector/trio.py), recipe and votes (10 of the 100 biggest tech companies each). On top up to six FORECAST JUMPS, 5% of the money each, for 126 trading days.
 THREE START DAYS (Fresh). Every part is three small accounts that all buy on the first day and then check every 21 trading days, a week apart, so one lucky or unlucky day decides less. Decided from one day's closes, filled at the first close after the tracker had them, 0.15% of all that is traded.
@@ -25,7 +26,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from collector import common, market, pair, prices, trio, votes
+from collector import common, k8, market, pair, prices, trio, votes
 from collector import reports as results
 from collector.health import trading_days
 
@@ -217,14 +218,23 @@ def continued():
     return [{"key": v, "part": v.split()[0], "first": 21, "every": 21, "begin": checks[v]} for v in seed], dict(seed), asof
 
 
-def replay(rows, jumps, days, val, spy, upto, versions=VERSIONS, seed=None, asof=None, zero=None):
+def replay(rows, jumps, days, val, spy, upto, versions=VERSIONS, seed=None, asof=None, zero=None, extra=None):
     """Plays the ledger through real closes. Every buy is a LOT that stays open until that small account has sold the stock.
-    With a seed (K7 Continuation) it begins on `asof` with what the test owned, and on day `zero`, the first day of K7 Fresh, its money is set to the same $12,000, a quarter for each part, everything it owns then counted from that close."""
+    With a seed (K7 Continuation) it begins on `asof` with what the test owned, and on day `zero`, the first day of K7 Fresh, its money is set to the same $12,000, a quarter for each part, everything it owns then counted from that close.
+    extra (K8): {"rows": its ledger, "versions": its small extra accounts, "seed": {version: [stocks]}}: stakes on top, paid for evenly by everything else."""
     todo, waiting, jumps = defaultdict(list), [], [dict(r) for r in jumps]
     for r in rows:
         d = prices.first_close(r["known_at"], days)
         (todo[d] if d and d <= upto else waiting).append(r)
-    empty = {"subs": {}, "path": [], "line": {}, "open": {}, "closed": [], "jumps": {}, "waiting": waiting}
+    empty = {"subs": {}, "path": [], "line": {}, "open": {}, "closed": [], "jumps": {}, "waiting": waiting, "bet": {}}
+    more, bet = defaultdict(list), {}                             # bet: {small extra account: {stock: dollars}}
+    for r in (extra or {}).get("rows", ()):
+        d = prices.first_close(r["known_at"], days)
+        if d and d <= upto:
+            more[d].append(r)
+        else:
+            waiting.append(dict(r, part="double", safe="", heat=""))
+    each_bet = k8.EXTRA / len(extra["versions"]) if extra else 0
     if not todo and not seed:
         return empty
     start, end = days.index(asof) if seed else days.index(min(todo)), days.index(upto) + 1
@@ -237,6 +247,16 @@ def replay(rows, jumps, days, val, spy, upto, versions=VERSIONS, seed=None, asof
     grow = lambda h, t: {s: x * (val[s][t] / val[s][t - 1] if s in val and val[s][t - 1] > 0 else 1) for s, x in h.items()}
     times = lambda p, f: p.update({"in": {s: x * f for s, x in p["in"].items()}, "safe": {s: x * f for s, x in p["safe"].items()}, "idle": p["idle"] * f})
 
+    rest = lambda: sum(worth(p) for p in subs.values()) + sum(x["usd"] for x in run.values())          # everything but the extras
+
+    def pay_with(usd):
+        """Takes usd (or gives it back) evenly from everything but the extras."""
+        f = 1 - usd / rest()
+        for p in subs.values():
+            times(p, f)
+        for x in run.values():
+            x["usd"] *= f
+
     def swap(key, part_, old, new, t):
         """Opens and closes lots when a holding changes from old to new (dollars)."""
         for s in set(old) - set(new):
@@ -246,9 +266,24 @@ def replay(rows, jumps, days, val, spy, upto, versions=VERSIONS, seed=None, asof
         for s in set(new) - set(old):
             lots[key, s] = {"part": part_, "stock": s, "in": t, "usd": new[s]}
 
+    def double(t):
+        """K8's checks that fill today: every stock of the list to its 5% (shared by the small extra accounts), the others sold."""
+        for r in sorted(more.get(days[t], ()), key=lambda r: r["date"]):
+            old, total = bet.get(r["version"], {}), rest() + sum(sum(b.values()) for b in bet.values())
+            new = {s: each_bet * total for s in r["stocks"].split() if s in val}
+            net = sum(new.values()) - sum(old.values())
+            traded = sum(abs(new.get(s, 0) - old.get(s, 0)) for s in set(new) | set(old)) + abs(net)
+            swap(r["version"], "double", old, new, t)
+            pay_with(net + COST * traded)
+            bet[r["version"]] = new
+
+    if extra and seed:
+        bet = {v: {s: each_bet * MONEY for s in stocks} for v, stocks in extra["seed"].items()}
+        pay_with(sum(sum(b.values()) for b in bet.values()))
     for t in range(start, end):
         before = {k: part(k) for k in PARTS}
         if t > start:
+            bet = {v: grow(b, t) for v, b in bet.items()}
             for p in subs.values():
                 p["idle"] *= spy[t] / spy[t - 1]
                 p["in"], p["safe"] = grow(p["in"], t), grow(p["safe"], t)
@@ -276,16 +311,20 @@ def replay(rows, jumps, days, val, spy, upto, versions=VERSIONS, seed=None, asof
             swap(r["version"] + " safe", "waiting", p["safe"], room, t)
             p.update({"in": want, "safe": room, "idle": idle * cut})
         if t < zero:
+            double(t)
             continue
         if seed and t == zero:
-            now_ = {k: part(k) for k in PARTS}
+            now_, had = {k: part(k) for k in PARTS}, sum(sum(b.values()) for b in bet.values())
+            left = 1 - had / (had + rest())                       # the extras keep their share of the money
+            bet = {v: {s: x * MONEY / (had + rest()) for s, x in b.items()} for v, b in bet.items()}
             for p in subs.values():
-                times(p, MONEY / len(PARTS) / now_[p["part"]])
+                times(p, MONEY * left / len(PARTS) / now_[p["part"]])
             closed.clear()
             lots.clear()
             for key, p in subs.items():
                 for tail, where, kind in (("", "in", p["part"]), (" safe", "safe", "waiting")):
                     lots.update({(key + tail, s): {"part": kind, "stock": s, "in": t, "usd": x, "took": True} for s, x in p[where].items()})
+            lots.update({(v, s): {"part": "double", "stock": s, "in": t, "usd": x, "took": True} for v, b in bet.items() for s, x in b.items()})
             before = {k: part(k) for k in PARTS}
         for k in PARTS:
             line[k].append((days[t], (line[k][-1][1] if line[k] else 1.0) * part(k) / before[k]))
@@ -315,8 +354,9 @@ def replay(rows, jumps, days, val, spy, upto, versions=VERSIONS, seed=None, asof
             cut = 1 - COST * sum(abs(total / len(PARTS) - x) for x in now_.values()) / total
             for p in subs.values():
                 times(p, total / len(PARTS) / now_[p["part"]] * cut)
-        path.append((days[t], sum(worth(p) for p in subs.values()) + sum(x["usd"] for x in run.values())))
-    return {"subs": subs, "path": path, "line": line, "open": lots, "closed": closed, "jumps": run, "waiting": waiting}
+        double(t)
+        path.append((days[t], rest() + sum(sum(b.values()) for b in bet.values())))
+    return {"subs": subs, "path": path, "line": line, "open": lots, "closed": closed, "jumps": run, "waiting": waiting, "bet": bet}
 
 
 def test_curve():
@@ -335,13 +375,14 @@ def predicted():
 
 
 def build():
-    """Records the checks that are due for both accounts and plays them: (docs/data/k7.json = K7 Fresh, docs/data/k7_continued.json = K7 Continuation)."""
-    mine = {"fresh": market._read(LEDGER), "continued": market._read(LEDGER2)}
-    (_, w, days, spy, qqq, ready, _, _), raw = load(mine["fresh"] + mine["continued"] + [{"date": START, "stocks": " ".join({r["stock"] for r in market._read(CONTINUE)})}])
+    """Records the checks that are due for the accounts and plays them: docs/data/k7.json = K7 Fresh, k7_continued.json = K7 Continuation, k8.json = K8 Fresh, k8_continued.json = K8 Continuation."""
+    mine = {"fresh": market._read(LEDGER), "continued": market._read(LEDGER2), "fresh8": market._read(k8.LEDGER), "continued8": market._read(k8.LEDGER2)}
+    (_, w, days, spy, qqq, ready, _, _), raw = load(sum(mine.values(), []) + [{"date": START, "stocks": " ".join({r["stock"] for r in market._read(CONTINUE)})}])
     now_called = {**{r["ticker"]: r["name"] for r in market._read(MORE)}, **{s: r["name"] for s, r in votes.listed().items()}}
     mine = {k: votes.today_names(rows, now_called) for k, rows in mine.items()}          # a company that changed its ticker
     jumps, rep, day, seen = market._read(JUMPS), reports(), days[ready], {}
     versions2, seed, asof = continued()
+    versions8, seed8 = k8.continued()
     looked = lambda t: seen[t] if t in seen else seen.setdefault(t, look(w, t, raw, rep))
     x = looked(ready)
     why = problem(w, ready, x)
@@ -352,14 +393,19 @@ def build():
         hot = p in TECH and x["heat"][p] > HOT
         return {"date": days[t], "known_at": known_at, "part": p, "version": v["key"], "stocks": " ".join(w["symbols"][i] for i in choose(x["score"][p], {w["index"][s] for s in held if s in w["index"]}, no, *BIG[p])), "safe": " ".join(waiting_room(w, t)) if hot else "", "heat": round(x["heat"][p], 1) if p in TECH else ""}
 
-    def record(rows, versions, path, begins, t, known_at, seed=None):
+    def agree(v, held, t, known_at):
+        got, all_ = k8.pick(looked(t))
+        names = lambda js: " ".join(w["symbols"][j] for j in js)
+        return {"date": days[t], "known_at": known_at, "version": v["key"], "stocks": names(got), "agree": names(all_)}
+
+    def record(rows, versions, path, begins, t, known_at, seed=None, decide=decide, columns=COLUMNS):
         new = []
         for v in versions:
             done = sorted((r for r in rows if r["version"] == v["key"]), key=lambda r: r["date"])
             begin = v.get("begin") or begins or days[t]
             if votes.due(v, ([begin] if "begin" in v else []) + [r["date"] for r in done], begin, days[t]):
                 new.append(decide(v, done[-1]["stocks"].split() if done else (seed or {}).get(v["key"], ()), t, known_at))
-        market._append(path, COLUMNS, new)
+        market._append(path, columns, new)
         rows += new
 
     if not why and day >= max(max((r["date"] for r in mine["fresh"]), default=""), START):
@@ -368,6 +414,11 @@ def build():
                 record(mine["continued"], versions2, LEDGER2, None, t, days[t] + "T23:00:00Z", seed)
         record(mine["fresh"], VERSIONS, LEDGER, min((r["date"] for r in mine["fresh"]), default=None), ready, common.COLLECTED_AT)
         record(mine["continued"], versions2, LEDGER2, None, ready, common.COLLECTED_AT, seed)
+        if not mine["continued8"]:
+            for t in range(days.index(asof) + 1, ready):
+                record(mine["continued8"], versions8, k8.LEDGER2, None, t, days[t] + "T23:00:00Z", None, agree, k8.COLUMNS)
+        record(mine["fresh8"], k8.VERSIONS, k8.LEDGER, min((r["date"] for r in mine["fresh8"]), default=None), ready, common.COLLECTED_AT, None, agree, k8.COLUMNS)
+        record(mine["continued8"], versions8, k8.LEDGER2, None, ready, common.COLLECTED_AT, None, agree, k8.COLUMNS)
         fresh = [] if jumps else [{"ticker": s, "report": next((r["filed"] for r in reversed(rep.get(s, ())) if r["filed"] <= RUNNING_SINCE), ""), "growth_before": "", "growth_meant": "", "known_at": common.COLLECTED_AT, "buy_from": RUNNING_SINCE, "days": HOLD} for s in sorted(RUNNING)]
         for r in fresh:
             q = next((q for q in reversed(rep.get(r["ticker"], ())) if q["filed"] == r["report"]), None)
@@ -379,14 +430,19 @@ def build():
     val = {s: w["val"][:, j] for s, j in w["index"].items()}
     about = {**{r["ticker"]: {"name": r["name"], "id": "K7:" + r["ticker"]} for r in market._read(MORE)}, **votes.listed()}
     zero = min((d for d in (prices.first_close(r["known_at"], days) for r in mine["fresh"]) if d and d <= day), default=None)
-    both = {"fresh": replay(mine["fresh"], jumps, days, val, spy, day), "continued": replay(mine["continued"], jumps, days, val, spy, day, versions2, seed, asof, zero) if versions2 else None}
+    e8 = {"fresh": {"rows": mine["fresh8"], "versions": k8.VERSIONS}, "continued": {"rows": mine["continued8"], "versions": versions8, "seed": seed8}}
+    kinds = [("fresh", None), ("continued", None), ("fresh", e8["fresh"]), ("continued", e8["continued"])]
+    play = lambda k, e: replay(mine[k], jumps, days, val, spy, day, *((VERSIONS, None, None, None) if k == "fresh" else (versions2, seed, asof, zero)), e)
+    all_ = [(k, e, play(k, e)) for k, e in kinds]
     fame, clue, size = market._read(trio.FAME), market._read(CLUES), market._read(pair.SIZE)
-    more = {"heat": {k: round(float(v), 2) for k, v in x["heat"].items()}, "problem": why, "predicted": predicted(),
+    more = {"heat": {k: round(float(v), 2) for k, v in x["heat"].items()}, "problem": why,
             "fresh": {"prices": day, "reports": max((r["filed"] for r in x["reports"].values() if r), default=""), "news": fame[0]["news_to"], "managers": fame[0]["managers_to"], "sizes": max(r["public"] for r in size), "clues": clue[0]["as_of"]}}
-    return tuple(dict(page(a, mine[k], jumps, w, days, spy, qqq, ready, val, about, VERSIONS if k == "fresh" else versions2, seed if k == "continued" else {}), **more) for k, a in both.items() if a)
+    about8 = {"double": k8.EXTRA * 100, "agree": [w["symbols"][j] for j in k8.pick(x)[1]], "agreed_on": day}
+    said = {False: predicted(), True: k8.predicted()}
+    return tuple(dict(page(a, mine[k], jumps, w, days, spy, qqq, ready, val, about, VERSIONS if k == "fresh" else versions2, seed if k == "continued" else {}, e), **more, predicted=said[bool(e)], **(about8 if e else {})) for k, e, a in all_)
 
 
-def page(a, rows, jumps, w, days, spy, qqq, ready, val, about, versions, seed):
+def page(a, rows, jumps, w, days, spy, qqq, ready, val, about, versions, seed, extra=None):
     """One account as the website reads it."""
     day, r2 = days[ready], lambda v: round(float(v), 2)
     name = lambda s: {"t": s, "n": about.get(s, {}).get("name", ""), "id": about.get(s, {}).get("id", "")}
@@ -419,6 +475,9 @@ def page(a, rows, jumps, w, days, spy, qqq, ready, val, about, versions, seed):
             money[s]["waiting"] += v
     for s, j in a["jumps"].items():
         money[s]["jump"] += j["usd"]
+    for b in a["bet"].values():
+        for s, v in b.items():
+            money[s]["double"] += v
     for l in a["open"].values():
         cost[l["stock"]].append((l["usd"], l["in"]))
     held, orders = [], defaultdict(lambda: defaultdict(float))
@@ -433,6 +492,11 @@ def page(a, rows, jumps, w, days, spy, qqq, ready, val, about, versions, seed):
         n_j = len([r for r in jumps if r["buy_from"] <= day][:MOST])
         left, each = (1 - JUMP * n_j) * 100, {p: sum(v["part"] == p for v in versions) * len(PARTS) for p in PARTS}
         due = {r["version"]: r for r in a["waiting"]}
+        bets = {v["key"]: due[v["key"]]["stocks"].split() if v["key"] in due else [*a["bet"].get(v["key"], {})] for v in extra["versions"]} if extra else {}
+        doubled, rest_ = defaultdict(float), 1 - sum(len(b) for b in bets.values()) * k8.EXTRA / max(len(bets), 1)
+        for b in bets.values():
+            for s in b:
+                doubled[s] += k8.EXTRA * 100 / len(bets)
         for key, p in a["subs"].items() if seed else []:
             r, t_ = due.get(key), p["idle"] + sum(p["in"].values()) + sum(p["safe"].values())
             now_ = {s: v / t_ for s, v in p["in"].items()}
@@ -445,20 +509,27 @@ def page(a, rows, jumps, w, days, spy, qqq, ready, val, about, versions, seed):
                 orders[s][p["part"]] += v * left / each[p["part"]]
             for s, v in ({} if r else p["safe"]).items():
                 orders[s]["waiting"] += v / t_ * left / each[p["part"]]
-        for r in a["waiting"] if not seed else []:
+        for r in [r for r in a["waiting"] if r["part"] != "double"] if not seed else []:
             for s in r["stocks"].split():
                 orders[s][r["part"]] += left / each[r["part"]] * (0.5 if r["safe"] else 1) / BIG[r["part"]][0]
             for s in r["safe"].split():
                 orders[s]["waiting"] += left / each[r["part"]] * 0.5 / len(r["safe"].split())
         for r in jumps[:n_j]:
             orders[r["ticker"]]["jump"] += JUMP * 100
+        for s, by in orders.items():
+            for k in by:
+                by[k] *= rest_
+        for s, v in doubled.items():
+            orders[s]["double"] += v
     else:
         for r in a["waiting"]:
-            old = set(was(r))
+            old = set(was(r)) if r["part"] != "double" else set(a["bet"].get(r["version"], {}))
             for s in set(r["stocks"].split()) ^ old:
                 orders[s]["sell " + r["part"] if s in old else r["part"]] += 1
     orders = sorted((dict(name(s), share=r2(sum(by.values())), parts=sorted(by)) for s, by in orders.items()), key=lambda o: (-o["share"], o["t"]))
     begin = min((r["date"] for r in rows), default=None)
+    if extra:
+        rows, versions, begin = rows + extra["rows"], versions + extra["versions"], begin or min((r["date"] for r in extra["rows"]), default=None)
     checks = [votes.next_check(v, ([v["begin"]] if "begin" in v else []) + [r["date"] for r in rows if r["version"] == v["key"]], v.get("begin") or begin, day) for v in versions] if rows else []
     soon = lambda j: days[j["until"]] if j["until"] < len(days) else trading_days(day, (dt.date.fromisoformat(day) + dt.timedelta(260)).isoformat())[j["until"] - ready]
     return {"through": day, "start": start, "money": MONEY, "value": r2(total), "parts": PARTS, "hot": HOT, "lines": lines, "held": held, "moves": done, "orders": orders, "next": min(checks) if checks else None,
