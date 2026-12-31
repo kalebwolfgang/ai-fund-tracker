@@ -53,9 +53,15 @@ def numbers():
 
 
 def merged():
-    """{a company's old number at the SEC: the new one after a merger}"""
-    c = pd.read_csv(LONGD + "companies.csv", dtype=str).dropna(subset=["later", "cik"])
-    return {a.split(".")[0].zfill(10): b.split(".")[0].zfill(10) for a, b in zip(c.cik, c.later) if a.split(".")[0].zfill(10) != b.split(".")[0].zfill(10)}
+    """{a company's old number at the SEC: the new one after a merger}: new_numbers.csv (kept), and the ones of companies.csv, where the test's file says it in "later" and the weekly job's in "was"."""
+    ten = lambda x: x.split(".")[0].zfill(10)
+    o, c = {}, pd.read_csv(LONGD + "companies.csv", dtype=str)
+    if os.path.exists(LONGD + "new_numbers.csv"):
+        o = {ten(r.old): ten(r.new) for r in pd.read_csv(LONGD + "new_numbers.csv", dtype=str).itertuples()}
+    for old, new in (("cik", "later"), ("was", "cik")):
+        if old in c and new in c:
+            o.update({ten(a): ten(b) for a, b in zip(c[old], c[new]) if isinstance(a, str) and isinstance(b, str)})
+    return {a: b for a, b in o.items() if a != b}
 
 
 def tickers():
