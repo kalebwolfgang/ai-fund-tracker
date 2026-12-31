@@ -58,6 +58,16 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | Shares and research spending of each owned US stock, from SEC reports. Made by itself every Saturday: `collector/slow.py` | `data/labels/company_size.csv` |
 | The third pretend account, the two teams with news and managers as helpers (since Dec 28, 2026): one row per small account and check, with its stocks | `data/paper/trio.csv` |
 | How often big outlets name each owned US stock, and its place in the funds of managers who pick. Made by itself every Saturday: `collector/slow.py` | `data/labels/company_fame.csv` |
+| Every stock of our list that trades on the NYSE or Nasdaq, with its price, size, sales, profit, research, news and managers. Every Saturday: `collector/coverage.py` | `data/labels/all_companies.csv` |
+| Who is missing what, and why. Every Saturday | `data/status/missing.csv`, counts in `data/status/coverage.json` |
+| Numbers that moved a lot in a week without a second number that says so: not bought on until they are right | `data/labels/odd_numbers.csv` |
+| The official sales of every tech quarter, to check what was read in the press releases | `data/labels/sec_quarters.csv` |
+| Prices from Yahoo that don't match the fund companies' own files. Every day: `collector/pricecheck.py` | `data/status/price_differences.csv`, `price_check.json` |
+| Picks that were passed over because of an odd number: `collector/pickcheck.py` | `data/status/held_back.csv` |
+| Where every number behind a pick came from: source, day, link, and for sales and forecasts the words it was read from | `data/paper/picks_sources.csv` |
+| Numbers a person looked at and found right (ticker, what, until, why): they count as fine until that day | `data/labels/checked_by_hand.csv` |
+| The four accounts worked out a second time, and the last decisions made again. Every Saturday: `collector/rebuild.py` | `data/status/rebuild.json` |
+| Which company reports are in, and up to which day: `collector/filings.py` | `data/status/filings.json` |
 | How its money was split between the teams, one row each time | `data/paper/team_money.csv` |
 | The 24-vote account it grew out of: first orders, replaced before they filled | `data/paper/votes_never_filled.csv` |
 | How often each company is named inside big outlets' articles, per day (from Nov 1, 2026). The row with no ticker is the day's number of stories | `data/headlines/companies/{month}.csv` |

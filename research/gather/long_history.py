@@ -48,7 +48,7 @@ def newest_reports():
 def prices():
     snapshot_download("XOOMAR/sec-fails-to-deliver", repo_type="dataset", local_dir="f", allow_patterns=["*.csv"])
     snapshot_download("ZipLime/security-master", repo_type="dataset", local_dir="w2", allow_patterns=["data/issuers/*", "data/identifiers/*", "data/cusip_map/*"])
-    snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/filings/*", f"data/fundamentals_wide/period_year={THIS_YEAR}*", f"data/fundamentals_wide/period_year={THIS_YEAR - 1}*"] if SINCE > 2009 else ["data/filings/*"])
+    snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/filings/*", *(f"data/fundamentals_wide/period_year={y}*" for y in range(THIS_YEAR - 4, THIS_YEAR + 2))] if SINCE > 2009 else ["data/filings/*"])
     newest_reports()
     db.execute("""create table f as select try_cast(settlement_date as date) d, upper(cusip) k, regexp_replace(upper(symbol), '[^A-Z0-9]', '', 'g') s, description, try_cast(price as double) p
                   from read_csv('f/sec-fails-to-deliver.csv', all_varchar=true, header=true)""")
@@ -71,6 +71,10 @@ def prices():
         now = dict(db.execute("""select regexp_replace(upper(value), '[^A-Z0-9]', '', 'g'), any_value(cik) from read_parquet('w2/data/identifiers/*.parquet') where kind = 'ticker' and is_current and sources like '%company_tickers%' and cik in (select cik from rep) group by 1 having count(distinct cik) = 1""").fetchall())
         alive = pd.to_datetime(c["last"]) >= pd.to_datetime(c["last"]).max() - pd.Timedelta(days=60)
         save(pd.DataFrame(sorted(now.items()), columns=["symbol", "cik"]), "tickers_now.csv")
+        if SINCE > 2009:          # for the list of who's missing (collector/coverage.py): every stock the SEC knows, with its exchange, also those without a report yet
+            every = db.execute("""select regexp_replace(upper(i.value), '[^A-Z0-9]', '', 'g') symbol, i.cik, any_value(s.exchange) exchange, any_value(s.name) as name from read_parquet('w2/data/identifiers/*.parquet') i left join read_parquet('w2/data/issuers/*.parquet') s using (cik)
+                                  where i.kind = 'ticker' and i.is_current and i.sources like '%company_tickers%' group by 1, 2 order by 1, 2""").df()
+            save(every.drop_duplicates("symbol"), "tickers_all.csv")
         new = c.newest.map(now).where(alive & c.by_cusip)          # by the ticker it has NOW: RBC was Regal Beloit's before it was RBC Bearings', SATS was EchoStar's (fixed Dec 30, 2026)
         if SINCE > 2009:
             c["was"] = c.cik.where(new.notna() & (new != c.cik))
@@ -96,6 +100,9 @@ def prices():
 
 FLOWS = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "net_income", "operating_cash_flow", "capital_expenditure", "dividends_paid", "share_repurchase", "stock_issued", "research_and_development"]
 STOCKS_ = ["total_assets", "common_equity", "total_equity", "cash_and_equivalents", "long_term_debt", "total_liabilities"]
+
+
+NO_MONEY = {"0001883685"}          # DraftKings' class B has votes but no part in the money: only class A counts (Dec 30, 2026; it was 889 in place of 497 million)
 
 
 def by_class():
@@ -130,8 +137,13 @@ def by_class():
     return out
 
 
+def _do(part):
+    return _WORK(part)
+
+
 def numbers():
     snapshot_download("ZipLime/company-fundamentals", repo_type="dataset", local_dir="w1", allow_patterns=["data/fundamentals_wide/*"])
+    # the class counts come from the old copy, also for reports the newer one has
     newest = os.path.exists("w1/data/fundamentals_wide/newest/part-0.parquet")          # made in the step before (prices)
     db.execute("create or replace view twice as " + ("select distinct accession_number from read_parquet('w1/data/fundamentals_wide/newest/*.parquet')" if newest else "select '' accession_number"))
     classes = by_class()
@@ -149,84 +161,104 @@ def numbers():
     x.loc[none, "operating_income"] = (x.pretax_income + x.interest_expense.abs().fillna(0))[none]
     x["worked_out"] = none.groupby(x.rep).transform("any")
     print("rows", len(x), "companies", x.cik.nunique(), "| reports with operating income worked out", x[none].rep.nunique(), flush=True)
+    front = dict(db.execute("select accession_number, max(shares_front) from read_parquet('w1/data/fundamentals_wide/newest/*.parquet') where shares_front > 0 group by 1").fetchall()) if newest else {}
     less = {"year": ("nine_months", 91), "nine_months": ("half_year", 91), "half_year": ("quarter", 91)}
-    out = []
-    for cik, g in x.groupby("cik", sort=False):
-        known = {}
 
-        def at(item, kind, e, room=12):
-            d = known.get((item, kind))
-            if not d:
-                return np.nan
-            if e in d:
-                return d[e]
-            k = min(d, key=lambda q: abs(q - e))
-            return d[k] if abs(k - e) <= room else np.nan
+    def work(ciks):
+        return some_companies(x[x.cik.isin(ciks)])
 
-        def quarter(item, e):
-            v = at(item, "quarter", e)
-            for kind, (sm, dd) in less.items():
-                if v == v:
-                    break
-                v = at(item, kind, e) - at(item, sm, e - dd, 15)
-            return v
+    def some_companies(x):
+      out = []
+      for cik, g in x.groupby("cik", sort=False):
+          known = {}
 
-        def four(item, e):
-            """The last four quarters added up: the year itself, or year before + this year so far - the same part of last year, or four quarters."""
-            v = at(item, "year", e)
-            for part in ("nine_months", "half_year", "quarter"):
-                if v == v:
-                    break
-                d = {"nine_months": 273, "half_year": 182, "quarter": 91}[part]
-                v = at(item, "year", e - d, 15) + at(item, part, e) - at(item, part, e - 365)
-            return v if v == v else sum(quarter(item, e - 91 * i) for i in range(4))
-        for rep, r in g.groupby("rep", sort=False):
-            v = r[["e", "kind"] + cols].values
-            for row in v:
-                for item, z in zip(cols, row[2:]):
-                    if z == z and z is not None:
-                        known.setdefault((item, row[1]), {})[int(row[0])] = float(z)
-            ends = [int(q[0]) for q in v if q[1] != "instant" and any(z == z and z is not None for z in q[2:2 + len(FLOWS)])]
-            if not ends:
-                continue
-            e = max(ends)
-            o = dict(cik=cik, public=r.public.iloc[0], form=r.form.iloc[0], end=e, currency=r.currency.dropna().iloc[0] if r.currency.notna().any() else "")
-            for item in FLOWS:
-                o[item], o[item + "_ago"] = four(item, e), four(item, e - 365)
-            for item in ("revenue", "net_income", "operating_income"):
-                o["q_" + item], o["q_" + item + "_ago"] = quarter(item, e), quarter(item, e - 365)
-            o["q_revenue_before"], o["q_revenue_before_ago"] = quarter("revenue", e - 91), quarter("revenue", e - 91 - 365)
-            for item in STOCKS_:
-                z = [at(item, kk, e) for kk in ("instant", "quarter", "year", "nine_months", "half_year")]
-                o[item] = next((q for q in z if q == q), np.nan)
-                z = [at(item, kk, e - 365) for kk in ("instant", "year", "quarter")]
-                o[item + "_ago"] = next((q for q in z if q == q), np.nan) if item == "total_assets" else np.nan
-            sh = r.shares_outstanding.dropna()
-            o["shares_out"] = float(sh.iloc[-1]) if len(sh) else np.nan
-            # About 1 in 6 big companies (Exxon, Bristol-Myers) give no average share count here. Profit / profit per share is the same number (added Dec 28, 2026).
-            # The newest quarter if profit per share is big enough to be exact to 3% or so, else a longer part of the year.
-            def by_eps(e):
-                for least in (.15, .05):
-                    for kind in ("quarter", "half_year", "nine_months", "year"):
-                        for item in EPS:
-                            a, b = at("net_income", kind, e), at(item, kind, e)
-                            if a == a and b == b and abs(b) >= least and a / b > 1e5 and a / b < 6e10:
-                                return a / b
-                return np.nan
-            for kind in ("quarter", "year", "nine_months", "half_year"):
-                for item in ("shares_diluted_weighted", "shares_basic_weighted"):
-                    if not o.get("shares", np.nan) == o.get("shares", np.nan):
-                        o["shares"], o["shares_ago"] = at(item, kind, e), at(item, kind, e - 365)
-            o["shares_by"] = ""
-            if not o.get("shares", np.nan) == o.get("shares", np.nan) and rep in classes:
-                near = lambda day: next((classes[rep][q] for q in sorted(classes[rep], key=lambda q: abs(q - day)) if abs(q - day) <= 12), np.nan)
-                a, b = near(e), by_eps(e)
-                if a == a and not (o["shares_out"] == o["shares_out"] and a < .5 * o["shares_out"]) and not (b == b and a < .5 * b):          # less than half of what the front page or the profit per share says: only some of the classes
-                    o["shares"], o["shares_ago"], o["shares_by"] = a, near(e - 365), "classes"
-            if not o.get("shares", np.nan) == o.get("shares", np.nan):
-                o["shares"], o["shares_ago"] = by_eps(e), by_eps(e - 365)
-                o["shares_by"] = "profit per share" if o["shares"] == o["shares"] else ""
-            out.append(o)
+          def at(item, kind, e, room=12):
+              d = known.get((item, kind))
+              if not d:
+                  return np.nan
+              if e in d:
+                  return d[e]
+              k = min(d, key=lambda q: abs(q - e))
+              return d[k] if abs(k - e) <= room else np.nan
+
+          def quarter(item, e):
+              v = at(item, "quarter", e)
+              for kind, (sm, dd) in less.items():
+                  if v == v:
+                      break
+                  v = at(item, kind, e) - at(item, sm, e - dd, 15)
+              return v
+
+          def four(item, e):
+              """The last four quarters added up: the year itself, or year before + this year so far - the same part of last year, or four quarters."""
+              v = at(item, "year", e)
+              for part in ("nine_months", "half_year", "quarter"):
+                  if v == v:
+                      break
+                  d = {"nine_months": 273, "half_year": 182, "quarter": 91}[part]
+                  v = at(item, "year", e - d, 15) + at(item, part, e) - at(item, part, e - 365)
+              return v if v == v else sum(quarter(item, e - 91 * i) for i in range(4))
+          for rep, r in g.groupby("rep", sort=False):
+              v = r[["e", "kind"] + cols].values
+              for row in v:
+                  for item, z in zip(cols, row[2:]):
+                      if z == z and z is not None:
+                          known.setdefault((item, row[1]), {})[int(row[0])] = float(z)
+              ends = [int(q[0]) for q in v if q[1] != "instant" and any(z == z and z is not None for z in q[2:2 + len(FLOWS)])]
+              if not ends:
+                  continue
+              e = max(ends)
+              o = dict(cik=cik, public=r.public.iloc[0], form=r.form.iloc[0], end=e, **({"report": rep} if SINCE > 2009 else {}), currency=r.currency.dropna().iloc[0] if r.currency.notna().any() else "")
+              for item in FLOWS:
+                  o[item], o[item + "_ago"] = four(item, e), four(item, e - 365)
+              for item in ("revenue", "net_income", "operating_income"):
+                  o["q_" + item], o["q_" + item + "_ago"] = quarter(item, e), quarter(item, e - 365)
+              o["q_revenue_before"], o["q_revenue_before_ago"] = quarter("revenue", e - 91), quarter("revenue", e - 91 - 365)
+              for item in STOCKS_:
+                  z = [at(item, kk, e) for kk in ("instant", "quarter", "year", "nine_months", "half_year")]
+                  o[item] = next((q for q in z if q == q), np.nan)
+                  z = [at(item, kk, e - 365) for kk in ("instant", "year", "quarter")]
+                  o[item + "_ago"] = next((q for q in z if q == q), np.nan) if item == "total_assets" else np.nan
+              sh = r.shares_outstanding.dropna()
+              o["shares_out"] = float(sh.iloc[-1]) if len(sh) else np.nan
+              # About 1 in 6 big companies (Exxon, Bristol-Myers) give no average share count here. Profit / profit per share is the same number (added Dec 28, 2026).
+              # The newest quarter if profit per share is big enough to be exact to 3% or so, else a longer part of the year.
+              def by_eps(e):
+                  for least in (.15, .05):
+                      for kind in ("quarter", "half_year", "nine_months", "year"):
+                          for item in EPS:
+                              a, b = at("net_income", kind, e), at(item, kind, e)
+                              if a == a and b == b and abs(b) >= least and a / b > 1e5 and a / b < 6e10:
+                                  return a / b
+                  return np.nan
+              for kind in ("quarter", "year", "nine_months", "half_year"):
+                  for item in ("shares_diluted_weighted", "shares_basic_weighted"):
+                      if not o.get("shares", np.nan) == o.get("shares", np.nan):
+                          o["shares"], o["shares_ago"] = at(item, kind, e), at(item, kind, e - 365)
+              o["shares_by"] = ""
+              if not o.get("shares", np.nan) == o.get("shares", np.nan) and rep in classes and cik not in NO_MONEY:
+                  near = lambda day: next((classes[rep][q] for q in sorted(classes[rep], key=lambda q: abs(q - day)) if abs(q - day) <= 12), np.nan)
+                  a, b = near(e), by_eps(e)
+                  if a == a and not (o["shares_out"] == o["shares_out"] and a < .5 * o["shares_out"]) and not (b == b and a < .5 * b):          # less than half of what the front page or the profit per share says: only some of the classes
+                      o["shares"], o["shares_ago"], o["shares_by"] = a, near(e - 365), "classes"
+              if not o.get("shares", np.nan) == o.get("shares", np.nan):
+                  o["shares"], o["shares_ago"] = by_eps(e), by_eps(e - 365)
+                  o["shares_by"] = "profit per share" if o["shares"] == o["shares"] else ""
+                  if SINCE > 2009 and not o["shares"] == o["shares"]:
+                      o["shares_ago"] = np.nan                   # last year's alone looks like a split to slow.right_shares
+              if SINCE > 2009:
+                  o["front"], o["shares_eps"] = front.get(rep, np.nan), by_eps(e)          # the count on the front page, and profit / profit per share: a second number to check a share count with (collector/slow.py, odd)
+              out.append(o)
+      return out
+
+    global _WORK
+    _WORK = work                                               # the companies don't need each other: shared among the processors
+    import multiprocessing as mp
+    every = list(x.cik.unique())
+    parts, order = [set(every[i::64]) for i in range(64)], {k: i for i, k in enumerate(every)}
+    with mp.get_context("fork").Pool(os.cpu_count() or 2) as pool:
+        out = [o for some in pool.imap_unordered(_do, parts) for o in some]
+    out.sort(key=lambda o: order[o["cik"]])                    # stable: a company's reports stay in their order
     out = pd.DataFrame(out)
     print("share counts from profit per share:", (out.shares_by == "profit per share").mean(), "added up from classes:", (out.shares_by == "classes").mean())
     out = out.drop(columns=[k for k in out if out[k].isna().all()])

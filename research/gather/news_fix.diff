@@ -1,0 +1,83 @@
+--- a/research/gather/news_names.py
++++ b/research/gather/news_names.py
+@@ -1,6 +1,8 @@
+ """How often 27 big outlets' stories name EVERY company of data/long/names.csv, also those that are gone (Dec 28, 2026).      python research/gather/news_names.py FOLDER      SAVES data/long/news_named.csv.xz
+ The news counts used so far (kit.py) only cover companies that still exist, which can flatter anything that likes much-named stocks. FOLDER holds the story lists of the News history job (GDELT, gdeltproject.org: free to use with a mention).
+-One rule for everyone, living or gone: the names in the SEC's own files (long form of its shortenings too), only those that pass good_names() in talk.py; no hand-made nicknames. A story counts once for a company. Columns: day, cik, stories."""
++One rule for everyone, living or gone: the names in the SEC's own files (long form of its shortenings too), only those that pass good_names() in talk.py; no hand-made nicknames. A story counts once for a company. Columns: day, cik, stories.
++Since Dec 30, 2026 a story also counts for a company named in its HEADLINE (the words of its link). GDELT hardly ever sees that Amazon, Home Depot, Palantir or Bank of America is a company, so those had nearly no stories. The rule is the daily
++tracker's own (company_names.csv, in_headline: some names count alone, everyday words such as apple only next to a money word), for living and gone companies alike. All years must be counted the same way: after a change here, count every day again."""
+ import glob
+ import lzma
+ import os
+@@ -23,6 +25,15 @@
+     return q
+ 
+ 
++PLAIN = {"target", "block", "snap"}                         # everyday verbs and nouns ("price target", "sue to block a deal"): only right before a stock word. "S P" alone is the index, not S&P Global
++
++
++def numbers():
++    """{ticker: the company's number at the SEC} of the stocks we rank today."""
++    z = pd.read_csv(os.path.join(LONGD, "..", "labels", "company_size.csv"), dtype=str)
++    return dict(zip(z.ticker, z.cik.str.zfill(10)))
++
++
+ def table():
+     """Name -> companies. From: the SEC's names, each company's name in the price files, the name list of the daily tracker (gone companies are in it too), and news_nicknames.csv: press names for the 400 biggest of any year that weren't found, living and gone alike, written down before any result was seen."""
+     sys.path.insert(0, os.path.join(HERE, "..", ".."))
+@@ -32,7 +43,9 @@
+     for r in n[n.ok].itertuples():
+         t[short(r.name)].add(r.cik); t[full(r.name)].add(r.cik)
+     c = pd.read_csv(LONGD + "companies.csv", dtype=str); L = pd.read_csv(os.path.join(LONGD, "..", "labels", "company_names.csv"), dtype=str).fillna(""); L = L[L.inside == "yes"]
+-    now = c[c["last"] >= (pd.Timestamp.now() - pd.Timedelta(days=210)).strftime("%Y-%m-%d")].drop_duplicates("symbol").set_index("symbol").cik.to_dict(); free = set(L[L.tickers == ""].name)
++    now = c[c["last"] >= (pd.Timestamp.now() - pd.Timedelta(days=210)).strftime("%Y-%m-%d")].drop_duplicates("symbol").set_index("symbol").cik.to_dict()
++    now = {**numbers(), **now}          # tickers the SEC's price files write another way (BRK/B) or don't have yet (COR, SKYD)
++    free = set(L[L.tickers == ""].name)
+     for r in L[L.tickers != ""].itertuples():
+         for k in r.tickers.split():
+             if k in now:
+@@ -54,8 +67,19 @@
+     return {k: tuple(sorted(v)) for k, v in t.items() if len(k) > 1 and len(v) <= 6}
+ 
+ 
++def headlines(t):
++    """The daily tracker's reader of headlines, answering with the companies of table t (and of its own tickers: "dell" is not only the Dell that left the market in 2013)."""
++    from collector.company_news import NO_COUNT, Names
++    n, now = Names(os.path.join(LONGD, "..", "labels")), numbers()
++    n.head = {q: (2 if q in PLAIN else rule, tuple(sorted({*t.get(short(q), ()), *(now[k] for k in who if k in now)}))) for q, (rule, who) in n.head.items() if q != "s p"}
++    for q, (rule, ks) in list(n.head.items()):                 # links leave out ' and &: "mcdonalds", "att", "sp global"
++        if rule == 0 and ks and len(z := re.sub(r" (?=[a-z]\b)", "", q)) > 2:
++            n.head[z] = (0, ks)
++    return n, NO_COUNT
++
++
+ def one(f):
+-    t, c, tot = table(), Counter(), Counter()
++    t, c, tot = table(), Counter(), Counter(); heads, skip = headlines(t)
+     with lzma.open(f, "rt", encoding="utf-8") as g:
+         for line in g:
+             x = line.rstrip("\n").split("\t")
+@@ -65,6 +89,9 @@
+             for q in x[3].split(";"):
+                 if q:
+                     seen.update(t.get(short(q), ()))
++            section, _, w = x[2].partition("|")
++            if section not in skip:
++                seen.update(*heads.headline(w.replace("price target", "price goal")))
+             for k in seen:
+                 c[x[0], k] += 1
+     return c, tot
+--- a/collector/slow.py
++++ b/collector/slow.py
+@@ -339,8 +339,8 @@
+     mine = {t for f in ("k7.csv", "k7_continued.csv", "k8.csv", "k8_continued.csv") for r in market._read(P("paper", f)) for t in r.get("stocks", "").split()}          # what an account ever bought stays in, to follow its price
+     near |= {k for k, t in zip(rest.index, rest.symbol) if SPELL.get(t, t) in mine}
+     rest = rest[rest.index.isin(near)]
+-    giants = set(biggest.index[:300])          # the news source can't read some names (AT&T, 3M, Phillips 66): a giant without a single story in a year is "unknown", which counts as average, and not "never in the news" (Dec 30, 2026)
+-    told = lambda k: [""] * 4 if k in PAPERS or k in giants and not stories(k)[3] else stories(k)
++    giants = set(biggest.index[:300])          # the news source can't read some names (AT&T, 3M, Phillips 66): a giant with less than a story a month is "unknown", which counts as average, and not "never in the news" (Dec 30, 2026)
++    told = lambda k: [""] * 4 if k in PAPERS or k in giants and (stories(k)[3] or 0) < 12 else stories(k)
+     fame = lambda t, k: dict(zip(("news_week", "news_month", "news_3_months", "news_year"), told(k)), managers_place=round(float(h.weight[number_of(t, k)]), 5) if number_of(t, k) else "")
+     more = pd.DataFrame([dict(ticker=SPELL.get(r.symbol, r.symbol), cik=k, name=str(r.company).title(), shares=int(r.shares), research=int(now.research_and_development[k]) if now.research_and_development[k] > 0 else "", public=now.day[k], counted=now.day[k], price_day=px.day[r.k], price=round(r.price, 2), **fame(SPELL.get(r.symbol, r.symbol), k)) for k, r in rest.iterrows()])
+     more = more[~more.ticker.isin(set(size.ticker))].sort_values("ticker").drop_duplicates("ticker")

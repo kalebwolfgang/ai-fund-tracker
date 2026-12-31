@@ -89,10 +89,20 @@ jobs:
         timeout-minutes: 10
         run: python -m collector.reports
 
+      - name: The words behind older report numbers (only while many are missing)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python -m collector.reports lines
+
       - name: Market prices and volume (funds, gauges, and a share of the stocks each run)
         continue-on-error: true
         timeout-minutes: 20
         run: python -m collector.market
+
+      - name: Every price against the fund files
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -m collector.pricecheck
 
       # For the pretend account. Its own alarm only goes off after 4 days without a file; a late one waits for the next run.
       - name: How often each company is in the news

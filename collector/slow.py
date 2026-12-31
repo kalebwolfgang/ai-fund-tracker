@@ -6,6 +6,10 @@
   data/labels/k7_clues.csv       places 0 to 1 among the 1,000 biggest: sales speeding up, profit up, developers' talk, managers' money in it, managers buying, good money; tech or not; a big takeover or not
   data/labels/k7_safe.csv        the best 40 banks and industry stocks, where money waits while tech is hot
   data/labels/tech.csv           only grows: tech companies new among the 110 biggest, so that their reports are read
+  data/labels/sec_quarters.csv   the official sales of every tech quarter of the last year or so, to check what was read in the press releases
+  data/labels/odd_numbers.csv    numbers that moved a lot in a week without a second one that says so: not bought on (collector/pickcheck.py)
+  data/labels/other_fame.csv     news and managers of the stocks of our list that K7 doesn't pick from
+  data/labels/all_companies.csv, data/status/missing.csv   every stock of our list with its numbers, and who is missing what (collector/coverage.py)
   data/status/slow.json          when, from what, and what was refused
 
 HOW IT RUNS. .github/workflows/slow-data.yml every Saturday morning. It fetches open copies with the scripts in research/gather (prices, numbers, holders: SEC records from huggingface.co; news: GDELT; talk: Hacker News), then this file works out the rest. The big files are not saved, only these small ones.
@@ -79,6 +83,7 @@ def right_shares(cik, own, cover, by_eps, ago=None, end=None):
         B = own[i] if own[i] > 0 else np.nan
         usual = np.median(gaps[-6:]) if len(gaps) >= 2 else (gaps[-1] if gaps else 1.)
         A_ = A / usual if .2 < usual < 5 and abs(usual - 1) > .05 else A
+        B = B / 1e3 if B >= 6e10 else B           # given a thousand times too big (Taboola, Aug 2026: 291 billion)
         for f in (1e3, 1e6):                      # given in thousands or millions (McDonald's: 711.1)
             if B == B and B < 1e6 and any(z == z and abs(np.log(B * f / z)) < .25 for z in (good, A, A_)):
                 B *= f
@@ -128,6 +133,13 @@ def numbers():
     n = pd.concat([pd.read_csv(L(f), dtype={"cik": str, "shares_by": str}) for f in files], ignore_index=True)
     n = n[n.cik.isin(set(n[n.form.isin(["10-K", "10-Q"])].cik))].sort_values(["cik", "public"], kind="stable").reset_index(drop=True)          # foreign companies count shares that are not the ones traded here
     v = right_shares(n.cik.values, n.shares.values, n.shares_out.values, (n.shares_by == "profit per share").values, n.shares_ago.values, n.end.values.astype(int))
+    n["raw_cover"], n["raw_own"], n["raw_eps"] = n.shares_out.values, n.shares.values, n.shares_eps.values if "shares_eps" in n else np.nan
+    # The front page's own count wins where the guess is far from it and another number of the same report says the same (ServisFirst after its split, Hyperliquid Strategies; added Dec 30, 2026)
+    if "front" in n:
+        near = lambda a, b: np.abs(np.log(np.where(a > 0, a, np.nan) / np.where(b > 0, b, np.nan))) < .12
+        fr = n.front.values
+        wrong = (fr > 0) & ~(np.abs(np.log(fr / np.where(v > 0, v, np.nan))) < .15) & (near(fr, n.raw_cover.values) | near(fr, n.raw_own.values) | near(fr, n.raw_eps.values))
+        v = np.where(wrong, fr, v)
     b = n.shares.values.copy()
     for f in (1e3, 1e6):
         b = np.where((b < 1e6) & (np.abs(np.log(b * f / v)) < .3), b * f, b)
@@ -335,6 +347,8 @@ def make(day=None):
     out = {"company_size.csv": size.drop(columns="value"), "k7_more.csv": more}
     f = pd.DataFrame([dict(ticker=t, cik=k, **fame(t, k)) for t, k in zip(size.ticker, size.cik)])
     out["company_fame.csv"] = f.assign(news_to=news_to, managers_to=quarter)
+    # the same for the stocks of our list that K7 doesn't pick from (foreign, new): only for the list of who's missing (collector/coverage.py)
+    out["other_fame.csv"] = pd.DataFrame([dict(ticker=t, cik=k, **fame(t, k)) for t, k in sorted(own.items()) if t not in rows], columns=["ticker", "cik", "news_week", "news_month", "news_3_months", "news_year", "managers_place"])
     # ------------------------------------------------ the clues
     x, value = now.reindex(top), biggest[top]
     said, talk_to = talk(day, c)
@@ -366,7 +380,40 @@ def make(day=None):
     known_ = {q.zfill(10) for r in market._read(LABELS("tech.csv")) for q in r["ciks"].split()} | {"0001326801", "0001730168", "0001441634"}
     title = {**dict(zip(c.cik, c.company)), **one.company.to_dict()}
     joined = [dict(ticker=ticker[k], name=str(title.get(k, "")).title(), ciks=k.lstrip("0"), years=day[:4], best_place=i + 1, still_here=True) for i, k in enumerate(tech) if k not in known_ and k in ticker]
+    # ------------------------------------------------ the official sales of every tech quarter, to check what was read in the press releases (collector/pickcheck.py)
+    from collector import reports
+    who = reports.companies()
+    q = n[n.cik.isin(who) & (n.day >= (dt.date.fromisoformat(day) - dt.timedelta(420)).isoformat()) & (n.day <= day) & n.q_revenue.notna()]
+    out["sec_quarters.csv"] = pd.DataFrame([dict(name=who[r.cik], quarter_end=(dt.date(2000, 1, 1) + dt.timedelta(int(r.end))).isoformat(), public=r.day, sales=round(r.q_revenue / 1e9, 5), sales_ago=round(r.q_revenue_ago / 1e9, 5) if r.q_revenue_ago == r.q_revenue_ago else "", report=getattr(r, "report", "")) for r in q.itertuples()]).sort_values(["name", "public"])
+    # ------------------------------------------------ numbers that moved a lot in a week, or are out of line: held back until something else says the same (collector/pickcheck.py)
+    out["odd_numbers.csv"] = odd(size, now, splits, day)
     return out, joined, {"day": day, "company_reports_to": n.day.max(), "managers_to": quarter, "news_to": news_to, "talk_to": talk_to, "prices_to": px.day.max()}
+
+
+def odd(size, now, splits, day):
+    """Rows (ticker, what, now, before, why) for numbers that can't be trusted yet. A share count far from last week's needs a second number of the same report that says the same: the count on its front page, the average, or profit / profit per share."""
+    was = {r["ticker"]: r for r in market._read(LABELS("company_size.csv"))}
+    open_ = {r["ticker"]: r for r in market._read(LABELS("odd_numbers.csv")) if r["what"] == "size"}          # not cleared up yet: measured against the last count that was trusted, not against last week's
+    split = {s for s, d, _ in splits if d >= (dt.date.fromisoformat(day) - dt.timedelta(120)).isoformat()}
+    f, rows = lambda v: float(v) if v not in ("", None) else np.nan, []
+    for r in size.itertuples():
+        k = now.loc[r.cik] if r.cik in now.index else None
+        if k is None:
+            continue
+        o = open_.get(r.ticker)
+        old, new = f(o["before"]) if o else f((was.get(r.ticker) or {}).get("shares", "")), float(r.shares)
+        if old > 0 and abs(np.log(new / old)) > .18 and r.ticker not in split:
+            seen = [f(k.get(c)) for c in ("raw_cover", "raw_own", "raw_eps", "front")]
+            v = float(k.shares_out)
+            same = [x for x in seen if x > 0 and abs(np.log(x / v)) < .12]
+            if len(same) < 2:
+                rows.append(dict(ticker=r.ticker, what="size", now=int(new), before=int(old), why=f"the share count moved {100 * (new / old - 1):+.0f}% and only one number of the report says so", since=o["since"] if o else day))
+        a, b = f(k.get("research_and_development")), f(k.get("research_and_development_ago"))
+        gain = next((x for x in (f(k.get("operating_income")), f(k.get("net_income"))) if x == x), np.nan)
+        costs = max(f(k.get("revenue")), 0) - gain if f(k.get("revenue")) == f(k.get("revenue")) else -gain          # all it spent: research is a part of it
+        if a > 5e7 and not .5 < a / b < 2 and (a > 1.15 * costs or costs != costs):          # about the same a year ago = fine (Roivant and SoFi have gains that hide what they spend)
+            rows.append(dict(ticker=r.ticker, what="research", now=int(a), before="" if b != b else int(b), why="research spending is more than everything the company spent" if costs == costs else "research spending is far from the year before and nothing confirms it", since=day))
+    return pd.DataFrame(rows, columns=["ticker", "what", "now", "before", "why", "since"])
 
 
 def _tool(name):
@@ -422,11 +469,12 @@ def gather_talk():
     print("talk from", since, "to", d.month.max())
 
 
+# speeding (how much faster sales grow than a quarter ago) turns round with nearly every new quarter, and so does profit in part: from one quarter's reports to the next it was 0.01 and 0.57 (Dec 30, 2026)
 # file: (key, least share of the old rows, {column: least likeness of the order, 0 to 1}, least share of the same names)
 CHECKS = {"company_size.csv": (["ticker"], .93, {"shares": .98, "research": .97}, .93),
           "company_fame.csv": (["ticker"], .93, {"news_year": .9, "managers_place": .85}, .93),
           "k7_more.csv": (["ticker"], .5, {}, .5),
-          "k7_clues.csv": (["ticker"], .93, {"talk": .9, "funds_in": .85, "good_money": .8, "speeding": .1, "profit": .1, "funds_buying": .0}, .93),
+          "k7_clues.csv": (["ticker"], .93, {"talk": .9, "funds_in": .85, "good_money": .8, "speeding": -.7, "profit": -.2, "funds_buying": .0}, .93),
           "k7_safe.csv": (["rule", "name_then"], .9, {}, .3)}
 
 
@@ -464,6 +512,11 @@ def main():
     out, joined, made = make(sys.argv[2] if len(sys.argv) > 2 else None)
     refused = []
     for name, table in out.items():
+        if name not in CHECKS:                                 # made new every time
+            print(name, len(table), "rows")
+            if not check:
+                table.to_csv(LABELS(name), index=False, lineterminator="\n")
+            continue
         said, bad = compare(name, table)
         print(name, said, "REFUSED" if bad else "", flush=True)
         refused += bad
@@ -480,6 +533,12 @@ def main():
     if joined and not refused:
         t = pd.read_csv(LABELS("tech.csv"), dtype=str)
         pd.concat([t, pd.DataFrame(joined).astype(str)]).to_csv(LABELS("tech.csv"), index=False, lineterminator="\n")
+    from collector import coverage
+    try:                                                       # who is missing what
+        raw = votes._raw(EVERY(), None)
+        refused += coverage.save({t: v[max(v)][0] for t, v in raw.items() if v})
+    except Exception as e:
+        refused.append(f"the list of who's missing couldn't be made: {type(e).__name__} {e}")
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump({"ran": common.COLLECTED_AT, **made, "refused": refused}, f, indent=1)
     if refused:

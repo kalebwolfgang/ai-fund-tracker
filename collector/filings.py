@@ -43,13 +43,14 @@ LINES = {
     "common_equity": ("StockholdersEquity", "EquityAttributableToOwnersOfParent Equity"),
     "total_equity": ("StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest StockholdersEquity", "Equity"),
     "shares_outstanding": ("CommonStockSharesOutstanding EntityCommonStockSharesOutstanding CommonStockSharesIssued", "NumberOfSharesOutstanding EntityCommonStockSharesOutstanding"),
+    "shares_front": ("EntityCommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding"),          # the count on the report's front page, a few weeks newer than the rest. Companies with several classes give it by class only, so it is missing here
     "operating_cash_flow": ("NetCashProvidedByUsedInOperatingActivities NetCashProvidedByUsedInOperatingActivitiesContinuingOperations", "CashFlowsFromUsedInOperatingActivities"),
     "capital_expenditure": ("PaymentsToAcquirePropertyPlantAndEquipment PaymentsToAcquireProductiveAssets PaymentsForCapitalImprovements", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
     "dividends_paid": ("PaymentsOfDividendsCommonStock PaymentsOfDividends PaymentsOfDividendsMinorityInterest", "DividendsPaidClassifiedAsFinancingActivities DividendsPaid"),
     "share_repurchase": ("PaymentsForRepurchaseOfCommonStock PaymentsForRepurchaseOfEquity", "PaymentsToAcquireOrRedeemEntitysShares"),
     "stock_issued": ("ProceedsFromIssuanceOfCommonStock", "ProceedsFromIssuingShares"),
 }
-SHARES = {"shares_basic_weighted", "shares_diluted_weighted", "shares_outstanding"}
+SHARES = {"shares_front", "shares_basic_weighted", "shares_diluted_weighted", "shares_outstanding"}
 LENGTHS = (("quarter", 1, 80, 100), ("half_year", 2, 170, 195), ("nine_months", 3, 260, 285), ("year", 4, 350, 380))
 
 
@@ -171,6 +172,31 @@ def from_sec(ciks, since):
     return pd.DataFrame(rows, columns=["cik", "tax", "tag", "unit", "val", "a", "b", "accn", "form", "filed"])
 
 
+SHARE_LINES = ["shares_basic_weighted", "shares_diluted_weighted", "shares_outstanding", "eps_basic", "eps_diluted"]
+
+
+def put_right(w, old, until, kept):
+    """Two things the newer copy gets wrong, seen where both copies have the same report (`old`: a = report, cik):
+    1. A report that a company files together with its subsidiaries stands under one of the subsidiaries (Duke Energy's under Duke Energy Carolinas, also Southern, NextEra, Prologis). It belongs to the company the old copy names; later ones go the same way.
+    2. Of a company with several classes of shares it gives the count of ONE class as if it were all (TKO 74 of 190 million, EVgo). For such companies the share lines of the old copy are kept (`kept`: its rows with only those lines), and what it leaves open is added up from the classes (long_history.by_class). In a report it doesn't have yet, the count stays open: then the last good one is kept (slow.right_shares)."""
+    o = old.set_index("a")
+    n = w.drop_duplicates("accession_number").set_index("accession_number")[["cik", "filed_date"]].join(o, rsuffix="_old", how="inner").sort_values("filed_date")
+    moved = n[n.cik != n.cik_old]
+    last = n.drop_duplicates("cik", keep="last")
+    parent = dict(zip(last.cik, last.cik_old))
+    mine = w.accession_number.map(o.cik)
+    late = (w.filed_date.astype(str) > until) & mine.isna()
+    w["cik"] = mine.fillna(w.cik.map(parent).where(late)).fillna(w.cik)
+    front = w.groupby("accession_number").shares_front.transform("max").notna()          # a total on the front page: one class only, nothing to put right
+    both = ~front & mine.notna()
+    before = w[mine.notna()].assign(front=front).sort_values("filed_date").drop_duplicates("cik", keep="last").set_index("cik").front          # did its last report in both copies have a total?
+    later = late & ~front & w.form.str.startswith("10-") & w.cik.map(before).eq(False)
+    w.loc[both | later, SHARE_LINES] = np.nan
+    keep = kept[kept.accession_number.isin(set(w[both].accession_number))].dropna(subset=SHARE_LINES, how="all")
+    print("reports put under the company they belong to:", len(moved), "and", int(w[late & w.cik.isin(set(moved.cik_old))].accession_number.nunique()), "new ones | no total of shares: as in the old copy", int(w[both].accession_number.nunique()), ", left open", int(w[later].accession_number.nunique()), flush=True)
+    return pd.concat([w, keep], ignore_index=True)
+
+
 def add_to(folder="w1", companies=None):
     """Writes every report since the start of the year before last next to the old open copy in `folder`. Where both have a report, this one counts (long_history.py leaves the old row out): the old copy often takes a part of the sales for all of them (Humana, first half of 2025: 2.7 in place of 64.5 billion)."""
     import duckdb
@@ -185,7 +211,11 @@ def add_to(folder="w1", companies=None):
         said.update(sec="answered", sec_companies=len(late), sec_to=max(late.values(), default=copy_to))
     except No as e:
         said["sec"] = str(e)
-    w = to_wide(f)
+    old = f"read_parquet('{folder}/data/fundamentals_wide/period_year=*/*.parquet', union_by_name=true)"
+    kept = db.execute(f"select cik, accession_number, form, period_end, period_kind, quarters, currency, accepted_at, filed_date, year(period_end) period_year, {', '.join(SHARE_LINES)} from {old} where filed_date >= '{dt.date.today().year - 2}-01-01'").df()
+    kept["filed_date"], kept["period_end"] = pd.to_datetime(kept.filed_date).dt.date, pd.to_datetime(kept.period_end).dt.date
+    kept["accepted_at"] = pd.to_datetime(kept.accepted_at, utc=True).dt.tz_convert("America/New_York")
+    w = put_right(to_wide(f), db.execute(f"select accession_number a, any_value(cik) cik from {old} group by 1").df(), until, kept)
     late = w[w.filed_date.astype(str) > until]
     said.update(reports=int(w.accession_number.nunique()), reports_after_old_copy=int(late.accession_number.nunique()), newest=str(max(w.filed_date)))
     if len(w) < 100000 or w.accession_number.nunique() < 20000:

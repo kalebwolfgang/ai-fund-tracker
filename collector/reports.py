@@ -18,6 +18,7 @@ import io
 import json
 import os
 import re
+import sys
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
@@ -32,7 +33,7 @@ SITE = "https://huggingface.co"
 P = lambda *a: os.path.join(common.DATA, *a)
 OUT, STATE = P("labels", "k7_reports.csv"), P("status", "reports.json")
 SINCE = "2026-10-01"
-COLUMNS = ["name", "filed", "first_close", "revenue", "growth", "promise", "beat", "promised_growth", "sales_sure", "published", "url"]
+COLUMNS = ["name", "filed", "first_close", "revenue", "growth", "promise", "beat", "promised_growth", "sales_sure", "published", "url", "sales_line", "forecast_line"]          # the last two: the words it was read from (since Dec 30, 2026)
 NEVER = {"LLL", "DDD", "MDRX", "NCR", "COMM"}            # their forecasts are not for the quarter (looked up by eye for the test)
 NY = ZoneInfo("America/New_York")
 STALE = 6                                                # trading days without any new filing in the open copy = it stopped
@@ -246,6 +247,67 @@ def read(name, texts, published, url, rows):
     return {k: "" if isinstance(x, float) and not np.isfinite(x) else round(x, 4) if isinstance(x, float) else x for k, x in row.items()}
 
 
+def line_with(texts, v, about):
+    """The words around the amount v (in billions) in a release, as proof: the first place next to one of the words `about`, 200 letters at most."""
+    if not v == v or not v > 0:
+        return ""
+    ways = {f"{v * k:,.{d}f}" for k, ds in ((1, (1, 2, 3)), (1e3, (0, 1, 2)), (1e6, (0,))) for d in ds if abs(float(f"{v * k:.{d}f}") / (v * k) - 1) < 6e-4}
+    ways |= {w.replace(",", "") for w in ways} | {w.rstrip("0").rstrip(".") for w in ways if "." in w}
+    for w in sorted(ways, key=len, reverse=True):
+        if len(w.replace(",", "").replace(".", "")) < 2:
+            continue
+        for t in texts:
+            for m in re.finditer(r"(?<![\d.,])" + re.escape(w) + r"(?![\d]|[.,]\d)", t):
+                near = re.sub(r"[\s|]+", " ", t[max(0, m.start() - 130):m.end() + 60]).strip()
+                if re.search(about, t[max(0, m.start() - 260):m.end() + 60]):
+                    return near[:200]
+    return ""
+
+
+def lines_of(row, texts):
+    """(line of the sales, line of the forecast). A forecast given as a range has no amount of its own: then the first range around it."""
+    texts = sorted((clean(t) for t in texts), key=len, reverse=True)
+    v, p = f_(row["revenue"]), f_(row["promise"])
+    said = line_with(texts, p, LOOK)
+    if not said and p > 0:
+        for t in texts:
+            for m in re.finditer(r"\$ ?([\d.,]*\d) ?(billion|million|B|M)?\b[^$]{0,30}(?:to|and|-|–|—|plus or minus|±)[^$\d]{0,12}\$? ?([\d.,]*\d) ?(billion|million|B|M|percent|%)?", t):
+                unit = {"b": 1, "m": 1e-3}.get((m[2] or m[4] or "m")[0].lower(), 1e-3)
+                a, b = num(m[1]) * unit, num(m[3]) * unit
+                if (abs((a + b) / 2 / p - 1) < 2e-3 or abs(a / p - 1) < 1e-3) and re.search(LOOK, t[max(0, m.start() - 330):m.end()]):
+                    return line_with(texts, v, r"(?i)revenue|sales"), re.sub(r"[\s|]+", " ", t[max(0, m.start() - 110):m.end() + 40]).strip()[:200]
+    return line_with(texts, v, r"(?i)revenue|sales"), said
+
+
+def add_lines():
+    """The lines for the reports read before the columns were there (part of the weekly run; nothing to do once all have them). Reads the open copy again, slowly, and keeps what it has when the copy asks to stop."""
+    import time
+    rows, who = market._read(OUT), companies()
+    todo = {r["url"]: r for r in rows if not r.get("sales_line") and not r.get("forecast_line") and (r["revenue"] or r["promise"])}
+    if len(todo) < 25:                                         # a few have no such line: not worth reading everything again
+        return
+    try:
+        for p in sorted(pieces(), reverse=True):
+            for cik, at, url, texts in fetch(p, who)[0]:
+                if url in todo:
+                    r = todo.pop(url)
+                    r["sales_line"], r["forecast_line"] = lines_of(r, texts)
+            if not todo:
+                break
+            time.sleep(1.5)
+    except requests.RequestException as e:
+        print("stopped, the rest next time:", str(e)[:120])
+    write(rows)
+    print("still without a line:", sorted(f"{r['name']} {r['filed']}" for r in rows if r["revenue"] and not r["sales_line"]), "| forecasts:", sorted(f"{r['name']} {r['filed']}" for r in rows if r["promise"] and not r["forecast_line"]))
+
+
+def write(rows):
+    with open(OUT, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n", restval="")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def add(filings):
     """filings: [(company number, time published, link, [texts])]. Saves the new rows, returns them."""
     who, saved, new = companies(), market._read(OUT), []
@@ -258,14 +320,12 @@ def add(filings):
             continue
         r = read(name, texts, at, url, sorted(history(name) + have[name], key=lambda r: r["filed"]))
         if r:
+            r["sales_line"], r["forecast_line"] = lines_of(r, texts)
             have[name].append(r)
             new.append(r)
     if new:
         rows = sorted((r for v in have.values() for r in v), key=lambda r: (r["filed"], r["name"]))
-        with open(OUT, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
-            w.writeheader()
-            w.writerows(rows)
+        write(rows)
     return new
 
 
@@ -332,4 +392,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    add_lines() if sys.argv[1:2] == ["lines"] else main()

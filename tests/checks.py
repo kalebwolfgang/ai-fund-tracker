@@ -348,5 +348,14 @@ check([k7.new_jumps(x_(5), w_, 4, r_, set(), lambda k: False)[0]["buy_from"], k7
 r_["AAA"].append({"filed": D_[38], "first_close": D_[39], "growth": 20.0, "meant": 21.0, "asks": 1.0})
 check(k7.new_jumps(x_(5), w_, 41, r_, set(), lambda k: k < 40) == [], "forecast jump: over when the company reports again")
 
+# Dec 30, 2026: the check before a stock is bought (collector/pickcheck.py, k8.pick)
+from collector import coverage, k8, pickcheck      # noqa: E402
+rows_ = [{"quarter_end": "2026-09-30", "public": "2026-11-05", "sales": "2.31", "sales_ago": "1.18", "report": "x"}]
+check(pickcheck.official("PLTR", "2026-11-02", rows_) == (2.31, 1.18, "x") and pickcheck.official("PLTR", "2026-08-03", rows_) is None, "a press release finds the official report of the same quarter")
+x_ = {"score": {"climb": np.array([5., 4, 3, 2]), "research": np.array([1., 1, 1, 1]), "votes": np.array([0., 0, 0, 0])}, "far": np.zeros(4, bool), "lead": np.array([40., 30, 20, 10])}
+check(k8.pick(x_)[0] == [0, 1] and k8.pick(x_, {0})[0] == [1], "an odd number only takes that stock out of the double downs")
+check(not coverage.buyable("LVMUY", {}) and coverage.buyable("LVS", {}) and not coverage.buyable("ABC", {"ABC": "other: PNK"}), "stocks traded over the counter can't be bought")
+
+
 print("ALL GOOD" if not BAD else f"{len(BAD)} PROBLEMS")
 sys.exit(bool(BAD))

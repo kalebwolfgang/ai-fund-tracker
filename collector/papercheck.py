@@ -7,7 +7,8 @@ stops recording, or a score that can't be right, turns the run red like a missin
   SCORE     a finished basket made or lost more than 40% in a week, or never got its last prices
   TRENDS    the same kinds of trouble in the 100 topic scores and the account that trades them
   ACCOUNT   the same kinds of trouble in the three-team account, the one being tested
-  PRICES    SPY or QQQ is missing a day, so nothing can be compared
+  PRICES    SPY or QQQ is missing a day, so nothing can be compared; or too many prices aren't the ones in the fund files (collector/pricecheck.py)
+  HELD BACK a stock was passed over because one of its numbers can't be trusted yet (collector/pickcheck.py)
 Plain Python, no AI.
 """
 import csv
@@ -15,7 +16,7 @@ import datetime as dt
 import json
 import os
 
-from collector import baskets, common, company_news, k8, managers, market, niches, pair, reports, paused, trends, k7, trio, votes
+from collector import baskets, common, company_news, k8, managers, market, niches, pair, pickcheck, pricecheck, reports, paused, trends, k7, trio, votes
 from collector.health import trading_days
 
 CRASH_LOG = os.path.join(common.DATA, "status", "paper_crash.txt")
@@ -282,4 +283,4 @@ def problems(due, page=None, trend_page=None, niche_page=None, vote_page=None):
         gone = [d for d in trading_days(max(baskets.START, (dt.date.fromisoformat(due) - dt.timedelta(20)).isoformat()), due) if d not in have.get(s, {})] if due >= baskets.START else []
         if gone:
             out.append(f"PRICES: {s} has no price for {', '.join(gone)}")
-    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True) + k8_problems(due) + k8_problems(due, second=True) + reports.problems() + slow_problems()
+    return out + trend_problems(due, trend_page) + trend_problems(due, niche_page, niches) + vote_problems(due, vote_page) + pair_problems(due) + pair_problems(due, None, trio.LEDGER, "trio.json", "THIRD ACCOUNT", trio.START) + k7_problems(due) + k7_problems(due, second=True) + k8_problems(due) + k8_problems(due, second=True) + reports.problems() + slow_problems() + ["PRICES: " + x for x in pricecheck.trouble()] + pickcheck.troubles()

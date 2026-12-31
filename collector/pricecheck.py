@@ -91,10 +91,11 @@ def main(days=DAYS):
 
 def trouble():
     """For the alarm: too many prices apart on the newest day that was compared."""
-    if not os.path.exists(STATE):
+    try:
+        with open(STATE) as f:
+            days = json.load(f)["days"]
+    except (OSError, ValueError, KeyError):
         return []
-    with open(STATE) as f:
-        days = json.load(f)["days"]
     return [f"{v['apart']} of {v['compared']} prices of {d} are not the ones in the fund files (data/status/price_differences.csv)" for d, v in days.items() if v["compared"] >= 300 and v["apart"] > .02 * v["compared"]]
 
 

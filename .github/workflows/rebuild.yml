@@ -1,0 +1,47 @@
+name: Rebuild the accounts
+
+# Every Saturday the four accounts are worked out a second time, from the saved prices and decisions, with separate code, and the
+# last decisions are made again from the files as they were saved then (collector/rebuild.py). If anything is different this run
+# turns red and GitHub sends an email. Plain Python, no AI.
+on:
+  schedule:
+    # 18:43 UTC on Saturday = 1:43pm Eastern in winter, after the slow data.
+    - cron: "43 18 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Work everything out again
+        id: again
+        continue-on-error: true
+        run: python -m collector.rebuild
+      - name: Save what came out
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add data/status/rebuild.json
+          git checkout -q -- . ; git commit -m "The accounts rebuilt" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+      - name: Turn red if something is different
+        if: steps.again.outcome == 'failure'
+        run: |
+          cat data/status/rebuild.json
+          exit 1

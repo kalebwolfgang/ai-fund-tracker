@@ -26,7 +26,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from collector import common, k8, market, pair, prices, trio, votes
+from collector import common, k8, market, pair, pickcheck, prices, trio, votes
 from collector import reports as results
 from collector.health import trading_days
 
@@ -173,16 +173,16 @@ def choose(q, held, no, n, keep):
     return stay + [i for i in order if i not in held and not no[i]][:n - len(stay)]
 
 
-def waiting_room(w, t):
+def waiting_room(w, t, odd=()):
     """The 10 best of the bank and of the industry rule that have a price."""
     out = []
     for rule in ("finance", "industry"):
-        mine = [r["ticker"] for r in market._read(SAFE) if r["rule"] == rule and r["ticker"] in w["index"] and w["real"][t][w["index"][r["ticker"]]]]
+        mine = [r["ticker"] for r in market._read(SAFE) if r["rule"] == rule and r["ticker"] in w["index"] and w["real"][t][w["index"][r["ticker"]]] and r["ticker"] not in odd]          # odd: not bought, see collector/pickcheck.py
         out += mine[:10]
     return out
 
 
-def new_jumps(x, w, t, rep, known, hot=None):
+def new_jumps(x, w, t, rep, known, hot=None, odd=None, sure=None):
     """Forecast jumps not bought yet. As in the test (research/margins.py, five_fixes.py; the live code let go of a jump that had to wait, put right Dec 30, 2026): a jump counts until the company's NEXT report, for 126 trading days at most. While the recipe is hot it waits. It is bought 5 trading days after the first close with the report, or 5 after the first day the recipe is no longer hot.
     hot(t) says if the recipe was hot on another day (left out: only today is known)."""
     out, days = [], w["days"]
@@ -193,12 +193,18 @@ def new_jumps(x, w, t, rep, known, hot=None):
         r = next((q for q in reversed(rep.get(s, ())) if q["first_close"] < days[t]), None)
         if not r or not (r["meant"] >= 15 and r["asks"] >= 10) or (s, r["filed"]) in known or r["filed"] <= RUNNING_SINCE:
             continue
+        if odd is not None and s in odd or sure is not None and not sure.get((s, r["filed"]), True):
+            pickcheck.note(days[t], "forecast jump", [s], {s: (odd or {}).get(s) or ["jump: the sales read in its press release aren't confirmed yet, by the table's own number for a year ago or by the official report"]})
+            continue                             # only waits: it can still be bought once the number is confirmed
         first = next(k for k, d in enumerate(days) if d >= r["first_close"])
         if t - first > HOLD:
             continue
         cool = next((k for k in range(first, t) if hot and not hot(k)), t if hot else first)
         after = trading_days(days[cool], (dt.date.fromisoformat(days[cool]) + dt.timedelta(20)).isoformat())
-        out.append({"ticker": s, "report": r["filed"], "growth_before": round(r["growth"], 1), "growth_meant": round(r["meant"], 1), "known_at": common.COLLECTED_AT, "buy_from": after[min(LATE, len(after) - 1)], "days": HOLD})
+        start = after[min(LATE, len(after) - 1)]
+        if start < days[t] and pickcheck.waited(s, r["filed"]):
+            start = days[t]                      # its numbers had to be confirmed first: the time runs from now, else it would count as too late
+        out.append({"ticker": s, "report": r["filed"], "growth_before": round(r["growth"], 1), "growth_meant": round(r["meant"], 1), "known_at": common.COLLECTED_AT, "buy_from": start, "days": HOLD})
     return out
 
 
@@ -383,6 +389,30 @@ def predicted():
     return [{"days": n, "label": w, "fresh": lead("fresh", w), "continued": lead("kept", w)} for n, w in ((63, "3 months"), (126, "6 months"), (252, "12 months"))]
 
 
+def write_sources(ledgers, day, raw):
+    """data/paper/picks_sources.csv: where every number behind a new pick of `day` came from."""
+    new = defaultdict(set)
+    for k, rows in ledgers.items():
+        if k == "jumps":
+            for r in rows:
+                if r["known_at"][:10] >= day:
+                    new[r["ticker"]].add("forecast jump")
+            continue
+        by = defaultdict(list)
+        for r in sorted(rows, key=lambda r: r["date"]):
+            by[r["version"]].append(r)
+        for v, rs in by.items():
+            if rs[-1]["date"] == day:
+                before = set(rs[-2]["stocks"].split()) if len(rs) > 1 else set()
+                for s in rs[-1]["stocks"].split() + (rs[-1].get("safe") or "").split():
+                    if s not in before:
+                        new[s].add("double down" if k.endswith("8") else rs[-1].get("part", ""))
+    have = {(r["date"], r["ticker"]) for r in market._read(pickcheck.SOURCES)}
+    todo = {s: sorted(v) for s, v in new.items() if (day, s) not in have}
+    if todo:
+        market._append(pickcheck.SOURCES, pickcheck.SOURCE_COLUMNS, pickcheck.sources(day, todo, raw))
+
+
 def build():
     """Records the checks that are due for the accounts and plays them: docs/data/k7.json = K7 Fresh, k7_continued.json = K7 Continuation, k8.json = K8 Fresh, k8_continued.json = K8 Continuation."""
     mine = {"fresh": market._read(LEDGER), "continued": market._read(LEDGER2), "fresh8": market._read(k8.LEDGER), "continued8": market._read(k8.LEDGER2)}
@@ -395,15 +425,32 @@ def build():
     looked = lambda t: seen[t] if t in seen else seen.setdefault(t, look(w, t, raw, rep))
     x = looked(ready)
     why = problem(w, ready, x)
+    odd, sure = {}, {}                           # stocks with a number that can't be trusted yet: not bought until it is right (collector/pickcheck.py, since Dec 30, 2026)
+    if not why:
+        try:
+            odd = pickcheck.odd(day, w["symbols"], raw)
+            sure = pickcheck.confirmed(day)
+        except Exception as e:
+            why = f"the check of the numbers didn't work ({type(e).__name__} {e})"
 
-    def decide(v, held, t, known_at):
+    def decide(v, held, t, known_at, safe=()):
         x, p = looked(t), v["part"]
         no = x["far"] if p != "research" else np.zeros(len(x["far"]), bool)
         hot = p in TECH and x["heat"][p] > HOT
-        return {"date": days[t], "known_at": known_at, "part": p, "version": v["key"], "stocks": " ".join(w["symbols"][i] for i in choose(x["score"][p], {w["index"][s] for s in held if s in w["index"]}, no, *BIG[p])), "safe": " ".join(waiting_room(w, t)) if hot else "", "heat": round(x["heat"][p], 1) if p in TECH else ""}
+        mine_ = {w["index"][s] for s in held if s in w["index"]}
+        if t == ready and odd:
+            free = choose(x["score"][p], mine_, no, *BIG[p])
+            no = no | np.array([s in odd for s in w["symbols"]])
+            passed = [w["symbols"][i] for i in free if no[i] and i not in mine_]
+            pickcheck.note(day, p, passed, odd)
+        no_room = {s for s in odd if s not in safe} if t == ready else set()          # one already waiting there stays
+        room = waiting_room(w, t, no_room) if hot else []
+        if hot and no_room:
+            pickcheck.note(day, "waiting room", [s for s in waiting_room(w, t) if s in no_room], odd)
+        return {"date": days[t], "known_at": known_at, "part": p, "version": v["key"], "stocks": " ".join(w["symbols"][i] for i in choose(x["score"][p], mine_, no, *BIG[p])), "safe": " ".join(room), "heat": round(x["heat"][p], 1) if p in TECH else ""}
 
-    def agree(v, held, t, known_at):
-        got, all_ = k8.pick(looked(t))
+    def agree(v, held, t, known_at, safe=()):
+        got, all_ = k8.pick(looked(t), {w["index"][s] for s in odd if s in w["index"] and s not in held} if t == ready else ())
         names = lambda js: " ".join(w["symbols"][j] for j in js)
         return {"date": days[t], "known_at": known_at, "version": v["key"], "stocks": names(got), "agree": names(all_)}
 
@@ -413,7 +460,7 @@ def build():
             done = sorted((r for r in rows if r["version"] == v["key"]), key=lambda r: r["date"])
             begin = v.get("begin") or begins or days[t]
             if votes.due(v, ([begin] if "begin" in v else []) + [r["date"] for r in done], begin, days[t]):
-                new.append(decide(v, done[-1]["stocks"].split() if done else (seed or {}).get(v["key"], ()), t, known_at))
+                new.append(decide(v, done[-1]["stocks"].split() if done else (seed or {}).get(v["key"], ()), t, known_at, (done[-1].get("safe") or "").split() if done else ()))
         market._append(path, columns, new)
         rows += new
 
@@ -433,9 +480,13 @@ def build():
             q = next((q for q in reversed(rep.get(r["ticker"], ())) if q["filed"] == r["report"]), None)
             if q:
                 r["growth_before"], r["growth_meant"] = round(q["growth"], 1), round(q["meant"], 1)
-        fresh += new_jumps(x, w, ready, rep, {(r["ticker"], r["report"]) for r in jumps + fresh}, lambda k: looked(k)["heat"]["recipe"] > HOT)
+        fresh += new_jumps(x, w, ready, rep, {(r["ticker"], r["report"]) for r in jumps + fresh}, lambda k: looked(k)["heat"]["recipe"] > HOT, odd, sure)
         market._append(JUMPS, JUMP_COLUMNS, fresh)
         jumps += fresh
+        try:
+            write_sources({**mine, "jumps": jumps}, day, raw)
+        except Exception as e:                   # only the notes: the pages have to be built
+            print(f"::warning::where the numbers came from couldn't be written down: {type(e).__name__} {e}")
     val = {s: w["val"][:, j] for s, j in w["index"].items()}
     about = {**{r["ticker"]: {"name": r["name"], "id": "K7:" + r["ticker"]} for r in market._read(MORE)}, **votes.listed()}
     zero = min((d for d in (prices.first_close(r["known_at"], days) for r in mine["fresh"]) if d and d <= day), default=None)

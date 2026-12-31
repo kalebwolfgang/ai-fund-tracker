@@ -36,6 +36,17 @@ Put right in the live accounts AND in the past test, so that both still follow t
 
 - **The open copy of the filings used for the test stopped on Dec 4, 2026.** The daily reader uses another one.
 
+### Better data from now on (Dec 30, 2026, evening; Kaleb: "I want to fix all of those", the formula stays as it is)
+
+- **Company reports were three months old.** The open copy gets a whole quarter at once and stopped at Sep 30, 2026, so about 5,900 newer reports were missing, among them nearly all of the summer quarter. A newer copy on the same site goes to Dec 23 (`collector/filings.py`). Where both have a report they agree on 99 of 100 numbers; where not, the old one often took a part of the sales for all of them (Humana, half a year: 2.7 in place of 64.5 billion). Effect on the lists of Dec 29: Research Autodesk and BorgWarner in, CNH and Immunovant out; Votes Arista and Super Micro in, Intel and Nvidia out, and its heat goes over the brake. Nothing else. The first buys (close of Dec 30) were made with the older reports and stay; the accounts pick it up at their next checks.
+- **Traps in the newer copy, put right:** reports of utilities and others filed together with subsidiaries stand under a subsidiary (Duke, Southern, NextEra, Prologis); for companies with several share classes it gives one class as if it were all (TKO, Interactive Brokers).
+- **Share counts** are checked against the front page of the report. Put right that way, for example: Occidental 1,000 in place of 1,230 million, RGA 65 in place of 85. DraftKings is 483 in place of 889: its class B has votes only.
+- **Every stock of our list** that trades on the NYSE or Nasdaq now has a row (`data/labels/all_companies.csv`), also about 300 foreign and new companies that had nothing. Who still misses what, and why: `data/status/missing.csv`.
+- **Prices** are compared with the fund companies' own files every day. First look: of about 1,000 stocks a day at most 2 are off by more than half a percent.
+- **Press releases:** all 151 whose official report is out have the same sales (within 3%).
+- **An odd number stops a purchase** until something else says the same (`collector/pickcheck.py`). Only the stocks of the NYSE and Nasdaq can be bought.
+- **The accounts are worked out twice** every Saturday, the second time with separate code, and the last decisions are made again (`collector/rebuild.py`). First try: the same to 2 cents, 15 of 15 lists the same.
+
 ## Fine
 
 - Prices 2010 to 2026: no doubles, no zero or empty prices. Missing days are only bank holidays.

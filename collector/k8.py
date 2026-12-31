@@ -21,7 +21,7 @@ VERSIONS = [{"key": f"extra {o}", "first": o, "every": 21} for o in (7, 14, 21)]
 RESEARCH = os.path.join(os.path.dirname(common.DATA), "research")
 
 
-def pick(x):
+def pick(x, odd=()):          # odd: numbers of stocks that aren't bought because one of their numbers can't be trusted yet (collector/pickcheck.py)
     """(the stocks to double, all that agree) as numbers of stocks, from what K7 thinks of that day (k7.look)."""
     best = lambda k, n: [int(j) for j in np.argsort(-x["score"][k], kind="stable")[:n] if x["score"][k][j] > 0]
     climb, research, votes = set(best("climb", 30)), set(best("research", 30)), best("votes", 10)
@@ -31,7 +31,7 @@ def pick(x):
     if not agree:
         return [], []
     middle = np.median([x["lead"][j] for j in agree])
-    return [j for j in agree if x["lead"][j] >= middle][:MOST], agree
+    return [j for j in agree if x["lead"][j] >= middle and j not in odd][:MOST], agree
 
 
 def continued():
