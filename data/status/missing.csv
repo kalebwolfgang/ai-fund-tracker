@@ -1,7 +1,6 @@
 ticker,name,missing,why,in_pool,foreign
 AADX,"Applied Aerospace & Defense, Inc.",sales,less than a year of reports so far,no,
 AADX,"Applied Aerospace & Defense, Inc.",profit,less than a year of reports so far,no,
-ACT,Enact Hldgs Inc Com,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 ADIG,ADI Global Distribution Inc,sales,less than a year of reports so far,no,
 ADIG,ADI Global Distribution Inc,profit,less than a year of reports so far,no,
 ADIG,ADI Global Distribution Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -43,7 +42,6 @@ BIDU,"Baidu, Inc. (ADR)",size,no share count in its reports yet,no,yes
 BKNG,BOOKING HOLDINGS,profit,not given in its reports,yes,
 BLSH,BULLISH,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,yes
 BLTE,BELITE BIO INC   ADR ADR USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
-BNY,Bank of New York Mellon Corp.,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 BP,BP PLC SPONS ADR,size,no share count in its reports yet,no,yes
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
@@ -88,7 +86,6 @@ COAG,HEMAB THERAPEUTICS HOLDINGS COMMON STOCK USD.0001,sales,less than a year of
 COAG,HEMAB THERAPEUTICS HOLDINGS COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 COGT,COGENT BIOSCIENCES INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 COMP,Compass Inc Cl A (De),news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-CRH,CRH PLC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 CRVS,CORVUS PHARMACEUTICALS INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 CSQR,CSQUARE INC,sales,less than a year of reports so far,no,
 CSQR,CSQUARE INC,profit,less than a year of reports so far,no,
@@ -192,7 +189,6 @@ LFTO,"LIFTOFF MOBILE, INC.",news_year,"its name can't be told apart in the news 
 LFTO,"LIFTOFF MOBILE, INC.",managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 LIME,NEUTRON HOLDINGS INC,sales,less than a year of reports so far,no,
 LIME,NEUTRON HOLDINGS INC,profit,less than a year of reports so far,no,
-LNTH,Lantheus Hldgs Inc Com,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 LYCA,LYCIA THERAPEUTICS INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 LYCA,LYCIA THERAPEUTICS INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 LYCA,LYCIA THERAPEUTICS INC COMMON STOCK USD.0001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -234,14 +230,10 @@ NBN,NORTHEAST BANK,sales,"it has no number at the SEC (banks that report to thei
 NBN,NORTHEAST BANK,profit,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
 NDAQ,NASDAQ INC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 NKLR,TERRA INNOVATUM GLOBAL NV,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-NU,Nu Holdings Ltd,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,yes
 NUCL,EAGLE NUCLEAR ENERGY CORP,sales,less than a year of reports so far,no,
 NUCL,EAGLE NUCLEAR ENERGY CORP,profit,less than a year of reports so far,no,
-NWS,News Corp,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-NWSA,News Corp,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 NXE,Nexgen Energy Ltd,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
 NYT,NEW YORK TIMES CO A COMMON STOCK USD.1,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-OABI,OMNIAB INC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 OBX,OBSIDIAN THERAPEUTICS INC COMMON STOCK USD.001,sales,less than a year of reports so far,no,
 OBX,OBSIDIAN THERAPEUTICS INC COMMON STOCK USD.001,profit,less than a year of reports so far,no,
 OCTV,OCTAVE INTELLIGENCE PLC CLASS B,sales,less than a year of reports so far,no,
@@ -260,7 +252,6 @@ PAYP,PAYPAY CORP,profit,not given in its reports,no,yes
 PBLS,PARABILIS MEDICINES INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 PBLS,PARABILIS MEDICINES INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 PCVX,"Vaxcyte, Inc.",sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-PEN,Penumbra Inc Com Stk (De),news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 PFBC,PREFERRED BANK/LOS ANGELES,size,nothing at the SEC with numbers yet,no,
 PFBC,PREFERRED BANK/LOS ANGELES,sales,nothing at the SEC with numbers yet,no,
 PFBC,PREFERRED BANK/LOS ANGELES,profit,nothing at the SEC with numbers yet,no,
@@ -282,7 +273,6 @@ QVCG,QVC Group Inc,news_year,"its name can't be told apart in the news (a common
 QVCG,QVC Group Inc,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 RAPP,RAPPORT THERAPEUTICS INC COMMON STOCK USD.001,sales,less than a year of reports so far,yes,
 REPL,REPLIMUNE GROUP INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-RKT,ROCKET COS INC CLASS A COMMON STOCK USD.00001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 RNA,Atrium Therapeutics Inc,sales,less than a year of reports so far,no,
 RNA,Atrium Therapeutics Inc,profit,less than a year of reports so far,no,
 RNA,Atrium Therapeutics Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -292,7 +282,6 @@ SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,sales,less than a year of repo
 SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,profit,less than a year of reports so far,no,
 SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-SE,SEA LTD USD 0.0005 ADR,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,yes
 SGP,SPYGLASS PHARMA INC COMMON STOCK USD.00001,sales,"no sales in its reports (a company without a product yet, or a bank)",no,
 SLDB,SOLID BIOSCIENCES INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 SMDS,DS Smith Plc,size,nothing at the SEC with numbers yet,no,
