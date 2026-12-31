@@ -1,6 +1,8 @@
 """How often 27 big outlets' stories name EVERY company of data/long/names.csv, also those that are gone (Dec 28, 2026).      python research/gather/news_names.py FOLDER      SAVES data/long/news_named.csv.xz
 The news counts used so far (kit.py) only cover companies that still exist, which can flatter anything that likes much-named stocks. FOLDER holds the story lists of the News history job (GDELT, gdeltproject.org: free to use with a mention).
-One rule for everyone, living or gone: the names in the SEC's own files (long form of its shortenings too), only those that pass good_names() in talk.py; no hand-made nicknames. A story counts once for a company. Columns: day, cik, stories."""
+One rule for everyone, living or gone: the names in the SEC's own files (long form of its shortenings too), only those that pass good_names() in talk.py; no hand-made nicknames. A story counts once for a company. Columns: day, cik, stories.
+Since Dec 30, 2026 a story also counts for a company named in its HEADLINE (the words of its link). GDELT hardly ever sees that Amazon, Home Depot, Palantir or Bank of America is a company, so those had nearly no stories. The rule is the daily
+tracker's own (company_names.csv, in_headline: some names count alone, everyday words such as apple only next to a money word), for living and gone companies alike. All years must be counted the same way: after a change here, count every day again."""
 import glob
 import lzma
 import os
@@ -23,6 +25,16 @@ def short(q):
     return q
 
 
+PLAIN = {"target", "block", "snap"}                         # everyday verbs and nouns ("price target", "sue to block a deal"): only right before a stock word. "S P" alone is the index, not S&P Global
+
+
+def numbers():
+    """{ticker: the company's number at the SEC} of the stocks we rank today."""
+    z = pd.read_csv(os.path.join(LONGD, "..", "labels", "company_size.csv"), dtype=str)
+    n = dict(zip(z.ticker, z.cik.str.zfill(10)))
+    return {**{t.replace("-", "/"): k for t, k in n.items()}, **n}          # the tracker's list writes BRK/B
+
+
 def table():
     """Name -> companies. From: the SEC's names, each company's name in the price files, the name list of the daily tracker (gone companies are in it too), and news_nicknames.csv: press names for the 400 biggest of any year that weren't found, living and gone alike, written down before any result was seen."""
     sys.path.insert(0, os.path.join(HERE, "..", ".."))
@@ -32,7 +44,9 @@ def table():
     for r in n[n.ok].itertuples():
         t[short(r.name)].add(r.cik); t[full(r.name)].add(r.cik)
     c = pd.read_csv(LONGD + "companies.csv", dtype=str); L = pd.read_csv(os.path.join(LONGD, "..", "labels", "company_names.csv"), dtype=str).fillna(""); L = L[L.inside == "yes"]
-    now = c[c["last"] >= (pd.Timestamp.now() - pd.Timedelta(days=210)).strftime("%Y-%m-%d")].drop_duplicates("symbol").set_index("symbol").cik.to_dict(); free = set(L[L.tickers == ""].name)
+    now = c[c["last"] >= (pd.Timestamp.now() - pd.Timedelta(days=210)).strftime("%Y-%m-%d")].drop_duplicates("symbol").set_index("symbol").cik.to_dict()
+    now = {**numbers(), **now}          # tickers the SEC's price files write another way (BRK/B) or don't have yet (COR, SKYD)
+    free = set(L[L.tickers == ""].name)
     for r in L[L.tickers != ""].itertuples():
         for k in r.tickers.split():
             if k in now:
@@ -54,8 +68,28 @@ def table():
     return {k: tuple(sorted(v)) for k, v in t.items() if len(k) > 1 and len(v) <= 6}
 
 
+def headlines(t):
+    """The daily tracker's reader of headlines, but with the names of table t and nothing else, so that a company that is gone is read by the same rule as one that is still here (with the tracker's own list 71 of 100 living companies could be read and 21 of 100 gone ones: hindsight, found Dec 30, 2026, before any use).
+    A name of several words counts alone, a single word as the tracker says for that word, and only next to a money word if the tracker doesn't know it."""
+    from collector.company_news import NO_COUNT, Names
+    n, now = Names(os.path.join(LONGD, "..", "labels")), numbers()
+    known, head = {q: r for q, (r, _) in n.head.items()}, {}
+    for q, who in t.items():
+        if q == "s p" or len(q) < 3:
+            continue
+        head[q] = (2 if q in PLAIN else known.get(q, 0 if " " in q else 1), who)
+    for q, (rule, who) in n.head.items():                      # "home depot inc" and the like: other ways to write a name that t has
+        if q not in head and q != "s p" and short(q) in t:
+            head[q] = (2 if q in PLAIN else rule, t[short(q)])
+    for q, (rule, ks) in list(head.items()):                   # links leave out ' and &: "mcdonalds", "att", "sp global"
+        if rule == 0 and len(z := re.sub(r" (?=[a-z]\b)", "", q)) > 2:
+            head.setdefault(z, (0, ks))
+    n.head = head
+    return n, NO_COUNT
+
+
 def one(f):
-    t, c, tot = table(), Counter(), Counter()
+    t, c, tot = table(), Counter(), Counter(); heads, skip = headlines(t)
     with lzma.open(f, "rt", encoding="utf-8") as g:
         for line in g:
             x = line.rstrip("\n").split("\t")
@@ -65,6 +99,9 @@ def one(f):
             for q in x[3].split(";"):
                 if q:
                     seen.update(t.get(short(q), ()))
+            section, _, w = x[2].partition("|")
+            if section not in skip:
+                seen.update(*heads.headline(w.replace("price target", "price goal")))
             for k in seen:
                 c[x[0], k] += 1
     return c, tot
