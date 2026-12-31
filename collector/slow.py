@@ -339,8 +339,8 @@ def make(day=None):
     mine = {t for f in ("k7.csv", "k7_continued.csv", "k8.csv", "k8_continued.csv") for r in market._read(P("paper", f)) for t in r.get("stocks", "").split()}          # what an account ever bought stays in, to follow its price
     near |= {k for k, t in zip(rest.index, rest.symbol) if SPELL.get(t, t) in mine}
     rest = rest[rest.index.isin(near)]
-    giants = set(biggest.index[:300])          # the news source can't read some names (AT&T, 3M, Phillips 66): a giant without a single story in a year is "unknown", which counts as average, and not "never in the news" (Dec 30, 2026)
-    told = lambda k: [""] * 4 if k in PAPERS or k in giants and not stories(k)[3] else stories(k)
+    giants = set(biggest.index[:300])          # the news source can't read some names (AT&T, 3M, Phillips 66): a giant with less than a story a month is "unknown", which counts as average, and not "never in the news" (Dec 30, 2026)
+    told = lambda k: [""] * 4 if k in PAPERS or k in giants and (stories(k)[3] or 0) < 12 else stories(k)
     fame = lambda t, k: dict(zip(("news_week", "news_month", "news_3_months", "news_year"), told(k)), managers_place=round(float(h.weight[number_of(t, k)]), 5) if number_of(t, k) else "")
     more = pd.DataFrame([dict(ticker=SPELL.get(r.symbol, r.symbol), cik=k, name=str(r.company).title(), shares=int(r.shares), research=int(now.research_and_development[k]) if now.research_and_development[k] > 0 else "", public=now.day[k], counted=now.day[k], price_day=px.day[r.k], price=round(r.price, 2), **fame(SPELL.get(r.symbol, r.symbol), k)) for k, r in rest.iterrows()])
     more = more[~more.ticker.isin(set(size.ticker))].sort_values("ticker").drop_duplicates("ticker")
