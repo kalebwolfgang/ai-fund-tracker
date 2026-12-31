@@ -29,6 +29,18 @@ Outside data gathered so far is in `../data/outside/`: Wikipedia page views (201
 4. Count and report every version tried. About 2,350 mixes were already tried on these same years, so a new "best" is often luck.
 5. If data covers only part of the years, say so. It can't pass the bar on years it doesn't have.
 
+## The news of all companies (Dec 30, 2026, 10pm, Kaleb: "figure out ways to get all of the companies")
+
+One rule for every company, living or gone, decided by the names alone and counted again for every day since April 2013 before K7 was run with it (`gather/news_names.py`, `news_rules.py`).
+- **Names of one word** (Airgas, Microsemi, Philips) had been left out for companies that developers never talked about, mostly gone ones. Now they count if the word can be told apart: how often it stands next to a money word in all 14.6 million headlines (`data/long/news_rules.csv`). Everyday words (market, energy) don't.
+- **Companies with a new number at the SEC after a merger** (Marvell, Cigna, Alcoa, Waste Connections, 66 in all) had no stories at all in the test. Now both numbers count.
+- **A name with its own ticker close behind** ("viking vik stock", "progressive pgr price") counts for everybody, however common the word.
+- Short forms in the price files are written out, and 70 press names are kept by hand (`press_names.csv`: AT&T, H&R Block, Philips).
+
+About 1,400 companies that had no story now have some (507 living, 914 gone); stories added 2.9% and 2.0%. Of the 1,000 biggest of any year 322 had less than one a month before.
+**K7 with it: +13.4 a year, score 5.1, 9 behind. K8: +17.2, 5.8, 9 behind.** A little less money than before, the same strength. It stays, because it is right, not because it is better.
+Not solved: Nasdaq and the New York Times (stories mean the index or quote the paper), and names like Compass or City Holding. They count as average.
+
 ## Is K7 really that strong, and can it be better? (Dec 30, 2026, 8:18pm, Kaleb)
 
 Plan, written and saved before any run: [`k9/PLAN.md`](k9/PLAN.md). Results: `k9/changes.csv`, `strength.csv`, `parts.csv`, `mixes.csv`. **Short: K7 holds up, none of the ideas makes it better, and it leans hard on a few stocks. K7 and K8 on pretend money were not touched.**
