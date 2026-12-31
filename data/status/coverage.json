@@ -1,5 +1,5 @@
 {
- "ran": "2026-12-31T02:57:22Z",
+ "ran": "2026-12-31T03:12:06Z",
  "stocks": 2214,
  "not_on_nyse_or_nasdaq": 37,
  "in_pool": 1924,
@@ -22,7 +22,7 @@
   "managers": 1916
  },
  "week_before": {
-  "ran": "2026-12-31T02:07:30Z",
+  "ran": "2026-12-31T02:57:22Z",
   "stocks": 2214,
   "have": {
    "price": 2213,
@@ -30,7 +30,7 @@
    "sales": 2077,
    "profit": 2140,
    "research": 1091,
-   "news_year": 2151,
+   "news_year": 2162,
    "managers": 2164
   },
   "have_in_pool": {
@@ -39,7 +39,7 @@
    "sales": 1867,
    "profit": 1921,
    "research": 958,
-   "news_year": 1904,
+   "news_year": 1913,
    "managers": 1916
   }
  }
