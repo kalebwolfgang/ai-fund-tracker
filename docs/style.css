@@ -117,6 +117,19 @@ button.row{cursor:pointer}
 .four i{display:block;height:9px;background:var(--c)}
 .four b{text-align:right}
 
+/* the ranking: a bar for the score, two marks for the lines, and the lines themselves between the stocks */
+.ranks .place{display:inline-block;min-width:32px;color:var(--soft);font-weight:500}
+.meter{grid-column:1/-1;position:relative;height:6px;margin-top:7px;background:var(--wash)}
+.meter i{display:block;height:100%;background:var(--spy);opacity:.55}
+.meter.mine i{background:var(--k7);opacity:1}.act-k8 .meter.mine i{background:var(--k8)}
+.meter u{position:absolute;top:-2px;width:2px;height:10px;margin-left:-1px;background:var(--ink)}
+.key.none{background:var(--spy);opacity:.55}
+.cut{padding:12px 0;border-top:2px solid var(--soft)}
+.cut b{display:block}.cut span{color:var(--soft);font-size:14px;line-height:1.4;display:block;max-width:60ch}
+.cut.hard{border-top:6px solid var(--down);background:var(--wash);padding:12px 14px}.cut.hard b{font-size:18px;color:var(--down)}
+.tag.bad{color:var(--down)}.tag.no{color:var(--soft)}
+.row .sub.r .tag{margin-left:0;white-space:nowrap}
+
 /* bought against sold */
 .duel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px;height:8px;margin-top:7px}
 .duel i{height:100%}.duel .s{justify-self:end;background:var(--down)}.duel .b{background:var(--up)}
@@ -140,4 +153,5 @@ td:first-child,th:first-child{text-align:left;padding-left:0}
 .rules{margin:8px 0 0;padding:0;list-style:none}
 .rules li{padding:12px 0;border-bottom:1px solid var(--line)}
 .rules b{display:block}
-@media(max-width:400px){nav a{padding-inline:7px;font-size:15px}header{gap:10px}}
+@media(max-width:440px){nav a{padding-inline:5px;font-size:15px}header{gap:8px}.brand{font-size:20px}nav{gap:0}}
+@media(max-width:370px){nav a{padding-inline:4px;font-size:14px}.brand span{margin-left:4px}.brand{font-size:18px}}

@@ -42,7 +42,7 @@ from collector import baskets, buildup, combos, dips, market, mergers, paperchec
 
 DOCS = os.path.join(common.ROOT, "docs", "data")                # what the website shows, since Dec 30, 2026 only K7 and the funds' moves
 WORKINGS = os.path.join(common.DATA, "workings")                  # what other steps need from the last run and no page shows
-SITE = {"k7.json", "k7_continued.json", "k8.json", "k8_continued.json", "moves.json", "summary.json"}
+SITE = {"k7.json", "k7_continued.json", "k8.json", "k8_continued.json", "moves.json", "ranks.json", "summary.json"}
 KEPT = {"stocks.json", "trend_list.json", "baskets.json", "trends.json", "niches.json", "votes.json", "pair.json", "trio.json"}
 WINDOW = 5            # collection days counted for overlap
 ALERT_AT = 5          # companies
@@ -895,6 +895,8 @@ def build():
     paper_page("k7.json", lambda: pages.extend(k7.build()) or pages[0])
     for name, page_ in zip(("k7_continued.json", "k8.json", "k8_continued.json"), pages[1:]):          # K8: the same with doubling down (collector/k8.py)
         write(name, page_)
+    if k7.RANKS:                                               # every stock with its score (collector/ranking.py)
+        paper_page("ranks.json", lambda: k7.RANKS)
     if crashes:
         with open(papercheck.CRASH_LOG, "w", encoding="utf-8") as f:
             f.write("; ".join(crashes) + "\n")

@@ -59,6 +59,8 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 ## What runs, what doesn't
 
+- **The ranking of every stock** (`collector/ranking.py`, page Ranks on the website, Kaleb Dec 30, 9:35pm): one score per stock, a buy line at 70 and a hard line at 40 where no list keeps it anymore. Every evening the four lists are also written down in `data/paper/k7_ranks.csv`, never changed.
+- **At the review on Mar 30, 2027 (Kaleb): what would checking more often have done?** Play K7 with checks every day and every week from `data/paper/k7_ranks.csv` and compare. On 2012 to 2026 (`research/k9/how_often.py`): every 3 trading days +14.4 a year, score 5.5; every 6 +14.4, 5.4; every 21 as now +14.2, 5.2; every 63 +13.7, 5.0. Taxes not counted.
 - **K7 Fresh, K7 Continuation, K8 Fresh, K8 Continuation** (`collector/k7.py`, `collector/k8.py`): on pretend money since Dec 30, 2026, on the website, first review Mar 30, 2027.
 - The first account (`collector/votes.py`), the second (`pair.py`) and the third (`trio.py`) still run on pretend money, but no page shows them anymore.
 - The daily fund holdings keep being collected (Kaleb, Dec 29: not to be stopped; idea: our own manager reports from them).

@@ -1,5 +1,5 @@
 "use strict";
-/* The K7 and K8 website. Small files in data/: k7.json, k8.json (Fresh), k7_continued.json, k8_continued.json (Continuation), moves.json (fund buys and sales), past.json (the test on the past). */
+/* The K7 and K8 website. Small files in data/: k7.json, k8.json (Fresh), k7_continued.json, k8_continued.json (Continuation), ranks.json (every stock with its score), moves.json (fund buys and sales), past.json (the test on the past). */
 const main = document.getElementById("main"), cache = {};
 const get = n => cache[n] ||= fetch(`data/${n}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw Error(n); return r.json(); });
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -77,7 +77,7 @@ function moveRow(m, x, showName = true) {
 }
 
 /* ---------- fund moves added up per stock ---------- */
-const UI = { days: 5, who: "picked", by: "stocks", find: "", mine: false, open: null, fund: "", which: "all", part: "", sort: "new", ver: "k8", acc: "fresh", gaps: false, many: 40, held: false, side: "buy", why: "", stock: "" };
+const UI = { days: 5, who: "picked", by: "stocks", find: "", mine: false, open: null, fund: "", which: "all", part: "", sort: "new", ver: "k8", acc: "fresh", gaps: false, many: 40, held: false, side: "buy", why: "", stock: "", show: "all" };
 function tally(m, { days = UI.days, who = UI.who } = {}) {
   const all = [...new Set(m.moves.map(x => x[0]))].sort(), from = all[Math.max(0, all.length - days)], out = {};
   for (const [d, f, k, s, w, u] of m.moves) {
@@ -210,6 +210,36 @@ async function moves() {
     <p class="quiet small">Returns are before the 0.15% paid on every trade. The totals on the first page have that taken off. What Continuation took over counts from the start day.</p>`;
 }
 
+/* Every stock K7 thinks about, strongest first. The two lines are exact: from "buy" up at least one list would buy it today, under "stop" no list keeps it (collector/ranking.py). */
+async function ranks() {
+  const [R, A] = await Promise.all([get("ranks"), both()]), k = A[UI.ver][UI.acc], mine = {}, LISTS = ["climb", "research", "recipe", "votes"];
+  main.className = "act-" + UI.ver;
+  (k.start ? k.held : []).forEach(h => mine[h.t] = h);
+  const byList = h => h && [...LISTS, "double"].some(p => h.parts[p]), all = R.rows.map((o, i) => ({ ...o, i: i + 1 })), there = new Set(all.map(o => o.t));
+  Object.values(mine).filter(h => byList(h) && !there.has(h.t)).forEach(h => all.push({ t: h.t, n: h.n, s: 0, p: [0, 0, 0, 0], on: 0, i: 0 }));
+  const own = o => byList(mine[o.t]), edge = o => o.s < R.buy && (own(o) || o.s >= R.stop - 8 && o.s < R.stop + 10), q = UI.find.trim().toLowerCase();
+  const risk = all.filter(o => own(o) && o.s < R.stop), fit = q ? o => o.t.toLowerCase().startsWith(q) || o.n.toLowerCase().includes(q) : { all: () => true, own, edge }[UI.show] || (() => true);
+  const stopAt = all.filter(o => o.s >= R.stop).length, many = Math.max(UI.many, UI.show === "all" && !q ? stopAt + 25 : 0), r = all.filter(fit), show = r.slice(0, many), other = Object.values(mine).filter(h => !byList(h));
+  const keep = LISTS.map(l => R.size[l][1]), why = o => o.p.map((v, i) => v && (v <= keep[i] * 1.5 || !o.p.some((w, j) => w && w / keep[j] < v / keep[i])) ? `${PART[LISTS[i]]} ${v}` : "").filter(Boolean).join(", ") || "No list ranks it anymore";
+  const say = o => own(o) ? (o.s < R.stop ? `<span class="tag bad">owned, to be sold</span>` : `<span class="tag">owned</span>`) : o.far && o.s >= R.stop ? `<span class="tag no">ran too far to buy</span>` : o.odd && o.s >= R.stop ? `<span class="tag no">can't be bought</span>` : "";
+  const line = (cls, name, text) => `<li class="cut ${cls}"><b>${name}</b><span>${text}</span></li>`;
+  let out = "", was = null;
+  show.forEach(o => {
+    if (was !== null && was >= R.buy && o.s < R.buy) out += line("", `Buy line, ${R.buy} points`, "Above it, at least one list would buy the stock today. Below it, a stock is only kept if we already own it.");
+    if (was !== null && was >= R.stop && o.s < R.stop) out += line("hard", `We stop owning here, ${R.stop} points`, "Below this line no list keeps the stock. If we own it, it is sold at its next check.");
+    was = o.s;
+    out += `<li><div class="row"><span class="who"><span class="place">${o.i || ""}</span><b>${esc(o.t)}</b><span class="name">${esc(short(o.n))}</span></span><span class="num">${num(o.s, 0)}</span><span class="sub">${why(o)}</span><span class="sub r">${say(o)}</span><span class="meter ${own(o) ? "mine" : ""}" aria-hidden="true"><i style="width:${o.s}%"></i><u style="left:${R.stop}%"></u><u style="left:${R.buy}%"></u></span></div></li>`;
+  });
+  const lead = all[0];
+  main.innerHTML = `<h1>${esc(short(lead.n))} is the strongest stock right now</h1><p class="quiet">${plural(R.rows.length, "stock")} by total score, after the close on ${day(R.day)}. New every day.</p>${swap()}
+    <p>${called()} ${risk.length ? `owns ${plural(risk.length, "stock")} below the line where we stop owning: ${risk.map(o => `<b>${esc(o.t)}</b>`).join(", ")}. ${risk.length === 1 ? "It goes" : "They go"} at the next check of the part that holds ${risk.length === 1 ? "it" : "them"}, unless ${risk.length === 1 ? "it climbs" : "they climb"} back.` : "owns nothing below the line where we stop owning."}</p>
+    <div class="picks">${seg("show", UI.show, [["all", "All"], ["own", "Owned"], ["edge", "On the fringe"]])}<input type="search" data-find placeholder="Find a stock" aria-label="Find a stock" value="${esc(UI.find)}"></div>
+    <p class="legend"><span><i class="key ${UI.ver}"></i>owned</span><span><i class="key none"></i>not owned</span><span>The numbers are its places on the lists.</span></p>
+    ${show.length ? `<ol class="rows ranks">${out}</ol>` : `<p>No stock fits.</p>`}${r.length > show.length ? `<button class="all" data-set="many" data-to="${many + 100}">Show more</button>` : ""}
+    <h2>How the score works</h2><p>A stock's score is its best place on our four lists. First place is worth 85, the last place we would still buy is worth ${R.buy}, and the last place we would still keep is worth ${R.stop}. Every other list that would buy it adds 5, so 100 is the most.</p><p>Climb and Research buy their top ${R.size.climb[0]} and keep a stock down to place ${R.size.climb[1]}. Recipe and Votes buy their top ${R.size.recipe[0]} and keep to place ${R.size.recipe[1]}.</p>
+    ${other.length ? `<h2>Owned for other reasons</h2><p>These aren't bought for their place on a list, so the lines don't count for them. ${[["jump", "Forecast jumps"], ["waiting", "Where money waits while tech is hot"]].map(([p, t]) => { const z = other.filter(h => h.parts[p]); return z.length ? `${t}: ${z.map(h => `<b>${esc(h.t)}</b>`).join(", ")}.` : ""; }).join(" ")}</p>` : ""}`;
+}
+
 async function funds() {
   const [m, k] = await Promise.all([get("moves"), both().catch(() => null)]);
   main.className = "";
@@ -260,14 +290,14 @@ async function rules() {
 }
 
 /* ---------- moving around ---------- */
-const PAGES = { "": account, moves, funds, rules };
+const PAGES = { "": account, ranks, moves, funds, rules };
 const here = () => { const p = location.hash.replace(/^#\//, ""); return PAGES[p] ? p : ""; };
 async function draw() {
   try { await PAGES[here()](); }
   catch (e) { console.error(e); main.innerHTML = `<h1>The data didn't load</h1><p>Check your connection, then reload the page.</p>`; }
 }
 function go() {
-  Object.assign(UI, { open: null, many: 40, held: false, gaps: false });
+  Object.assign(UI, { open: null, many: 40, held: false, gaps: false, find: "" });
   document.querySelectorAll("nav a").forEach(a => a.dataset.nav === here() ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   draw().then(() => scrollTo(0, 0));
 }

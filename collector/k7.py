@@ -7,6 +7,7 @@ Same rules, same data, same six forecast jumps.
 AND TWO K8 ACCOUNTS (Kaleb, Dec 30, 2026, 12:11pm): the same two again, played from the same ledgers, plus doubling down on stocks the lists agree on (collector/k8.py). K8 less K7 is what that rule is worth.
 
 FOUR PARTS, a quarter each: climb and research (30 stocks each, the same as collector/trio.py), recipe and votes (10 of the 100 biggest tech companies each). On top up to six FORECAST JUMPS, 5% of the money each, for 126 trading days.
+THE RANKING on the website and the lists of every day: collector/ranking.py.
 THREE START DAYS (Fresh). Every part is three small accounts that all buy on the first day and then check every 21 trading days, a week apart, so one lucky or unlucky day decides less. Decided from one day's closes, filled at the first close after the tracker had them, 0.15% of all that is traded.
 SAFETY. Recipe and votes: half the money waits in 10 bank and 10 industry stocks while the part's ten best are on average more than 25 points ahead of SPY over 126 days. No new buy of a stock that did 4.5 times SPY over 3 years. Recipe and votes let winners grow, up to 25% of the ten.
 
@@ -26,7 +27,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from collector import common, k8, market, pair, pickcheck, prices, trio, votes
+from collector import common, k8, market, pair, pickcheck, prices, ranking, trio, votes
 from collector import reports as results
 from collector.health import trading_days
 
@@ -413,6 +414,9 @@ def write_sources(ledgers, day, raw):
         market._append(pickcheck.SOURCES, pickcheck.SOURCE_COLUMNS, pickcheck.sources(day, todo, raw))
 
 
+RANKS = None          # the ranking of the newest day, for the website; made by build()
+
+
 def build():
     """Records the checks that are due for the accounts and plays them: docs/data/k7.json = K7 Fresh, k7_continued.json = K7 Continuation, k8.json = K8 Fresh, k8_continued.json = K8 Continuation."""
     mine = {"fresh": market._read(LEDGER), "continued": market._read(LEDGER2), "fresh8": market._read(k8.LEDGER), "continued8": market._read(k8.LEDGER2)}
@@ -487,6 +491,10 @@ def build():
             write_sources({**mine, "jumps": jumps}, day, raw)
         except Exception as e:                   # only the notes: the pages have to be built
             print(f"::warning::where the numbers came from couldn't be written down: {type(e).__name__} {e}")
+        try:
+            ranking.save(x, w, BIG, odd, waiting_room(w, ready))
+        except Exception as e:                   # only the notes for the check at the end of March
+            print(f"::warning::the lists of the day couldn't be written down: {type(e).__name__} {e}")
     val = {s: w["val"][:, j] for s, j in w["index"].items()}
     about = {**{r["ticker"]: {"name": r["name"], "id": "K7:" + r["ticker"]} for r in market._read(MORE)}, **votes.listed()}
     zero = min((d for d in (prices.first_close(r["known_at"], days) for r in mine["fresh"]) if d and d <= day), default=None)
@@ -499,6 +507,8 @@ def build():
             "fresh": {"prices": day, "reports": max((r["filed"] for r in x["reports"].values() if r), default=""), "news": fame[0]["news_to"], "managers": fame[0]["managers_to"], "sizes": max(r["public"] for r in size), "clues": clue[0]["as_of"]}}
     about8 = {"double": k8.EXTRA * 100, "agree": [w["symbols"][j] for j in k8.pick(x)[1]], "agreed_on": day}
     said = {False: predicted(), True: k8.predicted()}
+    global RANKS
+    RANKS = ranking.page(x, w, BIG, odd, about, *map(set, k8.pick(x, {w["index"][s] for s in odd if s in w["index"]})))
     return tuple(dict(page(a, mine[k], jumps, w, days, spy, qqq, ready, val, about, VERSIONS if k == "fresh" else versions2, seed if k == "continued" else {}, e), **more, predicted=said[bool(e)], **(about8 if e else {})) for k, e, a in all_)
 
 
