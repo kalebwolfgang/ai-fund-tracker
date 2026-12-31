@@ -494,7 +494,7 @@ def compare(name, new):
         a, b = pd.to_numeric(m[k], errors="coerce"), pd.to_numeric(m[k + "_new"], errors="coerce")
         ok = a.notna() & b.notna()
         r = a[ok].rank().corr(b[ok].rank()) if ok.sum() > 30 else 0
-        if k == "news_year" and old.news_to.max() <= "2026-12-29":          # once: from here on headlines count too (Kaleb's yes, Dec 30, 2026). Looked at by hand: 0.865 alike, nobody has fewer stories, the jumps are Berkshire, Tesla, Amazon, JPMorgan. Turns itself off as soon as a newer file is in
+        if k == "news_year" and old.news_to.max() <= "2026-12-29":          # once: from here on headlines count too (Kaleb's yes, Dec 30, 2026). Looked at by hand: 0.865 alike, nobody has fewer stories, the jumps are Berkshire, Tesla, Amazon, JPMorgan. Used a second time that night for the third version (all companies). Turns itself off as soon as a newer file is in
             least = .8
         said[k] = f"{r:.3f} on {ok.sum()} (known before {a.notna().sum()}, now {b.notna().sum()})"
         if not r >= least or b.notna().sum() < .8 * a.notna().sum():

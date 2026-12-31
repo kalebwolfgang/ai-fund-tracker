@@ -4,7 +4,7 @@ Nothing is looked up that wasn't known then: the orders come from the same close
 import os
 import sys
 
-from collector import common, k7, k8, market, pickcheck
+from collector import common, k7, k8, market, pickcheck, ranking
 
 FIRST, KNOWN, LAST = "2026-12-29", "2026-12-30T19:39:08Z", "2026-12-30"
 KEPT = os.path.join(common.DATA, "paper", "k7_replaced.csv")
@@ -28,6 +28,8 @@ def main(why):
     for p, columns in BOOKS.values():
         clear(p, columns)
     clear(pickcheck.SOURCES, pickcheck.SOURCE_COLUMNS, [r for r in market._read(pickcheck.SOURCES) if r["date"] < FIRST or r["list"] == "forecast jump"])
+
+    clear(ranking.PATH, ranking.COLUMNS, [r for r in market._read(ranking.PATH) if r["date"] < FIRST])
 
     def until(day):
         def f(rows):
