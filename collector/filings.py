@@ -27,7 +27,7 @@ LINES = {
                 "Revenue RevenueFromContractsWithCustomers RevenueFromSaleOfGoods RevenueFromRenderingOfServices RevenueAndOperatingIncome InsuranceRevenue RevenueFromInterest"),
     "cost_of_revenue": ("CostOfGoodsAndServicesSold CostOfRevenue CostOfGoodsSold CostOfServices CostOfSales CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization", "CostOfSales"),
     "gross_profit": ("GrossProfit", "GrossProfit"),
-    "research_and_development": ("ResearchAndDevelopmentExpense ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost", "ResearchAndDevelopmentExpense"),
+    "research_and_development": ("ResearchAndDevelopmentExpense ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost ResearchAndDevelopmentExpenseSoftwareExcludingAcquiredInProcessCost", "ResearchAndDevelopmentExpense"),
     "operating_income": ("OperatingIncomeLoss", "ProfitLossFromOperatingActivities"),
     "interest_expense": ("InterestExpense InterestExpenseNonoperating InterestIncomeExpenseNet InterestExpenseDebt", "InterestExpense FinanceCosts"),
     "pretax_income": ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments IncomeLossFromContinuingOperationsBeforeIncomeTaxesForeign", "ProfitLossBeforeTax"),
@@ -110,6 +110,20 @@ def from_copy(since, folder="w3", ciks=None):
     f = db.execute(f"""select cik, taxonomy tax, f.tag, unit, val, start_date a, end_date b, accn, form, filed_date filed from {got} f join i on i.tax = f.taxonomy and i.tag = f.tag
                        where filed_date >= '{since}' and form in {FORMS} and end_date between '2005-01-01' and '2100-01-01'""").df()
     return f, db.execute(f"select max(filed_date) from {got}").fetchone()[0]
+
+
+def research(ciks, folder="w3"):
+    """Research spending of every report by any of its names (LINES), one row per report, last day and length. The older open copy only knows the first name, so software companies (Adobe, Cadence, Take-Two, Tyler) looked as if they spent nothing (found Dec 30, 2026)."""
+    import duckdb
+    from huggingface_hub import snapshot_download
+    snapshot_download(COPY, repo_type="dataset", local_dir=folder, allow_patterns=["data/facts_part_*"])
+    db, i = duckdb.connect(), _index()
+    db.register("i", i[i["item"] == "research_and_development"][["tax", "tag"]])
+    db.register("k", pd.DataFrame({"cik": sorted(ciks)}))
+    f = db.execute(f"""select cik, taxonomy tax, f.tag, unit, val, start_date a, end_date b, accn, form, filed_date filed from read_parquet('{folder}/data/facts_part_*.parquet') f join i on i.tax = f.taxonomy and i.tag = f.tag
+                       where cik in (select cik from k) and form in {FORMS} and start_date is not null and end_date between '2005-01-01' and '2100-01-01'""").df()
+    w = to_wide(f)
+    return w[w.research_and_development > 0][["accession_number", "period_end", "period_kind", "currency", "research_and_development"]]
 
 
 # ---------------------------------------------------------------- the SEC itself

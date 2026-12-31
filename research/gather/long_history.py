@@ -161,6 +161,16 @@ def numbers():
     x.loc[none, "operating_income"] = (x.pretax_income + x.interest_expense.abs().fillna(0))[none]
     x["worked_out"] = none.groupby(x.rep).transform("any")
     print("rows", len(x), "companies", x.cik.nunique(), "| reports with operating income worked out", x[none].rep.nunique(), flush=True)
+    # Research spending under its other names (Dec 30, 2026): only where the open copy has none in the whole report
+    sys.path.insert(0, ROOT)
+    from collector import filings
+    w = filings.research(set(x.cik))
+    w["e"] = (pd.to_datetime(w.period_end) - pd.Timestamp("2000-01-01")).dt.days
+    more = dict(zip(zip(w.accession_number, w.e, w.period_kind), w.research_and_development))
+    empty = ~x.research_and_development.notna().groupby(x.rep).transform("any")
+    x["found"] = [more.get(q, np.nan) for q in zip(x.rep, x.e, x.kind)]
+    x["research_and_development"] = x.research_and_development.where(~empty, x.found)
+    print("research spending found under another name: reports", x[empty & x.found.notna()].rep.nunique(), "companies", x[empty & x.found.notna()].cik.nunique(), flush=True)
     front = dict(db.execute("select accession_number, max(shares_front) from read_parquet('w1/data/fundamentals_wide/newest/*.parquet') where shares_front > 0 group by 1").fetchall()) if newest else {}
     less = {"year": ("nine_months", 91), "nine_months": ("half_year", 91), "half_year": ("quarter", 91)}
 
