@@ -69,6 +69,7 @@ These can be rebuilt from the saved files at any time, except the three trade lo
 | The four accounts worked out a second time, and the last decisions made again. Every Saturday: `collector/rebuild.py` | `data/status/rebuild.json` |
 | Which company reports are in, and up to which day: `collector/filings.py` | `data/status/filings.json` |
 | How its money was split between the teams, one row each time | `data/paper/team_money.csv` |
+| The first orders of K7 and K8 replaced on the evening of Dec 30, 2026, when the news counts were put right | `data/paper/k7_replaced.csv` |
 | The 24-vote account it grew out of: first orders, replaced before they filled | `data/paper/votes_never_filled.csv` |
 | How often each company is named inside big outlets' articles, per day (from Nov 1, 2026). The row with no ticker is the day's number of stories | `data/headlines/companies/{month}.csv` |
 | What active managers do with each US stock, from SEC reports: how many own it, first-time buyers, bigger bets and conviction against what is usual. Refreshed every month | `data/sec_funds/managers.csv` |
