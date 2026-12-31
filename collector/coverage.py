@@ -61,8 +61,12 @@ def newest_numbers():
             part = z[z.period_kind.isin(["half_year", "nine_months", "quarter"]) & z[col].notna()]
             if len(q) == 4 and (pd.Timestamp(q.period_end.iloc[-1]) - pd.Timestamp(q.period_end.iloc[0])).days < 290 and (not len(y) or q.period_end.iloc[-1] > y.period_end.iloc[-1]):
                 o[name] = q[col].sum()
+                if name == "sales":
+                    o["currency"] = q.currency.iloc[-1]
             elif len(y):
                 o[name] = y[col].iloc[-1]
+                if name == "sales":
+                    o["currency"] = y.currency.iloc[-1]          # the money of that very number: some foreign reports add a column in dollars
             elif len(part):
                 o[name], o["short"] = np.nan, True
                 o[name + "_part"] = part[col].iloc[-1]
