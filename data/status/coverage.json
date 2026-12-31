@@ -1,25 +1,46 @@
 {
- "ran": "2026-12-31T00:16:52Z",
- "stocks": 2225,
- "not_on_nyse_or_nasdaq": 27,
- "in_pool": 1931,
+ "ran": "2026-12-31T01:08:14Z",
+ "stocks": 2218,
+ "not_on_nyse_or_nasdaq": 34,
+ "in_pool": 1925,
  "have": {
-  "price": 2218,
-  "size": 2169,
-  "sales": 2088,
-  "profit": 2151,
-  "research": 1093,
-  "news_year": 2154,
-  "managers": 2173
+  "price": 2217,
+  "size": 2168,
+  "sales": 2081,
+  "profit": 2144,
+  "research": 1092,
+  "news_year": 2147,
+  "managers": 2166
  },
  "have_in_pool": {
   "price": 1924,
   "size": 1924,
-  "sales": 1875,
-  "profit": 1929,
-  "research": 959,
-  "news_year": 1904,
-  "managers": 1923
+  "sales": 1868,
+  "profit": 1922,
+  "research": 958,
+  "news_year": 1898,
+  "managers": 1917
  },
- "week_before": {}
+ "week_before": {
+  "ran": "2026-12-31T00:16:52Z",
+  "stocks": 2225,
+  "have": {
+   "price": 2218,
+   "size": 2169,
+   "sales": 2088,
+   "profit": 2151,
+   "research": 1093,
+   "news_year": 2154,
+   "managers": 2173
+  },
+  "have_in_pool": {
+   "price": 1924,
+   "size": 1924,
+   "sales": 1875,
+   "profit": 1929,
+   "research": 959,
+   "news_year": 1904,
+   "managers": 1923
+  }
+ }
 }

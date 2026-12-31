@@ -12,8 +12,8 @@ ADRX,ADARX PHARMACEUTICALS INC COMMON STOCK USD.0001,news_year,"its name can't b
 ADRX,ADARX PHARMACEUTICALS INC COMMON STOCK USD.0001,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 AGLT,Agility Robotics Inc,sales,less than a year of reports so far,no,
 AGLT,Agility Robotics Inc,profit,less than a year of reports so far,no,
-AKTS,AKTIS ONCOLOGY INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
-AKTS,AKTIS ONCOLOGY INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
+AKTS,AKTIS ONCOLOGY INC COMMON STOCK USD.0001,sales,less than a year of reports so far,yes,
+AKTS,AKTIS ONCOLOGY INC COMMON STOCK USD.0001,profit,less than a year of reports so far,yes,
 ALMR,ALAMAR BIOSCIENCES INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 ALMR,ALAMAR BIOSCIENCES INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 ALXO,ALX Oncology Holdings Inc,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
@@ -39,8 +39,6 @@ AVLN,AVALYN PHARMA INC COMMON STOCK USD.001,profit,less than a year of reports s
 AVRX,AVERE THERAPEUTICS INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 BAM,Brookfiled Asset Mgmt Ltd Cl A,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 BCAX,BICARA THERAPEUTICS INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-BF/B,BROWN FORMAN CORP CLASS B,price,the price source doesn't have it,yes,
-BF/B,BROWN FORMAN CORP CLASS B,size,no share count in its reports yet,yes,
 BHVN,Biohaven Ltd,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 BIDU,"Baidu, Inc. (ADR)",size,"its paper here stands for several shares, how many isn't known yet",no,yes
 BKNG,BOOKING HOLDINGS,profit,not given in its reports,yes,
@@ -49,8 +47,7 @@ BLTE,BELITE BIO INC   ADR ADR USD.0001,sales,"no sales in its reports (a company
 BNTX,Biontech Se-ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 BNY,Bank of New York Mellon Corp.,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 BP,BP PLC SPONS ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
-BRK/B,Berkshire Hathaway Inc,price,the price source doesn't have it,yes,
-BRK/B,Berkshire Hathaway Inc,size,no share count in its reports yet,yes,
+BRK-B,Berkshire Hathaway Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -127,7 +124,6 @@ EPD,Enterprise Products Partners L.P.,news_year,"its name can't be told apart in
 ERAS,ERASCA INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 EROC,EROCK INC A,sales,less than a year of reports so far,no,
 EROC,EROCK INC A,profit,less than a year of reports so far,no,
-ET,Energy Transfer LP,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 ETRA,ELECTRA THERAPEUTICS INC COMMON STOCK,sales,less than a year of reports so far,no,
 ETRA,ELECTRA THERAPEUTICS INC COMMON STOCK,profit,less than a year of reports so far,no,
 ETRA,ELECTRA THERAPEUTICS INC COMMON STOCK,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -141,8 +137,6 @@ FRNM,FREENOME INC COMMON STOCK USD.0001,managers,"no big manager reported owning
 FRVO,FERVO ENERGY CO A,sales,less than a year of reports so far,no,
 FRVO,FERVO ENERGY CO A,profit,less than a year of reports so far,no,
 FUTU,FUTU HOLDINGS LTD ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
-GEF/B,Greif Inc,price,the price source doesn't have it,yes,
-GEF/B,Greif Inc,size,no share count in its reports yet,yes,
 GENB,GENERATE BIOMEDICINES INC COMMON STOCK,sales,less than a year of reports so far,no,
 GENB,GENERATE BIOMEDICINES INC COMMON STOCK,profit,less than a year of reports so far,no,
 GMAB,Genmab A/S -Sp ADR,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,yes
@@ -151,8 +145,6 @@ GRFS,GRIFOLS SA ADR,size,"its paper here stands for several shares, how many isn
 GTES,GATES INDUSTRIAL CORP LTD COMMON STOCK USD.01,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
 HAWK,Hawkeye 360 Inc,sales,less than a year of reports so far,no,
 HAWK,Hawkeye 360 Inc,profit,less than a year of reports so far,no,
-HEI/A,HEICO CORP NEW USD 0.01,price,the price source doesn't have it,yes,
-HEI/A,HEICO CORP NEW USD 0.01,size,no share count in its reports yet,yes,
 HIFS,HINGHAM INSTITUTION FOR SVGS,size,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
 HIFS,HINGHAM INSTITUTION FOR SVGS,sales,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
 HIFS,HINGHAM INSTITUTION FOR SVGS,profit,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
@@ -238,8 +230,6 @@ MFP,MIDERA FOOD PROCESSI INC COMMON STOCK,managers,"no big manager reported owni
 MLTX,MOONLAKE IMMUNOTHERAPEUTICS COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 MLYS,MINERALYS THERAPEUTICS IN,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 MMM,3M CO COMMON STOCK USD,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-MOG/A,Moog Inc,price,the price source doesn't have it,yes,
-MOG/A,Moog Inc,size,no share count in its reports yet,yes,
 MPLT,MAPLIGHT THERAPEUTICS INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 MPLX,MPLX LP MLP,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 MSCI,MSCI INC USD 0.01,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
@@ -362,8 +352,6 @@ TRAX,FIRST TRACKS BIOTHERAPEUT,managers,"no big manager reported owning it at th
 TRVI,TREVI THERAPEUTICS INC COMMON STOCK,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 TS,TENARIS SA ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 TYRA,TYRA BIOSCIENCES INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-UHAL/B,U HAUL HOLDING CO NON VOTING,price,the price source doesn't have it,yes,
-UHAL/B,U HAUL HOLDING CO NON VOTING,size,no share count in its reports yet,yes,
 UMC,UNITED MICRO ELECTRONICS ADR REP,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 VALE,VALE SA SP ADR ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 VERA,VERA THERAPEUTICS INC COMMON STOCK USD.001,sales,less than a year of reports so far,yes,
