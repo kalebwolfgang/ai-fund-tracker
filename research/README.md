@@ -29,6 +29,23 @@ Outside data gathered so far is in `../data/outside/`: Wikipedia page views (201
 4. Count and report every version tried. About 2,350 mixes were already tried on these same years, so a new "best" is often luck.
 5. If data covers only part of the years, say so. It can't pass the bar on years it doesn't have.
 
+## Research label, news, developers' talk (Dec 31, 2026, 0:30am, Kaleb: "fix the research label then news then developer talk")
+
+Plan pushed before the runs: research and talk stay because they are right; the news outlets only if K7's score falls by no more than 0.2 in either half (2012 to 2018, 2019 to 2026).
+
+| K7 on 2012 to Nov 2026 | Points a year | Score | Halves |
+|---|---|---|---|
+| Before | +13.4 | 5.1 | |
+| Research spending under its other names (872 companies, 8,096 reports; Adobe, Cadence, Tyler had none) | +13.4 | 5.1 | 3.6, 3.8 |
+| + developers' talk from a copy that still runs, more names | +13.4 | 5.0 | 3.6, 3.7 |
+| + 86 more newsrooms | +13.7 | 5.2 | 3.8, 3.7 |
+| + wrong names taken out = **what runs now** | **+13.6** | **5.1** | 3.8, 3.6 |
+
+- **News.** The free index hardly sees Reuters, Bloomberg, the Wall Street Journal, MarketWatch and AP anymore: 4,900 stories a day in 2016, 1,000 in 2026. Now 11,400 and 3,100. Left out on purpose: machine-written stock pages and press releases (`collector/news_history.py`, MORE). All years counted the same way.
+- **Wrong names.** Found when Motorola Solutions was about to be bought: phone reviews counted for it. A word that stands next to a money word much less often in the new papers gets a stricter rule (133 words, `gather/news_rules.py`), and 14 names never count (`NOT_THEIRS` in `gather/news_names.py`).
+- **Talk.** The old copy of Hacker News ended on Aug 23, 2026. The new one gets every day; same names, same counts. Known for about 60 of the 100 biggest tech stocks (49 before). Still none: Workday, Zoom, Toast, Block (everyday words) and companies hardly anyone there talks about.
+- Money and strength hardly moved. The fixes make the live picks right, they don't make K7 better.
+
 ## The news of all companies (Dec 30, 2026, 10pm, Kaleb: "figure out ways to get all of the companies")
 
 One rule for every company, living or gone, decided by the names alone and counted again for every day since April 2013 before K7 was run with it (`gather/news_names.py`, `news_rules.py`).
