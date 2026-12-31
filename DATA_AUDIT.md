@@ -42,6 +42,7 @@ Put right in the live accounts AND in the past test, so that both still follow t
 - **Traps in the newer copy, put right:** reports of utilities and others filed together with subsidiaries stand under a subsidiary (Duke, Southern, NextEra, Prologis); for companies with several share classes it gives one class as if it were all (TKO, Interactive Brokers).
 - **Share counts** are checked against the front page of the report. Put right that way, for example: Occidental 1,000 in place of 1,230 million, RGA 65 in place of 85. DraftKings is 483 in place of 889: its class B has votes only.
 - **Every stock of our list** that trades on the NYSE or Nasdaq now has a row (`data/labels/all_companies.csv`), also about 300 foreign and new companies that had nothing. Who still misses what, and why: `data/status/missing.csv`.
+- **Six stocks nobody could pick:** Berkshire, U-Haul, Moog, Greif, Brown-Forman and HEICO's class A stood as BRK/B in the lists and as BRK-B in the prices, so they never found each other. Changes no pick of today. Imperial Oil only has its price from Toronto and is still left out.
 - **Prices** are compared with the fund companies' own files every day. First look: of about 1,000 stocks a day at most 2 are off by more than half a percent.
 - **Press releases:** all 151 whose official report is out have the same sales (within 3%).
 - **An odd number stops a purchase** until something else says the same (`collector/pickcheck.py`). Only the stocks of the NYSE and Nasdaq can be bought.

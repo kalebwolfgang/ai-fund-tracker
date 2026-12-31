@@ -187,8 +187,8 @@ def _raw(symbols, files=None):
 
 
 def listed():
-    """ticker -> its row in the trend list, for the US stocks funds own."""
-    return {r["us_ticker"]: r for r in sorted(market._read(STOCKS), key=lambda r: r["id"], reverse=True) if r["us_ticker"]}
+    """ticker -> its row in the trend list, for the US stocks funds own. Share classes as the price source spells them: BRK-B, not BRK/B (until Dec 30, 2026 Berkshire, U-Haul, Moog, Greif and Brown-Forman never found their prices and couldn't be picked)."""
+    return {r["us_ticker"].replace("/", "-"): r for r in sorted(market._read(STOCKS), key=lambda r: r["id"], reverse=True) if r["us_ticker"]}
 
 
 def world(days, names, lv, raw, spy, drops, held_by, extra=()):

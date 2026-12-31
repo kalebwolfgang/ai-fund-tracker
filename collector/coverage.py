@@ -77,7 +77,7 @@ def make(prices):
     import pandas as pd
     L = lambda n: market._read(P("labels", n))
     ex = exchanges()
-    listed = {r["us_ticker"]: r["name"] for r in L("trend_stocks.csv") if r["us_ticker"]}
+    listed = {r["us_ticker"].replace("/", "-"): r["name"] for r in L("trend_stocks.csv") if r["us_ticker"]}
     size = {r["ticker"]: r for r in L("company_size.csv")}
     more = {r["ticker"]: r for r in L("k7_more.csv")}
     fame = {r["ticker"]: r for r in L("other_fame.csv") + L("company_fame.csv") + L("k7_more.csv")}

@@ -192,9 +192,9 @@ def common_stock(c, px):
 def owned(c, day):
     """{US ticker: company number} of every stock tracked funds own."""
     own = pd.read_csv(LABELS("trend_stocks.csv"))
-    own = sorted(set(own.us_ticker.dropna()))
+    own = sorted({t.replace("/", "-") for t in own.us_ticker.dropna()})          # BRK-B, as in the prices
     num = pd.read_csv(LABELS("sec_numbers.csv"))
-    number, by_k = dict(zip(num.ticker, num.sec_number)), dict(zip(c.k, c.cik))
+    number, by_k = dict(zip(num.ticker.astype(str).str.replace("/", "-"), num.sec_number)), dict(zip(c.k, c.cik))
     late = c[c["last"] >= (dt.date.fromisoformat(day) - dt.timedelta(120)).isoformat()].sort_values("last")
     symbol = {plain(s): k for s, k in zip(late.symbol, late.cik)}
     alive = set(late.k)
