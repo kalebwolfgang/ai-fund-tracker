@@ -33,7 +33,7 @@ Outside data gathered so far is in `../data/outside/`: Wikipedia page views (201
 
 Plan, written and saved before any run: [`k9/PLAN.md`](k9/PLAN.md). Results: `k9/changes.csv`, `strength.csv`, `parts.csv`, `mixes.csv`. **Short: K7 holds up, none of the ideas makes it better, and it leans hard on a few stocks. K7 and K8 on pretend money were not touched.**
 
-**The news counts first.** Now a story also counts for a company named in its headline (Apple 607 to 1,276 stories a year, Amazon 8 to 637, Berkshire 0 to 2,266), the same way for living and gone companies (stories added: 6.9% and 5.6%). This replaces `gather/news_fix.diff`. The live weekly job still counts the old way.
+**The news counts first.** Now a story also counts for a company named in its headline (Apple 607 to 1,276 stories a year, Amazon 8 to 637, Berkshire 0 to 2,266), the same way for living and gone companies (stories added: 6.9% and 5.6%). This replaces `gather/news_fix.diff`. The live weekly job counts this way too since Dec 30, 2026, 9pm (Kaleb's yes).
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
