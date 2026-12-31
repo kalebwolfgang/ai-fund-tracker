@@ -63,8 +63,9 @@ def put(tab, x):
 
 def features():
     T, V = table(), value()[DAYS]
-    h = hn(); h = h[h.form == "Upper"]; months = pd.read_csv(LONGD + "hn_months.csv").set_index("month")
-    a = wide(h, "name", "month", "people").reindex(months.index).fillna(0); tot = months.people.values[:, None]
+    h = pd.read_csv(LONGD + "hn_talk.csv.xz", keep_default_na=False); months = pd.read_csv(LONGD + "hn_talk_months.csv").set_index("month")
+    sys.path.insert(0, ".."); from collector.slow import talkers          # since Dec 30, 2026 (11pm) with the names people really use, and the same function as the live job
+    a = talkers(h, months.index, pd.read_csv(LONGD + "talk_names.csv", dtype={"cik": str}, keep_default_na=False)); tot = months.people.values[:, None]
     p = pd.read_csv(LONGD + "paper_names.csv.xz"); pt = pd.read_csv(LONGD + "paper_totals.csv").set_index("quarter"); pt = pt[pt.papers_the > 0]
     b = wide(p, "name", "quarter", "papers").reindex(pt.index).fillna(0); ptot = pt.papers_the.values[:, None]
     lastm = np.array([np.searchsorted(a.index.values, DATES[d][:7]) - 1 for d in DAYS])                       # the newest month that is over

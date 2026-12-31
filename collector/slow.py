@@ -206,26 +206,27 @@ def owned(c, day):
     return {t: k for t, k in out.items() if k}, number, alive
 
 
+def talkers(h, months, names):
+    """month x company: how many different Hacker News writers name it, by the name most of them use that month (research/gather/talk_names.py: which names count, and if small letters do). The same function in the test (research/talk.py)."""
+    x = h.merge(names, on="name")
+    x = x[(x.form == "Upper") | (x.forms == "both")]
+    x = x.groupby(["month", "cik", "name"]).people.sum().groupby(["month", "cik"]).max().unstack(fill_value=0)
+    return x.reindex(months).fillna(0)
+
+
 def talk(day, c):
     """Developers' talk: the share of Hacker News writers of the last 12 full months who name the company (research/talk.py, "dev level")."""
-    h, months = pd.read_csv(L("hn_names.csv.xz")), pd.read_csv(L("hn_months.csv"))
+    h, months = pd.read_csv(L("hn_talk.csv.xz"), keep_default_na=False), pd.read_csv(L("hn_talk_months.csv"))
     if os.path.exists(TALK_YEAR):
-        new = pd.read_csv(TALK_YEAR)
+        new = pd.read_csv(TALK_YEAR, keep_default_na=False)
         tot = new[new.name == "*all*"]
         h = pd.concat([h[~h.month.isin(tot.month)], new[new.name != "*all*"]])
         months = pd.concat([months[~months.month.isin(tot.month)], tot[["month", "people", "posts"]]])
-    names = pd.read_csv(L("names.csv"), dtype={"cik": str})
-    t = h.pivot_table(index="name", columns="form", values="people", aggfunc="sum").fillna(0)
-    t["share"] = t.Upper / (t.Upper + t.lower)
-    n = names.merge(t, left_on="name", right_index=True, how="left")
-    whole = n[n.how == "whole"].groupby("cik").Upper.max()
-    n = n[(n.share >= .7) & ((n.how != "without its general word") | (n.Upper.fillna(0) / (n.cik.map(whole).fillna(0) + 1) <= 300))]
-    n = n.sort_values("Upper", ascending=False).drop_duplicates("cik")
+    names = pd.read_csv(L("talk_names.csv"), dtype={"cik": str}, keep_default_na=False)
     last = sorted(m for m in months.month if m < day[:7])[-12:]
-    x = h[(h.form == "Upper") & h.month.isin(last)].groupby("name").people.sum()
-    n["people"] = n.name.map(x).fillna(0)
-    n = n[n.people >= 12]
-    out = dict(zip(n.cik.str.zfill(10), n.people))
+    x = talkers(h[h.month.isin(last)], last, names).sum()
+    x = x[x >= 12]
+    out = dict(zip(x.index, x))
     return {**{k: out[old] for k, old in WAS.items() if old in out}, **out}, last[-1]
 
 
@@ -453,16 +454,16 @@ def gather_news():
 
 def gather_talk():
     """The newest months of Hacker News, counted by name; 15 months are kept."""
-    h = pd.read_csv(L("hn_names.csv.xz"))
-    tot = pd.read_csv(L("hn_months.csv"))
+    h = pd.read_csv(L("hn_talk.csv.xz"), keep_default_na=False)
+    tot = pd.read_csv(L("hn_talk_months.csv"))
     d = pd.concat([h, tot.assign(name="*all*", form="")])
     if os.path.exists(TALK_YEAR):
-        new = pd.read_csv(TALK_YEAR)
+        new = pd.read_csv(TALK_YEAR, keep_default_na=False)
         d = pd.concat([d[~d.month.isin(set(new.month))], new])
     since = (dt.date.today().replace(day=1) - dt.timedelta(75)).isoformat()[:7]          # the last two or three months again: a month is only whole when it is over
     since = min(since, d.month.max())
     subprocess.run([sys.executable, "-u", os.path.join(os.path.dirname(common.DATA), "research", "gather", "hn_talk.py")], check=True, env={**os.environ, "SINCE": since}, cwd=os.path.dirname(common.DATA))
-    new = pd.read_csv(os.path.join(os.path.dirname(common.DATA), "talk_new.csv"))
+    new = pd.read_csv(os.path.join(os.path.dirname(common.DATA), "talk_new.csv"), keep_default_na=False)
     d = pd.concat([d[~d.month.isin(set(new.month))], new])
     d = d[d.month >= (dt.date.today() - dt.timedelta(470)).isoformat()[:7]].sort_values(["month", "name", "form"])
     d.to_csv(TALK_YEAR, index=False, lineterminator="\n")
