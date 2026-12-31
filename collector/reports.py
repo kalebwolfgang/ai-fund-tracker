@@ -298,7 +298,7 @@ def add_lines():
     except requests.RequestException as e:
         print("stopped, the rest next time:", str(e)[:120])
     write(rows)
-    print("still without a line:", sorted(f"{r['name']} {r['filed']}" for r in rows if r["revenue"] and not r["sales_line"]), "| forecasts:", sorted(f"{r['name']} {r['filed']}" for r in rows if r["promise"] and not r["forecast_line"]))
+    print("still without a line:", sorted(f"{r['name']} {r['filed']}" for r in rows if r["revenue"] and not r.get("sales_line")), "| forecasts:", sorted(f"{r['name']} {r['filed']}" for r in rows if r["promise"] and not r.get("forecast_line")))
 
 
 def write(rows):

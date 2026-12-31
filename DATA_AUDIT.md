@@ -45,7 +45,7 @@ Put right in the live accounts AND in the past test, so that both still follow t
 - **Six stocks nobody could pick:** Berkshire, U-Haul, Moog, Greif, Brown-Forman and HEICO's class A stood as BRK/B in the lists and as BRK-B in the prices, so they never found each other. Changes no pick of today. Imperial Oil only has its price from Toronto and is still left out.
 - **Prices** are compared with the fund companies' own files every day. First look: of about 1,000 stocks a day at most 2 are off by more than half a percent.
 - **Press releases:** all 151 whose official report is out have the same sales (within 3%).
-- **An odd number stops a purchase** until something else says the same (`collector/pickcheck.py`). Only the stocks of the NYSE and Nasdaq can be bought.
+- **An odd number stops a purchase** until something else says the same (`collector/pickcheck.py`). Only the stocks of the NYSE (with NYSE American) and Nasdaq can be bought (Kaleb). That leaves out five that moved to the Texas Stock Exchange: Energy Transfer, Cullen/Frost, Dillard's, International Bancshares, Origin (OBK).
 - **The accounts are worked out twice** every Saturday, the second time with separate code, and the last decisions are made again (`collector/rebuild.py`). First try: the same to 2 cents, 15 of 15 lists the same.
 
 ## Fine
