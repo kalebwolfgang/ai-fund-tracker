@@ -33,6 +33,7 @@ jobs:
             data/outside
             data/long
             data/sec_funds
+            data/status
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

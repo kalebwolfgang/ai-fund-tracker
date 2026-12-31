@@ -42,7 +42,7 @@ def newest_reports():
     if SINCE > 2009:
         sys.path.insert(0, ROOT)
         from collector import filings
-        filings.add_to("w1")
+        filings.add_to("w1", filings.our_companies())
 
 
 def prices():

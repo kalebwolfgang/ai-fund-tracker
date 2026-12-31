@@ -134,6 +134,8 @@ def ask(url, state={"last": 0.0, "s": None}):
         state["last"] = time.time()
         if r.status_code == 404:
             return None
+        if r.status_code == 403 and "<Code>AccessDenied</Code>" in r.text[:600]:          # the SEC's file store says this for a file that isn't there (Christmas Day, a day not posted yet); a real no is a page that says so
+            return None
         if r.status_code in (403, 429):
             LAST["text"] = r.text.replace(who, "(our address)")
             raise No(f"the SEC answered {r.status_code}")
@@ -143,17 +145,27 @@ def ask(url, state={"last": 0.0, "s": None}):
     r.raise_for_status()
 
 
-def filed_since(day):
-    """{cik: newest day} of every company that filed one of FORMS after `day`, from the SEC's list of each day."""
+def filed_since(day, ours=None):
+    """{company number: newest day} of who filed one of FORMS after `day`, from the SEC's lists of each day. ours: only reports one of these companies has a part in (a parent's report can stand under a subsidiary, so all who filed it together are kept)."""
     out, d = {}, dt.date.fromisoformat(day) + dt.timedelta(1)
-    while d <= dt.date.today():
-        if d.weekday() < 5:
-            r = ask(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{(d.month - 1) // 3 + 1}/form.{d:%Y%m%d}.idx")
+    folders = sorted({(x.year, (x.month - 1) // 3 + 1) for x in (d + dt.timedelta(i) for i in range(max(0, (dt.date.today() - d).days) + 1))})
+    for y, q in folders:
+        base = f"https://www.sec.gov/Archives/edgar/daily-index/{y}/QTR{q}/"
+        r = ask(base + "index.json")
+        names = sorted(x["name"] for x in r.json()["directory"]["item"] if x["name"].startswith("form.") and x["name"].endswith(".idx")) if r is not None else []
+        for name in names:
+            on = f"{name[5:9]}-{name[9:11]}-{name[11:13]}"
+            if on <= day:
+                continue
+            r, by = ask(base + name), {}
             for line in (r.text.splitlines() if r is not None else ()):
                 at = line.find("edgar/data/")
-                if at > 0 and line[:12].split("  ")[0].strip() in FORMS:
-                    out[line[at + 11:].split("/")[0].zfill(10)] = d.isoformat()
-        d += dt.timedelta(1)
+                if at > 0 and line[:20].split("  ")[0].strip() in FORMS:
+                    cik, report = line[at + 11:].split()[0].split("/")[:2]
+                    by.setdefault(report, set()).add(cik.zfill(10))
+            for ciks in by.values():
+                if ours is None or ciks & ours:
+                    out.update(dict.fromkeys(ciks, on))
     return out
 
 
@@ -197,6 +209,12 @@ def put_right(w, old, until, kept):
     return pd.concat([w, keep], ignore_index=True)
 
 
+def our_companies():
+    """The company numbers of every stock on our lists, for what is asked of the SEC itself."""
+    from collector import market
+    return {r["cik"].zfill(10) for n in ("all_companies.csv", "company_size.csv", "k7_more.csv") for r in market._read(os.path.join(common.DATA, "labels", n)) if r.get("cik")} or None
+
+
 def add_to(folder="w1", companies=None):
     """Writes every report since the start of the year before last next to the old open copy in `folder`. Where both have a report, this one counts (long_history.py leaves the old row out): the old copy often takes a part of the sales for all of them (Humana, first half of 2025: 2.7 in place of 64.5 billion)."""
     import duckdb
@@ -205,10 +223,10 @@ def add_to(folder="w1", companies=None):
     f, copy_to = from_copy(f"{dt.date.today().year - 2}-01-01")
     said = {"ran": common.COLLECTED_AT, "old_copy_to": until, "newer_copy_to": copy_to, "sec": ""}
     try:
-        late = {k: d for k, d in filed_since(copy_to).items() if companies is None or k in companies}
+        late = filed_since(copy_to, companies)
         more = from_sec(late, copy_to)
         f = pd.concat([f[~f.accn.isin(set(more.accn))], more], ignore_index=True)
-        said.update(sec="answered", sec_companies=len(late), sec_to=max(late.values(), default=copy_to))
+        said.update(sec="answered", sec_companies=len(late), sec_reports=int(more.accn.nunique()), sec_to=max(late.values(), default=copy_to))
     except No as e:
         said["sec"] = str(e)
     old = f"read_parquet('{folder}/data/fundamentals_wide/period_year=*/*.parquet', union_by_name=true)"
