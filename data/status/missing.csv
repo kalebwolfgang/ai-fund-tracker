@@ -26,7 +26,6 @@ ANT,ANTHROPIC PBC Restricted Shares,profit,nothing at the SEC with numbers yet,n
 ANT,ANTHROPIC PBC Restricted Shares,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 ANT,ANTHROPIC PBC Restricted Shares,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 APA,APA Corp,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-ARGX,Argenx Se - Adr,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 AROW,ARROW FINANCIAL CORP,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 ARXS,"Arxis, Inc. Class A",sales,less than a year of reports so far,no,
 ARXS,"Arxis, Inc. Class A",profit,less than a year of reports so far,no,
@@ -40,14 +39,12 @@ AVRX,AVERE THERAPEUTICS INC COMMON STOCK USD.001,sales,"no sales in its reports 
 BAM,Brookfiled Asset Mgmt Ltd Cl A,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 BCAX,BICARA THERAPEUTICS INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 BHVN,Biohaven Ltd,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-BIDU,"Baidu, Inc. (ADR)",size,"its paper here stands for several shares, how many isn't known yet",no,yes
+BIDU,"Baidu, Inc. (ADR)",size,no share count in its reports yet,no,yes
 BKNG,BOOKING HOLDINGS,profit,not given in its reports,yes,
 BLSH,BULLISH,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,yes
 BLTE,BELITE BIO INC   ADR ADR USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
-BNTX,Biontech Se-ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 BNY,Bank of New York Mellon Corp.,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-BP,BP PLC SPONS ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
-BRK-B,Berkshire Hathaway Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
+BP,BP PLC SPONS ADR,size,no share count in its reports yet,no,yes
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 BRVE,BRAVEHEART BIO INC COMMON STOCK USD.0001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -82,7 +79,6 @@ CDLR,CADELER PLC,managers,"no big manager reported owning it at the end of the l
 CELC,CELCUITY INC,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 CGEM,Cullinan Therapeutics Inc,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 CHCO,CITY HOLDING CO,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-CIG,CIA ENERGETICA DE SPON ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 CLBK,COLUMBIA FINANCIAL INC,sales,less than a year of reports so far,no,
 CLBK,COLUMBIA FINANCIAL INC,profit,less than a year of reports so far,no,
 CLBK,COLUMBIA FINANCIAL INC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -92,6 +88,7 @@ COAG,HEMAB THERAPEUTICS HOLDINGS COMMON STOCK USD.0001,sales,less than a year of
 COAG,HEMAB THERAPEUTICS HOLDINGS COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 COGT,COGENT BIOSCIENCES INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 COMP,Compass Inc Cl A (De),news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
+CRH,CRH PLC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 CRVS,CORVUS PHARMACEUTICALS INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 CSQR,CSQUARE INC,sales,less than a year of reports so far,no,
 CSQR,CSQUARE INC,profit,less than a year of reports so far,no,
@@ -103,8 +100,6 @@ CTY,CITY THERAPEUTICS INC COMMON STOCK,news_year,"its name can't be told apart i
 CTY,CITY THERAPEUTICS INC COMMON STOCK,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 CV,CapsoVision Inc,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
 DFTX,DEFINIUM THERAPEUTICS INC COMMON STOCK,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-DLR,Digital Realty Trust Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-DMRA,DAMORA THERAPEUTICS INC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 DMRA,DAMORA THERAPEUTICS INC,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
 DMRC,Digimarc Corp,sales,less than a year of reports so far,yes,
 DMRC,Digimarc Corp,profit,less than a year of reports so far,yes,
@@ -112,15 +107,12 @@ DPC,DPC HOLDINGS PLC COMMON STOCK NPV,sales,less than a year of reports so far,n
 DPC,DPC HOLDINGS PLC COMMON STOCK NPV,profit,less than a year of reports so far,no,
 DRTS,Alpha Tau Medical Ltd,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
 DYN,Dyne Therapeutics Inc,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-E,ENI SPA SPONSORED ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 EH,EHANG HOLDINGS LTD-SPS ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 EIKN,EIKON THERAPEUTICS INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 EIKN,EIKON THERAPEUTICS INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
-ELPC,CIA PARANAENSE DE ENER ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 ELVN,ENLIVEN THERAPEUTICS INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 ENGN,enGene Therapeutics Inc,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 ENGN,enGene Therapeutics Inc,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
-EPD,Enterprise Products Partners L.P.,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 ERAS,ERASCA INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 EROC,EROCK INC A,sales,less than a year of reports so far,no,
 EROC,EROCK INC A,profit,less than a year of reports so far,no,
@@ -129,19 +121,16 @@ ETRA,ELECTRA THERAPEUTICS INC COMMON STOCK,profit,less than a year of reports so
 ETRA,ELECTRA THERAPEUTICS INC COMMON STOCK,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 ETRA,ELECTRA THERAPEUTICS INC COMMON STOCK,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 EWTX,"EDGEWISE THERAPEUTICS, INC.",sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-FIX,"Comfort Systems USA, Inc.",news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 FPS,"Forgent Power Solutions, Inc. (Class A)",size,no share count in its reports yet,no,
 FRMI,FERMI LLC,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 FRNM,FREENOME INC COMMON STOCK USD.0001,sales,less than a year of reports so far,yes,
 FRNM,FREENOME INC COMMON STOCK USD.0001,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
 FRVO,FERVO ENERGY CO A,sales,less than a year of reports so far,no,
 FRVO,FERVO ENERGY CO A,profit,less than a year of reports so far,no,
-FUTU,FUTU HOLDINGS LTD ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 GENB,GENERATE BIOMEDICINES INC COMMON STOCK,sales,less than a year of reports so far,no,
 GENB,GENERATE BIOMEDICINES INC COMMON STOCK,profit,less than a year of reports so far,no,
 GMAB,Genmab A/S -Sp ADR,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,yes
 GPCR,Structure Therapeutics Inc,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-GRFS,GRIFOLS SA ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 GTES,GATES INDUSTRIAL CORP LTD COMMON STOCK USD.01,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
 HAWK,Hawkeye 360 Inc,sales,less than a year of reports so far,no,
 HAWK,Hawkeye 360 Inc,profit,less than a year of reports so far,no,
@@ -150,7 +139,6 @@ HIFS,HINGHAM INSTITUTION FOR SVGS,sales,"it has no number at the SEC (banks that
 HIFS,HINGHAM INSTITUTION FOR SVGS,profit,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
 HIFS,HINGHAM INSTITUTION FOR SVGS,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 HIFS,HINGHAM INSTITUTION FOR SVGS,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-HMC,HONDA MOTOR CO LTD SPONS ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 HMH,HMH HOLDING INC CL A COMMON STOCK USD.01,sales,less than a year of reports so far,no,
 HMH,HMH HOLDING INC CL A COMMON STOCK USD.01,profit,less than a year of reports so far,no,
 HMH,HMH HOLDING INC CL A COMMON STOCK USD.01,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -167,7 +155,6 @@ IMO,Imperial Oil Ltd,size,no share count in its reports yet,yes,
 IMTX,Immatics NV,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
 IMUX,Immunic Inc,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 IMVT,IMMUNOVANT INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-INFY,Infosys Limited (ADR),size,"its paper here stands for several shares, how many isn't known yet",no,yes
 ING,ING GROEP N.V. SPONSORED ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 INIO,INNIO NV,sales,less than a year of reports so far,no,
 INIO,INNIO NV,profit,less than a year of reports so far,no,
@@ -179,6 +166,7 @@ IQMX,IQM Quantum Computers Oyj,sales,nothing at the SEC with numbers yet,no,
 IQMX,IQM Quantum Computers Oyj,profit,nothing at the SEC with numbers yet,no,
 IQMX,IQM Quantum Computers Oyj,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 IQMX,IQM Quantum Computers Oyj,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
+IQV,IQVIA Holdings Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 IRON,DISC MEDICINE INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 JAN,JANUS LIVING INC REIT USD,sales,less than a year of reports so far,no,
 JAN,JANUS LIVING INC REIT USD,profit,less than a year of reports so far,no,
@@ -229,16 +217,13 @@ MFP,MIDERA FOOD PROCESSI INC COMMON STOCK,news_year,"its name can't be told apar
 MFP,MIDERA FOOD PROCESSI INC COMMON STOCK,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 MLTX,MOONLAKE IMMUNOTHERAPEUTICS COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 MLYS,MINERALYS THERAPEUTICS IN,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-MMM,3M CO COMMON STOCK USD,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 MPLT,MAPLIGHT THERAPEUTICS INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-MPLX,MPLX LP MLP,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 MSCI,MSCI INC USD 0.01,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 MSGR,MSG RANGERS CORP COMMON STOCK USD.01,sales,less than a year of reports so far,no,
 MSGR,MSG RANGERS CORP COMMON STOCK USD.01,profit,less than a year of reports so far,no,
 MSGR,MSG RANGERS CORP COMMON STOCK USD.01,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 MSGR,MSG RANGERS CORP COMMON STOCK USD.01,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 MTH,MERITAGE HOMES CORP,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-MUFG,MITSUBISHI UFJ FINL-SPON ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 MWH,"SOLV Energy, Inc. (Class A)",sales,less than a year of reports so far,no,
 MWH,"SOLV Energy, Inc. (Class A)",profit,less than a year of reports so far,no,
 MWH,"SOLV Energy, Inc. (Class A)",news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
@@ -264,7 +249,6 @@ OCTV,OCTAVE INTELLIGENCE PLC CLASS B,profit,less than a year of reports so far,n
 OGS,"ONE Gas, Inc.",sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 OKLO,Oklo Inc,sales,less than a year of reports so far,yes,
 OMER,Omeros Corp,sales,less than a year of reports so far,yes,
-ONC,BeOne Medicines Ltd,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 ORIC,ORIC PHARMACEUTICALS INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 OZK,BANK OZK,size,nothing at the SEC with numbers yet,no,
 OZK,BANK OZK,sales,nothing at the SEC with numbers yet,no,
@@ -275,7 +259,6 @@ PAYP,PAYPAY CORP,sales,"no sales in its reports (a company without a product yet
 PAYP,PAYPAY CORP,profit,not given in its reports,no,yes
 PBLS,PARABILIS MEDICINES INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 PBLS,PARABILIS MEDICINES INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
-PBR,PETROLEO BRASILEIRO SPON ADR ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 PCVX,"Vaxcyte, Inc.",sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 PEN,Penumbra Inc Com Stk (De),news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 PFBC,PREFERRED BANK/LOS ANGELES,size,nothing at the SEC with numbers yet,no,
@@ -285,13 +268,11 @@ PFBC,PREFERRED BANK/LOS ANGELES,news_year,"its name can't be told apart in the n
 PFBC,PREFERRED BANK/LOS ANGELES,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 PHVS,PHARVARIS NV COMMON STOCK EUR.12,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
 PPTA,Perpetua Resources Corp,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-PSA,Public Storage,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 PSQL,Pasqal Holding SA,size,nothing at the SEC with numbers yet,no,
 PSQL,Pasqal Holding SA,sales,nothing at the SEC with numbers yet,no,
 PSQL,Pasqal Holding SA,profit,nothing at the SEC with numbers yet,no,
 PSQL,Pasqal Holding SA,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 PSQL,Pasqal Holding SA,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-PSX,PHILLIPS 66,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 QNC,Quantum Emotion Corp,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
 QNT,Quantinuum Inc-A,sales,less than a year of reports so far,no,
 QNT,Quantinuum Inc-A,profit,less than a year of reports so far,no,
@@ -301,20 +282,18 @@ QVCG,QVC Group Inc,news_year,"its name can't be told apart in the news (a common
 QVCG,QVC Group Inc,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 RAPP,RAPPORT THERAPEUTICS INC COMMON STOCK USD.001,sales,less than a year of reports so far,yes,
 REPL,REPLIMUNE GROUP INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
+RKT,ROCKET COS INC CLASS A COMMON STOCK USD.00001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 RNA,Atrium Therapeutics Inc,sales,less than a year of reports so far,no,
 RNA,Atrium Therapeutics Inc,profit,less than a year of reports so far,no,
 RNA,Atrium Therapeutics Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 RNA,Atrium Therapeutics Inc,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 RPRX,Royalty Pharma PLC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-SAP,SAP SE SPONSORED ADR ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,sales,less than a year of reports so far,no,
 SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,profit,less than a year of reports so far,no,
 SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 SCTX,SCRIBE THERAPEUTICS INC COMMON STOCK USD.001,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-SE,SEA LTD USD 0.0005 ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 SE,SEA LTD USD 0.0005 ADR,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,yes
 SGP,SPYGLASS PHARMA INC COMMON STOCK USD.00001,sales,"no sales in its reports (a company without a product yet, or a bank)",no,
-SHEL,SHELL PLC ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 SLDB,SOLID BIOSCIENCES INC COMMON STOCK USD.001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 SMDS,DS Smith Plc,size,nothing at the SEC with numbers yet,no,
 SMDS,DS Smith Plc,sales,nothing at the SEC with numbers yet,no,
@@ -326,20 +305,11 @@ SPCX,Space Exploration Technologies Corp,sales,less than a year of reports so fa
 SPCX,Space Exploration Technologies Corp,profit,less than a year of reports so far,no,
 SPTX,SEAPORT THERAPEUTICS INC COMMON STOCK USD.0001,sales,less than a year of reports so far,no,
 SPTX,SEAPORT THERAPEUTICS INC COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
-SQM,QUIMICA Y MINERA CHIL-SP ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 SSB,SOUTHSTATE BANK CORP,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
 STDN,STANDARD NUCLEAR INC-A,sales,less than a year of reports so far,no,
 STDN,STANDARD NUCLEAR INC-A,profit,less than a year of reports so far,no,
 STRO,Sutro Biopharma Inc,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",yes,
-STT,State Street Corp,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-SUN,Sunoco LP,size,no share count in its reports yet,no,
-SUN,Sunoco LP,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-SUNC,SUNOCOCORP LLC COMMON STOCK,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
-SUNC,SUNOCOCORP LLC COMMON STOCK,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-T,AT&T Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
-TAL,TAL EDUCATION GROUP- ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 TECX,TECTONIC THERAPEUTIC INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-TKC,TURKCELL ILETISIM HIZMET ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 TOWN,TOWNE BANK,size,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
 TOWN,TOWNE BANK,sales,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
 TOWN,TOWNE BANK,profit,"it has no number at the SEC (banks that report to their bank regulator, or a stock too new)",no,
@@ -350,17 +320,14 @@ TRAX,FIRST TRACKS BIOTHERAPEUT,profit,less than a year of reports so far,no,
 TRAX,FIRST TRACKS BIOTHERAPEUT,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 TRAX,FIRST TRACKS BIOTHERAPEUT,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
 TRVI,TREVI THERAPEUTICS INC COMMON STOCK,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-TS,TENARIS SA ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 TYRA,TYRA BIOSCIENCES INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
-UMC,UNITED MICRO ELECTRONICS ADR REP,size,"its paper here stands for several shares, how many isn't known yet",no,yes
-VALE,VALE SA SP ADR ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
+UI,Ubiquiti Inc.,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
 VERA,VERA THERAPEUTICS INC COMMON STOCK USD.001,sales,less than a year of reports so far,yes,
 VFS,VINFAST AUTO LTD,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,yes
 VGNT,Versigent PLC,sales,less than a year of reports so far,no,
 VGNT,Versigent PLC,profit,less than a year of reports so far,no,
 VGNT,Versigent PLC,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 VGNT,Versigent PLC,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-VIPS,VIPSHOP HOLDINGS LTD - ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 VMRK,Vivmark Residential,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
 VNET,VNET Group Incorporation,sales,"no sales in its reports (a company without a product yet, or a bank)",no,yes
 VOR,VOR BIOPHARMA INC COMMON STOCK USD.0001,sales,"no sales in its reports (a company without a product yet, or a bank)",yes,
@@ -368,9 +335,8 @@ VYLR,Vylor Inc,sales,less than a year of reports so far,no,
 VYLR,Vylor Inc,profit,less than a year of reports so far,no,
 VYLR,Vylor Inc,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 VYLR,Vylor Inc,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-WB,WEIBO CORP-SPON ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
-WIT,Wipro Limited (ADR),size,"its paper here stands for several shares, how many isn't known yet",no,yes
-WRD,WERIDE INC-ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
+WCN,WASTE CONNECTIONS INC COMMON STOCK,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",yes,
+WRD,WERIDE INC-ADR,size,no share count in its reports yet,no,yes
 XE,"X-Energy, Inc. (Class A)",size,no share count in its reports yet,no,
 XE,"X-Energy, Inc. (Class A)",sales,less than a year of reports so far,no,
 XE,"X-Energy, Inc. (Class A)",profit,less than a year of reports so far,no,
@@ -380,7 +346,6 @@ XPRO,EXPRO LTD COMMON STOCK USD.0001,sales,less than a year of reports so far,no
 XPRO,EXPRO LTD COMMON STOCK USD.0001,profit,less than a year of reports so far,no,
 XPRO,EXPRO LTD COMMON STOCK USD.0001,news_year,"its name can't be told apart in the news (a common word, a newspaper, or too new)",no,
 XPRO,EXPRO LTD COMMON STOCK USD.0001,managers,"no big manager reported owning it at the end of the last quarter, or it is newer than that",no,
-YMM,FULL TRUCK ALLIANCE -SPN ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
 YSS,York Space Systems Inc.,sales,less than a year of reports so far,no,
 YSS,York Space Systems Inc.,profit,less than a year of reports so far,no,
 ZEPP,ZEPP HEALTH CORP-ADR,size,"its paper here stands for several shares, how many isn't known yet",no,yes
