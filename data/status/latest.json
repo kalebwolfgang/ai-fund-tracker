@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-31 02:18 UTC",
+  "run": "2026-12-31 03:17 UTC",
   "companies": {
     "roundhill": {
       "ok": true,
@@ -20,18 +20,18 @@
       "ok": false,
       "source": "https://kraneshares.com/csv/MM_DD_YYYY_{ticker}_holdings.csv",
       "funds": {
-        "AGIX": "saved 74 lines for 2026-12-30 {'stock': 68, 'cash': 6}; shares out 9,350,002 as of 2026-12-30",
-        "KOID": "saved 59 lines for 2026-12-30 {'stock': 50, 'cash': 9}; shares out 9,775,002 as of 2026-12-30",
-        "LUMA": "saved 30 lines for 2026-12-30 {'stock': 27, 'cash': 3}; shares out 550,002 as of 2026-12-30",
-        "KSTR": "already had 93 lines for 2026-12-29 {'stock': 91, 'cash': 2}; shares out 13,550,000 as of 2026-12-29",
+        "AGIX": "already had 74 lines for 2026-12-30 {'stock': 68, 'cash': 6}; shares out 9,350,002 as of 2026-12-30",
+        "KOID": "already had 59 lines for 2026-12-30 {'stock': 50, 'cash': 9}; shares out 9,775,002 as of 2026-12-30",
+        "LUMA": "already had 30 lines for 2026-12-30 {'stock': 27, 'cash': 3}; shares out 550,002 as of 2026-12-30",
+        "KSTR": "already had 93 lines for 2026-12-29 {'stock': 91, 'cash': 2}; shares out 13,550,000 as of 2026-12-30",
         "KWEB": "FAILED: IncompleteFile: incomplete file for 2026-12-30, not saved: its percents add up to 10.8",
         "KTEC": "already had 51 lines for 2026-12-29 {'stock': 49, 'cash': 2}; shares out 4,250,002 as of 2026-12-30",
-        "KARS": "already had 86 lines for 2026-12-29 {'stock': 79, 'cash': 7}; shares out 2,450,002 as of 2026-12-29",
+        "KARS": "already had 86 lines for 2026-12-29 {'stock': 79, 'cash': 7}; shares out 2,450,002 as of 2026-12-30",
         "KAIT": "FAILED: IncompleteFile: incomplete file for 2026-12-30, not saved: its percents add up to 72.6",
         "TORK": "already had 21 lines for 2026-12-29 {'stock': 19, 'cash': 2}; shares out 50,002 as of 2026-12-30",
-        "KEMQ": "already had 66 lines for 2026-12-29 {'stock': 53, 'cash': 13}; shares out 700,002 as of 2026-12-29"
+        "KEMQ": "already had 66 lines for 2026-12-29 {'stock': 53, 'cash': 13}; shares out 700,002 as of 2026-12-30"
       },
-      "stats_rows_added": 5,
+      "stats_rows_added": 3,
       "problems": [
         "KWEB",
         "KAIT"
@@ -70,10 +70,10 @@
       "ok": true,
       "source": "https://www.franklintempleton.com/api/pds/price-and-performance?op=Holdings",
       "funds": {
-        "IQM": "already had 72 lines for 2026-12-29 {'cash': 2, 'stock': 68, 'money_market': 1, 'other': 1}; shares out 750,000 as of 12/29/2026",
-        "HELX": "already had 70 lines for 2026-12-29 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/29/2026",
-        "XDAT": "already had 50 lines for 2026-12-29 {'stock': 47, 'cash': 2, 'money_market': 1}; shares out 150,000 as of 12/29/2026",
-        "FFOG": "already had 43 lines for 2026-12-29 {'stock': 40, 'money_market': 1, 'cash': 2}; shares out 8,598,775 as of 12/29/2026"
+        "IQM": "saved 72 lines for 2026-12-30 {'stock': 68, 'other': 1, 'cash': 2, 'money_market': 1}; shares out 750,000 as of 12/29/2026",
+        "HELX": "saved 70 lines for 2026-12-30 {'stock': 68, 'cash': 2}; shares out 700,000 as of 12/29/2026",
+        "XDAT": "saved 50 lines for 2026-12-30 {'stock': 47, 'cash': 2, 'money_market': 1}; shares out 150,000 as of 12/29/2026",
+        "FFOG": "saved 43 lines for 2026-12-30 {'stock': 40, 'cash': 2, 'money_market': 1}; shares out 8,598,775 as of 12/29/2026"
       },
       "stats_rows_added": 0
     },
@@ -81,10 +81,10 @@
       "ok": true,
       "source": "https://www.janushenderson.com/en-us/investor/product/{slug}/full-holdings/",
       "funds": {
-        "JHAI": "already had 49 lines for 2026-12-29 {'stock': 48, 'cash': 1}; shares out about 899,861 (+/- 180) as of 12/29/2026",
-        "JXX": "already had 25 lines for 2026-12-29 {'stock': 24, 'cash': 1}; shares out about 750,184 (+/- 190) as of 12/29/2026"
+        "JHAI": "already had 49 lines for 2026-12-29 {'stock': 48, 'cash': 1}; shares out about 824,930 (+/- 180) as of 12/30/2026",
+        "JXX": "already had 25 lines for 2026-12-29 {'stock': 24, 'cash': 1}; shares out about 749,814 (+/- 190) as of 12/30/2026"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 1
     },
     "tcw": {
       "ok": true,
@@ -143,7 +143,7 @@
         "JAVA": "already had 164 lines for 2026-12-29 {'stock': 162, 'money_market': 1, 'cash': 1}, weights 99.92%; shares out 95,375,000 as of 2026-12-30",
         "JPRE": "already had 38 lines for 2026-12-29 {'stock': 36, 'money_market': 1, 'cash': 1}, weights 99.64%; shares out 8,897,859 as of 2026-12-30"
       },
-      "stats_rows_added": 3
+      "stats_rows_added": 0
     },
     "matthews": {
       "ok": true,
@@ -253,15 +253,15 @@
       "ok": true,
       "source": "https://www.vaneck.com/us/en/investments/{slug}/downloads/holdings/",
       "funds": {
-        "SMH": "already had 27 lines for 2026-12-29 {'stock': 25, 'cash': 2}, weights 99.99%; shares out 129,741,861 +/- 15; NAV history has 4,160 days, 1 added, 0 restated",
-        "SMHX": "already had 24 lines for 2026-12-29 {'stock': 22, 'cash': 2}, weights 100.02%; shares out 4,500,001 +/- 5; NAV history has 856 days, 1 added, 0 restated",
-        "SMHC": "already had 28 lines for 2026-12-29 {'stock': 25, 'cash': 3}, weights 100.02%; shares out 300,000 +/- 1; NAV history has 191 days, 1 added, 0 restated",
-        "RACK": "already had 52 lines for 2026-12-29 {'stock': 50, 'cash': 2}, weights 99.98%; shares out 1,340,000 +/- 2; NAV history has 213 days, 1 added, 0 restated",
-        "IBOT": "already had 70 lines for 2026-12-29 {'stock': 65, 'cash': 5}, weights 100.01%; shares out 1,800,000 +/- 2; NAV history has 1,320 days, 1 added, 0 restated",
-        "WARP": "already had 23 lines for 2026-12-29 {'stock': 20, 'cash': 3}, weights 100.01%; shares out 2,220,003 +/- 7; NAV history has 239 days, 1 added, 0 restated",
-        "NLR": "already had 29 lines for 2026-12-29 {'stock': 25, 'cash': 4}, weights 100.00%; shares out 28,641,618 +/- 17; NAV history has 5,259 days, 1 added, 0 restated",
-        "MOO": "already had 54 lines for 2026-12-29 {'stock': 47, 'cash': 7}, weights 100.02%; shares out 13,000,004 +/- 9; NAV history has 5,245 days, 1 added, 0 restated",
-        "CNXT": "already had 101 lines for 2026-12-29 {'stock': 98, 'cash': 3}, weights 100.01%; shares out 1,549,999 +/- 3; NAV history has 3,511 days, 1 added, 0 restated"
+        "SMH": "already had 27 lines for 2026-12-29 {'stock': 25, 'cash': 2}, weights 99.99%; shares out 129,741,861 +/- 15; NAV history has 4,160 days, 0 added, 0 restated",
+        "SMHX": "already had 24 lines for 2026-12-29 {'stock': 22, 'cash': 2}, weights 100.02%; shares out 4,500,001 +/- 5; NAV history has 856 days, 0 added, 0 restated",
+        "SMHC": "already had 28 lines for 2026-12-29 {'stock': 25, 'cash': 3}, weights 100.02%; shares out 300,000 +/- 1; NAV history has 191 days, 0 added, 0 restated",
+        "RACK": "already had 52 lines for 2026-12-29 {'stock': 50, 'cash': 2}, weights 99.98%; shares out 1,340,000 +/- 2; NAV history has 213 days, 0 added, 0 restated",
+        "IBOT": "already had 70 lines for 2026-12-29 {'stock': 65, 'cash': 5}, weights 100.01%; shares out 1,800,000 +/- 2; NAV history has 1,320 days, 0 added, 0 restated",
+        "WARP": "already had 23 lines for 2026-12-29 {'stock': 20, 'cash': 3}, weights 100.01%; shares out 2,220,003 +/- 7; NAV history has 239 days, 0 added, 0 restated",
+        "NLR": "already had 29 lines for 2026-12-29 {'stock': 25, 'cash': 4}, weights 100.00%; shares out 28,641,618 +/- 17; NAV history has 5,259 days, 0 added, 0 restated",
+        "MOO": "already had 54 lines for 2026-12-29 {'stock': 47, 'cash': 7}, weights 100.02%; shares out 13,000,004 +/- 9; NAV history has 5,245 days, 0 added, 0 restated",
+        "CNXT": "already had 101 lines for 2026-12-29 {'stock': 98, 'cash': 3}, weights 100.01%; shares out 1,549,999 +/- 3; NAV history has 3,511 days, 0 added, 0 restated"
       },
       "stats_rows_added": 0
     },
@@ -277,7 +277,7 @@
       "ok": false,
       "source": "https://temaetfs.com/{}",
       "funds": {
-        "NASA": "saved 37 lines for 2026-12-30, weights 99.99%; shares outstanding NOT found"
+        "NASA": "already had 37 lines for 2026-12-30, weights 99.99%; shares outstanding NOT found"
       },
       "stats_rows_added": 0,
       "problems": [
@@ -302,7 +302,7 @@
         "DFNL": "already had 31 lines for 2026-12-29, weights 100.00%; shares out 9,825,000 as of 12/30/26",
         "DWLD": "already had 37 lines for 2026-12-29, weights 100.00%; shares out 12,800,000 as of 12/30/26"
       },
-      "stats_rows_added": 2
+      "stats_rows_added": 0
     },
     "cohensteers": {
       "ok": true,
@@ -367,10 +367,10 @@
       "ok": true,
       "source": "https://www.touchstoneinvestments.com/api/sitecore/TsiETFApi/GetFullHoldingsCsv?etfNumber={number}",
       "funds": {
-        "DVND": "already had 57 lines for 2026-12-29 (label 12/30/2026), weights 99.97%; estimated shares out 1,367,969 +/- 200",
-        "LCF": "already had 47 lines for 2026-12-29 (label 12/30/2026), weights 99.98%; estimated shares out 1,517,375 +/- 200"
+        "DVND": "saved 57 lines for 2026-12-30 (label 12/31/2026), weights 100.02%; estimated shares out 1,374,861 +/- 200",
+        "LCF": "saved 47 lines for 2026-12-30 (label 12/31/2026), weights 100.00%; estimated shares out 1,524,725 +/- 200"
       },
-      "stats_rows_added": 0
+      "stats_rows_added": 2
     },
     "americanbeacon": {
       "ok": true,
@@ -429,10 +429,10 @@
     },
     "_stock_ids": {
       "ok": true,
-      "looked_up": 40,
-      "matched": 170,
-      "made_up_ids": 25,
-      "linked": 331,
+      "looked_up": 18,
+      "matched": 326,
+      "made_up_ids": 13,
+      "linked": 327,
       "still_waiting": 0
     }
   }

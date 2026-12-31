@@ -1,5 +1,5 @@
 url,sha256,day,copies
-https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q126&country=us&role=adv&language=en,62dde3b50351ff6d6ff9cc11baf52e921b743cb22a994c4f3a8133b0eb8196d3,2026-12-31,1
+https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q126&country=us&role=adv&language=en,32ba42049c0fae89b9796a976277b5c05dc74d817852450c1ef2a70926d60ed0,2026-12-31,2
 https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46641Q167&country=us&role=adv&language=en,4d3bfeedcb407e3a4e286a007ac0aa602c6243f95033d739c52cdafc999a4be5,2026-12-31,2
 https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46654Q609&country=us&role=adv&language=en,4fdceb3bb0a7f9dbbd930c628c7b9a1ceacaf727e0a2e98c7c5ff38414c40a4e,2026-12-31,2
 https://am.jpmorgan.com/FundsMarketingHandler/product-data?cusip=46654Q732&country=us&role=adv&language=en,b2741c8738ef4e350102166cb3c4fced1c225013365db635e7fcfcd5faed910a,2026-12-31,2
@@ -18,7 +18,7 @@ https://kraneshares.com/etf/kweb/,4e5c1af160140ab3288ddfe5aa1c7d2321a9d412132163
 https://kraneshares.com/etf/luma/,3f44ed239599fc6a70f19dc9800f096e25fccba7dcb61c1d7d28b003c81e0665,2026-12-31,1
 https://kraneshares.com/etf/tork/,f39dddbc871f9b3931a41883fd53a445481d92896f00f3b3f46b02b9e9fb0058,2026-12-31,1
 https://oakmark.com/etfs/oakm,b79d67614a69201ea61723f126c087de3148dc96c324f660ad054b1da9f84771,2026-12-30,1
-https://temaetfs.com/nasa,448d766b6c50e80d182185e4a64fa31e32fea545bce776e541440c064112c2f6,2026-12-31,1
+https://temaetfs.com/nasa,35efcf54c92763936dc345046f82075b02b080710fcc06fd4bca727654a5ff7c,2026-12-31,2
 https://usglobaletfs.com/fund/war/,9946d6628110c9348bd5186b13f1e773911b6579525f702fcedaca7f3dc99d1d,2026-12-31,1
 https://www.baroncapitalgroup.com/product-detail/baron-first-principles-etf-ronb,e19991c368ee8ece053c61d6f9a9c1bc7f332a240e2df4aeee4dd7813129e1f0,2026-12-31,2
 https://www.baroncapitalgroup.com/product-detail/baron-technology-etf-bctk,118258bfc2909cf6a20d7badb0f2d4b46ac2f6575366b2f3b813d9dd65d026ee,2026-12-31,2
@@ -77,7 +77,7 @@ https://www.gafunds.com/divs/,6d70e0e8a4b86b43a09606e9b0de1202e29ad21fea1bf15b68
 https://www.harborcapital.com/etf/gdiv/,d2e50183514260f4cef5a4e2a81ed995a7ed3c1f3ec800839e8fa7441aea78fa,2026-12-31,1
 https://www.janushenderson.com/en-us/investor/product/global-artificial-intelligence-etf-jhai/,c47196eb5be5f3eae9ce97b7612d1046d18aaa1f8eaafc4a9ef6eff92f42e9da,2026-12-31,2
 https://www.janushenderson.com/en-us/investor/product/global-artificial-intelligence-etf-jhai/full-holdings/,687ee8bd36b12f95456bddff2f06e853e406c50ed1df1e90549bfb276e5c6f4c,2026-12-30,1
-https://www.janushenderson.com/en-us/investor/product/transformational-growth-etf-jxx/,f003b03e46b874c9a0e07a52ea2c40b0e258c20527ab9900b38699fc218fc9bb,2026-12-30,2
+https://www.janushenderson.com/en-us/investor/product/transformational-growth-etf-jxx/,629def0fd2874c0634561230276ed4f57f02052448761ff6e89d2450fb11fb28,2026-12-31,1
 https://www.janushenderson.com/en-us/investor/product/transformational-growth-etf-jxx/full-holdings/,eb46cbad0925039cb48a28bcc93695d1869faab641497f1526f60ea96037a06b,2026-12-30,1
 https://www.matthewsasia.com/funds/etfs/asia-innovators-active-etf/,26a65f74d59dc0e1cf025f60762d271d651d8749dacf7be6b1d603be2a8daac8,2026-12-31,2
 https://www.matthewsasia.com/funds/etfs/china-innovators-active-etf/,864839dcfb98fd04fa430cce57c6eacb30253feea73d02c64f3ef6aee20ce9ec,2026-12-31,2
@@ -101,8 +101,8 @@ https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Hold
 https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_12302026.csv,4aa81caf599a0cf2535a33a2b820b0c26b6b9d374636d5b77f15510e1d7ed37e,2026-12-30,1
 https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/pdhist-us-en-xtn.xlsx,79788a42b7601a6b38a4df156c9882a313290955530144e3929324735e06ddc5,2026-12-31,1
 https://www.thriventfunds.com/content/dam/thrivent/fund-data/nav.json,3f7b57eba9234b83e78ab1f3b01c82859c2e57a97e03b94c2ab59b39ed036440,2026-12-31,1
-https://www.touchstoneinvestments.com/etfs/dividend-select-etf,72ea77064aaed4203caa7cbd41a7f02e91442ef5e32fff0075e8f84c0ffd323f,2026-12-30,1
-https://www.touchstoneinvestments.com/etfs/us-large-cap-focused-etf,ea947b87714b1aa84ebb9a15e189b76e6edf86bb25894b944cc72e0da6dcb133,2026-12-30,1
+https://www.touchstoneinvestments.com/etfs/dividend-select-etf,513627696736b0b271b8d4c9cb4cb145df03a4dc8fb86f41a3d26b391d959462,2026-12-31,1
+https://www.touchstoneinvestments.com/etfs/us-large-cap-focused-etf,03977a2430937f811c9d8e0459a79b47c4dba2319c2ba592e74617e10643b517,2026-12-31,1
 https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/biotech-etf.html,9c8335bea6137abadb222f520f2463b71d2325003d9dba0ab70af1dbb09a5753,2026-12-31,2
 https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/capital-appreciation-equity-etf.html,b89ea8a94e324eeccf98eec6d29305f1484beac8006f2d1ab8b962b8e5d1b76f,2026-12-31,2
 https://www.troweprice.com/financial-intermediary/us/en/investments/etfs/financials-etf.html,4671d9b53fc5f103f753c6063aea81d94833434ff663b41f786c205947449063,2026-12-31,2
