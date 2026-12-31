@@ -437,7 +437,7 @@ def gather_news():
     first, end = last - dt.timedelta(1), dt.date.today() - dt.timedelta(1)          # the last two days again, in case one was cut short
     if first > end:
         return
-    subprocess.run([sys.executable, "-m", "collector.news_history", str(first), str(end), "news_new"], check=True)
+    subprocess.run([sys.executable, "-m", "collector.news_history", str(first), str(end), "news_new"], check=True, env={**os.environ, "NEWS_WIDE": "1"})
     tool = _tool("news_names")
     rows = []
     with Pool(2) as p:

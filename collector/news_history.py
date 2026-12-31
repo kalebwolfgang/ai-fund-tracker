@@ -4,7 +4,7 @@ and keeps, for each story: the day, the outlet, the words in its link, and the c
 found in it. Never opens the articles themselves. Not part of the daily run.
 
 Run with:  python -m collector.news_history 2018-01-01 2018-09-30 out_folder"""
-import csv, datetime as dt, io, json, lzma, re, sys, time, urllib.parse, zipfile
+import csv, datetime as dt, io, json, lzma, os, re, sys, time, urllib.parse, zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,6 +19,14 @@ PAPERS = ['bloomberg.com', 'ft.com', 'nytimes.com', 'wsj.com', 'reuters.com', 'c
 
 SKIP = {'kiplinger.com', 'usatoday.com', 'wired.com'}
 KEEP = {p for p in PAPERS if p not in SKIP}
+# Since Dec 30, 2026 (Kaleb: "fix ... news"). The index hardly sees Reuters, Bloomberg, the Wall Street Journal, MarketWatch, AP and the Washington Post anymore, so the big outlets above give a fifth of the stories they gave in 2016. These are more real newsrooms: business, technology, health, energy, retail and big city papers. Chosen by what they are, before any test.
+# LEFT OUT on purpose: machine-written stock pages (themarketsdaily, dailypolitical, tickerreport, marketbeat and their sisters: one text per filing, the same for every company) and press releases (written by the company itself). Only with NEWS_WIDE=1: K7's weekly counts and the past test. The older accounts keep the list above.
+MORE = '''marketscreener.com 4-traders.com insidermonkey.com 247wallst.com rttnews.com proactiveinvestors.com pymnts.com techradar.com newsweek.com nypost.com nbcnews.com cbsnews.com abcnews.go.com foxbusiness.com foxnews.com time.com aol.com bnnbloomberg.ca digitimes.com wccftech.com tomsguide.com tomshardware.com arstechnica.com
+zdnet.com cnet.com venturebeat.com engadget.com investing.com usatoday.com wired.com kiplinger.com theregister.com theregister.co.uk pcmag.com gizmodo.com mashable.com computerworld.com cio.com informationweek.com networkworld.com fiercebiotech.com fiercepharma.com biospace.com genengnews.com oilprice.com rigzone.com industryweek.com
+supplychaindive.com retaildive.com utilitydive.com financialpost.com theglobeandmail.com independent.co.uk telegraph.co.uk thisismoney.co.uk cityam.com economictimes.indiatimes.com scmp.com straitstimes.com japantimes.co.jp sfgate.com chicagotribune.com bostonglobe.com seattletimes.com dallasnews.com chron.com startribune.com denverpost.com
+mercurynews.com siliconvalley.com bizjournals.com crainsnewyork.com chicagobusiness.com inc.com fastcompany.com entrepreneur.com adweek.com variety.com hollywoodreporter.com deadline.com electrek.co insideevs.com autonews.com ibtimes.com investorplace.com seattlepi.com'''.split()
+if os.environ.get("NEWS_WIDE"):
+    KEEP |= set(MORE)
 csv.field_size_limit(10**9)
 
 

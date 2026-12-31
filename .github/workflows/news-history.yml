@@ -12,6 +12,9 @@ on:
       last:
         description: Last day (empty = yesterday)
         default: ""
+      wide:
+        description: "Empty = the big outlets; 1 = also the other newsrooms (MORE in news_history.py)"
+        default: ""
 
 permissions:
   contents: write
@@ -37,7 +40,7 @@ jobs:
               a = b + dt.timedelta(1)
           print("list=" + json.dumps(out))
           P
-      - run: gh release view news-history -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create news-history -R "$GITHUB_REPOSITORY" --draft --title "News history (test data)" --notes "Story links from GDELT (gdeltproject.org), for one test. Safe to delete."
+      - run: gh release view news-history${{ inputs.wide && '-wide' || '' }} -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create news-history${{ inputs.wide && '-wide' || '' }} -R "$GITHUB_REPOSITORY" --draft --title "News history (test data)" --notes "Story links from GDELT (gdeltproject.org), for one test. Safe to delete."
         env:
           GH_TOKEN: ${{ github.token }}
   news:
@@ -58,6 +61,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests
       - run: python -m collector.news_history ${{ matrix.span }} out
-      - run: gh release upload news-history out/* --clobber -R "$GITHUB_REPOSITORY"
+        env:
+          NEWS_WIDE: ${{ inputs.wide }}
+      - run: gh release upload news-history${{ inputs.wide && '-wide' || '' }} out/* --clobber -R "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
