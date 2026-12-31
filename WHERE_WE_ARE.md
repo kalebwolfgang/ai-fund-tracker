@@ -17,13 +17,13 @@ Made official by Kaleb on Dec 29, 2026, 9:45pm. As an equation: [`K7_FORMULA.md`
 
 | 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
 |---|---|---|---|
-| **K7** | **+14.1** | **5.5** | **8 behind** |
-| **K8** (K7 + doubling down) | +18.4 | 6.2 | 9 behind |
+| **K7** | **+14.2** | **5.2** | **10 behind** |
+| **K8** (K7 + doubling down) | +18.4 | 5.8 | 10 behind |
 | K6 (before) | +12.4 | 5.1 | 11 behind |
 | Third account's rules alone (runs on pretend money since Dec 28, 2026) | +8.2 | 3.3 | 13 behind |
 | **What to honestly expect of K7 on new days** | **about +5** (was +8 until the test on 2001 to 2012) | about 2 | 30 behind is possible |
 
-**These numbers are from Dec 30, 2026, 2:45pm, after the deep audit** ([`DATA_AUDIT.md`](DATA_AUDIT.md)); before it K7 said +14.6 and 5.3, K8 +18.2 and 5.8. Older tables and the research notes still have the old ones. K7's last two years were also run with a second source of prices: 46.1% a year against 45.4% in the test. Ahead in 14 of 15 calendar years (2022: 1 behind). Money day by day: `research/k7_curves.csv.xz`. What it held on the last day of our data: `research/k7_holdings.csv`. Both are made by `research/k7_today.py`.
+**K7 and K8 are from Dec 30, 2026, 9pm, with the news counted right** (before: 14.1, 5.5, 8 behind and 18.4, 6.2, 9 behind; the live weekly job still counts the old way, changing it needs Kaleb's yes). **The others are from 2:45pm that day, after the deep audit** ([`DATA_AUDIT.md`](DATA_AUDIT.md)); before it K7 said +14.6 and 5.3, K8 +18.2 and 5.8. Older tables and the research notes still have the old ones. K7's last two years were also run with a second source of prices: 46.1% a year against 45.4% in the test. Ahead in 14 of 15 calendar years (2022: 1 behind). Money day by day: `research/k7_curves.csv.xz`. What it held on the last day of our data: `research/k7_holdings.csv`. Both are made by `research/k7_today.py`.
 
 ### The rules, exactly
 
@@ -49,7 +49,9 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 
 **Is K7 just recent tech? Partly** (`research/old_years.py`). A smaller K7 (no news, managers, company numbers then) made +4.3 a year on 2001 to 2012, score 1.0, 31 behind at worst, only 1.7 better than random picks; the same one on 2012 to 2026 +8.8, 6.9 better than random. Great in 2003 to 2007, bad from 2008 to 2012. The real K7 made +10.2 a year up to 2022 and +26.4 since 2023.
 
-**Weak spots of K7** (stock counts measured on K6): about 62% tech. No shelter: it falls with the market or more (2022: -27%, SPY -24%; spring 2025: -27%, SPY -19%; summer and fall 2026: -15%, SPY -3%). One stock can grow to about 14% of all money, and without the 10 best stocks of all years letting winners grow brings nothing. Ten stocks make about two thirds of the lead. Taxes are not counted. All rules were found on the same years they are judged on.
+**Is K7 really that strong? Yes in the past, on few stocks** (Dec 30, 2026, `research/k9/`, plan written first). Random picks from its own lists make +1.6 a year against +14.2. Without its 10 best stocks it is +6.6, without 20 +4.0; NVIDIA and Micron are about 70% of the lead. After taxes roughly 21.6% a year against 13.3% for SPY. 18 changes from an outside critique (votes by kind, a smarter too far rule, steadier climb, research that pays, company health, other brakes) and 960 mixes: none passes. Fewer pieces make about the same money, but far bumpier. No K9.
+
+**Weak spots of K7** (stock counts measured on K6): about 62% tech. No shelter: it falls with the market or more (2022: -27%, SPY -24%; spring 2025: -27%, SPY -19%; summer and fall 2026: -15%, SPY -3%). One stock can grow to about 14% of all money, and without the 10 best stocks of all years letting winners grow brings nothing. Ten stocks make about two thirds of the lead. All rules were found on the same years they are judged on.
 
 **Mistake found on Dec 29, 11pm, and put right:** 24 real crashes had been wiped out as stock splits (`DATA_AUDIT.md`). K7 went from +14.4 to +14.3, K6 from +13.1 to +13.0. Tables older than that are from before the fix.
 
@@ -66,7 +68,7 @@ What came of studying losers and winners: buying what already ran 4.5 times SPY 
 ## Open
 
 1. **Done Dec 30, 2026: new company reports are read by themselves every day** (`collector/reports.py`, from an open copy of the filings on huggingface.co that is added to twice a day). Forecasts come out as in the test (387 of 389), sales are read from the income table and only used when they can be checked. If the copy stops, the alarm says so. **Also since Dec 30: the slow data makes itself every Saturday** (`collector/slow.py`, `.github/workflows/slow-data.yml`): news counts, managers' funds, company sizes, research spending, sales speeding up, talk, where money waits, and new big tech companies whose reports get read. No AI. On Nov 11, 2026 it gives the same numbers as the big research files (places 0.97 to 1.00 alike), and K7's lists match the test better with it (Climb 25 of 30, before 21). A file that looks wrong is refused, the old one stays, the run turns red and GitHub sends an email. If anything gets too old K7 stops deciding and says so on the site. `collector/papercheck.py` also checks that both accounts really bought what was on their lists. The open copy of company numbers gets a whole quarter at a time (now up to Sep 30, 2026, the next one is expected in January); new results in between come from the daily report reading. Hacker News counts end in Aug 2026 until that copy goes on. Not automatic and can't be: the Chrome add-on for WisdomTree, Global X, Invesco and Neuberger Berman (needs Kaleb's computer on; K7 doesn't use it).
-   **Company reports come from a newer open copy** (`collector/filings.py`, to Dec 23, 2026). **Everything filed after that comes from the SEC itself**, by its rules and with a real address in the hidden setting `SEC_CONTACT` (since Dec 30, 2026, 8pm; the no-reply address was why it had refused). Checked: 272 of 272 numbers both have are the same. If the SEC ever says no, that step is left out and `data/status/filings.json` says so. Still open: Apple, Amazon and other giants get too few news stories (the source misses the company); a fix is written (`research/gather/news_fix.diff`) but needs all days since 2013 counted again and the past test run again first.
+   **Company reports come from a newer open copy** (`collector/filings.py`, to Dec 23, 2026). **Everything filed after that comes from the SEC itself**, by its rules and with a real address in the hidden setting `SEC_CONTACT` (since Dec 30, 2026, 8pm; the no-reply address was why it had refused). Checked: 272 of 272 numbers both have are the same. If the SEC ever says no, that step is left out and `data/status/filings.json` says so. Still open: Apple, Amazon and other giants get too few news stories (the source misses the company); the fix is done and tested in the past data (`research/gather/news_names.py`, every day since 2013 counted again, K7 and K8 run again). It is NOT in the live weekly job (`collector/slow.py`) yet: that changes what the four accounts buy, so it needs Kaleb's yes.
 2. Older years: done for a smaller K7 (above). News, managers and company numbers before 2009 are still missing.
    Tested on Dec 30, 2026, 1am: the VIX and fear/greed in K7, 141 versions (brakes, leaning in, single stocks, forecast jumps, combinations). None helps in both halves, best no better than luck. Then turned round (high VIX = confidence, low = caution), 56 versions: none passes. Caution when it's low costs; more money in when it's high has a weak hint (+0.8 a year against the same money always in, all of it since 2019). No K8 (`research/mood/PLAN.md`).
 3. The group signal next to it, only watched.
@@ -100,7 +102,7 @@ The scripts use big working files in `/tmp` that are not in the repo (about 19 G
 | `python neighbors.py` | the 8 neighbors of every company |
 | `python jumps.py` | all sales and forecast jumps |
 | `python k6_today.py` | K6: holdings and curve (should say +12.4, 5.1, 11 behind) |
-| `python k7_today.py` | **K7: holdings and curve** (should say +14.1, 5.5, 8 behind) |
+| `python k7_today.py` | **K7: holdings and curve** (should say +14.2, 5.2, 10 behind) |
 
 Then any test script runs by itself: `repair.py`, `fresh_combos.py`, `votes_break.py`, `two_scores.py`, `jumps_final.py`, `margins.py`, `five_fixes.py`, `everything.py`, `jumps_other.py test`. New release texts: `gather/release_text.py` (huggingface.co, `*.huggingface.co` and `*.hf.co` must be allowed in the Claude settings under Capabilities).
 

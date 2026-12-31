@@ -1,0 +1,5 @@
+exec(open("k9/base.py").read())
+print("K7 as known", [round(float(x), 2) for x in row(K7P)]); print("put together from its scores", near_(build7(), K7P))
+rc = recipe(); print("recipe from its parts", np.nanmax(np.abs(rc - s)), (np.isfinite(rc) != np.isfinite(s)).sum())
+a, b = climbs(), climbs(RS); print("climb, research from their parts: same picks", (top(a, 30) == top(C1[0], 30)).all(), (top(b, 30) == top(C2[0], 30)).all(), "order", (order(a)[:, :90] == order(C1[0])[:, :90]).mean(), (order(b)[:, :90] == order(C2[0])[:, :90]).mean())
+v = votes(lists(a, b, rc), rc); print("votes from their parts", np.nanmax(np.abs(v - sv)), (np.isfinite(v) != np.isfinite(sv)).sum()); print("ALL FROM PARTS", near_(build7(a, b, rc, v), K7P))

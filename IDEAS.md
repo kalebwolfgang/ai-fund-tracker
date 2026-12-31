@@ -208,3 +208,4 @@ All first looks for ideas 4 to 6 use mid-December ownership for the whole month,
 
 Not a find (see `research/README.md`): 9,026 releases read, jumps ahead of SPY in neither half for sure (+4.9 and -3.1 at best). Left out so far: companies that report outside the four busy stretches, and companies below the 100 biggest.
 - **VIX and fear/greed in K7** (Dec 30, 2026): dropped, 0 of 141 versions pass. `research/mood/PLAN.md`
+- **An outside critique of K7** (Dec 30, 2026): votes by kind, a smarter too far rule, steadier climb, research that pays, company health, other brakes, fewer pieces: 18 changes and 960 mixes, none passes. To watch: climb divided by the stock's own swings (calmer, 0.3 points less). `research/k9/PLAN.md`

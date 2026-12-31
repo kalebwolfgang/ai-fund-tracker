@@ -28,12 +28,12 @@ def counts():
 
 
 PAPERS = {"1120193", "71691"}          # Nasdaq and the New York Times: nearly every story that "names" them means the index or quotes the paper (added Dec 30, 2026, as in collector/slow.py)
-CUM, AT, HAS, FIRST = counts(); f0 = day(FIRST); HAS = HAS & ~np.isin(CIK_, list(PAPERS)); V_ = np.load(BOX_ + "value.npy", mmap_mode="r"); BIG_ = np.stack([(lambda v: np.argsort(np.argsort(-v)) < 300)(np.where(ON[i], V_[D[i], np.maximum(COL[i], 0)], -1)) for i in range(len(D))])          # a giant without one story in a year has a name the source can't read (AT&T, 3M): unknown, not "never in the news"; print("news from", FIRST, flush=True)
+CUM, AT, HAS, FIRST = counts(); f0 = day(FIRST); HAS = HAS & ~np.isin(CIK_, list(PAPERS)); V_ = np.load(BOX_ + "value.npy", mmap_mode="r"); BIG_ = np.stack([(lambda v: np.argsort(np.argsort(-v)) < 300)(np.where(ON[i], V_[D[i], np.maximum(COL[i], 0)], -1)) for i in range(len(D))])          # a giant with less than a story a month has a name the source can't read (AT&T, 3M): unknown, not "never in the news"; print("news from", FIRST, flush=True)
 
 
 def news_(late=0, swap=None):
     """Average rank of the four windows; before a year of news is in, only the windows that fit; .5 before any."""
-    t = np.maximum(D - late, 0); j = COL if swap is None else swap; col, known = AT[np.maximum(j, 0)], HAS[np.maximum(j, 0)]; out, n = np.zeros(COL.shape, np.float32), np.zeros((len(D), 1)); y_ = np.maximum(t - 250, 0); known = known & ~(BIG_ & (t - 250 >= f0)[:, None] & (CUM[t[:, None], col] - CUM[y_[:, None], col] == 0)) if swap is None else known
+    t = np.maximum(D - late, 0); j = COL if swap is None else swap; col, known = AT[np.maximum(j, 0)], HAS[np.maximum(j, 0)]; out, n = np.zeros(COL.shape, np.float32), np.zeros((len(D), 1)); y_ = np.maximum(t - 250, 0); known = known & ~(BIG_ & (t - 250 >= f0)[:, None] & (CUM[t[:, None], col] - CUM[y_[:, None], col] < 12)) if swap is None else known
     for w in (5, 21, 63, 250):
         ok = (t - w >= f0)[:, None]; v = CUM[t[:, None], col] - CUM[np.maximum(t - w, 0)[:, None], col]; out += np.where(ok, c(pct(np.where(known, v, np.nan))), 0); n += ok
     return np.where(ON, np.where(n > 0, out / np.maximum(n, 1), .5), .5)

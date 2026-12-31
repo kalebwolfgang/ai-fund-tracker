@@ -28,6 +28,14 @@ def short(q):
 PLAIN = {"target", "block", "snap"}                         # everyday verbs and nouns ("price target", "sue to block a deal"): only right before a stock word. "S P" alone is the index, not S&P Global
 
 
+# Names that mean something else in most headlines: places, people, days, indexes, everyday phrases. Chosen on Dec 30, 2026 from the list of the 1,500 names with the most headline-only stories, by the words alone, before any result was looked at. GDELT's own finds still count for them.
+NOT_IN_HEADLINES = set("""new york|dow|now|age|artificial intelligence|strategy|monday|renewable energy|national security|cpi|msci|nasdaq|solar power|johnson|view|advisory board|northern|21st century|22nd century|ireland|cathay|reinsurance|ouster|el paso|us energy|u s energy|global energy|us nuclear
+new home|southern|spar|savers|black box|banco|williams|copa|us bank|harris|galapagos|washington post|top financial|market leader|match|charles|at home|game plan|finish line|frontier|meet|pacs|bogota|paragon|robbins|melrose|barry|kelly|china security|community bancorp|m d|in media|christopher|china media|shaw|st jude
+popular|fang|quantum computing|regis|innovate|discover|magna|reliance|oppenheimer|silver spring|hancock|national bank|dave|wise|sociedad|commercial vehicle|crane|volta|alamo|andersen|american energy|us gold|alexander|park city|latham|la quinta|henderson|la jolla|st joseph|magellan|jacobs|marshall|hot topic|independent bank
+universal|studio city|lake shore|whitney|capital bank|southern states|marten|willis|cohen|huntington|patterson|crown|global gold|critical metals|data storage|rogers|bakken|penske|presidio|orion|antares|us fuel|alight|knowles|ferguson|donaldson|cole|joann|tompkins|sycamore|life time|express|chinook|steris
+argo|gaia|pico|hippo|aspen|denali|atlas|summit|liberty|pioneer|independence|heritage|horizon|eagle|triumph|nat|tim|ace|agora|express scripts care""".replace("\n", "|").split("|"))
+
+
 def numbers():
     """{ticker: the company's number at the SEC} of the stocks we rank today."""
     z = pd.read_csv(os.path.join(LONGD, "..", "labels", "company_size.csv"), dtype=str)
@@ -75,14 +83,14 @@ def headlines(t):
     n, now = Names(os.path.join(LONGD, "..", "labels")), numbers()
     known, head = {q: r for q, (r, _) in n.head.items()}, {}
     for q, who in t.items():
-        if q == "s p" or len(q) < 3:
+        if q == "s p" or q in NOT_IN_HEADLINES or len(q) < 3:
             continue
         head[q] = (2 if q in PLAIN else known.get(q, 0 if " " in q else 1), who)
     for q, (rule, who) in n.head.items():                      # "home depot inc" and the like: other ways to write a name that t has
-        if q not in head and q != "s p" and short(q) in t:
+        if q not in head and q != "s p" and not {q, short(q)} & NOT_IN_HEADLINES and short(q) in t:
             head[q] = (2 if q in PLAIN else rule, t[short(q)])
     for q, (rule, ks) in list(head.items()):                   # links leave out ' and &: "mcdonalds", "att", "sp global"
-        if rule == 0 and len(z := re.sub(r" (?=[a-z]\b)", "", q)) > 2:
+        if rule == 0 and len(z := re.sub(r" (?=[a-z]\b)", "", q)) > 2 and z not in NOT_IN_HEADLINES:
             head.setdefault(z, (0, ks))
     n.head = head
     return n, NO_COUNT

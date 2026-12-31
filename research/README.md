@@ -29,6 +29,42 @@ Outside data gathered so far is in `../data/outside/`: Wikipedia page views (201
 4. Count and report every version tried. About 2,350 mixes were already tried on these same years, so a new "best" is often luck.
 5. If data covers only part of the years, say so. It can't pass the bar on years it doesn't have.
 
+## Is K7 really that strong, and can it be better? (Dec 30, 2026, 8:18pm, Kaleb)
+
+Plan, written and saved before any run: [`k9/PLAN.md`](k9/PLAN.md). Results: `k9/changes.csv`, `strength.csv`, `parts.csv`, `mixes.csv`. **Short: K7 holds up, none of the ideas makes it better, and it leans hard on a few stocks. K7 and K8 on pretend money were not touched.**
+
+**The news counts first.** Now a story also counts for a company named in its headline (Apple 607 to 1,276 stories a year, Amazon 8 to 637, Berkshire 0 to 2,266), the same way for living and gone companies (stories added: 6.9% and 5.6%). This replaces `gather/news_fix.diff`. The live weekly job still counts the old way.
+
+| 2012 to Nov 2026 against SPY | Points a year | Score | Worst 12 months |
+|---|---|---|---|
+| K7, old news counts | +14.1 | 5.5 | 8 behind |
+| **K7, right news counts** | **+14.2** | **5.2** | **10 behind** |
+| K8, old news counts | +18.4 | 6.2 | 9 behind |
+| **K8, right news counts** | **+18.4** | **5.8** | **10 behind** |
+
+**How strong is it?** (`k9/strength.py`, `k9/with_k8.py`)
+- Drawn again 5,000 times from its own quarters: 9 of 10 times between +9.4 and +22.4 a year. This only says how much it swings, not that the years ahead look the same.
+- Random stocks from the same lists, 100 times: +1.6 in the middle, +5.3 at best. So the picking did it, not just "big tech".
+- **Few stocks carry it.** Without its 5 best stocks +8.4 (score 3.7), 10 best +6.6 (3.1), 20 best +4.0 (2.0). Without the 10 best AND the 10 worst +8.7. NVIDIA is about 41% of the lead, Micron 29%.
+- One in five companies left out, 50 times: +9.1 to +15.9, ahead in both halves every time. Behind SPY only in 2022 (3 points).
+- Trades at 0.50% instead of 0.15%: +13.1. Everything 10 days late: +13.3.
+- After taxes, roughly: 21.6% a year against 13.3% for SPY (before taxes 28.6% and 14.4%). No tax advice.
+- **The luck of the search:** the best of 10,000 worthless tries would show a score of about 3.7, of 800,000 about 4.7. K7 has 5.2. Our tries are close relatives, so this is a harsh yardstick, but the room above it is small.
+- **K8's extra:** without extras on its 5 best (NVIDIA, AppLovin, Micron, Palantir, Block) it is +1.0 a year instead of +4.2, without 10 it is -0.5. Extras on any of the same agreed stocks, 100 times: +1.4 in the middle, K8 beat them all.
+
+**The 18 changes: none passes.** (Base +14.2 and 5.2.) Votes by kind +13.3 to +13.9 (4.9 to 5.1). Too far, unless the business grew +13.4 to +14.0 (5.0 to 5.1). Steadier climb +13.9 to +14.5 (5.2 to 5.3). Research that pays +13.6 to +14.3 (5.1 to 5.2). Leaving out companies with the most new shares: +9.5 (3.4), much worse, it throws out Facebook, Salesforce, AMD and Palantir while they grow. Least cash left out +13.4 (5.2). Other brakes +13.5 to +14.3 (4.9 to 5.1).
+
+**Which pieces are needed?** Left out one at a time, the score drops by more than 0.2 in a half without votes, brakes, the too far rule, news, managers and funds, or reports. Climb, research, the recipe, the forecast jumps and growing winners are each not needed by the plan's line, because the others step in, but they can't all go: **the simple K7 (votes only, set back monthly) makes the same +14.2 but with score 4.3, 22 behind over 12 months and 34% behind from its best point.** More pieces mostly buy calm.
+- Without Climb it looks better since 2012 (+16.1, 5.4, but 13 behind), and worse on 2001 to 2012 (+3.2 and 0.6 against +4.3 and 1.0). Climb stays.
+
+**960 mixes of twelve switches: none passes the plan's rule.** The best score is 6.0 but with +11.9 points a year. Mixes that look best on one half are no better than K7 on the other half (score 4.0 against 3.9, and 3.7 against 3.7; points 13.1 against 18.4, and 9.2 against 9.7). How a mix did in one half says nothing about the other (link 0.01).
+
+**The older years, a smaller K7 on 2001 to 2012** (`k9/old_test.py`): +4.3 a year, score 1.0, 31 behind. No piece left out and no change makes it clearly better. From 2008 on it was weak in every version.
+
+**One to watch, not a K9:** climb divided by the stock's own swings. A bit calmer everywhere (worst 12 months 9 behind, on the older years 27 instead of 31), but 0.3 points a year less since 2012, and it failed the rule.
+
+Not tested: changes in Wall Street's estimates (no free history known). The luck tests and "next to K8" of the plan were only for changes that pass, so there were none.
+
 ## The live account, and an honest correction
 
 First reported: 21.4% a year against 14.4% for SPY (+7.0). Re-run cleanly here it is **+6.5**. About 0.3 came from a filter that saw December 2019 manager reports a few weeks early in February 2020. The rest is rounding in the stored data. Read it as "roughly +6 to +7 in a test that knew those years". Always compare a new idea with the number `kit.py` prints, not with +7.0.
