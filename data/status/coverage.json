@@ -1,0 +1,25 @@
+{
+ "ran": "2026-12-31T00:16:52Z",
+ "stocks": 2225,
+ "not_on_nyse_or_nasdaq": 27,
+ "in_pool": 1931,
+ "have": {
+  "price": 2218,
+  "size": 2169,
+  "sales": 2088,
+  "profit": 2151,
+  "research": 1093,
+  "news_year": 2154,
+  "managers": 2173
+ },
+ "have_in_pool": {
+  "price": 1924,
+  "size": 1924,
+  "sales": 1875,
+  "profit": 1929,
+  "research": 959,
+  "news_year": 1904,
+  "managers": 1923
+ },
+ "week_before": {}
+}
