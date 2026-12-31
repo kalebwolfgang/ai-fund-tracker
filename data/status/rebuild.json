@@ -1,11 +1,35 @@
 {
- "ran": "2026-12-31T00:07:12Z",
+ "ran": "2026-12-31T02:18:01Z",
  "money": {
-  "k7": "nothing bought yet",
-  "k7_continued": "nothing bought yet",
-  "k8": "nothing bought yet",
-  "k8_continued": "nothing bought yet"
+  "k7": {
+   "day": "2026-12-30",
+   "site": 11976.61,
+   "rebuilt": 11976.61,
+   "stocks": 86,
+   "stocks_apart": {}
+  },
+  "k7_continued": {
+   "day": "2026-12-30",
+   "site": 11994.6,
+   "rebuilt": 11994.6,
+   "stocks": 112,
+   "stocks_apart": {}
+  },
+  "k8": {
+   "day": "2026-12-30",
+   "site": 11969.42,
+   "rebuilt": 11969.42,
+   "stocks": 86,
+   "stocks_apart": {}
+  },
+  "k8_continued": {
+   "day": "2026-12-30",
+   "site": 11995.51,
+   "rebuilt": 11995.51,
+   "stocks": 112,
+   "stocks_apart": {}
+  }
  },
- "decisions": "15 of 15 lists decided at 2026-12-30T19:39:08Z came out the same",
+ "decisions": "5 of 5 lists decided at 2026-12-31T02:16:15Z came out the same",
  "trouble": []
 }
