@@ -12,7 +12,7 @@ from collector import filings, market      # noqa: E402
 
 D = lambda *a: os.path.join(ROOT, "data", *a)
 number = {r["ticker"]: r["cik"].zfill(10) for r in market._read(D("labels", "all_companies.csv")) if r["cik"]}
-want = [r["ticker"] for r in market._read(D("status", "missing.csv")) if r["missing"] == "size" and "several shares" in r["why"]] + sys.argv[1:]
+want = [r["ticker"] for r in market._read(D("status", "missing.csv")) if r["missing"] == "size" and "several shares" in r["why"]] if len(sys.argv) < 2 else sys.argv[1:]
 out = []
 for t in want:
     r = filings.ask(f"https://data.sec.gov/submissions/CIK{number[t]}.json")
@@ -23,7 +23,9 @@ for t in want:
     link = f"https://www.sec.gov/Archives/edgar/data/{int(number[t])}/{q['accessionNumber'][i].replace('-', '')}/{q['primaryDocument'][i]}"
     r = filings.ask(link)
     x = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", r.text))) if r is not None else ""
-    said = [x[max(0, m.start() - 90):m.end() + 130] for m in re.finditer(r"(?i)(?:each|one|per|every|\d+) ?(?:\(\d+\) ?)?(?:ADSs?|ADRs?|American Depositary (?:Shares?|Receipts?))?[^.]{0,60}?(?:represent\w*|equals?|evidenc\w*|equivalent)", x) if re.search(r"(?i)ADS|ADR|deposit", x[max(0, m.start() - 90):m.end() + 130])][:3]
+    x = re.sub(r"\S*(?:Member|iso4217|xbrl|ifrs-full|us-gaap)\S*(?: \d{4}-\d\d-\d\d| \d{10})*", " ", x)          # the hidden list of labels at the top
+    n = r"(?:one|two|three|four|five|six|eight|ten|twelve|fifteen|twenty|thirty|forty|fifty|hundred|half|[\d.,/]+)"
+    said = [x[max(0, m.start() - 60):m.end() + 60] for m in re.finditer(r"(?i)(?:ADSs?|ADRs?|Depositary (?:Shares?|Receipts?))[^.]{0,80}?(?:represent\w*|equal\w*|equivalent)[^.]{0,30}?\b" + n + r"\b[^.]{0,50}?(?:share|stock)", x)][:3]
     out.append(dict(ticker=t, cik=number[t], filed=q["filingDate"][i], link=link, said=" || ".join(said)))
     print(t, q["filingDate"][i], "|", " || ".join(said)[:620], flush=True)
 with open(D("outside", "adr_found.csv"), "w", newline="", encoding="utf-8") as f:
