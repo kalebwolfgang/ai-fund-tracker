@@ -1,10 +1,12 @@
 """The first orders of the four accounts decided once more, after a number behind them was put right (Kaleb, Dec 30, 2026, 9:12pm: "update today's 4 portfolios with what they should be"). By hand only, and only until the first market day after the start: python -m collector.redo "why"
 
-Nothing is looked up that wasn't known then: the orders come from the same closes as before (Dec 29, 2026) and fill at the same close (Dec 30, 2026), the last one there is, so no account gains or loses a cent by it. That is why it is refused once a newer close is in. `known_at` stays the moment that sets the fill; that the rows were written later is in data/paper/k7_replaced.csv, which keeps every replaced row with the time and the reason."""
+Nothing is looked up that wasn't known then: the orders come from the same closes as before (Dec 29, 2026) and fill at the same close (Dec 30, 2026), the last one there is, so no account gains or loses a cent by it. That is why it is refused once a newer close is in. `known_at` stays the moment that sets the fill; that the rows were written later is in data/paper/k7_replaced.csv, which keeps every replaced row with the time and the reason.
+
+Since 10:21pm that evening (Kaleb: "make sure we actually have the amounts the data says we are supposed to have ... from day 1, not waiting until next date to readjust") EVERY small account checks its list on that first evening, also the 28 + 7 of the Continuations, whose own dates are spread over a month. What they own and is still good enough stays (that is what makes them Continuations), the rest goes at once. Their own dates go on as before."""
 import os
 import sys
 
-from collector import common, k7, k8, market, pickcheck, ranking
+from collector import common, k7, k8, market, pickcheck, ranking, votes
 
 FIRST, KNOWN, LAST = "2026-12-29", "2026-12-30T19:39:08Z", "2026-12-30"
 KEPT = os.path.join(common.DATA, "paper", "k7_replaced.csv")
@@ -36,9 +38,11 @@ def main(why):
             out, raw = load(rows)
             return (*out[:5], out[2].index(day), *out[6:]), raw
         return f
+    due = votes.due
+    votes.due = lambda v, checks, start, day: day == FIRST and day not in checks or due(v, checks, start, day)
     k7.load, common.COLLECTED_AT = until(FIRST), KNOWN
     k7.build()
-    k7.load, common.COLLECTED_AT = load, now
+    k7.load, common.COLLECTED_AT, votes.due = load, now, due
     pages = k7.build()
     for k, (p, _) in BOOKS.items():
         new = {(r["date"], r["version"]): r for r in market._read(p)}
