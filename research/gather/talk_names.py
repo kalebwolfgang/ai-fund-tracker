@@ -12,7 +12,7 @@ import news_names as N
 
 # Mean something else among programmers (protocols, graphics cards, school, first names, places). Chosen from the 150 most talked-about names of 2012, 2016 and 2026, by the words alone, before any result
 OTHER = set("""apache fox flutter graham aes nova oscar fermi everest talos tyler barnes cartesian mosaic descartes celsius crispr ca lion hello ctrl west western oss excel orm smtp gsm midwest cgi tpb rpc virgin avatar phoenix morgan bingo rsi manning pearl nes dsp lhc ntp noah sonic
-mit alto gtx rtx phi maxwell sse nic itt ati bce deutsche nikola imax lowe lilly iac nielsen epic atlas""".split()) | {"palo alto", "s p", "pg e"}
+mit alto gtx rtx phi maxwell sse nic itt ati bce deutsche nikola imax lowe lilly iac nielsen epic atlas f5 zeta""".split()) | {"palo alto", "s p", "pg e"}
 
 
 def every():

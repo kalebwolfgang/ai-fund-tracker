@@ -30,7 +30,10 @@ def short(q):
     return q
 
 
-PLAIN = {"target", "block", "snap"}                         # everyday verbs and nouns ("price target", "sue to block a deal"): only right before a stock word. "S P" alone is the index, not S&P Global
+# Dec 31, 2026, after the 86 newsrooms came in and phone reviews counted for a radio maker: names that belong to somebody else by now, or to nobody. They never count, also not when GDELT found them; the longer name does (motorola solutions). By the words alone, living and gone alike:
+# phones (Lenovo), nuclear plants, a Russian search engine that was sold, India's competition office, Dolby Atmos, cars, half of our own outlets' small print, and phrases that are no company
+NOT_THEIRS = {"motorola", "westinghouse", "yandex", "cci", "atmos", "bentley", "ziff davis", "national bank", "national security", "renewable energy", "information services", "energy partners", "u s energy", "us energy"}
+PLAIN = {"target", "block", "snap", "rtx", "ncr", "eqt", "itc", "mara", "costar", "inr"}          # the last seven: graphics cards, Delhi, a Swedish fund, cigarettes in India, actresses, co-stars, rupees                         # everyday verbs and nouns ("price target", "sue to block a deal"): only right before a stock word. "S P" alone is the index, not S&P Global
 
 
 # (The last three lines: Dec 30, 10pm, for the one-word names that came in then, again by the words alone.)
@@ -121,7 +124,9 @@ def table(everyone=False):
     old = merged()
     for v in t.values():
         v |= {old[k] for k in list(v) if k in old}
-    return {k: tuple(sorted(v)) for k, v in t.items() if len(k) > 1 and len(v) <= 6}
+    for q in NOT_THEIRS:
+        EXTRA.pop(q, None)
+    return {k: tuple(sorted(v)) for k, v in t.items() if len(k) > 1 and len(v) <= 6 and k not in NOT_THEIRS}
 
 
 def headlines(t):
