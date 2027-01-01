@@ -1,0 +1,39 @@
+#company Invesco
+#fund SOXQ
+#label 2027-01-01
+#facts effectiveDate=2026-12-31|nav=73.509568|marketValue=2881575129.28|sharesOutstanding=39200001
+#cols ticker|issuerName|units|percentageOfTotalNetAssets|securityTypeName|securityTypeCode|marketValueBase|cusip|localCurrencyName
+#count 33
+AVGO|Broadcom Inc|900469|12.086226|Common Stock|COM|348346432.65|11135F101|US Dollar
+NVDA|NVIDIA Corp|2297115|10.747638|Common Stock|COM|309765957.75|67066G104|US Dollar
+MU|Micron Technology Inc|338344|7.984767|Common Stock|COM|230084070.32|595112103|US Dollar
+AMD|Advanced Micro Devices Inc|273063|4.418479|Common Stock|COM|127348391.31|007903107|US Dollar
+MRVL|Marvell Technology Inc|805969|4.349504|Common Stock|COM|125360418.26|573874104|US Dollar
+ASML|ASML Holding NV|88756|4.170506|American Depository Receipt - NY|DRNY|120201363.24|N07059210|US Dollar
+ADI|Analog Devices Inc|332909|4.048719|Common Stock|COM|116691262.68|032654105|US Dollar
+TXN|Texas Instruments Inc|410653|4.041022|Common Stock|COM|116469403.86|882508104|US Dollar
+INTC|Intel Corp|1973112|3.800848|Common Stock|COM|109547178.24|458140100|US Dollar
+TSM|Taiwan Semiconductor Manufacturing Co Ltd|319701|3.773786|American Depository Receipt|ADR|108407412.09|874039100|US Dollar
+QCOM|QUALCOMM Inc|684172|3.757255|Common Stock|COM|108290744.16|747525103|US Dollar
+KLAC|KLA Corp|800223|3.727111|Common Stock|COM|107421935.52|482480100|US Dollar
+MPWR|Monolithic Power Systems Inc|75592|3.633727|Common Stock|COM|104579264.24|609839105|US Dollar
+NXPI|NXP Semiconductors NV|390733|3.563041|Common Stock|COM|102286084.74|N6596X109|US Dollar
+LRCX|Lam Research Corp|589702|3.530352|Common Stock|COM|101599757.58|512807306|US Dollar
+AMAT|Applied Materials Inc|352220|3.498031|Common Stock|COM|100819452.8|038222105|US Dollar
+COHR|Coherent Corp|305317|2.536666|Common Stock|COM|73111208.82|19247G107|US Dollar
+MCHP|Microchip Technology Inc|843647|1.903797|Common Stock|COM|54870800.88|595017104|US Dollar
+ALAB|Astera Labs Inc|270948|1.814732|Common Stock|COM|52303801.92|04626A103|US Dollar
+TER|Teradyne Inc|242025|1.807518|Common Stock|COM|52095881.25|880770102|US Dollar
+ON|ON Semiconductor Corp|603459|1.370576|Common Stock|COM|39502426.14|682189105|US Dollar
+ARM|ARM Holdings PLC|227968|1.356967|American Depository Receipt|ADR|39110190.08|042068205|US Dollar
+LSCC|Lattice Semiconductor Corp|220479|1.34513|Common Stock|COM|38769027.36|518415104|US Dollar
+Q|Qnity Electronics Inc|324060|1.185861|Common Stock|COM|34178608.2|74743L100|US Dollar
+ENTG|Entegris Inc|236865|1.146037|Common Stock|COM|33030824.25|29362U104|US Dollar
+GFS|GLOBALFOUNDRIES Inc|861721|1.125994|Common Stock|COM|32349006.34|G39387108|US Dollar
+MTSI|MACOM Technology Solutions Holdings Inc|119030|0.934299|Common Stock|COM|26928156.9|55405Y100|US Dollar
+CRDO|Credo Technology Group Holding Ltd|291326|0.886256|Common Stock|COM|25543463.68|G25457105|US Dollar
+TSEM|Tower Semiconductor Ltd|175969|0.764887|Common Stock|COM|22045396.32|M87915274|US Dollar
+SITM|SiTime Corp|140486|0.721153|Common Stock|COM|20784903.7|82982T106|US Dollar
+|SECURITIES LENDING - BNYM|1|0|Uninvestible Cash|UCURR|0.01|BNYMLEND|
+USD|CASH &amp; EQUIVALENTS|-890229.45|-0.030887|Currency|CURR|-890229.45|CASHUSD00|
+USDPDV|USD Pending Dividends|0||Currency|CURR|1224487.42||
