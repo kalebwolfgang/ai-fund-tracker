@@ -1,0 +1,665 @@
+{
+ "on": "12-31-26",
+ "holdings": [
+  [
+   "023135106",
+   "AMZN US",
+   "AMAZON.COMINC",
+   "156,842.00",
+   "$42,350,476.84",
+   "5.39%",
+   "Consumer Discretionary",
+   "United States"
+  ],
+  [
+   "594918104",
+   "MSFT US",
+   "MICROSOFTCORP",
+   "87,546.00",
+   "$40,035,661.26",
+   "5.09%",
+   "Information Technology",
+   "United States"
+  ],
+  [
+   "46625H100",
+   "JPM US",
+   "JPMORGAN CHASE + CO",
+   "96,959.00",
+   "$29,600,613.11",
+   "3.76%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "037833100",
+   "AAPL US",
+   "APPLE INC",
+   "74,354.00",
+   "$25,081,834.82",
+   "3.19%",
+   "Information Technology",
+   "United States"
+  ],
+  [
+   "125523100",
+   "CI US",
+   "THE CIGNAGROUP",
+   "81,455.00",
+   "$21,514,709.15",
+   "2.74%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "30233Q108",
+   "XOM US",
+   "EXXONMOBILHOLDINGS CORP",
+   "127,798.00",
+   "$20,924,366.54",
+   "2.66%",
+   "Energy",
+   "United States"
+  ],
+  [
+   "75513E101",
+   "RTX US",
+   "RTX CORP",
+   "81,673.00",
+   "$16,960,215.18",
+   "2.16%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "20825C104",
+   "COP US",
+   "CONOCOPHILLIPS",
+   "120,824.00",
+   "$16,845,282.08",
+   "2.14%",
+   "Energy",
+   "United States"
+  ],
+  [
+   "166764100",
+   "CVX US",
+   "CHEVRON CORP",
+   "75,990.00",
+   "$16,403,961.30",
+   "2.09%",
+   "Energy",
+   "United States"
+  ],
+  [
+   "26441C204",
+   "DUK US",
+   "DUKE ENERGY CORP",
+   "125,932.00",
+   "$16,003,438.56",
+   "2.04%",
+   "Utilities",
+   "United States"
+  ],
+  [
+   "743315103",
+   "PGR US",
+   "PROGRESSIVE CORP",
+   "69,337.00",
+   "$15,959,990.66",
+   "2.03%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "002824100",
+   "ABT US",
+   "ABBOTT LABORATORIES",
+   "144,065.00",
+   "$15,848,590.65",
+   "2.02%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "060505104",
+   "BAC US",
+   "BANK OF AMERICA CORP",
+   "327,815.00",
+   "$15,240,119.35",
+   "1.94%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "907818108",
+   "UNP US",
+   "UNION PACIFIC CORP",
+   "50,451.00",
+   "$14,568,735.27",
+   "1.85%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "G0403H108",
+   "AON US",
+   "AON PLC CLASS A",
+   "44,012.00",
+   "$14,293,777.24",
+   "1.82%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "369550108",
+   "GD US",
+   "GENERAL DYNAMICS CORP",
+   "37,334.00",
+   "$14,217,160.54",
+   "1.81%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "717081103",
+   "PFE US",
+   "PFIZER INC",
+   "526,203.00",
+   "$13,897,021.23",
+   "1.77%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "631103108",
+   "NDAQ US",
+   "NASDAQ INC",
+   "119,773.00",
+   "$13,724,788.07",
+   "1.75%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "25746U109",
+   "D US",
+   "DOMINION ENERGY INC",
+   "206,544.00",
+   "$13,559,613.60",
+   "1.72%",
+   "Utilities",
+   "United States"
+  ],
+  [
+   "949746101",
+   "WFC US",
+   "WELLS FARGO + CO",
+   "173,420.00",
+   "$13,537,165.20",
+   "1.72%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "00287Y109",
+   "ABBV US",
+   "ABBVIE INC",
+   "44,782.00",
+   "$13,021,709.96",
+   "1.66%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "478160104",
+   "JNJ US",
+   "JOHNSON +JOHNSON",
+   "49,475.00",
+   "$12,719,527.75",
+   "1.62%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "N6596X109",
+   "NXPI US",
+   "NXP SEMICONDUCTORS NV",
+   "46,154.00",
+   "$12,082,194.12",
+   "1.54%",
+   "Information Technology",
+   "United States"
+  ],
+  [
+   "494368103",
+   "KMB US",
+   "KIMBERLY CLARK CORP",
+   "121,350.00",
+   "$12,035,493.00",
+   "1.53%",
+   "Consumer Staples",
+   "United States"
+  ],
+  [
+   "74340W103",
+   "PLD US",
+   "PROLOGIS INC",
+   "93,397.00",
+   "$11,939,872.48",
+   "1.52%",
+   "Real Estate",
+   "United States"
+  ],
+  [
+   "89417E109",
+   "TRV US",
+   "TRAVELERSCOS INC/THE",
+   "31,012.00",
+   "$11,880,076.96",
+   "1.51%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "032654105",
+   "ADI US",
+   "ANALOG DEVICES INC",
+   "33,421.00",
+   "$11,714,728.92",
+   "1.49%",
+   "Information Technology",
+   "United States"
+  ],
+  [
+   "45687V106",
+   "IR US",
+   "INGERSOLLRAND INC",
+   "141,985.00",
+   "$11,664,067.75",
+   "1.48%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "842587107",
+   "SO US",
+   "SOUTHERN CO/THE",
+   "124,080.00",
+   "$11,493,530.40",
+   "1.46%",
+   "Utilities",
+   "United States"
+  ],
+  [
+   "437076102",
+   "HD US",
+   "HOME DEPOTINC",
+   "35,186.00",
+   "$11,254,593.96",
+   "1.43%",
+   "Consumer Discretionary",
+   "United States"
+  ],
+  [
+   "742718109",
+   "PG US",
+   "PROCTER +GAMBLE CO/THE",
+   "64,863.00",
+   "$11,197,299.69",
+   "1.42%",
+   "Consumer Staples",
+   "United States"
+  ],
+  [
+   "025816109",
+   "AXP US",
+   "AMERICAN EXPRESS CO",
+   "37,152.00",
+   "$11,100,646.08",
+   "1.41%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "416515104",
+   "HIG US",
+   "HARTFORD INSURANCE GROUP INC",
+   "86,597.00",
+   "$11,097,405.55",
+   "1.41%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "097023105",
+   "BA US",
+   "BOEING CO/THE",
+   "69,391.00",
+   "$11,031,781.18",
+   "1.40%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "58155Q103",
+   "MCK US",
+   "MCKESSON CORP",
+   "9,835.00",
+   "$10,749,655.00",
+   "1.37%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "101137107",
+   "BSX US",
+   "BOSTON SCIENTIFIC CORP",
+   "230,665.00",
+   "$10,587,523.50",
+   "1.35%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "718172109",
+   "PM US",
+   "PHILIP MORRIS INTERNATIONAL",
+   "55,203.00",
+   "$10,143,551.25",
+   "1.29%",
+   "Consumer Staples",
+   "United States"
+  ],
+  [
+   "294429105",
+   "EFX US",
+   "EQUIFAX INC",
+   "59,605.00",
+   "$10,109,008.00",
+   "1.29%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "808513105",
+   "SCHW US",
+   "SCHWAB (CHARLES) CORP",
+   "108,752.00",
+   "$10,032,372.00",
+   "1.28%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "G5960L103",
+   "MDT US",
+   "MEDTRONICPLC",
+   "107,491.00",
+   "$9,953,666.60",
+   "1.27%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "09290D101",
+   "BLK US",
+   "BLACKROCKINC",
+   "8,573.00",
+   "$9,469,650.07",
+   "1.20%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "617446448",
+   "MS US",
+   "MORGAN STANLEY",
+   "57,166.00",
+   "$9,344,926.02",
+   "1.19%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "98389B100",
+   "XEL US",
+   "XCEL ENERGY INC",
+   "117,597.00",
+   "$9,238,420.32",
+   "1.17%",
+   "Utilities",
+   "United States"
+  ],
+  [
+   "79466L302",
+   "CRM US",
+   "SALESFORCEINC",
+   "59,554.00",
+   "$9,083,771.62",
+   "1.16%",
+   "Information Technology",
+   "United States"
+  ],
+  [
+   "G29183103",
+   "ETN US",
+   "EATON CORPPLC",
+   "27,916.00",
+   "$9,058,462.84",
+   "1.15%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "G96629103",
+   "WTW US",
+   "WILLIS TOWERS WATSON PLC",
+   "25,014.00",
+   "$8,787,918.48",
+   "1.12%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "G8473T100",
+   "STE US",
+   "STERIS PLC",
+   "34,987.00",
+   "$8,592,457.33",
+   "1.09%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "02079K305",
+   "GOOGL US",
+   "ALPHABET INC CL A",
+   "30,076.00",
+   "$8,458,875.00",
+   "1.08%",
+   "Communication Services",
+   "United States"
+  ],
+  [
+   "693718108",
+   "PCAR US",
+   "PACCAR INC",
+   "79,889.00",
+   "$8,391,540.56",
+   "1.07%",
+   "NO_VALUE",
+   "United States"
+  ],
+  [
+   "609207105",
+   "MDLZ US",
+   "MONDELEZ INTERNATIONAL INC A",
+   "126,307.00",
+   "$7,930,816.53",
+   "1.01%",
+   "Consumer Staples",
+   "United States"
+  ],
+  [
+   "438516205",
+   "HON US",
+   "HONEYWELLINTERNATIONAL INC",
+   "33,334.00",
+   "$7,575,818.18",
+   "0.96%",
+   "Industrials",
+   "United States"
+  ],
+  [
+   "125896100",
+   "CMS US",
+   "CMS ENERGYCORP",
+   "108,833.00",
+   "$7,553,010.20",
+   "0.96%",
+   "Utilities",
+   "United States"
+  ],
+  [
+   "43300A203",
+   "HLT US",
+   "HILTON WORLDWIDE HOLDINGS IN",
+   "20,924.00",
+   "$7,330,095.68",
+   "0.93%",
+   "Consumer Discretionary",
+   "United States"
+  ],
+  [
+   "872590104",
+   "TMUS US",
+   "T MOBILE US INC",
+   "38,714.00",
+   "$6,535,503.91",
+   "0.83%",
+   "Communication Services",
+   "United States"
+  ],
+  [
+   "G25508105",
+   "CRH US",
+   "CRH PLC",
+   "70,421.00",
+   "$6,004,798.67",
+   "0.76%",
+   "Materials",
+   "United States"
+  ],
+  [
+   "278642103",
+   "EBAY US",
+   "EBAY INC",
+   "62,697.00",
+   "$5,990,698.35",
+   "0.76%",
+   "Consumer Discretionary",
+   "United States"
+  ],
+  [
+   "482480100",
+   "KLAC US",
+   "KLA CORP",
+   "43,588.00",
+   "$5,851,253.12",
+   "0.74%",
+   "Information Technology",
+   "United States"
+  ],
+  [
+   "681919106",
+   "OMC US",
+   "OMNICOM GROUP",
+   "64,024.00",
+   "$5,750,635.68",
+   "0.73%",
+   "Communication Services",
+   "United States"
+  ],
+  [
+   "444859102",
+   "HUM US",
+   "HUMANA INC",
+   "11,981.00",
+   "$5,266,847.60",
+   "0.67%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "G25839104",
+   "CCEP US",
+   "COCA COLAEUROPACIFIC PARTNE",
+   "39,576.00",
+   "$4,520,370.72",
+   "0.57%",
+   "Consumer Staples",
+   "United Kingdom"
+  ],
+  [
+   "50212V100",
+   "LPLA US",
+   "LPL FINANCIAL HOLDINGS INC",
+   "13,943.00",
+   "$3,417,568.73",
+   "0.43%",
+   "Financials",
+   "United States"
+  ],
+  [
+   "872540109",
+   "TJX US",
+   "TJX COMPANIES INC",
+   "21,262.00",
+   "$2,943,086.04",
+   "0.37%",
+   "Consumer Discretionary",
+   "United States"
+  ],
+  [
+   "58507V107",
+   "MDLN US",
+   "MEDLINE INC CL A",
+   "70,090.00",
+   "$2,753,836.10",
+   "0.35%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "98978V103",
+   "ZTS US",
+   "ZOETIS INC",
+   "24,752.00",
+   "$2,033,129.28",
+   "0.26%",
+   "Health Care",
+   "United States"
+  ],
+  [
+   "461202103",
+   "INTU US",
+   "INTUIT INC",
+   "7,257.00",
+   "$1,995,602.43",
+   "0.25%",
+   "Information Technology",
+   "United States"
+  ],
+  [
+   "SWEEP",
+   "CASH",
+   "Cash & Cash Equivalents",
+   "-",
+   "$6,024,257.93",
+   "0.77%",
+   "-",
+   "-"
+  ]
+ ]
+}
