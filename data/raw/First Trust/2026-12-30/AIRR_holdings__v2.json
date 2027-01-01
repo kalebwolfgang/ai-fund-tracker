@@ -1,0 +1,515 @@
+{
+ "label": "12/30/2026",
+ "holdings": [
+  {
+   "Security Name": "C.H. Robinson Worldwide, Inc.",
+   "Identifier": "CHRW",
+   "CUSIP": "12541W209",
+   "Classification": "Industrials",
+   "Shares / Quantity": "2,037,473",
+   "Market Value": "$296,289,323.66",
+   "Weighting": "4.08%"
+  },
+  {
+   "Security Name": "Huntington Ingalls Industries, Inc.",
+   "Identifier": "HII",
+   "CUSIP": "446413106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "851,400",
+   "Market Value": "$275,104,368.00",
+   "Weighting": "3.79%"
+  },
+  {
+   "Security Name": "Owens Corning",
+   "Identifier": "OC",
+   "CUSIP": "690742101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "2,100,389",
+   "Market Value": "$268,996,819.23",
+   "Weighting": "3.70%"
+  },
+  {
+   "Security Name": "RBC Bearings Incorporated",
+   "Identifier": "RBC",
+   "CUSIP": "75524B104",
+   "Classification": "Industrials",
+   "Shares / Quantity": "504,696",
+   "Market Value": "$268,185,360.48",
+   "Weighting": "3.69%"
+  },
+  {
+   "Security Name": "BWX Technologies, Inc.",
+   "Identifier": "BWXT",
+   "CUSIP": "05605H100",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,899,402",
+   "Market Value": "$260,066,121.84",
+   "Weighting": "3.58%"
+  },
+  {
+   "Security Name": "Karman Holdings Inc.",
+   "Identifier": "KRMN",
+   "CUSIP": "485924104",
+   "Classification": "Industrials",
+   "Shares / Quantity": "7,097,667",
+   "Market Value": "$257,432,382.09",
+   "Weighting": "3.54%"
+  },
+  {
+   "Security Name": "Argan, Inc.",
+   "Identifier": "AGX",
+   "CUSIP": "04010E109",
+   "Classification": "Industrials",
+   "Shares / Quantity": "665,269",
+   "Market Value": "$235,292,339.92",
+   "Weighting": "3.24%"
+  },
+  {
+   "Security Name": "Herc Holdings, Inc.",
+   "Identifier": "HRI",
+   "CUSIP": "42704L104",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,613,729",
+   "Market Value": "$235,007,354.27",
+   "Weighting": "3.23%"
+  },
+  {
+   "Security Name": "Nextpower Inc. (Class A)",
+   "Identifier": "NXT",
+   "CUSIP": "65290E101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "2,997,816",
+   "Market Value": "$228,223,732.08",
+   "Weighting": "3.14%"
+  },
+  {
+   "Security Name": "Kratos Defense & Security Solutions, Inc.",
+   "Identifier": "KTOS",
+   "CUSIP": "50077B207",
+   "Classification": "Industrials",
+   "Shares / Quantity": "6,418,901",
+   "Market Value": "$207,394,691.31",
+   "Weighting": "2.85%"
+  },
+  {
+   "Security Name": "Core & Main, Inc. (Class A)",
+   "Identifier": "CNM",
+   "CUSIP": "21874C102",
+   "Classification": "Industrials",
+   "Shares / Quantity": "5,126,338",
+   "Market Value": "$190,238,403.18",
+   "Weighting": "2.62%"
+  },
+  {
+   "Security Name": "Saia, Inc.",
+   "Identifier": "SAIA",
+   "CUSIP": "78709Y105",
+   "Classification": "Industrials",
+   "Shares / Quantity": "577,854",
+   "Market Value": "$183,919,371.12",
+   "Weighting": "2.53%"
+  },
+  {
+   "Security Name": "Clean Harbors, Inc.",
+   "Identifier": "CLH",
+   "CUSIP": "184496107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "634,385",
+   "Market Value": "$183,134,261.80",
+   "Weighting": "2.52%"
+  },
+  {
+   "Security Name": "Dycom Industries, Inc.",
+   "Identifier": "DY",
+   "CUSIP": "267475101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,039,609",
+   "Market Value": "$181,089,491.71",
+   "Weighting": "2.49%"
+  },
+  {
+   "Security Name": "Forgent Power Solutions, Inc. (Class A)",
+   "Identifier": "FPS",
+   "CUSIP": "34631F102",
+   "Classification": "Industrials",
+   "Shares / Quantity": "7,903,080",
+   "Market Value": "$173,709,698.40",
+   "Weighting": "2.39%"
+  },
+  {
+   "Security Name": "Sterling Infrastructure, Inc.",
+   "Identifier": "STRL",
+   "CUSIP": "859241101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "578,077",
+   "Market Value": "$165,110,352.74",
+   "Weighting": "2.27%"
+  },
+  {
+   "Security Name": "Oshkosh Corporation",
+   "Identifier": "OSK",
+   "CUSIP": "688239201",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,162,287",
+   "Market Value": "$162,464,476.86",
+   "Weighting": "2.24%"
+  },
+  {
+   "Security Name": "AAON, Inc.",
+   "Identifier": "AAON",
+   "CUSIP": "000360206",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,896,485",
+   "Market Value": "$158,584,075.70",
+   "Weighting": "2.18%"
+  },
+  {
+   "Security Name": "Mueller Industries, Inc.",
+   "Identifier": "MLI",
+   "CUSIP": "624756102",
+   "Classification": "Industrials",
+   "Shares / Quantity": "3,055,312",
+   "Market Value": "$156,737,505.60",
+   "Weighting": "2.16%"
+  },
+  {
+   "Security Name": "Old National Bancorp",
+   "Identifier": "ONB",
+   "CUSIP": "680033107",
+   "Classification": "Financials",
+   "Shares / Quantity": "7,473,117",
+   "Market Value": "$156,785,994.66",
+   "Weighting": "2.16%"
+  },
+  {
+   "Security Name": "SPX Technologies",
+   "Identifier": "SPXC",
+   "CUSIP": "78473E103",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,010,557",
+   "Market Value": "$155,383,244.32",
+   "Weighting": "2.14%"
+  },
+  {
+   "Security Name": "Advanced Drainage Systems, Inc.",
+   "Identifier": "WMS",
+   "CUSIP": "00790R104",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,377,088",
+   "Market Value": "$153,063,331.20",
+   "Weighting": "2.11%"
+  },
+  {
+   "Security Name": "Primoris Services Corporation",
+   "Identifier": "PRIM",
+   "CUSIP": "74164F103",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,990,437",
+   "Market Value": "$150,676,080.90",
+   "Weighting": "2.07%"
+  },
+  {
+   "Security Name": "Xometry, Inc. (Class A)",
+   "Identifier": "XMTR",
+   "CUSIP": "98423F109",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,244,160",
+   "Market Value": "$143,153,049.60",
+   "Weighting": "1.97%"
+  },
+  {
+   "Security Name": "Powell Industries, Inc.",
+   "Identifier": "POWL",
+   "CUSIP": "739128106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "876,888",
+   "Market Value": "$137,846,793.60",
+   "Weighting": "1.90%"
+  },
+  {
+   "Security Name": "Applied Industrial Technologies, Inc.",
+   "Identifier": "AIT",
+   "CUSIP": "03820C105",
+   "Classification": "Industrials",
+   "Shares / Quantity": "467,360",
+   "Market Value": "$135,179,206.40",
+   "Weighting": "1.86%"
+  },
+  {
+   "Security Name": "Granite Construction Incorporated",
+   "Identifier": "GVA",
+   "CUSIP": "387328107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "977,094",
+   "Market Value": "$130,696,093.44",
+   "Weighting": "1.80%"
+  },
+  {
+   "Security Name": "MSC Industrial Direct Co., Inc. (Class A)",
+   "Identifier": "MSM",
+   "CUSIP": "553530106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,093,278",
+   "Market Value": "$130,668,586.56",
+   "Weighting": "1.80%"
+  },
+  {
+   "Security Name": "Ryder System, Inc.",
+   "Identifier": "R",
+   "CUSIP": "783549108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "422,265",
+   "Market Value": "$116,160,878.85",
+   "Weighting": "1.60%"
+  },
+  {
+   "Security Name": "F.N.B. Corporation",
+   "Identifier": "FNB",
+   "CUSIP": "302520101",
+   "Classification": "Financials",
+   "Shares / Quantity": "7,780,716",
+   "Market Value": "$115,777,054.08",
+   "Weighting": "1.59%"
+  },
+  {
+   "Security Name": "Mercury Systems, Inc.",
+   "Identifier": "MRCY",
+   "CUSIP": "589378108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,266,125",
+   "Market Value": "$111,089,807.50",
+   "Weighting": "1.53%"
+  },
+  {
+   "Security Name": "Wintrust Financial Corporation",
+   "Identifier": "WTFC",
+   "CUSIP": "97650W108",
+   "Classification": "Financials",
+   "Shares / Quantity": "752,065",
+   "Market Value": "$97,181,839.30",
+   "Weighting": "1.34%"
+  },
+  {
+   "Security Name": "Associated Banc-Corp",
+   "Identifier": "ASB",
+   "CUSIP": "045487105",
+   "Classification": "Financials",
+   "Shares / Quantity": "3,815,465",
+   "Market Value": "$96,798,347.05",
+   "Weighting": "1.33%"
+  },
+  {
+   "Security Name": "Kirby Corporation",
+   "Identifier": "KEX",
+   "CUSIP": "497266106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "733,171",
+   "Market Value": "$94,065,839.30",
+   "Weighting": "1.29%"
+  },
+  {
+   "Security Name": "Federal Signal Corporation",
+   "Identifier": "FSS",
+   "CUSIP": "313855108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "718,918",
+   "Market Value": "$87,183,185.86",
+   "Weighting": "1.20%"
+  },
+  {
+   "Security Name": "IES Holdings, Inc.",
+   "Identifier": "IESC",
+   "CUSIP": "44951W106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "499,108",
+   "Market Value": "$85,557,093.36",
+   "Weighting": "1.18%"
+  },
+  {
+   "Security Name": "Landstar System, Inc.",
+   "Identifier": "LSTR",
+   "CUSIP": "515098101",
+   "Classification": "Industrials",
+   "Shares / Quantity": "572,078",
+   "Market Value": "$85,868,907.80",
+   "Weighting": "1.18%"
+  },
+  {
+   "Security Name": "Construction Partners, Inc. (Class A)",
+   "Identifier": "ROAD",
+   "CUSIP": "21044C107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,060,993",
+   "Market Value": "$75,012,205.10",
+   "Weighting": "1.03%"
+  },
+  {
+   "Security Name": "Tutor Perini Corporation",
+   "Identifier": "TPC",
+   "CUSIP": "901109108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "730,222",
+   "Market Value": "$74,679,803.94",
+   "Weighting": "1.03%"
+  },
+  {
+   "Security Name": "Zurn Elkay Water Solutions Corp.",
+   "Identifier": "ZWS",
+   "CUSIP": "98983L108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,455,849",
+   "Market Value": "$66,372,155.91",
+   "Weighting": "0.91%"
+  },
+  {
+   "Security Name": "SOLV Energy, Inc. (Class A)",
+   "Identifier": "MWH",
+   "CUSIP": "78475V103",
+   "Classification": "Industrials",
+   "Shares / Quantity": "2,271,038",
+   "Market Value": "$65,746,550.10",
+   "Weighting": "0.90%"
+  },
+  {
+   "Security Name": "Leonardo DRS, Inc.",
+   "Identifier": "DRS",
+   "CUSIP": "52661A108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,684,445",
+   "Market Value": "$64,160,510.05",
+   "Weighting": "0.88%"
+  },
+  {
+   "Security Name": "Legence Corp. (Class A)",
+   "Identifier": "LGN",
+   "CUSIP": "52476L109",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,635,182",
+   "Market Value": "$61,777,175.96",
+   "Weighting": "0.85%"
+  },
+  {
+   "Security Name": "Ducommun Incorporated",
+   "Identifier": "DCO",
+   "CUSIP": "264147109",
+   "Classification": "Industrials",
+   "Shares / Quantity": "406,576",
+   "Market Value": "$59,990,288.80",
+   "Weighting": "0.83%"
+  },
+  {
+   "Security Name": "Everus Construction Group, Inc.",
+   "Identifier": "ECG",
+   "CUSIP": "300426103",
+   "Classification": "Industrials",
+   "Shares / Quantity": "653,848",
+   "Market Value": "$60,520,170.88",
+   "Weighting": "0.83%"
+  },
+  {
+   "Security Name": "Fulton Financial Corporation",
+   "Identifier": "FULT",
+   "CUSIP": "360271100",
+   "Classification": "Financials",
+   "Shares / Quantity": "3,057,898",
+   "Market Value": "$60,118,274.68",
+   "Weighting": "0.83%"
+  },
+  {
+   "Security Name": "CSW Industrials, Inc.",
+   "Identifier": "CSW",
+   "CUSIP": "126402106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "220,160",
+   "Market Value": "$59,755,827.20",
+   "Weighting": "0.82%"
+  },
+  {
+   "Security Name": "Mueller Water Products, Inc.",
+   "Identifier": "MWA",
+   "CUSIP": "624758108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "2,543,814",
+   "Market Value": "$55,709,526.60",
+   "Weighting": "0.77%"
+  },
+  {
+   "Security Name": "DNOW Inc.",
+   "Identifier": "DNOW",
+   "CUSIP": "67011P100",
+   "Classification": "Industrials",
+   "Shares / Quantity": "3,853,199",
+   "Market Value": "$50,862,226.80",
+   "Weighting": "0.70%"
+  },
+  {
+   "Security Name": "First Financial Bancorp.",
+   "Identifier": "FFBC",
+   "CUSIP": "320209109",
+   "Classification": "Financials",
+   "Shares / Quantity": "1,632,290",
+   "Market Value": "$42,211,019.40",
+   "Weighting": "0.58%"
+  },
+  {
+   "Security Name": "Shoals Technologies Group, Inc. (Class A)",
+   "Identifier": "SHLS",
+   "CUSIP": "82489W107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "6,207,626",
+   "Market Value": "$42,304,971.19",
+   "Weighting": "0.58%"
+  },
+  {
+   "Security Name": "Werner Enterprises, Inc.",
+   "Identifier": "WERN",
+   "CUSIP": "950755108",
+   "Classification": "Industrials",
+   "Shares / Quantity": "1,593,965",
+   "Market Value": "$41,044,598.75",
+   "Weighting": "0.56%"
+  },
+  {
+   "Security Name": "Applied Aerospace & Defense, Inc.",
+   "Identifier": "AADX",
+   "CUSIP": "03815J107",
+   "Classification": "Industrials",
+   "Shares / Quantity": "4,395,340",
+   "Market Value": "$36,569,228.80",
+   "Weighting": "0.50%"
+  },
+  {
+   "Security Name": "Blue Bird Corporation",
+   "Identifier": "BLBD",
+   "CUSIP": "095306106",
+   "Classification": "Industrials",
+   "Shares / Quantity": "979,927",
+   "Market Value": "$35,453,758.86",
+   "Weighting": "0.49%"
+  },
+  {
+   "Security Name": "DXP Enterprises, Inc.",
+   "Identifier": "DXPE",
+   "CUSIP": "233377407",
+   "Classification": "Industrials",
+   "Shares / Quantity": "224,092",
+   "Market Value": "$35,077,120.76",
+   "Weighting": "0.48%"
+  },
+  {
+   "Security Name": "US Dollar",
+   "Identifier": "$USD",
+   "CUSIP": "",
+   "Classification": "Other",
+   "Shares / Quantity": "8,597,101",
+   "Market Value": "$8,597,100.88",
+   "Weighting": "0.12%"
+  }
+ ],
+ "fund": {
+  "date": "12/31/2026",
+  "nav": 92.97,
+  "net_assets": 7182215722.0,
+  "shares": 77250002.0
+ }
+}
