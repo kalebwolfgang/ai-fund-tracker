@@ -1,18 +1,98 @@
 date,outlet,source,trend,trend_headlines,company_headlines,name_drops,all_stories
-2027-01-02,BBC,gdelt,,0,0,0,1
-2027-01-02,Bloomberg,bluesky,,0,0,0,3
+2027-01-02,BBC,gdelt,,0,0,0,44
+2027-01-02,BBC,gdelt,"Airports, toll roads and builders abroad",1,0,0,0
+2027-01-02,BBC,gdelt,"Movies, TV and streaming",1,0,0,0
+2027-01-02,BBC,gdelt,Oil producers,1,0,0,0
+2027-01-02,BBC,gdelt,Satellite images,1,0,0,0
+2027-01-02,Bloomberg,bluesky,,0,0,0,12
 2027-01-02,Bloomberg,bluesky,"Wind, solar and geothermal plants",1,0,0,0
-2027-01-02,Bloomberg,feed,,0,0,0,3
-2027-01-02,Bloomberg,feed,Refineries and fuel sellers,1,0,0,0
-2027-01-02,CNBC,gdelt,,0,0,0,1
-2027-01-02,Financial Times,bluesky,,0,0,0,12
-2027-01-02,Financial Times,feed,,0,0,0,11
+2027-01-02,Bloomberg,bluesky text,,0,0,0,1
+2027-01-02,Bloomberg,feed,,0,0,0,13
+2027-01-02,Bloomberg,feed,Crypto exchanges and coin holders,1,0,0,0
+2027-01-02,Bloomberg,feed,Electric car and scooter makers,0,1,0,0
+2027-01-02,Bloomberg,feed,Humanoid robots,1,0,0,0
+2027-01-02,Bloomberg,feed,Refineries and fuel sellers,2,0,0,0
+2027-01-02,Business Insider,gdelt,,0,0,0,10
+2027-01-02,Business Insider,gdelt,Biggest US banks,0,1,0,0
+2027-01-02,Business Insider,gdelt,Electric car and scooter makers,0,1,0,0
+2027-01-02,CNBC,gdelt,,0,0,0,8
+2027-01-02,CNBC,gdelt,Business insurance and reinsurance,0,0,1,0
+2027-01-02,CNBC,gdelt,Card payments,0,0,1,0
+2027-01-02,CNBC,gdelt,Chip factories,0,0,1,0
+2027-01-02,CNBC,gdelt,Electric car and scooter makers,0,1,0,0
+2027-01-02,CNBC,gdelt,Engineering and construction design software,0,1,0,0
+2027-01-02,CNBC,gdelt,Giant cloud companies,0,0,1,0
+2027-01-02,CNBC,gdelt,Jet and engine makers,0,0,1,0
+2027-01-02,CNBC,gdelt,Medical tests and lab companies,0,1,0,0
+2027-01-02,CNBC,gdelt,Oil producers,1,0,0,0
+2027-01-02,CNBC,gdelt,Rockets,0,0,1,0
+2027-01-02,Financial Times,bluesky,,0,0,0,23
+2027-01-02,Financial Times,bluesky text,,0,0,0,6
+2027-01-02,Financial Times,bluesky text,Airlines,1,0,0,0
+2027-01-02,Financial Times,feed,,0,0,0,22
 2027-01-02,Financial Times,feed,AI processors,0,1,0,0
+2027-01-02,Financial Times,feed,Airlines,1,0,0,0
+2027-01-02,Financial Times,feed,Electric car and scooter makers,1,0,0,0
 2027-01-02,Financial Times,feed,Fund managers,1,0,0,0
 2027-01-02,Financial Times,feed,Rare earths,1,0,0,0
-2027-01-02,Fortune,gdelt,,0,0,0,1
-2027-01-02,New York Times,feed,,0,0,0,1
+2027-01-02,Fortune,gdelt,,0,0,0,13
+2027-01-02,Fortune,gdelt,AI processors,0,0,1,0
+2027-01-02,Fortune,gdelt,Airlines,1,0,0,0
+2027-01-02,Fortune,gdelt,Clinics and home care,1,0,0,0
+2027-01-02,Fortune,gdelt,Finding weak spots,1,0,0,0
+2027-01-02,Fortune,gdelt,Giant cloud companies,0,0,2,0
+2027-01-02,Fortune,gdelt,IT consultants in the US and Europe,0,1,0,0
+2027-01-02,Fortune,gdelt,Ocean shipping and ports,1,0,0,0
+2027-01-02,Fortune,gdelt,Oil producers,1,0,0,0
+2027-01-02,Fortune,gdelt,Online lending,1,0,0,0
+2027-01-02,Fortune,gdelt,"Phone banks, wallets and pay-later apps",1,0,0,0
+2027-01-02,Fortune,gdelt,Printers and PCs,1,0,0,0
+2027-01-02,Fortune,gdelt,Rockets,0,0,1,0
+2027-01-02,Fortune,gdelt,"Soda, coffee and bottled drinks",0,0,1,0
+2027-01-02,Fortune,gdelt,Traditional car and motorcycle makers,1,0,0,0
+2027-01-02,Fortune,gdelt,Wealth managers and custody banks,1,0,0,0
+2027-01-02,Investor's Business Daily,gdelt,,0,0,0,1
+2027-01-02,Investor's Business Daily,gdelt,Cancer blood tests,0,0,1,0
+2027-01-02,Investor's Business Daily,gdelt,Drug distributors and pharmacies,0,0,1,0
+2027-01-02,Investor's Business Daily,gdelt,Drug giants,0,1,0,0
+2027-01-02,Los Angeles Times,gdelt,,0,0,0,8
+2027-01-02,Los Angeles Times,gdelt,Big electrical companies,0,0,1,0
+2027-01-02,Los Angeles Times,gdelt,"Gadgets, cameras and gaming gear",1,0,0,0
+2027-01-02,Los Angeles Times,gdelt,Hotels and timeshares,1,0,0,0
+2027-01-02,MarketWatch,bluesky,,0,0,0,6
+2027-01-02,Morningstar,gdelt,,0,0,0,7
+2027-01-02,Morningstar,gdelt,AI processors,0,0,1,0
+2027-01-02,Morningstar,gdelt,Big box stores and warehouse clubs,0,0,1,0
+2027-01-02,Morningstar,gdelt,Business insurance and reinsurance,0,0,1,0
+2027-01-02,Morningstar,gdelt,Crypto exchanges and coin holders,1,0,0,0
+2027-01-02,Morningstar,gdelt,Rockets,0,0,1,0
+2027-01-02,Morningstar,gdelt,Senior living and medical buildings,1,0,0,0
+2027-01-02,New York Times,feed,,0,0,0,6
 2027-01-02,New York Times,feed,Ocean shipping and ports,1,0,0,0
-2027-01-02,Nikkei Asia,gdelt,,0,0,0,4
-2027-01-02,Reuters,bluesky,,0,0,0,6
-2027-01-02,The Guardian,gdelt,,0,0,0,4
+2027-01-02,New York Times,feed,Oil producers,1,0,0,0
+2027-01-02,New York Times,feed,Pipelines,1,0,0,0
+2027-01-02,Nikkei Asia,gdelt,,0,0,0,6
+2027-01-02,Nikkei Asia,gdelt,Data center landlords,1,0,0,0
+2027-01-02,Nikkei Asia,gdelt,Oil producers,1,0,0,0
+2027-01-02,Reuters,bluesky,,0,0,0,37
+2027-01-02,Reuters,bluesky,Electric car and scooter makers,0,1,0,0
+2027-01-02,Reuters,bluesky,Ocean shipping and ports,1,0,0,0
+2027-01-02,Reuters,bluesky,Oil producers,1,0,0,0
+2027-01-02,Reuters,bluesky,Refineries and fuel sellers,1,0,0,0
+2027-01-02,Reuters,bluesky,Shipbuilders,1,0,0,0
+2027-01-02,The Guardian,gdelt,,0,0,0,45
+2027-01-02,The Guardian,gdelt,AI processors,0,0,1,0
+2027-01-02,The Guardian,gdelt,Card payments,0,0,1,0
+2027-01-02,The Guardian,gdelt,Drug giants,0,0,1,0
+2027-01-02,The Guardian,gdelt,"Fast food, pizza and coffee",1,0,0,0
+2027-01-02,The Guardian,gdelt,Flying taxis,1,0,0,0
+2027-01-02,The Guardian,gdelt,Giant cloud companies,0,0,1,0
+2027-01-02,The Guardian,gdelt,Grocery and convenience stores,1,0,0,0
+2027-01-02,The Guardian,gdelt,Home appliances and robot vacuums,1,0,0,0
+2027-01-02,The Guardian,gdelt,Jet and engine makers,0,0,1,0
+2027-01-02,The Guardian,gdelt,Small business software and websites,1,0,0,0
+2027-01-02,The Guardian,gdelt,"Solar panels, materials and machines",1,0,0,0
+2027-01-02,The Guardian,gdelt,Warehouse robots,0,0,1,0
+2027-01-02,Wall Street Journal,bluesky,,0,0,0,6
+2027-01-02,Wall Street Journal,bluesky text,,0,0,0,5
+2027-01-02,Washington Post,feed,,0,0,0,2
